@@ -1,0 +1,417 @@
+% Reading guide to Axler, Chapter 6: Inner Product Spaces
+\chapter{Inner Product Spaces}
+\label{ax6}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.40\linewidth}p{0.13\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Topic & Axler & The book \\
+\midrule
+inner products, norms, orthogonality & 6.2--6.13 &
+  Definitions~\bookref{inner:def:inner}, \bookref{inner:def:norm};
+  Proposition~\bookref{inner:prop:pythagoras},
+  Lemma~\bookref{inner:lem:decomposition} \\
+Cauchy--Schwarz, triangle inequality, parallelogram & 6.14--6.21 &
+  Theorems~\bookref{inner:thm:cauchy-schwarz},
+  \bookref{inner:thm:triangle};
+  Exercise~\bookref{inner:exr:parallelogram} \\
+orthonormal lists and bases & 6.22--6.31 &
+  Definition~\bookref{inner:def:orthonormal},
+  Proposition~\bookref{inner:prop:orthonormal} \\
+Gram--Schmidt; orthonormal bases exist & 6.32--6.36 &
+  Theorem~\bookref{inner:thm:gram-schmidt},
+  Corollary~\bookref{inner:cor:onb} \\
+Schur's theorem & 6.37--6.38 & Theorem~\bookref{inner:thm:schur} \\
+Riesz representation & 6.42, 6.58 & Theorem~\bookref{inner:thm:riesz} \\
+orthogonal complements and projections & 6.46--6.57 &
+  Definitions~\bookref{inner:def:complement},
+  \bookref{inner:def:projection};
+  Theorem~\bookref{inner:thm:complement},
+  Proposition~\bookref{inner:prop:projection} \\
+minimising the distance to a subspace & 6.61 &
+  Theorems~\bookref{inner:thm:best}, \bookref{inner:thm:least-squares} \\
+pseudo-inverse & 6.67--6.72 &
+  Definition~\bookref{svd:def:pinv}, Theorem~\bookref{svd:thm:pinv} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Axler does differently}
+% =====================================================================
+
+\paragraph{The same conventions.} Both texts make the inner product linear
+in the first slot and conjugate-linear in the second, so formulas transfer
+without change.
+
+\paragraph{Bessel's inequality.} Axler states it (6.26) for any
+orthonormal list. The book records only the equality for a basis
+(Parseval); Bessel follows by projecting onto the span of the list
+(Proposition~\bookref{inner:prop:projection}: $\norm{P_Uv}\le\norm v$).
+
+\paragraph{The pseudo-inverse.} Axler defines $T^\dagger$ in 6C, before
+the spectral theorem, as $(T|_{(\Ker T)^\perp})^{-1}P_{\Img T}$. The book
+defines it in Chapter~\bookref{ch:svd} from the singular value
+decomposition, and proves Axler's description as
+Theorem~\bookref{svd:thm:pinv}. Axler's route needs only orthogonal
+projections; the book's gives the formula $\sigma_k^{-1}$ at once.
+
+\paragraph{Least squares.} Axler minimises $\norm{v-u}$ over a subspace
+with $P_U$ (6.61) and then uses $T^\dagger$. The book adds the normal
+equations $A^*Ax=A^*b$ (Theorem~\bookref{inner:thm:least-squares}) and a
+QR decomposition (Theorem~\bookref{inner:thm:qr}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Which slot is conjugated]
+With linearity in the first slot,
+$\inner u{av}=\conj a\inner uv$. Expansions such as
+$\norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+
+\abs a^2\norm v^2$ are where sign or conjugation slips happen.
+\end{pitfall}
+
+\begin{pitfall}[Orthonormal bases only]
+The coefficient formula $v=\sum\inner v{e_k}e_k$ holds for orthonormal
+bases. Exercise~6A.19 below concerns the matrix of $T$ in an arbitrary
+basis; the argument there works with coordinates, not with inner
+products of basis vectors.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 6A}
+
+\begin{axexercise}{6A.1}{}
+Prove or refute: $\sum_{j=1}^m\sum_{k=1}^m\inner{v_j}{v_k}\ge0$.
+\end{axexercise}
+\solutionhead
+True: the sum is $\inner{\sum_jv_j}{\sum_kv_k}=\norm{\sum_jv_j}^2$.
+
+\begin{axexercise}{6A.2}{}
+For $S\in\Lin(V)$, $\inner uv_1=\inner{Su}{Sv}$ is an inner product iff
+$S$ is injective.
+\end{axexercise}
+\solutionhead
+Linearity in the first slot and conjugate symmetry are inherited, and
+$\inner vv_1=\norm{Sv}^2\ge0$. It vanishes only for $v=0$ iff $Sv=0$
+forces $v=0$.
+
+\begin{axexercise}{6A.3}{}
+Neither $\abs{x_1y_1}+\abs{x_2y_2}$ on $\R^2$ nor $x_1y_1+x_3y_3$ on $\R^3$
+is an inner product.
+\end{axexercise}
+\solutionhead
+The first is not linear in $x$: its values at $x=(1,0)$ and $x=(-1,0)$,
+with $y=(1,0)$, are both $1$. The second gives $0$ for $x=y=e_2\ne0$.
+
+\begin{axexercise}{6A.4}{}
+If $\norm{Tv}\le\norm v$ for all $v$, then $T-\sqrt2\id$ is injective.
+\end{axexercise}
+\solutionhead
+If $Tv=\sqrt2v$, then $\sqrt2\norm v=\norm{Tv}\le\norm v$, so $v=0$.
+
+\begin{axexercise}{6A.5}{}
+Over $\R$: $\inner{u+v}{u-v}=\norm u^2-\norm v^2$; so $u+v\perp u-v$ when
+$\norm u=\norm v$, and the diagonals of a rhombus are perpendicular.
+\end{axexercise}
+\solutionhead
+Expand: $\norm u^2-\inner uv+\inner vu-\norm v^2$, and $\inner uv=\inner
+vu$ over $\R$. A rhombus spanned by $u$, $v$ with $\norm u=\norm v$ has
+diagonals $u+v$ and $u-v$.
+
+\begin{axexercise}{6A.6}{}
+$\inner uv=0$ iff $\norm u\le\norm{u+av}$ for all $a\in\F$.
+\end{axexercise}
+\solutionhead
+If $u\perp v$, Pythagoras gives $\norm{u+av}^2=\norm u^2+\abs a^2\norm
+v^2$. Conversely let $v\ne0$ (else nothing to prove) and
+$a=-\inner uv/\norm v^2$. Then
+\[
+  \norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+\abs a^2\norm
+  v^2=\norm u^2-\frac{\abs{\inner uv}^2}{\norm v^2},
+\]
+which is $\ge\norm u^2$ only if $\inner uv=0$.
+
+\begin{axexercise}{6A.7}{}
+$\norm{au+bv}=\norm{bu+av}$ for all real $a$, $b$ iff $\norm u=\norm v$.
+\end{axexercise}
+\solutionhead
+For real $a$, $b$,
+$\norm{au+bv}^2-\norm{bu+av}^2=(a^2-b^2)(\norm u^2-\norm v^2)$, as the
+cross terms $2ab\Re\inner uv$ cancel. This vanishes for all $a$, $b$ iff
+$\norm u=\norm v$ (take $a=1$, $b=0$).
+
+\begin{axexercise}{6A.8}{}
+If $a^2+b^2+c^2+x^2+y^2\le1$, then $a+b+c+4x+9y\le10$.
+\end{axexercise}
+\solutionhead
+Cauchy--Schwarz in $\R^5$ with $(1,1,1,4,9)$, of norm
+$\sqrt{1+1+1+16+81}=10$.
+
+\begin{axexercise}{6A.9}{}
+If $\norm u=\norm v=1$ and $\inner uv=1$, then $u=v$.
+\end{axexercise}
+\solutionhead
+$\norm{u-v}^2=1-2\Re\inner uv+1=0$.
+
+\begin{axexercise}{6A.10}{}
+If $\norm u,\norm v\le1$, then $\sqrt{1-\norm u^2}\sqrt{1-\norm v^2}\le
+1-\abs{\inner uv}$.
+\end{axexercise}
+\solutionhead
+Let $s=\norm u$, $t=\norm v$. By Cauchy--Schwarz the right side is at
+least $1-st\ge0$. Both sides being non-negative, it suffices that
+$(1-s^2)(1-t^2)\le(1-st)^2$, that is, $-s^2-t^2\le-2st$, which is
+$(s-t)^2\ge0$.
+
+\begin{axexercise}{6A.11}{}
+Write $(1,2)=u+v$ with $u\in\spn(1,3)$ and $v\perp(1,3)$.
+\end{axexercise}
+\solutionhead
+Lemma~\bookref{inner:lem:decomposition}: $u=\frac{\inner{(1,2)}{(1,3)}}
+{10}(1,3)=\bigl(\frac7{10},\frac{21}{10}\bigr)$ and
+$v=\bigl(\frac3{10},-\frac1{10}\bigr)$.
+
+\begin{axexercise}{6A.12--6A.13}{}
+For positive $a,b,c,d$: $(a+b+c+d)(\frac1a+\frac1b+\frac1c+\frac1d)\ge
+16$, with equality iff $a=b=c=d$. The square of an average is at most the
+average of the squares.
+\end{axexercise}
+\solutionhead
+Cauchy--Schwarz with $(\sqrt a,\dots,\sqrt d)$ and
+$(1/\sqrt a,\dots,1/\sqrt d)$ gives $4^2\le(a+\dots+d)(\frac1a+\dots+
+\frac1d)$. Equality holds iff the vectors are parallel,
+$\sqrt a=\lambda/\sqrt a$ and so on, that is, $a=b=c=d=\lambda$. For
+6A.13 use $(1,\dots,1)$ and $(a_1,\dots,a_n)$:
+$(\sum a_k)^2\le n\sum a_k^2$; divide by $n^2$.
+
+\begin{axexercise}{6A.14}{}
+For $v\ne0$, $v/\norm v$ is the unique closest point to $v$ on the unit
+sphere.
+\end{axexercise}
+\solutionhead
+For $\norm u=1$, by Cauchy--Schwarz,
+\[
+  \norm{v-u}^2=\norm v^2-2\Re\inner vu+1\ge\norm v^2-2\norm v+1
+  =(\norm v-1)^2=\Bigl\|v-\frac v{\norm v}\Bigr\|^2.
+\]
+Equality forces $\Re\inner vu=\norm v\norm u$, so equality in
+Cauchy--Schwarz: $u=cv$, and then $\conj c\norm v^2=\norm v$ gives
+$c=1/\norm v$.
+
+\begin{axexercise}{6A.15--6A.16}{}
+In $\R^2$, $\inner uv=\norm u\norm v\cos\theta$. Why does the definition
+of angle in $\R^n$ need Cauchy--Schwarz?
+\end{axexercise}
+\solutionhead
+The law of cosines in the triangle $0,u,v$ gives
+\[
+  \norm{u-v}^2=\norm u^2+\norm v^2-2\norm u\norm v\cos\theta,
+\]
+while expanding gives $\norm{u-v}^2=\norm u^2+\norm v^2-2\inner uv$. For 6A.16: $\arccos$ is
+defined on $[-1,1]$, and Cauchy--Schwarz is exactly
+$\abs{\inner xy}/(\norm x\norm y)\le1$.
+
+\begin{axexercise}{6A.17}{}
+$(\sum a_kb_k)^2\le(\sum ka_k^2)(\sum b_k^2/k)$.
+\end{axexercise}
+\solutionhead
+Cauchy--Schwarz with $(\sqrt k\,a_k)_k$ and $(b_k/\sqrt k)_k$.
+
+\begin{axexercise}{6A.18}{}
+For continuous $f\colon[1,\infty)\to[0,\infty)$:
+$(\int_1^\infty f)^2\le\int_1^\infty x^2f(x)^2\dd x$; when is it an
+equality with both sides finite?
+\end{axexercise}
+\solutionhead
+\emph{Step 1: the inequality.} On $[1,R]$, Cauchy--Schwarz for
+$\inner gh=\int_1^Rgh$ with $g=xf$ and $h=1/x$ gives
+$(\int_1^Rf)^2\le\int_1^Rx^2f^2\cdot(1-\frac1R)$. Let $R\to\infty$; both
+integrands are non-negative.
+
+\emph{Step 2: equality.} Let $A=\int_1^\infty x^2f^2$ and
+$B=\int_1^\infty f$ be finite, $B^2=A$. Then
+\[
+  \int_1^\infty\Bigl(xf(x)-\frac Bx\Bigr)^2\dd x=A-2B^2+B^2=0,
+\]
+and the integrand is continuous and non-negative, so $f(x)=B/x^2$.
+Conversely $f=c/x^2$, $c\ge0$, gives $c^2$ on both sides.
+
+\begin{axexercise}{6A.19}{}
+If $\lambda$ is an eigenvalue of $T$ and $A$ its matrix in some basis,
+$\abs\lambda^2\le\sum_{j,k}\abs{A_{jk}}^2$.
+\end{axexercise}
+\solutionhead
+Let $c\in\F^n$ be the coordinates of an eigenvector: $Ac=\lambda c$,
+$c\ne0$. With the standard norm on $\F^n$ and Cauchy--Schwarz in each row,
+\[
+  \abs\lambda^2\norm c^2=\norm{Ac}^2=\sum_j\Bigl|\sum_kA_{jk}c_k\Bigr|^2
+  \le\sum_j\Bigl(\sum_k\abs{A_{jk}}^2\Bigr)\norm c^2.
+\]
+
+\begin{axexercise}{6A.20}{}
+$\abs{\norm u-\norm v}\le\norm{u-v}$.
+\end{axexercise}
+\solutionhead
+$\norm u\le\norm{u-v}+\norm v$, and symmetrically.
+
+\begin{axexercise}{6A.21--6A.22}{}
+Find $\norm v$ if $\norm u=3$, $\norm{u+v}=4$, $\norm{u-v}=6$. Show
+$\norm{u+v}\norm{u-v}\le\norm u^2+\norm v^2$.
+\end{axexercise}
+\solutionhead
+The parallelogram equality
+$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$ gives $52=18+2\norm
+v^2$, so $\norm v=\sqrt{17}$. For 6A.22, $xy\le(x^2+y^2)/2$ and the same
+equality.
+
+\begin{axexercise}{6A.23}{}
+If $\norm{v_k}\le1$, some signs $a_k=\pm1$ give $\norm{\sum a_kv_k}\le
+\sqrt m$.
+\end{axexercise}
+\solutionhead
+Choose the signs one at a time. Given $s=a_1v_1+\dots+a_{k-1}v_{k-1}$,
+pick $a_k$ with $a_k\Re\inner s{v_k}\le0$. Then
+$\norm{s+a_kv_k}^2=\norm s^2+2a_k\Re\inner s{v_k}+\norm{v_k}^2\le\norm
+s^2+1$. By induction $\norm{\sum a_kv_k}^2\le m$.
+
+\begin{axexercise}{6A.24--6A.25}{}
+No inner product on $\R^2$ has norm $\max(\abs x,\abs y)$; one has norm
+$(\abs x^p+\abs y^p)^{1/p}$ iff $p=2$.
+\end{axexercise}
+\solutionhead
+A norm from an inner product satisfies the parallelogram equality. With
+$u=(1,0)$, $v=(0,1)$: for the max, $\norm{u+v}^2+\norm{u-v}^2=2\ne4=
+2\norm u^2+2\norm v^2$. For the $p$-formula the left side is
+$2\cdot2^{2/p}$, which equals $4$ iff $p=2$; and $p=2$ is the usual
+inner product.
+
+\begin{axexercise}{6A.26--6A.27}{}
+The polarisation identities over $\R$ and over $\C$.
+\end{axexercise}
+\solutionhead
+This is the book's Exercise~\bookref{inner:exr:parallelogram}(a). With
+$z=\inner uv$, $\norm{u+wv}^2=\norm u^2+\abs w^2\norm v^2+
+2\Re(\conj wz)$. Over $\R$, $w=\pm1$ gives
+$\norm{u+v}^2-\norm{u-v}^2=4z$. Over $\C$, with $w=i^k$,
+$\sum_{k=0}^3i^k=0$ removes the first two terms and
+\[
+  \sum_{k=0}^3i^k\cdot2\Re\bigl(\conj{i^k}z\bigr)
+  =\sum_{k=0}^3\bigl(z+i^{2k}\conj z\bigr)=4z.
+\]
+Axler's formula is this sum written out.
+
+\begin{axexercise}{6A.28}{}
+A norm satisfying the parallelogram equality comes from an inner product.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: the real form.} Set $r(u,v)=\frac14(\norm{u+v}^2-
+\norm{u-v}^2)$. Then $r(u,u)=\norm u^2$, $r(u,v)=r(v,u)$,
+$r(-u,v)=-r(u,v)$ and $r(0,v)=0$.
+
+\emph{Step 2: additivity.} The parallelogram equality for the pairs
+$(u+v,w)$ and $(u-v,w)$, subtracted, reads
+$4r(u+w,v)+4r(u-w,v)=8r(u,v)$. With $w=u$ this gives $r(2u,v)=2r(u,v)$.
+For $x$, $y$ put $u=\frac{x+y}2$, $w=\frac{x-y}2$:
+$r(x,v)+r(y,v)=2r(\frac{x+y}2,v)=r(x+y,v)$.
+
+\emph{Step 3: real homogeneity.} By Step~2, $r(qu,v)=qr(u,v)$ for
+rational $q$. The map $a\mapsto r(au,v)$ is continuous, since
+$\abs{\norm x-\norm y}\le\norm{x-y}$ and $\norm{(a-b)u}=\abs{a-b}\norm u$.
+So $r(au,v)=ar(u,v)$ for real $a$. Over $\R$, $r$ is the inner product.
+
+\emph{Step 4: complex case.} Put $\inner uv=r(u,v)+i\,r(u,iv)$. As
+$\norm{iu\pm iv}=\norm{u\pm v}$, $r(iu,iv)=r(u,v)$; hence
+$r(u,iv)=r(iu,-v)=-r(iu,v)$, and
+\[
+  \inner{iu}v=r(iu,v)+i\,r(iu,iv)=-r(u,iv)+i\,r(u,v)=i\inner uv.
+\]
+With Step~3 this gives complex linearity in $u$. Also
+$\inner vu=r(u,v)+i\,r(iu,v)=\conj{\inner uv}$, and $r(u,iu)=r(iu,u)=
+-r(u,iu)$ is $0$, so $\inner uu=\norm u^2$.
+
+\begin{axexercise}{6A.29}{}
+$\inner{(u_k)}{(v_k)}=\sum_k\inner{u_k}{v_k}$ is an inner product on
+$V_1\times\dots\times V_m$.
+\end{axexercise}
+\solutionhead
+Each axiom holds termwise. If $\sum_k\norm{u_k}^2=0$, every $u_k=0$.
+
+\begin{axexercise}{6A.30}{}
+For $V$ real, $\inner{u+iv}{w+ix}_\C=\inner uw+\inner vx+
+(\inner vw-\inner ux)i$ is an inner product on $V_\C$, with
+$\inner uv_\C=\inner uv$ and $\norm{u+iv}_\C^2=\norm u^2+\norm v^2$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: linearity.} The form is real-linear in the first slot.
+Since $i(u+iv)=-v+iu$,
+\[
+  \inner{-v+iu}{w+ix}_\C=-\inner vw+\inner ux+(\inner uw+\inner vx)i
+  =i\inner{u+iv}{w+ix}_\C,
+\]
+so it is complex-linear.
+
+\emph{Step 2: conjugate symmetry.} Swapping the arguments exchanges
+$\inner vw-\inner ux$ with $\inner xu-\inner wv=-(\inner vw-\inner ux)$
+and leaves the real part.
+
+\emph{Step 3: positivity.} $\inner{u+iv}{u+iv}_\C=\norm u^2+\norm v^2+
+(\inner vu-\inner uv)i=\norm u^2+\norm v^2$. With $v=x=0$ the form is
+$\inner uw$.
+
+\begin{axexercise}{6A.31--6A.32}{}
+$\norm{w-\frac12(u+v)}^2=\frac12(\norm{w-u}^2+\norm{w-v}^2)-
+\frac14\norm{u-v}^2$. A set $E$ closed under midpoints has at most one
+point closest to $w$.
+\end{axexercise}
+\solutionhead
+With $a=w-u$, $b=w-v$ the identity is $\frac14\norm{a+b}^2=
+\frac12(\norm a^2+\norm b^2)-\frac14\norm{a-b}^2$, the parallelogram
+equality. If $u\ne v$ in $E$ are both at the least distance $d$ from $w$,
+the midpoint is in $E$ and at distance
+$\sqrt{d^2-\frac14\norm{u-v}^2}<d$.
+
+\begin{axexercise}{6A.33}{}
+For differentiable $f,g\colon\R\to\R^n$:
+$\inner fg'=\inner{f'}g+\inner f{g'}$; if $\norm f$ is constant, then
+$f'\perp f$.
+\end{axexercise}
+\solutionhead
+$\inner fg=\sum_kf_kg_k$; apply the product rule to each term. If
+$\norm f^2=c^2$, then $0=(\inner ff)'=2\inner{f'}f$: the velocity of a
+curve on a sphere centred at $0$ is tangent to the sphere, orthogonal to
+the radius.
+
+\begin{axexercise}{6A.34}{}
+Apollonius: $a^2+b^2=\frac12c^2+2d^2$.
+\end{axexercise}
+\solutionhead
+Let $w$ be the vertex opposite the side $[u,v]$ of length $c$, so
+$a=\norm{w-u}$, $b=\norm{w-v}$, $d=\norm{w-\frac12(u+v)}$. 6A.31 gives
+$d^2=\frac12(a^2+b^2)-\frac14c^2$.
+
+\begin{axexercise}{6A.35}{}
+For a polynomial $q$ on $\R^n$ there is a harmonic polynomial $p$ equal to
+$q$ on the unit sphere (given: a harmonic function vanishing on the
+sphere is $0$).
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} Let $m=\deg q$ and $V$ the space of polynomials of degree
+at most $m$, finite-dimensional. $Tr=\Delta\bigl((1-\norm x^2)r\bigr)$
+maps $V$ into $V$: the product has degree at most $m+2$ and $\Delta$
+lowers the degree by $2$.
+
+\emph{Step 2: $T$ is injective.} If $Tr=0$, then $(1-\norm x^2)r$ is
+harmonic and vanishes on the sphere, so it is $0$. Then $r(x)=0$ whenever
+$\norm x\ne1$, and by continuity everywhere.
+
+\emph{Step 3.} So $T$ is surjective. Choose $r\in V$ with $Tr=-\Delta q$
+and put $p=q+(1-\norm x^2)r$: then $\Delta p=0$, and $p=q$ on the sphere.

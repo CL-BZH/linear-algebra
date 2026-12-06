@@ -176,36 +176,58 @@ the three coordinate planes (\cref{exterior:fig:bivector}).
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=1.3,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
-    z={(-0.5cm,-0.4cm)}]
-  % u = (2,0,1), v = (0,1,1) in (x1,x2,x3) drawn with x1 right, x2 up,
-  % x3 toward the viewer. u x v = (0*1-1*1, 1*0-2*1, 2*1-0*0) = (-1,-2,2)
-  \draw[->,gray] (0,0,0) -- (3,0,0) node[right] {$x_1$};
-  \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
-  \draw[->,gray] (0,0,0) -- (0,0,2.6) node[below left] {$x_3$};
-  \filldraw[blue!70!black,fill=blue!15,opacity=0.85]
-    (0,0,0) -- (2,0,1) -- (2,1,2) -- (0,1,1) -- cycle;
-  \draw[->,very thick,red!70!black] (0,0,0) -- (2,0,1) node[below] {$u$};
-  \draw[->,very thick,green!50!black] (0,0,0) -- (0,1,1)
-    node[left] {$v$};
-  \draw[->,thick,blue!70!black] (1.4,0.35,0.9) arc[start angle=200,
-    end angle=480,x radius=0.25cm,y radius=0.13cm];
-  % shadow in the x1x2-plane: (2,0),(0,1)
-  \filldraw[orange!80!black,fill=orange!15,opacity=0.7]
-    (0,0,0) -- (2,0,0) -- (2,1,0) -- (0,1,0) -- cycle;
-  \draw[->,very thick,violet] (0,0,0) -- (-0.5,-1,1)
-    node[below] {$u\times v$};
-  \node[orange!80!black] at (2.6,0.6,0) {$2\,e_1\wedge e_2$};
+\begin{tikzpicture}[>=Stealth]
+% data: u, v; every other number below is computed from them
+\def\ua{2}\def\ub{0}\def\uc{1}
+\def\va{0}\def\vb{1}\def\vc{1}
+\pgfmathsetmacro\na{\ub*\vc-\uc*\vb}
+\pgfmathsetmacro\nb{\uc*\va-\ua*\vc}
+\pgfmathsetmacro\nc{\ua*\vb-\ub*\va}
+% ---- 3D panel: x1 toward the viewer (down-left), x2 right, x3 up
+\begin{scope}[scale=1.15,x={(-0.55cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  \draw[->,gray] (0,0,0) -- (3,0,0) node[below left] {$x_1$};
+  \draw[->,gray] (0,0,0) -- (0,2.4,0) node[right] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,2.6) node[above] {$x_3$};
+  \filldraw[blue!70!black,fill=blue!15,opacity=0.9]
+    (0,0,0) -- (\ua,\ub,\uc) -- (\ua+\va,\ub+\vb,\uc+\vc) -- (\va,\vb,\vc)
+    -- cycle;
+  \draw[->,very thick,red!70!black] (0,0,0) -- (\ua,\ub,\uc)
+    node[below] {$u$};
+  \draw[->,very thick,green!50!black] (0,0,0) -- (\va,\vb,\vc)
+    node[above] {$v$};
+  \draw[->,very thick,violet] (0,0,0) -- (0.5*\na,0.5*\nb,0.5*\nc)
+    node[left] {$\tfrac12\,u\times v$};
+\end{scope}
+% ---- three projections
+\foreach \i/\P/\Q/\R/\S/\lab/\la/\lb [count=\k] in
+   {1/\ua/\ub/\va/\vb/{e_1\wedge e_2}/x_1/x_2,
+    2/\ua/\uc/\va/\vc/{e_1\wedge e_3}/x_1/x_3,
+    3/\ub/\uc/\vb/\vc/{e_2\wedge e_3}/x_2/x_3}{
+  \begin{scope}[shift={(2.6+2.55*\k,-0.6)},scale=0.72]
+    \pgfmathsetmacro\A{\P*\S-\Q*\R}
+    \pgfmathsetmacro\au{atan2(\Q,\P)}
+    \pgfmathsetmacro\av{atan2(\S,\R)}
+    \draw[->,gray] (-0.3,0) -- (2.6,0) node[below] {$\la$};
+    \draw[->,gray] (0,-0.3) -- (0,2.6) node[left] {$\lb$};
+    \filldraw[orange!80!black,fill=orange!20]
+      (0,0) -- (\P,\Q) -- (\P+\R,\Q+\S) -- (\R,\S) -- cycle;
+    \draw[->,very thick,red!70!black] (0,0) -- (\P,\Q);
+    \draw[->,very thick,green!50!black] (0,0) -- (\R,\S);
+    \draw[->,thick,blue!70!black] (\au:0.55) arc[start angle=\au,
+      end angle=\av,radius=0.55];
+    \node[below] at (1.1,-0.45) {$\pgfmathprintnumber{\A}\;\lab$};
+  \end{scope}}
 \end{tikzpicture}
-\caption{The bivector $u\wedge v$ for $u=(2,0,1)$, $v=(0,1,1)$ is the
-oriented parallelogram they span (blue; the arrow shows the orientation,
-from $u$ towards $v$). Its coordinates are the signed areas of its
-projections on the coordinate planes: on the $x_1x_2$-plane the shadow is
-the rectangle on $(2,0)$ and $(0,1)$ (orange), area $2$, so the
-coefficient of $e_1\wedge e_2$ is $2$; in full,
-$u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3+(-1)\,e_2\wedge e_3$. The
-normal vector $u\times v=\star(u\wedge v)=(-1,-2,2)$ (drawn at half
-length) is \cref{exterior:def:cross}.}
+\caption{The bivector $u\wedge v$ for $u=(2,0,1)$ (red) and $v=(0,1,1)$
+(green). Left: the oriented parallelogram they span (blue), and the
+normal vector $u\times v=\star(u\wedge v)=(-1,-2,2)$ of
+\cref{exterior:def:cross}, drawn at half length. Right: its projections
+on the coordinate planes $x_1x_2$, $x_1x_3$, $x_2x_3$, spanned by the
+projections of $u$ and $v$. The signed area of each is the $2\times2$
+minor of $(u\ v)$, positive
+when the turn from $u$ to $v$ (blue arc) is counterclockwise. These are
+the coordinates: $u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3
++(-1)\,e_2\wedge e_3$.}
 \label{exterior:fig:bivector}
 \end{figure}
 

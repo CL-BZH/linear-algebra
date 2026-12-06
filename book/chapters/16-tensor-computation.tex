@@ -217,8 +217,55 @@ $T$ with $r$ terms is
   T=\sum_{l=1}^ra^{(1)}_l\otimes a^{(2)}_l\otimes\dots\otimes a^{(k)}_l,
 \]
 and the \emph{rank} of $T$ is the smallest such $r$
-(\cref{tensor:def:rank}).
+(\cref{tensor:def:rank}). See \cref{computation:fig:cp}.
 \end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,x={(0.43cm,0cm)},y={(0cm,0.43cm)},
+    z={(0.26cm,0.19cm)}]
+  % the tensor: a 3 x 4 x 2 box (mode 1 vertical, mode 2 horizontal,
+  % mode 3 in depth)
+  \newcommand{\cpbox}[4]{% x0, size1, size2, size3
+    \begin{scope}[shift={(#1,0,0)}]
+      \filldraw[fill=blue!12,draw=blue!60!black] (0,0,0) -- (#3,0,0)
+        -- (#3,-#2,0) -- (0,-#2,0) -- cycle;
+      \filldraw[fill=blue!22,draw=blue!60!black] (0,0,0) -- (#3,0,0)
+        -- (#3,0,#4) -- (0,0,#4) -- cycle;
+      \filldraw[fill=blue!30,draw=blue!60!black] (#3,0,0) -- (#3,-#2,0)
+        -- (#3,-#2,#4) -- (#3,0,#4) -- cycle;
+    \end{scope}}
+  % a rank-one term: a column (a), a row (b), a depth bar (c), meeting
+  % at the top-left corner like the three edges of the box
+  \newcommand{\cpterm}[2]{% x0, label index
+    \begin{scope}[shift={(#1,0,0)}]
+      \filldraw[fill=red!25,draw=red!60!black] (0,0,0) -- (0.45,0,0)
+        -- (0.45,-3,0) -- (0,-3,0) -- cycle;
+      \node[left] at (0,-1.5,0) {$a_{#2}$};
+      \filldraw[fill=green!25,draw=green!50!black] (0.6,0.15,0)
+        -- (4.6,0.15,0) -- (4.6,0.6,0) -- (0.6,0.6,0) -- cycle;
+      \node[right] at (4.6,0.4,0) {$b_{#2}$};
+      \filldraw[fill=orange!30,draw=orange!70!black] (0,0.15,0)
+        -- (0.45,0.15,0) -- (0.45,0.15,2) -- (0,0.15,2) -- cycle;
+      \node[above] at (0.2,0.15,2) {$c_{#2}$};
+    \end{scope}}
+  \cpbox{0}{3}{4}{2}
+  \node[below] at (2,-3,0) {$T$};
+  \node at (5.7,-1.2,0) {$=$};
+  \cpterm{8.0}{1}
+  \node at (14.6,-1.2,0) {$+$};
+  \cpterm{16.6}{2}
+  \node at (23.6,-1.2,0) {$+\ \cdots\ +$};
+  \cpterm{27.9}{r}
+\end{tikzpicture}
+\caption{A CP decomposition of $T\in\F^{3\times4\times2}$ with $r$ terms
+(\cref{computation:def:cp}), drawn with mode~$1$ vertical, mode~$2$
+horizontal and mode~$3$ in depth. Each term $a_l\otimes b_l\otimes c_l$
+(here $a_l=a^{(1)}_l$, $b_l=a^{(2)}_l$, $c_l=a^{(3)}_l$) is the tensor with entries $(a_l)_i(b_l)_j(c_l)_k$; its three vectors
+are drawn along the three edges of the box that meet at the corner
+$(1,1,1)$. The rank of $T$ is the least number of terms.}
+\label{computation:fig:cp}
+\end{figure}
 
 \begin{proposition}[Rank bounds]
 \label{computation:prop:bounds}

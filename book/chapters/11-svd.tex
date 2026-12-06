@@ -276,6 +276,7 @@ $\sigma_{i+k}(A)\le\sigma_i(C)$ for every $i\ge1$ with $i+k\le n$.
 \end{lemma}
 
 \begin{proof}
+\emph{Step 1: a common unit vector.}
 Let $e_j$ be right singular vectors of $A$ and $g_j$ right singular
 vectors of $C$. Consider the subspaces of $\K^n$
 \[
@@ -284,7 +285,10 @@ vectors of $C$. Consider the subspaces of $\K^n$
 of dimensions $i+k$, $n-i+1$ and at least $n-k$. Applying twice
 $\dim(X\cap Y)\ge\dim X+\dim Y-n$ (\cref{dimension:thm:sum}),
 $\dim(S\cap R\cap K)\ge(i+k)+(n-i+1)+(n-k)-2n=1$. Take a unit vector $x$
-in this intersection. As $x\in S$, $\norm{Ax}^2=\sum_{j\le i+k}\sigma_j(A)^2
+in this intersection.
+
+\emph{Step 2: comparing $\norm{Ax}$ and $\norm{Cx}$.} As $x\in S$,
+$\norm{Ax}^2=\sum_{j\le i+k}\sigma_j(A)^2
 \abs{\inner x{e_j}}^2\ge\sigma_{i+k}(A)^2$. As $x\in K$, $Ax=Cx$. As $x\in
 R$, $\norm{Cx}^2=\sum_{j\ge i}\sigma_j(C)^2\abs{\inner x{g_j}}^2\le
 \sigma_i(C)^2$. So $\sigma_{i+k}(A)\le\norm{Ax}=\norm{Cx}\le\sigma_i(C)$.

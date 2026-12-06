@@ -452,8 +452,74 @@ This is the matrix version of $z=e^{i\theta}\abs z$ for complex numbers:
 $\sqrt{T^*T}$ plays the role of $\abs z$ (it stretches along orthogonal
 axes by non-negative factors), and $S$ the role of $e^{i\theta}$ (it moves
 without distorting). Diagonalising $\sqrt{T^*T}$ in this decomposition
-leads to the singular value decomposition of \cref{ch:svd}.
+leads to the singular value decomposition of \cref{ch:svd}
+(\cref{normal:fig:polar}).
 \end{intuition}
+
+\input{figures/polar-data}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % panel 1: the unit circle, with the eigenvectors f1, f2 of R
+  \begin{scope}
+    \draw[->,gray] (-1.9,0) -- (1.9,0);
+    \draw[->,gray] (0,-1.9) -- (0,1.9);
+    \draw[thick,blue!70!black] (0,0) circle (1);
+    \draw[->,very thick,red!70!black] (0,0) -- (\polarfAx,\polarfAy)
+      node[above right,inner sep=1pt] {$f_1$};
+    \draw[->,very thick,green!50!black] (0,0) -- (\polarfBx,\polarfBy)
+      node[above left,inner sep=1pt] {$f_2$};
+    \fill (\polarvx,\polarvy) circle (1.6pt)
+      node[above left,inner sep=2pt] {$v$};
+    \node at (0,-2.2) {unit circle};
+  \end{scope}
+  \draw[->,thick] (2.0,0.4) -- node[above] {$R=\sqrt{T^*T}$} (3.1,0.4);
+  % panel 2: R(circle), an ellipse with axes sigma_1 f_1, sigma_2 f_2
+  \begin{scope}[xshift=5.1cm]
+    \draw[->,gray] (-1.9,0) -- (1.9,0);
+    \draw[->,gray] (0,-1.9) -- (0,1.9);
+    \draw[thick,blue!70!black,rotate=\polarangF] (0,0)
+      ellipse ({\polarsigA} and {\polarsigB});
+    \draw[->,very thick,red!70!black] (0,0) --
+      (\polarsigA*\polarfAx,\polarsigA*\polarfAy)
+      node[above right,inner sep=1pt] {$\sigma_1f_1$};
+    \draw[->,very thick,green!50!black] (0,0) --
+      (\polarsigB*\polarfBx,\polarsigB*\polarfBy)
+      node[left,inner sep=2pt] {$\sigma_2f_2$};
+    \fill (\polarRvx,\polarRvy) circle (1.6pt)
+      node[above left,inner sep=1pt] {$Rv$};
+    \node at (0,-2.2) {$R(\text{circle})$};
+  \end{scope}
+  \draw[->,thick] (7.1,0.4) -- node[above] {$S$} (8.2,0.4);
+  % panel 3: T(circle) = S(R(circle)), axes sigma_k S f_k
+  \begin{scope}[xshift=10.2cm]
+    \draw[->,gray] (-1.9,0) -- (1.9,0);
+    \draw[->,gray] (0,-1.9) -- (0,1.9);
+    \draw[thick,blue!70!black,rotate=\polarangU] (0,0)
+      ellipse ({\polarsigA} and {\polarsigB});
+    \draw[->,very thick,red!70!black] (0,0) --
+      (\polarsigA*\polaruAx,\polarsigA*\polaruAy)
+      node[right,inner sep=2pt] {$\sigma_1Sf_1$};
+    \draw[->,very thick,green!50!black] (0,0) --
+      (\polarsigB*\polaruBx,\polarsigB*\polaruBy)
+      node[above left,inner sep=1pt] {$\sigma_2Sf_2$};
+    \fill (\polarTvx,\polarTvy) circle (1.6pt)
+      node[above,inner sep=3pt] {$Tv=SRv$};
+    \node at (0,-2.2) {$T(\text{circle})$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The polar decomposition of the shear
+$T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ on $\R^2$, $T=SR$ with
+$R=\sqrt{T^*T}$ and $S$ unitary. The orthonormal eigenvectors $f_1$, $f_2$
+of $R$ (left) are stretched by its eigenvalues
+$\sigma_1=\frac{1+\sqrt5}2$, $\sigma_2=\frac{\sqrt5-1}2$, so $R$ maps the
+unit circle onto an ellipse with these semi-axes (middle). The unitary $S$
+(here the rotation by $\polarrot^\circ$) moves this ellipse without
+distorting it onto the image of the circle under $T$ (right). The marked
+point $v=(0,1)$ goes to $Rv$, then to $SRv=Tv=(1,1)$. (Data computed by
+\texttt{tools/polar\_data.py}.)}
+\label{normal:fig:polar}
+\end{figure}
 
 \begin{mlthread}
 Positive semidefinite matrices are everywhere in machine learning:

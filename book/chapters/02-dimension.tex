@@ -190,7 +190,9 @@ spans $V$. Hence $u_k$ is a linear combination of $L$, and the list
   L'=(u_1,\dots,u_{k-1},u_k,w_k,\dots,w_n)
 \]
 is linearly dependent: it has the relation ``$u_k$ minus its expression in
-terms of $L$'', in which $u_k$ has coefficient $1$. Apply the linear
+terms of $L$'', in which $u_k$ has coefficient $1$.
+
+\emph{Step 2a: the vector to remove is a $w$.} Apply the linear
 dependence lemma (\cref{dimension:lem:dependence}) to $L'$, in this
 order. It gives a vector of $L'$ that lies in the span of the vectors
 before it, and whose removal does not change the span. That vector is not
@@ -198,7 +200,10 @@ one of $u_1,\dots,u_k$: such a vector $u_j$ in the span of
 $u_1,\dots,u_{j-1}$ would give a linear relation among $u_1,\dots,u_j$
 with coefficient $-1$ on $u_j$, contradicting the independence of the
 $u$'s. So it is one of $w_k,\dots,w_n$. In particular this part of $L'$ is
-not empty, that is $k\le n$. Renumber $w_k,\dots,w_n$ so that the removed
+not empty, that is $k\le n$.
+
+\emph{Step 2b: the shortened list still spans.} Renumber $w_k,\dots,w_n$
+so that the removed
 vector is $w_k$. The remaining list $u_1,\dots,u_k,w_{k+1},\dots,w_n$ has
 the same span as $L'$, which contains the span of $L$, which is $V$. This
 is $(S_k)$.
@@ -217,14 +222,21 @@ Every subspace of a finite-dimensional space is finite-dimensional.
 
 \begin{proof}
 Let $V$ be spanned by a list of length $n$, and let $U$ be a subspace. If
-$U=\{0\}$, the empty list spans $U$. Otherwise we choose vectors of $U$
+$U=\{0\}$, the empty list spans $U$.
+
+\emph{Step 1: the construction.} Otherwise we choose vectors of $U$
 one at a time. Pick $u_1\ne0$ in $U$. Having chosen an independent list
 $u_1,\dots,u_k$ in $U$: if it spans $U$, stop; if not, pick
-$u_{k+1}\in U\setminus\spn(u_1,\dots,u_k)$. The new list is still
-independent: in a relation $a_1u_1+\dots+a_{k+1}u_{k+1}=0$, the
+$u_{k+1}\in U\setminus\spn(u_1,\dots,u_k)$.
+
+\emph{Step 2: the new list is independent.} In a relation
+$a_1u_1+\dots+a_{k+1}u_{k+1}=0$, the
 coefficient $a_{k+1}$ must be $0$ (otherwise $u_{k+1}$ would be in the
 span of the others), and then all the $a_j$ are $0$ by independence of
-$u_1,\dots,u_k$. By the replacement lemma every independent list in $V$
+$u_1,\dots,u_k$.
+
+\emph{Step 3: the construction stops.} By the replacement lemma every
+independent list in $V$
 has length at most $n$, so the process stops after at most $n$ choices,
 with a finite list that spans $U$.
 \end{proof}

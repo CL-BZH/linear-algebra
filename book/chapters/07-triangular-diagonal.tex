@@ -79,6 +79,28 @@ proof) is the product of the diagonal; its roots are the eigenvalues
 (\cref{eigen:thm:characteristic}).
 \end{proof}
 
+\begin{lemma}[Divisors of a split polynomial]
+\label{triangular:lem:split-divisor}
+A monic divisor $q$ of $p=(t-\lambda_1)\cdots(t-\lambda_n)$, with
+$\lambda_1,\dots,\lambda_n\in\F$, is the product of some of the factors
+$t-\lambda_k$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$; for $n=0$, $p=1$ and $q=1$. Let $n\ge1$, write
+$p=qs$ and $p'=(t-\lambda_2)\cdots(t-\lambda_n)$. Evaluating at
+$\lambda_1$ gives $q(\lambda_1)s(\lambda_1)=0$.
+\begin{itemize}
+  \item If $q(\lambda_1)=0$, then $q=(t-\lambda_1)q'$ with $q'$ monic
+        (\cref{eigen:cor:roots}). Cancelling $t-\lambda_1$ in
+        $(t-\lambda_1)q's=(t-\lambda_1)p'$ ($\F[t]$ has no zero divisors)
+        gives $q's=p'$, so $q'$ is a product of factors of $p'$ by the
+        induction hypothesis, and $q=(t-\lambda_1)q'$ is one of $p$.
+  \item If $s(\lambda_1)=0$, then $s=(t-\lambda_1)s'$, and in the same way
+        $qs'=p'$: $q$ is a product of factors of $p'$, hence of $p$.
+\end{itemize}
+\end{proof}
+
 \begin{theorem}[Triangularisation]
 \label{triangular:thm:triangularisation}
 $T$ has an upper-triangular matrix in some basis of $V$ if and only if
@@ -87,23 +109,26 @@ In particular, if $\F=\C$, every operator has an upper-triangular matrix.
 \end{theorem}
 
 \begin{proof}
-\emph{Only if.} By \cref{triangular:lem:diagonal}, $\prod_k(t-\lambda_k)$
-annihilates $T$, so $m_T$ divides it
-(\cref{eigen:prop:minimal-unique}). A monic divisor $q$ of a product
-$p=(t-\lambda_1)\cdots(t-\lambda_n)$ is a product of some of its factors,
-by induction on $n$: write $p=qs$; evaluating at $\lambda_1$ gives
-$q(\lambda_1)s(\lambda_1)=0$, and cancelling $t-\lambda_1$ from $q$ or
-from $s$ (\cref{eigen:cor:roots}) shows that $q$, or $q/(t-\lambda_1)$,
-divides $(t-\lambda_2)\cdots(t-\lambda_n)$.
+\emph{Only if.} By \cref{triangular:lem:diagonal},
+$p=\prod_k(t-\lambda_k)$ annihilates $T$, so $m_T$ divides it
+(\cref{eigen:prop:minimal-unique}), and $m_T$ is a product of some of the
+factors of $p$ by \cref{triangular:lem:split-divisor}.
 
 \emph{If}, by induction on the number $m$ of factors in
 $m_T=(t-\lambda_1)\cdots(t-\lambda_m)$. If $m=1$, $T=\lambda_1\id$, whose
-matrix in every basis is diagonal. Let $m\ge2$ and $U=\Img(T-\lambda_m
-\id)$, an invariant subspace. Its elements are $u=(T-\lambda_m\id)v$, so
+matrix in every basis is diagonal. Let $m\ge2$.
+
+\emph{If, step 1: a smaller invariant subspace.} Let
+$U=\Img(T-\lambda_m\id)$, an invariant subspace. Its elements are
+$u=(T-\lambda_m\id)v$, so
 $(T-\lambda_1\id)\cdots(T-\lambda_{m-1}\id)u=m_T(T)v=0$: the minimal
-polynomial of $T|_U$ divides $(t-\lambda_1)\cdots(t-\lambda_{m-1})$ and
-has fewer factors. By the induction hypothesis, $U$ has a basis
-$u_1,\dots,u_k$ in which $T|_U$ is upper triangular. Extend it to a basis
+polynomial of $T|_U$ divides $(t-\lambda_1)\cdots(t-\lambda_{m-1})$, so by
+\cref{triangular:lem:split-divisor} it is a product of at most $m-1$
+such factors.
+By the induction hypothesis, $U$ has a basis $u_1,\dots,u_k$ in which
+$T|_U$ is upper triangular.
+
+\emph{If, step 2: extending the basis.} Extend it to a basis
 $u_1,\dots,u_k,v_1,\dots,v_l$ of $V$. For each $j$,
 \[
   Tv_j=(T-\lambda_m\id)v_j+\lambda_mv_j\in U+\spn(v_j)\subseteq
@@ -439,7 +464,8 @@ diagonal, and diagonal matrices commute.
 \cref{triangular:thm:diagonalisable}. Each $\Eig(\lambda,T)$ is invariant
 under $S$ (\cref{triangular:lem:commute}). The restriction of $S$ to it is
 annihilated by $m_S$, which has distinct linear factors, so its minimal
-polynomial (a divisor of $m_S$) has distinct linear factors too, and the
+polynomial (a divisor of $m_S$) has distinct linear factors too
+(\cref{triangular:lem:split-divisor}), and the
 restriction is diagonalisable. A basis of eigenvectors of $S$ in each
 $\Eig(\lambda,T)$ consists of eigenvectors of $T$ as well; concatenating
 them gives a common basis of $V$.
@@ -457,15 +483,21 @@ common basis in which both matrices are upper triangular.
 $S$, so $S|_{\Eig(\lambda,T)}$ has an eigenvector $v$; it is an
 eigenvector of $T$ too.
 
-\emph{Common triangular form}, by induction on $n$; $n=1$ is clear. Let
+\emph{Common triangular form}, by induction on $n$; $n=1$ is clear.
+
+\emph{Step 1: the quotient.} Let
 $v_1$ be a common eigenvector, $W=\spn(v_1)$, and consider the quotient
 space $V/W$, of dimension $n-1$. As $W$ is invariant under $S$ and $T$,
 the operators $\tilde S(v+W)=Sv+W$ and $\tilde T(v+W)=Tv+W$ are well
 defined (\cref{duality:thm:universal} applied to $V\to V/W$, $v\mapsto
-Tv+W$, which vanishes on $W$), and they commute. By the induction
-hypothesis there are $v_2,\dots,v_n\in V$ such that
+Tv+W$, which vanishes on $W$), and they commute.
+
+\emph{Step 2: induction.} By the induction hypothesis there are
+$v_2,\dots,v_n\in V$ such that
 $v_2+W,\dots,v_n+W$ is a basis of $V/W$ in which both are upper
-triangular: $\tilde Tv_k+W\in\spn(v_2+W,\dots,v_k+W)$. The list
+triangular: $\tilde Tv_k+W\in\spn(v_2+W,\dots,v_k+W)$.
+
+\emph{Step 3: lifting the basis.} The list
 $v_1,\dots,v_n$ spans $V$ (if $v+W=\sum_{k\ge2}a_k(v_k+W)$, then
 $v-\sum_{k\ge2}a_kv_k\in W=\spn(v_1)$), so it is a basis. Finally
 $Tv_k\in\spn(v_2,\dots,v_k)+W=\spn(v_1,\dots,v_k)$, and likewise for

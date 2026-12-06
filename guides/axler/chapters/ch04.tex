@@ -1,0 +1,198 @@
+% Reading guide to Axler, Chapter 4: Polynomials
+\chapter{Polynomials}
+\label{ax4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.40\linewidth}@{}}
+\toprule
+Topic & Axler & The book \\
+\midrule
+complex conjugate and absolute value & 4.3--4.5 &
+  \emph{Real Analysis}, Chapter~1 \\
+zeros and linear factors; at most $m$ zeros & 4.6--4.8 &
+  Corollary~\bookref{eigen:cor:roots},
+  Lemma~\bookref{dimension:lem:roots} \\
+division algorithm & 4.9 & Theorem~\bookref{eigen:thm:division} \\
+fundamental theorem of algebra; factorisation over $\C$ & 4.12--4.14 &
+  Theorem~\bookref{eigen:thm:fta},
+  Corollary~\bookref{eigen:cor:factor-C} \\
+factorisation over $\R$ & 4.15--4.16 &
+  Corollary~\bookref{eigen:cor:factor-R} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Axler does differently}
+% =====================================================================
+
+\paragraph{Division by linear algebra.} Axler proves the division
+algorithm (4.9) by showing that $(q,r)\mapsto sq+r$ is an injective linear
+map between spaces of the same dimension. The book uses the classical
+induction on the degree (Theorem~\bookref{eigen:thm:division}). Both are
+short; Axler's illustrates rank--nullity, the book's works over any field
+without dimension counts.
+
+\paragraph{A proof of the fundamental theorem.} Axler proves it (4.12)
+from the existence of a minimum of $\abs p$ on a closed disc. The book
+quotes the theorem and refers to \emph{Complex Analysis} (Liouville).
+
+\paragraph{Polynomials as functions.} Axler keeps polynomials as functions
+on $\F=\R$ or $\C$; the book uses coefficient lists, which matters only
+over finite fields.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise 4.11]
+The polynomial in Exercise~4.11 is $q(z)=p(z)\,\conj{p(\conj z)}$: the
+second factor conjugates the coefficients of $p$, not the value $p(z)$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{axexercise}{4.1}{Complex conjugation}
+For $w,z\in\C$: $z+\conj z=2\Re z$, $z-\conj z=2(\Im z)i$,
+$z\conj z=\abs z^2$, $\conj{w+z}=\conj w+\conj z$, $\conj{wz}=\conj w\,
+\conj z$, $\conj{\conj z}=z$, $\abs{\Re z},\abs{\Im z}\le\abs z$,
+$\abs{\conj z}=\abs z$, $\abs{wz}=\abs w\abs z$.
+\end{axexercise}
+\solutionhead
+Write $z=a+bi$, $w=c+di$. Then $z+\conj z=2a$, $z-\conj z=2bi$,
+$z\conj z=a^2+b^2$. Conjugation changes the sign of the imaginary part,
+so it respects sums, and
+$\conj{wz}=(ca-db)-(cb+da)i=(c-di)(a-bi)$. Clearly $\conj{\conj z}=z$.
+$\abs a=\sqrt{a^2}\le\sqrt{a^2+b^2}$, and likewise for $b$;
+$\abs{\conj z}^2=a^2+(-b)^2$. Finally
+$\abs{wz}^2=wz\,\conj{wz}=w\conj w\,z\conj z=\abs w^2\abs z^2$.
+
+\begin{axexercise}{4.2}{Reverse triangle inequality}
+$\bigl|\abs w-\abs z\bigr|\le\abs{w-z}$.
+\end{axexercise}
+\solutionhead
+$\abs w=\abs{(w-z)+z}\le\abs{w-z}+\abs z$, so $\abs w-\abs z\le\abs{w-z}$;
+exchanging $w$ and $z$ gives $\abs z-\abs w\le\abs{w-z}$.
+
+\begin{axexercise}{4.3}{}
+For $\varphi\in V'$ on a complex space and $\sigma=\Re\varphi$,
+$\varphi(v)=\sigma(v)-i\sigma(iv)$.
+\end{axexercise}
+\solutionhead
+$\varphi(v)=\Re\varphi(v)+i\Im\varphi(v)$, and $\Re(i\zeta)=-\Im\zeta$ for
+$\zeta\in\C$, so $\Im\varphi(v)=-\Re(i\varphi(v))=-\Re\varphi(iv)=
+-\sigma(iv)$.
+
+\begin{axexercise}{4.4--4.5}{}
+Are $\{0\}\cup\{\deg p=m\}$ and $\{0\}\cup\{\deg p\text{ even}\}$
+subspaces of $\Poly(\F)$?
+\end{axexercise}
+\solutionhead
+No. $x^m+1$ and $-x^m$ have degree $m$, but their sum $1$ has degree $0\ne
+m$ (for $m\ge1$). $x^2+x$ and $-x^2$ have even degree, but their sum $x$
+has odd degree.
+
+\begin{axexercise}{4.6}{}
+For $m\le n$ and $\lambda_1,\dots,\lambda_m$, some $p$ of degree $n$ has
+exactly the zeros $\lambda_1,\dots,\lambda_m$.
+\end{axexercise}
+\solutionhead
+$p=(x-\lambda_1)^{n-m+1}(x-\lambda_2)\cdots(x-\lambda_m)$ has degree $n$,
+vanishes at each $\lambda_k$, and at no other point, since a product of
+non-zero numbers is non-zero.
+
+\begin{axexercise}{4.7}{Interpolation}
+Given distinct $z_1,\dots,z_{m+1}$ and any $w_k$, a unique $p\in\Poly_m(\F)$
+has $p(z_k)=w_k$.
+\end{axexercise}
+\solutionhead
+The book's Exercise~\bookref{linear-maps:exr:interpolation}: the map
+$p\mapsto(p(z_1),\dots,p(z_{m+1}))$ is injective (a polynomial of degree
+at most $m$ with $m+1$ zeros is $0$) between spaces of dimension $m+1$, so
+it is bijective.
+
+\begin{axexercise}{4.8}{Simple zeros}
+$p\in\Poly(\C)$ of degree $m$ has $m$ distinct zeros iff $p$ and $p'$ have
+no common zero.
+\end{axexercise}
+\solutionhead
+Let $\lambda$ be a zero of $p$ of multiplicity $a\ge1$: $p=(x-\lambda)^aq$
+with $q(\lambda)\ne0$. Then $p'=(x-\lambda)^{a-1}\bigl(aq+(x-\lambda)q'\bigr)$,
+and the second factor is $aq(\lambda)\ne0$ at $\lambda$; so $p'(\lambda)=0$
+iff $a\ge2$. By the factorisation over $\C$ (4.13), $p$ has $m$ distinct
+zeros iff all multiplicities are $1$, iff no zero of $p$ is a zero of
+$p'$.
+
+\begin{axexercise}{4.9}{}
+A real polynomial of odd degree has a real zero.
+\end{axexercise}
+\solutionhead
+By 4.16 (the book's Corollary~\bookref{eigen:cor:factor-R}) it is a
+constant times a product of real factors of degree $1$ and $2$. If there
+were no factor of degree $1$, the degree would be even. A factor $x-\lambda$
+gives the zero $\lambda$.
+
+\begin{axexercise}{4.10}{Difference quotients}
+$(Tp)(x)=\frac{p(x)-p(3)}{x-3}$ for $x\ne3$, $(Tp)(3)=p'(3)$, defines a
+linear map on $\Poly(\R)$.
+\end{axexercise}
+\solutionhead
+By 4.6 (the book's Corollary~\bookref{eigen:cor:roots}), $p-p(3)=(x-3)q$
+for a polynomial $q$; so $Tp=q$ for $x\ne3$. Differentiating
+$p=p(3)+(x-3)q$ gives $p'=q+(x-3)q'$, so $p'(3)=q(3)$: $Tp=q$ everywhere,
+a polynomial. Linearity: for $x\ne3$ the quotient is linear in $p$, and
+$p\mapsto p'(3)$ is linear.
+
+\begin{axexercise}{4.11}{}
+$q(z)=p(z)\,\conj{p(\conj z)}$ has real coefficients.
+\end{axexercise}
+\solutionhead
+If $p=\sum a_kz^k$, then $\conj{p(\conj z)}=\sum\conj{a_k}z^k$. The
+coefficient of $z^j$ in $q$ is $c_j=\sum_{k+l=j}a_k\conj{a_l}$, and
+$\conj{c_j}=\sum_{k+l=j}\conj{a_k}a_l=c_j$ (exchange $k$ and $l$). So
+$c_j\in\R$.
+
+\begin{axexercise}{4.12}{}
+If $p\in\Poly_m(\C)$ is real at $m+1$ distinct real points, its
+coefficients are real.
+\end{axexercise}
+\solutionhead
+Let $\tilde p$ have the conjugate coefficients. For real $x$,
+$\tilde p(x)=\conj{p(x)}=p(x)$ at the given points. So $p-\tilde p\in
+\Poly_m(\C)$ has $m+1$ zeros and is $0$: each coefficient equals its
+conjugate.
+
+\begin{axexercise}{4.13}{}
+For $p\ne0$ and $U=p\,\Poly(\F)$, $\dim\Poly(\F)/U=\deg p$; find a basis.
+\end{axexercise}
+\solutionhead
+Let $m=\deg p$. By division, every $f$ is $pq+r$ with $\deg r<m$, so
+$\Poly(\F)=U+\Poly_{m-1}(\F)$; and a non-zero multiple of $p$ has degree
+at least $m$, so $U\cap\Poly_{m-1}(\F)=\{0\}$. By 3E.14, the classes of
+$1,x,\dots,x^{m-1}$ form a basis of $\Poly(\F)/U$, which has dimension
+$m$.
+
+\begin{axexercise}{4.14}{A Bézout identity}
+If $p,q\in\Poly(\C)$ are non-constant with no common zero, of degrees $m$,
+$n$, there are $r\in\Poly_{n-1}(\C)$ and $s\in\Poly_{m-1}(\C)$ with
+$rp+sq=1$.
+\end{axexercise}
+\solutionhead
+(a) $T(r,s)=rp+sq$ maps $\Poly_{n-1}(\C)\times\Poly_{m-1}(\C)$ into
+$\Poly_{m+n-1}(\C)$. Suppose $rp+sq=0$. Each zero $\lambda$ of $p$, of
+multiplicity $a$, satisfies $q(\lambda)\ne0$; from $sq=-rp$,
+$(x-\lambda)^a$ divides $sq$, and peeling off one factor $x-\lambda$ at a
+time (each time the remaining power still divides $s$ times $q$, and
+$q(\lambda)\ne0$ forces the next factor into $s$) shows that
+$(x-\lambda)^a$ divides $s$. Hence $p$, the product of these powers up to a
+constant, divides $s$. As $\deg s\le m-1<m$, $s=0$, and then $rp=0$ gives
+$r=0$. So $T$ is injective. (b) Domain and target both have dimension
+$m+n$, so $T$ is surjective. (c) Take $(r,s)$ with $T(r,s)=1$. Compare the book's
+Lemma~\bookref{jordan:lem:bezout}, proved there by a minimal-degree
+argument.

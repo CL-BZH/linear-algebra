@@ -842,3 +842,103 @@ without orthogonality.
 Both $W_i$ lie in $S^\perp$ and have dimension $\dim V-\dim S=
 \dim S^\perp$, so both equal $S^\perp$. Without orthogonality: in $\R^2$,
 $S$ the $x$-axis, $W_1$ the $y$-axis and $W_2=\spn(1,1)$.
+
+\subsection*{Section 1.C}
+
+Johnston's QR decomposition of $A\in\mathcal M_{m,n}$ is $A=UT$ with
+$U\in\mathcal M_m$ unitary and $T\in\mathcal M_{m,n}$ upper triangular
+with non-negative diagonal; the book's Theorem~\bookref{inner:thm:qr} is
+the reduced form for independent columns.
+
+\solvedbyjohnston{462}{1.C.1(a, c, e), 1.C.2(a, c), 1.C.3(a, c), 1.C.5,
+1.C.7}
+
+\begin{joexercise}{1.C.1}{the other parts}
+QR decompositions of (b) $\begin{psmallmatrix}15&-17&-1\\8&-6&4
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}0&0&-1\\4&-1&-2\\-3&-3&-1
+\end{psmallmatrix}$; (f) $\begin{psmallmatrix}-11&4&-2&-1\\10&-5&-3&0\\
+-2&-2&-4&-2\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+Gram--Schmidt on the columns, completing $U$ to a unitary matrix if
+needed (all checked by computer, $UT=A$ and $U^*U=I$):
+\begin{align*}
+  \text{(b)}\quad&U=\tfrac1{17}\begin{psmallmatrix}15&-8\\8&15
+  \end{psmallmatrix},\quad
+  T=\begin{psmallmatrix}17&-303/17&1\\0&46/17&4\end{psmallmatrix};\\
+  \text{(d)}\quad&U=\tfrac15\begin{psmallmatrix}0&0&-5\\4&-3&0\\-3&-4&0
+  \end{psmallmatrix},\quad
+  T=\begin{psmallmatrix}5&1&-1\\0&3&2\\0&0&1\end{psmallmatrix};\\
+  \text{(f)}\quad&U=\tfrac1{15}\begin{psmallmatrix}-11&-2&-10\\
+  10&-5&-10\\-2&-14&5\end{psmallmatrix},\quad
+  T=\begin{psmallmatrix}15&-6&0&1\\0&3&5&2\\0&0&2&0\end{psmallmatrix}.
+\end{align*}
+
+\begin{joexercise}{1.C.2}{the other parts}
+Solve $Ax=b$ from $A=UT$: (b) $b=(3,-1)$,
+$U=\frac15\begin{psmallmatrix}3&-4\\4&3\end{psmallmatrix}$,
+$T=\begin{psmallmatrix}2&3&1\\0&1&-1\end{psmallmatrix}$; (d) $b=(1,1,-2)$,
+$U=\frac1{35}\begin{psmallmatrix}-15&30&10\\18&-1&30\\26&18&-15
+\end{psmallmatrix}$, $T=\begin{psmallmatrix}2&1&0&1\\0&1&3&-2\\0&0&2&2
+\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$Ax=b$ iff $Tx=U^*b$, solved by back substitution.
+(b) $U^*b=(1,-3)$; with $x_3=t$ free, $x=(5-2t,t-3,t)$.
+(d) $U$ is orthogonal and $U^*b=(\frac15,-\frac15,2)$; with $x_4=t$ free,
+$x=(\frac9{10}-3t,5t-\frac{16}5,1-t,t)$.
+
+\begin{joexercise}{1.C.3}{the other parts}
+True or false? (b) $\det A=t_{11}\cdots t_{nn}$. (d) For $A$ invertible,
+the first $j$ columns of $A$ and of $U$ span the same space.
+\end{joexercise}
+\solutionhead
+(b) False: $A=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}=A\cdot I$
+has $\det A=-1$; only $\abs{\det A}=\prod t_{jj}$ holds. (d) True: $T$ is
+invertible upper triangular, so $a_j=\sum_{i\le j}t_{ij}u_i$ with
+$t_{jj}\ne0$, and the spans agree by induction on $j$.
+
+\begin{joexercise}{1.C.4}{}
+For $A$ upper triangular: invertible iff the diagonal entries are
+non-zero; then $A^{-1}$ is upper triangular with the reciprocal diagonal
+entries.
+\end{joexercise}
+\solutionhead
+(a) $\det A=\prod a_{jj}$. (b) $A$ maps each $\spn(e_1,\dots,e_k)$ into
+itself and is injective, so onto it; hence so does $A^{-1}$, which is
+therefore upper triangular. (c) The diagonal of a product of upper
+triangular matrices is the product of the diagonals, and
+$AA^{-1}=I$ (the guide to Axler, 5C.2--5C.3).
+
+\begin{joexercise}{1.C.6}{}
+For $A=UT$ with $U=\frac15\begin{psmallmatrix}3&4\\4&-3\end{psmallmatrix}$
+and $T=\begin{psmallmatrix}0&0\\0&1\end{psmallmatrix}$, find another QR
+decomposition.
+\end{joexercise}
+\solutionhead
+$A=\frac15\begin{psmallmatrix}0&4\\0&-3\end{psmallmatrix}$. Its first
+column is $0$, so $t_{11}=0$ and $u_1$ is free. Take $u_1=\frac15(4,-3)$
+(the second column), $t_{12}=1$, $t_{22}=0$ and $u_2=\frac15(3,4)$:
+$A=\frac15\begin{psmallmatrix}4&3\\-3&4\end{psmallmatrix}
+\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$.
+
+\begin{joexercise}{1.C.8}{}
+Variants: $A=US$, $A=TU$, $A=SU$ with $U$ unitary, $T$ upper and $S$
+lower triangular.
+\end{joexercise}
+\solutionhead
+Let $J_k$ be the $k\times k$ matrix reversing the order of coordinates
+($J_k^2=I$). Reversing the rows and the columns of an upper-triangular
+square matrix makes it lower triangular.
+
+(c) Take the QR decomposition $A^*=UT$; then $A=T^*U^*$, with $T^*$ lower
+triangular.
+
+(a) Take the QR decomposition $J_mAJ_n=UT$; then
+$A=(J_mUJ_m)(J_mTJ_n)$, with $J_mUJ_m$ unitary. For $m\ge n$, $J_mTJ_n$
+is lower triangular (its entry $(i,j)$ is $t_{m+1-i,n+1-j}$, zero when
+$j>i-(m-n)$). For $m<n$ a lower-triangular $S$ has zero columns beyond
+the $m$-th, so $A=US$ forces the same for $A$: the statement needs
+$m\ge n$, or the triangular shape aligned at the bottom-right.
+
+(b) Apply (a) to $A^*$ and take adjoints: $A^*=US$ gives $A=S^*U^*$.

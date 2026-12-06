@@ -785,3 +785,87 @@ For which $a$ is $x^2+y^2+z^2-a(xy+xz+yz)$ positive definite?
 \solutionhead
 The matrix is $(1+\frac a2)I-\frac a2J$, with eigenvalues $1-a$ (on
 $(1,1,1)$) and $1+\frac a2$ (twice). Positive definite iff $-2<a<1$.
+
+\subsection*{Section 2.B}
+
+For $Q=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$ with $A$ invertible,
+the Schur complement of $A$ is $S=D-CA^{-1}B$, and
+\[
+  Q=\begin{pmatrix}I&O\\CA^{-1}&I\end{pmatrix}
+  \begin{pmatrix}A&O\\O&S\end{pmatrix}
+  \begin{pmatrix}I&A^{-1}B\\O&I\end{pmatrix},
+\]
+so $\det Q=\det A\det S$, and, when $C=B^*$, $Q$ is congruent to
+$\diag(A,S)$: for $A$ positive definite, $Q$ is positive (semi)definite
+iff $S$ is.
+
+\solvedbyjohnston{474}{2.B.2(a), 2.B.3(a, c), 2.B.4, 2.B.7, 2.B.8,
+2.B.11, 2.B.12}
+
+\begin{joexercise}{2.B.1}{}
+Solve with $2\times2$ computations only:
+$2w+x+y+z=-3$, $w-x+2y-z=3$, $-w+x+2y+z=1$, $3w+y+2z=2$.
+\end{joexercise}
+\solutionhead
+With $x_1=(w,x)$, $x_2=(y,z)$, the blocks are
+$A=\begin{psmallmatrix}2&1\\1&-1\end{psmallmatrix}$,
+$B=\begin{psmallmatrix}1&1\\2&-1\end{psmallmatrix}$,
+$C=\begin{psmallmatrix}-1&1\\3&0\end{psmallmatrix}$,
+$D=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$, $b_1=(-3,3)$,
+$b_2=(1,2)$. Eliminating $x_1=A^{-1}(b_1-Bx_2)$ gives
+$Sx_2=b_2-CA^{-1}b_1$, that is,
+$\begin{psmallmatrix}4&0\\-2&2\end{psmallmatrix}x_2=(4,2)$, so
+$x_2=(1,2)$, and then $x_1=(-1,-4)$:
+$(w,x,y,z)=(-1,-4,1,2)$.
+
+\begin{joexercise}{2.B.2}{part (b)}
+Schur complement of the top-left $2\times2$ block of
+$\begin{psmallmatrix}3&2&0&-1\\2&2&1&0\\0&1&2&0\\-1&0&0&3
+\end{psmallmatrix}$, determinant, definiteness.
+\end{joexercise}
+\solutionhead
+$A=\begin{psmallmatrix}3&2\\2&2\end{psmallmatrix}$ is positive definite
+($\det A=2$) and $S=\begin{psmallmatrix}1/2&-1\\-1&2\end{psmallmatrix}$
+has eigenvalues $\frac52$, $0$. So $\det Q=2\cdot0=0$, and $Q$ is positive
+semidefinite but not definite.
+
+\begin{joexercise}{2.B.3}{part (b)}
+Are the Schur complements of the top-left blocks of a positive definite
+matrix positive definite?
+\end{joexercise}
+\solutionhead
+True: $A$ is positive definite (a principal block), and $Q$ is congruent
+to $\diag(A,S)$, so $S$ is.
+
+\begin{joexercise}{2.B.5}{}
+$\begin{psmallmatrix}cI_m&X\\X^*&cI_n\end{psmallmatrix}$ is positive
+semidefinite iff $\norm X\le c$.
+\end{joexercise}
+\solutionhead
+For $c>0$, the Schur complement is $cI-X^*X/c$, positive semidefinite iff
+$X^*X\le c^2I$, that is, $\sigma_1^2\le c^2$. For $c=0$ the matrix is
+positive semidefinite iff $X=O$ (2.3.22: $\Img X\subseteq\Img O$). For
+$c<0$ both conditions fail.
+
+\begin{joexercise}{2.B.6}{}
+$Q=\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ and
+$R=\begin{psmallmatrix}1&3\\3&6\end{psmallmatrix}$: same top-left block and
+Schur complement, different eigenvalues.
+\end{joexercise}
+\solutionhead
+Both top-left blocks are $1$, and $1-4=6-9=-3$. The eigenvalues are $3$,
+$-1$ for $Q$ and $\frac{7\pm\sqrt{61}}2$ for $R$.
+
+\begin{joexercise}{2.B.9--2.B.10}{}
+$\det(I_m+AB)=\det(I_n+BA)$; so one is invertible iff the other is, and
+then $(I_n+BA)^{-1}=I_n-B(I_m+AB)^{-1}A$.
+\end{joexercise}
+\solutionhead
+Factor $Q=\begin{psmallmatrix}I_m&-A\\B&I_n\end{psmallmatrix}$ in two ways:
+\[
+  Q=\begin{pmatrix}I&O\\B&I\end{pmatrix}\begin{pmatrix}I&-A\\O&I+BA
+  \end{pmatrix}=\begin{pmatrix}I&-A\\O&I\end{pmatrix}
+  \begin{pmatrix}I+AB&O\\B&I\end{pmatrix},
+\]
+so $\det Q$ is both $\det(I+BA)$ and $\det(I+AB)$. For the inverse,
+$(I+BA)\bigl(I-B(I+AB)^{-1}A\bigr)=I+BA-B(I+AB)(I+AB)^{-1}A=I$.

@@ -216,8 +216,8 @@ The law of cosines in the triangle $0,u,v$ gives
 \[
   \norm{u-v}^2=\norm u^2+\norm v^2-2\norm u\norm v\cos\theta,
 \]
-while expanding gives $\norm{u-v}^2=\norm u^2+\norm v^2-2\inner uv$. For 6A.16: $\arccos$ is
-defined on $[-1,1]$, and Cauchy--Schwarz is exactly
+while expanding gives $\norm{u-v}^2=\norm u^2+\norm v^2-2\inner uv$.
+For 6A.16: $\arccos$ is defined on $[-1,1]$, and Cauchy--Schwarz is exactly
 $\abs{\inner xy}/(\norm x\norm y)\le1$.
 
 \begin{axexercise}{6A.17}{}
@@ -415,3 +415,263 @@ $\norm x\ne1$, and by continuity everywhere.
 
 \emph{Step 3.} So $T$ is surjective. Choose $r\in V$ with $Tr=-\Delta q$
 and put $p=q+(1-\norm x^2)r$: then $\Delta p=0$, and $p=q$ on the sphere.
+
+\subsection*{Section 6B}
+
+\begin{axexercise}{6B.1}{}
+If $\norm{\sum a_ke_k}^2=\sum\abs{a_k}^2$ for all scalars, then
+$e_1,\dots,e_m$ is orthonormal.
+\end{axexercise}
+\solutionhead
+Taking a single $a_j=1$ gives $\norm{e_j}=1$. For $j\ne k$ and $t\in\F$,
+$\norm{e_j+te_k}^2=1+\abs t^2+2\Re\bigl(\conj t\inner{e_j}{e_k}\bigr)$
+must equal $1+\abs t^2$. With $t=1$ the real part of $\inner{e_j}{e_k}$
+vanishes; with $t=i$ (over $\C$) the imaginary part does.
+
+\begin{axexercise}{6B.2}{}
+The orthonormal bases of $\R^2$ are $(\cos\theta,\sin\theta),
+(-\sin\theta,\cos\theta)$ and $(\cos\theta,\sin\theta),
+(\sin\theta,-\cos\theta)$.
+\end{axexercise}
+\solutionhead
+Both lists consist of unit vectors with inner product $0$. Conversely, a
+unit vector $e_1$ is $(\cos\theta,\sin\theta)$ for some $\theta$, and
+$e_2$ is a unit vector of the line $e_1^\perp=\spn(-\sin\theta,
+\cos\theta)$: one of $\pm(-\sin\theta,\cos\theta)$.
+
+\begin{axexercise}{6B.3}{}
+For $e_1,\dots,e_m$ orthonormal, $\norm v^2=\sum\abs{\inner v{e_k}}^2$ iff
+$v\in\spn(e_1,\dots,e_m)$.
+\end{axexercise}
+\solutionhead
+Let $U$ be the span. By Theorem~\bookref{inner:thm:complement},
+$v=u+w$ with $u=\sum\inner v{e_k}e_k\in U$ and $w\in U^\perp$, so
+$\norm v^2=\sum\abs{\inner v{e_k}}^2+\norm w^2$. Equality holds iff
+$w=0$, iff $v\in U$.
+
+\begin{axexercise}{6B.4--6B.5}{}
+The functions $\frac1{\sqrt{2\pi}}$, $\frac{\cos kx}{\sqrt\pi}$,
+$\frac{\sin kx}{\sqrt\pi}$ ($1\le k\le n$) are orthonormal in
+$C[-\pi,\pi]$; hence
+$\frac{a_0^2}2+\sum_{k\ge1}(a_k^2+b_k^2)\le\int_{-\pi}^\pi f^2$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} For an integer $m$, $\int_{-\pi}^\pi\cos mx\dd x$ is
+$2\pi$ if $m=0$ and $0$ otherwise, and $\int_{-\pi}^\pi\sin mx\dd x=0$.
+
+\emph{Step 2.} The product formulas turn $\cos jx\cos kx$ and
+$\sin jx\sin kx$ into $\frac12(\cos(j-k)x\pm\cos(j+k)x)$, whose integrals
+are $\pi\delta_{jk}$ for $j,k\ge1$; $\sin jx\cos kx$ becomes a sum of
+sines, with integral $0$. With $j=0$ or $k=0$ Step~1 applies directly.
+This gives the orthonormality.
+
+\emph{Step 3.} The inner products of $f$ with the list are $a_0/\sqrt2$,
+$a_k$ and $b_k$. Projecting onto the span $U$ of the list,
+$\norm{P_Uf}\le\norm f$ (Proposition~\bookref{inner:prop:projection}):
+\[
+  \frac{a_0^2}2+\sum_{k=1}^n(a_k^2+b_k^2)\le\int_{-\pi}^\pi f^2.
+\]
+Let $n\to\infty$.
+
+\begin{axexercise}{6B.6}{}
+For an orthonormal basis $e_1,\dots,e_n$: (a) if
+$\norm{e_k-v_k}<1/\sqrt n$ for all $k$, the $v_k$ form a basis; (b) the
+bound $1/\sqrt n$ cannot be replaced by $\le$.
+\end{axexercise}
+\solutionhead
+(a) Suppose $\sum a_kv_k=0$ with the $a_k$ not all $0$. Then
+$\sum a_ke_k=\sum a_k(e_k-v_k)$, and
+\[
+  \Bigl(\sum_k\abs{a_k}^2\Bigr)^{1/2}\le\sum_k\abs{a_k}\norm{e_k-v_k}
+  <\frac1{\sqrt n}\sum_k\abs{a_k}\le\Bigl(\sum_k\abs{a_k}^2\Bigr)^{1/2},
+\]
+the last step by Cauchy--Schwarz. So the $n$ vectors are independent.
+
+(b) $v_k=e_k-\frac1n(e_1+\dots+e_n)$: $\norm{e_k-v_k}=\frac1n\sqrt n=
+\frac1{\sqrt n}$ and $\sum_kv_k=0$.
+
+\begin{axexercise}{6B.7}{}
+$T$ is upper triangular in $(1,0,0),(1,1,1),(1,1,2)$; find an orthonormal
+basis in which it is upper triangular.
+\end{axexercise}
+\solutionhead
+Gram--Schmidt keeps the spans $\spn(v_1,\dots,v_k)$, so the resulting
+basis works (Proposition~\bookref{triangular:prop:flag}). It gives
+$e_1=(1,0,0)$, then $v_2-e_1=(0,1,1)$ and $e_2=\frac1{\sqrt2}(0,1,1)$,
+then $v_3-e_1-\frac3{\sqrt2}e_2=(0,-\frac12,\frac12)$ and
+$e_3=\frac1{\sqrt2}(0,-1,1)$.
+
+\begin{axexercise}{6B.8}{}
+On $\Poly_2(\R)$ with $\inner pq=\int_0^1pq$: Gram--Schmidt on
+$1,x,x^2$, and the matrix of $D$ in the result.
+\end{axexercise}
+\solutionhead
+(a) $e_1=1$. $x-\frac12$ has squared norm $\frac1{12}$, so
+$e_2=\sqrt3(2x-1)$. Then $\inner{x^2}{e_1}=\frac13$ and
+$\inner{x^2}{e_2}e_2=x-\frac12$, so $f_3=x^2-x+\frac16$, of squared norm
+$\frac1{180}$, and $e_3=\sqrt5(6x^2-6x+1)$.
+
+(b) $De_1=0$, $De_2=2\sqrt3e_1$, and $De_3=6\sqrt5(2x-1)=2\sqrt{15}\,e_2$.
+The matrix
+$\begin{psmallmatrix}0&2\sqrt3&0\\0&0&2\sqrt{15}\\0&0&0\end{psmallmatrix}$
+is upper triangular. (Computed and checked symbolically.)
+
+\begin{axexercise}{6B.9--6B.10, 6B.14}{}
+Gram--Schmidt gives $\inner{v_k}{e_k}>0$, and it is the only orthonormal
+list with $\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ and
+$\inner{v_k}{e_k}>0$. Over $\R$, exactly $2^m$ orthonormal lists have
+these spans.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} With $f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j$ and
+$e_k=f_k/\norm{f_k}$, $\inner{v_k}{e_k}=\inner{f_k}{e_k}=\norm{f_k}>0$,
+since $e_k\perp e_j$ for $j<k$.
+
+\emph{Step 2.} Let $e'_1,\dots,e'_m$ be orthonormal with the same spans.
+$e'_k$ lies in $\spn(e_1,\dots,e_k)$ and is orthogonal to
+$\spn(e'_1,\dots,e'_{k-1})=\spn(e_1,\dots,e_{k-1})$, so $e'_k=c_ke_k$ with
+$\abs{c_k}=1$.
+
+\emph{Step 3.} If $\inner{v_k}{e'_k}=\conj{c_k}\inner{v_k}{e_k}>0$, then
+$c_k=1$. Over $\R$, the $c_k=\pm1$ are arbitrary and each choice works:
+$2^m$ lists.
+
+\begin{axexercise}{6B.11--6B.12}{}
+Find $q\in\Poly_2(\R)$ with $p(\frac12)=\int_0^1pq$, and $q$ with
+$\int_0^1p(x)\cos(\pi x)\dd x=\int_0^1pq$, for all $p\in\Poly_2(\R)$.
+\end{axexercise}
+\solutionhead
+By Theorem~\bookref{inner:thm:riesz}, $q=\sum_k\varphi(e_k)e_k$ with the
+basis of 6B.8.
+
+For $\varphi(p)=p(\frac12)$: $\varphi(e_1)=1$, $\varphi(e_2)=0$,
+$\varphi(e_3)=-\frac{\sqrt5}2$, so $q=1-\frac52(6x^2-6x+1)=
+-15x^2+15x-\frac32$.
+
+For the cosine: $\int_0^1\cos\pi x\dd x=0$, and
+$\int_0^1x\cos\pi x\dd x=-\frac2{\pi^2}$ (by parts), so
+$\varphi(e_2)=-\frac{4\sqrt3}{\pi^2}$. Under $x\mapsto1-x$, $e_3$ is
+unchanged and $\cos\pi x$ changes sign, so $\varphi(e_3)=0$. Hence
+$q=-\frac{12}{\pi^2}(2x-1)=\frac{12-24x}{\pi^2}$. (Both checked by
+computing $\int_0^1pq$ for $p=1,x,x^2$.)
+
+\begin{axexercise}{6B.13}{}
+$v_1,\dots,v_m$ is dependent iff the Gram--Schmidt formula produces some
+$f_k=0$.
+\end{axexercise}
+\solutionhead
+Run the formula while the $f_j$ are non-zero. Up to step $k-1$ it gives
+an orthonormal basis of $U_{k-1}=\spn(v_1,\dots,v_{k-1})$ and
+$f_k=v_k-P_{U_{k-1}}v_k$. So $f_k=0$ iff $v_k\in U_{k-1}$. The list is
+dependent iff some $v_k$ lies in the span of the previous ones, and the
+first such $k$ is the first with $f_k=0$.
+
+\begin{axexercise}{6B.15}{}
+Two inner products with the same orthogonal pairs are proportional.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} Fix $u\ne0$. For $v\in V$,
+$w=v-\frac{\inner vu_2}{\inner uu_2}u$ is $2$-orthogonal, hence
+$1$-orthogonal, to $u$. So $\inner vu_1=c(u)\inner vu_2$ with
+$c(u)=\norm u_1^2/\norm u_2^2>0$.
+
+\emph{Step 2.} For $u,u'\ne0$, apply Step~1 both ways and conjugate:
+$(c(u)-c(u'))\inner u{u'}_2=0$. So $c(u)=c(u')$ if $\inner u{u'}_2\ne0$.
+If $\inner u{u'}_2=0$ (so $u+u'\ne0$), compare both
+with $u+u'$: $\inner u{u+u'}_2=\norm u_2^2\ne0$ and
+$\inner{u'}{u+u'}_2=\norm{u'}_2^2\ne0$. So $c$ is constant.
+
+\begin{axexercise}{6B.16}{}
+Two inner-product norms on a finite-dimensional space satisfy
+$\norm v_1\le c\norm v_2$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be orthonormal for $\inner\cdot\cdot_2$ and
+$v=\sum a_ke_k$. By the triangle inequality and Cauchy--Schwarz,
+\[
+  \norm v_1\le\sum_k\abs{a_k}\norm{e_k}_1\le\Bigl(\sum_k\abs{a_k}^2
+  \Bigr)^{1/2}\Bigl(\sum_k\norm{e_k}_1^2\Bigr)^{1/2}=c\norm v_2.
+\]
+
+\begin{axexercise}{6B.17}{}
+Over $\C$, if $1$ is the only eigenvalue of $T$ and $\norm{Tv}\le\norm v$,
+then $T=\id$.
+\end{axexercise}
+\solutionhead
+By Schur (Theorem~\bookref{inner:thm:schur}), $T$ has an upper-triangular
+matrix $A$ in an orthonormal basis, with diagonal entries the eigenvalue
+$1$. Then
+$\norm{Te_k}^2=\sum_j\abs{A_{jk}}^2=1+\sum_{j<k}\abs{A_{jk}}^2\le1$,
+so $A=I$.
+
+\begin{axexercise}{6B.18--6B.19}{}
+For $u_1,\dots,u_m$ independent there is $v$ with $\inner{u_k}v=1$ for all
+$k$. For a basis $v_1,\dots,v_n$ there is a basis $u_1,\dots,u_n$ with
+$\inner{v_j}{u_k}=\delta_{jk}$.
+\end{axexercise}
+\solutionhead
+Let $U=\spn(u_1,\dots,u_m)$ and $\varphi\in\dual U$ with $\varphi(u_k)=1$
+(Theorem~\bookref{linear-maps:thm:basis-values}). Riesz in $U$ gives
+$v\in U$ with $\varphi(u)=\inner uv$. For 6B.19, represent the dual basis
+$\varphi_k$ (Theorem~\bookref{duality:thm:dual-basis}) as
+$\varphi_k=\inner\cdot{u_k}$. If $\sum c_ku_k=0$, then
+$0=\inner{v_j}{\sum c_ku_k}=\conj{c_j}$, so the $u_k$ form a basis.
+
+\begin{axexercise}{6B.20}{}
+Over $\C$, a commuting family has a common upper-triangular orthonormal
+basis.
+\end{axexercise}
+\solutionhead
+Take a common upper-triangular basis (5E.9) and apply Gram--Schmidt: the
+spans $\spn(v_1,\dots,v_k)$ are unchanged, and they are what makes a
+matrix upper triangular (Proposition~\bookref{triangular:prop:flag}).
+
+\begin{axexercise}{6B.21}{}
+Over $\C$, if every eigenvalue satisfies $\abs\lambda<1$, then for each
+$\epsilon>0$ some $m$ has $\norm{T^mv}\le\epsilon\norm v$ for all $v$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} By Schur, in an orthonormal basis $T$ has an
+upper-triangular matrix $A$, and $\norm{Tv}$ is the standard norm of
+$Ac$, $c$ the coordinates of $v$. Let $\rho=\max\abs{A_{kk}}<1$.
+
+\emph{Step 2: shrink the upper part.} For $0<\delta\le1$ let
+$S=\diag(1,\delta,\dots,\delta^{n-1})$. Then
+$(S^{-1}AS)_{jk}=\delta^{k-j}A_{jk}$, so $S^{-1}AS=D+E$ with $D$ the
+diagonal of $A$ and $\norm E_F\le\delta\norm A_F$ (Frobenius norm). Choose
+$\delta$ with $\delta\norm A_F\le\frac{1-\rho}2$.
+
+\emph{Step 3: a contraction.} With $B=S^{-1}AS$ and $r=\frac{1+\rho}2<1$,
+$\norm{Bx}\le\norm{Dx}+\norm{Ex}\le\rho\norm x+\norm E_F\norm x\le
+r\norm x$ (the middle bound as in 6A.19). So $\norm{B^mx}\le r^m\norm x$.
+
+\emph{Step 4.} $A^m=SB^mS^{-1}$, $\norm{Sx}\le\norm x$ and
+$\norm{S^{-1}x}\le\delta^{1-n}\norm x$. So $\norm{T^mv}\le\delta^{1-n}r^m
+\norm v$; choose $m$ with $\delta^{1-n}r^m\le\epsilon$.
+
+\begin{axexercise}{6B.22}{}
+On $C[-1,1]$ with $\inner fg=\int_{-1}^1fg$, $f\mapsto f(0)$ is not
+$\inner\cdot g$ for any $g$.
+\end{axexercise}
+\solutionhead
+Suppose it were. With $f=x^2g$, $f(0)=0$, so $\int_{-1}^1x^2g^2=0$. The
+integrand is continuous and non-negative, so $xg(x)=0$, $g=0$ off $0$,
+and $g=0$ by continuity. But then $f=1$ gives $1=\inner1g=0$.
+
+\begin{axexercise}{6B.23}{}
+$d(u,v)=\norm{u-v}$ is a metric; it is complete if $\dim V<\infty$; and
+finite-dimensional subspaces are closed.
+\end{axexercise}
+\solutionhead
+(a) $d(u,v)=0$ iff $u=v$, $d$ is symmetric, and the triangle inequality
+for $d$ is Theorem~\bookref{inner:thm:triangle} applied to
+$(u-w)+(w-v)$.
+
+(b) With an orthonormal basis, $v\mapsto(\inner v{e_k})_k$ preserves
+norms (Parseval), so it is an isometry onto $\F^n$ with the Euclidean
+metric. A Cauchy sequence there is Cauchy in each coordinate, as
+$\abs{x_k}\le\norm x$, so it converges coordinatewise, hence in norm.
+
+(c) A finite-dimensional subspace $U$ is complete by (b), applied to $U$.
+If $u_j\in U$ and $u_j\to v$, then $(u_j)$ is Cauchy, so it converges in
+$U$; limits are unique, so $v\in U$.

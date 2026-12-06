@@ -49,7 +49,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 3 | linear-maps | 03-linear-maps | drafted |
 | 4 | duality | 04-quotients-duality | drafted |
 | 5 | determinants | 05-determinants | drafted |
-| 6 | eigen | 06-eigenvalues | planned |
+| 6 | eigen | 06-eigenvalues | drafted |
 | 7 | triangular | 07-triangular-diagonal | planned |
 | 8 | jordan | 08-jordan | planned |
 | 9 | inner | 09-inner-products | planned |

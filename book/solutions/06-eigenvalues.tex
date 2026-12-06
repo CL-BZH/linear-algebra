@@ -1,4 +1,121 @@
-% Solutions to the exercises of Chapter 06
+% Solutions to the exercises of Chapter 6: Eigenvalues and the Minimal
+% Polynomial
 \solchapter{ch:eigen}{Eigenvalues and the Minimal Polynomial}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{eigen:exr:two}
+By Theorem~\ref*{book-eigen:thm:characteristic}(i) for $n=2$,
+$\chi_A=t^2-(4+1)t+(4\cdot1-(-2)\cdot1)=t^2-5t+6=(t-2)(t-3)$. The
+eigenvalues are $2$ and $3$.
+
+$\lambda=2$: $A-2I=\begin{psmallmatrix}2&-2\\1&-1\end{psmallmatrix}$, whose
+kernel is spanned by $(1,1)$. Check: $A(1,1)=(4-2,1+1)=(2,2)$.
+
+$\lambda=3$: $A-3I=\begin{psmallmatrix}1&-2\\1&-2\end{psmallmatrix}$, whose
+kernel is spanned by $(2,1)$. Check: $A(2,1)=(8-2,2+1)=(6,3)$.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:rotation}
+$\chi=t^2-2\cos\theta\,t+(\cos^2\theta+\sin^2\theta)=t^2-2\cos\theta\,t+1$.
+Its discriminant is $4\cos^2\theta-4=-4\sin^2\theta<0$ for
+$0<\theta<\pi$, so it has no real root and $R_\theta$ has no real
+eigenvalue (Theorem~\ref*{book-eigen:thm:characteristic}(iii)). Over $\C$
+the roots are $\cos\theta\pm i\sin\theta=e^{\pm i\theta}$. For
+$\lambda=e^{i\theta}$,
+$R_\theta-\lambda I=\sin\theta\begin{psmallmatrix}-i&-1\\1&-i
+\end{psmallmatrix}$, whose kernel is spanned by $(1,-i)$; check:
+$R_\theta(1,-i)=(\cos\theta+i\sin\theta,\ \sin\theta-i\cos\theta)
+=e^{i\theta}(1,-i)$. For $\lambda=e^{-i\theta}$, by conjugation, the
+eigenvector is $(1,i)$.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:division}
+$(t^2+t+1)(t^2-t)=t^4-t^3+t^3-t^2+t^2-t=t^4-t$, so
+\[
+  t^4+1=(t^2+t+1)(t^2-t)+(t+1),\qquad\deg(t+1)=1<2.
+\]
+For the factorisation, $t^4+1=(t^2+1)^2-2t^2=(t^2+\sqrt2\,t+1)(t^2-\sqrt2
+\,t+1)$, and both factors have discriminant $2-4<0$, as in
+Corollary~\ref*{book-eigen:cor:factor-R}.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:minimal}
+(a) $P^2-P=0$, so $m_P$ divides $t^2-t=t(t-1)$. It is not $t$ (as
+$P\ne0$) nor $t-1$ (as $P\ne\id$), nor $1$; so $m_P=t^2-t$.
+
+(b) $D^{m+1}=0$ on $\Poly_m(\R)$, since each derivative lowers the degree
+by one. So $m_D$ divides $t^{m+1}$, hence is $t^k$ for some $k\le m+1$
+(a monic divisor of $t^{m+1}$ has only the root $0$, so it is a power of
+$t$, by Corollary~\ref*{book-eigen:cor:roots}). But
+$D^mt^m=m!\ne0$, so $k=m+1$: $m_D=t^{m+1}$.
+
+(c) $c\,\id-c\,\id=0$, so $m=t-c$ (no monic polynomial of degree $0$
+annihilates an operator on a non-zero space).
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:inverse}
+$0$ is not an eigenvalue of the invertible $T$, so $m_T(0)\ne0$
+(Theorem~\ref*{book-eigen:thm:minimal-roots}). Write
+$m_T=t\,q(t)+m_T(0)$, with $q$ the quotient by $t$. Then
+$0=m_T(T)=Tq(T)+m_T(0)\id$, so $T\bigl(-q(T)/m_T(0)\bigr)=\id$, and
+$T^{-1}=p(T)$ with $p=-q/m_T(0)$.
+
+If $Tv=\lambda v$ with $v\ne0$, then $\lambda\ne0$ and
+$T^{-1}v=\lambda^{-1}v$. Conversely, applying this to $T^{-1}$, whose
+inverse is $T$, every eigenvalue of $T^{-1}$ is the inverse of an
+eigenvalue of $T$.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:shifts}
+\emph{Backward shift.} $Lx=\lambda x$ means $x_{k+1}=\lambda x_k$ for all
+$k$, so $x=x_1(1,\lambda,\lambda^2,\dots)$. Every $\lambda\in\F$ is an
+eigenvalue, with eigenspace spanned by $(1,\lambda,\lambda^2,\dots)$ (for
+$\lambda=0$, by $e_1$).
+
+\emph{Forward shift.} If $Rx=\lambda x$, then the first entry gives
+$0=\lambda x_1$ and the others $x_k=\lambda x_{k+1}$. If $\lambda=0$, all
+$x_k=0$. If $\lambda\ne0$, then $x_1=0$, and inductively
+$x_{k+1}=x_k/\lambda=0$. So $R$ has no eigenvalue. This does not
+contradict Corollary~\ref*{book-eigen:cor:exists}: $\F^\infty$ is
+infinite-dimensional.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:st-ts}
+\emph{Non-zero eigenvalues.} Let $STv=\lambda v$ with $v\ne0$,
+$\lambda\ne0$. Then $Tv\ne0$ (otherwise $\lambda v=S0=0$), and
+$TS(Tv)=T(STv)=\lambda Tv$: $\lambda$ is an eigenvalue of $TS$. By
+symmetry, the converse holds.
+
+\emph{The eigenvalue $0$.} $0$ is an eigenvalue of $ST$ iff $ST$ is not
+invertible, iff $\det S\det T=0$
+(Theorem~\ref*{book-determinants:thm:properties}), and the same condition
+characterises $TS$.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:companion}
+Expand $\det(tI-C)$ along the first row:
+\[
+  \det\begin{pmatrix}t&0&a_0\\-1&t&a_1\\0&-1&t+a_2\end{pmatrix}
+  =t\det\begin{pmatrix}t&a_1\\-1&t+a_2\end{pmatrix}
+  +a_0\det\begin{pmatrix}-1&t\\0&-1\end{pmatrix}
+  =t\bigl(t(t+a_2)+a_1\bigr)+a_0,
+\]
+which is $t^3+a_2t^2+a_1t+a_0$. (The expansion along a row is valid over
+$\F[t]$: its proof uses only Leibniz's formula and Step~2 of
+Lemma~\ref*{book-eigen:lem:det-poly}.) For the minimal polynomial: $Ce_1=e_2$
+and $C^2e_1=e_3$, so for $p=c_0+c_1t+c_2t^2\ne0$,
+$p(C)e_1=c_0e_1+c_1e_2+c_2e_3\ne0$. No non-zero polynomial of degree at
+most $2$ annihilates $C$, so $\deg m_C\ge3$. Moreover $\chi_C(C)=0$:
+$C^3e_1=Ce_3=(-a_0,-a_1,-a_2)$, so
+$\chi_C(C)e_1=C^3e_1+a_2e_3+a_1e_2+a_0e_1=0$, and then
+$\chi_C(C)e_2=\chi_C(C)Ce_1=C\chi_C(C)e_1=0$ and likewise for $e_3=C^2e_1$.
+So $m_C$ divides $\chi_C$, and both are monic of degree $3$:
+$m_C=\chi_C$.
+
+% ---------------------------------------------------------------------
+\solution{eigen:exr:triangular}
+If $A$ is upper triangular, so is $tI-A$, with diagonal entries
+$t-A_{jj}$. Its determinant is the product of the diagonal (the proof of
+Corollary~\ref*{book-determinants:cor:consequences}(iii) only uses
+Leibniz's formula), so $\chi_A=\prod_j(t-A_{jj})$, whose roots are the
+$A_{jj}$.

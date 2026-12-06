@@ -1,11 +1,653 @@
+% Chapter 6: Eigenvalues and the Minimal Polynomial
 \chapter{Eigenvalues and the Minimal Polynomial}
 \label{ch:eigen}
 \chaptersubtitle{Invariant subspaces and polynomials of an operator}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item polynomials over a field; division with remainder; roots; the fundamental theorem of algebra (stated with a reference)
-    \item invariant subspaces, eigenvalues and eigenvectors; polynomials applied to operators
-    \item the minimal polynomial; its roots are the eigenvalues; the characteristic polynomial
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+To understand an operator $T$ on $V$, one looks for directions that $T$
+does not turn: vectors $v\ne0$ with $Tv=\lambda v$. These eigenvectors, and
+more generally the subspaces that $T$ maps into themselves, break $T$
+into simpler pieces. The tool that finds them is algebraic: polynomials
+can be evaluated at $T$, and the monic polynomial of least degree that
+kills $T$, the \emph{minimal polynomial}, has the eigenvalues of $T$ as
+its roots. Over $\C$ every polynomial has a root, so every operator on a
+non-zero complex space has an eigenvalue. The characteristic polynomial,
+built from the determinant, has the same roots.
+
+You will learn:
+\begin{itemize}
+  \item polynomials over a field: division with remainder, roots, and
+        factorisation over $\C$ and $\R$;
+  \item invariant subspaces, eigenvalues and eigenvectors;
+  \item polynomials applied to an operator;
+  \item the minimal polynomial, whose roots are the eigenvalues;
+  \item the characteristic polynomial.
+\end{itemize}
+\prerequisites{\cref{ch:dimension,ch:linear-maps}; for the
+characteristic polynomial, \cref{ch:determinants}.}
+\end{chapterintro}
+
+Throughout, $V$ is a finite-dimensional vector space over $\F$, of
+dimension $n$, and $T\in\Lin(V)$.
+
+% =====================================================================
+\section{Polynomials}
+\label{eigen:sec:polynomials}
+% =====================================================================
+
+In \cref{vector-spaces:ex:polynomials} polynomials were functions. Over a
+finite field this loses information ($t^2$ and $t$ are the same function
+on $\F_2$), and we want to evaluate polynomials at operators, not only at
+scalars. So we now take a polynomial to be its list of coefficients.
+
+\begin{definition}[Polynomial]
+\label{eigen:def:polynomial}
+A \emph{polynomial} over $\F$ is a sequence $p=(a_0,a_1,a_2,\dots)$ of
+elements of $\F$ with only finitely many non-zero terms, written
+$p=\sum_ka_kt^k$. The set of polynomials is $\F[t]$. Sums and scalar
+multiples are taken coefficientwise, and the product of
+$p=\sum a_it^i$ and $q=\sum b_jt^j$ is
+\[
+  pq=\sum_kc_kt^k,\qquad c_k=\sum_{i+j=k}a_ib_j.
+\]
+The \emph{degree} $\deg p$ of $p\ne0$ is the largest $k$ with $a_k\ne0$,
+and $a_k$ is the \emph{leading coefficient}; $p$ is \emph{monic} if it is
+$1$. By convention $\deg0=-\infty$.
+\end{definition}
+
+$\F[t]$ is the vector space of finitely supported sequences, with basis
+$1,t,t^2,\dots$. The product is commutative ($c_k$ is symmetric in $p$ and
+$q$), distributes over sums (each $c_k$ is bilinear in the coefficients),
+and is associative: the coefficient of $t^k$ in $(pq)r$ and in $p(qr)$ is
+$\sum_{i+j+l=k}a_ib_jc_l$ in both cases. If $p,q\ne0$ have degrees $d$,
+$e$ and leading coefficients $a_d$, $b_e$, then the coefficient of
+$t^{d+e}$ in $pq$ is $a_db_e\ne0$ and all higher ones vanish; so
+\[
+  \deg(pq)=\deg p+\deg q,
+\]
+which also holds when $p$ or $q$ is $0$ with the convention
+$-\infty+e=-\infty$. In particular $pq=0$ only if $p=0$ or $q=0$.
+
+\begin{definition}[Evaluation]
+\label{eigen:def:evaluation}
+For $p=\sum_ka_kt^k$, $\lambda\in\F$ and $T\in\Lin(V)$, put
+$p(\lambda)=\sum_ka_k\lambda^k\in\F$ and
+$p(T)=\sum_ka_kT^k\in\Lin(V)$, where $T^0=\id$ and $T^{k+1}=T\,T^k$. For a
+matrix $A$, $p(A)=\sum_ka_kA^k$ with $A^0=I$.
+\end{definition}
+
+\begin{proposition}[Evaluation respects the operations]
+\label{eigen:prop:evaluation}
+For $p,q\in\F[t]$, $c\in\F$ and $T\in\Lin(V)$:
+$(p+q)(T)=p(T)+q(T)$, $(cp)(T)=c\,p(T)$ and $(pq)(T)=p(T)q(T)$. In
+particular $p(T)q(T)=q(T)p(T)$. The same holds for evaluation at a scalar
+or at a square matrix, and $p(A)$ is the matrix of $p(T)$ when $A$ is the
+matrix of $T$.
+\end{proposition}
+
+\begin{proof}
+The first two identities are immediate. For the product, $T^iT^j=T^{i+j}$
+(associativity of composition, by induction on $i$), and composition is
+bilinear (\cref{linear-maps:prop:operations}), so
+\[
+  p(T)q(T)=\sum_{i,j}a_ib_jT^iT^j=\sum_k\Bigl(\sum_{i+j=k}a_ib_j\Bigr)T^k
+  =(pq)(T).
+\]
+Since $pq=qp$, $p(T)q(T)=q(T)p(T)$. The same computation works for
+scalars and matrices. The matrix of $T^k$ is $A^k$ by
+\cref{linear-maps:thm:composite}, and the map $T\mapsto\mat T$ is linear.
+\end{proof}
+
+When $\F$ is infinite, a polynomial is determined by its values
+(\cref{dimension:lem:roots}), so $\F[t]$ can be identified with the space
+$\Poly(\F)$ of polynomial functions of \cref{ch:vector-spaces}.
+
+\begin{theorem}[Division with remainder]
+\label{eigen:thm:division}
+Let $p,s\in\F[t]$ with $s\ne0$. There are unique $q,r\in\F[t]$ with
+\[
+  p=sq+r,\qquad \deg r<\deg s.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Existence}, by strong induction on $\deg p$. If $\deg p<\deg s$
+(including $p=0$), take $q=0$, $r=p$. Otherwise let $d=\deg p\ge e=\deg
+s$, with leading coefficients $a$, $b$. The polynomial
+$p_1=p-\frac ab\,t^{d-e}s$ has the coefficient of $t^d$ cancelled, so
+$\deg p_1<d$. By the induction hypothesis $p_1=sq_1+r$ with $\deg r<e$,
+and then $p=s\bigl(q_1+\frac abt^{d-e}\bigr)+r$.
+
+\emph{Uniqueness.} If $sq+r=sq'+r'$ with both remainders of degree less
+than $\deg s$, then $s(q-q')=r'-r$. The right side has degree less than
+$\deg s$; the left side has degree $\deg s+\deg(q-q')$, which is at least
+$\deg s$ unless $q=q'$. So $q=q'$, and then $r=r'$.
+\end{proof}
+
+We say that $s$ \emph{divides} $p$, written $s\mid p$, if $p=sq$ for some
+$q\in\F[t]$.
+
+\begin{corollary}[Roots and linear factors]
+\label{eigen:cor:roots}
+Let $p\in\F[t]$ and $\lambda\in\F$. Then $p(\lambda)=0$ if and only if
+$(t-\lambda)\mid p$. A non-zero polynomial of degree $d$ has at most $d$
+roots in $\F$.
+\end{corollary}
+
+\begin{proof}
+Divide by $s=t-\lambda$: $p=(t-\lambda)q+r$ with $\deg r<1$, so $r$ is a
+constant, and evaluating at $\lambda$ (\cref{eigen:prop:evaluation})
+gives $r=p(\lambda)$. So $p(\lambda)=0$ iff $r=0$ iff $(t-\lambda)\mid p$.
+For the count, by induction on $d$: if $p$ has a root $\lambda$, then
+$p=(t-\lambda)q$ with $\deg q=d-1$; any other root $\mu\ne\lambda$
+satisfies $(\mu-\lambda)q(\mu)=0$, so $q(\mu)=0$, and $q$ has at most
+$d-1$ roots.
+\end{proof}
+
+\begin{theorem}[Fundamental theorem of algebra]
+\label{eigen:thm:fta}
+Every polynomial of degree at least $1$ in $\C[t]$ has a root in $\C$.
+\end{theorem}
+
+This is a theorem of analysis: it uses the completeness of $\R$. A proof by
+Liouville's theorem is in \emph{Complex Analysis} (Chapter~6), and a proof
+using only the minimum of a continuous function on a disc in Axler,
+Chapter~4. We quote it.
+
+\begin{corollary}[Factorisation over $\C$]
+\label{eigen:cor:factor-C}
+Every $p\in\C[t]$ of degree $d\ge1$ is $p=c(t-\lambda_1)\cdots
+(t-\lambda_d)$, with $c\ne0$ its leading coefficient and
+$\lambda_1,\dots,\lambda_d\in\C$ its roots. The list of roots is unique up
+to order.
+\end{corollary}
+
+\begin{proof}
+\emph{Existence}, by induction on $d$: $p$ has a root $\lambda_1$
+(\cref{eigen:thm:fta}), so $p=(t-\lambda_1)q$ with $\deg q=d-1$
+(\cref{eigen:cor:roots}); if $d=1$, $q=c$, and otherwise factor $q$.
+
+\emph{Uniqueness}, by induction on $d$: if
+$c(t-\lambda_1)\cdots(t-\lambda_d)=c(t-\mu_1)\cdots(t-\mu_d)$, evaluate at
+$\lambda_1$: the left side is $0$, so some $\mu_j=\lambda_1$; renumber so
+that $j=1$. Cancelling the factor $t-\lambda_1$ (possible because
+$\F[t]$ has no zero divisors: $(t-\lambda_1)(u-v)=0$ implies $u=v$) gives
+two factorisations of degree $d-1$.
+\end{proof}
+
+\begin{corollary}[Factorisation over $\R$]
+\label{eigen:cor:factor-R}
+Every $p\in\R[t]$ of degree at least $1$ is a constant times a product of
+monic factors of degree $1$ and monic factors $t^2+bt+c$ of degree $2$
+with $b^2<4c$.
+\end{corollary}
+
+\begin{proof}
+By induction on $\deg p$. View $p$ in $\C[t]$; it has a root $\lambda$.
+If $\lambda\in\R$, then $p=(t-\lambda)q$ with $q\in\R[t]$ (the division
+algorithm stays in $\R[t]$). If not, $p(\conj\lambda)=\conj{p(\lambda)}=0$
+because the coefficients are real, so $\conj\lambda\ne\lambda$ is another
+root, and $p$ is divisible in $\C[t]$ by
+\[
+  (t-\lambda)(t-\conj\lambda)=t^2-2\Re\lambda\,t+\abs\lambda^2,
+\]
+a real polynomial with $b^2-4c=4(\Re\lambda)^2-4\abs\lambda^2=
+-4(\Im\lambda)^2<0$. The quotient of the division in $\R[t]$ is also the
+quotient in $\C[t]$, by uniqueness, and the remainder is $0$; so
+$p=(t^2+bt+c)q$ with $q\in\R[t]$. Apply the induction hypothesis to $q$.
+\end{proof}
+
+% =====================================================================
+\section{Invariant subspaces and eigenvectors}
+\label{eigen:sec:eigen}
+% =====================================================================
+
+\begin{definition}[Invariant subspace]
+\label{eigen:def:invariant}
+A subspace $U$ of $V$ is \emph{invariant} under $T$ if $T(U)\subseteq U$.
+Then the \emph{restriction} $T|_U\in\Lin(U)$ is defined by
+$T|_Uu=Tu$.
+\end{definition}
+
+$\{0\}$, $V$, $\Ker T$ and $\Img T$ are invariant. If $V=U\oplus W$ with
+$U$ and $W$ invariant, then in a basis of $V$ made of a basis of $U$
+followed by one of $W$, the matrix of $T$ is block diagonal
+$\begin{psmallmatrix}A&0\\0&B\end{psmallmatrix}$, with $A$ and $B$ the
+matrices of $T|_U$ and $T|_W$: the operator splits into two smaller ones.
+The simplest invariant subspaces are lines.
+
+\begin{definition}[Eigenvalue, eigenvector]
+\label{eigen:def:eigenvalue}
+$\lambda\in\F$ is an \emph{eigenvalue} of $T$ if $Tv=\lambda v$ for some
+$v\ne0$; such a $v$ is an \emph{eigenvector} for $\lambda$. The
+\emph{eigenspace} is $\Eig(\lambda,T)=\Ker(T-\lambda\id)$. The set of
+eigenvalues is the \emph{spectrum} of $T$.
+\end{definition}
+
+A line $\spn(v)$, $v\ne0$, is invariant iff $Tv\in\spn(v)$, iff $v$ is an
+eigenvector. By rank--nullity (\cref{linear-maps:thm:operator-invertible}),
+\[
+  \lambda\text{ is an eigenvalue}\iff T-\lambda\id\text{ is not
+  injective}\iff\text{not surjective}\iff\text{not invertible}.
+\]
+
+\begin{example}[Eigenvalues in the plane]
+\label{eigen:ex:plane}
+\leavevmode
+\begin{enumerate}
+  \item Let $T(x)=Ax$ with $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$
+        on $\R^2$ (\cref{linear-maps:ex:change}). Then $T(1,1)=3(1,1)$ and
+        $T(1,-1)=(1,-1)$: the eigenvalues are $3$ and $1$, with eigenspaces
+        the two diagonals. $T$ stretches by $3$ along one diagonal and
+        leaves the other fixed, and every other direction is turned
+        (\cref{eigen:fig:eigen}).
+  \item A rotation of $\R^2$ by $\theta\in(0,\pi)$ turns every non-zero
+        vector, so it has no eigenvalue. Over $\C$ the same matrix has the
+        eigenvalues $e^{\pm i\theta}$ (\cref{eigen:exr:rotation}).
+  \item The projection $P(x_1,x_2)=(x_1,0)$ has eigenvalues $1$ (on the
+        $x_1$-axis) and $0$ (on the $x_2$-axis).
+  \item On $\Poly(\R)$, the eigenvectors of differentiation are the non-zero
+        constants, with eigenvalue $0$: if $p'=\lambda p$ with $\lambda\ne0$
+        and $p\ne0$, the degrees do not match.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[->,gray] (-3.4,0) -- (3.6,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-3.2) -- (0,3.4) node[above] {$x_2$};
+  \draw[thick,blue!60!black] (0,0) circle (1);
+  % image of the unit circle: (2cos+sin, cos+2sin)
+  \draw[thick,orange!80!black,domain=0:360,samples=120,smooth,variable=\s]
+    plot ({2*cos(\s)+sin(\s)},{cos(\s)+2*sin(\s)});
+  \draw[dashed,red!70!black] (-3,-3) -- (3,3);
+  \draw[dashed,green!50!black] (-2.4,2.4) -- (2.4,-2.4);
+  \draw[->,very thick,red!70!black] (0,0) -- (0.7071,0.7071);
+  \draw[->,very thick,red!70!black] (0,0) -- (2.1213,2.1213)
+    node[above left] {$3v_1$};
+  \draw[->,very thick,green!50!black] (0,0) -- (0.7071,-0.7071)
+    node[below=2pt] {$v_2=Tv_2$};
+  \draw[->,thick,violet] (0,0) -- (1,0) node[above right=-2pt] {$e_1$};
+  \draw[->,thick,violet] (0,0) -- (2,1) node[right] {$Te_1$};
+\end{tikzpicture}
+\caption{The operator $T(x)=Ax$, $A=\begin{psmallmatrix}2&1\\1&2
+\end{psmallmatrix}$, maps the unit circle (blue) to an ellipse (orange,
+drawn as the image of $(\cos s,\sin s)$). On the eigenvector
+$v_1=\frac1{\sqrt2}(1,1)$ it stretches by $3$; on
+$v_2=\frac1{\sqrt2}(1,-1)$ it acts as the identity; the axes of the
+ellipse are the eigenvector directions. Other vectors are turned: $e_1$
+is sent to $(2,1)$.}
+\label{eigen:fig:eigen}
+\end{figure}
+
+\begin{theorem}[Eigenvectors for distinct eigenvalues]
+\label{eigen:thm:independent}
+Eigenvectors $v_1,\dots,v_m$ of $T$ for distinct eigenvalues
+$\lambda_1,\dots,\lambda_m$ are linearly independent. Hence $T$ has at
+most $n$ eigenvalues, and the sum
+$\Eig(\lambda_1,T)+\dots+\Eig(\lambda_m,T)$ is direct.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: independence.} Suppose the list is dependent. By the linear
+dependence lemma there is a smallest $k$ with
+$v_k\in\spn(v_1,\dots,v_{k-1})$ (with $k\ge2$, since $v_1\ne0$), and then
+$v_1,\dots,v_{k-1}$ is independent. Write $v_k=\sum_{i<k}a_iv_i$. Apply
+$T-\lambda_k\id$:
+\[
+  0=\sum_{i<k}a_i(\lambda_i-\lambda_k)v_i.
+\]
+By independence of $v_1,\dots,v_{k-1}$, $a_i(\lambda_i-\lambda_k)=0$, so
+$a_i=0$ for every $i<k$ (the eigenvalues are distinct). Then $v_k=0$,
+which is impossible for an eigenvector.
+
+\emph{Step 2: consequences.} An independent list has at most $n$ vectors.
+If $u_1+\dots+u_m=0$ with $u_i\in\Eig(\lambda_i,T)$, the non-zero $u_i$
+would be eigenvectors for distinct eigenvalues with a linear relation, so
+all $u_i=0$: the sum is direct
+(\cref{vector-spaces:prop:direct-criterion}).
+\end{proof}
+
+% =====================================================================
+\section{The minimal polynomial}
+\label{eigen:sec:minimal}
+% =====================================================================
+
+For $T\in\Lin(V)$, the subspaces $\Ker p(T)$ and $\Img p(T)$ are invariant
+under $T$, since $T$ commutes with $p(T)$: if $p(T)v=0$ then
+$p(T)Tv=Tp(T)v=0$, and $Tp(T)v=p(T)(Tv)$.
+
+\begin{lemma}[Annihilating polynomials exist]
+\label{eigen:lem:annihilating}
+There is a non-zero $p\in\F[t]$ with $p(T)=0$.
+\end{lemma}
+
+\begin{proof}
+$\dim\Lin(V)=n^2$ (\cref{linear-maps:thm:L-matrices}), so the $n^2+1$
+operators $\id,T,\dots,T^{n^2}$ are linearly dependent: $\sum_ka_kT^k=0$
+with some $a_k\ne0$. Take $p=\sum_ka_kt^k$.
+\end{proof}
+
+\begin{proposition}[Uniqueness of the minimal polynomial]
+\label{eigen:prop:minimal-unique}
+Among the monic polynomials $p$ with $p(T)=0$, there is exactly one of
+smallest degree. Moreover, for $q\in\F[t]$: $q(T)=0$ if and only if this
+polynomial divides $q$.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} By the lemma there are non-zero annihilating
+polynomials; dividing by the leading coefficient makes them monic. Choose
+one, $m$, of the smallest possible degree.
+
+\emph{Divisibility.} If $m\mid q$, say $q=ms$, then $q(T)=m(T)s(T)=0$.
+Conversely, if $q(T)=0$, divide: $q=ms+r$ with $\deg r<\deg m$. Then
+$r(T)=q(T)-m(T)s(T)=0$. If $r\ne0$, dividing $r$ by its leading
+coefficient gives a monic annihilating polynomial of degree less than
+$\deg m$, which is impossible. So $r=0$ and $m\mid q$.
+
+\emph{Uniqueness.} If $m'$ is another monic annihilating polynomial of
+the same degree, then $m\mid m'$; two monic polynomials of the same
+degree, one dividing the other, are equal (the quotient has degree $0$ and
+is monic, so it is $1$).
+\end{proof}
+
+\begin{definition}[Minimal polynomial]
+\label{eigen:def:minimal}
+The \emph{minimal polynomial} $m_T$ of $T$ is the monic polynomial of
+smallest degree with $m_T(T)=0$
+(\cref{eigen:prop:minimal-unique}). For a square matrix $A$, $m_A$ is
+defined in the same way, and $m_A=m_T$ when $A$ is the matrix of $T$.
+\end{definition}
+
+\Cref{eigen:lem:annihilating} gives $\deg m_T\le n^2$; the
+Cayley--Hamilton theorem (\cref{ch:triangular}) will show
+$\deg m_T\le n$.
+
+\begin{theorem}[Eigenvalues are the roots of the minimal polynomial]
+\label{eigen:thm:minimal-roots}
+$\lambda\in\F$ is an eigenvalue of $T$ if and only if $m_T(\lambda)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{An eigenvalue is a root.} If $Tv=\lambda v$ with $v\ne0$, then
+$T^kv=\lambda^kv$ for all $k$, so $p(T)v=p(\lambda)v$ for every $p$. With
+$p=m_T$: $0=m_T(\lambda)v$, hence $m_T(\lambda)=0$.
+
+\emph{A root is an eigenvalue.} If $m_T(\lambda)=0$, then
+$m_T=(t-\lambda)q$ (\cref{eigen:cor:roots}) with $\deg q<\deg m_T$, so
+$q(T)\ne0$ by minimality. Pick $v$ with $w=q(T)v\ne0$. Then
+$(T-\lambda\id)w=m_T(T)v=0$, so $w$ is an eigenvector for $\lambda$.
+\end{proof}
+
+\begin{corollary}[Complex operators have eigenvalues]
+\label{eigen:cor:exists}
+If $\F=\C$ and $V\ne\{0\}$, every $T\in\Lin(V)$ has an eigenvalue.
+\end{corollary}
+
+\begin{proof}
+$m_T$ is not constant: the only monic constant is $1$, and $1(T)=\id\ne0$
+on $V\ne\{0\}$. So $m_T$ has a root (\cref{eigen:thm:fta}), which is an
+eigenvalue.
+\end{proof}
+
+\begin{theorem}[Small invariant subspaces over $\R$]
+\label{eigen:thm:real-invariant}
+If $\F=\R$ and $V\ne\{0\}$, every $T\in\Lin(V)$ has an invariant subspace
+of dimension $1$ or $2$.
+\end{theorem}
+
+\begin{proof}
+Factor $m_T=q_1\cdots q_k$ into monic real factors of degree $1$ or $2$
+(\cref{eigen:cor:factor-R}). The product $q_1(T)\cdots q_k(T)=m_T(T)=0$ is
+not injective, so some $q_j(T)$ is not injective (a composite of injective
+maps is injective). Take $v\ne0$ with $q_j(T)v=0$. If $q_j=t-\lambda$, $v$
+is an eigenvector and $\spn(v)$ is invariant. If $q_j=t^2+bt+c$, then
+$T^2v=-bTv-cv$, so $U=\spn(v,Tv)$ satisfies $T(U)\subseteq U$, and
+$1\le\dim U\le2$.
+\end{proof}
+
+\begin{example}[Computing a minimal polynomial]
+\label{eigen:ex:minimal}
+\leavevmode
+\begin{enumerate}
+  \item For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$:
+        $A-3I=\begin{psmallmatrix}-1&1\\1&-1\end{psmallmatrix}$ and
+        $A-I=\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$, whose product
+        is $\begin{psmallmatrix}-1+1&-1+1\\1-1&1-1\end{psmallmatrix}=0$.
+        No polynomial of degree $1$ annihilates $A$ ($A$ is not a multiple
+        of $I$), so $m_A=(t-3)(t-1)=t^2-4t+3$, with roots $3$ and $1$, the
+        eigenvalues found in \cref{eigen:ex:plane}.
+  \item For $N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$, $N^2=0$ and
+        $N\ne0$, so $m_N=t^2$: the only eigenvalue is $0$, and the
+        eigenspace $\Ker N=\spn(e_1)$ is a single line. There is no basis
+        of eigenvectors.
+  \item For the rotation $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$
+        by $\pi/2$, $R^2=-I$, so $m_R=t^2+1$ (degree $1$ is impossible),
+        which has no real root: no real eigenvalue, but the invariant
+        plane of \cref{eigen:thm:real-invariant} is $\R^2$ itself.
+\end{enumerate}
+\end{example}
+
+A procedure that always works: find the smallest $k$ such that
+$\id,T,\dots,T^k$ is dependent; the relation $T^k=-\sum_{j<k}c_jT^j$ gives
+$m_T=t^k+\sum_{j<k}c_jt^j$. This is row reduction in $\Lin(V)\cong\Fmn nn$.
+
+% =====================================================================
+\section{The characteristic polynomial}
+\label{eigen:sec:characteristic}
+% =====================================================================
+
+The eigenvalues are the $\lambda$ with $\det(\lambda\id-T)=0$
+(\cref{determinants:thm:properties}). We want to see
+$\lambda\mapsto\det(\lambda\id-T)$ as a polynomial. Leibniz's formula
+makes sense for a matrix whose entries are polynomials, since it only
+adds and multiplies entries.
+
+\begin{definition}[Determinant over $\F{[t]}$]
+\label{eigen:def:det-poly}
+For a matrix $M$ whose entries $M_{ij}$ are in $\F[t]$, put
+$\det M=\sum_{\sigma\in\perm_n}\sgn\sigma\prod_jM_{\sigma(j)j}\in\F[t]$.
+\end{definition}
+
+\begin{lemma}[Multiplicativity over $\F{[t]}$]
+\label{eigen:lem:det-poly}
+For $n\times n$ matrices $M$, $N$ with entries in $\F[t]$,
+$\det(MN)=\det M\det N$. Evaluation commutes with $\det$: if $M(\lambda)$
+is the matrix of the values $M_{ij}(\lambda)$, then $(\det
+M)(\lambda)=\det M(\lambda)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: evaluation.} Evaluation at $\lambda$ respects sums and
+products (\cref{eigen:prop:evaluation}), and $\det M$ is built from the
+entries by sums and products.
+
+\emph{Step 2: the alternating property.} For a matrix $X$ with entries in
+$\F[t]$ and two equal columns, $\det X=0$: the proof of Step~3 of
+\cref{determinants:thm:line} pairs the terms of $\sigma$ and
+$\sigma\tau_{kl}$, which cancel, and uses only commutativity of the
+product. For the same reason, permuting the columns of $X$ by $\rho$
+multiplies $\det X$ by $\sgn\rho$: reindexing the sum by
+$\sigma\mapsto\sigma\rho$ and using $\sgn(\sigma\rho)=\sgn\sigma\sgn\rho$.
+
+\emph{Step 3: expansion.} The $(i,j)$ entry of $MN$ is $\sum_kM_{ik}N_{kj}$,
+so expanding the product in Leibniz's formula,
+\[
+  \det(MN)=\sum_{f}\Bigl(\prod_jN_{f(j)j}\Bigr)\,
+  \sum_\sigma\sgn\sigma\prod_jM_{\sigma(j)f(j)},
+\]
+where $f$ runs over all maps $\{1,\dots,n\}\to\{1,\dots,n\}$. The inner
+sum is the determinant of the matrix whose $j$-th column is column $f(j)$
+of $M$. If $f$ is not injective, two columns are equal and it is $0$
+(Step~2). If $f$ is a permutation, it is $\sgn f\det M$ (Step~2). Hence
+$\det(MN)=\det M\sum_f\sgn f\prod_jN_{f(j)j}=\det M\det N$.
+\end{proof}
+
+\begin{definition}[Characteristic polynomial]
+\label{eigen:def:characteristic}
+The \emph{characteristic polynomial} of $A\in\Fmn nn$ is
+$\chi_A=\det(tI-A)\in\F[t]$, where $tI-A$ has entries $t\delta_{ij}-A_{ij}$.
+For $T\in\Lin(V)$, $\chi_T=\chi_A$ where $A$ is the matrix of $T$ in any
+basis; this does not depend on the basis by
+\cref{eigen:thm:characteristic}(ii).
+\end{definition}
+
+\begin{theorem}[Properties of the characteristic polynomial]
+\label{eigen:thm:characteristic}
+Let $A\in\Fmn nn$.
+\begin{enumerate}
+  \item $\chi_A$ is monic of degree $n$, its coefficient of $t^{n-1}$ is
+        $-(A_{11}+\dots+A_{nn})$, and its constant term is $(-1)^n\det A$.
+  \item Similar matrices have the same characteristic polynomial.
+  \item The roots of $\chi_T$ in $\F$ are the eigenvalues of $T$; so
+        $\chi_T$ and $m_T$ have the same roots.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In Leibniz's formula for $tI-A$, the term of $\sigma=\id$ is
+$\prod_j(t-A_{jj})=t^n-(\sum_jA_{jj})t^{n-1}+(\text{lower terms})$. A
+permutation $\sigma\ne\id$ moves at least two indices, and for each moved
+$j$ the factor $-A_{\sigma(j)j}$ is a constant; so its term has degree at
+most $n-2$. The constant term is the value at $t=0$, which is
+$\det(-A)=(-1)^n\det A$ by \cref{eigen:lem:det-poly}.
+
+(ii) If $A'=P^{-1}AP$, then $tI-A'=P^{-1}(tI-A)P$, and by
+\cref{eigen:lem:det-poly}
+$\chi_{A'}=\det P^{-1}\,\chi_A\det P=\chi_A$, since $\det P^{-1}\det
+P=\det I=1$.
+
+(iii) By \cref{eigen:lem:det-poly}, $\chi_T(\lambda)=\det(\lambda I-A)=
+\det(\lambda\id-T)$, which is $0$ iff $\lambda\id-T$ is not invertible,
+iff $\lambda$ is an eigenvalue. The last statement follows from
+\cref{eigen:thm:minimal-roots}.
+\end{proof}
+
+The sum $A_{11}+\dots+A_{nn}$ is the \emph{trace} of $A$, studied in
+\cref{ch:jordan}. For $n=2$:
+$\chi_A=t^2-(A_{11}+A_{22})t+\det A$. For
+$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ this is
+$t^2-4t+3=m_A$. For $A=I_2$, $\chi_A=(t-1)^2$ while $m_A=t-1$: the two
+polynomials have the same roots but can differ in the multiplicities.
+
+\begin{example}[A $3\times3$ example]
+\label{eigen:ex:three}
+Let $A=\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$. Since
+$tI-A$ is lower triangular, $\chi_A=(t-2)^2(t-3)$. The eigenvalues are $2$
+and $3$. For the minimal polynomial, first
+$(A-2I)^2=\diag(0,0,1)$, and $\diag(0,0,1)(A-3I)$ is the third row of
+$A-3I$ placed in row $3$, which is $0$; so $(t-2)^2(t-3)$ annihilates
+$A$, and $m_A$ divides it (\cref{eigen:prop:minimal-unique}). As $m_A$
+has the roots $2$ and $3$, it is $(t-2)(t-3)$ or $(t-2)^2(t-3)$. The
+$(2,1)$ entry of $(A-2I)(A-3I)$ is $1\cdot(-1)=-1\ne0$, so
+$m_A=(t-2)^2(t-3)=\chi_A$.
+\end{example}
+
+\begin{mlthread}
+The PageRank vector of a web graph is an eigenvector, for the eigenvalue
+$1$, of a stochastic matrix; power iteration $v\mapsto Av/\norm{Av}$
+finds it because repeated application of $A$ amplifies the component of
+$v$ along the eigenvector of largest eigenvalue. The same principle
+explains why products of many weight matrices in a deep or recurrent
+network make gradients explode or vanish: in the direction of an
+eigenvector, $A^k$ multiplies by $\lambda^k$. The eigenvalues of the
+Hessian of a loss decide whether a critical point is a minimum, and its
+largest eigenvalue bounds the stable step size of gradient descent.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 4 (polynomials, division, factorisation over $\C$ and
+$\R$, with a proof of the fundamental theorem of algebra), 5A (invariant
+subspaces, eigenvalues, eigenvectors), 5B (polynomials of operators, the
+minimal polynomial, eigenvalues as its zeros, real operators). Axler
+defines the characteristic polynomial without determinants, in 8B;
+\cref{ch:jordan} relates the two definitions. \textbf{Johnston.} Assumes
+eigenvalues from a first course; 2.1 starts with Schur's theorem.
+\textbf{Roman.} Chapters~7 (the minimal polynomial, invariant subspaces)
+and~8 (eigenvalues, characteristic polynomial).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Polynomials are coefficient lists; they can be divided with
+        remainder, $\lambda$ is a root iff $t-\lambda$ divides, and a
+        polynomial of degree $d$ has at most $d$ roots. Over $\C$ they
+        split into linear factors; over $\R$ into factors of degree $1$
+        and $2$.
+  \item $p\mapsto p(T)$ respects sums and products; $\Ker p(T)$ and
+        $\Img p(T)$ are invariant under $T$.
+  \item Eigenvectors for distinct eigenvalues are independent; $T$ has at
+        most $\dim V$ eigenvalues.
+  \item The minimal polynomial $m_T$ is the monic generator of the
+        annihilating polynomials; its roots are the eigenvalues. Every
+        operator on a non-zero complex space has an eigenvalue; every real
+        operator has an invariant line or plane.
+  \item $\chi_T=\det(t\id-T)$ is monic of degree $n$, independent of the
+        basis, with the eigenvalues as roots.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Eigenvalues of a $2\times2$ matrix]
+\label{eigen:exr:two}
+Find the characteristic polynomial, the eigenvalues and an eigenvector for
+each eigenvalue of $A=\begin{psmallmatrix}4&-2\\1&1\end{psmallmatrix}$.
+\end{exercise}
+
+\begin{exercise}[Rotations]
+\label{eigen:exr:rotation}
+Let $R_\theta=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
+\cos\theta\end{psmallmatrix}$ with $0<\theta<\pi$. Show that $R_\theta$
+has no real eigenvalue, and find its eigenvalues and eigenvectors in
+$\C^2$.
+\end{exercise}
+
+\begin{exercise}[A division]
+\label{eigen:exr:division}
+Divide $t^4+1$ by $t^2+t+1$ in $\R[t]$, and factor $t^4+1$ into real
+factors of degree $2$.
+\end{exercise}
+
+\begin{exercise}[Minimal polynomials]
+\label{eigen:exr:minimal}
+Find the minimal polynomial of: (a) a projection $P\ne0,\id$ with
+$P^2=P$; (b) differentiation $D$ on $\Poly_m(\R)$; (c) the operator
+$c\,\id$.
+\end{exercise}
+
+\begin{exercise}[The inverse is a polynomial]
+\label{eigen:exr:inverse}
+Let $T$ be invertible. Show that $m_T(0)\ne0$, deduce that $T^{-1}=p(T)$
+for some polynomial $p$, and that the eigenvalues of $T^{-1}$ are the
+inverses of those of $T$.
+\end{exercise}
+
+\begin{exercise}[Shifts]
+\label{eigen:exr:shifts}
+Find all eigenvalues and eigenvectors of the backward shift $L$ and of
+the forward shift $R$ on $\F^\infty$.
+\end{exercise}
+
+\begin{exercise}[$ST$ and $TS$]
+\label{eigen:exr:st-ts}
+Let $S,T\in\Lin(V)$, $V$ finite-dimensional. Show that $ST$ and $TS$ have
+the same eigenvalues.
+\end{exercise}
+
+\begin{exercise}[Companion matrix]
+\label{eigen:exr:companion}
+Let $a_0,a_1,a_2\in\F$ and
+$C=\begin{psmallmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{psmallmatrix}$.
+Show that $\chi_C=t^3+a_2t^2+a_1t+a_0=m_C$. (So every monic polynomial is
+a characteristic polynomial.)
+\end{exercise}
+
+\begin{exercise}[Upper-triangular matrices]
+\label{eigen:exr:triangular}
+Show that the eigenvalues of an upper-triangular matrix are its diagonal
+entries.
+\end{exercise}

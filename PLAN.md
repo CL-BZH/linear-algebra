@@ -44,7 +44,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 
 | # | slug | file | state |
 |---|---|---|---|
-| 1 | vector-spaces | 01-vector-spaces | planned |
+| 1 | vector-spaces | 01-vector-spaces | drafted |
 | 2 | dimension | 02-dimension | planned |
 | 3 | linear-maps | 03-linear-maps | planned |
 | 4 | duality | 04-quotients-duality | planned |
@@ -74,3 +74,12 @@ solutions file, update the status in `README.md` and here.
    fresh reviewers, fixes.
 3. Cross-book: let Advanced Calculus for ML and Functional Analysis cite
    this book.
+
+## Promises made in written chapters (to keep)
+
+- Ch. 1, Ex. polynomials: Ch. 6 treats polynomials as formal expressions
+  and proves that over an infinite field the coefficients are determined
+  by the function.
+- Ch. 1, Ex. changing the field: C has dimension 1 over C, 2 over R
+  (Ch. 2 example).
+- Ch. 1, Ex. P(F): no finite list spans P(F) for infinite F (Ch. 2).

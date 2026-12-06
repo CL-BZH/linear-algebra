@@ -56,7 +56,7 @@ dash means that the textbook does not treat the topic.
 
 | | Chapter | Status | Axler | Johnston | Roman | Greub |
 |---|---|---|---|---|---|---|
-| 1 | Vector Spaces | planned | 1A–1C | 1.1 | 1 | — |
+| 1 | Vector Spaces | drafted | 1A–1C | 1.1 | 1 | — |
 | 2 | Bases and Dimension | planned | 2A–2C | 1.1–1.2 | 1 | — |
 | 3 | Linear Maps and Matrices | planned | 3A–3D | 1.2–1.3 | 2 | — |
 | 4 | Quotients and Duality | planned | 3E–3F | 1.3, 1.B | 3 | — |

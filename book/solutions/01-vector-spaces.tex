@@ -1,4 +1,183 @@
-% Solutions to the exercises of Chapter 01
+% Solutions to the exercises of Chapter 1: Vector Spaces
 \solchapter{ch:vector-spaces}{Vector Spaces}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:f2}
+(a) (F3): $0+0=0$ and $1+0=1$; $0\cdot1=0$ and $1\cdot1=1$. (F4): $0+0=0$
+and $1+1=0$, so $-0=0$ and $-1=1$; the only non-zero element is $1$, and
+$1\cdot1=1$, so $1^{-1}=1$. (F5): if $a=0$, both sides of $a(b+c)=ab+ac$
+are $0$; if $a=1$, both sides are $b+c$.
+
+(b) By (V4), (V5) and Proposition~\ref*{book-vector-spaces:prop:rules}(ii),
+$v+v=1v+1v=(1+1)v=0v=0$.
+
+(c) A vector of $\F_2^3$ is a list of three entries, each $0$ or $1$:
+$(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(1,1,0)$, $(1,0,1)$,
+$(0,1,1)$, $(1,1,1)$. There are $2\cdot2\cdot2=8$ of them.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:fp}
+\emph{Additive inverses.} $-0=0$, and for $0<a<p$ the remainder of
+$a+(p-a)=p$ is $0$, so $-a=p-a$.
+
+\emph{Multiplicative inverses.} Let $0<a<p$ and consider the map
+$m_a\colon\F_p\to\F_p$, $x\mapsto ax$ (product modulo $p$). It is
+injective: if $ax$ and $ay$ have the same remainder, then $p$ divides
+$a(x-y)$. As $p$ is prime and does not divide $a$ (because $0<a<p$), $p$
+divides $x-y$; since $\abs{x-y}<p$, this forces $x=y$. An injective map from
+a finite set to itself is surjective, so there is $x$ with $ax=1$, and
+$x=a^{-1}$.
+
+\emph{$p=4$.} In $\{0,1,2,3\}$ modulo $4$, the products $2x$ are $0,2,0,2$,
+so $2$ has no inverse. Equivalently, $2\cdot2=0$ with $2\ne0$, which is
+impossible in a field.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:one}
+The addition is the usual one, so (V1), (V2) and (V3) hold. In (V4),
+$a\odot(b\odot v)=0=(ab)\odot v$ holds, but $1\odot v=0\ne v$ for $v\ne0$,
+so the second half of (V4) fails. In (V5), $a\odot(u+v)=0=0+0=a\odot u+
+a\odot v$ and $(a+b)\odot v=0=a\odot v+b\odot v$, so (V5) holds. Thus the
+axiom $1v=v$ is not a consequence of the others: without it, the
+``multiplication by zero'' would be a vector space structure.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:which}
+(a) A subspace: it is the set $\{x:a_1x_1+a_2x_2+a_3x_3=0\}$ with
+$(a_1,a_2,a_3)=(1,2,-1)$ of Example~\ref*{book-vector-spaces:ex:subspaces}(iii).
+
+(b) Not a subspace: $0$ does not satisfy $x_1+2x_2-x_3=1$.
+
+(c) Not a subspace: $e_1=(1,0,0)$ and $e_2=(0,1,0)$ are in the set, but
+$e_1+e_2=(1,1,0)$ has $x_1x_2=1\ne0$.
+
+(d) A subspace: it is $\{(t,t,t):t\in\R\}=\spn((1,1,1))$, a span
+(Proposition~\ref*{book-vector-spaces:prop:span-smallest}).
+
+(e) Not a subspace: $(0,1,0)$ is in the set, but $(-1)(0,1,0)=(0,-1,0)$
+has $x_1=0>-1=x_2$.
+
+(f) A subspace: $x_1^2+x_2^2=0$ for real $x_1,x_2$ means $x_1=x_2=0$, so
+the set is the $x_3$-axis $\spn(e_3)$.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:sequences}
+We use the subspace test
+(Proposition~\ref*{book-vector-spaces:prop:subspace-test}).
+
+(a) A subspace: the zero sequence converges, and if $x_n\to x$ and
+$y_n\to y$ then $x_n+y_n\to x+y$ and $ax_n\to ax$ (limit laws,
+\emph{Real Analysis}, Chapter~3).
+
+(b) Not a subspace: the zero sequence does not converge to $1$.
+
+(c) A subspace: the zero sequence has no non-zero term. If $x_n=0$ for
+$n>N$ and $y_n=0$ for $n>M$, then $x_n+y_n=0$ and $ax_n=0$ for
+$n>\max(N,M)$.
+
+(d) A subspace: $0$ is bounded; if $\abs{x_n}\le A$ and $\abs{y_n}\le B$ for
+all $n$, then $\abs{x_n+y_n}\le A+B$ and $\abs{ax_n}\le\abs aA$.
+
+(e) A subspace: the zero sequence satisfies the relation, and if $x$ and
+$y$ do, then $x_{n+2}+y_{n+2}=(x_{n+1}+y_{n+1})+(x_n+y_n)$ and
+$ax_{n+2}=ax_{n+1}+ax_n$.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:union}
+If $U_1\subseteq U_2$, then $U_1\cup U_2=U_2$ is a subspace; likewise if
+$U_2\subseteq U_1$.
+
+Conversely, suppose that neither contains the other, and pick
+$u_1\in U_1\setminus U_2$ and $u_2\in U_2\setminus U_1$. If $u_1+u_2$ were
+in $U_1$, then $u_2=(u_1+u_2)-u_1$ would be in $U_1$, which is false; if it
+were in $U_2$, then $u_1=(u_1+u_2)-u_2$ would be in $U_2$, which is false.
+So $u_1+u_2\notin U_1\cup U_2$, although $u_1,u_2\in U_1\cup U_2$: the
+union is not closed under addition, hence not a subspace.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:r2}
+(a) $U$ is a subspace containing $u$, so it contains $\spn(u)$
+(Proposition~\ref*{book-vector-spaces:prop:span-smallest}).
+
+(b) Let $d=u_1w_2-u_2w_1\ne0$ and $v=(v_1,v_2)$. We look for $a,b$ with
+$au+bw=v$, that is
+\[
+  au_1+bw_1=v_1,\qquad au_2+bw_2=v_2.
+\]
+Multiplying the first equation by $w_2$, the second by $w_1$ and
+subtracting eliminates $b$ and gives $ad=v_1w_2-v_2w_1$; eliminating $a$ in
+the same way gives $bd=u_1v_2-u_2v_1$. So the only candidates are
+\[
+  a=\frac{v_1w_2-v_2w_1}d,\qquad b=\frac{u_1v_2-u_2v_1}d,
+\]
+and they work:
+\[
+  au_1+bw_1=\frac{u_1v_1w_2-u_1v_2w_1+u_1v_2w_1-u_2v_1w_1}d
+  =\frac{v_1(u_1w_2-u_2w_1)}d=v_1,
+\]
+and similarly $au_2+bw_2=v_2$. Hence $v=au+bw\in U$ for every
+$v\in\R^2$, and $U=\R^2$.
+
+(c) The sets $\{0\}$, the lines through $0$ and $\R^2$ are subspaces
+(Example~\ref*{book-vector-spaces:ex:subspaces}). Conversely, let $U\ne\{0\}$
+be a subspace and $u\in U$ non-zero. If some $w\in U$ has
+$u_1w_2-u_2w_1\ne0$, then $U=\R^2$ by (b). Otherwise every $w\in U$ has
+$u_1w_2=u_2w_1$. If $u_1\ne0$, then $w=\frac{w_1}{u_1}u$, since the second
+entry of the right side is $\frac{w_1u_2}{u_1}=\frac{u_1w_2}{u_1}=w_2$. If
+$u_1=0$, then $u_2\ne0$, the relation reads $0=u_2w_1$, so $w_1=0$ and
+$w=\frac{w_2}{u_2}u$. In both cases $w\in\spn(u)$, so $U\subseteq\spn(u)$;
+with (a), $U=\spn(u)$ is the line through $0$ carrying $u$.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:poly-span}
+The three polynomials lie in $\Poly_2(\R)$, a subspace, so their span is
+contained in $\Poly_2(\R)$. Conversely,
+\[
+  1=1,\qquad t=(t-1)+1,\qquad t^2=\bigl((t-1)+1\bigr)^2=(t-1)^2+2(t-1)+1,
+\]
+so $1$, $t$, $t^2$ lie in the span. They span $\Poly_2(\R)$, and the span
+is a subspace, so it contains $\Poly_2(\R)$
+(Proposition~\ref*{book-vector-spaces:prop:span-smallest}). In particular
+$t^2=1\cdot1+2\cdot(t-1)+1\cdot(t-1)^2$.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:symmetric}
+(a) The zero matrix is symmetric and antisymmetric. If $A$ and $B$ are
+symmetric, then $(A+B)_{ij}=A_{ij}+B_{ij}=A_{ji}+B_{ji}=(A+B)_{ji}$ and
+$(cA)_{ij}=cA_{ji}=(cA)_{ji}$. The antisymmetric case is the same with
+signs: $(A+B)_{ij}=-A_{ji}-B_{ji}=-(A+B)_{ji}$ and
+$(cA)_{ij}=-cA_{ji}=-(cA)_{ji}$.
+
+(b) Let $2\ne0$ in $\F$. Given $A$, put
+\[
+  S_{ij}=\frac{A_{ij}+A_{ji}}2,\qquad K_{ij}=\frac{A_{ij}-A_{ji}}2.
+\]
+Then $S$ is symmetric, $K$ is antisymmetric and $S+K=A$, so the sum of the
+two subspaces is $\Fmn nn$. If $A$ is symmetric and antisymmetric, then
+$A_{ij}=A_{ji}=-A_{ij}$, so $2A_{ij}=0$ and $A_{ij}=0$: the intersection is
+$\{0\}$, and the sum is direct by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(ii).
+
+(c) In $\F_2$ we have $-a=a$ for every $a$, so the conditions
+$A_{ij}=A_{ji}$ and $A_{ij}=-A_{ji}$ are the same, and the two subspaces are
+equal. Their intersection is then the whole subspace, which contains the
+identity matrix, so it is not $\{0\}$ and the sum is not direct.
+
+% ---------------------------------------------------------------------
+\solution{vector-spaces:exr:three}
+(a) Suppose the sum is direct. If $v\in U_1\cap U_2$, then
+$0=v+(-v)+0$ with $v\in U_1$, $-v\in U_2$, $0\in U_3$, so $v=0$ by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i). If
+$v\in(U_1+U_2)\cap U_3$, write $v=u_1+u_2$; then $0=u_1+u_2+(-v)$ with
+$-v\in U_3$, so $-v=0$ and $v=0$.
+
+Conversely, suppose the two intersections are $\{0\}$, and let
+$0=u_1+u_2+u_3$ with $u_k\in U_k$. Then $u_3=-(u_1+u_2)$ lies in
+$(U_1+U_2)\cap U_3$, so $u_3=0$. Then $u_1=-u_2$ lies in $U_1\cap U_2$, so
+$u_1=u_2=0$. The sum is direct by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i).
+
+(b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$: two
+distinct lines through $0$ meet only at $0$, but
+$(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$ has two decompositions. In
+terms of (a): $U_1+U_2=\R^2$, and $(U_1+U_2)\cap U_3=U_3\ne\{0\}$.

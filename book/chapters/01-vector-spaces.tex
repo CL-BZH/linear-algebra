@@ -1,11 +1,805 @@
+% Chapter 1: Vector Spaces
 \chapter{Vector Spaces}
 \label{ch:vector-spaces}
 \chaptersubtitle{Fields, vectors and subspaces}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item fields; $\F^n$, $\F^S$, polynomial spaces; the axioms and their first consequences
-    \item subspaces, sums and direct sums; the picture of lines and planes in $\R^3$
-    \item linear combinations and span
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+Arrows in the plane can be added and stretched; so can lists of numbers,
+polynomials, functions, matrices and the solutions of a homogeneous
+linear system. Linear algebra studies everything that can be added and
+multiplied by scalars, using only the rules these operations obey. This
+chapter states the rules (a vector space over a field), gives the
+examples that will recur through the book, and introduces the three ways
+of building subspaces from others: intersections, spans and sums.
+
+You will learn:
+\begin{itemize}
+  \item what a field is, with $\Q$, $\R$, $\C$ and the two-element field
+        $\F_2$ as examples;
+  \item the definition of a vector space and the rules that follow from
+        it;
+  \item subspaces, and how to recognise them;
+  \item linear combinations and spans;
+  \item sums and direct sums of subspaces.
+\end{itemize}
+\prerequisites{the language of sets and functions, and the complex
+numbers (\emph{Real Analysis}, Appendix~A and Chapter~1).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Fields}
+\label{vector-spaces:sec:fields}
+% =====================================================================
+
+The scalars by which vectors are multiplied come from a field: a set in
+which one can add, subtract, multiply and divide by non-zero elements, with
+the usual rules.
+
+\begin{definition}[Field]
+\label{vector-spaces:def:field}
+A \emph{field} is a set $\F$ with two operations $+$ and $\cdot$ and two
+distinct elements $0$ and $1$ such that, for all $a,b,c\in\F$:
+\begin{enumerate}[label=(F\arabic*)]
+  \item $a+(b+c)=(a+b)+c$ and $a(bc)=(ab)c$ (associativity);
+  \item $a+b=b+a$ and $ab=ba$ (commutativity);
+  \item $a+0=a$ and $a\cdot1=a$ (neutral elements);
+  \item there is $-a\in\F$ with $a+(-a)=0$, and, if $a\ne0$, there is
+        $a^{-1}\in\F$ with $aa^{-1}=1$ (inverses);
+  \item $a(b+c)=ab+ac$ (distributivity).
+\end{enumerate}
+We write $a-b=a+(-b)$ and $\frac ab=ab^{-1}$. The elements of $\F$ are
+called \emph{scalars}.
+\end{definition}
+
+The rules of algebra follow from these axioms: $0$, $1$, $-a$ and $a^{-1}$
+are unique, $0\cdot a=0$, $(-1)a=-a$, and $ab=0$ implies $a=0$ or $b=0$.
+The proofs, which use only (F1)--(F5), are in \emph{Real Analysis}
+(Proposition ``Rules of algebra'' of Chapter~1); we use these rules
+freely.
+
+\begin{example}[Fields]
+\label{vector-spaces:ex:fields}
+The rational numbers $\Q$, the real numbers $\R$ and the complex numbers
+$\C$, with their usual operations, are fields. The integers $\Z$ are not:
+$2$ has no inverse in $\Z$.
+
+The smallest field has two elements. Let $\F_2=\{0,1\}$, with the tables
+\[
+  \begin{array}{c|cc}
+    + & 0 & 1\\\hline 0 & 0 & 1\\ 1 & 1 & 0
+  \end{array}
+  \qquad\qquad
+  \begin{array}{c|cc}
+    \cdot & 0 & 1\\\hline 0 & 0 & 0\\ 1 & 0 & 1
+  \end{array}
+\]
+These are the rules for adding and multiplying integers and keeping only
+the remainder of the division by $2$ (``even plus odd is odd'', ``odd
+times odd is odd''). The axioms (F1)--(F5) can be checked case by case
+(\cref{vector-spaces:exr:f2}); for instance $-1=1$, since $1+1=0$. More
+generally, for a prime $p$ the remainders $\{0,1,\dots,p-1\}$ modulo $p$
+form a field $\F_p$ (\cref{vector-spaces:exr:fp}).
+\end{example}
+
+In a field we write $2=1+1$, $3=1+1+1$, and so on. In $\F_2$ we have
+$2=0$, so ``dividing by $2$'' is impossible there. A few results of this
+book (for instance \cref{vector-spaces:ex:even-odd} below, and the theory
+of symmetric bilinear forms in \cref{ch:forms}) need $2\ne0$ in $\F$, and
+they say so.
+
+\begin{remark}[Which field?]
+\label{vector-spaces:rem:which-field}
+Everything in Chapters~\ref{ch:vector-spaces}--\ref{ch:jordan} and
+\ref{ch:forms}--\ref{ch:computation} works over an arbitrary field $\F$,
+with a few results that need $\F=\C$ (or, more generally, that every
+polynomial splits) and say so. Inner products (Chapters~\ref{ch:inner}
+to~\ref{ch:svd}) need $\F=\R$ or $\F=\C$; there we write $\K$ for the
+field. A reader who prefers may take $\F=\R$ or $\C$ throughout: nothing
+in the arguments changes, and the pictures are drawn in $\R^2$ and
+$\R^3$.
+\end{remark}
+
+% =====================================================================
+\section{Vector spaces}
+\label{vector-spaces:sec:vector-spaces}
+% =====================================================================
+
+Before the definition, the first example. For $n\in\N$, let $\F^n$ be the
+set of lists $x=(x_1,\dots,x_n)$ of $n$ elements of $\F$, written as
+columns when we compute with them. Two lists are added, and a list is
+multiplied by a scalar, entry by entry:
+\[
+  \begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
+  +\begin{pmatrix}y_1\\\vdots\\y_n\end{pmatrix}
+  =\begin{pmatrix}x_1+y_1\\\vdots\\x_n+y_n\end{pmatrix},
+  \qquad
+  a\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
+  =\begin{pmatrix}ax_1\\\vdots\\ax_n\end{pmatrix}.
+\]
+In $\R^2$ an element $x=(x_1,x_2)$ is drawn as the arrow from the origin to
+the point $(x_1,x_2)$. The sum $x+y$ is then the diagonal of the
+parallelogram built on $x$ and $y$, and $ax$ is the arrow $x$ stretched by
+the factor $a$, reversed when $a<0$ (\cref{vector-spaces:fig:addition}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->,gray] (-0.5,0) -- (4.6,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-0.5) -- (0,3.4) node[above] {$x_2$};
+  \coordinate (x) at (3,1);
+  \coordinate (y) at (1,2);
+  \draw[dashed,gray] (x) -- (4,3) -- (y);
+  \draw[->,very thick,blue!70!black] (0,0) -- (x) node[below right] {$x$};
+  \draw[->,very thick,green!50!black] (0,0) -- (y) node[above left] {$y$};
+  \draw[->,very thick,red!70!black] (0,0) -- (4,3)
+    node[above right] {$x+y$};
+  \fill (0,0) circle (1.2pt) node[below left] {$0$};
+  \begin{scope}[xshift=6.3cm]
+    \draw[->,gray] (-2.2,0) -- (3.4,0) node[right] {$x_1$};
+    \draw[->,gray] (0,-1.4) -- (0,2.1) node[above] {$x_2$};
+    \draw[->,very thick,orange!80!black] (0,0) -- (3,1.5)
+      node[above] {$\tfrac32x$};
+    \draw[->,very thick,blue!70!black] (0,0) -- (2,1) node[below right] {$x$};
+    \draw[->,very thick,violet] (0,0) -- (-2,-1) node[below left] {$-x$};
+    \fill (0,0) circle (1.2pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the sum of $x=(3,1)$ and $y=(1,2)$ in $\R^2$ is the
+diagonal $x+y=(4,3)$ of the parallelogram built on $x$ and $y$. Right:
+scalar multiples of $x=(2,1)$; they all lie on one line through $0$.}
+\label{vector-spaces:fig:addition}
+\end{figure}
+
+The definition of a vector space keeps only the rules that these two
+operations obey.
+
+\begin{definition}[Vector space]
+\label{vector-spaces:def:vector-space}
+A \emph{vector space over $\F$} is a set $V$ with an \emph{addition}
+$V\times V\to V$, $(u,v)\mapsto u+v$, and a \emph{scalar multiplication}
+$\F\times V\to V$, $(a,v)\mapsto av$, such that, for all $u,v,w\in V$ and
+$a,b\in\F$:
+\begin{enumerate}[label=(V\arabic*)]
+  \item $u+(v+w)=(u+v)+w$ and $u+v=v+u$;
+  \item there is an element $0\in V$ with $v+0=v$ for every $v\in V$;
+  \item for every $v\in V$ there is $w\in V$ with $v+w=0$;
+  \item $a(bv)=(ab)v$ and $1v=v$;
+  \item $a(u+v)=au+av$ and $(a+b)v=av+bv$.
+\end{enumerate}
+The elements of $V$ are called \emph{vectors}, and $0$ the \emph{zero
+vector}. A \emph{real} vector space is a vector space over $\R$, a
+\emph{complex} one over $\C$.
+\end{definition}
+
+\begin{intuition}
+A vector space is a set in which one can form \emph{linear combinations}
+$a_1v_1+\dots+a_mv_m$, and in which these combinations obey the rules of
+school algebra. Nothing is said about lengths, angles or products of two
+vectors: these are extra structures, added in later chapters.
+\end{intuition}
+
+The neutral element in (V2) and the vector $w$ in (V3) are unique, so they
+can be given names.
+
+\begin{proposition}[First rules]
+\label{vector-spaces:prop:rules}
+Let $V$ be a vector space over $\F$, $v\in V$ and $a\in\F$.
+\begin{enumerate}
+  \item The zero vector is unique, and for each $v$ the vector $w$ of
+        (V3) is unique; it is written $-v$, and $u-v$ means $u+(-v)$.
+  \item $0v=0$ and $a0=0$ (on the left of the first equation $0\in\F$,
+        everywhere else $0\in V$).
+  \item $(-1)v=-v$.
+  \item If $av=0$, then $a=0$ or $v=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $0$ and $0'$ both satisfy (V2), then $0'=0'+0=0+0'=0$, using (V2)
+for $0$, then commutativity (V1), then (V2) for $0'$. If $v+w=0$ and
+$v+w'=0$, then
+\[
+  w=w+0=w+(v+w')=(w+v)+w'=0+w'=w'.
+\]
+
+(ii) By distributivity (V5), $0v=(0+0)v=0v+0v$. Adding $-(0v)$ to both
+sides and using associativity gives $0=0v$. In the same way
+$a0=a(0+0)=a0+a0$, hence $a0=0$.
+
+(iii) By (V4), (V5) and (ii), $v+(-1)v=1v+(-1)v=(1+(-1))v=0v=0$, so
+$(-1)v$ is the vector $w$ of (V3), which is $-v$ by (i).
+
+(iv) Suppose $av=0$ and $a\ne0$. Then, by (V4) and (ii),
+$v=1v=(a^{-1}a)v=a^{-1}(av)=a^{-1}0=0$.
+\end{proof}
+
+\begin{example}[Spaces of functions]
+\label{vector-spaces:ex:functions}
+Let $S$ be a non-empty set, and let $\F^S$ be the set of all functions
+$f\colon S\to\F$. Add functions and multiply them by scalars pointwise:
+\[
+  (f+g)(s)=f(s)+g(s),\qquad (af)(s)=a\,f(s)\qquad(s\in S).
+\]
+Each axiom of \cref{vector-spaces:def:vector-space} holds because the
+corresponding axiom of the field holds at every point $s$. For instance
+$(a(f+g))(s)=a(f(s)+g(s))=af(s)+ag(s)=(af+ag)(s)$ by (F5). The zero vector
+is the function that is $0$ everywhere, and $(-f)(s)=-f(s)$.
+
+Many spaces are of this form.
+\begin{itemize}
+  \item For $S=\{1,\dots,n\}$, a function $x\colon S\to\F$ is the list of
+        its values $(x(1),\dots,x(n))$, and $\F^S$ is $\F^n$.
+  \item For $S=\N$, $\F^\N$ is the space of sequences $(x_1,x_2,\dots)$
+        in $\F$, written $\F^\infty$.
+  \item For $S=\{1,\dots,m\}\times\{1,\dots,n\}$, a function $A\colon
+        S\to\F$ is an $m\times n$ \emph{matrix}, written as a table with
+        $m$ rows and $n$ columns whose entry in row $i$ and column $j$ is
+        $A_{ij}=A(i,j)$. The space of these matrices is written $\Fmn mn$.
+        Matrices are added and multiplied by scalars entry by entry.
+  \item For $S=\R$ and $\F=\R$, $\R^\R$ is the space of all real
+        functions of a real variable.
+\end{itemize}
+\end{example}
+
+\begin{example}[Polynomials]
+\label{vector-spaces:ex:polynomials}
+A \emph{polynomial} with coefficients in $\F$ is a function $p\colon
+\F\to\F$ of the form $p(t)=a_0+a_1t+\dots+a_mt^m$ with
+$a_0,\dots,a_m\in\F$. We write $\Poly(\F)$ for the set of polynomials. A
+sum of polynomials and a scalar multiple of a polynomial are again
+polynomials:
+\[
+  \sum_{k=0}^m a_kt^k+\sum_{k=0}^m b_kt^k=\sum_{k=0}^m(a_k+b_k)t^k,
+  \qquad
+  c\sum_{k=0}^m a_kt^k=\sum_{k=0}^m(ca_k)t^k,
+\]
+where the shorter of two sums is completed with zero coefficients. So
+$\Poly(\F)$ is a vector space with the operations of $\F^\F$ (this is an
+instance of \cref{vector-spaces:prop:subspace-test} below). For
+$m\ge0$, $\Poly_m(\F)$ is the set of polynomials that can be written with
+$a_k=0$ for $k>m$; it is a vector space for the same reason. Over a finite
+field two different expressions can define the same function (over
+$\F_2$, $t^2$ and $t$ take the same values at $0$ and $1$); polynomials
+as formal expressions are treated in \cref{ch:eigen}, where this
+distinction matters. Over an infinite field, such as $\Q$, $\R$ or $\C$,
+the coefficients of a polynomial are determined by the function
+(\cref{ch:eigen}).
+\end{example}
+
+\begin{example}[Changing the field]
+\label{vector-spaces:ex:restriction}
+Every complex vector space $V$ is also a real vector space: keep the
+addition and allow only real scalars. The axioms for real scalars are among
+the axioms for complex ones. For instance $\C$ itself is a complex vector
+space and also a real vector space; as a real vector space it is the plane
+$\R^2$, with $x+iy$ corresponding to $(x,y)$. The two structures are
+different, and we shall see that their dimensions are $1$ and $2$.
+\end{example}
+
+% =====================================================================
+\section{Subspaces}
+\label{vector-spaces:sec:subspaces}
+% =====================================================================
+
+Most vector spaces in practice are found inside a bigger one: the
+polynomials inside all functions, the solutions of a linear system inside
+$\F^n$.
+
+\begin{definition}[Subspace]
+\label{vector-spaces:def:subspace}
+A subset $U$ of a vector space $V$ is a \emph{subspace} of $V$ if $U$ is a
+vector space for the addition and scalar multiplication of $V$; that is, if
+sums and scalar multiples of elements of $U$ are in $U$, and $U$ with these
+operations satisfies (V1)--(V5).
+\end{definition}
+
+Checking (V1)--(V5) for $U$ is unnecessary: they are inherited from $V$.
+
+\begin{proposition}[Subspace test]
+\label{vector-spaces:prop:subspace-test}
+A subset $U$ of a vector space $V$ is a subspace of $V$ if and only if
+\begin{enumerate}
+  \item $0\in U$;
+  \item $u+w\in U$ for all $u,w\in U$ (closed under addition);
+  \item $au\in U$ for all $a\in\F$ and $u\in U$ (closed under scalar
+        multiplication).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a subspace satisfies (i)--(iii).} Let $U$ be a subspace.
+Conditions (ii) and (iii) are part of the definition. For (i): $U$ is a
+vector space, so it has a zero vector $0_U$, and $0_U+0_U=0_U$ in $U$, hence
+in $V$. Adding $-0_U$ (computed in $V$) to both sides gives $0_U=0$, the
+zero of $V$. So $0\in U$.
+
+\emph{Step 2: (i)--(iii) imply that $U$ is a subspace.} By (ii) and (iii)
+the operations of $V$ map $U\times U$ and $\F\times U$ into $U$. The
+identities in (V1), (V4) and (V5) hold for all vectors of $V$, so in
+particular for those of $U$. (V2) holds in $U$ because $0\in U$ by (i). For
+(V3), let $u\in U$; then $-u=(-1)u$ by \cref{vector-spaces:prop:rules}, and
+$(-1)u\in U$ by (iii).
+\end{proof}
+
+\begin{example}[Subspaces]
+\label{vector-spaces:ex:subspaces}
+\leavevmode
+\begin{enumerate}
+  \item $\{0\}$ and $V$ are subspaces of $V$.
+  \item In $\R^2$, every line through the origin, $L=\{ta:t\in\R\}$ for a
+        fixed $a\ne0$, is a subspace: $0=0a$, $sa+ta=(s+t)a$ and
+        $c(ta)=(ct)a$. A line that misses the origin is not a subspace,
+        since it fails (i) (\cref{vector-spaces:fig:subspaces}).
+  \item Let $a_1,\dots,a_n\in\F$. The set
+        $U=\{x\in\F^n: a_1x_1+\dots+a_nx_n=0\}$ is a subspace of $\F^n$:
+        it contains $0$, and if $x,y\in U$ and $c\in\F$, then
+        $\sum_ka_k(x_k+y_k)=\sum_ka_kx_k+\sum_ka_ky_k=0$ and
+        $\sum_ka_k(cx_k)=c\sum_ka_kx_k=0$. In $\R^3$, with $a\ne0$, this
+        is a plane through the origin. The set where
+        $a_1x_1+\dots+a_nx_n=1$ is not a subspace: it does not contain
+        $0$.
+  \item The continuous functions $[0,1]\to\R$ form a subspace $C[0,1]$ of
+        $\R^{[0,1]}$: the zero function is continuous, and sums and
+        multiples of continuous functions are continuous (\emph{Real
+        Analysis}, Chapter~6). The differentiable functions on $(0,1)$
+        form a subspace of $\R^{(0,1)}$, for the same reason
+        (\emph{Real Analysis}, Chapter~7).
+  \item In $\R^\infty$, the convergent sequences form a subspace, and so
+        do the sequences that converge to $0$; the sequences that converge
+        to $1$ do not (\cref{vector-spaces:exr:sequences}).
+  \item $\Poly_m(\F)$ is a subspace of $\Poly(\F)$, which is a subspace of
+        $\F^\F$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % left: R^2 with a line through 0 and a line missing 0
+  \draw[->,gray] (-2.4,0) -- (2.6,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.6) -- (0,2.2) node[above] {$x_2$};
+  \draw[very thick,blue!70!black] (-2.2,-1.1) -- (2.4,1.2)
+    node[right] {$L$};
+  \draw[very thick,red!70!black,dashed] (-2.2,-0.1) -- (2.0,2.0)
+    node[right] {$L'$};
+  \draw[->,thick] (0,0) -- (1.6,0.8) node[below right] {$a$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+  % right: R^3 with a plane and a line through 0
+  \begin{scope}[xshift=6.5cm,y={(0cm,1cm)},x={(1cm,0cm)},
+      z={(-0.45cm,-0.35cm)}]
+    \draw[->,gray] (0,0,0) -- (2.6,0,0) node[right] {$x_1$};
+    \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
+    \draw[->,gray] (0,0,0) -- (0,0,3.0) node[below left] {$x_3$};
+    \filldraw[blue!70!black,fill=blue!15,opacity=0.8]
+      (-1.5,0.6,-1.5) -- (1.5,0.6,-1.5) -- (1.5,-0.6,1.5)
+      -- (-1.5,-0.6,1.5) -- cycle;
+    \node[blue!70!black] at (1.9,0.75,-1.5) {$P$};
+    \draw[very thick,green!50!black] (-0.6,-1.2,-0.3) -- (0.9,1.8,0.45)
+      node[above] {$\ell$};
+    \fill (0,0,0) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: in $\R^2$ the line $L$ through $0$ spanned by $a$ is a
+subspace; the parallel line $L'$ is not, since $0\notin L'$. Right: in
+$\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
+\label{vector-spaces:fig:subspaces}
+\end{figure}
+
+\begin{proposition}[Intersections of subspaces]
+\label{vector-spaces:prop:intersection}
+Let $(U_i)_{i\in I}$ be a non-empty family of subspaces of $V$. Then
+$\bigcap_{i\in I}U_i$ is a subspace of $V$.
+\end{proposition}
+
+\begin{proof}
+Let $U=\bigcap_iU_i$. We check the conditions of
+\cref{vector-spaces:prop:subspace-test}. Each $U_i$ contains $0$, so $U$
+does. If $u,w\in U$ and $a\in\F$, then for every $i$ we have $u,w\in U_i$,
+hence $u+w\in U_i$ and $au\in U_i$, because $U_i$ is a subspace; so
+$u+w\in U$ and $au\in U$.
+\end{proof}
+
+The union of two subspaces is in general not a subspace: the union of the
+two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$.
+\Cref{vector-spaces:exr:union} shows that a union $U_1\cup U_2$ is a
+subspace only when one of $U_1$, $U_2$ contains the other. The smallest
+subspace that contains both is their \emph{sum}
+(\cref{vector-spaces:sec:sums}).
+
+% =====================================================================
+\section{Linear combinations and span}
+\label{vector-spaces:sec:span}
+% =====================================================================
+
+\begin{definition}[Linear combination, span]
+\label{vector-spaces:def:span}
+Let $V$ be a vector space over $\F$.
+\begin{enumerate}
+  \item A \emph{linear combination} of a list $v_1,\dots,v_m$ of vectors
+        of $V$ is a vector of the form $a_1v_1+\dots+a_mv_m$ with
+        $a_1,\dots,a_m\in\F$; the $a_k$ are its \emph{coefficients}.
+  \item The \emph{span} of $v_1,\dots,v_m$, written
+        $\spn(v_1,\dots,v_m)$, is the set of all their linear
+        combinations. The span of the empty list is $\{0\}$.
+  \item More generally, the span $\spn(S)$ of a subset $S\subseteq V$ is
+        the set of all linear combinations of finite lists of elements of
+        $S$; $\spn(\emptyset)=\{0\}$.
+  \item A list (or a set) \emph{spans} $V$ if its span is $V$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[The span is the smallest subspace]
+\label{vector-spaces:prop:span-smallest}
+Let $S$ be a subset of $V$. Then $\spn(S)$ is a subspace of $V$ that
+contains $S$, and every subspace of $V$ that contains $S$ contains
+$\spn(S)$. The same holds for the span of a list.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $\spn(S)$ is a subspace.} It contains $0$, the empty linear
+combination (or $0\cdot s$ for any $s\in S$). A sum of two linear
+combinations of elements of $S$ is a linear combination of the elements
+that occur in either of them, and $c(a_1s_1+\dots+a_ms_m)=(ca_1)s_1+\dots
++(ca_m)s_m$. By \cref{vector-spaces:prop:subspace-test}, $\spn(S)$ is a
+subspace.
+
+\emph{Step 2: $S\subseteq\spn(S)$.} Each $s\in S$ equals $1s$.
+
+\emph{Step 3: minimality.} Let $U$ be a subspace with $S\subseteq U$, and
+let $a_1s_1+\dots+a_ms_m$ be a linear combination of elements of $S$. Each
+$a_ks_k$ is in $U$ (closed under scalar multiplication), and so is their
+sum (closed under addition, applied $m-1$ times). So $\spn(S)\subseteq U$.
+
+The span of a list is the span of the set of its entries, so the same
+holds for lists.
+\end{proof}
+
+\begin{intuition}
+$\spn(S)$ is everything that can be reached from $S$ using the two
+operations of a vector space. In $\R^3$ the span of one non-zero vector is
+the line through $0$ that carries it; the span of two vectors that are not
+on one line is the plane through $0$ that contains them
+(\cref{vector-spaces:fig:span}).
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.45cm,-0.35cm)}]
+  \filldraw[blue!70!black,fill=blue!12]
+    (-0.6,-1.2,-1.6) -- (1.3,2.6,-1.6) -- (1.3,2.6,2.0)
+    -- (-0.6,-1.2,2.0) -- cycle;
+  \node[blue!70!black,right] at (1.3,2.6,-1.6) {$\spn(u,w)$};
+  \draw[->,gray] (0,0,0) -- (2.4,0,0) node[right] {$x_1$};
+  \draw[->,gray] (0,0,0) -- (0,3.0,0) node[above] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,3.2) node[below left] {$x_3$};
+  \draw[->,very thick,red!70!black] (0,0,0) -- (1,2,0)
+    node[right] {$u$};
+  \draw[->,very thick,green!50!black] (0,0,0) -- (0,0,1.5)
+    node[left] {$w$};
+  \draw[dashed] (1,2,0) -- (1,2,1.5) -- (0,0,1.5);
+  \draw[->,very thick,violet] (0,0,0) -- (1,2,1.5)
+    node[left] {$u+w$};
+  \fill (0,0,0) circle (1.3pt);
+\end{tikzpicture}
+\caption{The span of $u=(1,2,0)$ and $w=(0,0,1)$ in $\R^3$ is the plane
+$x_2=2x_1$ through $0$: every vector $au+bw=(a,2a,b)$ lies on it, and
+every point $(s,2s,t)$ of the plane is $su+tw$.}
+\label{vector-spaces:fig:span}
+\end{figure}
+
+\begin{example}[Spans]
+\label{vector-spaces:ex:spans}
+\leavevmode
+\begin{enumerate}
+  \item The \emph{standard basis vectors} $e_1=(1,0,\dots,0)$,
+        $e_2=(0,1,0,\dots,0)$, \dots, $e_n=(0,\dots,0,1)$ span $\F^n$,
+        because $(x_1,\dots,x_n)=x_1e_1+\dots+x_ne_n$.
+  \item The monomials $1,t,\dots,t^m$ span $\Poly_m(\F)$, by the
+        definition of $\Poly_m(\F)$; the set of all monomials
+        $\{1,t,t^2,\dots\}$ spans $\Poly(\F)$. No finite list spans
+        $\Poly(\F)$ when $\F$ is infinite (\cref{ch:dimension}).
+  \item In $\R^3$, is $v=(1,5,4)$ in $\spn(u_1,u_2)$ with $u_1=(1,1,0)$
+        and $u_2=(0,2,2)$? We need $a,b$ with $au_1+bu_2=v$, that is
+        $a=1$, $a+2b=5$ and $2b=4$. The first and last equations give
+        $a=1$, $b=2$, and then $a+2b=1+4=5$: so $v=u_1+2u_2$. For
+        $v'=(1,5,3)$ the same equations give $a=1$, $b=\tfrac32$, and
+        $a+2b=4\ne5$: so $v'\notin\spn(u_1,u_2)$.
+  \item In $\Fmn22$ the four matrices $E_{11},E_{12},E_{21},E_{22}$, where
+        $E_{ij}$ has $1$ in position $(i,j)$ and $0$ elsewhere, span
+        $\Fmn22$:
+        $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}
+        =aE_{11}+bE_{12}+cE_{21}+dE_{22}$. The same holds in $\Fmn mn$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Sums and direct sums}
+\label{vector-spaces:sec:sums}
+% =====================================================================
+
+\begin{definition}[Sum of subspaces]
+\label{vector-spaces:def:sum}
+Let $U_1,\dots,U_m$ be subspaces of $V$. Their \emph{sum} is
+\[
+  U_1+\dots+U_m=\{u_1+\dots+u_m:\ u_1\in U_1,\dots,u_m\in U_m\}.
+\]
+\end{definition}
+
+\begin{proposition}[The sum is the smallest subspace containing each
+summand]
+\label{vector-spaces:prop:sum}
+$U_1+\dots+U_m$ is a subspace of $V$ that contains each $U_k$, and every
+subspace of $V$ that contains $U_1,\dots,U_m$ contains $U_1+\dots+U_m$. In
+other words, $U_1+\dots+U_m=\spn(U_1\cup\dots\cup U_m)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: subspace.} $0=0+\dots+0$ is in the sum. If
+$u=u_1+\dots+u_m$ and $w=w_1+\dots+w_m$ with $u_k,w_k\in U_k$, then
+$u+w=(u_1+w_1)+\dots+(u_m+w_m)$ and $au=au_1+\dots+au_m$, and
+$u_k+w_k$ and $au_k$ are in $U_k$.
+
+\emph{Step 2: each $U_k$ is contained in the sum.} For $u\in U_k$, write
+$u=0+\dots+0+u+0+\dots+0$, with $u$ in position $k$.
+
+\emph{Step 3: minimality.} If a subspace $W$ contains every $U_k$, it
+contains every $u_k\in U_k$, and so every sum $u_1+\dots+u_m$.
+
+The last sentence follows: by Steps~1 and~2 the sum is a subspace that
+contains $U_1\cup\dots\cup U_m$, so it contains its span
+(\cref{vector-spaces:prop:span-smallest}); conversely the span is a
+subspace containing each $U_k$, so it contains the sum by Step~3.
+\end{proof}
+
+In the sum, a vector may have several decompositions $u_1+\dots+u_m$. In
+$\R^2$, with $U_1$ the $x_1$-axis, $U_2$ the $x_2$-axis and $U_3$ the
+diagonal $\{(t,t)\}$, we have $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$.
+The sums in which decompositions are unique are the important ones.
+
+\begin{definition}[Direct sum]
+\label{vector-spaces:def:direct-sum}
+The sum $U_1+\dots+U_m$ is \emph{direct} if every vector of it can be
+written in only one way as $u_1+\dots+u_m$ with $u_k\in U_k$. We then write
+it $U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, the subspaces $U$ and $W$
+are called \emph{complements} of each other in $V$.
+\end{definition}
+
+Uniqueness has to be checked only for the zero vector.
+
+\begin{proposition}[Criterion for a direct sum]
+\label{vector-spaces:prop:direct-criterion}
+Let $U_1,\dots,U_m$ be subspaces of $V$.
+\begin{enumerate}
+  \item The sum $U_1+\dots+U_m$ is direct if and only if the only way to
+        write $0=u_1+\dots+u_m$ with $u_k\in U_k$ is $u_1=\dots=u_m=0$.
+  \item For two subspaces, $U+W$ is direct if and only if $U\cap W=\{0\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If the sum is direct, the decomposition $0=0+\dots+0$ is the only one.
+Conversely, suppose that $0$ has only the trivial decomposition, and let
+$v=u_1+\dots+u_m=w_1+\dots+w_m$ be two decompositions of a vector $v$.
+Subtracting,
+\[
+  0=(u_1-w_1)+\dots+(u_m-w_m),\qquad u_k-w_k\in U_k,
+\]
+so $u_k-w_k=0$, that is $u_k=w_k$, for every $k$.
+
+(ii) Suppose $U+W$ is direct and $v\in U\cap W$. Then $0=v+(-v)$ with
+$v\in U$ and $-v\in W$, so $v=0$ by (i). Conversely, suppose
+$U\cap W=\{0\}$ and $0=u+w$ with $u\in U$, $w\in W$. Then $u=-w$ lies in
+$U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (3.6,0);
+  \draw[->,gray] (0,-1.6) -- (0,2.6);
+  \draw[very thick,blue!70!black] (-2.4,-0.8) -- (3.4,1.1333)
+    node[right] {$U$};
+  \draw[very thick,green!50!black] (-1.2,-1.6) -- (1.95,2.6)
+    node[above] {$W$};
+  % v = (3,2) = u + w with u = 1.5*(3,1)/... compute: U spanned by (3,1),
+  % W spanned by (3,4); (3,2) = a(3,1)+b(3,4): 3a+3b=3, a+4b=2 -> b=1/3,
+  % a=2/3: u=(2,2/3), w=(1,4/3)
+  \coordinate (u) at (2,0.6667);
+  \coordinate (w) at (1,1.3333);
+  \coordinate (v) at (3,2);
+  \draw[dashed] (u) -- (v) -- (w);
+  \draw[->,very thick,red!70!black] (0,0) -- (v) node[above right] {$v$};
+  \draw[->,thick,blue!70!black] (0,0) -- (u) node[below right] {$u$};
+  \draw[->,thick,green!50!black] (0,0) -- (w) node[left] {$w$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+\end{tikzpicture}
+\caption{$\R^2=U\oplus W$ for the lines $U=\spn((3,1))$ and
+$W=\spn((3,4))$. The vector $v=(3,2)$ decomposes uniquely as $v=u+w$, with
+$u=\tfrac23(3,1)=(2,\tfrac23)\in U$ and $w=\tfrac13(3,4)=(1,\tfrac43)\in
+W$: draw through $v$ the parallels to $W$ and to $U$. The complement of
+$U$ is not unique: any line through $0$ other than $U$ is one.}
+\label{vector-spaces:fig:direct-sum}
+\end{figure}
+
+\begin{example}[Direct sums]
+\label{vector-spaces:ex:direct}
+\leavevmode
+\begin{enumerate}
+  \item $\F^n=\spn(e_1)\oplus\dots\oplus\spn(e_n)$: the decomposition of
+        $x$ is $x_1e_1+\dots+x_ne_n$, and it is unique because the $k$-th
+        entry of $a_1e_1+\dots+a_ne_n$ is $a_k$.
+  \item In $\R^2$, two distinct lines $U$, $W$ through $0$ meet only at
+        $0$, so their sum is direct, and $U\oplus W=\R^2$
+        (\cref{vector-spaces:fig:direct-sum}; that the sum is all of
+        $\R^2$ is shown by solving for the decomposition, or by
+        dimension, \cref{ch:dimension}).
+  \item The three lines $U_1,U_2,U_3$ of the paragraph before
+        \cref{vector-spaces:def:direct-sum} meet pairwise only at $0$,
+        yet their sum is not direct, since $(1,1)$ has two
+        decompositions. For more than two subspaces, pairwise trivial
+        intersections are \emph{not} enough
+        (\cref{vector-spaces:exr:three}).
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}
+\Cref{vector-spaces:prop:direct-criterion}(ii) is about two subspaces
+only. For $m\ge3$ the right condition is not ``$U_j\cap U_k=\{0\}$ for
+$j\ne k$'' but, for instance, ``$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for
+$k=2,\dots,m$'' (\cref{vector-spaces:exr:three}).
+\end{pitfall}
+
+\begin{example}[Even and odd functions]
+\label{vector-spaces:ex:even-odd}
+Let $V=\R^\R$, $U_e$ the subspace of even functions ($f(-t)=f(t)$ for all
+$t$) and $U_o$ the subspace of odd functions ($f(-t)=-f(t)$). Then
+$V=U_e\oplus U_o$.
+
+\emph{Step 1: the sum is $V$.} For $f\in V$ put
+\[
+  f_e(t)=\frac{f(t)+f(-t)}2,\qquad f_o(t)=\frac{f(t)-f(-t)}2.
+\]
+Then $f_e$ is even, $f_o$ is odd, and $f_e+f_o=f$. For instance, for
+$f(t)=e^t$ this gives $f_e=\cosh$ and $f_o=\sinh$.
+
+\emph{Step 2: the sum is direct.} If $f$ is even and odd, then
+$f(t)=f(-t)=-f(t)$, so $2f(t)=0$ and $f(t)=0$ for every $t$. Hence
+$U_e\cap U_o=\{0\}$, and the sum is direct by
+\cref{vector-spaces:prop:direct-criterion}.
+
+The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
+uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
+statement is false (\cref{vector-spaces:exr:symmetric}).
+\end{example}
+
+\begin{mlthread}
+A data set with $n$ numerical features is a list of points of $\R^n$, and
+most of machine learning manipulates them with the operations of this
+chapter. A linear model predicts $w_1x_1+\dots+w_nx_n$, a linear
+combination of the features. Averages of data points, gradient steps
+$w-\eta\nabla L(w)$ and the mixing of word embeddings are linear
+combinations in a vector space. Spaces of functions, such as $\R^S$ for a
+set $S$ of inputs, are where regression and kernel methods look for their
+answers.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 1A ($\R^n$ and $\C^n$), 1B (definition of a vector space,
+with $\F^S$), 1C (subspaces, sums, direct sums); span is in 2A.
+\textbf{Johnston.} 1.1 (vector spaces and subspaces, span, with many
+matrix and function examples); direct sums in 1.B.
+\textbf{Roman.} Chapter~1 (vector spaces over an arbitrary field, sums and
+direct sums, including infinite families). \textbf{Loehr.} Chapter~1
+(fields and vector spaces over an arbitrary field).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A field is a set in which one can add, subtract, multiply and
+        divide by non-zero elements; $\Q$, $\R$, $\C$ and $\F_2$ are
+        fields.
+  \item A vector space over $\F$ is a set with an addition and a scalar
+        multiplication satisfying (V1)--(V5); $\F^n$, $\F^S$, $\Fmn mn$
+        and $\Poly(\F)$ are the basic examples.
+  \item A subset is a subspace if and only if it contains $0$ and is
+        closed under addition and scalar multiplication. Intersections of
+        subspaces are subspaces; unions usually are not.
+  \item The span of a set is the smallest subspace containing it, the set
+        of all finite linear combinations of its elements.
+  \item The sum $U_1+\dots+U_m$ is the smallest subspace containing every
+        $U_k$; it is direct when decompositions are unique, which can be
+        tested on $0$, and, for two subspaces, by $U\cap W=\{0\}$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The field with two elements]
+\label{vector-spaces:exr:f2}
+(a) Check that $\F_2$ (\cref{vector-spaces:ex:fields}) satisfies the
+axioms (F3), (F4) and (F5). (b) Show that in every vector space $V$ over
+$\F_2$, $v+v=0$ for all $v\in V$. (c) List the elements of $\F_2^3$. How
+many are there?
+\hint{for (b), $v+v=1v+1v$.}
+\end{exercise}
+
+\begin{exercise}[The fields $\F_p$]
+\label{vector-spaces:exr:fp}
+Let $p$ be a prime and $\F_p=\{0,1,\dots,p-1\}$, with $a+b$ and $ab$ the
+remainders of the integer sum and product in the division by $p$. Granting
+(F1), (F2), (F3) and (F5) (they are inherited from $\Z$), prove (F4): every
+$a$ has an additive inverse, and every $a\ne0$ has a multiplicative
+inverse. Why does the construction fail for $p=4$?
+\hint{for $a\ne0$, the map $x\mapsto ax$ on $\F_p$ is injective, because
+$p$ is prime.}
+\end{exercise}
+
+\begin{exercise}[Is $1v=v$ needed?]
+\label{vector-spaces:exr:one}
+On $V=\R^2$ keep the usual addition, and define $a\odot v=0$ for all
+$a\in\R$ and $v\in V$. Which of the axioms (V1)--(V5) hold for $+$ and
+$\odot$?
+\end{exercise}
+
+\begin{exercise}[Subspaces of $\R^3$]
+\label{vector-spaces:exr:which}
+Which of the following subsets of $\R^3$ are subspaces? Justify.
+(a) $\{x:x_1+2x_2-x_3=0\}$; (b) $\{x:x_1+2x_2-x_3=1\}$;
+(c) $\{x:x_1x_2=0\}$; (d) $\{x:x_1=x_2=x_3\}$;
+(e) $\{x:x_1\le x_2\}$; (f) $\{x:x_1^2+x_2^2=0\}$.
+\end{exercise}
+
+\begin{exercise}[Sequences]
+\label{vector-spaces:exr:sequences}
+Which of the following subsets of $\R^\infty$ are subspaces? Justify.
+(a) the convergent sequences; (b) the sequences converging to $1$;
+(c) the sequences with only finitely many non-zero terms; (d) the bounded
+sequences; (e) the sequences $(x_n)$ with $x_{n+2}=x_{n+1}+x_n$ for every
+$n$.
+\end{exercise}
+
+\begin{exercise}[Unions of subspaces]
+\label{vector-spaces:exr:union}
+Let $U_1$, $U_2$ be subspaces of $V$. Prove that $U_1\cup U_2$ is a
+subspace if and only if $U_1\subseteq U_2$ or $U_2\subseteq U_1$.
+\hint{if neither contains the other, pick $u_1\in U_1\setminus U_2$ and
+$u_2\in U_2\setminus U_1$, and look at $u_1+u_2$.}
+\end{exercise}
+
+\begin{exercise}[Subspaces of $\R^2$]
+\label{vector-spaces:exr:r2}
+Let $U$ be a subspace of $\R^2$ with $U\ne\{0\}$, and let $u=(u_1,u_2)\in U$
+be non-zero. (a) Show that $\spn(u)\subseteq U$. (b) Suppose $U$ contains a
+vector $w=(w_1,w_2)$ with $u_1w_2-u_2w_1\ne0$. Show that every
+$v\in\R^2$ is a linear combination of $u$ and $w$, so $U=\R^2$. (c) Deduce
+that the subspaces of $\R^2$ are $\{0\}$, the lines through $0$, and
+$\R^2$.
+\hint{for (b), solve $au+bw=v$ for $a$ and $b$ by eliminating one
+unknown. For (c), show that if every $w\in U$ has $u_1w_2-u_2w_1=0$, then
+$U=\spn(u)$.}
+\end{exercise}
+
+\begin{exercise}[A span of polynomials]
+\label{vector-spaces:exr:poly-span}
+Show that $\spn(1,\,t-1,\,(t-1)^2)=\Poly_2(\R)$, and write $t^2$ as a
+linear combination of $1$, $t-1$ and $(t-1)^2$.
+\end{exercise}
+
+\begin{exercise}[Symmetric and antisymmetric matrices]
+\label{vector-spaces:exr:symmetric}
+A square matrix $A\in\Fmn nn$ is \emph{symmetric} if $A_{ij}=A_{ji}$ for
+all $i,j$, and \emph{antisymmetric} if $A_{ij}=-A_{ji}$ for all $i,j$.
+(a) Show that both sets are subspaces of $\Fmn nn$. (b) Show that
+$\Fmn nn$ is their direct sum when $2\ne0$ in $\F$. (c) Show that over
+$\F_2$ the two subspaces are equal, so (b) fails.
+\end{exercise}
+
+\begin{exercise}[Direct sums of three subspaces]
+\label{vector-spaces:exr:three}
+Let $U_1,U_2,U_3$ be subspaces of $V$. (a) Prove that the sum
+$U_1+U_2+U_3$ is direct if and only if $U_1\cap U_2=\{0\}$ and
+$(U_1+U_2)\cap U_3=\{0\}$. (b) Give three subspaces of $\R^2$ that pairwise
+meet only at $0$ but whose sum is not direct.
+\end{exercise}

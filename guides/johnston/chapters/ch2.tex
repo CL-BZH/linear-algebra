@@ -398,3 +398,149 @@ eigenvalues of $B$, $\det(I+B)=\prod(1+\mu_k)$ expands into $1$, $\prod
 \mu_k$ and other positive terms. Finally
 $\det(A+B)=\det A\det(I+C)$ with $C=\sqrt A^{-1}B\sqrt A^{-1}$ positive
 definite, and $\det A\,(1+\det C)=\det A+\det B$.
+
+\subsection*{Section 2.3}
+
+\solvedbyjohnston{470}{2.3.1(a, c, e), 2.3.4(a, c, e, g, i), 2.3.5--2.3.7,
+2.3.10, 2.3.12, 2.3.13, 2.3.15--2.3.17, 2.3.19, 2.3.20, 2.3.25, 2.3.26}
+
+Below, the matrices of 2.3.1 are $(a)=\begin{psmallmatrix}-1&3\\3&-1
+\end{psmallmatrix}$, $(b)=\begin{psmallmatrix}1&1&-1\\-1&1&1
+\end{psmallmatrix}$, $(c)=\begin{psmallmatrix}0&2\\1&1\\-2&0
+\end{psmallmatrix}$, $(d)=\begin{psmallmatrix}1&1&-1\\0&1&1\\1&0&1
+\end{psmallmatrix}$, $(e)=\begin{psmallmatrix}2&2&-2\\-4&-1&4\\-4&2&4
+\end{psmallmatrix}$, $(f)=\begin{psmallmatrix}1&1&1&1\\2&2&-2&-2\\
+3&-3&3&-3\end{psmallmatrix}$. All computations were checked by computer.
+
+\begin{joexercise}{2.3.1}{the other parts}
+Singular value decompositions $A=U\Sigma V^*$ of (b), (d), (f).
+\end{joexercise}
+\solutionhead
+(b) $AA\tp=\begin{psmallmatrix}3&-1\\-1&3\end{psmallmatrix}$ has
+eigenvalues $4$, $2$ with eigenvectors $u_1=\frac1{\sqrt2}(1,-1)$,
+$u_2=\frac1{\sqrt2}(1,1)$; $v_k=A\tp u_k/\sigma_k$ gives
+$v_1=\frac1{\sqrt2}(1,0,-1)$, $v_2=(0,1,0)$, completed by
+$v_3=\frac1{\sqrt2}(1,0,1)$. So $\Sigma=\begin{psmallmatrix}2&0&0\\
+0&\sqrt2&0\end{psmallmatrix}$.
+
+(d) $A\tp A=\begin{psmallmatrix}2&1&0\\1&2&0\\0&0&3\end{psmallmatrix}$:
+$v_1=\frac1{\sqrt2}(1,1,0)$, $v_2=(0,0,1)$ (eigenvalue $3$),
+$v_3=\frac1{\sqrt2}(1,-1,0)$ (eigenvalue $1$); $u_k=Av_k/\sigma_k$ gives
+$u_1=\frac1{\sqrt6}(2,1,1)$, $u_2=\frac1{\sqrt3}(-1,1,1)$,
+$u_3=\frac1{\sqrt2}(0,-1,1)$; $\Sigma=\diag(\sqrt3,\sqrt3,1)$.
+
+(f) The rows are orthogonal, with norms $2,4,6$: $A=DQ$ with
+$D=\diag(2,4,6)$ and $Q$ with orthonormal rows
+$q_1=\frac12(1,1,1,1)$, $q_2=\frac12(1,1,-1,-1)$,
+$q_3=\frac12(1,-1,1,-1)$. Ordering, $U=[e_3\mid e_2\mid e_1]$,
+$\Sigma=\begin{psmallmatrix}6&0&0&0\\0&4&0&0\\0&0&2&0\end{psmallmatrix}$,
+$V=[q_3\mid q_2\mid q_1\mid q_4]$ with $q_4=\frac12(1,-1,-1,1)$.
+
+\begin{joexercise}{2.3.2, 2.3.18}{}
+Operator norms and trace norms of the matrices of 2.3.1.
+\end{joexercise}
+\solutionhead
+The singular values are (a) $4,2$; (b) $2,\sqrt2$; (c) $\sqrt6,2$;
+(d) $\sqrt3,\sqrt3,1$; (e) $6\sqrt2,3,0$; (f) $6,4,2$. The operator norm is
+the largest: $4$, $2$, $\sqrt6$, $\sqrt3$, $6\sqrt2$, $6$. The trace norm is
+the sum: $6$, $2+\sqrt2$, $\sqrt6+2$, $2\sqrt3+1$, $6\sqrt2+3$, $12$.
+
+\begin{joexercise}{2.3.3}{}
+Orthonormal bases of the four fundamental subspaces of the matrices of
+2.3.1.
+\end{joexercise}
+\solutionhead
+From an SVD, with $r=\rank A$,
+\begin{align*}
+  \Img A&=\spn(u_1,\dots,u_r),&\Ker A^*&=\spn(u_{r+1},\dots,u_m),\\
+  \Img A^*&=\spn(v_1,\dots,v_r),&\Ker A&=\spn(v_{r+1},\dots,v_n).
+\end{align*}
+\begin{itemize}
+  \item (a), (d): invertible; the ranges are the whole space (standard
+        basis) and the kernels are $\{0\}$.
+  \item (b): $\Img A=\R^2$, $\Ker A^*=\{0\}$; $\Img A^*$ has basis
+        $\frac1{\sqrt2}(1,0,-1)$, $(0,1,0)$; $\Ker A$ has basis
+        $\frac1{\sqrt2}(1,0,1)$.
+  \item (c): $\Img A$ has basis $\frac1{\sqrt5}(0,1,-2)$,
+        $\frac1{\sqrt{30}}(5,2,1)$; $\Ker A^*$ has basis
+        $\frac1{\sqrt6}(-1,2,1)$; $\Img A^*=\R^2$, $\Ker A=\{0\}$.
+  \item (e): $\Img A$ has basis $\frac13(1,-2,-2)$, $\frac13(2,-1,2)$;
+        $\Ker A^*$ has basis $\frac13(-2,-2,1)$; $\Img A^*$ has basis
+        $\frac1{\sqrt2}(-1,0,1)$, $(0,1,0)$; $\Ker A$ has basis
+        $\frac1{\sqrt2}(1,0,1)$.
+  \item (f): $\Img A=\R^3$, $\Ker A^*=\{0\}$; $\Img A^*$ has basis
+        $q_1,q_2,q_3$ and $\Ker A$ has basis $q_4$ (2.3.1(f)).
+\end{itemize}
+
+\begin{joexercise}{2.3.4}{the other parts}
+True or false? (b) If $\sigma$ is a singular value of $A$, $\sigma^2$ is
+one of $A^2$. (d) $\norm{A^*A}=\norm A^2$. (f) The singular values of a
+diagonal matrix are its diagonal entries. (h) $\norm U=1$ for $U$
+unitary.
+\end{joexercise}
+\solutionhead
+(b) False: $A=E_{12}$ has singular values $1,0$, and $A^2=O$. (d) True
+(Johnston's Corollary 2.3.8). (f) False: they are the absolute values
+of the entries. (h) True.
+
+\begin{joexercise}{2.3.8--2.3.9, 2.3.11}{}
+$\abs\lambda\le\norm A$; $\norm A\le\norm A_F\le\sqrt{\rank A}\,\norm A$;
+$\norm{\begin{psmallmatrix}a&-b\\b&a\end{psmallmatrix}}=\sqrt{a^2+b^2}$.
+\end{joexercise}
+\solutionhead
+$\abs\lambda=\norm{Av}\le\norm A$ for a unit eigenvector $v$.
+$\norm A_F^2=\sum_{k\le r}\sigma_k^2$ lies between $\sigma_1^2$ and
+$r\sigma_1^2$. The matrix in 2.3.11 satisfies $A\tp A=(a^2+b^2)I$.
+
+\begin{joexercise}{2.3.14}{}
+$\begin{psmallmatrix}O&A\\A^*&O\end{psmallmatrix}$ has eigenvalues
+$\pm\sigma_1,\pm\sigma_2,\dots$ and $\abs{m-n}$ extra zeros.
+\end{joexercise}
+\solutionhead
+With an SVD, $Av_k=\sigma_ku_k$ and $A^*u_k=\sigma_kv_k$ for
+$k\le p=\min(m,n)$, so $(u_k,\pm v_k)$ is an eigenvector for
+$\pm\sigma_k$. If $m>n$, the $(u_k,0)$ for $k>n$ are eigenvectors for
+$0$ ($A^*u_k=0$); if $n>m$, so are the $(0,v_k)$, $k>m$. These $m+n$
+vectors are orthogonal, hence a basis.
+
+\begin{joexercise}{2.3.21}{}
+Every square matrix is a linear combination of two unitary matrices.
+\end{joexercise}
+\solutionhead
+(a) If $\norm A\le1$, $I-\Sigma^2$ is diagonal with entries
+$1-\sigma_k^2\ge0$. (b) $W_\pm=\Sigma\pm i\sqrt{I-\Sigma^2}$ is diagonal
+with entries $\sigma_k\pm i\sqrt{1-\sigma_k^2}$ of modulus $1$, so
+$UW_\pm V^*$ is unitary. (c) $UW_+V^*+UW_-V^*=2A$ when $\norm A\le1$;
+in general apply this to $A/\norm A$ (and $O=I+(-I)$).
+
+\begin{joexercise}{2.3.22}{}
+If $\begin{psmallmatrix}A&B\\B^*&C\end{psmallmatrix}$ is positive
+semidefinite, then $\Img B\subseteq\Img A$.
+\end{joexercise}
+\solutionhead
+Let $Ax=0$. For $v=(x,ty)$ with $t$ real,
+$0\le v^*Mv=2t\Re(x^*By)+t^2y^*Cy$ for all $t$, so $\Re(x^*By)=0$, and
+with $iy$ in place of $y$, $x^*By=0$ for all $y$: $B^*x=0$. So
+$\Ker A\subseteq\Ker B^*$, and taking complements ($A$ is self-adjoint)
+$\Img B\subseteq\Img A$.
+
+\begin{joexercise}{2.3.23}{}
+Is the operator norm on $\mathcal M_{m,n}$ induced by an inner product?
+\end{joexercise}
+\solutionhead
+If $m,n\ge2$, no: $E_{11}$, $E_{22}$, $E_{11}\pm E_{22}$ all have norm
+$1$, against the parallelogram law (as in 1.D.17). If $m=1$ or $n=1$, the
+operator norm of a row or column is its Euclidean norm, induced by the
+Frobenius inner product.
+
+\begin{joexercise}{2.3.24}{}
+For $A=UT$ (QR), $\sigma_1\cdots\sigma_p=t_{11}\cdots t_{pp}$,
+$p=\min(m,n)$.
+\end{joexercise}
+\solutionhead
+For $m\ge n$: $A^*A=T^*T=T_1^*T_1$, where $T_1$ is the upper
+$n\times n$ block of $T$, so
+$\prod\sigma_k^2=\det(A^*A)=\abs{\det T_1}^2=\prod t_{kk}^2$, and both
+products are non-negative. For $m<n$ the statement fails: $A=(0\ 1)$ has
+the QR decomposition $U=(1)$, $T=(0\ 1)$, so $t_{11}=0$, while
+$\sigma_1=1$.

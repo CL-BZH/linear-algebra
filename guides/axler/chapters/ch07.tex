@@ -874,3 +874,128 @@ decomposition of an invertible matrix, the columns $q_k$ of the unitary
 factor are orthonormal with $\spn(q_1,\dots,q_k)=\spn(a_1,\dots,a_k)$ and
 $\inner{a_k}{q_k}=R_{kk}>0$; by 6B.10 they are the Gram--Schmidt vectors,
 and $R=Q^*A$ follows.
+
+\subsection*{Section 7E}
+
+The singular values of $T\in\Lin(V,W)$ are the square roots of the
+eigenvalues of $T^*T$, with multiplicity, $s_1\ge\dots\ge s_n$, $n=\dim V$.
+The SVD (Theorem~\bookref{svd:thm:svd}) gives orthonormal bases with
+$Te_k=s_kf_k$ for $k\le r=\rank T$ and $Te_k=0$ for $k>r$.
+
+\begin{axexercise}{7E.1--7E.2}{}
+$T=0$ iff all singular values are $0$. For $s>0$: $s$ is a singular value
+iff $Tv=sw$ and $T^*w=sv$ for some non-zero $v$, $w$.
+\end{axexercise}
+\solutionhead
+$T^*T$ is diagonalisable, so it is $0$ iff its eigenvalues are, and
+$T^*T=0$ iff $T=0$ (7A.2). For 7E.2: if $T^*Tv=s^2v$, $v\ne0$, put
+$w=Tv/s$; then $T^*w=sv$, and $w\ne0$ as $\norm{Tv}=s\norm v$. Conversely
+$T^*Tv=sT^*w=s^2v$.
+
+\begin{axexercise}{7E.3}{}
+$T\in\Lin(\C^2)$ with only eigenvalue $0$ and singular values $5$, $0$.
+\end{axexercise}
+\solutionhead
+$T(x,y)=(5y,0)$: nilpotent, and $T^*T(x,y)=(0,25y)$ has eigenvalues $25$,
+$0$.
+
+\begin{axexercise}{7E.4, 7E.14, 7E.15}{}
+$\{\norm{Tv}:\norm v=1\}=[s_n,s_1]$; hence $s_n\norm v\le\norm{Tv}$, and
+every eigenvalue satisfies $s_n\le\abs\lambda\le s_1$.
+\end{axexercise}
+\solutionhead
+With $T^*Te_k=s_k^2e_k$ in an orthonormal basis and $v=\sum a_ke_k$ a
+unit vector, $\norm{Tv}^2=\inner{T^*Tv}v=\sum s_k^2\abs{a_k}^2$, an average
+of the $s_k^2$ with weights summing to $1$: it lies in $[s_n^2,s_1^2]$.
+Along $v=\cos t\,e_n+\sin t\,e_1$, $t\in[0,\pi/2]$, it takes every value in
+between. Homogeneity gives 7E.14, and $Tv=\lambda v$ with $\norm v=1$
+gives 7E.15.
+
+\begin{axexercise}{7E.5--7E.6}{}
+Singular values of $T(x,y)=(-4y,x)$ on $\C^2$, and of $D$ on
+$\Poly_2(\R)$ with $\inner pq=\int_{-1}^1pq$.
+\end{axexercise}
+\solutionhead
+$T^*(x,y)=(y,-4x)$, so $T^*T(x,y)=(x,16y)$: singular values $4$, $1$.
+For $D$, the orthonormal basis $\frac1{\sqrt2}$, $\sqrt{\frac32}\,x$,
+$\sqrt{\frac58}(3x^2-1)$ gives the matrix
+$A=\begin{psmallmatrix}0&\sqrt3&0\\0&0&\sqrt{15}\\0&0&0\end{psmallmatrix}$
+and $A^*A=\diag(0,3,15)$: singular values $\sqrt{15}$, $\sqrt3$, $0$.
+(Computed symbolically.)
+
+\begin{axexercise}{7E.7, 7E.12}{}
+If $T$ is self-adjoint, or normal over $\C$, its singular values are the
+$\abs{\lambda_k}$. They need not square under $T\mapsto T^2$ in general,
+but do for normal $T$.
+\end{axexercise}
+\solutionhead
+With $Te_k=\lambda_ke_k$ in an orthonormal basis, $T^*e_k=\conj{\lambda_k}
+e_k$ and $T^*Te_k=\abs{\lambda_k}^2e_k$. For normal $T$, $T^2$ is normal
+with eigenvalues $\lambda_k^2$, so its singular values are
+$\abs{\lambda_k}^2$. For $T=E_{12}$ on $\F^2$ the singular values are
+$1,0$ but $T^2=0$.
+
+\begin{axexercise}{7E.8}{}
+If $Tv=\sum_{k\le m}s_k\inner v{e_k}f_k$ with orthonormal lists and
+$s_1\ge\dots\ge s_m>0$, then $(f_k)$ is an orthonormal basis of $\Img T$,
+$(e_k)$ one of $(\Ker T)^\perp$, the $s_k$ are the positive singular
+values, $T^*Te_k=s_k^2e_k$, and $TT^*w=\sum s_k^2\inner w{f_k}f_k$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} $\Img T\subseteq\spn(f_k)$ and $f_k=T(e_k/s_k)$, which
+gives (a). $Tv=0$ iff all $\inner v{e_k}=0$, so $\Ker T=
+\spn(e_k)^\perp$, which gives (b).
+
+\emph{Step 2.} $\inner{Tv}w=\sum s_k\inner v{e_k}\inner{f_k}w$ shows
+$T^*w=\sum s_k\inner w{f_k}e_k$. Then $T^*Tv=\sum s_k^2\inner v{e_k}e_k$
+and $TT^*w=\sum s_k^2\inner w{f_k}f_k$.
+
+\emph{Step 3.} So $T^*Te_k=s_k^2e_k$ and $T^*T=0$ on $\spn(e_k)^\perp$:
+the non-zero eigenvalues of $T^*T$ are the $s_k^2$, which gives (c).
+
+\begin{axexercise}{7E.9--7E.10}{}
+$T$ and $T^*$ have the same positive singular values; if $T$ is
+invertible, $T^{-1}$ has singular values $1/s_n,\dots,1/s_1$.
+\end{axexercise}
+\solutionhead
+From the SVD, $T^*w=\sum_{k\le r}s_k\inner w{f_k}e_k$, an expansion of the
+form of 7E.8, so the positive singular values of $T^*$ are the $s_k$. If
+$T$ is invertible, $r=n=\dim W$ and $T^{-1}w=\sum_k s_k^{-1}\inner w{f_k}
+e_k$ (apply $T$ to check); 7E.8 gives the $n$ singular values
+$1/s_k$.
+
+\begin{axexercise}{7E.11}{}
+For an orthonormal basis $(v_k)$: $\sum\norm{Tv_k}^2=\sum s_k^2$, and
+$\sum\inner{Tv_k}{v_k}=\sum s_k$ if $T$ is positive.
+\end{axexercise}
+\solutionhead
+By 7A.5 the left side of (a) does not depend on the orthonormal basis;
+in a basis of eigenvectors of $T^*T$ it is $\sum\inner{T^*Te_k}{e_k}=
+\sum s_k^2$. For (b), $\inner{Tv_k}{v_k}=\norm{\sqrt Tv_k}^2$, so (a) for
+$\sqrt T$ gives the sum of the squared singular values of $\sqrt T$,
+that is, of the eigenvalues of $T$ (7E.7), which are the singular values
+of $T$.
+
+\begin{axexercise}{7E.13}{}
+$T_1$, $T_2\in\Lin(V)$ have the same singular values iff $T_1=S_1T_2S_2$
+with $S_1$, $S_2$ unitary.
+\end{axexercise}
+\solutionhead
+$(S_1T_2S_2)^*(S_1T_2S_2)=S_2^{-1}(T_2^*T_2)S_2$ has the eigenvalues of
+$T_2^*T_2$. Conversely take SVDs $T_ie^i_k=s_kf^i_k$ with orthonormal
+bases of $V$, and let $S_2e^1_k=e^2_k$, $S_1f^2_k=f^1_k$, both unitary.
+Then $S_1T_2S_2e^1_k=s_kS_1f^2_k=s_kf^1_k=T_1e^1_k$.
+
+\begin{axexercise}{7E.16--7E.17}{}
+$(T^*)^\dagger=(T^\dagger)^*$; $T$ is self-adjoint iff $T^\dagger$ is.
+\end{axexercise}
+\solutionhead
+By Definition~\bookref{svd:def:pinv}, $T^\dagger f_k=e_k/s_k$ for $k\le r$
+and $0$ for $k>r$; Theorem~\bookref{svd:thm:pinv} shows this does not
+depend on the SVD chosen. $T^*f_k=s_ke_k$ ($k\le r$) and $T^*f_k=0$
+($k>r$) is an SVD of $T^*$, so $(T^*)^\dagger e_k=f_k/s_k$ for $k\le r$
+and $0$ otherwise. And $T^\dagger w=\sum_{k\le r}s_k^{-1}\inner w{f_k}e_k$
+has adjoint $v\mapsto\sum_{k\le r}s_k^{-1}\inner v{e_k}f_k$ (Step~2 of
+7E.8): the same map. For 7E.17, if $T=T^*$ then
+$T^\dagger=(T^*)^\dagger=(T^\dagger)^*$; conversely apply this to
+$T^\dagger$, as $(T^\dagger)^\dagger=T$.

@@ -75,6 +75,16 @@ references instead of proofs; Ch. 5 quotes the volume theorem (proved in
 Advanced Calculus for ML); Ch. 6 quotes the fundamental theorem of
 algebra (proved in Complex Analysis).
 
+## Guides
+
+- `guides/axler`: Chapters 1--3 written (all exercises of 1A--3F solved).
+  Next: Axler Chapter 4 (polynomials), 5A--5E, 6A--6C, 7A--7F, 8A--8D,
+  9A--9D. Exercise texts are in Axler's open-access PDF; the solutions
+  restate each exercise in our words.
+- `guides/johnston`: not started (Johnston has solutions to selected
+  exercises in his Appendix C; the guide should point to them and solve
+  the others).
+
 ## After the chapters
 
 1. Reading guides to Axler and Johnston (`guides/axler`, `guides/johnston`,

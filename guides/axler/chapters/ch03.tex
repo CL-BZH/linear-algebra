@@ -908,8 +908,8 @@ dimension less than $m$, contained in every translate that contains the
 $v_k$.
 \end{axexercise}
 \solutionhead
-(a, c) $\sum\lambda_kv_k=v_1+\sum_{k\ge2}\lambda_k(v_k-v_1)$ when
-$\sum\lambda_k=1$, and conversely $v_1+\sum_{k\ge2}\mu_k(v_k-v_1)$ has this
+(a, c) If $\sum\lambda_k=1$, then
+$\sum\lambda_kv_k=v_1+\sum_{k\ge2}\lambda_k(v_k-v_1)$, and conversely $v_1+\sum_{k\ge2}\mu_k(v_k-v_1)$ has this
 form with $\lambda_1=1-\sum\mu_k$. So $A=v_1+\spn(v_2-v_1,\dots,v_m-v_1)$,
 a translate of a subspace of dimension at most $m-1$.
 (b) If $B=b+W$ contains the $v_k$, then $B=v_1+W$ and $v_k-v_1\in W$, so
@@ -959,3 +959,216 @@ If $T=S\pi$, $T$ vanishes on $\operatorname{null}\pi=U$. The converse is
 the universal property of the quotient, the book's
 Theorem~\bookref{duality:thm:universal}: $S(v+U)=Tv$ is well defined
 because $v+U=v'+U$ implies $v-v'\in U\subseteq\operatorname{null}T$.
+
+\subsection*{Section 3F}
+
+\begin{axexercise}{3F.1--3F.2}{}
+A linear functional is surjective or zero. Three linear functionals on
+$\R^{[0,1]}$.
+\end{axexercise}
+\solutionhead
+The range of $\varphi$ is a subspace of $\F$, so it is $\{0\}$ or $\F$.
+On the space of all functions $[0,1]\to\R$: $f\mapsto f(0)$, $f\mapsto
+f(\frac12)$ and $f\mapsto f(0)+f(1)$. (Integrals are not defined on all
+functions.)
+
+\begin{axexercise}{3F.3--3F.4}{}
+If $v\ne0$, some $\varphi$ has $\varphi(v)=1$. If $U\ne V$, some
+$\varphi\ne0$ vanishes on $U$.
+\end{axexercise}
+\solutionhead
+Extend $v$ to a basis and take the first vector of the dual basis. For
+$U\ne V$, $\dim\ann U=\dim V-\dim U>0$ (Axler 3.125; the book's
+Theorem~\bookref{duality:thm:annihilator-dim}).
+
+\begin{axexercise}{3F.5}{}
+The coordinates $\varphi_k(v)$ of $Tv$ in a basis of $\operatorname{range}T$
+are linear functionals.
+\end{axexercise}
+\solutionhead
+$\varphi_k=\psi_k\circ T$, where $\psi_k$ is the $k$-th vector of the dual
+basis of $w_1,\dots,w_m$ in $(\operatorname{range}T)'$; a composite of
+linear maps is linear.
+
+\begin{axexercise}{3F.6--3F.7}{}
+$\operatorname{null}\varphi\subseteq\operatorname{null}\beta$ iff
+$\beta=c\varphi$. $(V_1\times\dots\times V_m)'\cong V_1'\times\dots\times
+V_m'$.
+\end{axexercise}
+\solutionhead
+The first is the book's Exercise~\bookref{duality:exr:proportional}; the
+second is 3E.3 with $W=\F$.
+
+\begin{axexercise}{3F.8}{}
+$\Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v))$ and $\Lambda(a)=\sum a_kv_k$
+are inverse to each other.
+\end{axexercise}
+\solutionhead
+$\Gamma\Lambda(a)=(\varphi_j(\sum_ka_kv_k))_j=(a_j)_j$ since
+$\varphi_j(v_k)=\delta_{jk}$, and $\Lambda\Gamma(v)=\sum\varphi_k(v)v_k=v$
+(Axler 3.114).
+
+\begin{axexercise}{3F.9--3F.10}{Taylor coefficients}
+The dual basis of $1,x,\dots,x^m$ is $p\mapsto p^{(k)}(0)/k!$; the
+dual basis of $1,(x-5),\dots,(x-5)^m$ is $p\mapsto p^{(k)}(5)/k!$.
+\end{axexercise}
+\solutionhead
+The $k$-th derivative of $(x-a)^j$ is $0$ if $k>j$, and
+$\frac{j!}{(j-k)!}(x-a)^{j-k}$ if $k\le j$; at $x=a$ it is non-zero only
+for $j=k$, where it equals $k!$. So $p\mapsto p^{(k)}(a)/k!$ takes the value
+$\delta_{jk}$ on $(x-a)^j$; these functionals are linear, so they are the
+dual basis. For $a=5$ the list $1,\dots,(x-5)^m$ is a basis by 2C.9
+(degrees $0,\dots,m$).
+
+\begin{axexercise}{3F.11--3F.13}{}
+$\psi=\sum\psi(v_k)\varphi_k$; $(S+T)'=S'+T'$, $(\lambda T)'=\lambda T'$,
+$\id'=\id$.
+\end{axexercise}
+\solutionhead
+Both sides of the first identity take the value $\psi(v_j)$ at $v_j$, so
+they agree on a basis. For the dual maps, evaluate on $\varphi$:
+$\varphi\circ(S+T)=\varphi\circ S+\varphi\circ T$,
+$\varphi\circ(\lambda T)=\lambda(\varphi\circ T)$ and $\varphi\circ\id=
+\varphi$.
+
+\begin{axexercise}{3F.14}{}
+For $T(x,y,z)=(4x+5y+6z,7x+8y+9z)$, describe $T'(\varphi_1)$ and
+$T'(\varphi_2)$.
+\end{axexercise}
+\solutionhead
+$T'(\varphi_1)=\varphi_1\circ T$ is $(x,y,z)\mapsto4x+5y+6z$, that is
+$4\psi_1+5\psi_2+6\psi_3$; likewise $T'(\varphi_2)=7\psi_1+8\psi_2+9\psi_3$.
+The coefficients are the rows of the matrix of $T$, as Axler 3.132
+predicts.
+
+\begin{axexercise}{3F.15}{}
+For $(Tp)(x)=x^2p(x)+p''(x)$: describe $T'(\varphi)$ for $\varphi(p)=
+p'(4)$, and compute $(T'(\varphi))(x^3)$ for $\varphi(p)=\int_0^1p$.
+\end{axexercise}
+\solutionhead
+(a) $(T'\varphi)(p)=(x^2p+p'')'(4)=8p(4)+16p'(4)+p'''(4)$. (b)
+$(T'\varphi)(x^3)=\int_0^1(x^5+6x)\dd x=\frac16+3=\frac{19}6$.
+
+\begin{axexercise}{3F.16--3F.18}{}
+For finite-dimensional spaces: $T'=0$ iff $T=0$; $T$ is invertible iff
+$T'$ is; $T\mapsto T'$ is an isomorphism $\Lin(V,W)\to\Lin(W',V')$.
+\end{axexercise}
+\solutionhead
+(16) If $Tv\ne0$, choose $\varphi\in W'$ with $\varphi(Tv)=1$ (3F.3); then
+$(T'\varphi)(v)=1$. (17) If $T$ is invertible, $(T^{-1})'T'=(TT^{-1})'=\id$
+and $T'(T^{-1})'=\id$. Conversely, if $T'$ is invertible it is injective,
+so $T$ is surjective, and surjective, so $T$ is injective (Axler 3.129,
+3.131; the book's Theorem~\bookref{duality:thm:transpose-kernel}).
+(18) The map is linear (3F.12) and injective (3F.16), and both spaces have
+dimension $\dim V\dim W$.
+
+\begin{axexercise}{3F.19--3F.22}{Annihilators}
+$\ann U=\{\varphi:U\subseteq\operatorname{null}\varphi\}$; $U=\{v:
+\varphi(v)=0\ \forall\varphi\in\ann U\}$; $\ann W\subseteq\ann U$ iff
+$U\subseteq W$; $\ann{(U+W)}=\ann U\cap\ann W$ and $\ann{(U\cap W)}=\ann
+U+\ann W$.
+\end{axexercise}
+\solutionhead
+(19) is the definition. (20) is the book's
+Corollary~\bookref{duality:cor:cut-out}. (21) If $U\subseteq W$, a form
+vanishing on $W$ vanishes on $U$. If $u\in U\setminus W$, extend a basis of
+$W$, followed by $u$, to a basis of $V$, and take the dual basis vector
+of $u$: it lies in $\ann W$ but not in $\ann U$. The equality version
+follows. (22) is the book's
+Exercise~\bookref{duality:exr:sum-intersection}.
+
+\begin{axexercise}{3F.26}{}
+A subspace $\Omega$ of $V'$ is the annihilator of
+$N=\{v:\varphi(v)=0\ \forall\varphi\in\Omega\}$.
+\end{axexercise}
+\solutionhead
+Clearly $\Omega\subseteq\ann N$. Let $\varphi_1,\dots,\varphi_r$ be a basis
+of $\Omega$ and $\Gamma(v)=(\varphi_1(v),\dots,\varphi_r(v))$, so
+$N=\operatorname{null}\Gamma$. $\Gamma$ is surjective: otherwise its range
+is a proper subspace of $\F^r$, annihilated by a non-zero form
+$y\mapsto\sum c_ky_k$ (3F.4), and then $\sum c_k\varphi_k(v)=0$ for all
+$v$, a relation among the $\varphi_k$. So $\dim N=\dim V-r$, and
+$\dim\ann N=r=\dim\Omega$: the inclusion is an equality.
+
+\begin{axexercise}{3F.23}{}
+$\spn(\varphi_1,\dots,\varphi_m)=\ann{\bigl(\bigcap\operatorname{null}
+\varphi_k\bigr)}=\{\varphi:\bigcap\operatorname{null}\varphi_k\subseteq
+\operatorname{null}\varphi\}$.
+\end{axexercise}
+\solutionhead
+The last two sets are equal by 3F.19. Let $\Omega$ be the span; the set
+of vectors killed by all of $\Omega$ is $N=\bigcap\operatorname{null}
+\varphi_k$, and 3F.26 gives $\Omega=\ann N$.
+
+\begin{axexercise}{3F.24--3F.25}{}
+For $\Gamma(\varphi)=(\varphi(v_1),\dots,\varphi(v_m))$ on $V'$: the $v_k$
+span $V$ iff $\Gamma$ is injective, and are independent iff $\Gamma$ is
+surjective. For $\Gamma(v)=(\varphi_1(v),\dots,\varphi_m(v))$ on $V$: the
+$\varphi_k$ span $V'$ iff $\Gamma$ is injective, and are independent iff
+$\Gamma$ is surjective.
+\end{axexercise}
+\solutionhead
+(24) $\Gamma(\varphi)=0$ iff $\varphi\in\ann{\spn(v_1,\dots,v_m)}$, which is
+$\{0\}$ iff the span is $V$ (3.127). If the $v_k$ are independent, extend
+them to a basis; the dual basis vectors $\varphi_k$ satisfy
+$\Gamma(\varphi_k)=e_k$, so $\Gamma$ is surjective. If $\sum a_kv_k=0$
+non-trivially, every $\Gamma(\varphi)$ satisfies $\sum a_ky_k=0$, so
+$\Gamma$ is not surjective.
+(25) $\operatorname{null}\Gamma=\bigcap\operatorname{null}\varphi_k$; by
+3F.23 it is $\{0\}$ iff $\spn(\varphi_k)=\ann{\{0\}}=V'$. The argument of
+3F.26 shows that independent $\varphi_k$ give a surjective $\Gamma$; and if
+$\Gamma$ is surjective and $\sum c_k\varphi_k=0$, then $\sum c_ky_k=0$ for
+every $y\in\F^m$, so $c=0$.
+
+\begin{axexercise}{3F.27--3F.29}{}
+(27) If $T\in\Lin(\Poly_5(\R))$ has $\operatorname{null}T'=\spn(\varphi)$
+with $\varphi(p)=p(8)$, then $\operatorname{range}T=\{p:p(8)=0\}$. (28)
+Independent $\varphi_1,\dots,\varphi_m$ have $\dim\bigcap
+\operatorname{null}\varphi_k=\dim V-m$. (29) If $\operatorname{null}T'=
+\spn(\varphi)$ then $\operatorname{range}T=\operatorname{null}\varphi$;
+if $\operatorname{range}T'=\spn(\psi)$ then $\operatorname{null}T=
+\operatorname{null}\psi$.
+\end{axexercise}
+\solutionhead
+(29) $\operatorname{null}T'=\ann{(\operatorname{range}T)}$ (Axler 3.128),
+so $\ann{(\operatorname{range}T)}=\spn(\varphi)$, and by 3F.20
+$\operatorname{range}T$ is the set killed by $\spn(\varphi)$, which is
+$\operatorname{null}\varphi$. Likewise $\operatorname{range}T'=
+\ann{(\operatorname{null}T)}$ (3.130) gives $\operatorname{null}T=
+\operatorname{null}\psi$. (27) is the first case. (28) $\Gamma$ of 3F.25 is
+surjective, and $\dim\operatorname{null}\Gamma=\dim V-m$.
+
+\begin{axexercise}{3F.30}{}
+Every basis of $V'$ is the dual basis of some basis of $V$.
+\end{axexercise}
+\solutionhead
+$\Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v))$ is injective and surjective
+by 3F.25. Let $v_j=\Gamma^{-1}(e_j)$; then $\varphi_k(v_j)=\delta_{kj}$,
+and the $v_j$ form a basis (image of a basis under an isomorphism), whose
+dual basis is $(\varphi_k)$.
+
+\begin{axexercise}{3F.31}{}
+For the inclusion $i\colon U\to V$: $\operatorname{null}i'=\ann U$,
+$\operatorname{range}i'=U'$, and $V'/\ann U\cong U'$.
+\end{axexercise}
+\solutionhead
+$i'(\varphi)=\varphi|_U$, which is $0$ iff $\varphi\in\ann U$. Every
+$\psi\in U'$ extends to $V$ (3A.13), so $i'$ is surjective. The first
+isomorphism theorem gives $V'/\ann U\cong U'$.
+
+\begin{axexercise}{3F.32}{The double dual}
+$\Lambda v(\varphi)=\varphi(v)$ is linear, $T''\Lambda=\Lambda T$, and
+$\Lambda$ is an isomorphism in finite dimension.
+\end{axexercise}
+\solutionhead
+This is the book's Theorem~\bookref{duality:thm:double-dual}, except
+naturality: $(T''\Lambda v)(\varphi)=(\Lambda v)(T'\varphi)=
+(T'\varphi)(v)=\varphi(Tv)=(\Lambda Tv)(\varphi)$.
+
+\begin{axexercise}{3F.33}{}
+$\pi'\colon(V/U)'\to V'$ is an isomorphism onto $\ann U$.
+\end{axexercise}
+\solutionhead
+$\pi'(\psi)=\psi\circ\pi$. If it is $0$, then $\psi=0$ because $\pi$ is
+surjective. Its values vanish on $U$; conversely every $\varphi\in\ann U$
+factors as $\psi\circ\pi$ (3E.19). No finite dimension is needed.

@@ -77,8 +77,8 @@ algebra (proved in Complex Analysis).
 
 ## Guides
 
-- `guides/axler`: Chapters 1--6 written (all exercises of 1A--6C solved).
-  Next: 7A--7F, 8A--8D, 9A--9D. Exercise texts are in Axler's open-access PDF; the solutions
+- `guides/axler`: Chapters 1--7 written (all exercises of 1A--7F solved).
+  Next: 8A--8D, 9A--9D. Exercise texts are in Axler's open-access PDF; the solutions
   restate each exercise in our words.
 - `guides/johnston`: not started (Johnston has solutions to selected
   exercises in his Appendix C; the guide should point to them and solve

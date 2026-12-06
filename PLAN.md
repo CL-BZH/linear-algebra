@@ -88,9 +88,18 @@ algebra (proved in Complex Analysis).
 
 1. Reading guides to Axler and Johnston: done (CI builds both).
 2. The full pass: figures, proofs split into steps, a stricter review by
-   fresh reviewers, fixes.
-3. Cross-book: let Advanced Calculus for ML and Functional Analysis cite
-   this book.
+   fresh reviewers, fixes. Done: figures (Fig. 15.1 redrawn with the
+   three projections; new Fig. 10.2 polar decomposition, data from
+   `tools/polar_data.py`; new Fig. 16.2 CP decomposition) and proofs in
+   steps (new Lemma 7.3, divisors of a split polynomial, used by 7.4,
+   7.17 and 8.3). To do: the review (four Fable reviewers, Ch. 1--4,
+   5--8, 9--12, 13--16 with solutions; prompt kept in the session), then
+   the fixes.
+3. Cross-book: done. Advanced Calculus for ML cites Ch. 1--4, 9, 13--15,
+   Thm 3.9, Def. 4.18, 10.1, Thms 10.6, 10.8, 10.15, 11.2, 11.9;
+   Functional Analysis cites Ch. 1--4, Thms 7.6, 10.6, 10.8, 10.12, 11.2.
+   Re-check these numbers after any change that renumbers Ch. 3, 4, 7,
+   10 or 11.
 
 ## Promises made in written chapters (to keep)
 

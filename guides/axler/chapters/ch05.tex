@@ -797,3 +797,126 @@ $T$ has an upper-triangular matrix in some basis $v_1,\dots,v_n$
 (Theorem~\bookref{triangular:thm:triangularisation}), and
 $\spn(v_1,v_2)$ is invariant
 (Proposition~\bookref{triangular:prop:flag}).
+
+\subsection*{Section 5C}
+
+Throughout, ``$T$ is triangularisable'' means that $T$ has an
+upper-triangular matrix in some basis; by
+Theorem~\bookref{triangular:thm:triangularisation} this happens iff $m_T$
+is a product of factors $z-\lambda$, $\lambda\in\F$.
+
+\begin{axexercise}{5C.1}{}
+Prove or refute: if $T^2$ is triangularisable, so is $T$.
+\end{axexercise}
+\solutionhead
+False. The rotation $T(x,y)=(-y,x)$ on $\R^2$ has $T^2=-\id$, which is
+diagonal. $T$ has no eigenvalue, while the first vector of a basis giving
+an upper-triangular matrix is an eigenvector.
+
+\begin{axexercise}{5C.2}{}
+For upper-triangular $A$, $B$ with diagonals $(\alpha_k)$, $(\beta_k)$,
+$A+B$ and $AB$ are upper triangular with diagonals $(\alpha_k+\beta_k)$
+and $(\alpha_k\beta_k)$.
+\end{axexercise}
+\solutionhead
+The sum is clear. For $j\ge k$, $(AB)_{jk}=\sum_iA_{ji}B_{ik}$, and a term
+is non-zero only if $j\le i$ and $i\le k$. For $j>k$ there is no such $i$;
+for $j=k$ only $i=j$ remains, giving $\alpha_j\beta_j$.
+
+\begin{axexercise}{5C.3}{}
+If $T$ is invertible with an upper-triangular matrix in $v_1,\dots,v_n$,
+diagonal $\lambda_1,\dots,\lambda_n$, then so is $T^{-1}$, with diagonal
+$1/\lambda_1,\dots,1/\lambda_n$.
+\end{axexercise}
+\solutionhead
+$U_k=\spn(v_1,\dots,v_k)$ is $T$-invariant
+(Proposition~\bookref{triangular:prop:flag}). $T|_{U_k}$ is injective, so
+$T(U_k)=U_k$, hence $T^{-1}(U_k)=U_k$: the matrix of $T^{-1}$ is upper
+triangular. The product of the two matrices is $I$, so by 5C.2 the
+diagonal entries $\mu_k$ of the second satisfy $\lambda_k\mu_k=1$.
+
+\begin{axexercise}{5C.4--5C.5}{}
+An invertible operator with only zeros on the diagonal of some matrix,
+and a non-invertible one with only non-zero diagonal entries.
+\end{axexercise}
+\solutionhead
+$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ is invertible (it is its
+own inverse). $\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ has rank
+$1$.
+
+\begin{axexercise}{5C.6}{}
+For $\F=\C$ and $1\le k\le\dim V$, $T$ has a $k$-dimensional invariant
+subspace.
+\end{axexercise}
+\solutionhead
+Take a basis giving an upper-triangular matrix; $\spn(v_1,\dots,v_k)$
+is invariant.
+
+\begin{axexercise}{5C.7}{}
+(a) For each $v$ there is a unique monic $p_v$ of least degree with
+$p_v(T)v=0$. (b) $p_v$ divides $m_T$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: the set $I_v=\{p:p(T)v=0\}$.} It is a subspace, contains
+$m_T\ne0$, and $pq\in I_v$ whenever $p\in I_v$, since
+$(qp)(T)v=q(T)\bigl(p(T)v\bigr)$.
+
+\emph{Step 2: existence and uniqueness.} $I_v$ contains monic polynomials;
+take one, $p_v$, of least degree. A second one of the same degree would
+differ from $p_v$ by an element of $I_v$ of smaller degree, which must
+be $0$.
+
+\emph{Step 3: divisibility.} For $q\in I_v$ write $q=p_vs+r$ with $\deg
+r<\deg p_v$. Then $r=q-p_vs\in I_v$, so $r=0$. In particular $p_v\mid
+m_T$.
+
+\begin{axexercise}{5C.8}{}
+If $T^2v+2Tv=-2v$ for some $v\ne0$: (a) over $\R$, $T$ is not
+triangularisable; (b) over $\C$, $-1+i$ or $-1-i$ is on the diagonal of
+every upper-triangular matrix of $T$.
+\end{axexercise}
+\solutionhead
+$q=z^2+2z+2=(z+1)^2+1$ has roots $-1\pm i$, and $q\in I_v$, so $p_v$
+divides $q$ (5C.7), and $p_v\ne1$ as $v\ne0$. (a) Over $\R$, $q$ is
+irreducible, so $p_v=q$ divides $m_T$, which therefore does not split into
+real linear factors. (b) Over $\C$, $p_v$ has a root $-1+i$ or $-1-i$,
+which is a root of $m_T$, hence an eigenvalue, hence on the diagonal of
+every upper-triangular matrix of $T$
+(Lemma~\bookref{triangular:lem:diagonal}).
+
+\begin{axexercise}{5C.9}{}
+Every complex square matrix $B$ is similar to an upper-triangular one.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n$ be a basis of $\C^n$ in which $x\mapsto Bx$ has an
+upper-triangular matrix, and $A$ the matrix with columns $v_k$. Then
+$A^{-1}BA$ is that matrix (Theorem~\bookref{linear-maps:thm:change}).
+
+\begin{axexercise}{5C.10--5C.11}{}
+The matrix is lower triangular iff $\spn(v_k,\dots,v_n)$ is invariant for
+each $k$, iff $Tv_k\in\spn(v_k,\dots,v_n)$ for each $k$. Over $\C$, every
+operator has a lower-triangular matrix.
+\end{axexercise}
+\solutionhead
+Column $k$ of the matrix holds the coordinates of $Tv_k$, so lower
+triangular means $Tv_k\in\spn(v_k,\dots,v_n)$. If this holds for all $k$,
+then for $j\ge k$, $Tv_j\in\spn(v_j,\dots,v_n)\subseteq
+\spn(v_k,\dots,v_n)$, which gives invariance; the converse is clear. Over
+$\C$, take an upper-triangular basis and list it backwards.
+
+\begin{axexercise}{5C.12--5C.13}{}
+For $U$ invariant: if $T$ is triangularisable, so are $T|_U$ and $T/U$;
+conversely, if $T|_U$ and $T/U$ are, so is $T$.
+\end{axexercise}
+\solutionhead
+$m_{T|_U}$ and $m_{T/U}$ divide $m_T$ (5B.25(a) and $m_T(T|_U)=0$), and
+a divisor of a product of linear factors is one too
+(Corollary~\bookref{eigen:cor:roots}, by induction on the degree).
+Conversely $m_T$ divides $m_{T|_U}m_{T/U}$ (5B.25(b)), which is a product
+of linear factors.
+
+\begin{axexercise}{5C.14}{}
+$T$ is triangularisable iff $T'$ is.
+\end{axexercise}
+\solutionhead
+$m_{T'}=m_T$ (5B.28).

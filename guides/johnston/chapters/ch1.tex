@@ -415,3 +415,132 @@ Column $j$ of $P_{C\leftarrow B}$ is $[b_j]_C$, which is $e_j$ iff
 $b_j=c_j$. For the shift, $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)=\lambda x$
 gives $\lambda x_1=0$ and $x_k=\lambda x_{k+1}$. If $\lambda=0$, then
 $x=0$; otherwise $x_1=0$ and by induction every $x_k=0$.
+
+\subsection*{Section 1.3}
+
+\solvedbyjohnston{454}{1.3.1(a, c, e), 1.3.2(a, c, e), 1.3.3(a, d, f),
+1.3.4(a, c, e, g), 1.3.6--1.3.10, 1.3.12--1.3.14, 1.3.16, 1.3.18,
+1.3.21, 1.3.22, 1.3.24, 1.3.25, 1.3.27}
+
+\begin{joexercise}{1.3.1}{the other parts}
+Isomorphic or not? (b) $\mathcal M_2(\C)$ and $\mathcal M_2(\R)$; (d) $\R$
+and the positive reals with $x\oplus y=xy$, $c\odot x=x^c$
+(Johnston's Example 1.1.4); (f) $\{A\in\mathcal M_2:\tr A=0\}$ and
+$\mathcal P^2$.
+\end{joexercise}
+\solutionhead
+(b) No: an isomorphism needs a common field. Over $\R$, $\mathcal
+M_2(\C)$ has dimension $8$ and $\mathcal M_2(\R)$ dimension $4$; and
+$\mathcal M_2(\R)$ is not a complex space. (d) Yes: $x\mapsto e^x$ is a
+bijection with $e^{x+y}=e^x\oplus e^y$ and $e^{cx}=c\odot e^x$.
+(f) Yes: both have dimension $3$
+(Theorem~\bookref{linear-maps:thm:iso-dim}).
+
+\begin{joexercise}{1.3.2}{the other parts}
+Linear forms or not? (b) $v\mapsto v_1$ on $\F^n$; (d) $\det$ on
+$\mathcal M_n$; (f) $g(f)=\cos(f(0))$ on $\mathcal C$.
+\end{joexercise}
+\solutionhead
+(b) Yes. (d) Only for $n=1$: $\det(2I)=2^n$. (f) No: $g(0)=1\ne0$.
+
+\begin{joexercise}{1.3.3}{the other parts}
+Inner products on $\R^2$ or $\mathcal P^2$? (b) $v_1w_1+v_1w_2+v_2w_1+
+v_2w_2$; (c) $3v_1w_1+v_1w_2+v_2w_1+3v_2w_2$; (e)
+$\inner{ax^2+bx+c}{dx^2+ex+f}=ad+be+cf$.
+\end{joexercise}
+\solutionhead
+(b) No: it is $(v_1+v_2)(w_1+w_2)$, which vanishes at $v=w=(1,-1)$.
+(c) Yes: it is bilinear and symmetric, and $\inner vv=2v_1^2+2v_2^2+
+(v_1+v_2)^2>0$ for $v\ne0$. (e) Yes: it is the dot product of the
+coefficient vectors.
+
+\begin{joexercise}{1.3.4}{the other parts}
+True or false? (b) $\R^n\cong\C^n$. (d) $v\mapsto v\cdot w$ is a linear
+form on $\R^n$. (f) If $A$ is invertible, so is the bilinear form
+$v\tp Aw$.
+\end{joexercise}
+\solutionhead
+(b) False: they are spaces over different fields (and over $\R$, $\C^n$
+has dimension $2n$). (d) True. (f) False: a bilinear form is a map
+$V\times V\to\R$, not a linear map, and it is not injective
+($f(v,0)=0$ for all $v$); ``invertible'' does not apply. (Invertibility of
+$A$ makes the form non-degenerate,
+Proposition~\bookref{forms:prop:nondegenerate}.)
+
+\begin{joexercise}{1.3.5}{}
+$\C^n$ over $\R$ is isomorphic to $\R^{2n}$.
+\end{joexercise}
+\solutionhead
+$(x_1+iy_1,\dots,x_n+iy_n)\mapsto(x_1,y_1,\dots,x_n,y_n)$ is real-linear
+and bijective.
+
+\begin{joexercise}{1.3.11}{}
+For $f\in\mathcal C[a,b]$: $\bigl(\frac1{b-a}\int_a^bf\bigr)^2\le
+\frac1{b-a}\int_a^bf^2$.
+\end{joexercise}
+\solutionhead
+Cauchy--Schwarz for $\inner fg=\int_a^bfg$ with $g=1$:
+$(\int f)^2\le(b-a)\int f^2$. Divide by $(b-a)^2$.
+
+\begin{joexercise}{1.3.15}{}
+For $v,w\ne0$, with $\hat v=v/\norm v$ and $\hat w=w/\norm w$: over $\R$,
+$\inner vw=\norm v\norm w(1-\frac12\norm{\hat v-\hat w}^2)$; over $\C$, the
+analogous formula with the extra terms $+i-\frac i2\norm{\hat v-
+i\hat w}^2$.
+\end{joexercise}
+\solutionhead
+Write $z=\inner{\hat v}{\hat w}$. Expanding, $\norm{\hat v-\hat w}^2=
+2-2\Re z$, so $1-\frac12\norm{\hat v-\hat w}^2=\Re z$: this settles the
+real case. Over $\C$,
+$\norm{\hat v-i\hat w}^2=2-2\Re\inner{\hat v}{i\hat w}$.
+
+\emph{Convention check.} If the inner product is linear in the first
+argument (the book), $\inner{\hat v}{i\hat w}=-iz$, whose real part is
+$\Im z$; then $i-\frac i2(2-2\Im z)=i\Im z$, and the formula as printed
+gives $\Re z+i\Im z=z$. With Johnston's convention (linear in the
+second argument), $\inner{\hat v}{i\hat w}=iz$, $\Re(iz)=-\Im z$, and the
+printed right side is $\Re z-i\Im z=\conj z$. In his convention the
+correct formula has the two $i$-terms with opposite signs:
+$-i+\frac i2\norm{\hat v-i\hat w}^2$. (Test: $v=1$, $w=i$ in $\C$.)
+
+\begin{joexercise}{1.3.17}{}
+A bilinear form is symmetric (skew-symmetric) iff its matrix is.
+\end{joexercise}
+\solutionhead
+$f(v,w)=[v]\tp A[w]$ and $A_{ij}=f(v_i,v_j)$. If $f$ is symmetric,
+$A_{ij}=A_{ji}$. If $A\tp=A$, then $f(w,v)=[w]\tp A[v]$ is a scalar, equal
+to its transpose $[v]\tp A\tp[w]=f(v,w)$. The skew case is the same with
+signs.
+
+\begin{joexercise}{1.3.19}{}
+The dual basis is a basis of $V^*$.
+\end{joexercise}
+\solutionhead
+Theorem~\bookref{duality:thm:dual-basis}: if $\sum c_if_i=0$, applying
+it to $v_j$ gives $c_j=0$; and every $f$ equals $\sum f(v_i)f_i$, as both
+agree on the basis.
+
+\begin{joexercise}{1.3.20}{}
+$c_{00}^*\cong\R^{\mathbb N}$.
+\end{joexercise}
+\solutionhead
+$f\mapsto(f(e_1),f(e_2),\dots)$ is linear. It is injective since the
+$e_j$ form a basis of $c_{00}$ (1.1.16). It is surjective: for any
+sequence $(a_j)$, $f(x)=\sum_ja_jx_j$ is a finite sum on $c_{00}$, linear,
+with $f(e_j)=a_j$.
+
+\begin{joexercise}{1.3.23}{}
+The evaluation maps $E_x(f)=f(x)$, $x\in\R$, are linearly independent in
+$\mathcal P^*$.
+\end{joexercise}
+\solutionhead
+Let $\sum_kc_kE_{x_k}=0$ with distinct $x_1,\dots,x_m$. Apply it to the
+Lagrange polynomial $p_j$ with $p_j(x_k)=\delta_{jk}$: $c_j=0$.
+
+\begin{joexercise}{1.3.26}{}
+If $f$ is multilinear and $T_1,\dots,T_n$ are linear, then
+$g(v_1,\dots,v_n)=f(T_1v_1,\dots,T_nv_n)$ is multilinear.
+\end{joexercise}
+\solutionhead
+With all arguments but the $j$-th fixed, $v_j\mapsto g(\dots)$ is the
+linear map $T_j$ followed by the linear map $f(\dots,\cdot,\dots)$.

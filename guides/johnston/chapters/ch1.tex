@@ -942,3 +942,147 @@ the $m$-th, so $A=US$ forces the same for $A$: the statement needs
 $m\ge n$, or the triangular shape aligned at the bottom-right.
 
 (b) Apply (a) to $A^*$ and take adjoints: $A^*=US$ gives $A=S^*U^*$.
+
+\subsection*{Section 1.D}
+
+\solvedbyjohnston{463}{1.D.1(a, c, e), 1.D.2(b), 1.D.3(a, c, e),
+1.D.6--1.D.10, 1.D.12--1.D.14, 1.D.16, 1.D.20, 1.D.22, 1.D.24--1.D.28}
+
+\begin{joexercise}{1.D.1}{the other parts}
+Norms or not? (b) $2\abs{v_1}-\abs{v_2}$ on $\R^2$; (d)
+$(\abs{v_1}^3+3\abs{v_1}^2\abs{v_2}+3\abs{v_1}\abs{v_2}^2+
+\abs{v_2}^3)^{1/3}$ on $\R^2$; (f) $\max_{[0,1]}\abs p+\max_{[0,1]}\abs{p'}$
+on $\mathcal P[0,1]$.
+\end{joexercise}
+\solutionhead
+(b) No: $(0,1)$ gets $-1$. (d) Yes: by the binomial formula it is
+$\abs{v_1}+\abs{v_2}$, the $1$-norm. (f) Yes: homogeneity and the triangle
+inequality hold term by term, and the value is $0$ only if $\max\abs p=0$,
+that is, $p=0$.
+
+\begin{joexercise}{1.D.2}{the other parts}
+Induced by an inner product? (a) $\sqrt{v_1^2+2v_1v_2+3v_2^2}$ on $\R^2$;
+(c) $\max_{[0,1]}\abs f$ on $\mathcal C[0,1]$.
+\end{joexercise}
+\solutionhead
+(a) Yes: $\inner vw=v_1w_1+v_1w_2+v_2w_1+3v_2w_2$ is symmetric and
+bilinear with $\inner vv=(v_1+v_2)^2+2v_2^2>0$ for $v\ne0$. (c) No: for
+$f=1$ and $g=x$, $\norm{f+g}^2+\norm{f-g}^2=4+1\ne4=2\norm f^2+2\norm
+g^2$.
+
+\begin{joexercise}{1.D.3}{the other parts}
+True or false? (b) Every norm on $\mathcal M_n(\R)$ is $\sqrt{\inner AA}$
+for an inner product. (d) A composite of isometries of one norm is an
+isometry.
+\end{joexercise}
+\solutionhead
+(b) False: the induced norms fail the parallelogram law (1.D.17(d)).
+(d) True: $\norm{STv}=\norm{Tv}=\norm v$.
+
+\begin{joexercise}{1.D.4--1.D.5}{}
+Which norm axiom fails for the ``$p$-norm'' with $0<p<1$? No norm on
+$V\ne\{0\}$ is linear.
+\end{joexercise}
+\solutionhead
+The triangle inequality: $\norm{e_1+e_2}_p=2^{1/p}>2=\norm{e_1}_p+
+\norm{e_2}_p$; the other two axioms hold. For 1.D.5, if $v\ne0$ then
+$\norm{-v}=\norm v>0$, while linearity would give $-\norm v$.
+
+\begin{joexercise}{1.D.11}{}
+When is H\"older's inequality $\abs{v\cdot w}\le\norm v_p\norm w_q$ an
+equality? (a) $1<p,q<\infty$; (b) $p=\infty$, $q=1$.
+\end{joexercise}
+\solutionhead
+The inequality is the chain $\abs{\sum_j\conj{v_j}w_j}\le\sum_j
+\abs{v_j}\abs{w_j}\le\norm v_p\norm w_q$, and equality holds iff it holds
+in both steps.
+
+\emph{Step 1: the first step.} Equality in the triangle inequality for
+complex numbers holds iff the non-zero terms $\conj{v_j}w_j$ all have the
+same argument.
+
+\emph{Step 2: the second step for $1<p<\infty$.} Let $v,w\ne0$,
+$x_j=\abs{v_j}/\norm v_p$, $y_j=\abs{w_j}/\norm w_q$. Young's inequality
+$xy\le\frac{x^p}p+\frac{y^q}q$, with equality iff $x^p=y^q$, summed over
+$j$, gives $\sum x_jy_j\le\frac1p+\frac1q=1$, with equality iff
+$x_j^p=y_j^q$ for all $j$, that is, $\abs{v_j}^p=c\abs{w_j}^q$ with
+$c=\norm v_p^p/\norm w_q^q$.
+
+\emph{Step 3.} So (a): equality iff $v=0$, or $w=0$, or
+$\abs{v_j}^p=c\abs{w_j}^q$ for all $j$ \emph{and} the non-zero
+$\conj{v_j}w_j$ have a common argument. Johnston's statement omits the
+second condition, which matters over $\C$, and even over $\R$:
+$v=(1,1)$, $w=(1,-1)$, $p=q=2$ give $\abs{v_j}^2=\abs{w_j}^2$ but
+$v\cdot w=0$.
+
+(b) The second step $\sum\abs{v_j}\abs{w_j}\le\norm v_\infty\sum
+\abs{w_j}$ is an equality iff $\abs{v_j}=\norm v_\infty$ whenever
+$w_j\ne0$. With Step~1 this gives Johnston's description:
+$v_j=cw_j/\abs{w_j}$ when $w_j\ne0$, with $c\ge0$, and $\abs{v_j}\le c$
+otherwise.
+
+\begin{joexercise}{1.D.15}{}
+The Jordan--von Neumann theorem holds with the parallelogram law replaced
+by $2\norm v^2+2\norm w^2\le\norm{v+w}^2+\norm{v-w}^2$.
+\end{joexercise}
+\solutionhead
+Apply the inequality to $x=v+w$ and $y=v-w$:
+$2\norm{v+w}^2+2\norm{v-w}^2\le\norm{2v}^2+\norm{2w}^2=4\norm v^2+
+4\norm w^2$. With the original inequality this forces equality: the
+parallelogram law holds, and the theorem applies.
+
+\begin{joexercise}{1.D.17--1.D.18}{}
+The induced norm $\norm A_p=\max_{v\ne0}\norm{Av}_p/\norm v_p$: it is a
+norm with $\norm{Av}_p\le\norm A_p\norm v_p$, $\norm{A^*}_q=\norm A_p$
+for $\frac1p+\frac1q=1$, it is not induced by an inner product
+($m,n\ge2$), $\norm A_1$ is the largest column sum of $\abs{a_{ij}}$ and
+$\norm A_\infty$ the largest row sum.
+\end{joexercise}
+\solutionhead
+\emph{Norm.} The maximum exists (a continuous function on the compact
+unit sphere). $\norm A_p=0$ forces $Av=0$ for all $v$; homogeneity is
+clear; $\norm{(A+B)v}_p\le\norm{Av}_p+\norm{Bv}_p$ gives the triangle
+inequality. The bound $\norm{Av}_p\le\norm A_p\norm v_p$ is the
+definition.
+
+\emph{Duality.} By 1.D.11, $\norm x_p=\max_{\norm y_q=1}\abs{y\cdot x}$
+(the bound is H\"older, and equality is attained). Since
+$y\cdot Av=(A^*y)\cdot v$,
+\[
+  \norm A_p=\max_{\norm v_p=1,\norm y_q=1}\abs{y\cdot Av}
+  =\max_{\norm y_q=1}\norm{A^*y}_q=\norm{A^*}_q.
+\]
+
+\emph{No inner product.} $E_{11}$, $E_{22}$, $E_{11}\pm E_{22}$ all have
+induced norm $1$ (each maps $v$ to a vector made of some of its
+coordinates, and $e_1$ is mapped to a unit vector), so
+$\norm{E_{11}+E_{22}}^2+\norm{E_{11}-E_{22}}^2=2\ne4$.
+
+\emph{Column and row sums.} $\norm{Av}_1\le\sum_j\abs{v_j}\sum_i
+\abs{a_{ij}}\le(\max_j\sum_i\abs{a_{ij}})\norm v_1$, with equality at
+$v=e_j$ for a maximal column. Then $\norm A_\infty=\norm{A^*}_1$ is the
+largest column sum of $A^*$, the largest row sum of $A$.
+
+\begin{joexercise}{1.D.19}{}
+The isometries of $\norm v=\max(\abs{v_1},2\abs{v_2})$ on $\R^2$.
+\end{joexercise}
+\solutionhead
+With $D=\diag(1,2)$, $\norm v=\norm{Dv}_\infty$, so $T$ is an isometry iff
+$DTD^{-1}$ is an isometry of $\norm\cdot_\infty$, that is, a signed
+permutation matrix (Johnston's Theorem 1.D.10). So $T$ is one of the four
+$\diag(\pm1,\pm1)$ or one of the four
+$D^{-1}\begin{psmallmatrix}0&a\\b&0\end{psmallmatrix}D=
+\begin{psmallmatrix}0&2a\\b/2&0\end{psmallmatrix}$, $a,b=\pm1$.
+
+\begin{joexercise}{1.D.21, 1.D.23}{}
+An isometry of a finite-dimensional normed space is invertible with an
+isometric inverse; not in infinite dimension. $U\in\mathcal M_{m,n}(\C)$
+is an isometry of the $2$-norm iff its columns are orthonormal.
+\end{joexercise}
+\solutionhead
+$Tv=0$ gives $\norm v=0$, so $T$ is injective, hence invertible, and
+$\norm{T^{-1}w}=\norm{TT^{-1}w}=\norm w$. The right shift on $c_{00}$ with
+any $p$-norm is an isometry that is not surjective. For 1.D.23,
+$\norm{Uv}=\norm v$ for all $v$ iff $U^*U=I$
+(Proposition~\bookref{normal:prop:isometry}), and the entries of $U^*U$
+are the inner products of the columns.

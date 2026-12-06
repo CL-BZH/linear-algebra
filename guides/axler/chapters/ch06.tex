@@ -675,3 +675,196 @@ $\abs{x_k}\le\norm x$, so it converges coordinatewise, hence in norm.
 (c) A finite-dimensional subspace $U$ is complete by (b), applied to $U$.
 If $u_j\in U$ and $u_j\to v$, then $(u_j)$ is Cauchy, so it converges in
 $U$; limits are unique, so $v\in U$.
+
+\subsection*{Section 6C}
+
+\begin{axexercise}{6C.1}{}
+$\{v_1,\dots,v_m\}^\perp=\spn(v_1,\dots,v_m)^\perp$.
+\end{axexercise}
+\solutionhead
+A vector orthogonal to the span is orthogonal to each $v_k$. Conversely,
+if $\inner{v_k}v=0$ for all $k$, then $\inner{\sum a_kv_k}v=\sum
+a_k\inner{v_k}v=0$.
+
+\begin{axexercise}{6C.2}{}
+Gram--Schmidt applied to $u_1,\dots,u_m,v_1,\dots,v_n$, where the $u_k$
+form a basis of $U$, gives orthonormal bases $e_1,\dots,e_m$ of $U$ and
+$f_1,\dots,f_n$ of $U^\perp$.
+\end{axexercise}
+\solutionhead
+Gram--Schmidt keeps the spans, so $\spn(e_1,\dots,e_m)=U$. Each $f_j$ is
+orthogonal to all $e_k$, hence lies in $U^\perp$, which has dimension
+$\dim V-m=n$. An orthonormal list of length $n$ in it is a basis.
+
+\begin{axexercise}{6C.3}{}
+Orthonormal bases of $U=\spn((1,2,3,-4),(-5,4,3,2))$ and of $U^\perp$
+in $\R^4$.
+\end{axexercise}
+\solutionhead
+For $U$: $e_1=\frac1{\sqrt{30}}(1,2,3,-4)$; then $\inner{v_2}{v_1}=4$,
+$v_2-\frac4{30}v_1=\frac1{15}(-77,56,39,38)$ and
+$e_2=\frac1{\sqrt{12030}}(-77,56,39,38)$. For $U^\perp$: the solutions of
+$x_1+2x_2+3x_3-4x_4=0=-5x_1+4x_2+3x_3+2x_4$ are spanned by $(-3,-9,7,0)$
+and $(10,9,0,7)$; Gram--Schmidt gives
+\[
+  \tfrac1{\sqrt{139}}(-3,-9,7,0),\qquad
+  \tfrac1{\sqrt{55739}}(151,36,111,139).
+\]
+(Each vector checked orthogonal to the others and to $U$.)
+
+\begin{axexercise}{6C.4}{}
+If $\norm{e_k}=1$ and $\norm v^2=\sum_k\abs{\inner v{e_k}}^2$ for all
+$v$, then $e_1,\dots,e_n$ is an orthonormal basis.
+\end{axexercise}
+\solutionhead
+With $v=e_j$: $1=1+\sum_{k\ne j}\abs{\inner{e_j}{e_k}}^2$, so the list is
+orthonormal. By 6B.3 the identity then says that every $v$ lies in its
+span.
+
+\begin{axexercise}{6C.5--6C.6}{}
+$P_{U^\perp}=\id-P_U$, and $T=TP_{(\Ker T)^\perp}=P_{\Img T}T$.
+\end{axexercise}
+\solutionhead
+$v=P_Uv+(v-P_Uv)$ with $v-P_Uv\in U^\perp$ and $P_Uv\in U\subseteq
+(U^\perp)^\perp$; this is the decomposition along $U^\perp\oplus
+(U^\perp)^\perp$, so $P_{U^\perp}v=v-P_Uv$. With $U=(\Ker T)^\perp$:
+$v-P_Uv\in U^\perp=\Ker T$, so $Tv=TP_Uv$. And $P_{\Img T}$ fixes $Tv$.
+
+\begin{axexercise}{6C.7}{}
+$P_XP_Y=0$ iff $X\perp Y$.
+\end{axexercise}
+\solutionhead
+If $X\perp Y$, then $P_Yv\in Y\subseteq X^\perp=\Ker P_X$. Conversely,
+for $y\in Y$, $P_Xy=P_XP_Yy=0$, so $y\in X^\perp$.
+
+\begin{axexercise}{6C.8}{}
+The Riesz vector in $U$ of $u\mapsto\inner uv$ is $P_Uv$.
+\end{axexercise}
+\solutionhead
+For $u\in U$, $\inner u{P_Uv}=\inner uv-\inner u{v-P_Uv}=\inner uv$, as
+$v-P_Uv\perp U$. The Riesz vector is unique.
+
+\begin{axexercise}{6C.9--6C.10}{}
+If $P^2=P$ and either $\Ker P\perp\Img P$ or $\norm{Pv}\le\norm v$ for all
+$v$, then $P=P_U$ for some $U$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: 6C.9.} Let $U=\Img P$. For $v\in V$, $Pv\in U$ and
+$P(v-Pv)=0$, so $v-Pv\in\Ker P\subseteq U^\perp$. By uniqueness of the
+decomposition $V=U\oplus U^\perp$, $P_Uv=Pv$.
+
+\emph{Step 2: 6C.10.} Let $u\in\Img P$ (so $Pu=u$) and $w\in\Ker P$. For
+every $a$, $P(u+aw)=u$, so $\norm u\le\norm{u+aw}$. By 6A.6,
+$\inner uw=0$. So $\Ker P\perp\Img P$, and Step~1 applies.
+
+\begin{axexercise}{6C.11--6C.12}{}
+$U$ is $T$-invariant iff $P_UTP_U=TP_U$; $U$ and $U^\perp$ are both
+invariant iff $P_UT=TP_U$.
+\end{axexercise}
+\solutionhead
+6C.11: if $U$ is invariant, $TP_Uv\in U$ is fixed by $P_U$. Conversely
+for $u\in U$, $Tu=TP_Uu=P_UTP_Uu\in U$.
+
+6C.12: if both are invariant and $v=u+w$, then $TP_Uv=Tu$ and
+$P_UTv=P_U(Tu+Tw)=Tu$. Conversely, $u\in U$ gives $Tu=TP_Uu=P_UTu\in U$,
+and $w\in U^\perp$ gives $P_UTw=TP_Uw=0$, so $Tw\in U^\perp$.
+
+\begin{axexercise}{6C.13--6C.14}{}
+Over $\R$, $v\mapsto\varphi_v=\inner\cdot v$ is an isomorphism $V\to V'$
+(without Riesz). Under it, an orthonormal basis is its own dual basis.
+\end{axexercise}
+\solutionhead
+Over $\R$ the inner product is linear in $v$, so $v\mapsto\varphi_v$ is
+linear. If $\varphi_v=0$ then $\norm v^2=\varphi_v(v)=0$. An injective
+linear map between spaces of the same dimension is an isomorphism. For
+6C.14, $\varphi_{e_k}(e_j)=\inner{e_j}{e_k}=\delta_{jk}$, which is the
+definition of the dual basis.
+
+\begin{axexercise}{6C.15}{}
+The point of $U=\spn((1,1,0,0),(1,1,1,2))$ closest to $(1,2,3,4)$.
+\end{axexercise}
+\solutionhead
+$P_Uv=Ac$ where $A$ has the two spanning vectors as columns and
+$A\tp Ac=A\tp v$ (Theorem~\bookref{inner:thm:least-squares}):
+$\begin{psmallmatrix}2&2\\2&7\end{psmallmatrix}c=
+\begin{psmallmatrix}3\\14\end{psmallmatrix}$, $c=(-\frac7{10},\frac{11}5)$,
+and $u=(\frac32,\frac32,\frac{11}5,\frac{22}5)$.
+
+\begin{axexercise}{6C.16}{}
+In $C[-1,1]$, $U=\{f:f(0)=0\}$ has $U^\perp=\{0\}$; so $V=U\oplus
+U^\perp$ and $(U^\perp)^\perp=U$ fail.
+\end{axexercise}
+\solutionhead
+If $g\in U^\perp$, then $x^2g\in U$, so $\int x^2g^2=0$ and $g=0$ as in
+6B.22. Then $U\oplus U^\perp=U\ne V$ (the constant $1\notin U$) and
+$(U^\perp)^\perp=V\ne U$.
+
+\begin{axexercise}{6C.17}{}
+Minimise $\int_0^1\abs{2+3x-p(x)}^2\dd x$ over $p\in\Poly_3(\R)$ with
+$p(0)=p'(0)=0$.
+\end{axexercise}
+\solutionhead
+Such $p$ form $U=\spn(x^2,x^3)$, and the minimiser is the projection of
+$2+3x$ on $U$. With $\inner{x^j}{x^k}=\frac1{j+k+1}$ the normal equations
+are
+\[
+  \begin{pmatrix}\frac15&\frac16\\\frac16&\frac17\end{pmatrix}
+  \begin{pmatrix}a\\b\end{pmatrix}=
+  \begin{pmatrix}\frac23+\frac34\\\frac12+\frac35\end{pmatrix},
+\]
+whose solution gives $p=24x^2-\frac{203}{10}x^3$ (computed exactly).
+
+\begin{axexercise}{6C.18}{}
+The $p\in\Poly_5(\R)$ minimising $\int_{-\pi}^\pi\abs{\sin x-p(x)}^2\dd x$.
+\end{axexercise}
+\solutionhead
+$\sin$ is odd, and odd and even polynomials are orthogonal on
+$[-\pi,\pi]$; so the projection lies in $\spn(x,x^3,x^5)$. Solving the
+$3\times3$ normal equations exactly gives $p=c_1x+c_3x^3+c_5x^5$ with
+\begin{gather*}
+  c_1=\frac{105(1485-153\pi^2+\pi^4)}{8\pi^6},\qquad
+  c_3=-\frac{315(1155-125\pi^2+\pi^4)}{4\pi^8},\\
+  c_5=\frac{693(945-105\pi^2+\pi^4)}{8\pi^{10}},
+\end{gather*}
+numerically $0.987862$, $-0.155271$, $0.00564312$, Axler's 6.65.
+
+\begin{axexercise}{6C.19--6C.20}{}
+$P_U^\dagger=P_U$; $\Ker T^\dagger=(\Img T)^\perp$ and
+$\Img T^\dagger=(\Ker T)^\perp$.
+\end{axexercise}
+\solutionhead
+$T^\dagger=(T|_{(\Ker T)^\perp})^{-1}P_{\Img T}$, where the first factor
+is an isomorphism $\Img T\to(\Ker T)^\perp$. So $\Ker T^\dagger=
+\Ker P_{\Img T}=(\Img T)^\perp$ and $\Img T^\dagger=(\Ker T)^\perp$; see
+also Theorem~\bookref{svd:thm:pinv}. For $T=P_U$: $(\Ker P_U)^\perp=U$,
+$P_U|_U=\id_U$ and $\Img P_U=U$, so $P_U^\dagger=P_U$.
+
+\begin{axexercise}{6C.21}{}
+$T^\dagger$ for $T(a,b,c)=(a+b+c,2b+3c)$, and the two identities.
+\end{axexercise}
+\solutionhead
+$T$ is surjective. $x=T^*(TT^*)^{-1}w$ lies in $\Img T^*$, the span of the
+rows $(1,1,1)$, $(0,2,3)$, which is $(\Ker T)^\perp$, and $Tx=w$. So
+$T^\dagger w=x$ (Theorem~\bookref{svd:thm:pinv}), which gives
+\[
+  T^\dagger(x,y)=\Bigl(\frac{13x-5y}{14},\frac{3x+y}{14},
+  \frac{-x+2y}7\Bigr).
+\]
+(b) $TT^\dagger=\id=P_{\Img T}$. (c) $\Ker T=\spn(n)$ with $n=(1,-3,2)$,
+and $T^\dagger T=\frac1{14}\begin{psmallmatrix}13&3&-2\\3&5&6\\
+-2&6&10\end{psmallmatrix}=I-\frac1{14}nn\tp=P_{(\Ker T)^\perp}$.
+
+\begin{axexercise}{6C.22--6C.23}{}
+$TT^\dagger T=T$, $T^\dagger TT^\dagger=T^\dagger$, and
+$(T^\dagger)^\dagger=T$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} $TT^\dagger=P_{\Img T}$ and $T^\dagger T=
+P_{(\Ker T)^\perp}$ (Theorem~\bookref{svd:thm:pinv}). So
+$TT^\dagger T=P_{\Img T}T=T$, and $T^\dagger TT^\dagger=
+P_{(\Ker T)^\perp}T^\dagger=T^\dagger$ by 6C.20.
+
+\emph{Step 2.} By 6C.20, $(\Ker T^\dagger)^\perp=\Img T$ and
+$\Img T^\dagger=(\Ker T)^\perp$. On $\Img T$, $T^\dagger$ is
+$(T|_{(\Ker T)^\perp})^{-1}$, whose inverse is $T|_{(\Ker T)^\perp}$. So
+$(T^\dagger)^\dagger=T|_{(\Ker T)^\perp}P_{(\Ker T)^\perp}=T$ by 6C.6.

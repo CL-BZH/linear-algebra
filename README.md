@@ -48,7 +48,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra_Solutions.pdf)
-- [reading guide to Axler](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Guide_Axler.pdf) (in progress)
+- [reading guide to Axler](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Guide_Axler.pdf)
 
 ## Contents and concordance
 

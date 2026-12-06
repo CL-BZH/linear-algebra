@@ -14,7 +14,7 @@ and does not explain the theory again (that is the job of the book in
 
 | Guide | Textbook | Exercises | Status |
 | --- | --- | --- | --- |
-| `axler/` | Sheldon Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024 | Axler gives no solutions; the guide solves every exercise in full | in progress |
+| `axler/` | Sheldon Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024 | Axler gives no solutions; the guide solves every exercise in full | complete (Chapters 1--9) |
 | `johnston/` | Nathaniel Johnston, *Advanced Linear and Matrix Algebra*, Springer, 2021 | planned | planned |
 
 A guide reads the chapter and result numbers of the book from

@@ -59,11 +59,21 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 13 | tensor | 13-tensor-products | drafted |
 | 14 | tensor-algebra | 14-tensor-algebra | drafted |
 | 15 | exterior | 15-exterior-algebra | drafted |
-| 16 | computation | 16-tensor-computation | planned |
+| 16 | computation | 16-tensor-computation | drafted |
 
 A planned chapter prints its planned contents (environment
 `chapterplan`). When a chapter is written: replace the stub, write its
 solutions file, update the status in `README.md` and here.
+
+## State (all 16 chapters drafted)
+
+Every chapter and its solutions are written (status *drafted*); the book
+builds without warnings. Known weak spots to look at in the full pass:
+Fig. 15.1 (bivector) is cramped; Ch. 16 quotes several results
+(rank over R vs C, NP-hardness, Kruskal, HOSVD error bound) with
+references instead of proofs; Ch. 5 quotes the volume theorem (proved in
+Advanced Calculus for ML); Ch. 6 quotes the fundamental theorem of
+algebra (proved in Complex Analysis).
 
 ## After the chapters
 

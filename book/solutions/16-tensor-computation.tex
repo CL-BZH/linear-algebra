@@ -1,4 +1,59 @@
-% Solutions to the exercises of Chapter 16
+% Solutions to the exercises of Chapter 16: Tensors in Coordinates
 \solchapter{ch:computation}{Tensors in Coordinates}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{computation:exr:einsum}
+(a) $\tr(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$: \texttt{ij,jk,ki->}.
+(b) $\tr(A\tp B)=\sum_{i,j}A_{ij}B_{ij}$: \texttt{ij,ij->}.
+(c) $(x_b\otimes x_b)_{ij}=x_{b,i}x_{b,j}$: \texttt{bi,bj->bij}.
+(d) $(T\times_2M)_{imk}=\sum_jM_{mj}T_{ijk}$: \texttt{ijk,mj->imk}.
+
+% ---------------------------------------------------------------------
+\solution{computation:exr:unfold}
+The non-zero entries are $T_{111}=T_{221}=1$. Order the columns of each
+unfolding by the remaining two indices, lexicographically.
+\[
+  T_{(1)}=\begin{pmatrix}1&0&0&0\\0&0&1&0\end{pmatrix},\quad
+  T_{(2)}=\begin{pmatrix}1&0&0&0\\0&0&1&0\end{pmatrix},\quad
+  T_{(3)}=\begin{pmatrix}1&0&0&1\\0&0&0&0\end{pmatrix}.
+\]
+(In $T_{(1)}$ the columns are $(j,k)=(1,1),(1,2),(2,1),(2,2)$, and row $i$
+holds $T_{ijk}$; similarly for the others.) The ranks are $2$, $2$, $1$:
+the multilinear rank is $(2,2,1)$. The rank of $T$ is at most $2$ (it is
+written as a sum of two pure tensors) and at least $\rank T_{(1)}=2$
+(Proposition~\ref*{book-computation:prop:bounds}), so it is $2$.
+
+% ---------------------------------------------------------------------
+\solution{computation:exr:border}
+\emph{Expansion.} By multilinearity, $(a+\eps b)^{\otimes3}$ is the sum
+over the $8$ choices of $a$ or $\eps b$ in each factor:
+$a^{\otimes3}+\eps W+\eps^2(a\otimes b\otimes b+b\otimes a\otimes b+
+b\otimes b\otimes a)+\eps^3b^{\otimes3}$. Subtract $a^{\otimes3}$ and
+divide by $\eps$.
+
+\emph{Multilinear rank.} Grouping by the first factor,
+$W=a\otimes(a\otimes b+b\otimes a)+b\otimes(a\otimes a)$, so
+$W_{(1)}=a\,u\tp+b\,w\tp$, where $u$ and $w$ are the coordinate vectors of
+$a\otimes b+b\otimes a$ and $a\otimes a$ in $\R^2\otimes\R^2$. These are
+independent (expand in the basis $a\otimes a$, $a\otimes b$, $b\otimes a$,
+$b\otimes b$), so there is $z$ with $u\tp z=1$, $w\tp z=0$ and $z'$ with
+$u\tp z'=0$, $w\tp z'=1$; then $W_{(1)}z=a$ and $W_{(1)}z'=b$, and
+$\rank W_{(1)}=2$. $W$ is unchanged by permuting the three factors, so all
+three unfoldings have rank $2$, and $\rank W\ge2$ by
+Proposition~\ref*{book-computation:prop:bounds}.
+
+% ---------------------------------------------------------------------
+\solution{computation:exr:mode}
+$(T\times_1A)_{i'jk}=\sum_iA_{i'i}T_{ijk}$, so
+$((T\times_1A)\times_2B)_{i'j'k}=\sum_jB_{j'j}\sum_iA_{i'i}T_{ijk}$. In the
+other order, $((T\times_2B)\times_1A)_{i'j'k}=\sum_iA_{i'i}\sum_j
+B_{j'j}T_{ijk}$. Both are the finite double sum
+$\sum_{i,j}A_{i'i}B_{j'j}T_{ijk}$.
+
+% ---------------------------------------------------------------------
+\solution{computation:exr:cost}
+Computing $AB$ takes $mnp$ multiplications and then $(AB)C$ takes $mpq$:
+in all $mp(n+q)$. Computing $BC$ takes $npq$ and then $A(BC)$ takes
+$mnq$: in all $nq(m+p)$. For $m=q=1$ (a row vector times two matrices
+times... a product ending in a column), $(AB)C$ costs $p(n+1)$ and $A(BC)$
+costs $n(p+1)$; the first is cheaper iff $p<n$.

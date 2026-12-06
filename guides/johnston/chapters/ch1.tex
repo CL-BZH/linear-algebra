@@ -87,7 +87,9 @@ norm of an inner product and the operator and Frobenius norms
 \begin{pitfall}[Inner products]
 Johnston's inner products are linear in the second argument. In his
 Gram--Schmidt formulas and projections the inner products appear as
-$\inner{u}{v}u$ where the book writes $\inner vuu$.
+$\inner{u}{v}u$ where the book writes $\inner vuu$. Exercise~1.3.15(b),
+as printed, holds for the book's convention, not for Johnston's (see the
+solution below).
 \end{pitfall}
 
 \begin{pitfall}[The space $\mathcal F$]
@@ -544,3 +546,170 @@ $g(v_1,\dots,v_n)=f(T_1v_1,\dots,T_nv_n)$ is multilinear.
 \solutionhead
 With all arguments but the $j$-th fixed, $v_j\mapsto g(\dots)$ is the
 linear map $T_j$ followed by the linear map $f(\dots,\cdot,\dots)$.
+
+\subsection*{Section 1.4}
+
+\solvedbyjohnston{456}{1.4.1(a, c, e), 1.4.2(b, d, f), 1.4.3(a, c),
+1.4.4(a, c), 1.4.5(a, c, e, g), 1.4.8, 1.4.10--1.4.12, 1.4.15,
+1.4.17--1.4.20, 1.4.22--1.4.25, 1.4.27--1.4.32}
+
+\begin{joexercise}{1.4.1}{the other parts}
+Orthonormal bases of their span? (b) $(1,1)/\sqrt2$, $(1,-1)/\sqrt2$;
+(d) $(1,0,2)/\sqrt5$, $(0,1,0)$, $(2,0,-1)/\sqrt5$; (f)
+$(1,2,2,1)/\sqrt{10}$, $(1,0,0,-1)/\sqrt2$, $(0,1,-1,0)/\sqrt2$,
+$(2,1,-1,-2)/\sqrt{10}$.
+\end{joexercise}
+\solutionhead
+An orthonormal list is independent, so it suffices to check unit length
+and pairwise orthogonality. (b) Yes. (d) Yes: the only non-obvious
+product is $(2+0-2)/5=0$. (f) No: the second and fourth vectors have
+inner product $(2+2)/\sqrt{20}\ne0$.
+
+\begin{joexercise}{1.4.2}{the other parts}
+Orthonormal bases of (a) $\spn\{(0,3,4)\}$; (c) $\spn\{(1,0,1),(2,1,3)\}$;
+(e) $\spn\{1,x,x^2\}$ in $\mathcal P[0,1]$.
+\end{joexercise}
+\solutionhead
+(a) $(0,3,4)/5$. (c) Gram--Schmidt: $e_1=(1,0,1)/\sqrt2$; then
+$(2,1,3)-\frac52(1,0,1)=(-\frac12,1,\frac12)$, so
+$e_2=(-1,2,1)/\sqrt6$. (e) $1$, $\sqrt3(2x-1)$, $\sqrt5(6x^2-6x+1)$
+(computed in the guide to Axler, Exercise 6B.8).
+
+\begin{joexercise}{1.4.3}{the other parts}
+Adjoints of (b) $T(v)=v_1$ from $\R^n$ to $\R$; (d)
+$T\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=
+\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$ on $\mathcal M_2$ with
+the Frobenius inner product.
+\end{joexercise}
+\solutionhead
+(b) $\inner{Tv}c=v_1c=\inner v{ce_1}$, so $T^*c=ce_1$. (d) With
+$\inner AB=\sum_{ij}\conj{A_{ij}}B_{ij}$,
+$\inner{T(A)}B=\conj d\,b_{11}-\conj b\,b_{12}-\conj c\,b_{21}+\conj a\,
+b_{22}=\inner A{T(B)}$: $T^*=T$.
+
+\begin{joexercise}{1.4.4}{part (b)}
+The orthogonal projection onto the plane $x+2y+3z=0$.
+\end{joexercise}
+\solutionhead
+With $n=(1,2,3)$, $P=I-\frac{nn\tp}{14}=\frac1{14}
+\begin{psmallmatrix}13&-2&-3\\-2&10&-6\\-3&-6&5\end{psmallmatrix}$.
+
+\begin{joexercise}{1.4.5}{the other parts}
+True or false? (b) A sum of Hermitian matrices is Hermitian. (d) $\R^4$
+has $6$ mutually orthogonal non-zero vectors. (f) A unitary $U$ has a
+unitary inverse. (h) If $P$ is a projection, so is $I-P$.
+\end{joexercise}
+\solutionhead
+(b) True. (d) False: they would be independent. (f) True:
+$U^{-1}=U^*$, and $(U^*)^*U^*=UU^*=I$. (h) True:
+$(I-P)^2=I-2P+P^2=I-P$.
+
+\begin{joexercise}{1.4.6}{}
+$D^*(2x+1)$ for $D$ on $\mathcal P^2[-1,1]$ with $\inner fg=
+\int_{-1}^1fg$.
+\end{joexercise}
+\solutionhead
+In the orthonormal basis $e_1=\frac1{\sqrt2}$,
+$e_2=\sqrt{\frac32}\,x$, $e_3=\sqrt{\frac58}(3x^2-1)$, $D$ has matrix
+$A=\begin{psmallmatrix}0&\sqrt3&0\\0&0&\sqrt{15}\\0&0&0
+\end{psmallmatrix}$, so $D^*$ has $A\tp$. The coordinates of $2x+1$ are
+$(\sqrt2,\frac43\sqrt{\frac32},0)$, and $A\tp$ sends them to
+$(0,\sqrt6,\frac43\sqrt{\frac{45}2})$, that is,
+\[
+  D^*(2x+1)=3x+5(3x^2-1)=15x^2+3x-5.
+\]
+(Check: $\int_{-1}^1f'(2x+1)=\int_{-1}^1f\,(15x^2+3x-5)$ for
+$f=1,x,x^2$.)
+
+\begin{joexercise}{1.4.7}{}
+Minimise $\norm{Ax-b}$ for $A=\begin{psmallmatrix}1&1&1\\1&-1&0\\2&0&1
+\end{psmallmatrix}$, $b=(1,1,1)$.
+\end{joexercise}
+\solutionhead
+The normal equations $A\tp Ax=A\tp b$ read
+$\begin{psmallmatrix}6&0&3\\0&2&1\\3&1&2\end{psmallmatrix}x=(4,0,2)$.
+$A$ has rank $2$ (row $3$ is the sum of the others), so the minimisers form
+a line: $x=(\frac23-\frac t2,-\frac t2,t)$, $t\in\R$, for instance
+$(\frac23,0,0)$. The least residual is $Ax-b=\frac13(-1,-1,1)$.
+
+\begin{joexercise}{1.4.9, 1.4.13}{}
+A unitary $U\in\mathcal M_n$ has $\norm U_F=\sqrt n$. For an orthonormal
+basis $u_1,\dots,u_n$ of $\F^n$, $\sum_ju_ju_j^*=I$.
+\end{joexercise}
+\solutionhead
+$\norm U_F^2=\tr(U^*U)=\tr I=n$. With $U$ the matrix of columns $u_j$,
+$U$ is unitary and $\sum_ju_ju_j^*=UU^*=I$.
+
+\begin{joexercise}{1.4.14}{}
+If the columns of $A$ are mutually orthogonal, $A^*A$ is diagonal; $AA^*$
+need not be.
+\end{joexercise}
+\solutionhead
+$(A^*A)_{ij}=a_i^*a_j$ is $0$ for $i\ne j$. For $A=
+\begin{psmallmatrix}1&-2\\1&2\end{psmallmatrix}$ the columns are
+orthogonal but $AA^*=\begin{psmallmatrix}5&-3\\-3&5\end{psmallmatrix}$.
+
+\begin{joexercise}{1.4.16}{}
+For orthonormal bases $B$, $C$: $[v]_B\cdot[w]_B=[v]_C\cdot[w]_C$; not
+in general.
+\end{joexercise}
+\solutionhead
+In an orthonormal basis both sides equal $\inner vw$ (expand $v$ and
+$w$ and use orthonormality). For $C=\{2e_1,e_2\}$ in $\R^2$ and
+$v=w=e_1$: $[v]_B\cdot[w]_B=1$ for the standard $B$, but
+$[v]_C\cdot[w]_C=\frac14$.
+
+\begin{joexercise}{1.4.21}{}
+$(T^*)^*=T$.
+\end{joexercise}
+\solutionhead
+$\inner{T^*w}v=\conj{\inner v{T^*w}}=\conj{\inner{Tv}w}=\inner w{Tv}$ for
+all $v$, $w$, and the adjoint is unique.
+
+\begin{joexercise}{1.4.26}{}
+An inner product on $\R^2$ making $(1,0)$, $(1,1)$ orthonormal.
+\end{joexercise}
+\solutionhead
+Take the dot product of coordinates. $v=(v_1-v_2)(1,0)+v_2(1,1)$, so
+$\inner vw=(v_1-v_2)(w_1-w_2)+v_2w_2=v_1w_1-v_1w_2-v_2w_1+2v_2w_2$ (the
+book's Exercise~\bookref{inner:exr:nonstandard}).
+
+\begin{joexercise}{1.4.33}{}
+Fourier approximations: $B_n=\{1,\sin kx,\cos kx\}$ is orthogonal in
+$\mathcal C[-\pi,\pi]$; normalise it; project $f(x)=x$; plot for $n=5$.
+\end{joexercise}
+\solutionhead
+(a)--(b) As in the guide to Axler, 6B.4: the normalised functions are
+$\frac1{\sqrt{2\pi}}$, $\frac{\sin kx}{\sqrt\pi}$, $\frac{\cos kx}{\sqrt\pi}$.
+
+(c) $x$ is odd, so its inner products with $1$ and $\cos kx$ vanish, and
+\[
+  \int_{-\pi}^\pi x\sin kx\dd x=2\Bigl[-\frac{x\cos kx}k+
+  \frac{\sin kx}{k^2}\Bigr]_0^\pi=\frac{2\pi(-1)^{k+1}}k.
+\]
+Dividing by $\norm{\sin kx}^2=\pi$, the projection is
+\[
+  \sum_{k=1}^n\frac{2(-1)^{k+1}}k\sin kx.
+\]
+(d) \Cref{jo:fig:fourier} draws it for $n=5$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=5.5cm,xmin=-3.3,xmax=3.3,
+  ymin=-3.6,ymax=3.6,axis lines=left,samples=300,domain=-pi:pi,
+  xtick={-3.1416,0,3.1416},xticklabels={$-\pi$,$0$,$\pi$},
+  legend cell align=left,
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,
+  font=\small}]
+\addplot[thick,gray]{x};
+\addlegendentry{$x$}
+\addplot[thick,blue]{2*(sin(deg(x))-sin(deg(2*x))/2+sin(deg(3*x))/3
+  -sin(deg(4*x))/4+sin(deg(5*x))/5)};
+\addlegendentry{projection on $\spn B_5$}
+\end{axis}
+\end{tikzpicture}
+\caption{The function $x$ on $[-\pi,\pi]$ and its projection on
+$\spn B_5$, evaluated by pgfplots from the formula in (c).}
+\label{jo:fig:fourier}
+\end{figure}

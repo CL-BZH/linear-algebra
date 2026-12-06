@@ -632,3 +632,130 @@ survive are those with an odd number of factors $e_2$, so
   -e_2^{\otimes3}.
 \]
 (This is the identity $3x^2y=\frac12\bigl((x+y)^3-(x-y)^3\bigr)-y^3$.)
+
+\subsection*{Section 3.C}
+
+Two facts carry most of these exercises. Schur complements
+(Section~2.B): for invertible $P\succ O$,
+$\begin{psmallmatrix}P&B\\B^*&D\end{psmallmatrix}\succeq O$ if and only
+if $D-B^*P^{-1}B\succeq O$. Weak duality (Theorem 3.C.1): every feasible
+point of the dual bounds the primal.
+
+\solvedbyjohnston{483}{3.C.1, 3.C.2(a, c, e), 3.C.3--3.C.5, 3.C.7--3.C.9,
+3.C.12, 3.C.14, 3.C.15, 3.C.17, 3.C.18}
+
+\begin{joexercise}{3.C.2}{the other parts}
+True or false? (b) Every semidefinite program is a linear program.
+(d) If an SDP is unbounded, its dual is infeasible.
+\end{joexercise}
+\solutionhead
+(b) False. The feasible set of an LP is a polyhedron, but the constraint
+$\begin{psmallmatrix}1&x\\x&y\end{psmallmatrix}\succeq O$ cuts out
+$\{(x,y):y\ge x^2\}$, which is not one.
+(d) True: a dual feasible point $Y$ would bound the primal objective by
+$\tr(BY)$.
+
+\begin{joexercise}{3.C.6}{}
+For positive semidefinite $A\succeq B$: (a) $\sqrt A\succeq\sqrt B$ if $A$
+is positive definite; (b) the same when $A$ is only positive
+semidefinite.
+\end{joexercise}
+\solutionhead
+(a) Step 1. Congruence by $A^{-1/2}$ (Exercise 3.C.1(f)) turns
+$B\preceq A$ into $A^{-1/2}BA^{-1/2}\preceq I$.
+
+Step 2. Put $M=\sqrt B\,A^{-1/2}$. Then $M^*M=A^{-1/2}BA^{-1/2}\preceq I$,
+so $\norm M\le1$ (operator norm), and every eigenvalue of $M$ has modulus
+at most $1$.
+
+Step 3. $N=A^{-1/4}\sqrt B\,A^{-1/4}$ satisfies $M=A^{1/4}NA^{-1/4}$, so
+$N$ is similar to $M$. As $N$ is positive semidefinite, its eigenvalues lie
+in $[0,1]$, that is, $N\preceq I$.
+
+Step 4. Congruence by $A^{1/4}$ gives $\sqrt B=A^{1/4}NA^{1/4}\preceq
+A^{1/2}$.
+
+(b) $A+\varepsilon I$ is positive definite and $A+\varepsilon I\succeq
+B$, so $\sqrt{A+\varepsilon I}\succeq\sqrt B$ by (a). Let $\varepsilon
+\to0$: the square root is continuous and the positive semidefinite cone is
+closed.
+
+\begin{joexercise}{3.C.10}{}
+The SDP: minimize $\tr Y$ subject to
+$\begin{psmallmatrix}I_m&A\\A^*&X\end{psmallmatrix}\succeq O$,
+$\begin{psmallmatrix}I_n&X\\X&Y\end{psmallmatrix}\succeq O$,
+$X,Y\succeq O$, computes $\sigma_1^4+\dots+\sigma_r^4$.
+\end{joexercise}
+\solutionhead
+By Schur complements, the constraints say exactly $X\succeq A^*A$ and
+$Y\succeq X^2$ (then $X,Y\succeq O$ hold automatically). For a feasible
+point, $\tr Y\ge\tr(X^2)\ge\tr\bigl((A^*A)^2\bigr)$, the second step by
+Exercise 3.C.5(b) applied to $X\succeq A^*A\succeq O$. The point
+$X=A^*A$, $Y=(A^*A)^2$ is feasible and attains this value, and
+$\tr\bigl((A^*A)^2\bigr)=\sum_i\sigma_i^4$, since $A^*A$ has eigenvalues
+$\sigma_i^2$.
+
+\begin{joexercise}{3.C.11}{}
+For positive semidefinite $A$, the SDP: maximize $\operatorname{Re}\tr X$
+subject to $\begin{psmallmatrix}I&X\\X^*&A\end{psmallmatrix}\succeq O$,
+computes $\tr\sqrt A$.
+\end{joexercise}
+\solutionhead
+By Schur complements, the constraint says $X^*X\preceq A$. Then
+$\abs X=\sqrt{X^*X}\preceq\sqrt A$ by 3.C.6(b), and so
+\[
+  \operatorname{Re}\tr X\le\abs{\tr X}\le\norm X_{\mathrm{tr}}
+  =\tr\abs X\le\tr\sqrt A .
+\]
+(For the middle inequality: with $X=U\Sigma V^*$,
+$\tr X=\sum_i\sigma_i(V^*U)_{i,i}$ and $\abs{(V^*U)_{i,i}}\le1$.) The
+point $X=\sqrt A$ is feasible and attains $\tr\sqrt A$.
+
+\begin{joexercise}{3.C.13}{}
+An SDP for the sum of the $k$ largest singular values of $A\in\mathcal
+M_{m,n}(\C)$.
+\end{joexercise}
+\solutionhead
+Take $1\le k\le\min\{m,n\}$. The Hermitian matrix
+$H=\begin{psmallmatrix}O&A\\A^*&O\end{psmallmatrix}$ has eigenvalues
+$\pm\sigma_1,\dots,\pm\sigma_r$ and $m+n-2r$ zeros (Exercise 2.3.14), so
+its $k$ largest eigenvalues are $\sigma_1,\dots,\sigma_k$ (with
+$\sigma_i=0$ for $i>r$). By Exercise 3.C.12, the SDP in $X\in\mathcal
+M_{m+n}^{\mathrm H}$
+\[
+  \text{maximize } \tr(HX)\quad\text{subject to}\quad \tr X=k,\quad
+  X\preceq I,\quad X\succeq O
+\]
+has optimal value $\sigma_1+\dots+\sigma_k$.
+
+\begin{joexercise}{3.C.16}{}
+Use software and the SDP of Exercise 3.C.14 to show that the Choi map
+$\Phi_C$ of Theorem 3.A.7 is not decomposable.
+\end{joexercise}
+\solutionhead
+$\Phi_C$ is decomposable if and only if $C_{\Phi_C}=P+(T\otimes I)(Q)$
+with $P,Q\succeq O$, a feasibility SDP. A solver (CVXPY with Clarabel)
+reports it infeasible, and its dual returns a separating matrix, which we
+round to an exact certificate. In the basis $e_r\otimes e_i$ ($r$ indexes
+the output, $i$ the input), let
+\[
+  W=2e_+e_+^*+4\sum_{(r,i)}E_{r,r}\otimes E_{i,i}
+  +\sum_{(r,i)'}E_{r,r}\otimes E_{i,i},
+\]
+with $(r,i)$ running over $(1,2),(2,3),(3,1)$ and $(r,i)'$ over
+$(2,1),(3,2),(1,3)$, and $e_+=\sum_re_r\otimes e_r$. Then:
+\begin{itemize}
+  \item $W\succeq O$, as a sum of positive semidefinite terms;
+  \item $(T\otimes I)(W)\succeq O$: it is $2$ on each $e_r\otimes e_r$,
+    and on each pair $\{e_r\otimes e_i,e_i\otimes e_r\}$ (with $(r,i)$ as
+    above) it is $\begin{psmallmatrix}4&2\\2&1\end{psmallmatrix}\succeq
+    O$;
+  \item $\tr(WC_{\Phi_C})=2\cdot(3-6)+4\cdot0+1\cdot3=-3$, because
+    $e_+^*C_{\Phi_C}e_+=\sum_{r,s}\Phi_C(E_{r,s})_{r,s}=3-6$ and the
+    diagonal of $C_{\Phi_C}$ is $0$ at the positions $(r,i)$ and $1$ at the
+    positions $(r,i)'$.
+\end{itemize}
+If $C_{\Phi_C}=P+(T\otimes I)(Q)$, then $\tr(WC_{\Phi_C})=\tr(WP)
++\tr\bigl((T\otimes I)(W)\,Q\bigr)\ge0$, a contradiction. (The partial
+transpose permutes entries and is its own inverse, so it is self-adjoint
+for the trace inner product.)

@@ -79,19 +79,14 @@ algebra (proved in Complex Analysis).
 
 - `guides/axler`: complete, Chapters 1--9 (every exercise of 1A--9D solved). Exercise texts are in Axler's open-access PDF; the solutions
   restate each exercise in our words.
-- `guides/johnston`: in progress, by section (1.1, 1.2, ..., 3.C).
-  Chapters 1--2 done (1.1--1.5, 1.A--1.D, 2.1--2.5, 2.A--2.D). Next: 3.1
-  (PDF p.331), then 3.2 (353), 3.3 (369), 3.4 (371), 3.A (388), 3.B (405),
-  3.C (425). For each
+- `guides/johnston`: complete, Chapters 1--3 (1.1--3.C). For each
   section: list the starred exercises (solved in Johnston's Appendix C)
   and solve the others. Exercise texts: pdftotext of the PDF in
   `~/la/Linear_Algebra_and_Matrix/` (PDF page = book page + 14).
 
 ## After the chapters
 
-1. Reading guides to Axler and Johnston (`guides/axler`, `guides/johnston`,
-   same structure as in the other repositories of the series; CI steps
-   to add).
+1. Reading guides to Axler and Johnston: done (CI builds both).
 2. The full pass: figures, proofs split into steps, a stricter review by
    fresh reviewers, fixes.
 3. Cross-book: let Advanced Calculus for ML and Functional Analysis cite

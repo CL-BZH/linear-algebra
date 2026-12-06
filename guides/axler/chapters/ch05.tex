@@ -920,3 +920,214 @@ $T$ is triangularisable iff $T'$ is.
 \end{axexercise}
 \solutionhead
 $m_{T'}=m_T$ (5B.28).
+
+\subsection*{Section 5D}
+
+The criterion used throughout: $T$ is diagonalisable iff $m_T$ is a
+product of distinct factors $z-\lambda$, $\lambda\in\F$
+(Theorem~\bookref{triangular:thm:diagonalisable}, (a)$\iff$(e)). Since
+$m_T$ divides every annihilating polynomial, it suffices to find one
+annihilating polynomial with distinct linear factors.
+
+\begin{axexercise}{5D.1}{}
+Over $\C$: (a) if $T^4=\id$, or (b) if $T^4=T$, then $T$ is
+diagonalisable; (c) $T^4=T^2$ does not suffice.
+\end{axexercise}
+\solutionhead
+(a) $z^4-1=(z-1)(z+1)(z-i)(z+i)$. (b) $z^4-z=z(z-1)(z-\omega)(z-\omega^2)$
+with $\omega=e^{2\pi i/3}$. Both have distinct roots. (c)
+$T=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$: $T^2=0$, so $T^4=T^2$,
+but $m_T=z^2$.
+
+\begin{axexercise}{5D.2}{}
+If $T$ has diagonal matrix $A$, each $\lambda$ appears on the diagonal
+$\dim\Eig(\lambda,T)$ times.
+\end{axexercise}
+\solutionhead
+With $A=\diag(a_1,\dots,a_n)$ in $v_1,\dots,v_n$,
+$T\sum c_kv_k=\lambda\sum c_kv_k$ iff $(a_k-\lambda)c_k=0$ for all $k$. So
+$\Eig(\lambda,T)=\spn(v_k:a_k=\lambda)$, of dimension
+$\#\{k:a_k=\lambda\}$.
+
+\begin{axexercise}{5D.3--5D.4}{}
+If $T$ is diagonalisable, $V=\Ker T\oplus\Img T$. In general,
+$V=\Ker T\oplus\Img T$ iff $V=\Ker T+\Img T$ iff $\Ker T\cap\Img T=\{0\}$.
+\end{axexercise}
+\solutionhead
+For 5D.4: $\dim\Ker T+\dim\Img T=\dim V$ (rank--nullity), and
+$\dim(\Ker T+\Img T)=\dim V-\dim(\Ker T\cap\Img T)$. So the sum is $V$ iff
+the intersection is $\{0\}$, and either gives the direct sum. For 5D.3,
+take a basis of eigenvectors $v_k$, $Tv_k=\lambda_kv_k$: $\Ker T$ contains
+the $v_k$ with $\lambda_k=0$, and $\Img T$ the $v_k=T(v_k/\lambda_k)$ with
+$\lambda_k\ne0$, so $\Ker T+\Img T=V$.
+
+\begin{axexercise}{5D.5}{}
+Over $\C$, $T$ is diagonalisable iff
+$V=\Ker(T-\lambda\id)\oplus\Img(T-\lambda\id)$ for every $\lambda$.
+\end{axexercise}
+\solutionhead
+If $T$ is diagonalisable, so is $T-\lambda\id$ (same eigenvectors), and
+5D.3 applies. Conversely, suppose $m_T=(z-\lambda)^2s$. Since
+$(z-\lambda)s$ has smaller degree than $m_T$, some $v$ has
+$w:=(T-\lambda\id)s(T)v\ne0$. Then $w\in\Img(T-\lambda\id)$ and
+$(T-\lambda\id)w=m_T(T)v=0$: a non-zero vector in the intersection. So
+$m_T$, which splits over $\C$, has distinct roots.
+
+\begin{axexercise}{5D.6}{}
+If $T\in\Lin(\F^5)$ and $\dim\Eig(8,T)=4$, then $T-2\id$ or $T-6\id$ is
+invertible.
+\end{axexercise}
+\solutionhead
+Otherwise $2$, $6$, $8$ are eigenvalues and the direct sum of their
+eigenspaces has dimension at least $1+1+4=6>5$.
+
+\begin{axexercise}{5D.7--5D.8}{}
+$\Eig(\lambda,T)=\Eig(1/\lambda,T^{-1})$ for $T$ invertible and
+$\lambda\ne0$. The eigenspaces of the non-zero eigenvalues have total
+dimension at most $\dim\Img T$.
+\end{axexercise}
+\solutionhead
+The first is 5A.21, which shows $Tv=\lambda v\iff T^{-1}v=\lambda^{-1}v$.
+For the second, $\Eig(\lambda,T)\subseteq\Img T$ for $\lambda\ne0$, and
+the eigenspaces form a direct sum inside $\Img T$.
+
+\begin{axexercise}{5D.9--5D.10}{}
+If $R,T\in\Lin(\F^3)$ both have eigenvalues $2$, $6$, $7$, then
+$R=S^{-1}TS$ for some invertible $S$. This fails on $\F^4$.
+\end{axexercise}
+\solutionhead
+Three distinct eigenvalues in dimension $3$: both are diagonalisable
+(Corollary~\bookref{triangular:cor:distinct}). Take eigenvectors
+$Rr_k=\lambda_kr_k$, $Tt_k=\lambda_kt_k$ with
+$(\lambda_k)=(2,6,7)$, and let $Sr_k=t_k$. Then $SRr_k=\lambda_kt_k=
+TSr_k$, so $SR=TS$. On $\F^4$, take $R=\diag(2,2,6,7)$ and
+$T=\diag(2,6,6,7)$: by 5A.13, $R=S^{-1}TS$ would give
+$\Eig(2,R)=S^{-1}\Eig(2,T)$, but the dimensions are $2$ and $1$.
+
+\begin{axexercise}{5D.11--5D.12}{}
+A non-diagonalisable $T\in\Lin(\C^3)$ with eigenvalues $6$ and $7$. For any
+such $T$, $T(z)=(6+8z_1,7+8z_2,13+8z_3)$ has a solution.
+\end{axexercise}
+\solutionhead
+$T=\begin{psmallmatrix}6&1&0\\0&6&0\\0&0&7\end{psmallmatrix}$: its
+eigenvalues are the diagonal entries $6$, $7$
+(Lemma~\bookref{triangular:lem:diagonal}), with
+$\Eig(6,T)=\spn(e_1)$ and $\Eig(7,T)=\spn(e_3)$, of total dimension
+$2<3$. For 5D.12, the equation is $(T-8\id)z=(6,7,13)$. If $8$ were an
+eigenvalue, $T$ would have three distinct eigenvalues and be
+diagonalisable. So $T-8\id$ is invertible.
+
+\begin{axexercise}{5D.13}{}
+If $A$ is diagonal with distinct diagonal entries, $AB=BA$ iff $B$ is
+diagonal.
+\end{axexercise}
+\solutionhead
+$(AB)_{jk}=a_jB_{jk}$ and $(BA)_{jk}=B_{jk}a_k$; they agree iff
+$(a_j-a_k)B_{jk}=0$, that is, iff $B_{jk}=0$ for $j\ne k$.
+
+\begin{axexercise}{5D.14}{}
+(a) $T^2$ diagonalisable but $T$ not. (b) Over $\C$, for $T$ invertible,
+$T$ is diagonalisable iff $T^k$ is.
+\end{axexercise}
+\solutionhead
+(a) $T=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$, $T^2=0$.
+
+(b) A basis of eigenvectors of $T$ is one of $T^k$. Conversely, let
+$m_{T^k}=\prod_{j=1}^m(z-\mu_j)$ with distinct $\mu_j$, all non-zero
+since $T^k$ is invertible. Then $p=\prod_j(z^k-\mu_j)$ annihilates $T$.
+Each $z^k-\mu_j$ has $k$ distinct roots (the $k$-th roots of
+$\mu_j\ne0$), and roots for different $j$ differ since their $k$-th powers
+do. So $p$ has $km$ distinct roots and the criterion applies.
+
+\begin{axexercise}{5D.15}{}
+Over $\C$, with $p=m_T$, equivalent: (a) $T$ diagonalisable; (b) no
+$(z-\lambda)^2$ divides $p$; (c) $p$ and $p'$ have no common zero; (d)
+$\gcd(p,p')=1$.
+\end{axexercise}
+\solutionhead
+(a)$\iff$(b): $p$ splits over $\C$, so (b) says its roots are distinct.
+
+(b)$\iff$(c): if $p=(z-\lambda)^2s$, then $p'=(z-\lambda)(2s+(z-\lambda)s')$
+vanishes at $\lambda$. Conversely if $p(\lambda)=0$, then $p=(z-\lambda)s$
+and $p'=s+(z-\lambda)s'$; if also $p'(\lambda)=0$ then $s(\lambda)=0$ and
+$(z-\lambda)^2\mid p$.
+
+(c)$\iff$(d): a common zero $\lambda$ makes $z-\lambda$ a common divisor.
+Conversely a non-constant common divisor has a root in $\C$
+(Theorem~\bookref{eigen:thm:fta}), a common zero.
+
+\begin{axexercise}{5D.16}{}
+For $T$ diagonalisable with distinct eigenvalues $\lambda_1,\dots,
+\lambda_m$, $U$ is invariant iff $U=U_1\oplus\dots\oplus U_m$ with
+$U_k\subseteq\Eig(\lambda_k,T)$.
+\end{axexercise}
+\solutionhead
+Such a sum is invariant, since each $U_k$ is. Conversely, let $U$ be
+invariant and $U_k=U\cap\Eig(\lambda_k,T)$; the sum of the $U_k$ is
+direct. For $u\in U$, Lemma~\bookref{triangular:lem:split} writes
+$u=\sum_k\ell_k(T)u$ with $\ell_k(T)u\in\Eig(\lambda_k,T)$, and
+$\ell_k(T)u\in U$ by 5A.41. So $u\in\sum_kU_k$.
+
+\begin{axexercise}{5D.17}{}
+$\Lin(V)$ has a basis of diagonalisable operators.
+\end{axexercise}
+\solutionhead
+In matrices, with matrix units $E_{jk}$: take the $E_{jj}$ and, for
+$j\ne k$, $P_{jk}=E_{jj}+E_{jk}$. Since $E_{jj}E_{jk}=E_{jk}$ and
+$E_{jk}E_{jj}=E_{jk}E_{jk}=0$, $P_{jk}^2=P_{jk}$; $z^2-z$ has distinct
+roots, so $P_{jk}$ is diagonalisable. These $n^2$ matrices span, since
+$E_{jk}=P_{jk}-E_{jj}$.
+
+\begin{axexercise}{5D.18--5D.19}{}
+If $T$ is diagonalisable and $U$ invariant, $T/U$ is diagonalisable. The
+converse (from $T|_U$ and $T/U$) fails.
+\end{axexercise}
+\solutionhead
+$m_{T/U}$ divides $m_T$ (5B.25), so has distinct linear factors. For the
+converse, $T=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ and
+$U=\spn(e_1)$: $T|_U=0$ and $T/U=0$ (on a line), both diagonalisable,
+while $T$ is not.
+
+\begin{axexercise}{5D.20}{}
+$T$ is diagonalisable iff $T'$ is.
+\end{axexercise}
+\solutionhead
+$m_{T'}=m_T$ (5B.28).
+
+\begin{axexercise}{5D.21}{}
+Fibonacci numbers via $T(x,y)=(y,x+y)$.
+\end{axexercise}
+\solutionhead
+(a) $T^0(0,1)=(F_0,F_1)$ and $T(F_n,F_{n+1})=(F_{n+1},F_n+F_{n+1})=
+(F_{n+1},F_{n+2})$.
+
+(b) $T(x,y)=\lambda(x,y)$ gives $y=\lambda x$ and $x+\lambda x=\lambda^2x$,
+with $x\ne0$, so $\lambda^2-\lambda-1=0$: $\varphi=\frac{1+\sqrt5}2$ and
+$\psi=\frac{1-\sqrt5}2$.
+
+(c) $(1,\varphi)$ and $(1,\psi)$.
+
+(d) $(0,1)=\bigl((1,\varphi)-(1,\psi)\bigr)/\sqrt5$, since
+$\varphi-\psi=\sqrt5$. So $T^n(0,1)=\bigl(\varphi^n(1,\varphi)-
+\psi^n(1,\psi)\bigr)/\sqrt5$, whose first coordinate is
+$F_n=(\varphi^n-\psi^n)/\sqrt5$.
+
+(e) $\abs{\psi^n/\sqrt5}\le1/\sqrt5<1/2$, so the integer $F_n$ is within
+$1/2$ of $\varphi^n/\sqrt5$. Compare Example~\bookref{triangular:ex:fibonacci}.
+
+\begin{axexercise}{5D.22--5D.23}{}
+A strictly diagonally dominant matrix gives an invertible operator. The
+Gershgorin theorem also holds with column sums.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: Gershgorin (rows).} Let $Tv=\lambda v$, $v=\sum c_kv_k\ne0$,
+and $\abs{c_j}$ maximal. Row $j$ gives $(\lambda-A_{jj})c_j=\sum_{k\ne
+j}A_{jk}c_k$, so $\abs{\lambda-A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}}$.
+
+\emph{Step 2: 5D.22.} If $T$ were not invertible, $\lambda=0$ would give
+$\abs{A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}}$ for some $j$.
+
+\emph{Step 3: columns.} $A-\lambda I$ and $A\tp-\lambda I=(A-\lambda
+I)\tp$ have the same rank, so $A$ and $A\tp$ have the same eigenvalues.
+The row disks of $A\tp$ are the column disks of $A$; apply Step~1 to
+$A\tp$.

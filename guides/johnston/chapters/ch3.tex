@@ -1,0 +1,215 @@
+% Reading guide to Johnston, Chapter 3: Tensors and Multilinearity
+\chapter{Tensors and Multilinearity}
+\label{jo3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}L{0.09\linewidth}L{0.33\linewidth}L{0.50\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3.1 & Kronecker product, vectorisation, swap matrix, symmetric and
+  antisymmetric subspaces &
+  Definition~\bookref{tensor:def:kronecker},
+  Propositions~\bookref{tensor:prop:kronecker}, \bookref{tensor:prop:vec};
+  Sections~\bookref{tensor-algebra:sec:symmetric},
+  \bookref{exterior:sec:powers} \\
+3.2 & multilinear transformations, arrays, standard matrices &
+  Definition~\bookref{tensor:def:multilinear},
+  Sections~\bookref{computation:sec:arrays},
+  \bookref{computation:sec:unfoldings} \\
+3.3 & the tensor product: universal property, existence, uniqueness,
+  tensor rank &
+  Definition~\bookref{tensor:def:tensor-product},
+  Theorems~\bookref{tensor:thm:unique}, \bookref{tensor:thm:exists};
+  Definition~\bookref{tensor:def:rank},
+  Section~\bookref{computation:sec:cp} \\
+3.A & matrix-valued linear maps (Choi matrix, positive and completely
+  positive maps) & not in the book, apart from
+  Theorem~\bookref{tensor:thm:hom} \\
+3.B & homogeneous polynomials and symmetric tensors &
+  Sections~\bookref{tensor-algebra:sec:symmetric},
+  \bookref{tensor-algebra:sec:polynomials} \\
+3.C & semidefinite programming & not in the book \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Johnston does differently}
+% =====================================================================
+
+\paragraph{Kronecker product first.} Johnston starts from the Kronecker
+product of matrices and vectors and only then defines the abstract
+tensor product (3.3) by its universal property. The book starts from the
+universal property (\bookch{ch:tensor}) and reads the Kronecker product
+as the matrix of $S\otimes T$ (Proposition~\bookref{tensor:prop:kronecker}).
+
+\paragraph{Symmetric and antisymmetric subspaces.} Johnston works inside
+$(\F^n)^{\otimes p}$ with the subspaces $\mathcal S^p_n$ and
+$\mathcal A^p_n$ fixed by permutations (up to sign). The book has the
+symmetric tensors in \bookch{ch:tensor-algebra} and the exterior powers
+as quotients and as antisymmetric tensors in \bookch{ch:exterior}.
+
+\paragraph{Applications.} Johnston's extra topics (3.A Choi matrices and
+quantum channels, 3.C semidefinite programming) are outside the scope of
+the book.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Ordering of Kronecker coordinates]
+Johnston's $v\otimes w$ for $v\in\F^m$, $w\in\F^n$ lists $v_1w,\dots,
+v_mw$, so the coordinate $(i,j)$ is at position $(i-1)n+j$, as in the
+book; his $\operatorname{vec}$ stacks the \emph{rows} of a matrix where
+the book's (Proposition~\bookref{tensor:prop:vec}) stacks the columns,
+so the identities have $A\otimes B$ and $B\otimes A$ exchanged
+($\operatorname{vec}(AXB)=(A\otimes B\tp)\operatorname{vec}(X)$ for him).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 3.1}
+
+\solvedbyjohnston{476}{3.1.1(a, c), 3.1.2(a, c), 3.1.3(a, c), 3.1.4,
+3.1.6, 3.1.8, 3.1.9, 3.1.11, 3.1.15, 3.1.17, 3.1.18, 3.1.20--3.1.24}
+
+\begin{joexercise}{3.1.1}{part (b)}
+$A\otimes B$ for $A=\begin{psmallmatrix}3&1&2\\2&0&1\end{psmallmatrix}$,
+$B=\begin{psmallmatrix}2&-1\\-1&3\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+The block matrix $(a_{ij}B)$:
+$\begin{psmallmatrix}6&-3&2&-1&4&-2\\-3&9&-1&3&-2&6\\4&-2&0&0&2&-1\\
+-2&6&0&0&-1&3\end{psmallmatrix}$.
+
+\begin{joexercise}{3.1.2}{the other parts}
+All matrices commuting with (b) $\begin{psmallmatrix}0&1\\0&0
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}1&2\\-2&1\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+With $X=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$, $AX-XA=O$ is a
+linear system in $(a,b,c,d)$. (b) $c=0$, $d=a$: $X=
+\begin{psmallmatrix}a&b\\0&a\end{psmallmatrix}$. (d) $A=I+2K$ with
+$K=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$, and $XK=KX$ gives
+$X=\begin{psmallmatrix}a&b\\-b&a\end{psmallmatrix}$.
+
+\begin{joexercise}{3.1.3}{the other parts}
+True or false? (b) If $A$, $B$ are symmetric, so is $A\otimes B$. (d) For
+a column $A$ and a row $B$, $A\otimes B=B\otimes A$.
+\end{joexercise}
+\solutionhead
+(b) True: $(A\otimes B)\tp=A\tp\otimes B\tp$. (d) True: both are the
+$m\times n$ matrix with entries $a_ib_j$.
+
+\begin{joexercise}{3.1.5}{}
+For $H\in\mathcal M_n$ with entries $\pm1$: $\abs{\det H}\le n^{n/2}$,
+with equality exactly for Hadamard matrices.
+\end{joexercise}
+\solutionhead
+Each column has norm $\sqrt n$, so Hadamard's inequality gives the bound,
+with equality iff the columns are orthogonal (the guide to Axler, 9C.18),
+that is, $H\tp H=nI$.
+
+\begin{joexercise}{3.1.7}{}
+If $Av=\lambda v$ and $Bw=\mu w$, then $(A\otimes I+I\otimes B)(v\otimes
+w)=(\lambda+\mu)v\otimes w$; and every eigenvalue of the Kronecker sum is
+of this form.
+\end{joexercise}
+\solutionhead
+(a) $Av\otimes w+v\otimes Bw=(\lambda+\mu)v\otimes w$, and $v\otimes w\ne
+0$. (b) Schur: $A=UTU^*$, $B=VSV^*$. Then $A\otimes I+I\otimes B=
+(U\otimes V)(T\otimes I+I\otimes S)(U\otimes V)^*$, and
+$T\otimes I+I\otimes S$ is upper triangular (a Kronecker product of
+upper-triangular matrices is upper triangular) with diagonal entries
+$t_{ii}+s_{jj}$.
+
+\begin{joexercise}{3.1.10}{}
+Orthogonal projections onto $\mathcal S^3_2$ (as an $8\times8$ matrix) and
+onto $\mathcal A^2_3$.
+\end{joexercise}
+\solutionhead
+(a) $P=\frac16\sum_{\sigma\in S_3}W_\sigma$; in the basis
+$e_{j_1}\otimes e_{j_2}\otimes e_{j_3}$ ordered $111,112,\dots,222$,
+\[
+  P=\frac13\begin{pmatrix}3&0&0&0&0&0&0&0\\0&1&1&0&1&0&0&0\\
+  0&1&1&0&1&0&0&0\\0&0&0&1&0&1&1&0\\0&1&1&0&1&0&0&0\\
+  0&0&0&1&0&1&1&0\\0&0&0&1&0&1&1&0\\0&0&0&0&0&0&0&3\end{pmatrix},
+\]
+of rank $4=\binom43$ (computed by computer; $P^2=P=P\tp$).
+(b) $P=\frac12(I-W_{3,3})$: it sends $e_i\otimes e_j$ to
+$\frac12(e_i\otimes e_j-e_j\otimes e_i)$; its $9\times9$ matrix has
+entries $\frac12$ on the diagonal at the six positions $i\ne j$, $-\frac12$
+at the positions pairing $ij$ with $ji$, and $0$ elsewhere. Its rank is
+$3=\binom32$.
+
+\begin{joexercise}{3.1.12}{}
+A Schmidt decomposition of $x=(2,1,0,1,0,-2)\in\R^2\otimes\R^3$.
+\end{joexercise}
+\solutionhead
+$x=\sum X_{ij}e_i\otimes e_j$ with $X=\begin{psmallmatrix}2&1&0\\
+1&0&-2\end{psmallmatrix}$; an SVD of $X$ gives the decomposition.
+$XX\tp=\begin{psmallmatrix}5&2\\2&5\end{psmallmatrix}$ has eigenvalues $7$,
+$3$ with $u_1=\frac1{\sqrt2}(1,1)$, $u_2=\frac1{\sqrt2}(1,-1)$, and
+$v_k=X\tp u_k/\sigma_k$:
+\[
+  x=\sqrt7\,u_1\otimes\tfrac1{\sqrt{14}}(3,1,-2)+\sqrt3\,u_2\otimes
+  \tfrac1{\sqrt6}(1,1,2).
+\]
+
+\begin{joexercise}{3.1.13}{}
+Theorem 3.1.11 ($\mathcal S^p_n$ is spanned by the $v^{\otimes p}$) fails
+over $\Z_2$ for $n=2$, $p=3$.
+\end{joexercise}
+\solutionhead
+$\mathcal S^3_2$ has dimension $4$, with basis $e_1^{\otimes3}$,
+$e_2^{\otimes3}$, $s_1=e_1e_1e_2+e_1e_2e_1+e_2e_1e_1$ and $s_2=e_1e_2e_2+
+e_2e_1e_2+e_2e_2e_1$ (writing $e_1e_1e_2$ for $e_1\otimes e_1\otimes e_2$).
+Over $\Z_2$ the only vectors are $0,e_1,e_2,e_1+e_2$, and
+$(e_1+e_2)^{\otimes3}=e_1^{\otimes3}+e_2^{\otimes3}+s_1+s_2$. So the
+powers span a space of dimension $3$.
+
+\begin{joexercise}{3.1.14, 3.1.19}{}
+For $v\in\mathcal S^p_n$, $w\in\mathcal A^p_n$, $v\cdot w=0$. The swap
+$W_{n,n}$ has eigenvalues $\pm1$ only, with eigenspaces $\mathcal S^2_n$ and
+$\mathcal A^2_n$.
+\end{joexercise}
+\solutionhead
+Let $W$ be the swap of two factors, a real permutation matrix, so
+$W^*=W^{-1}$. Then $Wv=v$, $Ww=-w$, and $v\cdot w=(Wv)\cdot(Ww)=
+-v\cdot w$. For 3.1.19, $W^2=I$, so eigenvalues are $\pm1$, and the
+eigenspaces are $\{Wv=v\}=\mathcal S^2_n$ and $\{Wv=-v\}=\mathcal A^2_n$ by
+definition (both non-zero for $n\ge2$).
+
+\begin{joexercise}{3.1.16}{}
+If $w_1,\dots,w_k$ are independent and $\sum_jv_j\otimes w_j=0$, then all
+$v_j=0$.
+\end{joexercise}
+\solutionhead
+In the matrix model $\sum v_j\otimes w_j$ is $VW\tp$, with $V=[v_1|\dots|
+v_k]$ and $W=[w_1|\dots|w_k]$. $W\tp$ has rank $k$, so it is surjective
+onto $\F^k$, and $VW\tp=O$ forces $V=O$. (The guide to Axler, 9D.3.)
+
+\begin{joexercise}{3.1.25--3.1.26}{}
+$\norm{v\otimes w}_p=\norm v_p\norm w_p$; and a proof of H\"older's
+inequality through tensor powers.
+\end{joexercise}
+\solutionhead
+3.1.25: the entries of $v\otimes w$ are the $v_iw_j$, and
+$\sum_{i,j}\abs{v_i}^p\abs{w_j}^p=\sum_i\abs{v_i}^p\sum_j\abs{w_j}^p$
+(the case $p=\infty$ is $\max\abs{v_iw_j}=\max\abs{v_i}\max\abs{w_j}$).
+
+3.1.26: (a) Both sides scale the same way in $v$ and in $w$. (b) If
+$\abs{v_j}^p\ge\abs{w_j}^q$, then $\abs{w_j}\le\abs{v_j}^{p/q}$ and
+$\abs{v_jw_j}\le\abs{v_j}^{1+p/q}=\abs{v_j}^p$, since $1+\frac pq=p$;
+otherwise symmetrically $\abs{v_jw_j}\le\abs{w_j}^q$. (c)
+$\abs{v\cdot w}\le\sum_j(\abs{v_j}^p+\abs{w_j}^q)=2$. (d) Since
+$(v\otimes v')\cdot(w\otimes w')=(v\cdot w)(v'\cdot w')$ and by 3.1.25,
+(c) for $v^{\otimes k}$, $w^{\otimes k}$ gives $\abs{v\cdot w}^k\le2$, so
+$\abs{v\cdot w}\le2^{1/k}\to1$.

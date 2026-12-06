@@ -440,8 +440,8 @@ iff $\dim X+\dim Y=\dim V$.
 ``Only if'' is rank--nullity. ``If'': extend a basis
 $x_1,\dots,x_l$ of $X$ to a basis of $V$ by vectors $v_1,\dots,v_r$;
 then $r=\dim Y$. With a basis $y_1,\dots,y_r$ of $Y$, let $Tx_i=0$ and
-$Tv_j=y_j$. The range is $Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$ iff all $b_j=0$, so
-the null space is $X$.
+$Tv_j=y_j$. The range is $Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$
+iff all $b_j=0$, so the null space is $X$.
 
 \begin{axexercise}{3B.32}{}
 If $\dim V>1$ and $\varphi\colon\Lin(V)\to\F$ is linear with
@@ -605,3 +605,205 @@ the $n$-dimensional $\F^{n,1}$ are independent iff they span (2.38, 2.42);
 so the column rank is $n$ in both cases. The row rank equals the column
 rank (3.57), so the rows span $\F^{1,n}$ iff the column rank is $n$; and
 again $n$ rows span iff they are independent.
+
+\subsection*{Section 3D}
+
+\begin{axexercise}{3D.1--3D.2}{}
+$(T^{-1})^{-1}=T$, and $(ST)^{-1}=T^{-1}S^{-1}$.
+\end{axexercise}
+\solutionhead
+$TT^{-1}=\id$ and $T^{-1}T=\id$ say that $T$ is an inverse of $T^{-1}$.
+And $(ST)(T^{-1}S^{-1})=S(TT^{-1})S^{-1}=\id$, $(T^{-1}S^{-1})(ST)=\id$
+likewise.
+
+\begin{axexercise}{3D.3}{}
+For $T\in\Lin(V)$, $V$ finite-dimensional: $T$ invertible iff it maps
+every basis to a basis, iff it maps some basis to a basis.
+\end{axexercise}
+\solutionhead
+An invertible $T$ maps independent lists to independent lists (injective,
+3B.9) and spanning lists to spanning lists of its range $V$ (3B.10). If
+$Tv_1,\dots,Tv_n$ is a basis for some basis $(v_k)$, then $T$ is
+surjective, hence invertible (Axler 3.65; the book's
+Theorem~\bookref{linear-maps:thm:operator-invertible}).
+
+\begin{axexercise}{3D.4}{}
+If $\dim V>1$, the non-invertible operators do not form a subspace.
+\end{axexercise}
+\solutionhead
+With a basis $v_1,\dots,v_n$, $n\ge2$, let $Pv_1=v_1$ and $Pv_k=0$ for
+$k\ge2$. Then $P$ and $\id-P$ are not invertible ($P$ kills $v_2$, $\id-P$
+kills $v_1$), but their sum $\id$ is.
+
+\begin{axexercise}{3D.5}{}
+$S\in\Lin(U,V)$ extends to an invertible operator on $V$ iff $S$ is
+injective.
+\end{axexercise}
+\solutionhead
+A restriction of an injective map is injective. Conversely, let $S$ be
+injective, $u_1,\dots,u_m$ a basis of $U$, extended by $x_1,\dots,x_r$ to a
+basis of $V$. The list $Su_1,\dots,Su_m$ is independent (3B.9); extend it by
+$y_1,\dots,y_r$ to a basis of $V$ (the same number $r=n-m$). Let $Tu_i=
+Su_i$, $Tx_j=y_j$: $T$ maps a basis to a basis, so it is invertible (3D.3),
+and it extends $S$.
+
+\begin{axexercise}{3D.6--3D.7}{}
+(6) For $W$ finite-dimensional, $\operatorname{null}S=\operatorname{null}T$
+iff $S=ET$ with $E\in\Lin(W)$ invertible. (7) For $V$ finite-dimensional,
+$\operatorname{range}S=\operatorname{range}T$ iff $S=TE$ with $E\in\Lin(V)$
+invertible.
+\end{axexercise}
+\solutionhead
+The ``if'' parts: $ETv=0$ iff $Tv=0$; and $\operatorname{range}TE=
+\operatorname{range}T$ because $E$ is surjective.
+
+(6) Define $E_0\colon\operatorname{range}T\to\operatorname{range}S$ by
+$E_0(Tv)=Sv$: well defined and injective because
+$\operatorname{null}T=\operatorname{null}S$, linear and surjective. So the
+two ranges have the same dimension $r$, and their complements in $W$ the
+same dimension $\dim W-r$. Let $E$ be $E_0$ on $\operatorname{range}T$ and
+an isomorphism from a complement of $\operatorname{range}T$ onto a
+complement of $\operatorname{range}S$. Then $E$ maps a basis to a basis,
+so it is invertible, and $ET=S$.
+
+(7) Choose $v_1,\dots,v_r$ with $Sv_1,\dots,Sv_r$ a basis of the range, and
+a basis $u_1,\dots,u_k$ of $\operatorname{null}S$; together they form a
+basis of $V$ (3C.5). As $\operatorname{range}T=\operatorname{range}S$,
+choose $v_j'$ with $Tv_j'=Sv_j$, and a basis $u_1',\dots,u_k'$ of
+$\operatorname{null}T$ (which has dimension $\dim V-r=k$); these form a
+basis of $V$ too. Let $Ev_j=v_j'$, $Eu_i=u_i'$: $E$ is invertible, and
+$TE$ agrees with $S$ on the basis.
+
+\begin{axexercise}{3D.8}{}
+$S=E_2TE_1$ with $E_1$, $E_2$ invertible iff $\dim\operatorname{null}S=
+\dim\operatorname{null}T$.
+\end{axexercise}
+\solutionhead
+If $S=E_2TE_1$, then $\operatorname{null}S=E_1^{-1}(\operatorname{null}T)$
+has the dimension of $\operatorname{null}T$. Conversely, the two maps have
+the same rank $r$. By 3C.5 there are bases $(v_k)$, $(w_k)$ with $Sv_k=w_k$
+for $k\le r$ and $Sv_k=0$ otherwise, and bases $(v_k')$, $(w_k')$ with the
+same property for $T$. Let $E_1v_k=v_k'$ and $E_2w_k'=w_k$. Then
+$E_2TE_1v_k=E_2Tv_k'$, which is $E_2w_k'=w_k$ for $k\le r$ and $0$
+otherwise: it equals $Sv_k$.
+
+\begin{axexercise}{3D.9}{}
+If $T\colon V\to W$ is surjective, $T|_U$ is an isomorphism onto $W$ for
+some subspace $U$.
+\end{axexercise}
+\solutionhead
+Take a complement $U$ of $\operatorname{null}T$ (2.33). By 3B.11,
+$T(U)=W$, and $T|_U$ is injective since $U\cap\operatorname{null}T=\{0\}$.
+
+\begin{axexercise}{3D.10}{}
+$\mathcal E=\{T:U\subseteq\operatorname{null}T\}$ is a subspace; find its
+dimension.
+\end{axexercise}
+\solutionhead
+(a) The zero map is in $\mathcal E$, and sums and multiples of maps
+vanishing on $U$ vanish on $U$. (b) $\Phi(T)=T|_U$ is linear from
+$\Lin(V,W)$ to $\Lin(U,W)$, with null space $\mathcal E$, and it is
+surjective by 3A.13. By rank--nullity,
+$\dim\mathcal E=\dim V\dim W-\dim U\dim W=(\dim V-\dim U)\dim W$.
+
+\begin{axexercise}{3D.11--3D.14}{}
+For $V$ finite-dimensional: (11) $ST$ is invertible iff $S$ and $T$ are.
+(12) If $STU=\id$, then $T$ is invertible with $T^{-1}=US$. (13) This
+fails in infinite dimension. (14) If $RST$ is surjective, is $S$
+injective?
+\end{axexercise}
+\solutionhead
+We use that an operator on a finite-dimensional space is invertible iff
+injective iff surjective (the book's
+Theorem~\bookref{linear-maps:thm:operator-invertible}).
+(11) If $ST$ is invertible, it is surjective, so $S$ is; and injective, so
+$T$ is. The converse is 3D.2.
+(12) $S(TU)=\id$ makes $S$ surjective, hence invertible, and $(ST)U=\id$
+makes $U$ injective, hence invertible. Then $T=S^{-1}U^{-1}$ is invertible
+with $T^{-1}=US$.
+(13) On $\F^\infty$, with the shifts $L$, $R$ of the book
+(Example~\bookref{linear-maps:ex:linear}), $\id\cdot L\cdot R=\id$ but
+$L$ is not invertible (not injective).
+(14) Yes: $R$ is surjective, hence invertible, so $ST=R^{-1}(RST)$ is
+surjective; then $S$ is surjective, hence invertible, hence injective.
+
+\begin{axexercise}{3D.15}{}
+If $Tv_1,\dots,Tv_m$ spans $V$, so does $v_1,\dots,v_m$.
+\end{axexercise}
+\solutionhead
+$V$ is spanned by a finite list, so it is finite-dimensional, and $T$ is
+surjective, hence invertible. The list $v_k=T^{-1}(Tv_k)$ is the image of a
+spanning list under the surjective $T^{-1}$, so it spans $V$ (3B.10).
+
+\begin{axexercise}{3D.16}{}
+Every $T\in\Lin(\F^{n,1},\F^{m,1})$ is $x\mapsto Ax$.
+\end{axexercise}
+\solutionhead
+As in 3A.3: let $A$ have columns $Te_1,\dots,Te_n$; then
+$Tx=\sum x_kTe_k=Ax$.
+
+\begin{axexercise}{3D.17}{}
+For $\mathcal A(T)=ST$ on $\Lin(V)$: $\dim\operatorname{null}\mathcal A=
+(\dim V)(\dim\operatorname{null}S)$ and $\dim\operatorname{range}
+\mathcal A=(\dim V)(\dim\operatorname{range}S)$.
+\end{axexercise}
+\solutionhead
+(a) $ST=0$ iff $\operatorname{range}T\subseteq\operatorname{null}S$, so
+$\operatorname{null}\mathcal A$ is the set of operators with values in
+$\operatorname{null}S$, which is isomorphic to $\Lin(V,\operatorname{null}
+S)$, of dimension $\dim V\cdot\dim\operatorname{null}S$ (3.40).
+(b) By rank--nullity for $\mathcal A$, with $n=\dim V$,
+$\dim\operatorname{range}\mathcal A=n^2-n\dim\operatorname{null}S=
+n\dim\operatorname{range}S$.
+
+\begin{axexercise}{3D.18}{}
+$V\cong\Lin(\F,V)$.
+\end{axexercise}
+\solutionhead
+$T\mapsto T(1)$ is linear, injective ($T(a)=aT(1)$ is determined by
+$T(1)$) and surjective ($v$ is the image of $a\mapsto av$).
+
+\begin{axexercise}{3D.19}{}
+$T$ has the same matrix in every basis iff $T$ is a multiple of $\id$.
+\end{axexercise}
+\solutionhead
+The matrix of $\lambda\id$ is $\lambda I$ in every basis. Conversely, let
+$v\ne0$ and extend it to a basis $v=v_1,\dots,v_n$, with
+$Tv_1=\sum_ja_jv_j$. In the basis $2v_1,v_2,\dots,v_n$,
+$T(2v_1)=a_1(2v_1)+\sum_{j\ge2}2a_jv_j$, so the first column becomes
+$(a_1,2a_2,\dots,2a_n)$. Equality of the matrices gives $a_j=2a_j$, so
+$a_j=0$ for $j\ge2$: $Tv\in\spn(v)$. As every $v\ne0$ is an eigenvector,
+$T$ is a multiple of $\id$ (end of the solution of 3A.11).
+
+\begin{axexercise}{3D.20}{}
+Every $q\in\Poly(\R)$ is $(x^2+x)p''+2xp'+p(3)$ for some $p$.
+\end{axexercise}
+\solutionhead
+Let $Tp=(x^2+x)p''+2xp'+p(3)$; it is linear and maps $\Poly_m(\R)$ into
+itself. If $p$ has degree $k\ge1$ and leading coefficient $a$, the
+coefficient of $x^k$ in $Tp$ is $ak(k-1)+2ak=ak(k+1)\ne0$ (the constant
+$p(3)$ does not matter for $k\ge1$); if $p=a$ is constant, $Tp=a$. So
+$Tp\ne0$ for $p\ne0$: $T$ is injective on $\Poly_m(\R)$, hence surjective.
+Take $m=\deg q$.
+
+\begin{axexercise}{3D.21}{}
+A square homogeneous system has only the trivial solution iff every
+inhomogeneous system with the same matrix has a solution.
+\end{axexercise}
+\solutionhead
+For $x\mapsto Ax$ on $\F^n$: (a) says injective, (b) says surjective, and
+these are equivalent for operators on a finite-dimensional space.
+
+\begin{axexercise}{3D.22--3D.24}{}
+(22) $\mat T$ is invertible iff $T$ is. (23) If $Tv_k=u_k$, then
+$\mat{T,(v_k)}=\mat{\id,(u_k),(v_k)}$. (24) $AB=I$ implies $BA=I$ for
+square matrices.
+\end{axexercise}
+\solutionhead
+(22) If $T$ is invertible, $\mat{T^{-1}}\mat T=\mat{\id}=I$ and likewise in
+the other order. If $\mat T$ has an inverse $B$, let $S$ be the operator
+with matrix $B$; then $\mat{ST}=I=\mat{\id}$, so $ST=\id$, and $T$ is
+invertible. (23) Column $k$ of both matrices is the coordinate column, in
+the basis $(v_j)$, of $u_k$. (24) $T_AT_B=\id$ makes $T_B$ injective, hence
+invertible, and then $T_A=T_B^{-1}$; so $BA=I$ (the book's
+Definition~\bookref{linear-maps:def:invertible-matrix}).

@@ -1,0 +1,265 @@
+% Reading guide to Johnston, Chapter 2: Matrix Decompositions
+\chapter{Matrix Decompositions}
+\label{jo2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}L{0.09\linewidth}L{0.33\linewidth}L{0.50\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+2.1 & Schur triangularisation, normal matrices, spectral decompositions &
+  Theorem~\bookref{inner:thm:schur},
+  Section~\bookref{normal:sec:spectral} \\
+2.2 & positive semidefinite matrices, square roots, Gershgorin discs &
+  Section~\bookref{normal:sec:positive}; Gershgorin is not in the book
+  (see the guide to Axler, 5D.22--5D.23) \\
+2.3 & the singular value decomposition, operator norm &
+  Sections~\bookref{svd:sec:svd}, \bookref{svd:sec:norms},
+  \bookref{duality:sec:four} \\
+2.4 & the Jordan decomposition, matrix functions &
+  Sections~\bookref{jordan:sec:jordan},
+  \bookref{jordan:sec:exponential} \\
+2.A & quadratic forms and conic sections &
+  Sections~\bookref{forms:sec:quadratic}, \bookref{forms:sec:diagonal} \\
+2.B & Schur complements, Cholesky &
+  Theorem~\bookref{normal:thm:cholesky}; Schur complements are not in
+  the book \\
+2.C & applications of the SVD: pseudo-inverse, low-rank approximation &
+  Sections~\bookref{svd:sec:pseudo-inverse}--\bookref{svd:sec:pca} \\
+2.D & continuity and matrix analysis & not in the book, apart from the
+  exponential (Section~\bookref{jordan:sec:exponential}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Johnston does differently}
+% =====================================================================
+
+\paragraph{Matrices first.} Johnston states each decomposition for
+matrices ($A=UTU^*$, $A=UDU^*$, $A=U\Sigma V^*$, $A=PJP^{-1}$) and proves
+it by matrix manipulations. The book states it for operators on an inner
+product space and reads the matrix form in a suitable basis.
+
+\paragraph{The Jordan decomposition.} Johnston computes the Jordan form
+from the ranks of the powers $(A-\lambda I)^k$ and proves existence in his
+Appendix~B.2. The book proves existence through generalised eigenspaces
+and Jordan chains (Theorems~\bookref{jordan:thm:decomposition},
+\bookref{jordan:thm:nilpotent}), and uniqueness through the same ranks
+(Proposition~\bookref{jordan:prop:block-count}).
+
+\paragraph{Analysis.} Johnston's 2.D uses limits and continuity (density
+of diagonalisable matrices, continuity of eigenvalues). The book stays
+algebraic; these arguments belong to the \emph{Functional Analysis} and
+\emph{Real Analysis} volumes of the series.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Complex symmetric matrices]
+A complex matrix with $A\tp=A$ need not be normal; Johnston's Table~2.1
+lists which spectral decompositions are real. Exercise~2.1.22 below, as
+printed, is true only for real matrices.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 2.1}
+
+\solvedbyjohnston{465}{2.1.1(a, c, e, g), 2.1.2(a, c, e, g), 2.1.3(a),
+2.1.4(a, c, e), 2.1.5(b, d, f, h), 2.1.7, 2.1.9, 2.1.12--2.1.14, 2.1.17,
+2.1.19, 2.1.20, 2.1.23, 2.1.26}
+
+\begin{joexercise}{2.1.1}{the other parts}
+Unitary, Hermitian, skew-Hermitian, normal? (b)
+$\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$; (d) $I_2$; (f)
+$\begin{psmallmatrix}1&1+i\\1+i&1\end{psmallmatrix}$; (h)
+$\begin{psmallmatrix}i&1\\-1&2i\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+(b) None: $AA\tp=\begin{psmallmatrix}5&11\\11&25\end{psmallmatrix}\ne
+\begin{psmallmatrix}10&14\\14&20\end{psmallmatrix}=A\tp A$. (d) Unitary,
+Hermitian, normal. (f) Normal only: $AA^*=A^*A=\begin{psmallmatrix}3&2\\
+2&3\end{psmallmatrix}$, but $A^*\ne\pm A$ and the columns are not unit
+vectors. (h) Skew-Hermitian ($A^*=-A$), hence normal; not unitary (the
+columns have norm $\sqrt2$, $\sqrt5$).
+
+\begin{joexercise}{2.1.2}{the other parts}
+Normal? (b) $\begin{psmallmatrix}1&1&1\\1&1&1\end{psmallmatrix}$; (d)
+$\begin{psmallmatrix}1&2&3\\3&1&2\\2&3&1\end{psmallmatrix}$; (f)
+$\diag(2+3i,7i,18)$; (h)
+$\begin{psmallmatrix}\sqrt2&\sqrt2&i\\1&1&1\\\sqrt2&i&1
+\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+(b) No: normality is defined for square matrices only. (d) Yes: a
+circulant matrix (2.1.25). (f) Yes: diagonal. (h) No ($AA^*\ne A^*A$,
+checked by computer).
+
+\begin{joexercise}{2.1.3}{part (b)}
+A Schur triangularisation of $\begin{psmallmatrix}7&-5\\-1&3
+\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$\chi=\lambda^2-10\lambda+16$, eigenvalues $2$, $8$; $(1,1)$ is an
+eigenvector for $2$. With $U=\frac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1
+\end{psmallmatrix}$, $U^*AU=\begin{psmallmatrix}2&4\\0&8\end{psmallmatrix}$.
+
+\begin{joexercise}{2.1.4}{the other parts}
+Spectral decompositions of (b) $\begin{psmallmatrix}1&1\\-1&1
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}1&0&1\\0&1&0\\1&0&1
+\end{psmallmatrix}$; (f) $\begin{psmallmatrix}2i&0&0\\0&1+i&-1+i\\
+0&-1+i&1+i\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$A=UDU^*$ with the columns of $U$ orthonormal eigenvectors:
+\begin{itemize}
+  \item (b) $D=\diag(1-i,1+i)$, $U=\frac1{\sqrt2}\begin{psmallmatrix}i&-i\\
+        1&1\end{psmallmatrix}$;
+  \item (d) $D=\diag(0,1,2)$, eigenvectors $\frac1{\sqrt2}(-1,0,1)$,
+        $(0,1,0)$, $\frac1{\sqrt2}(1,0,1)$;
+  \item (f) $D=\diag(2,2i,2i)$, eigenvectors $\frac1{\sqrt2}(0,-1,1)$,
+        $(1,0,0)$, $\frac1{\sqrt2}(0,1,1)$.
+\end{itemize}
+
+\begin{joexercise}{2.1.5}{the other parts}
+True or false? (a) In a Schur triangularisation $A=UTU^*$ the eigenvalues
+are the diagonal of $T$. (c) Products of normal matrices are normal. (e)
+A matrix similar to a normal one is normal. (g) $A^2=UT^2U^*$ is a Schur
+triangularisation of $A^2$. (i) If $A\in\mathcal M_3(\C)$ has eigenvalues
+$1,1,0$, then $A^3=2A^2-A$.
+\end{joexercise}
+\solutionhead
+(a) True. (c) False: $A=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$
+and $B=\diag(1,2)$ give $AB=\begin{psmallmatrix}0&2\\1&0\end{psmallmatrix}$,
+with $(AB)(AB)^*=\diag(4,1)\ne\diag(1,4)$. (e) False: $\diag(1,2)$ is
+similar to $\begin{psmallmatrix}1&1\\0&2\end{psmallmatrix}$, which is not
+normal. (g) True. (i) True: $\chi_A=\lambda(\lambda-1)^2=\lambda^3-
+2\lambda^2+\lambda$ and Cayley--Hamilton.
+
+\begin{joexercise}{2.1.6}{}
+$A=ULU^*$ with $U$ unitary and $L$ lower triangular.
+\end{joexercise}
+\solutionhead
+Triangularise $A^*=VTV^*$ and take adjoints: $A=VT^*V^*$.
+
+\begin{joexercise}{2.1.8}{}
+$A^{2718}$ for $A=\begin{psmallmatrix}3&\sqrt2&-3\\\sqrt2&0&\sqrt2\\
+-3&-\sqrt2&3\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$\chi_A=\lambda^3-6\lambda^2$. $A$ is real symmetric, hence
+diagonalisable, so $m_A=\lambda(\lambda-6)$ and $A^2=6A$. By induction
+$A^k=6^{k-1}A$, and $A^{2718}=6^{2717}A$.
+
+\begin{joexercise}{2.1.10}{}
+What is wrong with ``$p_A(A)=\det(A-AI)=\det O=0$''?
+\end{joexercise}
+\solutionhead
+$p_A(A)$ is a matrix, $\sum_kc_kA^k$, while $\det(A-AI)$ is a number.
+The substitution $\lambda\mapsto A$ is made inside $\det(A-\lambda I)$,
+where $\lambda$ multiplies the entries of $I$; replacing it by a matrix
+does not compute $p_A(A)$.
+
+\begin{joexercise}{2.1.11}{}
+$A\in\mathcal M_n(\C)$ is nilpotent iff all its eigenvalues are $0$; then
+$A^n=O$.
+\end{joexercise}
+\solutionhead
+If $Av=\lambda v$ and $A^k=O$, then $\lambda^kv=0$. Conversely, a Schur
+triangularisation has $T$ strictly upper triangular, so $T^n=O$ and
+$A^n=UT^nU^*=O$.
+
+\begin{joexercise}{2.1.15--2.1.16}{}
+A matrix unitarily similar to a normal one is normal. An upper-triangular
+matrix is normal iff it is diagonal.
+\end{joexercise}
+\solutionhead
+If $B=UAU^*$, then $BB^*=UAA^*U^*$ and $B^*B=UA^*AU^*$. For 2.1.16, see
+the proof of Theorem~\bookref{normal:thm:complex-spectral}: comparing the
+norms of row $j$ and column $j$ of a normal upper-triangular matrix,
+row by row, shows that it is diagonal.
+
+\begin{joexercise}{2.1.18}{}
+If $A$ is Hermitian, $e^{iA}$ is unitary.
+\end{joexercise}
+\solutionhead
+$A=UDU^*$ with $D$ real diagonal, so $e^{iA}=Ue^{iD}U^*$ and
+$e^{iD}=\diag(e^{i\lambda_k})$ has unimodular entries.
+
+\begin{joexercise}{2.1.21}{}
+For $A$ skew-Hermitian: $I+A$ is invertible, the Cayley transform
+$U_A=(I+A)^{-1}(I-A)$ is unitary, and $\det U_A=1$ if $A$ is real.
+\end{joexercise}
+\solutionhead
+$A$ is normal with imaginary eigenvalues, so $-1$ is not one. With
+$A=UDU^*$, $U_A=U\diag\bigl(\frac{1-\lambda_k}{1+\lambda_k}\bigr)U^*$, and
+$\abs{1-\lambda}=\abs{1+\lambda}$ for imaginary $\lambda$. If $A$ is real,
+$\det(I-A)=\det(I-A)\tp=\det(I+A)$, so $\det U_A=1$.
+
+\begin{joexercise}{2.1.22}{}
+A skew-symmetric unitary $U\in\mathcal M_n(\C)$: $n$ is even; the
+eigenvalues are $\pm i$ with multiplicity $n/2$; $U=VBV^*$ with $B$ block
+diagonal with blocks $Y=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+(a) $\det U=\det U\tp=\det(-U)=(-1)^n\det U$ and $\det U\ne0$.
+
+(b), (c) As printed these hold for \emph{real} $U$ only:
+$U=e^{i\theta}Y$ is skew-symmetric and unitary, with eigenvalues
+$\pm ie^{i\theta}$. (For complex $U$ the correct statement is
+$U=VBV\tp$ with $V$ unitary.) For $U$ real:
+
+\emph{Step 1.} $U^2=-UU\tp=-I$, so the eigenvalues satisfy
+$\lambda^2=-1$; they come in conjugate pairs, so $i$ and $-i$ have the
+same multiplicity, $n/2$.
+
+\emph{Step 2.} Take a real unit $x$ and $y=Ux$. Then $\norm y=1$,
+$x\tp y=x\tp Ux=0$ (skew-symmetry), and $Uy=-x$. In the basis $y,x$ of
+$W=\spn(x,y)$, $U$ acts as $Y$. $W^\perp$ is invariant ($U$ is normal),
+and $U|_{W^\perp}$ is again real, skew-symmetric and orthogonal.
+
+\emph{Step 3.} By induction we get an orthonormal basis, the columns of a
+real orthogonal $V$, with $U=VBV\tp=VBV^*$.
+
+\begin{joexercise}{2.1.24--2.1.25}{}
+An orthogonal projection of rank $r$ is $U\diag(I_r,O)U^*$. A circulant
+matrix is diagonalised by the Fourier matrix.
+\end{joexercise}
+\solutionhead
+$P$ is Hermitian with $P^2=P$, so its eigenvalues are $0$ and $1$, and the
+spectral decomposition, ordered, is $U\diag(I_r,O)U^*$ with $r$ the
+number of ones, the rank. For 2.1.25 let $\omega=e^{2\pi i/n}$ and
+$f_k=\frac1{\sqrt n}(1,\omega^k,\omega^{2k},\dots)$ (the columns of $F$).
+With $C_{jl}=c_{l-j}$ (indices mod $n$),
+\[
+  (Cf_k)_j=\frac1{\sqrt n}\sum_lc_{l-j}\omega^{kl}=\frac{\omega^{kj}}
+  {\sqrt n}\sum_mc_m\omega^{km},
+\]
+so $f_k$ is an eigenvector for $\lambda_k=\sum_mc_m\omega^{km}$. $F$ is
+unitary (1.4.15), so $F^*CF=\diag(\lambda_k)$.
+
+\begin{joexercise}{2.1.27--2.1.29}{}
+Commuting $A$, $B$ have a common unitary triangularisation; commuting
+normal ones a common unitary diagonalisation; commuting diagonalisable
+ones a common diagonalisation (and conversely in each case).
+\end{joexercise}
+\solutionhead
+2.1.27: induct on $n$. By 2.1.26 there is a common unit eigenvector $v$;
+let $V=[v\mid V_2]$ be unitary. Then $V^*AV=\begin{psmallmatrix}\lambda&*\\
+0&A_2\end{psmallmatrix}$ and $V^*BV=\begin{psmallmatrix}\mu&*\\0&B_2
+\end{psmallmatrix}$, and comparing the lower-right blocks of the two
+products gives $A_2B_2=B_2A_2$. Triangularise $A_2$, $B_2$ together and
+assemble.
+
+2.1.28: the common triangular forms are normal (2.1.15), hence diagonal
+(2.1.16). Conversely diagonal matrices commute.
+
+2.1.29: Theorem~\bookref{triangular:thm:simultaneous}.

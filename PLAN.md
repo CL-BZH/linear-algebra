@@ -50,7 +50,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 4 | duality | 04-quotients-duality | drafted |
 | 5 | determinants | 05-determinants | drafted |
 | 6 | eigen | 06-eigenvalues | drafted |
-| 7 | triangular | 07-triangular-diagonal | planned |
+| 7 | triangular | 07-triangular-diagonal | drafted |
 | 8 | jordan | 08-jordan | planned |
 | 9 | inner | 09-inner-products | planned |
 | 10 | normal | 10-normal-operators | planned |

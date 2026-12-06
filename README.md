@@ -62,7 +62,7 @@ dash means that the textbook does not treat the topic.
 | 4 | Quotients and Duality | drafted | 3E–3F | 1.3, 1.B | 3 | — |
 | 5 | Determinants | drafted | 9B–9C | — | — | 5 |
 | 6 | Eigenvalues and the Minimal Polynomial | drafted | 4, 5A–5B | — | 7–8 | — |
-| 7 | Triangular and Diagonal Forms | planned | 5C–5E | 2.1 | 8 | — |
+| 7 | Triangular and Diagonal Forms | drafted | 5C–5E | 2.1 | 8 | — |
 | 8 | The Jordan Form | planned | 8A–8D | 2.4 | 7 | — |
 | 9 | Inner Product Spaces | planned | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
 | 10 | Operators on Inner Product Spaces | planned | 7A–7D | 2.1–2.2, 2.B | 10 | — |

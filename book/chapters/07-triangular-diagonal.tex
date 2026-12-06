@@ -1,11 +1,573 @@
+% Chapter 7: Triangular and Diagonal Forms
 \chapter{Triangular and Diagonal Forms}
 \label{ch:triangular}
-\chaptersubtitle{Schur triangularisation, diagonalisation and Cayley--Hamilton}
+\chaptersubtitle{Triangularisation, diagonalisation and Cayley--Hamilton}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item upper-triangular matrices; existence over $\C$
-    \item diagonalisable operators; criteria via eigenspaces and the minimal polynomial
-    \item commuting operators; the Cayley--Hamilton theorem
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The best basis for an operator is one of eigenvectors: there the matrix is
+diagonal, and the operator stretches each axis by its eigenvalue. Not
+every operator has such a basis, but every operator whose minimal
+polynomial splits into linear factors (every complex operator) has a
+basis in which its matrix is upper triangular. This chapter proves both
+results, gives the exact criterion for diagonalisability, a repeated-root
+free minimal polynomial, and proves the Cayley--Hamilton theorem: an
+operator is a root of its own characteristic polynomial.
+
+You will learn:
+\begin{itemize}
+  \item upper-triangular matrices, and when an operator has one;
+  \item the Cayley--Hamilton theorem, over any field;
+  \item diagonalisable operators, and five equivalent criteria;
+  \item algebraic and geometric multiplicities;
+  \item powers of a diagonalisable matrix, and linear recurrences;
+  \item commuting operators and simultaneous diagonalisation.
+\end{itemize}
+\prerequisites{\cref{ch:eigen}; \cref{ch:determinants} for the
+characteristic polynomial.}
+\end{chapterintro}
+
+Throughout, $V$ is a vector space over $\F$ of finite dimension $n\ge1$
+and $T\in\Lin(V)$.
+
+% =====================================================================
+\section{Upper-triangular matrices}
+\label{triangular:sec:triangular}
+% =====================================================================
+
+A square matrix $A$ is \emph{upper triangular} if $A_{ij}=0$ for $i>j$.
+
+\begin{proposition}[Triangular matrices and invariant flags]
+\label{triangular:prop:flag}
+Let $v_1,\dots,v_n$ be a basis of $V$. The following are equivalent:
+(a) the matrix of $T$ in this basis is upper triangular;
+(b) $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$;
+(c) $\spn(v_1,\dots,v_k)$ is invariant under $T$ for each $k$.
+\end{proposition}
+
+\begin{proof}
+(a)$\iff$(b): column $k$ of the matrix holds the coordinates of $Tv_k$,
+and it has zeros below the diagonal iff $Tv_k$ is a combination of
+$v_1,\dots,v_k$. (b)$\Rightarrow$(c): for $j\le k$,
+$Tv_j\in\spn(v_1,\dots,v_j)\subseteq\spn(v_1,\dots,v_k)$, so the span is
+invariant. (c)$\Rightarrow$(b): $Tv_k$ lies in the invariant subspace
+$\spn(v_1,\dots,v_k)$.
+\end{proof}
+
+\begin{lemma}[Triangular matrices kill their diagonal]
+\label{triangular:lem:diagonal}
+If the matrix of $T$ in the basis $v_1,\dots,v_n$ is upper triangular
+with diagonal entries $\lambda_1,\dots,\lambda_n$, then
+$(T-\lambda_1\id)\cdots(T-\lambda_n\id)=0$, and the eigenvalues of $T$
+are exactly $\lambda_1,\dots,\lambda_n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Let $U_k=\spn(v_1,\dots,v_k)$ and $U_0=\{0\}$. We have
+$(T-\lambda_k\id)v_k\in U_{k-1}$: by (b) of the proposition, $Tv_k$ is
+$\lambda_kv_k$ plus a combination of $v_1,\dots,v_{k-1}$. Together with
+the invariance of $U_{k-1}$, this gives $(T-\lambda_k\id)U_k\subseteq
+U_{k-1}$.
+
+\emph{Step 2.} Applying the factors from the right, the operators
+$T-\lambda_n\id,\dots,T-\lambda_1\id$ send
+$V=U_n\to U_{n-1}\to\dots\to U_0=\{0\}$. The factors commute
+(\cref{eigen:prop:evaluation}), so the product in the statement is $0$.
+
+\emph{Step 3: eigenvalues.} $\chi_T=\prod_k(t-\lambda_k)$, since the
+determinant of a triangular matrix (also over $\F[t]$, by the same
+proof) is the product of the diagonal; its roots are the eigenvalues
+(\cref{eigen:thm:characteristic}).
+\end{proof}
+
+\begin{theorem}[Triangularisation]
+\label{triangular:thm:triangularisation}
+$T$ has an upper-triangular matrix in some basis of $V$ if and only if
+$m_T$ is a product of factors $t-\lambda$ with $\lambda\in\F$.
+In particular, if $\F=\C$, every operator has an upper-triangular matrix.
+\end{theorem}
+
+\begin{proof}
+\emph{Only if.} By \cref{triangular:lem:diagonal}, $\prod_k(t-\lambda_k)$
+annihilates $T$, so $m_T$ divides it
+(\cref{eigen:prop:minimal-unique}). A monic divisor $q$ of a product
+$p=(t-\lambda_1)\cdots(t-\lambda_n)$ is a product of some of its factors,
+by induction on $n$: write $p=qs$; evaluating at $\lambda_1$ gives
+$q(\lambda_1)s(\lambda_1)=0$, and cancelling $t-\lambda_1$ from $q$ or
+from $s$ (\cref{eigen:cor:roots}) shows that $q$, or $q/(t-\lambda_1)$,
+divides $(t-\lambda_2)\cdots(t-\lambda_n)$.
+
+\emph{If}, by induction on the number $m$ of factors in
+$m_T=(t-\lambda_1)\cdots(t-\lambda_m)$. If $m=1$, $T=\lambda_1\id$, whose
+matrix in every basis is diagonal. Let $m\ge2$ and $U=\Img(T-\lambda_m
+\id)$, an invariant subspace. Its elements are $u=(T-\lambda_m\id)v$, so
+$(T-\lambda_1\id)\cdots(T-\lambda_{m-1}\id)u=m_T(T)v=0$: the minimal
+polynomial of $T|_U$ divides $(t-\lambda_1)\cdots(t-\lambda_{m-1})$ and
+has fewer factors. By the induction hypothesis, $U$ has a basis
+$u_1,\dots,u_k$ in which $T|_U$ is upper triangular. Extend it to a basis
+$u_1,\dots,u_k,v_1,\dots,v_l$ of $V$. For each $j$,
+\[
+  Tv_j=(T-\lambda_m\id)v_j+\lambda_mv_j\in U+\spn(v_j)\subseteq
+  \spn(u_1,\dots,u_k,v_1,\dots,v_j),
+\]
+and $Tu_i\in\spn(u_1,\dots,u_i)$. By \cref{triangular:prop:flag}, the
+matrix in this basis is upper triangular. Over $\C$, $m_T$ splits by
+\cref{eigen:cor:factor-C}.
+\end{proof}
+
+\begin{intuition}
+An upper-triangular matrix describes a \emph{flag}
+$U_1\subset U_2\subset\dots\subset U_n=V$ of invariant subspaces, each one
+dimension larger than the previous. The operator acts on each step
+$U_k/U_{k-1}$, a line, by multiplication by the diagonal entry $\lambda_k$.
+\end{intuition}
+
+% =====================================================================
+\section{The Cayley--Hamilton theorem}
+\label{triangular:sec:cayley-hamilton}
+% =====================================================================
+
+Over $\C$, \cref{triangular:lem:diagonal} already shows that $\chi_T(T)=0$
+($\chi_T=\prod_k(t-\lambda_k)$ for a triangular matrix). Over an arbitrary
+field we use instead the subspace generated by one vector.
+
+The results of \cref{ch:determinants} that were proved from Leibniz's
+formula, using only sums and products of entries (triangular matrices,
+cofactor expansion, block triangular matrices), hold for matrices with
+entries in $\F[t]$, by the same proofs and \cref{eigen:lem:det-poly}. We
+use them in that setting.
+
+\begin{lemma}[Companion matrices]
+\label{triangular:lem:companion}
+Let $p=t^k+c_{k-1}t^{k-1}+\dots+c_1t+c_0\in\F[t]$, $k\ge1$, and let
+$C_p\in\Fmn kk$ have $C_pe_j=e_{j+1}$ for $j<k$ and
+$C_pe_k=-c_0e_1-c_1e_2-\dots-c_{k-1}e_k$. Then $\chi_{C_p}=p$.
+\end{lemma}
+
+\begin{proof}
+By induction on $k$. For $k=1$, $C_p=(-c_0)$ and $\chi=t+c_0$. For
+$k\ge2$, the first row of $tI-C_p$ is $(t,0,\dots,0,c_0)$; expand along it
+(\cref{determinants:thm:cofactor}).
+\begin{itemize}
+  \item The entry $t$ in position $(1,1)$ has as minor $tI-C_q$, with
+        $q=t^{k-1}+c_{k-1}t^{k-2}+\dots+c_1$, whose determinant is $q$ by
+        the induction hypothesis.
+  \item The entry $c_0$ in position $(1,k)$ has as minor the matrix of
+        rows $2,\dots,k$ and columns $1,\dots,k-1$ of $tI-C_p$; it is upper
+        triangular with every diagonal entry $-1$ (the entries
+        $-(C_p)_{j+1,j}$), so its determinant is $(-1)^{k-1}$.
+\end{itemize}
+So $\chi_{C_p}=t\,q+(-1)^{1+k}c_0(-1)^{k-1}=tq+c_0=p$.
+\end{proof}
+
+\begin{theorem}[Cayley--Hamilton]
+\label{triangular:thm:cayley-hamilton}
+$\chi_T(T)=0$. Consequently $m_T$ divides $\chi_T$, and
+$\deg m_T\le\dim V$.
+\end{theorem}
+
+\begin{proof}
+Let $v\in V$; we show $\chi_T(T)v=0$, which is clear if $v=0$.
+
+\emph{Step 1: a cyclic subspace.} Let $v\ne0$, and let $k$ be the
+smallest integer such that $v,Tv,\dots,T^kv$ is dependent ($k\ge1$ since
+$v\ne0$, and $k\le n$). By the choice of $k$, $v,\dots,T^{k-1}v$ is
+independent and $T^kv=-c_0v-c_1Tv-\dots-c_{k-1}T^{k-1}v$ for some
+scalars. Put $p=t^k+c_{k-1}t^{k-1}+\dots+c_0$; then $p(T)v=0$. The space
+$U=\spn(v,\dots,T^{k-1}v)$ is invariant, and in the basis
+$v,Tv,\dots,T^{k-1}v$ the matrix of $T|_U$ is the companion matrix $C_p$.
+
+\emph{Step 2: a block matrix.} Extend this basis of $U$ to a basis of $V$.
+As $U$ is invariant, the matrix of $T$ is
+$\begin{psmallmatrix}C_p&B\\0&D\end{psmallmatrix}$, and $tI-$ this matrix
+is block triangular. By the block determinant formula
+(\cref{determinants:exr:block}, over $\F[t]$) and
+\cref{triangular:lem:companion}, $\chi_T=p\cdot\chi_D$.
+
+\emph{Step 3.} Then $\chi_T(T)v=\chi_D(T)\,p(T)v=0$
+(\cref{eigen:prop:evaluation}).
+
+Since $v$ was arbitrary, $\chi_T(T)=0$. The rest follows from
+\cref{eigen:prop:minimal-unique} and $\deg\chi_T=n$.
+\end{proof}
+
+\begin{example}[The $2\times2$ case]
+\label{triangular:ex:two}
+For $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$, Cayley--Hamilton
+says $A^2-(a+d)A+(ad-bc)I=0$. For $A=\begin{psmallmatrix}1&2\\3&4
+\end{psmallmatrix}$: $A^2=\begin{psmallmatrix}7&10\\15&22\end{psmallmatrix}$,
+$5A=\begin{psmallmatrix}5&10\\15&20\end{psmallmatrix}$ and
+$\det A=-2$, so $A^2-5A-2I=\begin{psmallmatrix}7-5-2&0\\0&22-20-2
+\end{psmallmatrix}=0$.
+\end{example}
+
+\begin{pitfall}
+``Substitute $A$ for $t$ in $\det(tI-A)$'' gives $\det(AI-A)=\det0=0$, a
+scalar, which proves nothing: the theorem says that a \emph{matrix},
+$\chi_A(A)$, is zero, and the substitution must be made in the expanded
+polynomial.
+\end{pitfall}
+
+% =====================================================================
+\section{Diagonalisable operators}
+\label{triangular:sec:diagonalisable}
+% =====================================================================
+
+\begin{definition}[Diagonalisable]
+\label{triangular:def:diagonalisable}
+$T$ is \emph{diagonalisable} if its matrix in some basis of $V$ is
+diagonal. A square matrix is diagonalisable if it is similar to a
+diagonal matrix.
+\end{definition}
+
+A basis $v_1,\dots,v_n$ gives a diagonal matrix
+$\diag(\lambda_1,\dots,\lambda_n)$ iff $Tv_k=\lambda_kv_k$ for all $k$,
+that is, iff it consists of eigenvectors. For a matrix $A$: if
+$v_1,\dots,v_n$ is a basis of eigenvectors of $A$ and $P$ the matrix with
+columns $v_k$, then $P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n)$
+(\cref{linear-maps:thm:change}).
+
+\begin{lemma}[Splitting by distinct roots]
+\label{triangular:lem:split}
+Let $\lambda_1,\dots,\lambda_m\in\F$ be distinct and suppose
+$p=(t-\lambda_1)\cdots(t-\lambda_m)$ satisfies $p(T)=0$. Then
+$V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$, and the
+component of $v$ in $\Eig(\lambda_i,T)$ is $\ell_i(T)v$, where
+\[
+  \ell_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\sum_i\ell_i=1$.} The polynomial $\sum_i\ell_i-1$ has
+degree at most $m-1$ and vanishes at the $m$ points $\lambda_k$, because
+$\ell_i(\lambda_k)=\delta_{ik}$. By \cref{eigen:cor:roots} it is $0$.
+
+\emph{Step 2: the components.} For $v\in V$, $v=\id v=\sum_i\ell_i(T)v$.
+Each $\ell_i(T)v$ lies in $\Eig(\lambda_i,T)$, because
+$(t-\lambda_i)\ell_i$ is a non-zero multiple of $p$, so
+$(T-\lambda_i\id)\ell_i(T)v=c\,p(T)v=0$. Hence the eigenspaces sum to
+$V$.
+
+\emph{Step 3: directness.} The sum of eigenspaces for distinct
+eigenvalues is direct (\cref{eigen:thm:independent}); eigenspaces that are
+$\{0\}$ contribute nothing.
+\end{proof}
+
+\begin{theorem}[Criteria for diagonalisability]
+\label{triangular:thm:diagonalisable}
+Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues of $T$. The
+following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $T$ is diagonalisable;
+  \item $V$ has a basis of eigenvectors of $T$;
+  \item $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$;
+  \item $\dim\Eig(\lambda_1,T)+\dots+\dim\Eig(\lambda_m,T)=n$;
+  \item $m_T=(t-\lambda_1)\cdots(t-\lambda_m)$: the minimal polynomial
+        splits into distinct linear factors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\iff$(b): remark after the definition.
+
+(b)$\Rightarrow$(c): grouping a basis of eigenvectors by eigenvalue shows
+that the eigenspaces sum to $V$; the sum is direct by
+\cref{eigen:thm:independent}.
+
+(c)$\Rightarrow$(d): dimensions of a direct sum add
+(\cref{dimension:cor:direct-bases}).
+
+(d)$\Rightarrow$(b): the sum of the eigenspaces is direct, of dimension
+$n$, so it is $V$; concatenating bases of the eigenspaces gives a basis of
+$V$ (\cref{dimension:cor:direct-bases}) made of eigenvectors.
+
+(b)$\Rightarrow$(e): let $p=(t-\lambda_1)\cdots(t-\lambda_m)$. Each basis
+vector $v$ is an eigenvector for some $\lambda_i$, and the factor
+$T-\lambda_i\id$ of $p(T)$ (the factors commute) kills it; so $p(T)=0$
+and $m_T\mid p$. As every $\lambda_i$ is a root of $m_T$
+(\cref{eigen:thm:minimal-roots}), $m_T=p$.
+
+(e)$\Rightarrow$(c): \cref{triangular:lem:split}.
+\end{proof}
+
+\begin{corollary}[Distinct eigenvalues]
+\label{triangular:cor:distinct}
+If $T$ has $n=\dim V$ distinct eigenvalues, it is diagonalisable.
+\end{corollary}
+
+\begin{proof}
+The eigenspaces are $n$ non-zero subspaces in direct sum, so the sum of
+their dimensions is at least $n$, hence equal to $n$; apply (d).
+\end{proof}
+
+\begin{definition}[Algebraic and geometric multiplicity]
+\label{triangular:def:multiplicity}
+Let $\lambda$ be an eigenvalue of $T$. Its \emph{geometric multiplicity}
+is $\dim\Eig(\lambda,T)$; its \emph{algebraic multiplicity} is the
+exponent of $t-\lambda$ in $\chi_T$, that is, the largest $a$ with
+$(t-\lambda)^a\mid\chi_T$.
+\end{definition}
+
+\begin{proposition}[Geometric is at most algebraic]
+\label{triangular:prop:geo-alg}
+The geometric multiplicity of an eigenvalue is at most its algebraic
+multiplicity. $T$ is diagonalisable if and only if $\chi_T$ splits into
+linear factors and the two multiplicities are equal for every eigenvalue.
+\end{proposition}
+
+\begin{proof}
+\emph{Inequality.} Let $g=\dim\Eig(\lambda,T)$, and extend a basis of
+$\Eig(\lambda,T)$ to a basis of $V$. The matrix of $T$ is
+$\begin{psmallmatrix}\lambda I_g&B\\0&D\end{psmallmatrix}$, so
+$\chi_T=(t-\lambda)^g\chi_D$ (block determinant over $\F[t]$), and
+$(t-\lambda)^g\mid\chi_T$.
+
+\emph{Criterion.} If $T$ is diagonalisable with diagonal matrix
+$\diag(\lambda_1,\dots,\lambda_n)$, then $\chi_T=\prod_k(t-\lambda_k)$
+splits, and the algebraic multiplicity of $\lambda$ is the number of
+diagonal entries equal to $\lambda$, which is $\dim\Eig(\lambda,T)$.
+Conversely, if $\chi_T=\prod_i(t-\lambda_i)^{a_i}$ with $\sum_ia_i=n$ and
+$\dim\Eig(\lambda_i,T)=a_i$, then the dimensions of the eigenspaces add up
+to $n$, and (d) of \cref{triangular:thm:diagonalisable} holds.
+\end{proof}
+
+\begin{example}[Diagonalisable or not]
+\label{triangular:ex:diag}
+\leavevmode
+\begin{enumerate}
+  \item $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$: distinct
+        eigenvalues $3$ and $1$, diagonalisable
+        (\cref{triangular:fig:diagonal}).
+  \item $N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$: $m_N=t^2$ has a
+        repeated root; eigenvalue $0$ with algebraic multiplicity $2$ and
+        geometric multiplicity $1$. Not diagonalisable over any field.
+  \item The rotation $R$ by $\pi/2$: $m_R=t^2+1$ does not split over $\R$,
+        so $R$ is not diagonalisable over $\R$; over $\C$,
+        $t^2+1=(t-i)(t+i)$ has distinct roots, so it is.
+  \item A projection, $P^2=P$: $t^2-t=t(t-1)$ annihilates $P$, so $m_P$
+        has distinct roots, and $V=\Ker P\oplus\Img P$
+        (\cref{triangular:exr:projection}).
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  % grid in eigen-coordinates b1=(1,1), b2=(1,-1); image under A=(2 1;1 2)
+  \newcommand{\eiggrid}{%
+    \foreach \k in {-1,0,1} {
+      \draw[gray!50] ($\k*(1,-1)+(-1.5,-1.5)$) -- ($\k*(1,-1)+(1.5,1.5)$);
+      \draw[gray!50] ($\k*(1,1)+(-1.5,1.5)$) -- ($\k*(1,1)+(1.5,-1.5)$);
+    }
+    \fill[blue!20] (0,0) -- (1,1) -- (2,0) -- (1,-1) -- cycle;
+    \draw[->,very thick,red!70!black] (0,0) -- (1,1);
+    \draw[->,very thick,green!50!black] (0,0) -- (1,-1);
+  }
+  \begin{scope}
+    \eiggrid
+    \node[red!70!black,above] at (1,1) {$b_1$};
+    \node[green!50!black,below] at (1,-1) {$b_2$};
+  \end{scope}
+  \draw[->,thick] (3.2,0) -- (4.6,0) node[midway,above] {$A$};
+  \begin{scope}[xshift=8.5cm,cm={2,1,1,2,(0,0)}]
+    \eiggrid
+  \end{scope}
+  \node[red!70!black,right] at (11.6,3) {$Ab_1=3b_1$};
+  \node[green!50!black,right] at (9.6,-1.1) {$Ab_2=b_2$};
+\end{tikzpicture}
+\caption{The matrix $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ is
+diagonal in the basis of eigenvectors $b_1=(1,1)$, $b_2=(1,-1)$: the grid
+of $b_1,b_2$-coordinates (left) is mapped to the grid stretched by $3$
+along $b_1$ and unchanged along $b_2$ (right; drawn with the
+transformation $x\mapsto Ax$). The shaded square becomes a $3\times1$
+rectangle, and its area is multiplied by $\det A=3$.}
+\label{triangular:fig:diagonal}
+\end{figure}
+
+\begin{example}[Powers and a recurrence]
+\label{triangular:ex:fibonacci}
+If $A=PDP^{-1}$ with $D=\diag(\lambda_1,\dots,\lambda_n)$, then
+$A^k=PD^kP^{-1}$ and $D^k=\diag(\lambda_1^k,\dots,\lambda_n^k)$. The
+Fibonacci numbers $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$ satisfy
+\[
+  \begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}=A^k\begin{pmatrix}1\\0
+  \end{pmatrix},\qquad A=\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\]
+$\chi_A=t^2-t-1$ has the distinct roots $\varphi=\frac{1+\sqrt5}2$ and
+$\psi=\frac{1-\sqrt5}2$, with eigenvectors $(\varphi,1)$ and $(\psi,1)$
+(check: $A(\varphi,1)=(\varphi+1,\varphi)=\varphi(\varphi,1)$, since
+$\varphi^2=\varphi+1$). Writing $(1,0)=\frac1{\varphi-\psi}\bigl((\varphi,1)
+-(\psi,1)\bigr)$ and applying $A^k$,
+\[
+  F_k=\frac{\varphi^k-\psi^k}{\varphi-\psi}=\frac{\varphi^k-\psi^k}
+  {\sqrt5}.
+\]
+For $k=5$: $\varphi^5\approx11.0902$, $\psi^5\approx-0.0902$, and
+$(11.0902+0.0902)/2.2361\approx5.000=F_5$. Since $\abs\psi<1$, $F_k$ is the
+integer nearest to $\varphi^k/\sqrt5$: the eigenvalue of largest modulus
+governs the growth.
+\end{example}
+
+% =====================================================================
+\section{Commuting operators}
+\label{triangular:sec:commuting}
+% =====================================================================
+
+\begin{lemma}[Commuting operators preserve eigenspaces]
+\label{triangular:lem:commute}
+If $ST=TS$, then every eigenspace of $T$, and more generally $\Ker p(T)$
+and $\Img p(T)$ for every polynomial $p$, are invariant under $S$.
+\end{lemma}
+
+\begin{proof}
+$S$ commutes with $T^k$ for all $k$, hence with $p(T)$. If $p(T)v=0$,
+then $p(T)Sv=Sp(T)v=0$; and $Sp(T)v=p(T)Sv$. Eigenspaces are the case
+$p=t-\lambda$.
+\end{proof}
+
+\begin{theorem}[Simultaneous diagonalisation]
+\label{triangular:thm:simultaneous}
+Two diagonalisable operators $S$, $T$ on $V$ have a common basis of
+eigenvectors if and only if $ST=TS$.
+\end{theorem}
+
+\begin{proof}
+\emph{Only if.} In a common basis of eigenvectors both matrices are
+diagonal, and diagonal matrices commute.
+
+\emph{If.} $V=\bigoplus_\lambda\Eig(\lambda,T)$ by
+\cref{triangular:thm:diagonalisable}. Each $\Eig(\lambda,T)$ is invariant
+under $S$ (\cref{triangular:lem:commute}). The restriction of $S$ to it is
+annihilated by $m_S$, which has distinct linear factors, so its minimal
+polynomial (a divisor of $m_S$) has distinct linear factors too, and the
+restriction is diagonalisable. A basis of eigenvectors of $S$ in each
+$\Eig(\lambda,T)$ consists of eigenvectors of $T$ as well; concatenating
+them gives a common basis of $V$.
+\end{proof}
+
+\begin{theorem}[Commuting complex operators]
+\label{triangular:thm:common-eigenvector}
+If $\F=\C$ and $ST=TS$, then $S$ and $T$ have a common eigenvector, and a
+common basis in which both matrices are upper triangular.
+\end{theorem}
+
+\begin{proof}
+\emph{Common eigenvector.} Let $\lambda$ be an eigenvalue of $T$
+(\cref{eigen:cor:exists}). $\Eig(\lambda,T)\ne\{0\}$ is invariant under
+$S$, so $S|_{\Eig(\lambda,T)}$ has an eigenvector $v$; it is an
+eigenvector of $T$ too.
+
+\emph{Common triangular form}, by induction on $n$; $n=1$ is clear. Let
+$v_1$ be a common eigenvector, $W=\spn(v_1)$, and consider the quotient
+space $V/W$, of dimension $n-1$. As $W$ is invariant under $S$ and $T$,
+the operators $\tilde S(v+W)=Sv+W$ and $\tilde T(v+W)=Tv+W$ are well
+defined (\cref{duality:thm:universal} applied to $V\to V/W$, $v\mapsto
+Tv+W$, which vanishes on $W$), and they commute. By the induction
+hypothesis there are $v_2,\dots,v_n\in V$ such that
+$v_2+W,\dots,v_n+W$ is a basis of $V/W$ in which both are upper
+triangular: $\tilde Tv_k+W\in\spn(v_2+W,\dots,v_k+W)$. The list
+$v_1,\dots,v_n$ spans $V$ (if $v+W=\sum_{k\ge2}a_k(v_k+W)$, then
+$v-\sum_{k\ge2}a_kv_k\in W=\spn(v_1)$), so it is a basis. Finally
+$Tv_k\in\spn(v_2,\dots,v_k)+W=\spn(v_1,\dots,v_k)$, and likewise for
+$S$.
+\end{proof}
+
+\begin{mlthread}
+A linear dynamical system $x_{k+1}=Ax_k$, such as a linear recurrent
+network or the linearisation of a training dynamics near a fixed point,
+has the solution $x_k=A^kx_0$. If $A$ is diagonalisable, the component of
+$x_0$ along each eigenvector is multiplied by $\lambda^k$: the system is
+stable iff every $\abs\lambda<1$, and the largest $\abs\lambda$ (the
+spectral radius) sets the rate. A Markov chain's distribution after $k$
+steps is $P^k$ applied to the initial one; the eigenvalue $1$ gives the
+stationary distribution, and the second largest $\abs\lambda$ decides how
+fast the chain mixes, the quantity behind the convergence of MCMC
+samplers.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 5C (upper-triangular matrices, the criterion through the
+minimal polynomial), 5D (diagonalisable operators, the criterion through
+the minimal polynomial, Gershgorin), 5E (commuting operators, simultaneous
+diagonalisation and triangularisation). Axler proves Cayley--Hamilton in
+8B over $\C$ and in 9C via determinants. \textbf{Johnston.} 2.1 (Schur
+triangularisation, the unitary version of
+\cref{triangular:thm:triangularisation}, proved in
+\cref{ch:normal}), 2.4 (diagonalisability inside the Jordan form).
+\textbf{Roman.} Chapter~8 (eigenvalues, diagonalisability, Cayley--Hamilton
+via the cyclic decomposition). \textbf{Weintraub.} Chapter~4.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A matrix is upper triangular iff the spans of the first $k$ basis
+        vectors are invariant; the diagonal entries are then the
+        eigenvalues.
+  \item $T$ is triangularisable iff $m_T$ splits into linear factors;
+        always over $\C$.
+  \item Cayley--Hamilton: $\chi_T(T)=0$, over any field; hence
+        $m_T\mid\chi_T$ and $\deg m_T\le n$.
+  \item $T$ is diagonalisable iff $V$ is the direct sum of the
+        eigenspaces, iff $m_T$ splits with distinct roots, iff $\chi_T$
+        splits and geometric equal algebraic multiplicities.
+  \item Diagonalisable operators that commute are simultaneously
+        diagonalisable; commuting complex operators are simultaneously
+        triangularisable.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Diagonalising and powers]
+\label{triangular:exr:powers}
+Diagonalise $A=\begin{psmallmatrix}4&-2\\1&1\end{psmallmatrix}$
+(\cref{eigen:exr:two}) and compute $A^k$.
+\end{exercise}
+
+\begin{exercise}[A triangular form]
+\label{triangular:exr:triangularise}
+Let $A=\begin{psmallmatrix}1&1\\-1&3\end{psmallmatrix}$. Show that $A$ is
+not diagonalisable, and find a basis in which its matrix is upper
+triangular.
+\end{exercise}
+
+\begin{exercise}[Projections]
+\label{triangular:exr:projection}
+Let $P\in\Lin(V)$ with $P^2=P$. Show that $V=\Ker P\oplus\Img P$, that
+$P$ is the identity on $\Img P$, and that $P$ is diagonalisable.
+\end{exercise}
+
+\begin{exercise}[Involutions]
+\label{triangular:exr:involution}
+Let $T^2=\id$. (a) If $2\ne0$ in $\F$, show that $T$ is diagonalisable
+with eigenvalues in $\{1,-1\}$. (b) Over $\F_2$, show that
+$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ squares to $I$ but is not
+diagonalisable.
+\end{exercise}
+
+\begin{exercise}[Multiplicities]
+\label{triangular:exr:multiplicities}
+Find the algebraic and geometric multiplicities of the eigenvalues of
+$\begin{psmallmatrix}2&1&0\\0&2&0\\0&0&2\end{psmallmatrix}$ and of
+$\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$, and decide
+whether they are diagonalisable.
+\end{exercise}
+
+\begin{exercise}[A recurrence]
+\label{triangular:exr:recurrence}
+Find a closed formula for $x_k$ when $x_0=0$, $x_1=1$ and
+$x_{k+2}=x_{k+1}+2x_k$.
+\end{exercise}
+
+\begin{exercise}[Restrictions]
+\label{triangular:exr:restriction}
+Let $T$ be diagonalisable and $U$ an invariant subspace. Show that
+$T|_U$ is diagonalisable.
+\end{exercise}
+
+\begin{exercise}[Cayley--Hamilton for the inverse]
+\label{triangular:exr:ch-inverse}
+Use Cayley--Hamilton to express $A^{-1}$ as a polynomial in $A$ for
+$A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$, and check the result.
+\end{exercise}

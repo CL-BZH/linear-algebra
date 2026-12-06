@@ -1,4 +1,102 @@
-% Solutions to the exercises of Chapter 07
+% Solutions to the exercises of Chapter 7: Triangular and Diagonal Forms
 \solchapter{ch:triangular}{Triangular and Diagonal Forms}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{triangular:exr:powers}
+The eigenvalues are $2$ and $3$, with eigenvectors $(1,1)$ and $(2,1)$
+(Exercise~\ref*{book-eigen:exr:two}). With
+$P=\begin{psmallmatrix}1&2\\1&1\end{psmallmatrix}$, $\det P=-1$ and
+$P^{-1}=\begin{psmallmatrix}-1&2\\1&-1\end{psmallmatrix}$, we have
+$P^{-1}AP=\diag(2,3)$ and
+\[
+  A^k=P\begin{pmatrix}2^k&0\\0&3^k\end{pmatrix}P^{-1}
+  =\begin{pmatrix}2^k&2\cdot3^k\\2^k&3^k\end{pmatrix}
+  \begin{pmatrix}-1&2\\1&-1\end{pmatrix}
+  =\begin{pmatrix}2\cdot3^k-2^k&2^{k+1}-2\cdot3^k\\3^k-2^k&2^{k+1}-3^k
+  \end{pmatrix}.
+\]
+Check for $k=1$: $\begin{psmallmatrix}6-2&4-6\\3-2&4-3\end{psmallmatrix}=A$.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:triangularise}
+$\chi_A=t^2-4t+(3+1)=(t-2)^2$, so $2$ is the only eigenvalue.
+$A-2I=\begin{psmallmatrix}-1&1\\-1&1\end{psmallmatrix}\ne0$, so
+$m_A=(t-2)^2$, which has a repeated root: $A$ is not diagonalisable
+(Theorem~\ref*{book-triangular:thm:diagonalisable}). The eigenspace is
+spanned by $v_1=(1,1)$. Take $v_2=(0,1)$: $Av_2=(1,3)=v_1+2v_2$. In the
+basis $v_1,v_2$ the matrix is $\begin{psmallmatrix}2&1\\0&2
+\end{psmallmatrix}$.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:projection}
+$P^2-P=0$, so $m_P$ divides $t(t-1)$, which has distinct roots; $P$ is
+diagonalisable and $V=\Eig(0,P)\oplus\Eig(1,P)$
+(Lemma~\ref*{book-triangular:lem:split}; if $P=0$ or $P=\id$ one of the
+summands is $\{0\}$). Here $\Eig(0,P)=\Ker P$, and $\Eig(1,P)=\Img P$: if
+$v=Pw$, then $Pv=P^2w=Pw=v$; conversely, if $Pv=v$, then $v\in\Img P$.
+So $V=\Ker P\oplus\Img P$, and $P$ is the identity on $\Img P$.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:involution}
+(a) $(t-1)(t+1)$ annihilates $T$, and $1\ne-1$ because $2\ne0$. So $m_T$
+divides a product of distinct linear factors, hence is one, and $T$ is
+diagonalisable (Theorem~\ref*{book-triangular:thm:diagonalisable}), with
+eigenvalues among the roots $\pm1$.
+
+(b) Over $\F_2$,
+$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}^2=
+\begin{psmallmatrix}1&2\\0&1\end{psmallmatrix}=I$. The matrix is not $I$,
+so its minimal polynomial divides $t^2-1=(t-1)^2$ (as $-1=1$) without
+being $t-1$: it is $(t-1)^2$, which has a repeated root. So it is not
+diagonalisable.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:multiplicities}
+\emph{First matrix.} It is upper triangular, so $\chi=(t-2)^3$: algebraic
+multiplicity $3$. $A-2I=\begin{psmallmatrix}0&1&0\\0&0&0\\0&0&0
+\end{psmallmatrix}$ has kernel $\{x_2=0\}$, of dimension $2$: geometric
+multiplicity $2<3$, so not diagonalisable.
+
+\emph{Second matrix.} $\chi=(t-2)^2(t-3)$. For $2$:
+$A-2I=\begin{psmallmatrix}0&0&0\\1&0&0\\0&0&1\end{psmallmatrix}$ has
+kernel $\{x_1=x_3=0\}=\spn(e_2)$, so algebraic multiplicity $2$ and
+geometric multiplicity $1$. For $3$: both multiplicities are $1$. Not
+diagonalisable (Proposition~\ref*{book-triangular:prop:geo-alg}), in
+agreement with $m_A=(t-2)^2(t-3)$ found in
+Example~\ref*{book-eigen:ex:three}.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:recurrence}
+$(x_{k+1},x_k)=A^k(1,0)$ with
+$A=\begin{psmallmatrix}1&2\\1&0\end{psmallmatrix}$, since
+$A(x_{k+1},x_k)=(x_{k+1}+2x_k,x_{k+1})$. $\chi_A=t^2-t-2=(t-2)(t+1)$, with
+eigenvectors $(2,1)$ for $2$ and $(-1,1)$ for $-1$ (check:
+$A(2,1)=(4,2)$, $A(-1,1)=(1,-1)$). Solving $(1,0)=a(2,1)+b(-1,1)$ gives
+$a+b=0$ and $2a-b=1$, so $a=\frac13$, $b=-\frac13$. Then
+\[
+  A^k\begin{pmatrix}1\\0\end{pmatrix}=\frac{2^k}3\begin{pmatrix}2\\1
+  \end{pmatrix}-\frac{(-1)^k}3\begin{pmatrix}-1\\1\end{pmatrix},
+  \qquad x_k=\frac{2^k-(-1)^k}3.
+\]
+Check: $x_2=\frac{4-1}3=1=x_1+2x_0$ and $x_3=\frac{8+1}3=3=x_2+2x_1$.
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:restriction}
+$m_T(T|_U)=m_T(T)|_U=0$, so the minimal polynomial of $T|_U$ divides
+$m_T$, which is a product of distinct linear factors. A monic divisor of
+such a product is a product of some of the factors (proof of
+Theorem~\ref*{book-triangular:thm:triangularisation}), so it has distinct
+linear factors too, and $T|_U$ is diagonalisable by
+Theorem~\ref*{book-triangular:thm:diagonalisable}(e).
+
+% ---------------------------------------------------------------------
+\solution{triangular:exr:ch-inverse}
+By Example~\ref*{book-triangular:ex:two}, $A^2-5A-2I=0$, that is
+$A(A-5I)=2I$. Hence
+\[
+  A^{-1}=\tfrac12(A-5I)=\tfrac12\begin{pmatrix}-4&2\\3&-1\end{pmatrix}
+  =\begin{pmatrix}-2&1\\\tfrac32&-\tfrac12\end{pmatrix}.
+\]
+Check: $\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}
+\begin{psmallmatrix}-2&1\\3/2&-1/2\end{psmallmatrix}=
+\begin{psmallmatrix}-2+3&1-1\\-6+6&3-2\end{psmallmatrix}=I$.

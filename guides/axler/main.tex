@@ -1,0 +1,87 @@
+% =====================================================================
+%  Reading guide to Axler, Linear Algebra Done Right (4th edition)
+%  Chapter and result numbers of the book "Linear and Multilinear
+%  Algebra" are read from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book: \bookref{label} prints the number of the
+% chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Axler solved in full, restated in our words:
+%   \begin{axexercise}{1C.12}{Title} ... \end{axexercise}
+%   \solutionhead ...
+\newtcolorbox{axexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Sheldon Axler, \emph{Linear Algebra Done Right}\\[0.3em]
+  \large Fourth edition, Springer, 2024\\[1.2em]
+  \normalsize a companion to the book \emph{Linear and Multilinear
+  Algebra}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Sheldon Axler's \emph{Linear Algebra Done Right}
+(fourth edition, 2024, open access), keeping his chapter and section
+names (1A, 1B, \dots) and his numbering of results (1.34, 3.21, \dots). It
+does not explain the theory again: that is the job of the book
+\emph{Linear and Multilinear Algebra}, referred to below as \emph{the
+book}. For each chapter of Axler it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book.
+  \item \textbf{What Axler does differently}: definitions, proof
+        strategies, notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book,
+        and places to read carefully.
+  \item \textbf{Exercises}: Axler gives no solutions. The guide solves
+        every exercise in full. Each is restated in our own words and
+        referred to by section and number (Exercise~3B.7 is the seventh
+        exercise of Section~3B). Results of Axler are cited by his numbers
+        (``Axler 3.21''); results of the book by ``the book''.
+\end{itemize}
+
+\paragraph{Notation.} Axler writes $\F$ for $\R$ or $\C$ (the book allows
+any field in Parts~I--II), $\mathcal L(V,W)$ as the book does,
+$\operatorname{null}T$ and $\operatorname{range}T$ for the book's $\Ker T$
+and $\Img T$, $\mathcal P(\F)$ and $\mathcal P_m(\F)$ for polynomials (as
+the book), $\F^{m,n}$ for the book's $\Fmn mn$, $V'$ and $T'$ for the
+dual space and the dual map (the book's $\dual V$ and $T\tp$), and
+$\mathcal M(T)$ for the matrix, as the book does. His inner products are
+linear in the first slot, as in the book.
+
+\paragraph{The overall difference.} Axler avoids determinants until his
+last chapter and builds the theory of operators on the minimal
+polynomial; the book follows the same route for eigenvalues
+(\bookch{ch:eigen}) but introduces determinants earlier
+(\bookch{ch:determinants}), through the same alternating forms that
+Axler uses in his Chapter~9, so that the characteristic polynomial is
+available for computations. Axler's Chapter~4 (polynomials) is in
+\bookch{ch:eigen}; his tensor products (9D) are developed further in
+\bookch{ch:tensor}--\bookch{ch:computation}.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+
+\backmatter
+\end{document}

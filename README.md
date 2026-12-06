@@ -25,7 +25,7 @@ of the series.
   proofs and a figure for every result that has a picture. Each chapter
   ends with a box giving the matching sections of the textbooks, and with
   exercises; the solutions are in a separate volume.
-- **The reading guides** (`guides/`, planned), one to Axler and one to
+- **The reading guides** (`guides/`, in progress), one to Axler and one to
   Johnston. A guide does not explain the theory again. For each chapter of
   its textbook it says where the material is in the book, what the author
   does differently and what to watch for, and it deals with the textbook's
@@ -48,6 +48,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra_Solutions.pdf)
+- [reading guide to Axler](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Guide_Axler.pdf) (in progress)
 
 ## Contents and concordance
 

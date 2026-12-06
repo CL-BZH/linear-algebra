@@ -46,7 +46,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 |---|---|---|---|
 | 1 | vector-spaces | 01-vector-spaces | drafted |
 | 2 | dimension | 02-dimension | drafted |
-| 3 | linear-maps | 03-linear-maps | planned |
+| 3 | linear-maps | 03-linear-maps | drafted |
 | 4 | duality | 04-quotients-duality | planned |
 | 5 | determinants | 05-determinants | planned |
 | 6 | eigen | 06-eigenvalues | planned |

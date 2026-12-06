@@ -1,4 +1,150 @@
-% Solutions to the exercises of Chapter 03
+% Solutions to the exercises of Chapter 3: Linear Maps and Matrices
 \solchapter{ch:linear-maps}{Linear Maps and Matrices}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:which}
+(a) Linear: it is $x\mapsto Ax$ with
+$A=\begin{psmallmatrix}1&1\\3&0\end{psmallmatrix}$
+(Example~\ref*{book-linear-maps:ex:linear}(ii)).
+
+(b) Not linear: $T(1,1)=(1,1)$ but $T(2,2)=(4,2)\ne2T(1,1)=(2,2)$.
+
+(c) Linear: $(p+q)(2)=p(2)+q(2)$ and $(cp)(2)=cp(2)$.
+
+(d) Linear: $(p+q)'+(p+q)(0)=\bigl(p'+p(0)\bigr)+\bigl(q'+q(0)\bigr)$ and
+$(cp)'+(cp)(0)=c\bigl(p'+p(0)\bigr)$, because differentiation and
+evaluation are linear.
+
+(e) Linear over $\R$: $\conj{z+w}=\conj z+\conj w$, and
+$\conj{az}=a\conj z$ for real $a$.
+
+(f) Not linear over $\C$: $\conj{i\cdot1}=-i$, while
+$i\cdot\conj1=i$.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:rref}
+Subtract $2\times$row~1 from row~2 and row~1 from row~3, then row~2 from
+row~3:
+\[
+  \begin{pmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{pmatrix}
+  \to\begin{pmatrix}1&2&0&1\\0&0&1&2\\0&0&1&2\end{pmatrix}
+  \to\begin{pmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{pmatrix}=R.
+\]
+$R$ is in reduced form, with pivots in columns $1$ and $3$; so
+$\rank A=2$. By Theorem~\ref*{book-linear-maps:thm:read-off}:
+\begin{itemize}
+  \item $\Img T_A$ has basis $(1,2,1)$, $(0,1,1)$, the columns $1$ and
+        $3$ of $A$;
+  \item the non-pivot columns are $q=2$ and $q=4$. For $q=2$:
+        $x^{(2)}=(-R_{12},1,-R_{22},0)=(-2,1,0,0)$. For $q=4$:
+        $x^{(4)}=(-R_{14},0,-R_{24},1)=(-1,0,-2,1)$. These form a basis of
+        $\Ker T_A$.
+\end{itemize}
+Check: $A(-1,0,-2,1)$ has entries $-1+0+0+1=0$, $-2+0-2+4=0$,
+$-1+0-2+3=0$; and $\dim\Ker T_A+\rank A=2+2=4$, the number of columns.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:translate}
+$T1=1$, $Tt=t+1=1+t$, $Tt^2=(t+1)^2=1+2t+t^2$. The columns of the matrix
+are the coordinates of these images:
+\[
+  \mat T=\begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix}.
+\]
+\emph{Inverse from the formula.} Let $(Sp)(t)=p(t-1)$. Then
+$(STp)(t)=(Tp)(t-1)=p(t)$ and $(TSp)(t)=(Sp)(t+1)=p(t)$, so $T$ is
+invertible with $T^{-1}=S$. Since $S1=1$, $St=-1+t$ and
+$St^2=(t-1)^2=1-2t+t^2$,
+\[
+  \mat{T^{-1}}=\begin{pmatrix}1&-1&1\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+\emph{Check.} The product of the two matrices has rows
+$(1,\,-1+1,\,1-2+1)=(1,0,0)$, $(0,\,1,\,-2+2)=(0,1,0)$ and $(0,0,1)$: it
+is $I_3$, which suffices for square matrices
+(Definition~\ref*{book-linear-maps:def:invertible-matrix}).
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:interpolation}
+$E$ is linear, because each evaluation $p\mapsto p(r_k)$ is. If $Ep=0$,
+then $p$ has degree at most $m$ and vanishes at the $m+1$ distinct points
+$r_0,\dots,r_m$, so all its coefficients are $0$
+(Lemma~\ref*{book-dimension:lem:roots}): $E$ is injective. Since
+$\dim\Poly_m(\R)=m+1=\dim\R^{m+1}$, $E$ is also surjective
+(Corollary~\ref*{book-linear-maps:cor:rank-nullity}(iv)), so it is an
+isomorphism. Surjectivity gives a $p$ with $Ep=(y_0,\dots,y_m)$, and
+injectivity says that it is unique.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:rank-product}
+$\Img ST=S(\Img T)\subseteq\Img S$, so $\rank ST\le\rank S$. Let
+$S'\colon\Img T\to W$ be the restriction of $S$; its image is
+$S(\Img T)=\Img ST$. By rank--nullity for $S'$,
+$\rank ST=\dim\Img T-\dim\Ker S'\le\rank T$. If $S$ is injective, so is
+$S'$, $\dim\Ker S'=0$ and $\rank ST=\rank T$.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:one-sided}
+(a) If $ST=\id_V$ and $Tv=0$, then $v=STv=0$, so $T$ is injective.
+Conversely, let $T$ be injective and $v_1,\dots,v_n$ a basis of $V$. The
+list $Tv_1,\dots,Tv_n$ spans $\Img T$, and it is independent: if
+$\sum a_kTv_k=0$, then $T(\sum a_kv_k)=0$, so $\sum a_kv_k=0$ and all
+$a_k=0$. Extend it to a basis $Tv_1,\dots,Tv_n,w_1,\dots,w_l$ of $W$, and
+define $S\in\Lin(W,V)$ by $S(Tv_k)=v_k$ and $Sw_i=0$
+(Theorem~\ref*{book-linear-maps:thm:basis-values}). Then $ST$ and
+$\id_V$ agree on the basis $v_1,\dots,v_n$, so $ST=\id_V$.
+
+(b) If $TS=\id_W$, every $w=T(Sw)$ is in $\Img T$. Conversely, let $T$ be
+surjective, $w_1,\dots,w_m$ a basis of $W$, and choose $v_j$ with
+$Tv_j=w_j$. Define $S$ by $Sw_j=v_j$; then $TS$ and $\id_W$ agree on a
+basis, so $TS=\id_W$.
+
+(c) For $x=(x_1,x_2,\dots)$,
+\[
+  LRx=L(0,x_1,x_2,\dots)=(x_1,x_2,\dots)=x,\qquad
+  RLx=R(x_2,x_3,\dots)=(0,x_2,x_3,\dots).
+\]
+So $LR=\id$, but $RLx\ne x$ when $x_1\ne0$. So $L$ has a right inverse and $R$
+a left inverse, but neither is invertible.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:prescribed}
+Let $u_1,\dots,u_k$ be a basis of $U$, extended to a basis
+$u_1,\dots,u_k,v_1,\dots,v_r$ of $V$.
+
+\emph{Kernel $U$.} Define $T$ by $Tu_i=0$ and $Tv_j=v_j$. Then
+$T(\sum a_iu_i+\sum b_jv_j)=\sum b_jv_j$, which is $0$ iff all $b_j=0$
+(the $v_j$ are independent), iff the vector is in $U$. So $\Ker T=U$.
+
+\emph{Image $U$.} Define $T$ by $Tu_i=u_i$ and $Tv_j=0$. Then $\Img T$ is
+spanned by the images of the basis, that is by $u_1,\dots,u_k$, so
+$\Img T=U$.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:similar}
+(a) \emph{Reflexive}: $A=I^{-1}AI$. \emph{Symmetric}: if $A'=P^{-1}AP$,
+then $A=PA'P^{-1}=(P^{-1})^{-1}A'P^{-1}$. \emph{Transitive}: if
+$A'=P^{-1}AP$ and $A''=Q^{-1}A'Q$, then $A''=(PQ)^{-1}A(PQ)$, using
+$(PQ)^{-1}=Q^{-1}P^{-1}$ (check: $PQQ^{-1}P^{-1}=I$).
+
+\emph{Rank.} $T_P$ is surjective, so $\Img(T_AT_P)=\Img T_A$, and $AP$
+has the rank of $A$. $T_{P^{-1}}$ is injective, so
+$\rank P^{-1}(AP)=\rank AP$ by
+Exercise~\ref*{book-linear-maps:exr:rank-product}. Hence
+$\rank P^{-1}AP=\rank A$.
+
+(b) For every invertible $P$, $P^{-1}I_2P=P^{-1}P=I_2$: the only matrix
+similar to $I_2$ is $I_2$ itself. The matrix
+$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is not $I_2$, so it is
+not similar to it.
+
+% ---------------------------------------------------------------------
+\solution{linear-maps:exr:rank-one}
+The entry $(i,k)$ of $uv\tp$ is $u_iv_k$, so its $k$-th column is
+$v_ku$.
+
+If $A=uv\tp$ with $u,v\ne0$, every column of $A$ is a multiple of $u$, and
+the $k$-th column is non-zero when $v_k\ne0$. So the column space is
+$\spn(u)$, of dimension $1$.
+
+Conversely, if $\rank A=1$, the column space is $\spn(u)$ for some
+$u\ne0$, so the $k$-th column is $v_ku$ for a scalar $v_k$. With
+$v=(v_1,\dots,v_n)$ this says $A=uv\tp$, and $v\ne0$ because $A\ne0$.

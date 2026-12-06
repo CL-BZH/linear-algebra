@@ -669,3 +669,119 @@ $e^X=P$. Conversely $e^X$ and $U$ are invertible. For 2.4.15, write
 $A=PJP^{-1}$ and $J=D_J+N_J$ (diagonal and strictly upper parts). On each
 block $D_J$ is a scalar, so $D_JN_J=N_JD_J$; take $D=PD_JP^{-1}$ and
 $N=PN_JP^{-1}$. (Compare the guide to Axler, 8B.9.)
+
+\subsection*{Section 2.5 (Summary and Review)}
+
+\solvedbyjohnston{473}{2.5.1(a, c, e, g), 2.5.2(a, c), 2.5.4, 2.5.7}
+
+\begin{joexercise}{2.5.1}{the other parts}
+Which of diagonalisation, Schur triangularisation, spectral
+decomposition, SVD, Jordan decomposition apply to (b)
+$\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}$; (d)
+$\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$; (f)
+$\begin{psmallmatrix}1&2&3\\4&5&6\end{psmallmatrix}$; (h) the
+$75\times75$ all-ones matrix?
+\end{joexercise}
+\solutionhead
+Schur, SVD and Jordan apply to every square complex matrix, the SVD to
+every matrix. (b) Hermitian: all five. (d) Two distinct real eigenvalues
+(discriminant $33>0$), so diagonalisable; not normal: all but the
+spectral decomposition. (f) Not square: only the SVD. (h) Real symmetric:
+all five.
+
+\begin{joexercise}{2.5.2}{part (b)}
+Two distinct eigenvectors of a Hermitian matrix are orthogonal?
+\end{joexercise}
+\solutionhead
+False: $e_1$ and $e_1+e_2$ are eigenvectors of $I$. (True for distinct
+eigenvalues.)
+
+\begin{joexercise}{2.5.3}{}
+If $A$ is normal and $AB=BA$, then $A^*B=BA^*$ (Fuglede); if moreover $B$
+is normal, $AB$ is normal.
+\end{joexercise}
+\solutionhead
+(a) $A^*=p(A)$ for a polynomial $p$ (2.1.14; the guide to Axler, 7B.9),
+which commutes with $B$. (b) By (a), applied to $A$ and to $B$, the four
+matrices $A,A^*,B,B^*$ commute pairwise; then $(AB)^*AB=B^*A^*AB$ and
+$AB(AB)^*=ABB^*A^*$ are both $AA^*BB^*$.
+
+\begin{joexercise}{2.5.5}{}
+Every Hermitian $A$ is $*$-congruent ($A=SBS^*$, $S$ invertible) to
+exactly one $\diag(I_p,-I_n,O)$.
+\end{joexercise}
+\solutionhead
+(a) Write $A=UDU^*$ with $D$ real diagonal, ordered positive, negative,
+zero, and let $E$ be diagonal with $E_{kk}=\sqrt{\abs{\lambda_k}}$, or $1$
+when $\lambda_k=0$. Then $A=(UE)\diag(I_p,-I_n,O)(UE)^*$.
+(b) $p$ is the largest dimension of a subspace on which $v^*Av>0$ for
+$v\ne0$ (as in 2.2.17), and this number is the same for $A$ and $SAS^*$
+since $v^*(SAS^*)v=(S^*v)^*A(S^*v)$. Likewise for $n$ with $-A$. This is
+Sylvester's law of inertia (Theorem~\bookref{forms:thm:sylvester} for the
+real case).
+
+\begin{joexercise}{2.5.6}{}
+For $A$, $B$ diagonalisable with $A$ having distinct eigenvalues: $AB=BA$
+iff $B\in\spn\{I,A,A^2,\dots\}$; not without distinct eigenvalues.
+\end{joexercise}
+\solutionhead
+If $AB=BA$, $B$ preserves the eigenspaces of $A$, which are lines; so
+the eigenvectors $v_k$ of $A$ are eigenvectors of $B$, $Bv_k=\mu_kv_k$.
+Interpolate $p(\lambda_k)=\mu_k$; then $p(A)v_k=\mu_kv_k$, so $B=p(A)$.
+The converse is clear. (b) $A=I$, $B=\diag(1,2)$.
+
+\subsection*{Section 2.A}
+
+\solvedbyjohnston{474}{2.A.1(a, c, e, g, i), 2.A.2(a, c, e, g), 2.A.3(a,
+c, e, g), 2.A.4(a, c, e)}
+
+\begin{joexercise}{2.A.1}{the other parts}
+Classify (b) $3y^2-2x^2$; (d) $x^2+4xy+4y^2$; (f) $2xy-2x^2-y^2$; (h)
+$3x^2+3y^2+3z^2-2xy-2xz-2yz$; (j) $w^2+2x^2-y^2-2xy+xz-2wx+yz$.
+\end{joexercise}
+\solutionhead
+(b) Indefinite. (d) $(x+2y)^2$: positive semidefinite, not definite.
+(f) $-(x^2+(x-y)^2)$: negative definite. (h) Matrix $4I-J$, eigenvalues
+$4,4,1$: positive definite. (j) Indefinite: $q(e_w)=1$ and $q(e_y)=-1$.
+
+\begin{joexercise}{2.A.2}{the other parts}
+What are the curves (b) $x^2-2y^2=-4$; (d) $x^2+2xy+2y^2=-2$; (f)
+$2x^2+4xy+y^2=0$; (h) $2x^2+xy+3y^2=0$?
+\end{joexercise}
+\solutionhead
+(b) A hyperbola. (d) $(x+y)^2+y^2=-2$: empty. (f) The matrix
+$\begin{psmallmatrix}2&2\\2&1\end{psmallmatrix}$ has negative determinant
+(indefinite): two lines through the origin. (h) The matrix
+$\begin{psmallmatrix}2&1/2\\1/2&3\end{psmallmatrix}$ is positive definite:
+the single point $0$.
+
+\begin{joexercise}{2.A.3}{the other parts}
+What are the surfaces (b) $x^2+3y^2+2z^2=-3$; (d)
+$2x^2+2xy-2xz+2yz=-2$; (f) $x^2+y^2+4z^2-2xy-4xz=2$; (h)
+$2x^2+y^2+4z^2-2xy-4xz=0$?
+\end{joexercise}
+\solutionhead
+Diagonalise the matrix of the form (eigenvalues computed numerically).
+(b) Empty. (d) Eigenvalues $1$, $\approx2.56$, $\approx-1.56$; level $-2$
+of a form with one negative eigenvalue: a hyperboloid of two sheets.
+(f) Eigenvalues $\approx5.05$, $\approx1.48$, $\approx-0.53$, level $2>0$:
+a hyperboloid of one sheet. (h) Eigenvalues $\approx5.30$, $\approx1.70$,
+$0$: positive semidefinite of rank $2$, so the zero set is its kernel,
+the line spanned by $(2,2,1)$.
+
+\begin{joexercise}{2.A.4}{the other parts}
+True or false? (b) A sum of quadratic forms is a quadratic form. (d) The
+graph of a non-zero quadratic form on $\R^2$ is an ellipse, a hyperbola,
+or two lines.
+\end{joexercise}
+\solutionhead
+(b) True: $v\tp Av+v\tp Bv=v\tp(A+B)v$. (d) False: the graph
+$\{(x,y,q(x,y))\}$ is a surface in $\R^3$; and even its level sets can be
+empty, a point, or a pair of parallel lines ($q=x^2$, level $1$).
+
+\begin{joexercise}{2.A.5}{}
+For which $a$ is $x^2+y^2+z^2-a(xy+xz+yz)$ positive definite?
+\end{joexercise}
+\solutionhead
+The matrix is $(1+\frac a2)I-\frac a2J$, with eigenvalues $1-a$ (on
+$(1,1,1)$) and $1+\frac a2$ (twice). Positive definite iff $-2<a<1$.

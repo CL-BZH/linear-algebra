@@ -544,3 +544,128 @@ $\prod\sigma_k^2=\det(A^*A)=\abs{\det T_1}^2=\prod t_{kk}^2$, and both
 products are non-negative. For $m<n$ the statement fails: $A=(0\ 1)$ has
 the QR decomposition $U=(1)$, $T=(0\ 1)$, so $t_{11}=0$, while
 $\sigma_1=1$.
+
+\subsection*{Section 2.4}
+
+\solvedbyjohnston{472}{2.4.1(a, c, e, g), 2.4.3(a, c, e), 2.4.4(a, e),
+2.4.5(a, c, e, g), 2.4.8, 2.4.11, 2.4.14, 2.4.16, 2.4.17}
+
+Jordan forms and decompositions below were computed and checked
+($PJP^{-1}=A$) by computer.
+
+\begin{joexercise}{2.4.1--2.4.2}{}
+Jordan forms (the other parts) and Jordan decompositions $A=PJP^{-1}$ (all
+parts) of (a) $\begin{psmallmatrix}3&-2\\2&-1\end{psmallmatrix}$, (b)
+$\begin{psmallmatrix}4&2\\-3&-1\end{psmallmatrix}$, (c)
+$\begin{psmallmatrix}0&-1\\4&4\end{psmallmatrix}$, (d)
+$\begin{psmallmatrix}-1&1\\-2&1\end{psmallmatrix}$, (e)
+$\begin{psmallmatrix}1&-1&2\\-1&-1&4\\-1&-2&5\end{psmallmatrix}$, (f)
+$\begin{psmallmatrix}3&0&0\\1&3&-1\\1&0&2\end{psmallmatrix}$, (g)
+$\begin{psmallmatrix}5&2&-2\\-1&2&1\\1&1&2\end{psmallmatrix}$, (h)
+$\begin{psmallmatrix}1&2&0\\-1&5&2\\1&-1&3\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+\begin{itemize}
+  \item (a) $J=J_2(1)$, $P=\begin{psmallmatrix}2&1\\2&0\end{psmallmatrix}$.
+  \item (b) $J=\diag(1,2)$, $P=\begin{psmallmatrix}-2&-1\\3&1
+        \end{psmallmatrix}$.
+  \item (c) $J=J_2(2)$, $P=\begin{psmallmatrix}-2&1\\4&0\end{psmallmatrix}$.
+  \item (d) $J=\diag(-i,i)$, $P=\begin{psmallmatrix}1+i&1-i\\2&2
+        \end{psmallmatrix}$.
+  \item (e) $J=(1)\oplus J_2(2)$, $P=\begin{psmallmatrix}0&-1&1\\2&-1&0\\
+        1&-1&0\end{psmallmatrix}$.
+  \item (f) $J=\diag(2,3,3)$ (diagonalisable),
+        $P=\begin{psmallmatrix}0&0&1\\1&1&0\\1&0&1\end{psmallmatrix}$.
+  \item (g) $J=J_2(3)\oplus(3)$, $P=\begin{psmallmatrix}2&1&-1\\-1&0&1\\
+        1&0&0\end{psmallmatrix}$.
+  \item (h) $J=J_3(3)$, $P=\begin{psmallmatrix}2&-2&1\\2&-1&0\\-1&1&0
+        \end{psmallmatrix}$.
+\end{itemize}
+The block sizes can be read from ranks: for (g),
+$\rank(A-3I)=1$, so there are $3-1=2$ blocks for $3$.
+
+\begin{joexercise}{2.4.3}{the other parts}
+Similar or not? (b) $\begin{psmallmatrix}1&-2\\2&-3\end{psmallmatrix}$ and
+$\begin{psmallmatrix}0&1\\-1&-2\end{psmallmatrix}$; (d)
+$\begin{psmallmatrix}2&1&-1\\-2&-1&2\\-1&-1&2\end{psmallmatrix}$ and
+$\begin{psmallmatrix}2&1&3\\-1&0&-4\\0&0&1\end{psmallmatrix}$; (f)
+$J_2(1)\oplus J_2(1)$ and $J_2(1)\oplus(1)\oplus(1)$.
+\end{joexercise}
+\solutionhead
+Similar iff same Jordan form (Corollary~\bookref{jordan:cor:similar}).
+(b) Both have $\chi=(\lambda+1)^2$ and are not $-I$: both $J_2(-1)$;
+similar. (d) Jordan forms $J_2(1)\oplus(1)$ and $J_3(1)$: not similar.
+(f) $\rank(A-I)$ is $2$ and $1$: not similar.
+
+\begin{joexercise}{2.4.4}{the other parts}
+(b) $e^A$, $A=\begin{psmallmatrix}1&-1\\1&-1\end{psmallmatrix}$; (c)
+$\sin A$ and (d) $\cos A$, $A=\frac13\begin{psmallmatrix}2&-1\\4&-2
+\end{psmallmatrix}$; (f) $\sqrt A$, $A=\begin{psmallmatrix}1&-2&-1\\
+0&3&1\\0&-4&-1\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+In (b)--(d), $A^2=O$, so the power series stop: (b) $e^A=I+A=
+\begin{psmallmatrix}2&-1\\1&0\end{psmallmatrix}$; (c) $\sin A=A$; (d)
+$\cos A=I$. (f) $A=I+N$ with $N=A-I$ and $N^2=O$; the Taylor polynomial
+of $\sqrt{1+x}$ gives $\sqrt A=I+\frac12N=\begin{psmallmatrix}1&-1&-1/2\\
+0&2&1/2\\0&-2&0\end{psmallmatrix}$ (squared and checked).
+
+\begin{joexercise}{2.4.5}{the other parts}
+True or false? (b) Every $A\in\mathcal M_n(\C)$ has a Jordan
+decomposition. (d) $A$, $B$ are similar iff $A=PJP^{-1}$, $B=QJQ^{-1}$ for
+one Jordan form $J$. (f) Some similar $A$, $B$ have $A$ diagonalisable and
+$B$ not.
+\end{joexercise}
+\solutionhead
+(b) True. (d) True. (f) False: similarity preserves diagonalisability.
+
+\begin{joexercise}{2.4.6}{}
+Possible Jordan forms of a $4\times4$ matrix with all eigenvalues $2$.
+\end{joexercise}
+\solutionhead
+One for each partition of $4$: $J_4(2)$; $J_3(2)\oplus J_1(2)$;
+$J_2(2)\oplus J_2(2)$; $J_2(2)\oplus J_1(2)\oplus J_1(2)$; $2I_4$.
+
+\begin{joexercise}{2.4.7}{}
+Eigenvalues of $\sin A$, $A=\begin{psmallmatrix}3&-1&-1\\0&4&0\\
+-1&-1&3\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$A$ has eigenvalues $4,4,2$. In a Jordan (or Schur) form, $\sin A$ is
+triangular with diagonal $\sin\lambda_k$: the eigenvalues are $\sin4$
+(twice) and $\sin2$.
+
+\begin{joexercise}{2.4.9--2.4.10}{}
+$e^A$ is positive definite for $A$ Hermitian and unitary for $A$
+skew-Hermitian; $\det e^A=e^{\tr A}$.
+\end{joexercise}
+\solutionhead
+$A=UDU^*$ gives $e^A=Ue^DU^*$, with $e^D=\diag(e^{\lambda_k})$: positive
+entries when $\lambda_k$ is real, modulus $1$ when it is imaginary. For
+the determinant, $A=PTP^{-1}$ with $T$ triangular gives $e^A=Pe^TP^{-1}$,
+and $e^T$ is triangular with diagonal $e^{\lambda_k}$, so
+$\det e^A=\prod e^{\lambda_k}=e^{\tr A}$.
+
+\begin{joexercise}{2.4.12}{}
+If $AB=BA$, then $e^{A+B}=e^Ae^B$; not in general.
+\end{joexercise}
+\solutionhead
+(a) The series converge absolutely, so their product can be rearranged:
+$e^Ae^B=\sum_{j,k}\frac{A^jB^k}{j!k!}=\sum_n\frac1{n!}\sum_{j+k=n}
+\binom njA^jB^k=\sum_n\frac{(A+B)^n}{n!}$, the binomial formula holding
+because $A$ and $B$ commute (compare Lemma~\bookref{jordan:lem:exp}).
+(b) $A=E_{12}$, $B=E_{21}$: $e^Ae^B=\begin{psmallmatrix}2&1\\1&1
+\end{psmallmatrix}$, of trace $3$, while $A+B$ has eigenvalues $\pm1$, so
+$\tr e^{A+B}=e+e^{-1}\ne3$.
+
+\begin{joexercise}{2.4.13, 2.4.15}{}
+$A$ is invertible iff $A=Ue^X$ with $U$ unitary and $X$ Hermitian. Every
+$A$ is $D+N$ with $D$ diagonalisable, $N$ nilpotent, $DN=ND$.
+\end{joexercise}
+\solutionhead
+If $A$ is invertible, its polar decomposition $A=UP$ has $P$ positive
+definite, $P=VD V^*$ with $D>0$, and $X=V\log(D)V^*$ is Hermitian with
+$e^X=P$. Conversely $e^X$ and $U$ are invertible. For 2.4.15, write
+$A=PJP^{-1}$ and $J=D_J+N_J$ (diagonal and strictly upper parts). On each
+block $D_J$ is a scalar, so $D_JN_J=N_JD_J$; take $D=PD_JP^{-1}$ and
+$N=PN_JP^{-1}$. (Compare the guide to Axler, 8B.9.)

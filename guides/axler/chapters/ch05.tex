@@ -1131,3 +1131,123 @@ $\abs{A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}}$ for some $j$.
 I)\tp$ have the same rank, so $A$ and $A\tp$ have the same eigenvalues.
 The row disks of $A\tp$ are the column disks of $A$; apply Step~1 to
 $A\tp$.
+
+\subsection*{Section 5E}
+
+\begin{axexercise}{5E.1}{}
+Commuting $S$, $T$ on $\F^4$, a subspace invariant under $S$ but not $T$,
+and one invariant under $T$ but not $S$.
+\end{axexercise}
+\solutionhead
+Let $S=\diag(1,1,2,2)$, and $Te_2=e_1$, $Te_1=Te_3=Te_4=0$. $T$ maps
+$\spn(e_1,e_2)$ and $\spn(e_3,e_4)$ into themselves and $S$ is a scalar
+on each, so $ST=TS$. $\spn(e_2)$ is $S$-invariant but $Te_2=e_1$.
+$\spn(e_1+e_3)$ is $T$-invariant ($T(e_1+e_3)=0$), but
+$S(e_1+e_3)=e_1+2e_3$ is not in it.
+
+\begin{axexercise}{5E.2}{}
+A set $\mathcal E$ of diagonalisable operators is simultaneously
+diagonalisable iff its elements commute pairwise.
+\end{axexercise}
+\solutionhead
+Diagonal matrices commute. Conversely, induct on $\dim V$; dimension $0$
+or $1$ is clear.
+
+\emph{Step 1.} If every element of $\mathcal E$ is a multiple of $\id$,
+any basis works. Otherwise take $S\in\mathcal E$ with at least two
+eigenvalues; then $V=\bigoplus_k\Eig(\lambda_k,S)$, each summand of
+smaller dimension.
+
+\emph{Step 2.} Each $T\in\mathcal E$ commutes with $S$, so maps each
+$E_k=\Eig(\lambda_k,S)$ into itself
+(Lemma~\bookref{triangular:lem:commute}); $T|_{E_k}$ is diagonalisable
+($m_{T|_{E_k}}$ divides $m_T$), and the restrictions commute.
+
+\emph{Step 3.} By induction each $E_k$ has a basis diagonalising every
+$T|_{E_k}$. Their concatenation diagonalises every $T\in\mathcal E$.
+
+\begin{axexercise}{5E.3}{}
+If $ST=TS$, then $\Ker p(S)$ and $\Img p(S)$ are $T$-invariant.
+\end{axexercise}
+\solutionhead
+$T$ commutes with $p(S)$. If $p(S)v=0$ then $p(S)Tv=Tp(S)v=0$, and
+$Tp(S)v=p(S)Tv\in\Img p(S)$. This is
+Lemma~\bookref{triangular:lem:commute} with $S$ and $T$ exchanged.
+
+\begin{axexercise}{5E.4}{}
+Prove or refute: a diagonal matrix commutes with every upper-triangular
+one.
+\end{axexercise}
+\solutionhead
+False: $A=\diag(1,2)$ and $B=E_{12}$ give $AB=E_{12}$ and $BA=2E_{12}$.
+
+\begin{axexercise}{5E.5}{}
+In finite dimension, $S$ and $T$ commute iff $S'$ and $T'$ do.
+\end{axexercise}
+\solutionhead
+$(ST)'=T'S'$ and $(TS)'=S'T'$
+(Proposition~\bookref{duality:prop:transpose-algebra}), and $R\mapsto R'$
+is injective (an operator and its dual have the same rank).
+
+\begin{axexercise}{5E.6}{}
+Over $\C$, $V\ne\{0\}$, commuting $S$, $T$: some $\alpha$, $\lambda$ have
+$\Img(S-\alpha\id)+\Img(T-\lambda\id)\ne V$.
+\end{axexercise}
+\solutionhead
+Take a basis $v_1,\dots,v_n$ in which both matrices are upper triangular
+(Theorem~\bookref{triangular:thm:common-eigenvector}), and let $\alpha$,
+$\lambda$ be their last diagonal entries. Then $S-\alpha\id$ has an
+upper-triangular matrix with last diagonal entry $0$, so it maps every
+$v_k$ into $\spn(v_1,\dots,v_{n-1})$; likewise $T-\lambda\id$. The sum of
+the ranges lies in $\spn(v_1,\dots,v_{n-1})\ne V$.
+
+\begin{axexercise}{5E.7}{}
+Over $\C$, if $S$ is diagonalisable and $ST=TS$, some basis makes $S$
+diagonal and $T$ upper triangular.
+\end{axexercise}
+\solutionhead
+$V=\bigoplus_k\Eig(\lambda_k,S)$, each summand $T$-invariant. Choose in
+each a basis in which $T|_{\Eig(\lambda_k,S)}$ is upper triangular, and
+concatenate. $S$ is diagonal. $T$ sends each basis vector into the span
+of the earlier vectors of its own block and itself, hence of all
+earlier vectors and itself.
+
+\begin{axexercise}{5E.8}{}
+A basis of $\Poly_3(\R^2)$ in which $D_x$ and $D_y$ are upper triangular.
+\end{axexercise}
+\solutionhead
+$1,x,y,x^2,xy,y^2,x^3,x^2y,xy^2,y^3$, ordered by total degree. $D_x$ and
+$D_y$ send each monomial to a multiple of a monomial of lower degree,
+which comes earlier; both matrices are even strictly upper triangular.
+
+\begin{axexercise}{5E.9}{}
+Over $\C$, $V\ne\{0\}$, a family $\mathcal E$ of commuting operators has
+(a) a common eigenvector and (b) a common upper-triangular basis.
+\end{axexercise}
+\solutionhead
+(a) \emph{Step 1.} Among the non-zero subspaces invariant under every
+element of $\mathcal E$ ($V$ is one), choose $U$ of least dimension.
+
+\emph{Step 2.} Let $T\in\mathcal E$. $T|_U$ has an eigenvalue $\lambda$,
+and $W=\{u\in U:Tu=\lambda u\}\ne\{0\}$. Each $S\in\mathcal E$ maps $U$
+into $U$ and commutes with $T$, so maps $W$ into $W$. By minimality
+$W=U$: every $T\in\mathcal E$ is a scalar on $U$.
+
+\emph{Step 3.} Any $u\in U$, $u\ne0$, is a common eigenvector.
+
+(b) Induct on $\dim V$. Take a common eigenvector $v_1$ and
+$U=\spn(v_1)$. The operators $T/U$ commute; by induction $V/U$ has a
+basis $w_2+U,\dots,w_n+U$ making them all upper triangular. Then
+$Tw_k\in\spn(w_2,\dots,w_k)+U=\spn(v_1,w_2,\dots,w_k)$, so
+$v_1,w_2,\dots,w_n$ works. The book argues the same way for two
+operators (Theorem~\bookref{triangular:thm:common-eigenvector}).
+
+\begin{axexercise}{5E.10}{}
+Over $\R$, commuting $S$, $T$ such that $S+T$ has an eigenvalue that is
+not a sum of eigenvalues of $S$ and $T$, and $ST$ one that is not a
+product.
+\end{axexercise}
+\solutionhead
+On $\R^2$ let $R(x,y)=(-y,x)$, $S=R$ and $T=-R$. They commute and have no
+eigenvalues. But $S+T=0$ has the eigenvalue $0$, and $ST=-R^2=\id$ has the
+eigenvalue $1$.

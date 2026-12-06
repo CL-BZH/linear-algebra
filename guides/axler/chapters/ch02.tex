@@ -49,8 +49,9 @@ Lemma~\bookref{dimension:lem:roots}). The book proves that lemma in
 \bookch{ch:dimension}, because it needs it for the basis $1,t,\dots,t^m$,
 and switches to polynomials as coefficient lists in \bookch{ch:eigen}.
 
-\paragraph{The linear dependence lemma.} Axler's version (2.19) takes the
-\emph{smallest} $k$ with $v_k\in\spn(v_1,\dots,v_{k-1})$; the book's
+\paragraph{The linear dependence lemma.} Axler's version (2.19) takes
+the \emph{smallest} index $k$ such that $v_k$ lies in
+$\spn(v_1,\dots,v_{k-1})$; the book's
 (Lemma~\bookref{dimension:lem:dependence}) takes the largest index with a
 non-zero coefficient in a given relation. Both give an index with the
 required properties, and both proofs of the exchange lemma work with
@@ -115,8 +116,8 @@ is independent iff neither is a multiple of the other.
 
 (b) If $v=cw$, then $1\cdot v-cw=0$ is a relation with a non-zero
 coefficient; likewise if $w=cv$. Conversely, let $av+bw=0$ with $(a,b)\ne
-(0,0)$. If $a\ne0$, then $v=-\frac baw$, a multiple of $w$; if $a=0$, then $b\ne0$ and $bw=0$, so
-$w=0=0\cdot v$, a multiple of $v$.
+(0,0)$. If $a\ne0$, then $v=-\frac baw$, a multiple of $w$; if $a=0$,
+then $b\ne0$ and $bw=0$, so $w=0=0\cdot v$, a multiple of $v$.
 
 \begin{axexercise}{2A.5}{}
 Find $t$ such that $(3,1,4),(2,-3,5),(5,9,t)$ is dependent in $\R^3$.
@@ -509,10 +510,10 @@ Prove Axler's symmetric formula for $\dim(V_1+V_2+V_3)$.
 \end{axexercise}
 \solutionhead
 Write $d_i=\dim V_i$. Applying 2.43 twice,
-\[
-  \dim(V_1+V_2+V_3)=\dim(V_1+V_2)+d_3-\dim\bigl((V_1+V_2)\cap V_3\bigr)
-  =d_1+d_2+d_3-\dim(V_1\cap V_2)-\dim\bigl((V_1+V_2)\cap V_3\bigr).
-\]
+\begin{align*}
+  \dim(V_1+V_2+V_3)&=\dim(V_1+V_2)+d_3-\dim\bigl((V_1+V_2)\cap V_3\bigr)\\
+  &=d_1+d_2+d_3-\dim(V_1\cap V_2)-\dim\bigl((V_1+V_2)\cap V_3\bigr).
+\end{align*}
 The same computation with the groupings $(V_1+V_3)+V_2$ and
 $(V_2+V_3)+V_1$ gives two more expressions for the same number. Adding the
 three and dividing by $3$ gives Axler's formula.

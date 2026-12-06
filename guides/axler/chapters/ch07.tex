@@ -509,3 +509,175 @@ $\Ker T=\spn(e_k:\lambda_k=0)$ and $\Img T=\spn(e_k:\lambda_k\ne0)=
 (\Ker T)^\perp$. If $\lambda_k\ne0$, $e_k/\lambda_k\in(\Ker T)^\perp$ is
 sent by $T$ to $e_k=P_{\Img T}e_k$. If $\lambda_k=0$, $e_k\in
 (\Img T)^\perp=\Ker T^\dagger$ (6C.20).
+
+\subsection*{Section 7C}
+
+Two facts are used throughout: a self-adjoint operator is positive iff its
+eigenvalues are $\ge0$, and iff it is $B^*B$ for some $B$
+(Theorem~\bookref{normal:thm:positive}); and for $T$ positive,
+$\inner{Tv}v=\norm{\sqrt Tv}^2$, so $\inner{Tv}v=0$ iff $Tv=0$.
+
+\begin{axexercise}{7C.1}{}
+If $T$ and $-T$ are positive, $T=0$.
+\end{axexercise}
+\solutionhead
+$\inner{Tv}v=0$ for all $v$ and $T$ is self-adjoint, so $T=0$
+(Proposition~\bookref{normal:prop:self-adjoint}).
+
+\begin{axexercise}{7C.2}{}
+The tridiagonal matrix with $2$ on the diagonal and $-1$ beside it, on
+$\F^4$, is positive and invertible.
+\end{axexercise}
+\solutionhead
+It is self-adjoint, and expanding,
+\[
+  \inner{Tx}x=\abs{x_1}^2+\abs{x_1-x_2}^2+\abs{x_2-x_3}^2+
+  \abs{x_3-x_4}^2+\abs{x_4}^2\ge0.
+\]
+If this is $0$, then $x_1=0$ and all $x_k$ are equal, so $x=0$. Hence
+$Tx=0$ forces $x=0$.
+
+\begin{axexercise}{7C.3--7C.4}{}
+The all-ones matrix is positive. For $n>1$ some self-adjoint matrix with
+positive entries is not.
+\end{axexercise}
+\solutionhead
+$\inner{Jx}x=\abs{x_1+\dots+x_n}^2$. Let $A$ be the all-ones matrix with
+$A_{12}=A_{21}=2$; for $x=e_1-e_2$, $Ax$ has first two coordinates $-1$,
+$1$ and the others $0$, so $\inner{Ax}x=-2$.
+
+\begin{axexercise}{7C.5}{}
+A self-adjoint $T$ is positive iff its matrix in every orthonormal basis
+has non-negative diagonal.
+\end{axexercise}
+\solutionhead
+The diagonal entries are the $\inner{Te_k}{e_k}$. Conversely, a unit
+vector $v$ belongs to some orthonormal basis, so $\inner{Tv}v\ge0$.
+
+\begin{axexercise}{7C.6--7C.7}{}
+A sum of positive operators is positive; if moreover one is invertible,
+so is the sum.
+\end{axexercise}
+\solutionhead
+The sum is self-adjoint with $\inner{(S+T)v}v\ge0$. If $(S+T)v=0$, then
+$\inner{Sv}v+\inner{Tv}v=0$, both terms vanish, so $Sv=0$ and $v=0$ when
+$S$ is invertible.
+
+\begin{axexercise}{7C.8}{}
+$T$ is positive iff $T^\dagger$ is.
+\end{axexercise}
+\solutionhead
+If $T$ is positive, take an orthonormal basis of eigenvectors with
+$\lambda_k\ge0$; by 7B.25, $T^\dagger$ has the same eigenvectors with
+eigenvalues $1/\lambda_k$ or $0$, so it is positive. Conversely apply this
+to $T^\dagger$, using $(T^\dagger)^\dagger=T$ (6C.23).
+
+\begin{axexercise}{7C.9--7C.12}{}
+$S^*TS$ is positive; $Tv=w$, $Tw=v$ force $v=w$; restrictions to
+invariant subspaces and powers of a positive $T$ are positive.
+\end{axexercise}
+\solutionhead
+$(S^*TS)^*=S^*TS$ and $\inner{S^*TSw}w=\inner{TSw}{Sw}\ge0$. If $Tv=w$ and
+$Tw=v$, then $T(v-w)=-(v-w)$, and $-1$ is not an eigenvalue of a positive
+operator. $T|_U$ is self-adjoint (7B.19) with $\inner{Tu}u\ge0$. $T^k$ has
+the eigenvectors of $T$ with eigenvalues $\lambda_k^k\ge0$.
+
+\begin{axexercise}{7C.13--7C.14}{}
+For $T$ self-adjoint, $T-\alpha\id$ (resp.\ $\alpha\id-T$) is positive iff
+$\alpha$ is at most (resp.\ at least) every eigenvalue. For $T$ positive,
+$\sum_{j,k}\inner{Tv_k}{v_j}\ge0$.
+\end{axexercise}
+\solutionhead
+$T-\alpha\id$ is self-adjoint with eigenvalues $\lambda_k-\alpha$; similarly
+$\alpha\id-T$. The sum in 7C.14 is $\inner{Tv}v$ with $v=\sum_kv_k$.
+
+\begin{axexercise}{7C.15}{}
+For $T$ self-adjoint there are positive $A$, $B$ with $T=A-B$,
+$\sqrt{T^*T}=A+B$ and $AB=BA=0$.
+\end{axexercise}
+\solutionhead
+Take $Te_k=\lambda_ke_k$ in an orthonormal basis; let $Ae_k=\lambda_ke_k$
+if $\lambda_k>0$ and $0$ otherwise, $Be_k=-\lambda_ke_k$ if $\lambda_k<0$
+and $0$ otherwise. Both are positive, $T=A-B$, $AB=BA=0$, and $A+B$ is the
+positive operator with eigenvalues $\abs{\lambda_k}$, whose square is
+$T^2=T^*T$; by uniqueness of positive square roots it is $\sqrt{T^*T}$.
+
+\begin{axexercise}{7C.16--7C.17}{}
+For $T$ positive, $\Ker\sqrt T=\Ker T$, $\Img\sqrt T=\Img T$, and
+$\sqrt T=p(T)$ for a real polynomial $p$.
+\end{axexercise}
+\solutionhead
+$\sqrt Tv=0$ implies $Tv=0$, and $Tv=0$ implies
+$\norm{\sqrt Tv}^2=\inner{Tv}v=0$. Then $\Img T\subseteq\Img\sqrt T$ with
+equal dimensions. For $p$, interpolate $p(\mu_j)=\sqrt{\mu_j}$ at the
+distinct eigenvalues.
+
+\begin{axexercise}{7C.18}{}
+For $S$, $T$ positive, $ST$ is positive iff $ST=TS$.
+\end{axexercise}
+\solutionhead
+If $ST$ is positive it is self-adjoint: $ST=(ST)^*=TS$. Conversely, if
+they commute, $ST$ is self-adjoint (7A.9), and $\sqrt S=p(S)$ commutes
+with $T$, so $\inner{STv}v=\inner{\sqrt STv}{\sqrt Sv}=
+\inner{T\sqrt Sv}{\sqrt Sv}\ge0$.
+
+\begin{axexercise}{7C.19}{}
+$\id$ on $\F^2$ has infinitely many self-adjoint square roots.
+\end{axexercise}
+\solutionhead
+The reflections $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&
+-\cos\theta\end{psmallmatrix}$, $0\le\theta<2\pi$, are symmetric, distinct,
+and square to $I$.
+
+\begin{axexercise}{7C.20--7C.21}{}
+$T$ is positive iff $\inner{Te_k}{e_j}=\inner{v_k}{v_j}$ for some vectors
+$v_k$. An operator whose matrix in an orthonormal basis is the Hilbert
+matrix $\bigl(\frac1{j+k-1}\bigr)$ is positive and invertible.
+\end{axexercise}
+\solutionhead
+If $T$ is positive, take $v_k=\sqrt Te_k$. Conversely let $Be_k=v_k$;
+then $\inner{B^*Be_k}{e_j}=\inner{v_k}{v_j}=\inner{Te_k}{e_j}$, so
+$T=B^*B$.
+
+For the Hilbert matrix $H$, which is real symmetric, and
+$v=\sum_kc_ke_k$,
+\[
+  \inner{Tv}v=\sum_{j,k}\frac{c_k\conj{c_j}}{j+k-1}
+  =\int_0^1\Bigl|\sum_kc_kx^{k-1}\Bigr|^2\dd x\ge0,
+\]
+since $\int_0^1x^{k-1}x^{j-1}\dd x=\frac1{j+k-1}$. It vanishes only if the
+polynomial $\sum_kc_kx^{k-1}$ is $0$, that is, $v=0$.
+
+\begin{axexercise}{7C.22}{}
+If $T$ is positive and the unit vector $u$ maximises $\norm{Tv}$ on the
+unit sphere, $u$ is an eigenvector for the largest eigenvalue.
+\end{axexercise}
+\solutionhead
+Let $Te_k=\lambda_ke_k$, $\lambda_1\ge\dots\ge\lambda_n\ge0$, and
+$v=\sum a_kv_k$ a unit vector: $\norm{Tv}^2=\sum\lambda_k^2\abs{a_k}^2\le
+\lambda_1^2$, with equality at $e_1$. So $\norm{Tu}^2=\lambda_1^2$, that
+is, $\sum_k(\lambda_1^2-\lambda_k^2)\abs{a_k}^2=0$: $a_k=0$ whenever
+$\lambda_k<\lambda_1$, and $u\in\Eig(\lambda_1,T)$.
+
+\begin{axexercise}{7C.23}{}
+$\inner uv_T=\inner{Tu}v$ is an inner product iff $T$ is positive and
+invertible; every inner product has this form.
+\end{axexercise}
+\solutionhead
+(a) Linearity in $u$ is automatic. Conjugate symmetry,
+$\inner{Tv}u=\inner v{Tu}$ for all $u,v$, says $T$ is self-adjoint;
+then $\inner{Tv}v\ge0$ says $T$ is positive, and
+$\inner{Tv}v=0\Rightarrow v=0$ says $\Ker T=0$.
+
+(b) Let $\inner\cdot\cdot_1$ be an inner product. For fixed $u$,
+$v\mapsto\inner vu_1$ is linear; by Riesz it is $\inner v{Tu}$ for a
+unique $Tu$, and uniqueness makes $T$ linear. Conjugating,
+$\inner uv_1=\inner{Tu}v$, and (a) applies.
+
+\begin{axexercise}{7C.24--7C.25}{}
+For $S$, $T$ positive, $\Ker(S+T)=\Ker S\cap\Ker T$. With $T=D^2$ of
+7A.31, $-T$ is positive.
+\end{axexercise}
+\solutionhead
+If $(S+T)v=0$, then $\inner{Sv}v+\inner{Tv}v=0$, both vanish, and
+$Sv=Tv=0$. For 7C.25, $D^*=-D$, so $-T=-D^2=D^*D$.

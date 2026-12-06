@@ -681,3 +681,193 @@ For $S$, $T$ positive, $\Ker(S+T)=\Ker S\cap\Ker T$. With $T=D^2$ of
 \solutionhead
 If $(S+T)v=0$, then $\inner{Sv}v+\inner{Tv}v=0$, both vanish, and
 $Sv=Tv=0$. For 7C.25, $D^*=-D$, so $-T=-D^2=D^*D$.
+
+\subsection*{Section 7D}
+
+\begin{axexercise}{7D.1}{}
+For $\dim V\ge2$, $S$ is an isometry iff it maps every orthonormal pair
+to an orthonormal pair.
+\end{axexercise}
+\solutionhead
+Isometries preserve inner products
+(Proposition~\bookref{normal:prop:isometry}). Conversely a unit vector
+$v$ belongs to an orthonormal pair (as $\dim V\ge2$), so $\norm{Sv}=1$;
+by homogeneity $\norm{Sv}=\norm v$ for all $v$.
+
+\begin{axexercise}{7D.2}{}
+$T$ is a multiple of an isometry iff it preserves orthogonality.
+\end{axexercise}
+\solutionhead
+$\inner{cSu}{cSv}=\abs c^2\inner uv$ gives one direction. Conversely:
+
+\emph{Step 1.} For orthonormal $e$, $f$: $e+f\perp e-f$, so
+$0=\inner{T(e+f)}{T(e-f)}=\norm{Te}^2-\norm{Tf}^2$, using $Te\perp Tf$.
+
+\emph{Step 2.} So all vectors of an orthonormal basis $e_1,\dots,e_n$ have
+images of one norm $c$, and the $Te_k$ are pairwise orthogonal. If $c=0$,
+$T=0$. Otherwise $T/c$ maps an orthonormal basis to an orthonormal list,
+so it is an isometry.
+
+\begin{axexercise}{7D.3}{}
+Products and inverses of unitary operators are unitary.
+\end{axexercise}
+\solutionhead
+$(S_1S_2)^*S_1S_2=S_2^*S_1^*S_1S_2=\id$; and $S^{-1}=S^*$ satisfies
+$(S^*)^*S^*=SS^*=\id$.
+
+\begin{axexercise}{7D.4}{}
+Over $\C$, for $A$, $B$ self-adjoint, $A+iB$ is unitary iff $AB=BA$ and
+$A^2+B^2=\id$.
+\end{axexercise}
+\solutionhead
+$(A+iB)^*=A-iB$, and with $C=AB-BA$,
+\[
+  (A-iB)(A+iB)=A^2+B^2+iC,\qquad(A+iB)(A-iB)=A^2+B^2-iC.
+\]
+Both equal $\id$ iff $A^2+B^2=\id$ and $C=0$.
+
+\begin{axexercise}{7D.5}{}
+Equivalent: $S$ is self-adjoint and unitary; $S=2P-\id$ for an orthogonal
+projection $P$; $S$ is $\id$ on some $U$ and $-\id$ on $U^\perp$.
+\end{axexercise}
+\solutionhead
+(c)$\Rightarrow$(b): $2P_U-\id$ does this. (b)$\Rightarrow$(a): $P$ is
+self-adjoint, so is $S$, and $S^*S=S^2=4P^2-4P+\id=\id$. (a)$\Rightarrow$(c):
+the eigenvalues are real of modulus $1$, so $\pm1$; by the spectral
+theorem $V=\Eig(1,S)\oplus\Eig(-1,S)$ with orthogonal summands; take
+$U=\Eig(1,S)$.
+
+\begin{axexercise}{7D.6--7D.7}{}
+Normal $T_1$, $T_2$ on $\F^3$ with eigenvalues $2,5,7$ are unitarily
+similar; not so on $\F^4$.
+\end{axexercise}
+\solutionhead
+Eigenvectors of a normal operator for distinct eigenvalues are
+orthogonal, so there are orthonormal bases with $T_1e_k=\lambda_ke_k$ and
+$T_2f_k=\lambda_kf_k$, $(\lambda_k)=(2,5,7)$. Let $Se_k=f_k$, unitary;
+then $S^*T_2Se_k=\lambda_kS^*f_k=\lambda_ke_k$. On $\F^4$,
+$T_1=\diag(2,2,5,7)$ and $T_2=\diag(2,5,5,7)$ are not even similar
+(5D.10).
+
+\begin{axexercise}{7D.8}{}
+Prove or refute: if $\norm{Se_k}=1$ for an orthonormal basis, $S$ is
+unitary.
+\end{axexercise}
+\solutionhead
+False: $Se_1=Se_2=e_1$ on $\F^2$ is not injective.
+
+\begin{axexercise}{7D.9}{}
+Over $\C$, if all eigenvalues have modulus $1$ and $\norm{Tv}\le\norm v$,
+then $T$ is unitary.
+\end{axexercise}
+\solutionhead
+Schur gives an upper-triangular matrix $A$ in an orthonormal basis, with
+$\abs{A_{kk}}=1$. Then $1\ge\norm{Te_k}^2=\sum_{j\le k}\abs{A_{jk}}^2=
+1+\sum_{j<k}\abs{A_{jk}}^2$, so $A$ is diagonal with entries of modulus
+$1$, and $T$ is unitary.
+
+\begin{axexercise}{7D.10}{}
+Over $\C$, for $T$ self-adjoint with $\norm{Tv}\le\norm v$: $\id-T^2$ is
+positive and $T+i\sqrt{\id-T^2}$ is unitary.
+\end{axexercise}
+\solutionhead
+$\id-T^2$ is self-adjoint and $\inner{(\id-T^2)v}v=\norm v^2-\norm{Tv}^2
+\ge0$. $R=\sqrt{\id-T^2}$ is a polynomial in $T$ (7C.17), so it is
+self-adjoint and commutes with $T$, and $T^2+R^2=\id$; 7D.4 applies.
+
+\begin{axexercise}{7D.11}{}
+$S$ is unitary iff it maps the closed unit ball $B$ onto $B$.
+\end{axexercise}
+\solutionhead
+A unitary $S$ maps $B$ into $B$, and so does $S^{-1}=S^*$; hence
+$S(B)=B$. Conversely, $S(B)\subseteq B$ gives $\norm{Sv}\le\norm v$.
+$S(B)=B$ makes $S$ surjective (scale), hence invertible, and
+$S^{-1}(B)=B$ gives $\norm{S^{-1}w}\le\norm w$, that is,
+$\norm v\le\norm{Sv}$.
+
+\begin{axexercise}{7D.12}{}
+Prove or refute: if $S$ is invertible and $\norm{S^{-1}v}=\norm{Sv}$ for
+all $v$, then $S$ is unitary.
+\end{axexercise}
+\solutionhead
+False: $S(x,y)=(2y,x/2)$ on $\F^2$ satisfies $S^2=\id$, so $S^{-1}=S$,
+but $\norm{Se_2}=2$.
+
+\begin{axexercise}{7D.13, 7D.17}{}
+For a square matrix, the columns are orthonormal iff the rows are; and
+Axler's 7.57.
+\end{axexercise}
+\solutionhead
+The entries of $Q^*Q$ are the inner products of the columns, those of
+$QQ^*$ the inner products of the rows. For a square matrix $Q^*Q=I$ iff
+$QQ^*=I$ (a one-sided inverse is an inverse). And $\norm{Qv}=\norm v$ for
+all $v$ iff $Q^*Q=I$ (Proposition~\bookref{normal:prop:isometry}). These
+are the equivalences of 7.57.
+
+\begin{axexercise}{7D.14}{}
+For $\dim V\ge2$ and $\norm v=1$, some unitary $S$ has $\inner{Sv}v=b$ iff
+$\abs b\le1$.
+\end{axexercise}
+\solutionhead
+$\abs{\inner{Sv}v}\le\norm{Sv}\norm v=1$. Conversely take a unit
+$w\perp v$ and the unit vector $u=bv+\sqrt{1-\abs b^2}\,w$. Extend $v$ and
+$u$ to orthonormal bases and let $S$ map the first to the second, with
+$Sv=u$; then $\inner{Sv}v=b$.
+
+\begin{axexercise}{7D.15--7D.16}{}
+If $T$ is unitary and $T-\id$ invertible, $(T+\id)(T-\id)^{-1}$ is skew.
+Over $\C$, if $T$ is self-adjoint, $(T+i\id)(T-i\id)^{-1}$ is unitary
+without eigenvalue $1$.
+\end{axexercise}
+\solutionhead
+Let $A=(T+\id)(T-\id)^{-1}$; its two factors commute. Using $T^*=T^{-1}$,
+\[
+  A^*=(T^{-1}-\id)^{-1}(T^{-1}+\id)=(\id-T)^{-1}T\,T^{-1}(\id+T)
+  =-(T-\id)^{-1}(T+\id)=-A.
+\]
+Then $(iA)^*=-iA^*=iA$. For 7D.16, take an orthonormal basis with
+$Te_k=\lambda_ke_k$, $\lambda_k$ real: the operator is diagonal with
+entries $(\lambda_k+i)/(\lambda_k-i)$, of modulus $1$ and never $1$.
+
+\begin{axexercise}{7D.18}{}
+A real symmetric matrix is $Q\Lambda Q^*$ with $Q$ real unitary and
+$\Lambda$ diagonal.
+\end{axexercise}
+\solutionhead
+By the real spectral theorem $\R^n$ has an orthonormal basis of
+eigenvectors of $A$; let $Q$ have them as columns. Then $Q^*Q=I$ and
+$Q^*AQ=Q^{-1}AQ$ is diagonal.
+
+\begin{axexercise}{7D.19}{}
+The discrete Fourier transform $\mathcal F$ is unitary,
+$\mathcal F^{-1}z=\mathcal F(z_n,z_{n-1},\dots,z_1)$ with $z_n=z_0$, and
+$\mathcal F^4=\id$.
+\end{axexercise}
+\solutionhead
+Let $\omega=e^{2\pi i/n}$, so $\mathcal F_{jm}=\omega^{-jm}/\sqrt n$, and
+recall $\sum_{j=0}^{n-1}\zeta^j=0$ for $\zeta^n=1$, $\zeta\ne1$.
+
+(a) The inner product of columns $m$ and $m'$ is
+$\frac1n\sum_j\omega^{j(m'-m)}=\delta_{mm'}$.
+
+(b) Let $(Rz)_m=z_{-m}$, indices mod $n$; this is the vector in the
+statement. $(\mathcal FRz)_j=\frac1{\sqrt n}\sum_mz_{-m}\omega^{-jm}=
+\frac1{\sqrt n}\sum_mz_m\omega^{jm}=(\mathcal F^*z)_j$, and
+$\mathcal F^*=\mathcal F^{-1}$.
+
+(c) The same computation gives $(R\mathcal Fz)_j=(\mathcal Fz)_{-j}=
+(\mathcal F^*z)_j$. So $R\mathcal F=\mathcal F^{-1}$, $R=\mathcal F^{-2}$,
+and $\mathcal F^4=R^{-2}=\id$ as $R^2=\id$.
+
+\begin{axexercise}{7D.20}{}
+A square $A$ with independent columns is $A=RQ$ with $R$ lower
+triangular with positive diagonal and $Q$ unitary, uniquely.
+\end{axexercise}
+\solutionhead
+$A$ is invertible, so $A^*$ has independent columns:
+$A^*=Q_1R_1$ (Theorem~\bookref{inner:thm:qr}), and $A=R_1^*Q_1^*$. For
+uniqueness, $A=RQ$ gives the QR decomposition $A^*=Q^*R^*$. In a QR
+decomposition of an invertible matrix, the columns $q_k$ of the unitary
+factor are orthonormal with $\spn(q_1,\dots,q_k)=\spn(a_1,\dots,a_k)$ and
+$\inner{a_k}{q_k}=R_{kk}>0$; by 6B.10 they are the Gram--Schmidt vectors,
+and $R=Q^*A$ follows.

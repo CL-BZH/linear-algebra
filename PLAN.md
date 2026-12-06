@@ -56,7 +56,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 10 | normal | 10-normal-operators | drafted |
 | 11 | svd | 11-svd | drafted |
 | 12 | forms | 12-bilinear-forms | drafted |
-| 13 | tensor | 13-tensor-products | planned |
+| 13 | tensor | 13-tensor-products | drafted |
 | 14 | tensor-algebra | 14-tensor-algebra | planned |
 | 15 | exterior | 15-exterior-algebra | planned |
 | 16 | computation | 16-tensor-computation | planned |

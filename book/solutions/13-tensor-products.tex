@@ -1,4 +1,79 @@
-% Solutions to the exercises of Chapter 13
+% Solutions to the exercises of Chapter 13: Tensor Products
 \solchapter{ch:tensor}{Tensor Products}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{tensor:exr:not-pure}
+Suppose $(a_1e_1+a_2e_2)\otimes(b_1e_1+b_2e_2)=e_1\otimes e_1+e_2\otimes
+e_2$. Expanding the left side by bilinearity and comparing coefficients
+in the basis $e_i\otimes e_j$ (Theorem~\ref*{book-tensor:thm:basis}):
+$a_1b_1=1$, $a_2b_2=1$, $a_1b_2=0$, $a_2b_1=0$. The first gives
+$a_1\ne0$, so the third gives $b_2=0$, contradicting the second.
+
+% ---------------------------------------------------------------------
+\solution{tensor:exr:zero}
+\emph{Zero.} $0\otimes w=(0\cdot0)\otimes w=0\,(0\otimes w)=0$, and
+likewise $v\otimes0=0$. If $v,w\ne0$, extend $v$ to a basis
+$v=v_1,v_2,\dots$ of $V$ and $w$ to a basis $w=w_1,\dots$ of $W$; then
+$v\otimes w=v_1\otimes w_1$ is a basis vector of $V\otimes W$, so it is not
+$0$.
+
+\emph{Uniqueness.} Let $v\otimes w=v'\otimes w'\ne0$; then $v,w,v',w'$
+are all non-zero. If $v'$ were not a multiple of $v$, extend $v_1=v$,
+$v_2=v'$ to a basis of $V$ and choose a basis $(w_j)$ of $W$. Expanding
+$w$ and $w'$, $v\otimes w$ only involves the basis vectors $v_1\otimes
+w_j$ (and some of them with non-zero coefficient, as $w\ne0$), while
+$v'\otimes w'$ only involves the $v_2\otimes w_j$: they cannot be equal.
+So $v'=cv$ with $c\ne0$. Then $v\otimes w=v\otimes(cw')$, so
+$v\otimes(w-cw')=0$ with $v\ne0$, hence $w=cw'$, that is $w'=c^{-1}w$.
+
+% ---------------------------------------------------------------------
+\solution{tensor:exr:eigen}
+By Schur's theorem (Theorem~\ref*{book-inner:thm:schur}), $A=PT_1P^{-1}$ and
+$B=RT_2R^{-1}$ with $T_1$, $T_2$ upper triangular, having the eigenvalues
+on the diagonal. By Proposition~\ref*{book-tensor:prop:kronecker},
+$A\otimes B=(P\otimes R)(T_1\otimes T_2)(P\otimes R)^{-1}$. The entry of
+$T_1\otimes T_2$ in row $(i,j)$ and column $(k,l)$ is
+$(T_1)_{ik}(T_2)_{jl}$, which vanishes unless $i\le k$ and $j\le l$; such
+pairs satisfy $(i,j)\le(k,l)$ in the lexicographic order, so
+$T_1\otimes T_2$ is upper triangular, with diagonal entries
+$\lambda_i\mu_j$. Similar matrices have the same characteristic
+polynomial, so the eigenvalues of $A\otimes B$ are the $\lambda_i\mu_j$,
+and
+\[
+  \det(A\otimes B)=\prod_{i,j}\lambda_i\mu_j=\prod_i\lambda_i^n\prod_j
+  \mu_j^m=(\det A)^n(\det B)^m.
+\]
+
+% ---------------------------------------------------------------------
+\solution{tensor:exr:sylvester}
+By Proposition~\ref*{book-tensor:prop:vec} (with $B=I$ for $AX$ and $A=I$
+for $XA$), the equation is
+$(I\otimes A+A\tp\otimes I)\operatorname{vec}X=\operatorname{vec}C$. For
+$A=\diag(1,2)$, $I\otimes A=\diag(1,2,1,2)$ and $A\tp\otimes I=\diag(1,1,
+2,2)$, so the system matrix is $\diag(2,3,3,4)$, and
+$\operatorname{vec}C=(2,3,3,8)$. Hence $\operatorname{vec}X=(1,1,1,2)$,
+that is $X=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$. Check:
+$AX=\begin{psmallmatrix}1&1\\2&4\end{psmallmatrix}$,
+$XA=\begin{psmallmatrix}1&2\\1&4\end{psmallmatrix}$, and their sum is $C$.
+
+% ---------------------------------------------------------------------
+\solution{tensor:exr:dims}
+All four dimensions are $mn$: $\dim\Lin(V,W)=mn$
+(Theorem~\ref*{book-linear-maps:thm:L-matrices}), $\dim(\dual V\otimes W)=
+mn$ (Theorem~\ref*{book-tensor:thm:basis}), a bilinear form on $V\times W$
+is given by its $mn$ values $\beta(v_i,w_j)$, and $\dim\dual{(V\otimes W)}
+=\dim(V\otimes W)=mn$. If $\theta=\sum c_{kl}\theta_{kl}$, then the form
+$\beta(v,w)=\theta(v\otimes w)$ has $\beta(v_i,w_j)=\theta(v_i\otimes
+w_j)=c_{ij}$: its matrix is $(c_{ij})$.
+
+% ---------------------------------------------------------------------
+\solution{tensor:exr:trace}
+Take $S(w)=\psi(w)v$ and $T(x)=\varphi(x)w_0$ with $\psi\in\dual W$,
+$v\in V$, $\varphi\in\dual V$, $w_0\in W$. Then
+$ST(x)=\varphi(x)\psi(w_0)v$, so $ST=\psi(w_0)\Phi(\varphi\otimes v)$ and
+$\tr ST=\psi(w_0)\varphi(v)$ by Proposition~\ref*{book-tensor:prop:trace}.
+And $TS(y)=\psi(y)\varphi(v)w_0$, so $TS=\varphi(v)\Phi(\psi\otimes w_0)$
+and $\tr TS=\varphi(v)\psi(w_0)$. These agree. Both $\tr ST$ and $\tr TS$
+are bilinear in $(S,T)$, and rank-one maps span $\Lin(W,V)$ and
+$\Lin(V,W)$ (they are the images of pure tensors under the isomorphism
+$\Phi$), so the identity holds for all $S$, $T$.

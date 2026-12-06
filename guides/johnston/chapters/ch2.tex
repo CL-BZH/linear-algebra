@@ -935,3 +935,44 @@ Axler). For 2.C.10: if the $x_i$ are not all equal, the two columns of $A$
 are independent, so $A^*A$ is invertible and $A^\dagger=(A^*A)^{-1}A^*$
 (2.C.9); the best fit $A^\dagger b$ is the unique solution of
 $A^*Ax=A^*b$ (Theorem~\bookref{inner:thm:least-squares}).
+
+\subsection*{Section 2.D}
+
+\solvedbyjohnston{475}{2.D.2(a), 2.D.3, 2.D.5, 2.D.7}
+
+\begin{joexercise}{2.D.1}{}
+$\lim_kA^k$ for $A=\frac1{10}\begin{psmallmatrix}9&2\\1&8\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+$\chi_A=(\lambda-1)(\lambda-\frac7{10})$. The eigenvector for $1$ is
+$v=(2,1)$; the columns of $A$ sum to $1$, so $w=(1,1)$ satisfies
+$w\tp A=w\tp$. Diagonalising, $A^k=\frac{vw\tp}{w\tp v}+(\frac7{10})^kE$
+for a fixed matrix $E$, so $A^k\to\frac13\begin{psmallmatrix}2&2\\1&1
+\end{psmallmatrix}$.
+
+\begin{joexercise}{2.D.2}{part (b)}
+Is $A\mapsto A^\dagger$ continuous?
+\end{joexercise}
+\solutionhead
+No: $A_k=\diag(1,\frac1k)\to\diag(1,0)$, but
+$A_k^\dagger=\diag(1,k)$ diverges, while $\diag(1,0)^\dagger=\diag(1,0)$.
+
+\begin{joexercise}{2.D.4}{}
+$\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$.
+\end{joexercise}
+\solutionhead
+For invertible $X$, $\operatorname{adj}X=\det X\,X^{-1}$
+(Theorem~\bookref{determinants:thm:adjugate}), which gives the identity
+for $A$, $B$ invertible. In general, replace $A$, $B$ by $A+tI$, $B+tI$:
+the entries of the difference of the two sides are polynomials in $t$,
+zero for all but finitely many $t$ (where both are invertible), hence
+zero, in particular at $t=0$.
+
+\begin{joexercise}{2.D.6}{}
+If $A$, $B$ are positive semidefinite, the eigenvalues of $AB$ are real
+and non-negative.
+\end{joexercise}
+\solutionhead
+$AB=\sqrt A\,(\sqrt AB)$ and $(\sqrt AB)\sqrt A=\sqrt AB\sqrt A$ have the
+same eigenvalues (the guide to Axler, 5A.23), and $\sqrt AB\sqrt A$ is
+positive semidefinite: $v^*\sqrt AB\sqrt Av=(\sqrt Av)^*B(\sqrt Av)\ge0$.

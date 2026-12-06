@@ -1,4 +1,139 @@
-% Solutions to the exercises of Chapter 04
+% Solutions to the exercises of Chapter 4: Quotients and Duality
 \solchapter{ch:duality}{Quotients and Duality}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{duality:exr:dual-basis}
+Let $v_1=(1,1)$, $v_2=(1,-1)$. A form on $\R^2$ is
+$\varphi(x)=a x_1+bx_2$. For $\varphi_1$ we need $a+b=1$ and $a-b=0$, so
+$a=b=\frac12$; for $\varphi_2$, $a+b=0$ and $a-b=1$, so $a=\frac12$,
+$b=-\frac12$:
+\[
+  \varphi_1(x)=\frac{x_1+x_2}2,\qquad\varphi_2(x)=\frac{x_1-x_2}2.
+\]
+The coordinates of $(3,1)$ are $\varphi_1(3,1)=\frac{3+1}2=2$ and
+$\varphi_2(3,1)=\frac{3-1}2=1$, as in
+Example~\ref*{book-dimension:ex:bases}(ii).
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:lagrange}
+Let
+\[
+  p_0(t)=\frac{(t-1)(t-2)}2,\qquad p_1(t)=t(2-t),\qquad
+  p_2(t)=\frac{t(t-1)}2.
+\]
+Each $p_k$ vanishes at the two points of $\{0,1,2\}$ other than $k$, and
+$p_0(0)=\frac{(-1)(-2)}2=1$, $p_1(1)=1\cdot1=1$, $p_2(2)=\frac{2\cdot1}2=1$.
+So $\varphi_j(p_k)=\delta_{jk}$.
+
+\emph{The $p_k$ form a basis.} If $\sum_ka_kp_k=0$, applying $\varphi_j$
+gives $a_j=0$; three independent vectors in the $3$-dimensional
+$\Poly_2(\R)$ form a basis.
+
+\emph{The $\varphi_j$ form its dual basis.} They are linear forms with
+$\varphi_j(p_k)=\delta_{jk}$, which is the definition of the dual basis of
+$p_0,p_1,p_2$ (Theorem~\ref*{book-duality:thm:dual-basis}); in particular
+they form a basis of $\dual{\Poly_2(\R)}$.
+
+\emph{Coordinates of $t^2$.} The coordinates are the values
+$\varphi_k(t^2)=k^2$, so $t^2=0\cdot p_0+1\cdot p_1+4\cdot p_2$. Check:
+$p_1+4p_2=(2t-t^2)+(2t^2-2t)=t^2$.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:annihilator}
+A form $x\mapsto a_1x_1+a_2x_2+a_3x_3$ (the row $(a_1,a_2,a_3)$) lies in
+$\ann U$ iff it vanishes on $(1,2,3)$, that is $a_1+2a_2+3a_3=0$. The
+solutions are $a_1=-2a_2-3a_3$ with $a_2,a_3$ free, so $\ann U$ has basis
+$(-2,1,0)$, $(-3,0,1)$. Its dimension is $2=3-1=\dim\R^3-\dim U$, as
+Theorem~\ref*{book-duality:thm:annihilator-dim} predicts.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:sum-intersection}
+\emph{First identity.} If $\varphi$ vanishes on $U+W$, it vanishes on the
+subsets $U$ and $W$. Conversely, if it vanishes on $U$ and $W$, then
+$\varphi(u+w)=\varphi(u)+\varphi(w)=0$.
+
+\emph{Second identity.} If $\varphi\in\ann U$ and $\psi\in\ann W$, then
+$\varphi+\psi$ vanishes on $U\cap W$; so
+$\ann U+\ann W\subseteq\ann{(U\cap W)}$. Let $n=\dim V$. By
+Theorems~\ref*{book-dimension:thm:sum}
+and~\ref*{book-duality:thm:annihilator-dim} and the first identity,
+\begin{align*}
+  \dim(\ann U+\ann W)&=\dim\ann U+\dim\ann W-\dim(\ann U\cap\ann W)\\
+  &=(n-\dim U)+(n-\dim W)-\bigl(n-\dim(U+W)\bigr)\\
+  &=n-\bigl(\dim U+\dim W-\dim(U+W)\bigr)=n-\dim(U\cap W),
+\end{align*}
+which is $\dim\ann{(U\cap W)}$. A subspace of the same finite dimension is
+the whole space, so the inclusion is an equality.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:quotient}
+Let $\varphi(x)=x_1+x_2+x_3$. It is a linear map $\R^3\to\R$, surjective
+since $\varphi(c,0,0)=c$, with kernel $U$. By the first isomorphism
+theorem, $x+U\mapsto x_1+x_2+x_3$ is an isomorphism $\R^3/U\to\R$.
+Geometrically, the elements of $\R^3/U$ are the planes
+$\{x_1+x_2+x_3=c\}$ parallel to $U$, one for each $c\in\R$, and the
+isomorphism sends each plane to its value $c$.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:codim}
+(a) $U$ is the kernel of the evaluation $p\mapsto p(0)$, a non-zero
+linear form (it sends $1$ to $1$); apply (b).
+
+(b) Let $\varphi\ne0$. Its image is a non-zero subspace of $\F$, hence
+$\F$ (a non-zero $c$ spans $\F$). The first isomorphism theorem gives
+$V/\Ker\varphi\cong\F$, of dimension $1$.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:proportional}
+If $\varphi=0$, then $\Ker\varphi=V\subseteq\Ker\psi$, so $\psi=0=0\cdot
+\varphi$. Otherwise pick $v$ with $\varphi(v)\ne0$ and put
+$v_0=v/\varphi(v)$, so $\varphi(v_0)=1$. For every $v\in V$,
+\[
+  \varphi\bigl(v-\varphi(v)v_0\bigr)=\varphi(v)-\varphi(v)\cdot1=0,
+\]
+so $v-\varphi(v)v_0\in\Ker\varphi\subseteq\Ker\psi$, that is
+$\psi(v)=\varphi(v)\psi(v_0)$. Hence $\psi=c\varphi$ with $c=\psi(v_0)$.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:third}
+\emph{$W/U$ is a subspace of $V/U$.} Its elements $w+U$ ($w\in W$) are
+translates of $U$, so elements of $V/U$; it contains $0+U$, and
+$(w+U)+(w'+U)=(w+w')+U$, $a(w+U)=aw+U$ stay in it.
+
+\emph{The isomorphism.} The quotient map $\pi_W\colon V\to V/W$ vanishes
+on $U\subseteq W$, so by
+Theorem~\ref*{book-duality:thm:universal} there is a linear map
+$T\colon V/U\to V/W$, $v+U\mapsto v+W$. It is surjective. Its kernel is
+the set of $v+U$ with $v\in W$. This is $W/U$: if $v\in W$, then
+$v+U\in W/U$; conversely, if $v+U=w+U$ with $w\in W$, then $v-w\in
+U\subseteq W$, so $v\in W$. The first isomorphism theorem gives
+$(V/U)/(W/U)\cong V/W$.
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:transpose-D}
+Let $\varphi_0,\dots,\varphi_3$ be the dual basis of $1,t,t^2,t^3$. For
+$p=a_0+a_1t+a_2t^2+a_3t^3$, $p'=a_1+2a_2t+3a_3t^2$, and
+$(D\tp\psi_1)(p)=\psi_1(p')=2a_2$. So $D\tp\psi_1=2\varphi_2$. In the same
+way $D\tp\psi_0=\varphi_1$ and $D\tp\psi_2=3\varphi_3$. The columns of
+$\mat{D\tp}$ are the coordinates of these forms:
+\[
+  \mat{D\tp}=\begin{pmatrix}0&0&0\\1&0&0\\0&2&0\\0&0&3\end{pmatrix},
+\]
+which is the transpose of the matrix of
+Example~\ref*{book-linear-maps:ex:matrix}(ii).
+
+% ---------------------------------------------------------------------
+\solution{duality:exr:finite-support}
+\emph{Well defined.} For $x\in V$, only finitely many $x_k$ are non-zero,
+so $\sum_ka_kx_k$ is a finite sum; it is linear in $x$, so $\Phi(a)\in\dual
+V$. $\Phi$ is linear in $a$.
+
+\emph{Injective.} $\Phi(a)(e_k)=a_k$, so $\Phi(a)=0$ forces every
+$a_k=0$.
+
+\emph{Surjective.} Given $\psi\in\dual V$, let $a_k=\psi(e_k)$. Then
+$\Phi(a)$ and $\psi$ agree on the basis $e_1,e_2,\dots$ of $V$, so they
+are equal (a linear map is determined by its values on a basis).
+
+So $\dual V\cong\F^\infty$, a space that is not spanned by countably many
+vectors when $\F=\R$ (Roman, Chapter~3), while $V$ is.

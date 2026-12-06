@@ -1,4 +1,97 @@
-% Solutions to the exercises of Chapter 10
+% Solutions to the exercises of Chapter 10: Operators on Inner Product
+% Spaces
 \solchapter{ch:normal}{Operators on Inner Product Spaces}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{normal:exr:adjoint}
+In the standard bases $T$ has matrix $A=\begin{psmallmatrix}0&1&3\\2&0&0
+\end{psmallmatrix}$; the bases are orthonormal, so $T^*$ has matrix
+$A\tp$ (Proposition~\ref*{book-normal:prop:adjoint}):
+$T^*(y_1,y_2)=(2y_2,\,y_1,\,3y_1)$. Check on the definition:
+$Tx\cdot y=(x_2+3x_3)y_1+2x_1y_2=x\cdot(2y_2,y_1,3y_1)$.
+
+The columns $(0,2)$ and $(1,0)$ of $A$ span $\R^2$, so $\Img T=\R^2$ and
+$(\Img T)^\perp=\{0\}$. And $T^*y=0$ forces $y_1=y_2=0$, so
+$\Ker T^*=\{0\}$ as well.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:derivative}
+$D$ maps $V$ to itself ($\cos'=-\sin$, $\sin'=\cos$, and similarly for
+$2t$). For $f,g\in V$, integration by parts gives
+\[
+  \inner{Df}g=\int_{-\pi}^\pi f'g=\bigl[fg\bigr]_{-\pi}^{\pi}-
+  \int_{-\pi}^\pi fg'=-\inner f{Dg},
+\]
+since $f$ and $g$ are $2\pi$-periodic, so $f(\pi)g(\pi)=f(-\pi)g(-\pi)$. By
+uniqueness of the adjoint, $D^*=-D$. Then $DD^*=-D^2=D^*D$: $D$ is normal.
+It is not self-adjoint: $D=D^*=-D$ would give $D=0$, but $D\sin=\cos\ne0$.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:diagonalise}
+$A=J+I$ where $J$ is the all-ones matrix. $J(1,1,1)=3(1,1,1)$ and $Jx=0$
+when $x_1+x_2+x_3=0$. So $A$ has the eigenvalue $4$ on $\spn((1,1,1))$ and
+$1$ on the plane $x_1+x_2+x_3=0$. An orthonormal basis of the plane:
+$\frac1{\sqrt2}(1,-1,0)$ and, by Gram--Schmidt applied to $(1,0,-1)$,
+$\frac1{\sqrt6}(1,1,-2)$. So
+\[
+  Q=\begin{pmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&-1/\sqrt2&
+  1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\end{pmatrix},\qquad D=\diag(4,1,1).
+\]
+Check: $A(1,-1,0)=(2-1,1-2,1-1)=(1,-1,0)$.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:sqrt}
+The eigenvalues are $9$, with eigenvector $(1,1)$, and $1$, with
+eigenvector $(1,-1)$. The square root has eigenvalues $3$ and $1$ on the
+same vectors: $R=3P_1+1P_2$ with $P_1=\frac12\begin{psmallmatrix}1&1\\1&1
+\end{psmallmatrix}$ and $P_2=\frac12\begin{psmallmatrix}1&-1\\-1&1
+\end{psmallmatrix}$, so $R=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$.
+Check: $R^2=\begin{psmallmatrix}4+1&2+2\\2+2&1+4\end{psmallmatrix}$, and
+$R$ is positive (eigenvalues $3$, $1$). By uniqueness it is the square
+root.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:cholesky}
+Write $L=\begin{psmallmatrix}a&0\\b&c\end{psmallmatrix}$, $a,c>0$. Then
+$LL\tp=\begin{psmallmatrix}a^2&ab\\ab&b^2+c^2\end{psmallmatrix}$, so
+$a^2=4$, $a=2$; $ab=2$, $b=1$; $b^2+c^2=3$, $c=\sqrt2$:
+$L=\begin{psmallmatrix}2&0\\1&\sqrt2\end{psmallmatrix}$.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:polar}
+$T^*T=T\tp T=\begin{psmallmatrix}0&1\\-2&0\end{psmallmatrix}
+\begin{psmallmatrix}0&-2\\1&0\end{psmallmatrix}=\begin{psmallmatrix}1&0\\
+0&4\end{psmallmatrix}$, so $\sqrt{T^*T}=\diag(1,2)$, which is invertible,
+and $S=T\diag(1,\frac12)=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$,
+the rotation by $\pi/2$. Check: $S\diag(1,2)=\begin{psmallmatrix}0&-2\\1&0
+\end{psmallmatrix}=T$, and $S\tp S=I$.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:orthogonal}
+The columns of $Q$ are orthonormal. The first is a unit vector,
+$(\cos\theta,\sin\theta)$ for some $\theta$. The second is a unit vector
+orthogonal to it; the vectors orthogonal to $(\cos\theta,\sin\theta)$ form
+the line spanned by $(-\sin\theta,\cos\theta)$, whose unit vectors are
+$\pm(-\sin\theta,\cos\theta)$. The sign $+$ gives the rotation, the sign
+$-$ gives $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&
+-\cos\theta\end{psmallmatrix}$, the reflection in the line at angle
+$\theta/2$; their determinants are $1$ and $-1$.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:nilpotent}
+By the spectral theorem (real or complex), $T$ has an orthonormal basis
+of eigenvectors $e_k$, $Te_k=\lambda_ke_k$. Then $0=T^ke_k=\lambda_k^ke_k$,
+so every $\lambda_k=0$, and $T=0$ on a basis.
+
+% ---------------------------------------------------------------------
+\solution{normal:exr:gram}
+$G$ is Hermitian: $\conj{G_{kj}}=\conj{\inner{v_j}{v_k}}=\inner{v_k}{v_j}=
+G_{jk}$. For $x\in\K^m$,
+\[
+  x^*Gx=\sum_{j,k}\conj{x_j}\,G_{jk}\,x_k
+  =\sum_{j,k}\inner{x_kv_k}{x_jv_j}
+  =\Bigl\langle\sum_kx_kv_k,\sum_jx_jv_j\Bigr\rangle
+  =\Bigl\|\sum_kx_kv_k\Bigr\|^2\ge0.
+\]
+It is $0$ for some $x\ne0$ iff $\sum_kx_kv_k=0$ for some non-zero $x$,
+that is, iff the $v_k$ are dependent.

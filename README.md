@@ -60,7 +60,7 @@ dash means that the textbook does not treat the topic.
 | 2 | Bases and Dimension | drafted | 2A–2C | 1.1–1.2 | 1 | — |
 | 3 | Linear Maps and Matrices | drafted | 3A–3D | 1.2–1.3 | 2 | — |
 | 4 | Quotients and Duality | drafted | 3E–3F | 1.3, 1.B | 3 | — |
-| 5 | Determinants | planned | 9B–9C | — | — | 5 |
+| 5 | Determinants | drafted | 9B–9C | — | — | 5 |
 | 6 | Eigenvalues and the Minimal Polynomial | planned | 4, 5A–5B | — | 7–8 | — |
 | 7 | Triangular and Diagonal Forms | planned | 5C–5E | 2.1 | 8 | — |
 | 8 | The Jordan Form | planned | 8A–8D | 2.4 | 7 | — |

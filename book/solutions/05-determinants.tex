@@ -1,4 +1,151 @@
-% Solutions to the exercises of Chapter 05
+% Solutions to the exercises of Chapter 5: Determinants
 \solchapter{ch:determinants}{Determinants}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{determinants:exr:height}
+Let $f(t)=\norm{w-tu}^2=\norm w^2-2t\,(u_1w_1+u_2w_2)+t^2\norm u^2$, a
+quadratic with positive leading coefficient. Its minimum is at
+$t_0=(u_1w_1+u_2w_2)/\norm u^2$, and equals
+\[
+  f(t_0)=\norm w^2-\frac{(u_1w_1+u_2w_2)^2}{\norm u^2}
+  =\frac{(u_1^2+u_2^2)(w_1^2+w_2^2)-(u_1w_1+u_2w_2)^2}{\norm u^2}.
+\]
+Expanding, the numerator is $u_1^2w_2^2+u_2^2w_1^2-2u_1w_1u_2w_2=
+(u_1w_2-u_2w_1)^2$. Taking square roots, the distance is
+$\abs{u_1w_2-u_2w_1}/\norm u$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:sign}
+\emph{Inversions.} The pairs of values in the wrong order are $(3,1)$,
+$(3,2)$, $(5,1)$, $(5,4)$, $(5,2)$, $(4,2)$: six inversions, so
+$\sgn\sigma=+1$.
+
+\emph{Transpositions.} $\sigma$ sends $1\mapsto3\mapsto1$,
+$2\mapsto5\mapsto2$ and fixes $4$. So $\sigma=\tau_{13}\tau_{25}$, and
+$\sgn\sigma=(-1)^2=+1$ by Proposition~\ref*{book-determinants:prop:sign}.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:three}
+\emph{Along the second row} $(1,0,1)$: the cofactors needed are
+\[
+  C_{21}=(-1)^{3}\det\begin{pmatrix}1&3\\1&2\end{pmatrix}=-(2-3)=1,\qquad
+  C_{23}=(-1)^{5}\det\begin{pmatrix}2&1\\4&1\end{pmatrix}=-(2-4)=2,
+\]
+so $\det A=1\cdot1+0\cdot C_{22}+1\cdot2=3$.
+
+\emph{By row reduction.} Exchange rows $1$ and $2$ (sign $-$), subtract
+$2\times$row~1 from row~2 and $4\times$row~1 from row~3, then row~2 from
+row~3:
+\[
+  \begin{pmatrix}1&0&1\\2&1&3\\4&1&2\end{pmatrix}\to
+  \begin{pmatrix}1&0&1\\0&1&1\\0&1&-2\end{pmatrix}\to
+  \begin{pmatrix}1&0&1\\0&1&1\\0&0&-3\end{pmatrix}.
+\]
+The triangular matrix has determinant $-3$; with the exchange,
+$\det A=3$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:antisym}
+By Corollary~\ref*{book-determinants:cor:consequences}(ii) and
+Theorem~\ref*{book-determinants:thm:properties}(i),
+$\det A=\det A\tp=\det(-A)=(-1)^n\det A=-\det A$, since $n$ is odd. So
+$2\det A=0$, and $\det A=0$ because $2\ne0$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:char2}
+$\alpha(x,y)=x_1y_1$ is linear in $x$ for fixed $y$ and in $y$ for fixed
+$x$. It is symmetric, $\alpha(y,x)=y_1x_1=\alpha(x,y)$, and in $\F_2$
+we have $-a=a$, so $\alpha(y,x)=-\alpha(x,y)$: it is antisymmetric. But
+$\alpha(e_1,e_1)=1\ne0$, so it is not alternating.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:block}
+Let $n=k+l$. The entries $M_{ij}$ with $i>k$ and $j\le k$ are $0$. In
+Leibniz's formula, a term $\prod_jM_{\sigma(j)j}$ can be non-zero only if
+$\sigma(j)\le k$ for all $j\le k$. Then $\sigma$ maps $\{1,\dots,k\}$
+into, hence onto, itself, and therefore maps $\{k+1,\dots,n\}$ onto
+itself. Such a $\sigma$ is a pair $(\rho,\pi)\in\perm_k\times\perm_l$, with
+$\sigma(j)=\rho(j)$ for $j\le k$ and $\sigma(k+j)=k+\pi(j)$. Its
+inversions are those of $\rho$, those of $\pi$, and none between the two
+blocks (every value of the first block is smaller than every value of
+the second), so $\sgn\sigma=\sgn\rho\,\sgn\pi$. The product is
+$\prod_{j\le k}A_{\rho(j)j}\prod_{j\le l}D_{\pi(j)j}$, so
+\[
+  \det M=\Bigl(\sum_\rho\sgn\rho\prod_jA_{\rho(j)j}\Bigr)
+  \Bigl(\sum_\pi\sgn\pi\prod_jD_{\pi(j)j}\Bigr)=\det A\det D.
+\]
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:vandermonde}
+By induction on $n$; for $n=1$ the matrix is $(1)$ and the product is
+empty, equal to $1$.
+
+Let $n\ge2$. For $k=n-1,n-2,\dots,1$ in this order, subtract $x_1$ times
+column $k$ from column $k+1$. When column $k+1$ is changed, column $k$ has
+not been changed yet, so the new entry $(i,k+1)$ is
+$x_i^k-x_1x_i^{k-1}=x_i^{k-1}(x_i-x_1)$. These operations do not change
+the determinant (Corollary~\ref*{book-determinants:cor:consequences}(iv)).
+The first row becomes $(1,0,\dots,0)$, and expanding along it leaves the
+$(n-1)\times(n-1)$ matrix with entries $x_i^{k-1}(x_i-x_1)$, for
+$i=2,\dots,n$ and $k=1,\dots,n-1$. Row $i$ of it is $(x_i-x_1)$ times the
+row $(1,x_i,\dots,x_i^{n-2})$; by linearity in each row,
+\[
+  \det V(x_1,\dots,x_n)=\prod_{i=2}^n(x_i-x_1)\cdot
+  \det V(x_2,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i),
+\]
+by the induction hypothesis.
+
+\emph{Interpolation.} The matrix of $E\colon p\mapsto(p(r_0),\dots,
+p(r_m))$ in the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$ has entry
+$r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
+$V(r_0,\dots,r_m)$. Its determinant is a product of non-zero factors
+$r_j-r_i$, so it is invertible, and so is $E$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:triangle}
+The triangle with vertices $0$, $u$, $w$ is half the parallelogram built
+on $u$ and $w$: the diagonal from $u$ to $w$ cuts the parallelogram into
+this triangle and its image under the point reflection
+$x\mapsto u+w-x$, which preserves areas. For $u=(4,1)$, $w=(1,3)$ the
+area is $\frac12\abs{4\cdot3-1\cdot1}=\frac{11}2$.
+
+The second triangle is the first one translated by $(1,1)$ (subtract
+$(1,1)$ from each vertex), so its area is also $\frac{11}2$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:cramer}
+$A=\begin{psmallmatrix}2&1\\1&3\end{psmallmatrix}$, $\det A=2\cdot3-1\cdot1
+=5$. Then
+\[
+  x_1=\frac1{5}\det\begin{pmatrix}5&1\\10&3\end{pmatrix}=\frac{15-10}5=1,
+  \qquad
+  x_2=\frac15\det\begin{pmatrix}2&5\\1&10\end{pmatrix}=\frac{20-5}5=3.
+\]
+Check: $2+3=5$ and $1+9=10$. The cofactors are $C_{11}=3$, $C_{12}=-1$,
+$C_{21}=-1$, $C_{22}=2$, so
+$A^{-1}=\frac15\begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}$; check:
+$A\cdot\frac15\begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}=\frac15
+\begin{psmallmatrix}5&0\\0&5\end{psmallmatrix}=I_2$.
+
+% ---------------------------------------------------------------------
+\solution{determinants:exr:orientation}
+Write $P(\mathcal B',\mathcal B)$ for the change-of-basis matrix from
+$\mathcal B'$ to $\mathcal B$. By Theorem~\ref*{book-linear-maps:thm:composite}
+applied to $\id=\id\circ\id$,
+$P(\mathcal B'',\mathcal B)=P(\mathcal B',\mathcal B)\,
+P(\mathcal B'',\mathcal B')$, and $P(\mathcal B,\mathcal B)=I$.
+
+\emph{Equivalence relation.} Reflexive: $\det I=1>0$. Symmetric:
+$P(\mathcal B,\mathcal B')=P(\mathcal B',\mathcal B)^{-1}$ has determinant
+$1/\det P(\mathcal B',\mathcal B)$, of the same sign. Transitive: the
+determinant of a product is the product of the determinants.
+
+\emph{Two classes.} Fix $\mathcal B=(v_1,\dots,v_n)$. Every basis
+$\mathcal B'$ has $\det P(\mathcal B',\mathcal B)\ne0$, so either positive
+(same class as $\mathcal B$) or negative. If $\mathcal B'$ and
+$\mathcal B''$ are both negative, then
+$\det P(\mathcal B'',\mathcal B')=\det P(\mathcal B',\mathcal B)^{-1}
+\det P(\mathcal B'',\mathcal B)>0$: they are in the same class. So there
+are at most two classes, and exactly two, because
+$(-v_1,v_2,\dots,v_n)$ has change-of-basis matrix
+$\diag(-1,1,\dots,1)$, of determinant $-1$.

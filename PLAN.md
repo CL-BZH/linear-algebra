@@ -48,7 +48,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 2 | dimension | 02-dimension | drafted |
 | 3 | linear-maps | 03-linear-maps | drafted |
 | 4 | duality | 04-quotients-duality | drafted |
-| 5 | determinants | 05-determinants | planned |
+| 5 | determinants | 05-determinants | drafted |
 | 6 | eigen | 06-eigenvalues | planned |
 | 7 | triangular | 07-triangular-diagonal | planned |
 | 8 | jordan | 08-jordan | planned |

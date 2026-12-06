@@ -1,0 +1,467 @@
+% Reading guide to Axler, Chapter 3: Linear Maps
+\chapter{Linear Maps}
+\label{ax3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.40\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3A & linear maps, the linear map lemma (3.4), $\Lin(V,W)$, products &
+  Section~\bookref{linear-maps:sec:linear-maps},
+  Theorem~\bookref{linear-maps:thm:basis-values},
+  Proposition~\bookref{linear-maps:prop:operations} \\
+3B & null space and range, the fundamental theorem of linear maps
+  (3.21), linear systems &
+  Section~\bookref{linear-maps:sec:kernel-image},
+  Theorem~\bookref{linear-maps:thm:rank-nullity},
+  Corollary~\bookref{linear-maps:cor:rank-nullity} \\
+3C & matrices, products, column rank equals row rank (3.57) &
+  Section~\bookref{linear-maps:sec:matrices},
+  Theorem~\bookref{linear-maps:thm:composite},
+  Theorem~\bookref{linear-maps:thm:row-column} \\
+3D & invertibility, isomorphisms, $\Lin(V,W)\cong\F^{m,n}$, change of
+  basis &
+  Sections~\bookref{linear-maps:sec:invertibility},
+  \bookref{linear-maps:sec:change-basis} \\
+3E & products and quotients of vector spaces &
+  Sections~\bookref{duality:sec:products},
+  \bookref{duality:sec:quotients} \\
+3F & duality: dual space, dual map, annihilators, matrix of the dual map
+  &
+  Sections~\bookref{duality:sec:dual}--\bookref{duality:sec:four} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Axler does differently}
+% =====================================================================
+
+\paragraph{Names.} Axler's ``fundamental theorem of linear maps'' (3.21)
+is the book's rank--nullity theorem
+(Theorem~\bookref{linear-maps:thm:rank-nullity}); his ``linear map
+lemma'' (3.4) is Theorem~\bookref{linear-maps:thm:basis-values}. He writes
+$\operatorname{null}T$ and $\operatorname{range}T$.
+
+\paragraph{No row reduction.} Axler does not use row reduction; he
+proves that column rank equals row rank (3.57) by the factorisation
+$A=CR$, the argument used in the book
+(Theorem~\bookref{linear-maps:thm:row-column}). The book adds Gauss--Jordan
+elimination (Theorem~\bookref{linear-maps:thm:gauss-jordan}) and reads
+bases of the kernel and the image from the reduced form.
+
+\paragraph{Duality.} Axler's $V'$ and $T'$ are the book's $\dual V$ and
+$T\tp$; his annihilator $U^0$ is the book's $\ann U$. Axler proves the
+statements about $T'$ by dimension counts, as the book does.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Finite dimension is assumed only where said]
+Several exercises (3B.19, 3B.20, 3B.25) assume only that $W$ is
+finite-dimensional; $V$ may then be infinite-dimensional. The solutions
+below take care of this.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 3A}
+
+\begin{axexercise}{3A.1}{}
+$T(x,y,z)=(2x-4y+3z+b,\ 6x+cxyz)$ is linear iff $b=c=0$.
+\end{axexercise}
+\solutionhead
+If $b=c=0$, $T$ is given by a matrix, hence linear. Conversely, a linear map
+sends $0$ to $0$, and $T(0)=(b,0)$, so $b=0$. Homogeneity at $(1,1,1)$:
+the second coordinate of $T(2,2,2)$ is $12+8c$, and that of $2T(1,1,1)$ is
+$12+2c$; so $6c=0$.
+
+\begin{axexercise}{3A.2}{}
+$Tp=\bigl(3p(4)+5p'(6)+bp(1)p(2),\ \int_{-1}^2x^3p(x)\dd x+c\sin p(0)\bigr)$
+is linear iff $b=c=0$.
+\end{axexercise}
+\solutionhead
+If $b=c=0$ each coordinate is a combination of evaluations, a derivative
+at a point and an integral, which are linear. Conversely, take the
+constant $p=1$: the first coordinate of $T(2p)$ is $6+4b$, that of $2Tp$ is
+$6+2b$, so $b=0$. Take the constant $p=\frac\pi2$ and let
+$I=\int_{-1}^2x^3\dd x$: the second coordinate of $Tp$ is $\frac\pi2I+c$
+and that of $T(2p)$ is $\pi I+c\sin\pi=\pi I$; linearity requires
+$\pi I=\pi I+2c$, so $c=0$.
+
+\begin{axexercise}{3A.3}{}
+Every $T\in\Lin(\F^n,\F^m)$ is $x\mapsto Ax$ for a matrix $A$.
+\end{axexercise}
+\solutionhead
+Let $A_{jk}$ be the $j$-th coordinate of $Te_k$. Then
+$T(x)=T(\sum_kx_ke_k)=\sum_kx_kTe_k$, whose $j$-th coordinate is
+$\sum_kA_{jk}x_k$.
+
+\begin{axexercise}{3A.4}{}
+If $Tv_1,\dots,Tv_m$ is independent, so is $v_1,\dots,v_m$.
+\end{axexercise}
+\solutionhead
+If $\sum a_kv_k=0$, then $\sum a_kTv_k=T(0)=0$, so all $a_k=0$.
+
+\begin{axexercise}{3A.5--3A.6}{}
+$\Lin(V,W)$ is a vector space, and products of linear maps are
+associative, have identities and are distributive.
+\end{axexercise}
+\solutionhead
+This is Proposition~\bookref{linear-maps:prop:operations} of the book. In
+brief: $\Lin(V,W)$ is a subspace of the space $W^V$ of all maps
+(Exercise~1B.7), since the zero map is linear and sums and multiples of
+linear maps are linear; associativity and identities hold for all maps;
+$(S_1+S_2)T=S_1T+S_2T$ holds pointwise, and $S(T_1+T_2)=ST_1+ST_2$ uses the
+linearity of $S$.
+
+\begin{axexercise}{3A.7}{}
+If $\dim V=1$, every $T\in\Lin(V)$ is multiplication by a scalar.
+\end{axexercise}
+\solutionhead
+Let $v_0$ span $V$. Then $Tv_0=\lambda v_0$ for some $\lambda$, and for
+$v=cv_0$, $Tv=cTv_0=\lambda v$.
+
+\begin{axexercise}{3A.8}{}
+A homogeneous but not linear $\varphi\colon\R^2\to\R$.
+\end{axexercise}
+\solutionhead
+$\varphi(x,y)=(x^3+y^3)^{1/3}$ (real cube root). Then
+$\varphi(a(x,y))=(a^3(x^3+y^3))^{1/3}=a\varphi(x,y)$, but
+$\varphi(1,0)+\varphi(0,1)=2\ne2^{1/3}=\varphi(1,1)$.
+
+\begin{axexercise}{3A.9}{}
+An additive but not linear $\varphi\colon\C\to\C$.
+\end{axexercise}
+\solutionhead
+$\varphi(z)=\conj z$: additive, but $\varphi(i\cdot1)=-i\ne i=i\varphi(1)$.
+
+\begin{axexercise}{3A.10}{}
+For $q\in\Poly(\R)$, is $p\mapsto q\circ p$ linear?
+\end{axexercise}
+\solutionhead
+Not in general: for $q(x)=x^2$, $T(2\cdot1)=4$ while $2T(1)=2$. (It is
+linear exactly when $q(x)=cx$.)
+
+\begin{axexercise}{3A.11}{}
+$T\in\Lin(V)$ commutes with every $S$ iff $T$ is a multiple of $\id$.
+\end{axexercise}
+\solutionhead
+Multiples of $\id$ commute with everything. Conversely, let $T$ commute
+with every $S$, and let $v\ne0$. Extend $v$ to a basis $v=v_1,\dots,v_n$
+and let $S$ be defined by $Sv_1=v_1$, $Sv_k=0$ for $k\ge2$; its range is
+$\spn(v)$. Then $Tv=TSv=STv\in\spn(v)$: $Tv=\lambda_vv$. If $v,w$ are
+independent, $\lambda_{v+w}(v+w)=T(v+w)=\lambda_vv+\lambda_ww$ gives
+$\lambda_v=\lambda_{v+w}=\lambda_w$; if $w=cv\ne0$, $Tw=c\lambda_vv=
+\lambda_vw$. So all $\lambda_v$ are equal, and $T=\lambda\id$.
+
+\begin{axexercise}{3A.12}{}
+If $U\ne V$ and $0\ne S\in\Lin(U,W)$, extending $S$ by $0$ outside $U$ is
+not linear.
+\end{axexercise}
+\solutionhead
+Choose $u\in U$ with $Su\ne0$ and $v\in V\setminus U$. Then $v+u\notin U$
+(otherwise $v=(v+u)-u\in U$), so $T(v+u)=0$, while $Tv+Tu=0+Su\ne0$.
+
+\begin{axexercise}{3A.13}{}
+If $V$ is finite-dimensional, every $S\in\Lin(U,W)$ on a subspace $U$
+extends to $V$.
+\end{axexercise}
+\solutionhead
+Extend a basis $u_1,\dots,u_m$ of $U$ to a basis of $V$, and define $T$ by
+$Tu_i=Su_i$ and $T=0$ on the added vectors (3.4). Then $T$ and $S$ agree on
+a basis of $U$, hence on $U$.
+
+\begin{axexercise}{3A.14}{}
+If $\dim V>0$ and $W$ is infinite-dimensional, $\Lin(V,W)$ is
+infinite-dimensional.
+\end{axexercise}
+\solutionhead
+By 2A.17 there are $w_1,w_2,\dots\in W$ with $w_1,\dots,w_m$ independent
+for every $m$. Fix a basis $v_1,\dots,v_n$ of $V$ ($n\ge1$) and let $T_k$
+send $v_1$ to $w_k$ and the other $v_j$ to $0$. If $\sum_{k\le m}a_kT_k=0$,
+applying it to $v_1$ gives $\sum a_kw_k=0$, so all $a_k=0$. Hence
+$T_1,\dots,T_m$ is independent for every $m$, and 2A.17 applies.
+
+\begin{axexercise}{3A.15}{}
+If $v_1,\dots,v_m$ is dependent and $W\ne\{0\}$, some values $w_k$ cannot
+be prescribed.
+\end{axexercise}
+\solutionhead
+Take a relation $\sum a_kv_k=0$ with $a_j\ne0$, a vector $w\ne0$, and put
+$w_j=w$, $w_k=0$ for $k\ne j$. A linear $T$ with $Tv_k=w_k$ would give
+$0=T(\sum a_kv_k)=a_jw\ne0$.
+
+\begin{axexercise}{3A.16}{}
+If $\dim V>1$, some $S,T\in\Lin(V)$ do not commute.
+\end{axexercise}
+\solutionhead
+With a basis $v_1,\dots,v_n$, $n\ge2$, let $Sv_1=v_1$, $Sv_k=0$ ($k\ge2$),
+and $Tv_1=v_2$, $Tv_k=0$ ($k\ge2$). Then $STv_1=Sv_2=0$ but $TSv_1=Tv_1=v_2$.
+
+\begin{axexercise}{3A.17}{Two-sided ideals}
+The only two-sided ideals of $\Lin(V)$ are $\{0\}$ and $\Lin(V)$.
+\end{axexercise}
+\solutionhead
+Let $\mathcal E\ne\{0\}$ be an ideal, $E\in\mathcal E$ non-zero, and $v$
+with $w=Ev\ne0$. Fix a basis $v_1,\dots,v_n$ and let $E_{jk}$ be the map
+sending $v_k$ to $v_j$ and the other basis vectors to $0$. Let $T$ send
+$v_k$ to $v$ and the other basis vectors to $0$, and let $S$ send $w$ to
+$v_j$ and vanish on a complement of $\spn(w)$. Then $SET$ sends $v_k$ to
+$SEv=Sw=v_j$ and every other $v_i$ to $0$: $SET=E_{jk}$. As $\mathcal E$ is
+an ideal, $E_{jk}\in\mathcal E$ for all $j,k$. The $E_{jk}$ span
+$\Lin(V)$ (their matrices are the matrix units), so $\mathcal E=\Lin(V)$.
+
+\subsection*{Section 3B}
+
+\begin{axexercise}{3B.1}{}
+A linear map with $\dim\operatorname{null}T=3$ and
+$\dim\operatorname{range}T=2$.
+\end{axexercise}
+\solutionhead
+$T\colon\F^5\to\F^2$, $T(x)=(x_1,x_2)$.
+
+\begin{axexercise}{3B.2}{}
+If $\operatorname{range}S\subseteq\operatorname{null}T$, then
+$(ST)^2=0$.
+\end{axexercise}
+\solutionhead
+$TS=0$, so $(ST)^2=S(TS)T=0$.
+
+\begin{axexercise}{3B.3}{}
+For $T(z)=z_1v_1+\dots+z_mv_m$: which properties of $T$ correspond to
+spanning and to independence?
+\end{axexercise}
+\solutionhead
+(a) $v_1,\dots,v_m$ spans $V$ iff $T$ is surjective (the range is the
+span). (b) The list is independent iff $T$ is injective (the null space
+is the set of coefficient lists of linear relations).
+
+\begin{axexercise}{3B.4}{}
+$\{T\in\Lin(\R^5,\R^4):\dim\operatorname{null}T>2\}$ is not a subspace.
+\end{axexercise}
+\solutionhead
+$T_1(x)=(x_1,x_2,0,0)$ and $T_2(x)=(0,0,x_3,x_4)$ have null spaces of
+dimension $3$, but $T_1+T_2$ has null space $\spn(e_5)$, of dimension $1$.
+
+\begin{axexercise}{3B.5--3B.6}{}
+Some $T\in\Lin(\R^4)$ has $\operatorname{range}T=\operatorname{null}T$; no
+$T\in\Lin(\R^5)$ does.
+\end{axexercise}
+\solutionhead
+$T(x)=(x_3,x_4,0,0)$ has range and null space both equal to
+$\spn(e_1,e_2)$. On $\R^5$, equality would give
+$5=\dim\operatorname{null}T+\dim\operatorname{range}T=2\dim
+\operatorname{null}T$, which is impossible.
+
+\begin{axexercise}{3B.7--3B.8}{}
+If $2\le\dim V\le\dim W$, the non-injective maps do not form a subspace;
+if $\dim V\ge\dim W\ge2$, the non-surjective maps do not.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n$ and $w_1,\dots,w_m$ be bases.
+(7) $T_1$: $v_1\mapsto0$, $v_k\mapsto w_k$ ($k\ge2$); $T_2$: $v_1\mapsto
+w_1$, $v_k\mapsto0$ ($k\ge2$). Both kill a non-zero vector ($v_1$, resp.\
+$v_2$), but $T_1+T_2$ sends the basis to the independent list
+$w_1,\dots,w_n$ and is injective.
+(8) $T_1$: $v_1\mapsto w_1$, others $\mapsto0$; $T_2$: $v_k\mapsto w_k$
+for $2\le k\le m$, others $\mapsto0$. Their ranges $\spn(w_1)$ and
+$\spn(w_2,\dots,w_m)$ are not $W$, but $T_1+T_2$ has range $W$.
+
+\begin{axexercise}{3B.9--3B.10}{}
+An injective map sends independent lists to independent lists; any map
+sends a spanning list of $V$ to a spanning list of its range.
+\end{axexercise}
+\solutionhead
+If $\sum a_kTv_k=0$ then $T(\sum a_kv_k)=0$, so $\sum a_kv_k=0$ and all
+$a_k=0$. And $Tv=T(\sum a_kv_k)=\sum a_kTv_k$.
+
+\begin{axexercise}{3B.11}{}
+There is $U$ with $U\cap\operatorname{null}T=\{0\}$ and
+$\operatorname{range}T=T(U)$.
+\end{axexercise}
+\solutionhead
+Take a complement: $V=\operatorname{null}T\oplus U$ (2.33). For
+$v=x+u$, $Tv=Tu$, so $T(U)=\operatorname{range}T$.
+
+\begin{axexercise}{3B.12--3B.14}{}
+(12) $T\colon\F^4\to\F^2$ with null space $\{x_1=5x_2,\ x_3=7x_4\}$ is
+surjective. (13) $T\colon\R^8\to\R^5$ with three-dimensional null space is
+surjective. (14) No $T\colon\F^5\to\F^2$ has null space
+$\{x_1=3x_2,\ x_3=x_4=x_5\}$.
+\end{axexercise}
+\solutionhead
+Rank--nullity in each case. (12) The null space has basis $(5,1,0,0)$,
+$(0,0,7,1)$, so $\dim\operatorname{range}T=4-2=2=\dim\F^2$. (13)
+$\dim\operatorname{range}T=8-3=5$. (14) That space has basis
+$(3,1,0,0,0)$, $(0,0,1,1,1)$, of dimension $2$, which would give a range
+of dimension $3>2$.
+
+\begin{axexercise}{3B.15}{}
+If some $T\in\Lin(V)$ has finite-dimensional null space and range, $V$ is
+finite-dimensional.
+\end{axexercise}
+\solutionhead
+Let $u_1,\dots,u_k$ be a basis of $\operatorname{null}T$ and choose
+$v_1,\dots,v_r$ with $Tv_1,\dots,Tv_r$ a basis of the range. For $v\in V$,
+$Tv=\sum c_jTv_j$, so $v-\sum c_jv_j\in\operatorname{null}T$. Hence the
+$u_i$ and $v_j$ span $V$.
+
+\begin{axexercise}{3B.16--3B.18}{}
+For finite-dimensional $V$, $W$: an injective map $V\to W$ exists iff
+$\dim V\le\dim W$; a surjective one iff $\dim V\ge\dim W$; a map with null
+space $U$ iff $\dim U\ge\dim V-\dim W$.
+\end{axexercise}
+\solutionhead
+The ``only if'' parts are rank--nullity:
+$\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T$, with
+$\dim\operatorname{range}T\le\dim W$. For the ``if'' parts, let
+$v_1,\dots,v_n$, $w_1,\dots,w_m$ be bases. If $n\le m$, $v_k\mapsto w_k$ is
+injective; if $n\ge m$, $v_k\mapsto w_k$ ($k\le m$), $v_k\mapsto0$
+($k>m$), is surjective. For (18), extend a basis $u_1,\dots,u_l$ of $U$ to
+a basis $u_1,\dots,u_l,x_1,\dots,x_r$ of $V$, where $r=n-l\le m$, and let
+$T$ kill the $u_i$ and send $x_j$ to $w_j$; then
+$\operatorname{null}T=U$, as in the book's
+Exercise~\bookref{linear-maps:exr:prescribed}.
+
+\begin{axexercise}{3B.19--3B.20}{}
+For $W$ finite-dimensional: $T$ is injective iff $ST=\id_V$ for some
+$S$; surjective iff $TS=\id_W$ for some $S$.
+\end{axexercise}
+\solutionhead
+If $ST=\id_V$, $T$ is injective; if $TS=\id_W$, every $w=T(Sw)$ is in the
+range. (19) If $T$ is injective, $T\colon V\to\operatorname{range}T$ is a
+bijection onto a subspace of $W$, so $V$ is finite-dimensional, and the
+book's Exercise~\bookref{linear-maps:exr:one-sided}(a) applies: send
+$Tv_k\mapsto v_k$ for a basis $(v_k)$ of $V$ and $0$ on a complement of
+the range. (20) If $T$ is surjective, choose $v_j$ with $Tv_j=w_j$ for a
+basis $(w_j)$ of $W$, and let $Sw_j=v_j$; then $TS$ and $\id_W$ agree on a
+basis. This needs no finiteness of $V$.
+
+\begin{axexercise}{3B.21}{}
+$\dim\{v:Tv\in U\}=\dim\operatorname{null}T+\dim(U\cap
+\operatorname{range}T)$.
+\end{axexercise}
+\solutionhead
+$V_U=\{v:Tv\in U\}$ contains $0$ and is closed under the operations, as
+$U$ is. The restriction $T|_{V_U}$ has null space $\operatorname{null}T$
+(contained in $V_U$, since $0\in U$) and range $U\cap\operatorname{range}T$
+(a vector of $U\cap\operatorname{range}T$ is some $Tv$, and then
+$v\in V_U$). Apply rank--nullity to $T|_{V_U}$.
+
+\begin{axexercise}{3B.22--3B.23}{}
+$\dim\operatorname{null}ST\le\dim\operatorname{null}S+\dim
+\operatorname{null}T$ and $\dim\operatorname{range}ST\le\min(\dim
+\operatorname{range}S,\dim\operatorname{range}T)$.
+\end{axexercise}
+\solutionhead
+(22) $\operatorname{null}ST=\{u:Tu\in\operatorname{null}S\}$, so by 3B.21,
+its dimension is $\dim\operatorname{null}T+\dim(\operatorname{null}S\cap
+\operatorname{range}T)\le\dim\operatorname{null}T+\dim\operatorname{null}
+S$. (23) The book's Exercise~\bookref{linear-maps:exr:rank-product}:
+$\operatorname{range}ST\subseteq\operatorname{range}S$, and
+$\operatorname{range}ST=S(\operatorname{range}T)$ has dimension at most
+$\dim\operatorname{range}T$ (3B.10).
+
+\begin{axexercise}{3B.24}{}
+(a) If $\dim V=5$ and $ST=0$, then $\dim\operatorname{range}TS\le2$.
+(b) An example with equality.
+\end{axexercise}
+\solutionhead
+(a) $ST=0$ means $\operatorname{range}T\subseteq\operatorname{null}S$, so
+$r_T\le5-r_S$, where $r$ denotes the rank. By 3B.23,
+$\dim\operatorname{range}TS\le\min(r_T,r_S)$, and two non-negative
+integers with sum at most $5$ have minimum at most $2$.
+(b) On $\F^5$ let $Te_3=e_1$, $Te_4=e_2$, $T=0$ on $e_1,e_2,e_5$; and
+$Se_3=e_3$, $Se_4=e_4$, $S=0$ on $e_1,e_2,e_5$. Then $S$ kills
+$\operatorname{range}T=\spn(e_1,e_2)$, so $ST=0$, while $TS$ sends $e_3,e_4$
+to $e_1,e_2$: rank $2$.
+
+\begin{axexercise}{3B.25--3B.26}{Factorisations}
+(25) For $W$ finite-dimensional: $\operatorname{null}S\subseteq
+\operatorname{null}T$ iff $T=ES$ for some $E\in\Lin(W)$. (26) For $V$
+finite-dimensional: $\operatorname{range}S\subseteq\operatorname{range}T$
+iff $S=TE$ for some $E\in\Lin(V)$.
+\end{axexercise}
+\solutionhead
+The ``if'' parts are clear. (25) Define $E$ on $\operatorname{range}S$ by
+$E(Sv)=Tv$: well defined, because $Sv=Sv'$ implies $v-v'\in
+\operatorname{null}S\subseteq\operatorname{null}T$; linear; then extend it
+to $W$ by $0$ on a complement of $\operatorname{range}S$ (3A.13). Then
+$ES=T$. (26) For a basis $v_1,\dots,v_n$ of $V$, $Sv_k\in
+\operatorname{range}T$: choose $u_k$ with $Tu_k=Sv_k$ and let $Ev_k=u_k$.
+Then $TE$ and $S$ agree on a basis.
+
+\begin{axexercise}{3B.27}{}
+If $P^2=P$, then $V=\operatorname{null}P\oplus\operatorname{range}P$.
+\end{axexercise}
+\solutionhead
+$v=(v-Pv)+Pv$ with $P(v-Pv)=Pv-P^2v=0$. If $v=Pw$ is also in
+$\operatorname{null}P$, then $0=Pv=P^2w=Pw=v$. (Compare the book's
+Exercise~\bookref{triangular:exr:projection}; the argument here needs no
+finite dimension.)
+
+\begin{axexercise}{3B.28--3B.29}{}
+(28) If $\deg Dp=\deg p-1$ for every non-constant $p$, then $D$ is
+surjective on $\Poly(\R)$. (29) Every $p$ is $5q''+3q'$ for some $q$.
+\end{axexercise}
+\solutionhead
+(28) We show by induction on $m\ge0$ that $\Poly_m(\R)\subseteq
+\operatorname{range}D$. $Dx$ is a non-zero constant, so its multiples give
+all constants. Assume $\Poly_{m-1}(\R)\subseteq\operatorname{range}D$ and
+let $\deg q=m$; $Dx^{m+1}$ has degree $m$, with leading coefficient
+$a\ne0$, so $q-\frac caDx^{m+1}$ (with $c$ the leading coefficient of $q$)
+has degree less than $m$ and lies in the range; hence so does $q$.
+(29) $q\mapsto5q''+3q'$ is linear, and for $\deg q=k\ge1$ the term $3q'$
+has degree $k-1$ while $5q''$ has degree at most $k-2$; apply (28).
+
+\begin{axexercise}{3B.30}{}
+If $\varphi\ne0$ is a linear form and $\varphi(u)\ne0$, then
+$V=\operatorname{null}\varphi\oplus\spn(u)$.
+\end{axexercise}
+\solutionhead
+$v=\bigl(v-\frac{\varphi(v)}{\varphi(u)}u\bigr)+\frac{\varphi(v)}{\varphi(u)}
+u$, with the first term in the null space. If $au\in\operatorname{null}
+\varphi$, $a\varphi(u)=0$, so $a=0$.
+
+\begin{axexercise}{3B.31}{}
+There is $T$ with $\operatorname{null}T=X$ and $\operatorname{range}T=Y$
+iff $\dim X+\dim Y=\dim V$.
+\end{axexercise}
+\solutionhead
+``Only if'' is rank--nullity. ``If'': extend a basis
+$x_1,\dots,x_l$ of $X$ to a basis $x_1,\dots,x_l,v_1,\dots,v_r$ of $V$; then $r=\dim Y$; with a
+basis $y_1,\dots,y_r$ of $Y$, let $Tx_i=0$ and $Tv_j=y_j$. The range is
+$Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$ iff all $b_j=0$, so
+the null space is $X$.
+
+\begin{axexercise}{3B.32}{}
+If $\dim V>1$ and $\varphi\colon\Lin(V)\to\F$ is linear with
+$\varphi(ST)=\varphi(S)\varphi(T)$, then $\varphi=0$.
+\end{axexercise}
+\solutionhead
+$\operatorname{null}\varphi$ is a two-sided ideal: if $\varphi(E)=0$,
+then $\varphi(TE)=\varphi(T)\varphi(E)=0$ and likewise $\varphi(ET)=0$. If
+$\varphi\ne0$, its null space has dimension $n^2-1\ge3$ (with $n=\dim
+V\ge2$), so it is neither $\{0\}$ nor $\Lin(V)$, contradicting 3A.17.
+
+\begin{axexercise}{3B.33}{Complexification of a map}
+$T_\C(u+iv)=Tu+iTv$ is complex linear; it is injective iff $T$ is, and
+surjective iff $T$ is.
+\end{axexercise}
+\solutionhead
+(a) Additivity is clear. For $a,b\in\R$,
+$(a+bi)(u+iv)=(au-bv)+i(av+bu)$, so
+$T_\C\bigl((a+bi)(u+iv)\bigr)=(aTu-bTv)+i(aTv+bTu)=(a+bi)(Tu+iTv)$.
+(b) $T_\C(u+iv)=0$ iff $Tu=0$ and $Tv=0$, so $\operatorname{null}T_\C=\{0\}$
+iff $\operatorname{null}T=\{0\}$. (c) $\operatorname{range}T_\C=
+\{Tu+iTv\}$ consists of the $x+iy$ with $x,y\in\operatorname{range}T$; it
+is $W_\C$ iff $\operatorname{range}T=W$.

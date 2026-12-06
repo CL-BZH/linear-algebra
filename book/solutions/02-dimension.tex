@@ -1,4 +1,153 @@
-% Solutions to the exercises of Chapter 02
+% Solutions to the exercises of Chapter 2: Bases and Dimension
 \solchapter{ch:dimension}{Bases and Dimension}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{dimension:exr:which}
+(a) Dependent: $(1,2,3)-2(4,5,6)+(7,8,9)=(1-8+7,\,2-10+8,\,3-12+9)=0$.
+
+(b) Independent over $\R$. If $a(1,1,0)+b(0,1,1)+c(1,0,1)=0$, then
+$a+c=0$, $a+b=0$, $b+c=0$. Adding the three equations gives
+$2(a+b+c)=0$, so $a+b+c=0$; subtracting each equation from this gives
+$b=0$, $c=0$, $a=0$.
+
+(c) Dependent over $\F_2$: the sum of the three vectors is $(2,2,2)$, and
+$2=0$ in $\F_2$, so $(1,1,0)+(0,1,1)+(1,0,1)=0$. The argument of (b) fails
+because it divides by $2$.
+
+(d) Independent. If $a\sin+b\cos=0$ as a function, evaluating at $t=0$
+gives $b=0$, and at $t=\pi/2$ gives $a=0$.
+
+(e) Dependent: $1-\cos^2-\sin^2=0$ for every $t$.
+
+(f) Independent. If $ae^t+be^{2t}=0$ for all $t$, then $t=0$ gives
+$a+b=0$ and $t=\ln2$ gives $2a+4b=0$. From the first, $a=-b$; then
+$-2b+4b=2b=0$, so $b=0$ and $a=0$.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:field}
+Over $\C$: $iv=(i,i^2)=(i,-1)=w$, so $w-iv=0$ is a linear relation with
+complex coefficients $1$ and $-i$, not both zero.
+
+Over $\R$: suppose $av+bw=0$ with $a,b\in\R$. The first entry gives
+$a+bi=0$. A complex number is $0$ only if its real and imaginary parts
+are, so $a=b=0$.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:triangular}
+Put $w_k=v_k-v_{k+1}$ for $k<m$ and $w_m=v_m$. Each $w_k$ lies in
+$\spn(v_1,\dots,v_m)$. Conversely, the sum telescopes:
+\[
+  w_k+w_{k+1}+\dots+w_m=(v_k-v_{k+1})+\dots+(v_{m-1}-v_m)+v_m=v_k,
+\]
+so each $v_k$ lies in $\spn(w_1,\dots,w_m)$. The two spans are equal
+(Proposition~\ref*{book-vector-spaces:prop:span-smallest}). Call this span
+$U$; it has the basis $v_1,\dots,v_m$, so $\dim U=m$. The list
+$w_1,\dots,w_m$ spans $U$ and has length $m$, so it is a basis
+(Proposition~\ref*{book-dimension:prop:right-length}(ii)), hence
+independent.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:poly}
+\emph{The list lies in $U$.} Each $(t-1)^k$, $1\le k\le4$, is in
+$\Poly_4(\R)$ and vanishes at $t=1$.
+
+\emph{Independence.} If $\sum_{k=1}^4c_k(t-1)^k=0$ for all real $t$, put
+$s=t-1$: the polynomial $c_1s+c_2s^2+c_3s^3+c_4s^4$ vanishes for every real
+$s$, so all $c_k$ are $0$ by Lemma~\ref*{book-dimension:lem:roots}.
+
+\emph{Spanning.} Let $p(t)=\sum_{j=0}^4a_jt^j\in U$. By the binomial
+formula,
+\[
+  p(t)=\sum_{j=0}^4a_j\bigl((t-1)+1\bigr)^j
+  =\sum_{j=0}^4a_j\sum_{k=0}^j\binom jk(t-1)^k
+  =\sum_{k=0}^4c_k(t-1)^k,
+  \qquad c_k=\sum_{j=k}^4\binom jka_j.
+\]
+The constant term is $c_0=\sum_ja_j=p(1)=0$. So $p$ is a combination of
+$(t-1),\dots,(t-1)^4$. Hence the list is a basis and $\dim U=4$.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:symmetric}
+\emph{Symmetric matrices.} The matrices $E_{ii}$ ($1\le i\le n$) and
+$E_{ij}+E_{ji}$ ($1\le i<j\le n$) are symmetric. A symmetric $A$ equals
+$\sum_iA_{ii}E_{ii}+\sum_{i<j}A_{ij}(E_{ij}+E_{ji})$, so they span. The
+combination $\sum_ic_iE_{ii}+\sum_{i<j}d_{ij}(E_{ij}+E_{ji})$ has entry
+$c_i$ at $(i,i)$ and $d_{ij}$ at $(i,j)$ and $(j,i)$; it is $0$ only if all
+coefficients are $0$. So they form a basis, and the dimension is
+$n+\frac{n(n-1)}2=\frac{n(n+1)}2$.
+
+\emph{Antisymmetric matrices.} The diagonal of an antisymmetric matrix is
+$0$, since $A_{ii}=-A_{ii}$ gives $2A_{ii}=0$. The matrices
+$E_{ij}-E_{ji}$ ($i<j$) are antisymmetric, an antisymmetric $A$ equals
+$\sum_{i<j}A_{ij}(E_{ij}-E_{ji})$, and the combination
+$\sum_{i<j}d_{ij}(E_{ij}-E_{ji})$ has entry $d_{ij}$ at $(i,j)$, so it is
+$0$ only if all $d_{ij}=0$. The dimension is $\frac{n(n-1)}2$.
+
+\emph{Check.} $\frac{n(n+1)}2+\frac{n(n-1)}2=n^2=\dim\R^{n\times n}$, as
+it must be, since $\R^{n\times n}$ is the direct sum of the two subspaces
+(Exercise~\ref*{book-vector-spaces:exr:symmetric} and
+Corollary~\ref*{book-dimension:cor:direct-bases}).
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:intersection}
+By Theorem~\ref*{book-dimension:thm:sum} and
+Proposition~\ref*{book-dimension:prop:subspace-dim} applied to
+$U+W\subseteq V$,
+\[
+  \dim(U\cap W)=\dim U+\dim W-\dim(U+W)\ge\dim U+\dim W-\dim V>0.
+\]
+So $U\cap W\ne\{0\}$. For $\R^5$ and two subspaces of dimension $3$:
+$\dim(U\cap W)\ge3+3-5=1$.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:count}
+(a) Each of the $n$ entries is $0$ or $1$: $2^n$ vectors.
+
+(b) A list $v_1,v_2$ is a basis of $\F_2^2$ if and only if it is
+independent (Proposition~\ref*{book-dimension:prop:right-length}), that is
+$v_1\ne0$ and $v_2\notin\spn(v_1)=\{0,v_1\}$. There are $4-1=3$ choices
+for $v_1$ and then $4-2=2$ for $v_2$: $6$ bases.
+
+(c) A list $v_1,\dots,v_n$ of $\F_2^n$ is a basis if and only if it is
+independent, if and only if each $v_k$ lies outside
+$\spn(v_1,\dots,v_{k-1})$. (If some $v_k$ lies in that span, the list is
+dependent. Conversely, if none does, the list is independent: this is the
+argument of Proposition~\ref*{book-dimension:prop:subspace-fd}.) When
+$v_1,\dots,v_{k-1}$ are independent, their span has exactly $2^{k-1}$
+elements, one for each list of coefficients in $\F_2$, because
+coordinates are unique. So there are $2^n-2^{k-1}$ choices for $v_k$, and
+the number of bases is $\prod_{k=1}^n(2^n-2^{k-1})$. For $n=2$ this is
+$(4-1)(4-2)=6$, as in (b).
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:infinite}
+\emph{$\F^\infty$.} For $k\in\N$ let $e_k$ be the sequence with $1$ in
+position $k$ and $0$ elsewhere. For every $m$, the list $e_1,\dots,e_m$ is
+independent: the sequence $a_1e_1+\dots+a_me_m$ has $a_k$ in position $k$.
+If a list of length $n$ spanned $\F^\infty$, the replacement lemma
+applied to the independent list $e_1,\dots,e_{n+1}$ would give $n+1\le n$.
+
+\emph{$\R^\R$.} It contains $\Poly(\R)$ as a subspace, and $\Poly(\R)$ is
+infinite-dimensional (Example~\ref*{book-dimension:ex:infinite}). A
+subspace of a finite-dimensional space is finite-dimensional
+(Proposition~\ref*{book-dimension:prop:subspace-fd}), so $\R^\R$ is
+infinite-dimensional.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:three}
+Take the $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$. Their
+sum is $\R^2$, of dimension $2$. Each has dimension $1$, and every
+intersection of two or three of them is $\{0\}$. The right side is
+$1+1+1-0-0-0+0=3\ne2$.
+
+% ---------------------------------------------------------------------
+\solution{dimension:exr:complexification}
+\emph{Spanning over $\R$.} Every $v\in V$ is $\sum_kc_kv_k$ with
+$c_k\in\C$; writing $c_k=a_k+ib_k$ with $a_k,b_k\in\R$,
+$v=\sum_k\bigl(a_kv_k+b_k(iv_k)\bigr)$.
+
+\emph{Independence over $\R$.} If $\sum_k\bigl(a_kv_k+b_k(iv_k)\bigr)=0$
+with real $a_k,b_k$, then $\sum_k(a_k+ib_k)v_k=0$, so $a_k+ib_k=0$ for
+every $k$ by independence over $\C$, and $a_k=b_k=0$.
+
+So the list of length $2n$ is a real basis, and $\dim_\R V=2n$.

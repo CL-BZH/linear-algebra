@@ -45,7 +45,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | # | slug | file | state |
 |---|---|---|---|
 | 1 | vector-spaces | 01-vector-spaces | drafted |
-| 2 | dimension | 02-dimension | planned |
+| 2 | dimension | 02-dimension | drafted |
 | 3 | linear-maps | 03-linear-maps | planned |
 | 4 | duality | 04-quotients-duality | planned |
 | 5 | determinants | 05-determinants | planned |
@@ -78,8 +78,9 @@ solutions file, update the status in `README.md` and here.
 ## Promises made in written chapters (to keep)
 
 - Ch. 1, Ex. polynomials: Ch. 6 treats polynomials as formal expressions
-  and proves that over an infinite field the coefficients are determined
-  by the function.
-- Ch. 1, Ex. changing the field: C has dimension 1 over C, 2 over R
-  (Ch. 2 example).
-- Ch. 1, Ex. P(F): no finite list spans P(F) for infinite F (Ch. 2).
+  (the function point of view fails over finite fields). Done in Ch. 2:
+  dimension:lem:roots (coefficients determined by the function over an
+  infinite field), dim_R C = 2, P(F) infinite-dimensional.
+- Ch. 2, Rem. cardinal: from Ch. 4 on, infinite-dimensional spaces are
+  only examples (but Ch. 4 duality should say V* is bigger than V for
+  infinite dimension, as an example).

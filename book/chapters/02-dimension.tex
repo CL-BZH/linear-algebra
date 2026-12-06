@@ -1,11 +1,797 @@
+% Chapter 2: Bases and Dimension
 \chapter{Bases and Dimension}
 \label{ch:dimension}
 \chaptersubtitle{Independence, bases and the replacement lemma}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item linear independence; the linear dependence lemma; the Steinitz replacement lemma
-    \item bases, dimension, coordinates; extending and reducing to a basis
-    \item dimension of a sum; complements; infinite-dimensional spaces and Zorn's lemma (stated)
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A line through the origin of $\R^3$ is described by one vector, a plane by
+two, the whole space by three. This chapter makes the count precise. A
+list of vectors is \emph{linearly independent} if none of them is
+redundant; a \emph{basis} is an independent list that spans. The central
+result, the replacement lemma, says that an independent list is never
+longer than a spanning list. It follows that all bases of a space have the
+same length, its \emph{dimension}, and that every vector has unique
+\emph{coordinates} in a basis.
+
+You will learn:
+\begin{itemize}
+  \item linear independence and the linear dependence lemma;
+  \item the replacement lemma (Steinitz), and why it gives a well-defined
+        dimension;
+  \item bases and coordinates; how to shrink a spanning list and extend
+        an independent list to a basis;
+  \item the dimensions of subspaces, sums and intersections;
+  \item infinite-dimensional spaces, and the existence of bases there
+        (from Zorn's lemma).
+\end{itemize}
+\prerequisites{\cref{ch:vector-spaces}: vector spaces, subspaces, span,
+sums and direct sums.}
+\end{chapterintro}
+
+Throughout, $V$ is a vector space over a field $\F$. A \emph{list}
+$v_1,\dots,v_m$ is a finite sequence: order matters, and repetitions are
+allowed. Its \emph{length} is $m$.
+
+% =====================================================================
+\section{Linear independence}
+\label{dimension:sec:independence}
+% =====================================================================
+
+\begin{definition}[Linear independence]
+\label{dimension:def:independent}
+A list $v_1,\dots,v_m$ of vectors of $V$ is \emph{linearly independent} if
+the only choice of $a_1,\dots,a_m\in\F$ with
+\[
+  a_1v_1+\dots+a_mv_m=0
+\]
+is $a_1=\dots=a_m=0$. Otherwise it is \emph{linearly dependent}: there are
+scalars, not all zero, with $a_1v_1+\dots+a_mv_m=0$; such an equation is a
+\emph{linear relation} among the $v_k$. The empty list is linearly
+independent.
+\end{definition}
+
+\begin{intuition}
+Independence says that each linear combination of the list has only one
+set of coefficients: if $\sum a_kv_k=\sum b_kv_k$, then
+$\sum(a_k-b_k)v_k=0$, so $a_k=b_k$ for all $k$. Dependence says that one
+vector of the list can be built from the others: if $a_jv_j+\sum_{k\ne
+j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
+\end{intuition}
+
+\begin{example}[Independent and dependent lists]
+\label{dimension:ex:independent}
+\leavevmode
+\begin{enumerate}
+  \item A list of one vector $v$ is independent if and only if $v\ne0$, by
+        \cref{vector-spaces:prop:rules}(iv). A list that contains $0$, or
+        contains the same vector twice, is dependent: $1\cdot0=0$, and
+        $1\cdot v-1\cdot v=0$.
+  \item Two vectors $u,w$ are dependent if and only if one is a multiple
+        of the other. In $\R^2$ this means that they lie on one line
+        through $0$.
+  \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is independent: the
+        combination $a_1e_1+\dots+a_ne_n$ is the column $(a_1,\dots,a_n)$,
+        which is $0$ only if every $a_k$ is $0$.
+  \item In $\R^3$, take $v_1=(2,0,1)$, $v_2=(0,1,1)$, $v_3=(2,1,2)$. Then
+        $v_1+v_2-v_3=0$, so the list is dependent: $v_3$ lies in the plane
+        spanned by $v_1$ and $v_2$ (\cref{dimension:fig:dependent}).
+        Replacing $v_3$ by $v_3'=(1,1,0)$ gives an independent list: if
+        $a_1v_1+a_2v_2+a_3v_3'=0$, the three entries give $2a_1+a_3=0$,
+        $a_2+a_3=0$ and $a_1+a_2=0$. The third gives $a_2=-a_1$, the
+        second then $a_3=a_1$, and the first becomes $3a_1=0$; so
+        $a_1=0$, and then $a_2=a_3=0$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.5cm,-0.4cm)}]
+  % plane spanned by v1=(2,0,1), v2=(0,1,1): points s v1 + t v2,
+  % s in [-0.3,1.3], t in [-0.4,1.4]
+  \filldraw[blue!70!black,fill=blue!10]
+    (-0.6,-0.4,-0.7) -- (2.6,-0.4,0.9) -- (2.6,1.4,2.7)
+    -- (-0.6,1.4,1.1) -- cycle;
+  \draw[->,gray] (0,0,0) -- (3.0,0,0) node[right] {$x_1$};
+  \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,3.0) node[below left] {$x_3$};
+  \draw[->,very thick,red!70!black] (0,0,0) -- (2,0,1)
+    node[below] {$v_1$};
+  \draw[->,very thick,green!50!black] (0,0,0) -- (0,1,1)
+    node[left] {$v_2$};
+  \draw[->,very thick,violet] (0,0,0) -- (2,1,2)
+    node[above right] {$v_3$};
+  \draw[dashed] (2,0,1) -- (2,1,2) -- (0,1,1);
+  \draw[->,very thick,orange!80!black] (0,0,0) -- (1,1,0)
+    node[right] {$v_3'$};
+  \fill (0,0,0) circle (1.2pt);
+\end{tikzpicture}
+\caption{The vectors $v_1=(2,0,1)$, $v_2=(0,1,1)$, $v_3=v_1+v_2=(2,1,2)$ of
+\cref{dimension:ex:independent}(iv) lie in one plane through $0$: the list
+is dependent. The vector $v_3'=(1,1,0)$ is off the plane, and
+$v_1,v_2,v_3'$ is independent.}
+\label{dimension:fig:dependent}
+\end{figure}
+
+The next lemma is the tool for removing redundant vectors.
+
+\begin{lemma}[Linear dependence lemma]
+\label{dimension:lem:dependence}
+Let $v_1,\dots,v_m$ be a linearly dependent list in $V$. Then there is an
+index $j\in\{1,\dots,m\}$ such that
+\begin{enumerate}
+  \item $v_j\in\spn(v_1,\dots,v_{j-1})$ (for $j=1$ this means $v_1=0$);
+        and
+  \item removing $v_j$ does not change the span:
+        $\spn(v_1,\dots,\widehat{v_j},\dots,v_m)=\spn(v_1,\dots,v_m)$,
+        where the hat marks the removed vector.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: choice of $j$.} Take a linear relation
+$a_1v_1+\dots+a_mv_m=0$ with not all $a_k$ zero, and let $j$ be the
+largest index with $a_j\ne0$. Then $a_1v_1+\dots+a_jv_j=0$, and so
+\[
+  v_j=-\frac{a_1}{a_j}v_1-\dots-\frac{a_{j-1}}{a_j}v_{j-1},
+\]
+which proves (i) (for $j=1$ the relation reads $a_1v_1=0$, so $v_1=0$).
+
+\emph{Step 2: the span.} The span of the shorter list is contained in the
+span of the full list. Conversely, take $u=c_1v_1+\dots+c_mv_m$ in the span
+of the full list, and replace $v_j$ by its expression from Step~1. This
+writes $u$ as a linear combination of the $v_k$ with $k\ne j$.
+\end{proof}
+
+% =====================================================================
+\section{The replacement lemma}
+\label{dimension:sec:replacement}
+% =====================================================================
+
+\begin{definition}[Finite-dimensional space]
+\label{dimension:def:finite-dim}
+$V$ is \emph{finite-dimensional} if some finite list spans $V$, and
+\emph{infinite-dimensional} otherwise.
+\end{definition}
+
+The next result is the heart of the chapter. It says that independent
+lists are short and spanning lists are long.
+
+\begin{theorem}[Replacement lemma]
+\label{dimension:thm:replacement}
+In a vector space $V$, let $u_1,\dots,u_m$ be linearly independent and let
+$w_1,\dots,w_n$ span $V$. Then $m\le n$. Moreover, after renumbering the
+$w$'s, the list $u_1,\dots,u_m,w_{m+1},\dots,w_n$ spans $V$.
+\end{theorem}
+
+The idea is to put the $u$'s into the spanning list one at a time, each
+time throwing out one $w$, so that the list keeps spanning $V$ and keeps
+the same length $n$. If $m>n$ the $w$'s would run out before the $u$'s,
+which turns out to be impossible.
+
+\begin{proof}
+We prove, by induction on $k\in\{0,1,\dots,m\}$, the statement
+\begin{quote}
+$(S_k)$: $k\le n$, and after renumbering the $w$'s, the list
+$u_1,\dots,u_k,w_{k+1},\dots,w_n$ spans $V$.
+\end{quote}
+The theorem is $(S_m)$.
+
+\emph{Step 1: $(S_0)$.} It says that $w_1,\dots,w_n$ spans $V$, which is
+the hypothesis (and $0\le n$).
+
+\emph{Step 2: $(S_{k-1})$ implies $(S_k)$, for $1\le k\le m$.} By
+$(S_{k-1})$, the list
+\[
+  L=(u_1,\dots,u_{k-1},w_k,\dots,w_n)
+\]
+spans $V$. Hence $u_k$ is a linear combination of $L$, and the list
+\[
+  L'=(u_1,\dots,u_{k-1},u_k,w_k,\dots,w_n)
+\]
+is linearly dependent: it has the relation ``$u_k$ minus its expression in
+terms of $L$'', in which $u_k$ has coefficient $1$. Apply the linear
+dependence lemma (\cref{dimension:lem:dependence}) to $L'$, in this
+order. It gives a vector of $L'$ that lies in the span of the vectors
+before it, and whose removal does not change the span. That vector is not
+one of $u_1,\dots,u_k$: such a vector $u_j$ in the span of
+$u_1,\dots,u_{j-1}$ would give a linear relation among $u_1,\dots,u_j$
+with coefficient $-1$ on $u_j$, contradicting the independence of the
+$u$'s. So it is one of $w_k,\dots,w_n$. In particular this part of $L'$ is
+not empty, that is $k\le n$. Renumber $w_k,\dots,w_n$ so that the removed
+vector is $w_k$. The remaining list $u_1,\dots,u_k,w_{k+1},\dots,w_n$ has
+the same span as $L'$, which contains the span of $L$, which is $V$. This
+is $(S_k)$.
+\end{proof}
+
+\begin{keyidea}
+In a space spanned by $n$ vectors, every independent list has at most
+$n$ vectors. For example, any $n+1$ vectors in $\F^n$ are dependent, since
+$e_1,\dots,e_n$ span $\F^n$.
+\end{keyidea}
+
+\begin{proposition}[Subspaces of finite-dimensional spaces]
+\label{dimension:prop:subspace-fd}
+Every subspace of a finite-dimensional space is finite-dimensional.
+\end{proposition}
+
+\begin{proof}
+Let $V$ be spanned by a list of length $n$, and let $U$ be a subspace. If
+$U=\{0\}$, the empty list spans $U$. Otherwise we choose vectors of $U$
+one at a time. Pick $u_1\ne0$ in $U$. Having chosen an independent list
+$u_1,\dots,u_k$ in $U$: if it spans $U$, stop; if not, pick
+$u_{k+1}\in U\setminus\spn(u_1,\dots,u_k)$. The new list is still
+independent: in a relation $a_1u_1+\dots+a_{k+1}u_{k+1}=0$, the
+coefficient $a_{k+1}$ must be $0$ (otherwise $u_{k+1}$ would be in the
+span of the others), and then all the $a_j$ are $0$ by independence of
+$u_1,\dots,u_k$. By the replacement lemma every independent list in $V$
+has length at most $n$, so the process stops after at most $n$ choices,
+with a finite list that spans $U$.
+\end{proof}
+
+% =====================================================================
+\section{Bases and coordinates}
+\label{dimension:sec:bases}
+% =====================================================================
+
+\begin{definition}[Basis]
+\label{dimension:def:basis}
+A \emph{basis} of $V$ is a list of vectors of $V$ that is linearly
+independent and spans $V$.
+\end{definition}
+
+\begin{proposition}[Bases and unique coordinates]
+\label{dimension:prop:unique-coordinates}
+A list $v_1,\dots,v_n$ is a basis of $V$ if and only if every $v\in V$ can
+be written in exactly one way as
+\[
+  v=a_1v_1+\dots+a_nv_n\qquad(a_1,\dots,a_n\in\F).
+\]
+\end{proposition}
+
+\begin{proof}
+``Every $v$ can be written in at least one way'' is the statement that the
+list spans $V$. Uniqueness for $v=0$ is the definition of independence;
+uniqueness for every $v$ follows from it, as in the box after
+\cref{dimension:def:independent}. Conversely, uniqueness for $v=0$ is
+independence.
+\end{proof}
+
+\begin{definition}[Coordinates]
+\label{dimension:def:coordinates}
+Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$. The scalars $a_k$ of
+\cref{dimension:prop:unique-coordinates} are the \emph{coordinates} of $v$
+in $\mathcal B$, and the column
+$\coord v{\mathcal B}=(a_1,\dots,a_n)\in\F^n$ is the \emph{coordinate
+column} of $v$.
+\end{definition}
+
+\begin{example}[Bases]
+\label{dimension:ex:bases}
+\leavevmode
+\begin{enumerate}
+  \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is a basis
+        (\cref{dimension:ex:independent}(iii) and
+        \cref{vector-spaces:ex:spans}). The coordinates of $x$ in it are
+        its entries: $\coord x{(e_1,\dots,e_n)}=x$.
+  \item The list $(1,1),(1,-1)$ is a basis of $\R^2$. Given $x=(x_1,x_2)$,
+        the equations $a+b=x_1$ and $a-b=x_2$ have the unique solution
+        $a=\frac{x_1+x_2}2$, $b=\frac{x_1-x_2}2$. For $x=(3,1)$ the
+        coordinates are $a=\frac{3+1}2=2$ and $b=\frac{3-1}2=1$:
+        $(3,1)=2(1,1)+1(1,-1)$ (\cref{dimension:fig:coordinates}).
+  \item The matrices $E_{ij}$ ($1\le i\le m$, $1\le j\le n$) of
+        \cref{vector-spaces:ex:spans} form a basis of $\Fmn mn$, in any
+        order: they span, and $\sum_{i,j}a_{ij}E_{ij}$ is the matrix with
+        entries $a_{ij}$, which is $0$ only if every $a_{ij}$ is $0$.
+  \item The monomials $1,t,\dots,t^m$ form a basis of $\Poly_m(\F)$ when
+        $\F$ has at least $m+1$ elements; independence is
+        \cref{dimension:lem:roots} below.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % grid of the basis b1=(1,1), b2=(1,-1)
+  \begin{scope}
+    \clip (-1.6,-2.6) rectangle (4.6,3.6);
+    \foreach \k in {-4,...,6} {
+      \draw[blue!25] ($(\k,\k)+(-6,6)$) -- ($(\k,\k)+(6,-6)$);
+      \draw[green!30!black!25] ($(\k,-\k)+(-6,-6)$) -- ($(\k,-\k)+(6,6)$);
+    }
+  \end{scope}
+  \draw[->,gray] (-1.6,0) -- (4.8,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-2.6) -- (0,3.8) node[above] {$x_2$};
+  \draw[->,very thick,red!70!black] (0,0) -- (1,1) node[above left] {$b_1$};
+  \draw[->,very thick,green!50!black] (0,0) -- (1,-1)
+    node[below left] {$b_2$};
+  \draw[->,thick,red!70!black,dashed] (0,0) -- (2,2);
+  \draw[->,thick,green!50!black,dashed] (2,2) -- (3,1);
+  \fill[violet] (3,1) circle (2pt) node[right] {$x=(3,1)$};
+  \fill (0,0) circle (1.2pt) node[left] {$0$};
+\end{tikzpicture}
+\caption{Coordinates in the basis $b_1=(1,1)$, $b_2=(1,-1)$ of $\R^2$
+(\cref{dimension:ex:bases}(ii)). The grid lines are the points with an
+integer coordinate. The point $x=(3,1)$ is reached by going $2$ steps
+along $b_1$ and $1$ step along $b_2$: $\coord x{(b_1,b_2)}=(2,1)$, while
+its coordinates in the standard basis are $(3,1)$.}
+\label{dimension:fig:coordinates}
+\end{figure}
+
+\begin{lemma}[A polynomial of degree at most $m$ has at most $m$ roots]
+\label{dimension:lem:roots}
+Let $a_0,\dots,a_m\in\F$, and suppose that $p(t)=a_0+a_1t+\dots+a_mt^m$
+vanishes at $m+1$ distinct points $r_0,\dots,r_m$ of $\F$. Then
+$a_0=a_1=\dots=a_m=0$. Consequently, if $\F$ has at least $m+1$ elements,
+the list $1,t,\dots,t^m$ is linearly independent in $\F^\F$; if $\F$ is
+infinite, two polynomials that are equal as functions have the same
+coefficients.
+\end{lemma}
+
+\begin{proof}
+We prove the first statement by induction on $m$.
+
+\emph{Step 1: $m=0$.} Then $p(t)=a_0$, and $p(r_0)=0$ gives $a_0=0$.
+
+\emph{Step 2: factoring out a root.} Let $m\ge1$, and assume the
+statement for polynomials with coefficients up to degree $m-1$. For $k\ge1$
+we have the identity
+$t^k-r_0^k=(t-r_0)(t^{k-1}+t^{k-2}r_0+\dots+r_0^{k-1})$, checked by
+expanding the right side (all the middle terms cancel). As $p(r_0)=0$,
+\[
+  p(t)=p(t)-p(r_0)=\sum_{k=1}^ma_k(t^k-r_0^k)=(t-r_0)\,q(t),\qquad
+  q(t)=\sum_{k=1}^ma_k\sum_{i=0}^{k-1}t^ir_0^{k-1-i}.
+\]
+Here $q(t)=b_0+b_1t+\dots+b_{m-1}t^{m-1}$, and the coefficient of
+$t^{m-1}$ comes only from $k=m$, $i=m-1$: $b_{m-1}=a_m$.
+
+\emph{Step 3: $a_m=0$.} For $i=1,\dots,m$, $0=p(r_i)=(r_i-r_0)q(r_i)$, and
+$r_i-r_0\ne0$, so $q(r_i)=0$. Thus $q$ has coefficients up to degree
+$m-1$ and vanishes at the $m$ distinct points $r_1,\dots,r_m$. By the
+induction hypothesis all its coefficients vanish; in particular
+$a_m=b_{m-1}=0$.
+
+\emph{Step 4: the other coefficients.} Now $p(t)=a_0+\dots+a_{m-1}t^{m-1}$
+vanishes at the $m$ points $r_0,\dots,r_{m-1}$, and the induction
+hypothesis gives $a_0=\dots=a_{m-1}=0$.
+
+\emph{Consequences.} If $a_0+a_1t+\dots+a_mt^m$ is the zero function and
+$\F$ has $m+1$ distinct elements, it vanishes at them, so all $a_k$ are
+$0$: this is the independence of $1,t,\dots,t^m$. If $\F$ is infinite and
+two polynomials define the same function, their difference is the zero
+function, and all its coefficients vanish.
+\end{proof}
+
+Over $\F_2$ the hypothesis fails for $m=2$: $t^2-t$ vanishes at both
+elements $0$ and $1$ of $\F_2$, and indeed $t^2=t$ as functions on $\F_2$
+(\cref{vector-spaces:ex:polynomials}).
+
+Every finite-dimensional space has a basis. More precisely, bases can be
+obtained from either side: by shrinking a spanning list or by enlarging an
+independent list.
+
+\begin{proposition}[Shrinking and extending to a basis]
+\label{dimension:prop:shrink-extend}
+Let $V$ be finite-dimensional.
+\begin{enumerate}
+  \item Every finite spanning list of $V$ contains a basis of $V$: removing
+        suitable vectors from it leaves a basis.
+  \item Every linearly independent list of $V$ can be extended to a basis
+        of $V$.
+\end{enumerate}
+In particular $V$ has a basis.
+\end{proposition}
+
+\begin{proof}
+(i) Let $v_1,\dots,v_n$ span $V$. If the list is independent, it is a
+basis. Otherwise, by the linear dependence lemma we can remove one vector
+without changing the span. Repeat: each removal shortens the list by one
+and keeps it spanning $V$, so after at most $n$ removals the list is
+independent (the empty list is independent), and is a basis.
+
+(ii) Let $u_1,\dots,u_m$ be independent, and let $w_1,\dots,w_n$ span $V$
+(it exists since $V$ is finite-dimensional). The list
+$u_1,\dots,u_m,w_1,\dots,w_n$ spans $V$. Apply to it the procedure of (i),
+removing at each step the vector $v_j$ given by the linear dependence
+lemma. That vector is never one of the $u$'s: as in the proof of
+\cref{dimension:thm:replacement}, a $u_j$ in the span of $u_1,\dots,
+u_{j-1}$ would contradict the independence of the $u$'s. So the basis
+obtained contains $u_1,\dots,u_m$.
+
+Finally, a finite spanning list exists, and (i) gives a basis.
+\end{proof}
+
+% =====================================================================
+\section{Dimension}
+\label{dimension:sec:dimension}
+% =====================================================================
+
+\begin{theorem}[All bases have the same length]
+\label{dimension:thm:invariance}
+Any two bases of a finite-dimensional space have the same length.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal B_1$ and $\mathcal B_2$ be bases, of lengths $m$ and $n$.
+$\mathcal B_1$ is independent and $\mathcal B_2$ spans, so $m\le n$ by the
+replacement lemma. Exchanging the roles, $n\le m$.
+\end{proof}
+
+\begin{definition}[Dimension]
+\label{dimension:def:dimension}
+The \emph{dimension} $\dim V$ of a finite-dimensional space $V$ is the
+length of any basis of $V$ (well defined by
+\cref{dimension:thm:invariance}). If $V$ is infinite-dimensional we write
+$\dim V=\infty$. When the field must be named we write $\dim_\F V$.
+\end{definition}
+
+\begin{example}[Dimensions]
+\label{dimension:ex:dimensions}
+$\dim\F^n=n$, $\dim\Fmn mn=mn$, and $\dim\Poly_m(\F)=m+1$ when $\F$ has at
+least $m+1$ elements (\cref{dimension:ex:bases}). The space $\{0\}$ has
+the empty basis and dimension $0$. As a complex vector space, $\C$ has
+basis $(1)$ and $\dim_\C\C=1$; as a real vector space it has basis
+$(1,i)$, since $x+iy$ with $x,y\in\R$ is a unique real combination of $1$
+and $i$, so $\dim_\R\C=2$ (\cref{vector-spaces:ex:restriction}). More
+generally $\dim_\R V=2\dim_\C V$ for a finite-dimensional complex space
+(\cref{dimension:exr:complexification}).
+\end{example}
+
+\begin{example}[Infinite-dimensional spaces]
+\label{dimension:ex:infinite}
+If $\F$ is infinite, $\Poly(\F)$ is infinite-dimensional. Indeed, for
+every $m$ the list $1,t,\dots,t^m$ is independent
+(\cref{dimension:lem:roots}). If a list of length $n$ spanned
+$\Poly(\F)$, the replacement lemma applied to $1,t,\dots,t^n$ would give
+$n+1\le n$. In the same way $\F^\infty$ and $\R^\R$ are
+infinite-dimensional (\cref{dimension:exr:infinite}).
+\end{example}
+
+When the dimension is known, only half of the definition of a basis has
+to be checked.
+
+\begin{proposition}[Lists of the right length]
+\label{dimension:prop:right-length}
+Let $\dim V=n<\infty$.
+\begin{enumerate}
+  \item Every independent list in $V$ has length at most $n$, and an
+        independent list of length $n$ is a basis.
+  \item Every spanning list of $V$ has length at least $n$, and a
+        spanning list of length $n$ is a basis.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A basis of $V$ spans $V$ and has length $n$, so an independent list
+has length at most $n$ (replacement lemma). An independent list of length
+$n$ extends to a basis (\cref{dimension:prop:shrink-extend}(ii)), which
+has length $n$; so nothing was added, and the list is a basis.
+
+(ii) A basis is independent with length $n$, so a spanning list has
+length at least $n$. A spanning list of length $n$ contains a basis
+(\cref{dimension:prop:shrink-extend}(i)), of length $n$; so nothing was
+removed.
+\end{proof}
+
+\begin{example}[Checking a basis by counting]
+\label{dimension:ex:counting}
+The list $1,\,t-1,\,(t-1)^2$ is a basis of $\Poly_2(\R)$: it spans
+$\Poly_2(\R)$ (\cref{vector-spaces:exr:poly-span}) and has length
+$3=\dim\Poly_2(\R)$. No independence check is needed.
+\end{example}
+
+\begin{proposition}[Dimension of a subspace]
+\label{dimension:prop:subspace-dim}
+Let $V$ be finite-dimensional and $U$ a subspace. Then $\dim U\le\dim V$,
+with equality only if $U=V$.
+\end{proposition}
+
+\begin{proof}
+$U$ is finite-dimensional (\cref{dimension:prop:subspace-fd}). A basis of
+$U$ is an independent list in $V$, so $\dim U\le\dim V$ by
+\cref{dimension:prop:right-length}(i). If $\dim U=\dim V$, a basis of $U$
+is an independent list in $V$ of length $\dim V$, hence a basis of $V$; it
+spans $V$, and also lies in $U$, so $V=\spn(\text{basis})\subseteq U$.
+\end{proof}
+
+% =====================================================================
+\section{Sums, intersections and complements}
+\label{dimension:sec:sums}
+% =====================================================================
+
+\begin{proposition}[Complements exist]
+\label{dimension:prop:complement}
+Let $V$ be finite-dimensional and $U$ a subspace. Then there is a subspace
+$W$ with $V=U\oplus W$. If $u_1,\dots,u_m$ is a basis of $U$, extended to
+a basis $u_1,\dots,u_m,w_1,\dots,w_k$ of $V$, one can take
+$W=\spn(w_1,\dots,w_k)$.
+\end{proposition}
+
+\begin{proof}
+The extension exists by \cref{dimension:prop:shrink-extend}(ii). Every
+$v\in V$ is $\sum a_iu_i+\sum b_jw_j$, a vector of $U$ plus a vector of
+$W$, so $V=U+W$. If $v\in U\cap W$, then $v=\sum a_iu_i=\sum b_jw_j$, so
+$\sum a_iu_i-\sum b_jw_j=0$, and independence of the basis gives all
+coefficients $0$; so $v=0$, and the sum is direct
+(\cref{vector-spaces:prop:direct-criterion}).
+\end{proof}
+
+\begin{theorem}[Dimension of a sum]
+\label{dimension:thm:sum}
+Let $U$ and $W$ be finite-dimensional subspaces of $V$. Then
+\[
+  \dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\]
+In particular $U+W$ is direct if and only if $\dim(U+W)=\dim U+\dim W$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a common basis.} $U\cap W$ is a subspace of $U$, so
+finite-dimensional; let $x_1,\dots,x_k$ be a basis of it. Extend it to a
+basis $x_1,\dots,x_k,u_1,\dots,u_p$ of $U$ and to a basis
+$x_1,\dots,x_k,w_1,\dots,w_q$ of $W$
+(\cref{dimension:prop:shrink-extend}(ii)). So $\dim(U\cap W)=k$,
+$\dim U=k+p$ and $\dim W=k+q$. We show that
+\[
+  \mathcal L=(x_1,\dots,x_k,u_1,\dots,u_p,w_1,\dots,w_q)
+\]
+is a basis of $U+W$; then $\dim(U+W)=k+p+q=\dim U+\dim W-\dim(U\cap W)$.
+
+\emph{Step 2: $\mathcal L$ spans $U+W$.} Every vector of $U$ is a
+combination of the $x$'s and $u$'s, every vector of $W$ one of the $x$'s
+and $w$'s, so every $u+w$ is a combination of $\mathcal L$. Conversely
+$\mathcal L$ lies in $U+W$.
+
+\emph{Step 3: $\mathcal L$ is independent.} Let
+\[
+  \sum_ia_ix_i+\sum_jb_ju_j+\sum_lc_lw_l=0.
+\]
+Then $\sum_lc_lw_l=-\sum_ia_ix_i-\sum_jb_ju_j$ is in $W$ (left side) and
+in $U$ (right side), hence in $U\cap W$, so $\sum_lc_lw_l=\sum_id_ix_i$
+for some scalars $d_i$. The list $x_1,\dots,x_k,w_1,\dots,w_q$ is
+independent, so the relation $\sum_id_ix_i-\sum_lc_lw_l=0$ forces all
+$c_l=0$. The first equation becomes $\sum_ia_ix_i+\sum_jb_ju_j=0$, and
+the independence of $x_1,\dots,x_k,u_1,\dots,u_p$ gives all $a_i=b_j=0$.
+
+\emph{Step 4: the direct case.} By
+\cref{vector-spaces:prop:direct-criterion}(ii), $U+W$ is direct if and
+only if $U\cap W=\{0\}$, that is $\dim(U\cap W)=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.5cm,-0.4cm)}]
+  % U: plane x3 = 0 ; W: plane x1 = 0 ; intersection: x2-axis
+  \filldraw[blue!70!black,fill=blue!12,opacity=0.85]
+    (-1.5,0,-1.5) -- (2,0,-1.5) -- (2,0,2) -- (-1.5,0,2) -- cycle;
+  \filldraw[green!50!black,fill=green!12,opacity=0.75]
+    (0,-1.2,-1.5) -- (0,2,-1.5) -- (0,2,2) -- (0,-1.2,2) -- cycle;
+  \draw[very thick,red!70!black] (0,0,-1.5) -- (0,0,2.4)
+    node[below left] {$U\cap W$};
+  \node[blue!70!black] at (2.3,0,-1.2) {$U$};
+  \node[green!50!black] at (0.3,2.2,-1.5) {$W$};
+  \fill (0,0,0) circle (1.3pt);
+\end{tikzpicture}
+\caption{Two planes $U$ and $W$ through $0$ in $\R^3$, meeting in a line:
+$\dim(U+W)=2+2-1=3$, so $U+W=\R^3$ although neither plane is $\R^3$
+(\cref{dimension:thm:sum}). Two distinct planes through $0$ in $\R^3$
+always meet in a line, since $\dim(U\cap W)=4-\dim(U+W)\ge4-3=1$.}
+\label{dimension:fig:sum}
+\end{figure}
+
+\begin{corollary}[Direct sums and bases]
+\label{dimension:cor:direct-bases}
+Let $U_1,\dots,U_m$ be finite-dimensional subspaces of $V$, with bases
+$\mathcal B_1,\dots,\mathcal B_m$. The sum $U_1+\dots+U_m$ is direct if
+and only if the concatenated list $\mathcal B_1,\dots,\mathcal B_m$ is
+linearly independent; it is then a basis of $U_1\oplus\dots\oplus U_m$,
+and $\dim(U_1\oplus\dots\oplus U_m)=\dim U_1+\dots+\dim U_m$.
+\end{corollary}
+
+\begin{proof}
+The concatenated list spans the sum, as in Step~2 above. A linear
+relation among it groups as $u_1+\dots+u_m=0$, where $u_k\in U_k$ collects
+the terms from $\mathcal B_k$, and conversely every decomposition
+$u_1+\dots+u_m=0$ arises in this way. If the sum is direct, every $u_k$ is
+$0$ (\cref{vector-spaces:prop:direct-criterion}), and since $\mathcal B_k$
+is independent, all coefficients vanish. If the list is independent and
+$u_1+\dots+u_m=0$, write each $u_k$ in $\mathcal B_k$; independence makes
+all coefficients $0$, so every $u_k=0$, and the sum is direct. The
+dimension count is the length of the list.
+\end{proof}
+
+% =====================================================================
+\section{Infinite-dimensional spaces}
+\label{dimension:sec:infinite}
+% =====================================================================
+
+Bases of infinite-dimensional spaces are infinite, and the definitions
+use sets (or families) instead of lists, with the rule that linear
+combinations are always finite.
+
+\begin{definition}[Independent set, basis of any space]
+\label{dimension:def:hamel}
+A subset $S$ of $V$ is \emph{linearly independent} if every finite list of
+distinct elements of $S$ is linearly independent. A \emph{basis} of $V$ is
+a linearly independent subset that spans $V$. (Such a basis is sometimes
+called a \emph{Hamel basis}, to distinguish it from the bases of
+\emph{Functional Analysis}, where infinite sums are allowed.)
+\end{definition}
+
+For instance $\{1,t,t^2,\dots\}$ is a basis of $\Poly(\R)$, and the
+vectors $e_k=(0,\dots,0,1,0,\dots)$ form a basis of the space of
+sequences with finitely many non-zero terms. They do not span
+$\R^\infty$: the sequence $(1,1,1,\dots)$ is not a finite combination of
+them. Bases of $\R^\infty$ exist, but none can be written down. Their
+existence uses the axiom of choice, in the following form.
+
+\begin{quote}
+\textbf{Zorn's lemma.} Let $\mathcal S$ be a non-empty set of sets,
+partially ordered by inclusion, in which every chain (a subset totally
+ordered by inclusion) has an upper bound in $\mathcal S$. Then
+$\mathcal S$ has a maximal element: an element not strictly contained in
+any other.
+\end{quote}
+Zorn's lemma is equivalent to the axiom of choice; we take it as an axiom
+(see Roman, Chapter~0, or Loehr, Chapter~20, for the equivalence).
+
+\begin{theorem}[Every vector space has a basis]
+\label{dimension:thm:hamel}
+Every linearly independent subset of $V$ is contained in a basis of $V$.
+In particular (starting from $\emptyset$), every vector space has a basis.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the setting.} Let $I_0$ be independent, and let
+$\mathcal S$ be the set of independent subsets of $V$ that contain $I_0$.
+It is non-empty, since $I_0\in\mathcal S$.
+
+\emph{Step 2: chains have upper bounds.} Let $\mathcal C$ be a non-empty
+chain in $\mathcal S$, and $J=\bigcup\mathcal C$ (for the empty chain,
+$I_0$ is an upper bound). $J$ contains $I_0$. It is independent: a finite
+list $s_1,\dots,s_k$ of distinct elements of $J$ has $s_i\in C_i$ for some
+$C_i\in\mathcal C$; the chain is totally ordered, so one of
+$C_1,\dots,C_k$ contains the others, and it contains all the $s_i$; as it
+is independent, so is the list. Hence $J\in\mathcal S$, and it contains
+every member of $\mathcal C$.
+
+\emph{Step 3: a maximal element is a basis.} By Zorn's lemma $\mathcal S$
+has a maximal element $B$. It is independent; we show it spans $V$. Let
+$v\in V$. If $v\notin\spn(B)$, then $B\cup\{v\}$ is independent: in a
+relation $av+\sum a_is_i=0$ with distinct $s_i\in B$, $a=0$ (otherwise
+$v\in\spn(B)$), and then all $a_i=0$. This contradicts the maximality of
+$B$. So $V=\spn(B)$.
+\end{proof}
+
+\begin{remark}[Dimension of an infinite-dimensional space]
+\label{dimension:rem:cardinal}
+Any two bases of a vector space have the same cardinality (Roman,
+Chapter~1), which is then the dimension. We shall not need this: from
+\cref{ch:duality} on, infinite-dimensional spaces appear only as examples
+and counterexamples.
+\end{remark}
+
+\begin{mlthread}
+A data matrix whose columns (features) are linearly dependent has a
+redundant feature: one column is a combination of the others. Linear
+regression on such data has no unique solution, the phenomenon called
+\emph{collinearity}. The dimension of the span of the data points is the
+number of independent directions in which the data vary; it can be much
+smaller than the number of features, and principal component analysis
+(\cref{ch:svd}) estimates it. The size of an embedding layer is the
+dimension of the space into which a network maps its inputs.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 2A (span and linear independence, the linear dependence
+lemma, the length of independent and spanning lists), 2B (bases), 2C
+(dimension, dimension of a sum). \textbf{Johnston.} 1.1 and 1.2 (linear
+independence, bases, dimension, coordinates). \textbf{Roman.} Chapter~1
+(bases in arbitrary dimension, via Zorn's lemma; the cardinality of
+bases). \textbf{Loehr.} Chapter~1 (bases and dimension over an arbitrary
+field) and Chapter~20 (Zorn's lemma).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A list is independent if $0$ is its combination only with zero
+        coefficients; in a dependent list some vector lies in the span of
+        the previous ones and can be removed without changing the span.
+  \item Replacement lemma: an independent list is never longer than a
+        spanning list.
+  \item A basis is an independent spanning list; equivalently, every
+        vector has unique coordinates in it. Spanning lists shrink to
+        bases, independent lists extend to bases.
+  \item All bases of a finite-dimensional space have the same length, its
+        dimension. With $\dim V=n$, an independent or a spanning list of
+        length $n$ is a basis, and a subspace of dimension $n$ is $V$.
+  \item $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$; complements exist; in a
+        direct sum, bases concatenate and dimensions add.
+  \item Every vector space, finite-dimensional or not, has a basis (Zorn's
+        lemma).
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Independent or not?]
+\label{dimension:exr:which}
+Decide whether each list is linearly independent. If it is dependent,
+give a linear relation.
+(a) $(1,2,3),(4,5,6),(7,8,9)$ in $\R^3$;
+(b) $(1,1,0),(0,1,1),(1,0,1)$ in $\R^3$;
+(c) the same list in $\F_2^3$;
+(d) $\sin,\cos$ in $\R^\R$;
+(e) $1,\cos^2,\sin^2$ in $\R^\R$;
+(f) $t\mapsto e^t$, $t\mapsto e^{2t}$ in $\R^\R$.
+\end{exercise}
+
+\begin{exercise}[The field matters]
+\label{dimension:exr:field}
+In $\C^2$ let $v=(1,i)$ and $w=(i,-1)$. Show that $v,w$ is linearly
+dependent when $\C^2$ is a complex vector space, and linearly independent
+when it is a real vector space.
+\end{exercise}
+
+\begin{exercise}[A triangular change]
+\label{dimension:exr:triangular}
+Let $v_1,\dots,v_m$ be independent. Show that
+$v_1-v_2,\ v_2-v_3,\ \dots,\ v_{m-1}-v_m,\ v_m$ is independent and has the
+same span.
+\end{exercise}
+
+\begin{exercise}[A subspace of polynomials]
+\label{dimension:exr:poly}
+Let $U=\{p\in\Poly_4(\R):p(1)=0\}$. Show that
+$t-1,(t-1)^2,(t-1)^3,(t-1)^4$ is a basis of $U$, and find $\dim U$.
+\hint{for spanning, expand $p(t)=p\bigl((t-1)+1\bigr)$ by the binomial
+formula.}
+\end{exercise}
+
+\begin{exercise}[Symmetric and antisymmetric matrices]
+\label{dimension:exr:symmetric}
+Find a basis and the dimension of the subspace of symmetric matrices, and
+of the subspace of antisymmetric matrices, in $\R^{n\times n}$
+(\cref{vector-spaces:exr:symmetric}). Check that the dimensions add up to
+$n^2$.
+\end{exercise}
+
+\begin{exercise}[Intersections are large]
+\label{dimension:exr:intersection}
+Let $U$ and $W$ be subspaces of $\R^5$ with $\dim U=\dim W=3$. Show that
+$U\cap W\ne\{0\}$. More generally, if $\dim U+\dim W>\dim V$, then
+$U\cap W\ne\{0\}$.
+\end{exercise}
+
+\begin{exercise}[Counting bases over $\F_2$]
+\label{dimension:exr:count}
+(a) How many vectors does $\F_2^n$ have? (b) How many bases (ordered lists)
+does $\F_2^2$ have? (c) Show that $\F_2^n$ has
+$(2^n-1)(2^n-2)(2^n-4)\cdots(2^n-2^{n-1})$ bases.
+\hint{choose the vectors one at a time: the $k$-th must avoid the span
+of the previous $k-1$, which has $2^{k-1}$ elements.}
+\end{exercise}
+
+\begin{exercise}[Infinite-dimensional spaces]
+\label{dimension:exr:infinite}
+Show that $\F^\infty$ is infinite-dimensional for every field $\F$, and
+that $\R^\R$ is infinite-dimensional.
+\end{exercise}
+
+\begin{exercise}[No inclusion--exclusion for three subspaces]
+\label{dimension:exr:three}
+Find three subspaces $U_1,U_2,U_3$ of $\R^2$ for which
+\[
+  \dim(U_1+U_2+U_3)\ne\sum_k\dim U_k-\sum_{j<k}\dim(U_j\cap U_k)
+  +\dim(U_1\cap U_2\cap U_3).
+\]
+\end{exercise}
+
+\begin{exercise}[Real dimension of a complex space]
+\label{dimension:exr:complexification}
+Let $V$ be a complex vector space with basis $v_1,\dots,v_n$. Show that
+$v_1,iv_1,\dots,v_n,iv_n$ is a basis of $V$ as a real vector space, so
+that $\dim_\R V=2\dim_\C V$.
+\end{exercise}

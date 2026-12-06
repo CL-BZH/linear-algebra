@@ -1,0 +1,494 @@
+% Reading guide to Axler, Chapter 5: Eigenvalues and Eigenvectors
+\chapter{Eigenvalues and Eigenvectors}
+\label{ax5}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.40\linewidth}p{0.13\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Topic & Axler & The book \\
+\midrule
+invariant subspaces, eigenvalues, eigenvectors & 5.1--5.12 &
+  Definitions~\bookref{eigen:def:invariant},
+  \bookref{eigen:def:eigenvalue};
+  Theorem~\bookref{eigen:thm:independent} \\
+polynomials applied to operators & 5.13--5.18 &
+  Proposition~\bookref{eigen:prop:evaluation} \\
+existence of eigenvalues over $\C$ & 5.19 &
+  Corollary~\bookref{eigen:cor:exists} \\
+minimal polynomial & 5.21--5.32 &
+  Definition~\bookref{eigen:def:minimal},
+  Proposition~\bookref{eigen:prop:minimal-unique},
+  Theorem~\bookref{eigen:thm:minimal-roots} \\
+odd dimension over $\R$ & 5.33--5.34 & see below \\
+upper-triangular matrices & 5.35--5.47 &
+  Proposition~\bookref{triangular:prop:flag},
+  Lemma~\bookref{triangular:lem:diagonal},
+  Theorem~\bookref{triangular:thm:triangularisation} \\
+diagonalisable operators & 5.48--5.65 &
+  Lemma~\bookref{triangular:lem:split},
+  Theorem~\bookref{triangular:thm:diagonalisable},
+  Corollary~\bookref{triangular:cor:distinct} \\
+Gershgorin disks & 5.66--5.67 & not in the book \\
+commuting operators & 5.71--5.78 &
+  Lemma~\bookref{triangular:lem:commute},
+  Theorems~\bookref{triangular:thm:simultaneous},
+  \bookref{triangular:thm:common-eigenvector} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Axler does differently}
+% =====================================================================
+
+\paragraph{No determinants.} Axler proves that the minimal polynomial
+exists and has degree at most $\dim V$ by induction on $\dim V$ (5.22),
+applying the induction hypothesis to $T$ restricted to $\Img q(T)$. The
+book gets a non-zero annihilating polynomial from $\dim\Lin(V)=n^2$
+(Lemma~\bookref{eigen:lem:annihilating}) and the bound $\deg m_T\le n$
+from Cayley--Hamilton (Theorem~\bookref{triangular:thm:cayley-hamilton}),
+after the characteristic polynomial. Axler's route is self-contained and
+short; the book's gives the characteristic polynomial as well.
+
+\paragraph{Odd dimension.} Axler shows that every operator on an
+odd-dimensional real space has an eigenvalue (5.34), via the fact that
+$\Ker(T^2+bT+c\id)$ has even dimension when $b^2<4c$ (5.33). In the book
+the same follows from $\chi_T$: it has odd degree, so it has a real root
+by the intermediate value theorem, and that root is an eigenvalue
+(Theorem~\bookref{eigen:thm:characteristic}). The book proves instead that
+every real operator has an invariant subspace of dimension $1$ or $2$
+(Theorem~\bookref{eigen:thm:real-invariant}).
+
+\paragraph{The same criterion for triangular form.} Axler's 5.44 (an
+upper-triangular matrix exists iff the minimal polynomial is a product of
+factors $z-\lambda$) is exactly
+Theorem~\bookref{triangular:thm:triangularisation}.
+Axler's 5.62 (diagonalisable iff the minimal polynomial has distinct
+linear factors) is part of Theorem~\bookref{triangular:thm:diagonalisable}.
+
+\paragraph{Gershgorin.} Axler's disk theorem (5.67) locates the
+eigenvalues from the entries of a matrix. The book does not prove it;
+Exercise~5A.16 below is a first, cruder version.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Eigenvalues lie in $\F$]
+For Axler, as in the book, an eigenvalue of an operator on a real space is
+a real number. The non-real roots of the minimal polynomial of a real
+operator are not eigenvalues of $T$; they are eigenvalues of its
+complexification (Exercises~5A.17--5A.18).
+\end{pitfall}
+
+\begin{pitfall}[Infinite dimension]
+Several 5A exercises live on $\Poly(\R)$ or $\F^\infty$. There an injective
+operator need not be invertible, and an operator need not have a minimal
+polynomial. Check each step that uses finite dimension.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 5A}
+
+\begin{axexercise}{5A.1}{}
+Let $U$ be a subspace of $V$ and $T\in\Lin(V)$. Show that $U$ is
+invariant under $T$ if (a) $U\subseteq\Ker T$, or (b) $\Img T\subseteq U$.
+\end{axexercise}
+\solutionhead
+Let $u\in U$. (a) $Tu=0\in U$. (b) $Tu\in\Img T\subseteq U$.
+
+\begin{axexercise}{5A.2--5A.3}{}
+Show that a sum of finitely many $T$-invariant subspaces, and the
+intersection of any family of $T$-invariant subspaces, are $T$-invariant.
+\end{axexercise}
+\solutionhead
+If $v=v_1+\dots+v_m$ with $v_k\in V_k$, then $Tv=Tv_1+\dots+Tv_m$ with
+$Tv_k\in V_k$. If $v$ lies in every member of the family, so does $Tv$.
+
+\begin{axexercise}{5A.4}{}
+Prove or refute: if $V$ is finite-dimensional, a subspace invariant under
+every operator on $V$ is $\{0\}$ or $V$.
+\end{axexercise}
+\solutionhead
+True. Suppose $\{0\}\ne U\ne V$. Take $u\in U$, $u\ne0$, and $w\in V$,
+$w\notin U$. Extend $u$ to a basis of $V$ and let $T$ send $u$ to $w$ and
+the other basis vectors to $0$
+(Theorem~\bookref{linear-maps:thm:basis-values}). Then $Tu=w\notin U$, so
+$U$ is not invariant under $T$.
+
+\begin{axexercise}{5A.5}{}
+Find the eigenvalues of $T(x,y)=(-3y,x)$ on $\R^2$.
+\end{axexercise}
+\solutionhead
+$T(x,y)=\lambda(x,y)$ means $-3y=\lambda x$ and $x=\lambda y$, hence
+$-3y=\lambda^2y$. If $y=0$ then $x=0$. Otherwise $\lambda^2=-3$, which has
+no real solution. So $T$ has no eigenvalues.
+
+\begin{axexercise}{5A.6}{}
+Find the eigenvalues and eigenvectors of $T(w,z)=(z,w)$ on $\F^2$.
+\end{axexercise}
+\solutionhead
+$z=\lambda w$ and $w=\lambda z$ give $w=\lambda^2w$; $w=0$ forces $z=0$,
+so $\lambda^2=1$. The eigenvalue $1$ has eigenvectors $(w,w)$, and $-1$
+has eigenvectors $(w,-w)$, with $w\ne0$.
+
+\begin{axexercise}{5A.7}{}
+Same for $T(z_1,z_2,z_3)=(2z_2,0,5z_3)$ on $\F^3$.
+\end{axexercise}
+\solutionhead
+The equations are $2z_2=\lambda z_1$, $0=\lambda z_2$, $5z_3=\lambda z_3$.
+If $\lambda\ne0$: $z_2=0$, then $\lambda z_1=0$ gives $z_1=0$, so
+$z_3\ne0$ and $\lambda=5$. If $\lambda=0$: $z_2=z_3=0$. Eigenvalue $0$
+with eigenvectors $(z_1,0,0)$, eigenvalue $5$ with eigenvectors
+$(0,0,z_3)$, the free coordinate non-zero.
+
+\begin{axexercise}{5A.8}{}
+If $P^2=P$, every eigenvalue of $P$ is $0$ or $1$.
+\end{axexercise}
+\solutionhead
+If $Pv=\lambda v$ with $v\ne0$, then $\lambda v=Pv=P^2v=\lambda^2v$, so
+$\lambda^2=\lambda$.
+
+\begin{axexercise}{5A.9}{}
+Eigenvalues and eigenvectors of differentiation on $\Poly(\R)$.
+\end{axexercise}
+\solutionhead
+Let $p'=\lambda p$ with $p\ne0$. If $\lambda\ne0$, the two sides have
+degrees $\deg p'<\deg p=\deg\lambda p$ (or $p'=0\ne\lambda p$), which is
+impossible. So $\lambda=0$, and the eigenvectors are the non-zero
+constants.
+
+\begin{axexercise}{5A.10}{}
+Same for $(Tp)(x)=xp'(x)$ on $\Poly_4(\R)$.
+\end{axexercise}
+\solutionhead
+$T(x^k)=kx^k$, so $0,1,2,3,4$ are eigenvalues with eigenvectors $x^k$.
+These are five distinct eigenvalues in a space of dimension $5$, so there
+are no others and each eigenspace is a line
+(Theorem~\bookref{eigen:thm:independent}). The eigenvectors for $k$ are
+the $cx^k$ with $c\ne0$.
+
+\begin{axexercise}{5A.11}{}
+For $V$ finite-dimensional and $\alpha\in\F$, find $\delta>0$ such that
+$T-\lambda\id$ is invertible whenever $0<\abs{\alpha-\lambda}<\delta$.
+\end{axexercise}
+\solutionhead
+$T$ has finitely many eigenvalues. Let $\delta$ be the least
+$\abs{\alpha-\mu}$ over the eigenvalues $\mu\ne\alpha$ (or $\delta=1$ if
+there are none). If $0<\abs{\alpha-\lambda}<\delta$, $\lambda$ is not an
+eigenvalue, so $T-\lambda\id$ is injective, hence invertible since $V$ is
+finite-dimensional.
+
+\begin{axexercise}{5A.12}{}
+$V=U\oplus W$ with $U$, $W$ non-zero, and $P(u+w)=u$. Find the eigenvalues
+and eigenvectors of $P$.
+\end{axexercise}
+\solutionhead
+$P(u+w)=\lambda(u+w)$ reads $(1-\lambda)u=\lambda w$. The left side is in
+$U$, the right in $W$, so both are $0$. If $\lambda\notin\{0,1\}$ this
+gives $u=w=0$. For $\lambda=1$: $w=0$, and the eigenvectors are the
+non-zero vectors of $U$. For $\lambda=0$: $u=0$, and they are the non-zero
+vectors of $W$.
+
+\begin{axexercise}{5A.13}{}
+For $S$ invertible, compare the eigenvalues and eigenvectors of $T$ and
+$S^{-1}TS$.
+\end{axexercise}
+\solutionhead
+$S^{-1}TSv=\lambda v$ if and only if $T(Sv)=\lambda Sv$, and $Sv\ne0$ iff
+$v\ne0$. So the eigenvalues agree, and $v$ is an eigenvector of $S^{-1}TS$
+iff $Sv$ is an eigenvector of $T$, for the same eigenvalue.
+
+\begin{axexercise}{5A.14}{}
+An operator on $\R^4$ with no eigenvalue.
+\end{axexercise}
+\solutionhead
+$T(x_1,x_2,x_3,x_4)=(-x_2,x_1,-x_4,x_3)$. Then $T^2=-\id$, so
+$Tv=\lambda v$ with $v\ne0$ gives $\lambda^2v=-v$, $\lambda^2=-1$: no real
+$\lambda$.
+
+\begin{axexercise}{5A.15}{}
+For $V$ finite-dimensional, $T$ and its dual $T'$ have the same
+eigenvalues.
+\end{axexercise}
+\solutionhead
+$(T-\lambda\id)'=T'-\lambda\id$
+(Proposition~\bookref{duality:prop:transpose-algebra}), and an operator
+and its dual have the same rank
+(Theorem~\bookref{duality:thm:transpose-kernel}). So $T-\lambda\id$ is
+not invertible iff $T'-\lambda\id$ is not.
+
+\begin{axexercise}{5A.16}{}
+If $\lambda$ is an eigenvalue of $T$ and $A$ is the matrix of $T$ in some
+basis, then $\abs\lambda\le n\max_{j,k}\abs{A_{jk}}$.
+\end{axexercise}
+\solutionhead
+Let $Tv=\lambda v$, $v=\sum_kc_kv_k\ne0$, and choose $j$ with
+$\abs{c_j}=\max_k\abs{c_k}>0$. Row $j$ of $Tv=\lambda v$ reads
+$\lambda c_j=\sum_kA_{jk}c_k$, so
+\[
+  \abs\lambda\abs{c_j}\le\sum_k\abs{A_{jk}}\abs{c_k}
+  \le n\max_{j,k}\abs{A_{jk}}\cdot\abs{c_j}.
+\]
+Divide by $\abs{c_j}$.
+
+\begin{axexercise}{5A.17}{}
+For $\F=\R$ and $\lambda\in\R$: $\lambda$ is an eigenvalue of $T$ iff it
+is one of the complexification $T_\C$.
+\end{axexercise}
+\solutionhead
+Recall $T_\C(u+iv)=Tu+iTv$. If $Tv=\lambda v$, $v\ne0$, then
+$T_\C(v+i0)=\lambda(v+i0)$. Conversely, if $T_\C(u+iv)=\lambda(u+iv)$ with
+$\lambda$ real, comparing real and imaginary parts gives $Tu=\lambda u$
+and $Tv=\lambda v$, and $u$ or $v$ is non-zero.
+
+\begin{axexercise}{5A.18}{}
+For $\F=\R$: $\lambda\in\C$ is an eigenvalue of $T_\C$ iff
+$\conj\lambda$ is.
+\end{axexercise}
+\solutionhead
+Write $\lambda=a+ib$. $T_\C(u+iv)=\lambda(u+iv)$ means
+$Tu=au-bv$ and $Tv=av+bu$. Then
+\[
+  T_\C(u-iv)=(au-bv)-i(av+bu)=(a-ib)(u-iv),
+\]
+and $u-iv\ne0$. The converse is the same argument applied to
+$\conj\lambda$.
+
+\begin{axexercise}{5A.19}{}
+The forward shift $T(z_1,z_2,\dots)=(0,z_1,z_2,\dots)$ on $\F^\infty$ has
+no eigenvalue.
+\end{axexercise}
+\solutionhead
+$Tz=\lambda z$ reads $0=\lambda z_1$ and $z_k=\lambda z_{k+1}$. If
+$\lambda=0$, it gives $z=0$. If $\lambda\ne0$, $z_1=0$, and then each
+$z_{k+1}=z_k/\lambda$ is $0$ by induction.
+
+\begin{axexercise}{5A.20}{}
+The backward shift $S(z_1,z_2,\dots)=(z_2,z_3,\dots)$: every $\lambda\in\F$
+is an eigenvalue; find the eigenvectors.
+\end{axexercise}
+\solutionhead
+$Sz=\lambda z$ means $z_{k+1}=\lambda z_k$ for all $k$, that is,
+$z=z_1(1,\lambda,\lambda^2,\dots)$. The eigenvectors for $\lambda$ are
+the non-zero multiples of $(1,\lambda,\lambda^2,\dots)$.
+
+\begin{axexercise}{5A.21}{}
+For $T$ invertible and $\lambda\ne0$: $\lambda$ is an eigenvalue of $T$
+iff $1/\lambda$ is one of $T^{-1}$; and $T$, $T^{-1}$ have the same
+eigenvectors.
+\end{axexercise}
+\solutionhead
+$Tv=\lambda v$ iff $v=\lambda T^{-1}v$ iff $T^{-1}v=\lambda^{-1}v$. Neither
+$T$ nor $T^{-1}$ has the eigenvalue $0$ (they are injective), so every
+eigenvector of either is covered by this equivalence.
+
+\begin{axexercise}{5A.22}{}
+If $Tu=3w$ and $Tw=3u$ for non-zero $u$, $w$, then $3$ or $-3$ is an
+eigenvalue.
+\end{axexercise}
+\solutionhead
+$T(u+w)=3(u+w)$ and $T(u-w)=-3(u-w)$. If both $u+w$ and $u-w$ were $0$,
+then $2u=0$ and $u=0$. So one of them is an eigenvector.
+
+\begin{axexercise}{5A.23}{}
+For $V$ finite-dimensional, $ST$ and $TS$ have the same eigenvalues.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: $\lambda=0$.} If $ST$ is invertible, $T$ is injective and
+$S$ surjective, so both are invertible
+(Theorem~\bookref{linear-maps:thm:operator-invertible}); conversely a
+composite of invertible maps is invertible. So $ST$ is invertible iff $S$
+and $T$ are, iff $TS$ is.
+
+\emph{Step 2: $\lambda\ne0$.} If $STv=\lambda v$, $v\ne0$, then $Tv\ne0$
+(else $\lambda v=0$), and $TS(Tv)=T(STv)=\lambda Tv$. By symmetry the
+converse holds.
+
+\begin{axexercise}{5A.24}{}
+For $A\in\Fmn nn$ and $Tx=Ax$: if each row of $A$, or each column of $A$,
+sums to $1$, then $1$ is an eigenvalue.
+\end{axexercise}
+\solutionhead
+(a) $A\mathbf 1=\mathbf 1$ for $\mathbf1=(1,\dots,1)\tp$. (b) Then
+$A\tp$ has rows summing to $1$, so $A\tp-I=(A-I)\tp$ is not invertible;
+$A-I$ has the same rank, so it is not invertible either.
+
+\begin{axexercise}{5A.25}{}
+If $u$, $w$ and $u+w$ are eigenvectors, then $u$ and $w$ have the same
+eigenvalue.
+\end{axexercise}
+\solutionhead
+Let $Tu=au$, $Tw=bw$, $T(u+w)=c(u+w)$. Then $(a-c)u+(b-c)w=0$. If $a\ne b$,
+$u$ and $w$ would be independent
+(Theorem~\bookref{eigen:thm:independent}), so $a=c=b$, a contradiction.
+
+\begin{axexercise}{5A.26}{}
+If every non-zero vector is an eigenvector of $T$, then $T$ is a multiple
+of $\id$.
+\end{axexercise}
+\solutionhead
+Write $Tv=\lambda_vv$ for $v\ne0$. If $v$, $w$ are independent, $v+w$ is
+an eigenvector, so $\lambda_v=\lambda_w$ by 5A.25. If $w=cv$, then
+$Tw=cTv=\lambda_vw$. So all $\lambda_v$ equal one $\lambda$, and
+$T=\lambda\id$.
+
+\begin{axexercise}{5A.27}{}
+If $1\le k\le\dim V-1$ and every $k$-dimensional subspace is $T$-invariant,
+then $T$ is a multiple of $\id$.
+\end{axexercise}
+\solutionhead
+Let $v\ne0$; extend it to a basis $v,w_2,\dots,w_n$. For $S\subseteq
+\{2,\dots,n\}$ with $k-1$ elements, $U_S=\spn(v,w_i:i\in S)$ has dimension
+$k$, so it is invariant. A vector $av+\sum_ib_iw_i$ lies in $U_S$ iff
+$b_i=0$ for $i\notin S$. Since $k-1<n-1$, each $i$ lies outside some $S$,
+so $\bigcap_SU_S=\spn(v)$, which is invariant by 5A.3. So $v$ is an
+eigenvector, and 5A.26 concludes.
+
+\begin{axexercise}{5A.28}{}
+$T$ has at most $1+\dim\Img T$ distinct eigenvalues.
+\end{axexercise}
+\solutionhead
+Take eigenvectors $v_1,\dots,v_m$ for the distinct non-zero eigenvalues
+$\lambda_1,\dots,\lambda_m$. Each $v_k=T(v_k/\lambda_k)\in\Img T$, and the
+list is independent, so $m\le\dim\Img T$. Add $1$ for a possible
+eigenvalue $0$.
+
+\begin{axexercise}{5A.29}{}
+If $-4$, $5$, $\sqrt7$ are eigenvalues of $T\in\Lin(\R^3)$, then
+$Tx-9x=(-4,5,\sqrt7)$ has a solution.
+\end{axexercise}
+\solutionhead
+$T$ has at most three eigenvalues, so $9$ is not one. Then $T-9\id$ is
+injective, hence surjective.
+
+\begin{axexercise}{5A.30}{}
+If $(T-2\id)(T-3\id)(T-4\id)=0$, every eigenvalue is $2$, $3$ or $4$.
+\end{axexercise}
+\solutionhead
+For $Tv=\lambda v$, $v\ne0$: $0=(\lambda-2)(\lambda-3)(\lambda-4)v$.
+
+\begin{axexercise}{5A.31}{}
+An operator on $\R^2$ with $T^4=-\id$.
+\end{axexercise}
+\solutionhead
+The rotation by $\pi/4$,
+$\frac1{\sqrt2}\begin{psmallmatrix}1&-1\\1&1\end{psmallmatrix}$: four
+times it is the rotation by $\pi$, which is $-\id$.
+
+\begin{axexercise}{5A.32}{}
+If $T$ has no eigenvalue and $T^4=\id$, then $T^2=-\id$.
+\end{axexercise}
+\solutionhead
+$0=T^4-\id=(T-\id)(T+\id)(T^2+\id)$. $T-\id$ and $T+\id$ are injective
+($\pm1$ are not eigenvalues), so their composite is injective, and
+$(T^2+\id)v=0$ for every $v$. No finite dimension is needed.
+
+\begin{axexercise}{5A.33}{}
+$T$ is injective (surjective) iff $T^m$ is.
+\end{axexercise}
+\solutionhead
+Composites of injective (surjective) maps are injective (surjective). If
+$T^m$ is injective and $Tv=0$, then $T^mv=0$, so $v=0$. If $T^m$ is
+surjective, $V=\Img T^m=T(\Img T^{m-1})\subseteq\Img T$.
+
+\begin{axexercise}{5A.34}{}
+In finite dimension, $v_1,\dots,v_m$ is independent iff they are
+eigenvectors of one operator for distinct eigenvalues.
+\end{axexercise}
+\solutionhead
+If independent, extend to a basis $v_1,\dots,v_n$ and let $Tv_k=kv_k$.
+The converse is Theorem~\bookref{eigen:thm:independent}.
+
+\begin{axexercise}{5A.35--5A.36}{}
+For distinct reals $\lambda_k$, the functions $e^{\lambda_kx}$ are
+independent; for distinct positive $\lambda_k$, so are the
+$\cos(\lambda_kx)$.
+\end{axexercise}
+\solutionhead
+Let $V$ be the span of the functions; it is finite-dimensional. $D=d/dx$
+maps $V$ into $V$ in the first case, with $De^{\lambda_kx}=
+\lambda_ke^{\lambda_kx}$: eigenvectors for distinct eigenvalues. In the
+second, $D^2$ maps $V$ into $V$, with $D^2\cos(\lambda_kx)=
+-\lambda_k^2\cos(\lambda_kx)$, and the $-\lambda_k^2$ are distinct because
+the $\lambda_k$ are positive and distinct.
+Theorem~\bookref{eigen:thm:independent} concludes in both cases.
+
+\begin{axexercise}{5A.37}{}
+$\mathcal A(S)=TS$ on $\Lin(V)$ has the same eigenvalues as $T$.
+\end{axexercise}
+\solutionhead
+If $Tv=\lambda v$, $v\ne0$, choose a linear form $\varphi\ne0$ and let
+$Sx=\varphi(x)v$. Then $S\ne0$ and $TS=\lambda S$. Conversely, if
+$TS=\lambda S$, $S\ne0$, pick $u$ with $Su\ne0$: $T(Su)=\lambda Su$.
+
+\begin{axexercise}{5A.38}{}
+For $U$ invariant under $T$: (a) $(T/U)(v+U)=Tv+U$ defines an operator on
+$V/U$; (b) each eigenvalue of $T/U$ is one of $T$.
+\end{axexercise}
+\solutionhead
+(a) If $v+U=w+U$, then $v-w\in U$, so $Tv-Tw=T(v-w)\in U$ and
+$Tv+U=Tw+U$. Linearity follows from that of $T$ and of the operations on
+$V/U$.
+
+(b) \emph{Step 1.} Let $(T/U)(v+U)=\lambda(v+U)$ with $v\notin U$; then
+$u:=(T-\lambda\id)v\in U$.
+
+\emph{Step 2.} Suppose $\lambda$ is not an eigenvalue of $T$. Then
+$T-\lambda\id$ is injective, and it maps $U$ into $U$; an injective
+operator on the finite-dimensional $U$ is surjective, so
+$u=(T-\lambda\id)u'$ with $u'\in U$.
+
+\emph{Step 3.} Then $(T-\lambda\id)(v-u')=0$ with $v-u'\ne0$ (as
+$v\notin U$), contradicting Step~2.
+
+\begin{axexercise}{5A.39}{}
+For $V\ne\{0\}$ finite-dimensional: $T$ has an eigenvalue iff some
+subspace of dimension $\dim V-1$ is $T$-invariant.
+\end{axexercise}
+\solutionhead
+If $\lambda$ is an eigenvalue, $\Img(T-\lambda\id)$ has dimension at most
+$n-1$; let $W\supseteq\Img(T-\lambda\id)$ have dimension $n-1$. For $w\in
+W$, $Tw=(T-\lambda\id)w+\lambda w\in W$. Conversely, if $U$ is invariant of
+dimension $n-1$, $V/U$ has dimension $1$, so $T/U$ is a multiple $\mu$ of
+the identity and $\mu$ is an eigenvalue of $T/U$, hence of $T$ by 5A.38.
+
+\begin{axexercise}{5A.40--5A.41}{}
+For $S$ invertible, $p(STS^{-1})=Sp(T)S^{-1}$. A $T$-invariant subspace
+is $p(T)$-invariant for every polynomial $p$.
+\end{axexercise}
+\solutionhead
+$(STS^{-1})^k=ST^kS^{-1}$ (the inner factors $S^{-1}S$ cancel), and both
+sides are linear in $p$. If $T(U)\subseteq U$, then $T^k(U)\subseteq U$ by
+induction, and a linear combination of maps sending $U$ into $U$ does
+too.
+
+\begin{axexercise}{5A.42}{}
+$T(x_1,\dots,x_n)=(x_1,2x_2,\dots,nx_n)$ on $\F^n$: (a) eigenvalues and
+eigenvectors; (b) all invariant subspaces.
+\end{axexercise}
+\solutionhead
+(a) $Te_k=ke_k$: $n$ distinct eigenvalues in dimension $n$, so the
+eigenvectors for $k$ are the non-zero multiples of $e_k$.
+
+(b) The invariant subspaces are the $\spn(e_k:k\in S)$,
+$S\subseteq\{1,\dots,n\}$. These are invariant since $Te_k=ke_k$.
+Conversely let $U$ be invariant. For each $k$ the polynomial
+$p_k=\prod_{j\ne k}(t-j)/(k-j)$ satisfies $p_k(T)x=x_ke_k$. By 5A.41,
+$x\in U$ implies $x_ke_k\in U$ for all $k$. Hence $U=\spn(e_k:e_k\in U)$.
+
+\begin{axexercise}{5A.43}{}
+If $\dim V>1$, not every operator on $V$ is a polynomial in $T$.
+\end{axexercise}
+\solutionhead
+Any two polynomials in $T$ commute
+(Proposition~\bookref{eigen:prop:evaluation}). But for $\dim V\ge2$ there
+are operators that do not commute: with matrices in a basis,
+$E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}$.

@@ -492,3 +492,308 @@ Any two polynomials in $T$ commute
 (Proposition~\bookref{eigen:prop:evaluation}). But for $\dim V\ge2$ there
 are operators that do not commute: with matrices in a basis,
 $E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}$.
+
+\subsection*{Section 5B}
+
+From here on $V$ is finite-dimensional whenever a minimal polynomial is
+mentioned, and $m_T$ denotes the minimal polynomial of $T$.
+
+\begin{axexercise}{5B.1}{}
+$9$ is an eigenvalue of $T^2$ iff $3$ or $-3$ is an eigenvalue of $T$.
+\end{axexercise}
+\solutionhead
+If $Tv=\pm3v$, then $T^2v=9v$. Conversely let $T^2v=9v$, $v\ne0$, so
+$(T-3\id)(T+3\id)v=0$. If $(T+3\id)v=0$, $-3$ is an eigenvalue. Otherwise
+$w=(T+3\id)v\ne0$ satisfies $Tw=3w$.
+
+\begin{axexercise}{5B.2}{}
+If $V$ is complex and $T$ has no eigenvalue, every non-zero invariant
+subspace is infinite-dimensional.
+\end{axexercise}
+\solutionhead
+If $U\ne\{0\}$ were invariant and finite-dimensional, $T|_U$ would have an
+eigenvalue (Corollary~\bookref{eigen:cor:exists}), which is an eigenvalue
+of $T$.
+
+\begin{axexercise}{5B.3}{}
+$T(x)=(s,\dots,s)$ with $s=x_1+\dots+x_n$, on $\F^n$: eigenvalues,
+eigenvectors, minimal polynomial.
+\end{axexercise}
+\solutionhead
+For $n=1$, $T=\id$ and $m_T=z-1$. Let $n\ge2$ and $\mathbf1=(1,\dots,1)$.
+Then $T\mathbf1=n\mathbf1$, and $\Ker T=\{x:s=0\}$ has dimension $n-1$.
+The eigenvalue $n$ has eigenvectors $c\mathbf1$, $c\ne0$; the eigenvalue
+$0$ has the non-zero $x$ with $s=0$; the two eigenspaces fill $\F^n$, so
+there are no others. Since $Tx=s\mathbf1$, $T^2x=sn\mathbf1=nTx$, so
+$T^2-nT=0$; $T$ is not a multiple of $\id$, so $m_T=z^2-nz$.
+
+\begin{axexercise}{5B.4--5B.5}{}
+For $\F=\C$ and $p\in\C[z]$: $\alpha$ is an eigenvalue of $p(T)$ iff
+$\alpha=p(\lambda)$ for an eigenvalue $\lambda$ of $T$. This fails over
+$\R$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} If $Tv=\lambda v$, $v\ne0$, then $p(T)v=p(\lambda)v$.
+
+\emph{Step 2: $p$ not constant.} Factor $p-\alpha=c\prod_j(z-\mu_j)$ with
+$c\ne0$ (Corollary~\bookref{eigen:cor:factor-C}). If $p(T)-\alpha\id=
+c\prod_j(T-\mu_j\id)$ is not injective, one factor $T-\mu_j\id$ is not
+injective, so $\lambda=\mu_j$ is an eigenvalue with $p(\lambda)=\alpha$.
+
+\emph{Step 3: $p=c$ constant.} Then $p(T)=c\id$ and $\alpha=c$; one needs
+an eigenvalue $\lambda$ of $T$, which exists when $V$ is finite-dimensional
+and non-zero (and not always otherwise: multiplication by $z$ on
+$\Poly(\C)$ has none).
+
+Over $\R$, the rotation $T(x,y)=(-y,x)$ and $p=z^2$ give $p(T)=-\id$ with
+eigenvalue $-1$, while $T$ has no eigenvalue.
+
+\begin{axexercise}{5B.6}{}
+Minimal polynomial of $T(w,z)=(-z,w)$ on $\F^2$.
+\end{axexercise}
+\solutionhead
+$T^2=-\id$ and $T$ is not a multiple of $\id$, so $m_T=z^2+1$.
+
+\begin{axexercise}{5B.7}{}
+(a) $S$, $T$ on $\F^2$ with $m_{ST}\ne m_{TS}$. (b) If $S$ or $T$ is
+invertible, $m_{ST}=m_{TS}$.
+\end{axexercise}
+\solutionhead
+(a) With matrix units, $S=E_{11}$, $T=E_{12}$: $ST=E_{12}\ne0$ with
+$(ST)^2=0$, so $m_{ST}=z^2$; $TS=E_{12}E_{11}=0$, so $m_{TS}=z$.
+(b) If $S$ is invertible, $TS=S^{-1}(ST)S$, so $p(TS)=S^{-1}p(ST)S$
+(5A.40) and the two operators have the same annihilating polynomials. If
+$T$ is invertible, use $ST=T^{-1}(TS)T$.
+
+\begin{axexercise}{5B.8}{}
+Minimal polynomial of the rotation by $1^\circ$ in $\R^2$.
+\end{axexercise}
+\solutionhead
+With $\theta=1^\circ$ the matrix is $\begin{psmallmatrix}\cos\theta&
+-\sin\theta\\\sin\theta&\cos\theta\end{psmallmatrix}$, and 5B.11 gives
+$T^2-2\cos\theta\,T+\id=0$. $T$ is not a multiple of $\id$, so
+$m_T=z^2-2\cos(1^\circ)z+1$.
+
+\begin{axexercise}{5B.9}{}
+If some matrix of $T$ has rational entries, $m_T$ has rational
+coefficients.
+\end{axexercise}
+\solutionhead
+Let $A$ be that matrix. $\deg m_T$ is the least $k$ such that
+$I,A,\dots,A^k$ are dependent, that is, such that the $n^2\times(k+1)$
+matrix with columns the entries of $I,\dots,A^k$ has rank $\le k$. This
+matrix is rational, and Gauss--Jordan elimination
+(Theorem~\bookref{linear-maps:thm:gauss-jordan}) computes its rank and
+its kernel with rational arithmetic only. So for this $k$ there is a
+rational relation $A^k=-\sum_{j<k}c_jA^j$, and $z^k+\sum_jc_jz^j$ is a
+monic annihilating polynomial of the least degree: it is $m_T$.
+
+\begin{axexercise}{5B.10, 5B.23}{}
+For $n=\dim V$ and $v\in V$: $\spn(v,\dots,T^mv)=\spn(v,\dots,T^{n-1}v)$
+for all $m\ge n-1$, and this space is invariant under $T$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} The $n+1$ vectors $v,\dots,T^nv$ are dependent, so there
+is a least $k\le n$ with $T^kv\in U_k:=\spn(v,\dots,T^{k-1}v)$ (for $v=0$,
+$k=0$ and $U_0=\{0\}$).
+
+\emph{Step 2.} $U_k$ is invariant: $T$ maps $T^jv$ to $T^{j+1}v$, which
+is in $U_k$ for $j<k$. So every $T^jv$ lies in $U_k$.
+
+\emph{Step 3.} For $m\ge n-1\ge k-1$:
+$U_k\subseteq\spn(v,\dots,T^{n-1}v)\subseteq\spn(v,\dots,T^mv)\subseteq
+U_k$. All three are equal, and invariant.
+
+\begin{axexercise}{5B.11}{}
+For a $2\times2$ matrix $\begin{psmallmatrix}a&c\\b&d\end{psmallmatrix}$
+of $T$: $T^2-(a+d)T+(ad-bc)\id=0$, and $m_T=z-a$ if $b=c=0$, $a=d$, and
+$m_T=z^2-(a+d)z+ad-bc$ otherwise.
+\end{axexercise}
+\solutionhead
+With $A$ the matrix,
+\[
+  A^2-(a+d)A=\begin{pmatrix}a^2+bc-a^2-ad&ac+cd-ac-cd\\
+  ab+bd-ab-bd&bc+d^2-ad-d^2\end{pmatrix}=-(ad-bc)I.
+\]
+$m_T$ has degree $1$ iff $T$ is a multiple of $\id$, that is, iff $b=c=0$
+and $a=d$. Otherwise it has degree $2$ and is the monic polynomial above.
+
+\begin{axexercise}{5B.12}{}
+Minimal polynomial of $T(x)=(x_1,2x_2,\dots,nx_n)$.
+\end{axexercise}
+\solutionhead
+$(T-\id)\cdots(T-n\id)$ kills each $e_k$, so it is $0$. Each $k$ is an
+eigenvalue, hence a root of $m_T$
+(Theorem~\bookref{eigen:thm:minimal-roots}). So
+$m_T=(z-1)(z-2)\cdots(z-n)$.
+
+\begin{axexercise}{5B.13}{}
+For each $p$ there is exactly one $r$ with $p(T)=r(T)$ and
+$\deg r<\deg m_T$.
+\end{axexercise}
+\solutionhead
+Divide: $p=m_Tq+r$, $\deg r<\deg m_T$
+(Theorem~\bookref{eigen:thm:division}); then $p(T)=r(T)$. If also
+$p(T)=r_1(T)$ with $\deg r_1<\deg m_T$, then $(r-r_1)(T)=0$, so $m_T$
+divides $r-r_1$, which has smaller degree: $r=r_1$.
+
+\begin{axexercise}{5B.14}{}
+$m_T=4+5z-6z^2-7z^3+2z^4+z^5$; find $m_{T^{-1}}$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: a general rule.} Let $m_T=\sum_{k=0}^da_kz^k$ with
+$a_0=m_T(0)\ne0$ (as here; $T$ is invertible). Put
+$\tilde m(z)=z^dm_T(1/z)/a_0=\sum_ka_kz^{d-k}/a_0$, monic of degree $d$.
+Then $\tilde m(T^{-1})=T^{-d}m_T(T)/a_0=0$.
+
+\emph{Step 2: minimality.} If $r\ne0$ with $r(T^{-1})=0$ had degree $e<d$,
+the same computation with $T^{-1}$ in place of $T$ makes $z^er(1/z)$, a
+non-zero polynomial of degree at most $e$, annihilate $T$: impossible.
+
+\emph{Step 3.} Here
+$m_{T^{-1}}=z^5+\frac54z^4-\frac32z^3-\frac74z^2+\frac12z+\frac14$.
+
+\begin{axexercise}{5B.15}{}
+For $V$ complex of positive dimension, $f(\lambda)=\dim\Img(T-\lambda\id)$
+is not continuous on $\C$.
+\end{axexercise}
+\solutionhead
+$f(\lambda)=n$ unless $\lambda$ is an eigenvalue, where $f(\lambda)<n$.
+$T$ has an eigenvalue $\lambda_0$ and only finitely many eigenvalues, so
+$f=n$ at points arbitrarily close to $\lambda_0$, while $f(\lambda_0)<n$.
+
+\begin{axexercise}{5B.16}{}
+The companion matrix of $p=a_0+\dots+a_{n-1}z^{n-1}+z^n$ has minimal
+polynomial $p$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} $Te_j=e_{j+1}$ for $j<n$, so $T^je_1=e_{j+1}$: the vectors
+$e_1,Te_1,\dots,T^{n-1}e_1$ are independent, and no non-zero polynomial
+of degree $<n$ kills $e_1$. So $\deg m_T\ge n$.
+
+\emph{Step 2.} $T^ne_1=Te_n=-\sum_ka_ke_{k+1}=-\sum_ka_kT^ke_1$, so
+$p(T)e_1=0$, and $p(T)T^je_1=T^jp(T)e_1=0$. So $p(T)=0$ on a basis.
+
+\emph{Step 3.} $p$ is monic of degree $n\le\deg m_T$ with $p(T)=0$, so
+$p=m_T$. (Compare Lemma~\bookref{triangular:lem:companion}, which
+computes the characteristic polynomial.)
+
+\begin{axexercise}{5B.17--5B.18}{}
+With $p=m_T$: $m_{T-\lambda\id}(z)=p(z+\lambda)$, and for $\lambda\ne0$,
+$m_{\lambda T}(z)=\lambda^{\deg p}p(z/\lambda)$.
+\end{axexercise}
+\solutionhead
+Both candidates are monic of degree $\deg p$ and annihilate the new
+operator: substituting $T-\lambda\id$ for $z$ in $p(z+\lambda)$ gives
+$p(T)=0$, and substituting $\lambda T$ in
+$\lambda^dp(z/\lambda)$ gives $\lambda^dp(T)=0$. If a polynomial $r$ of
+smaller degree annihilated $T-\lambda\id$ (resp.\ $\lambda T$), then
+$r(z-\lambda)$ (resp.\ $r(\lambda z)$), of the same degree, would
+annihilate $T$.
+
+\begin{axexercise}{5B.19}{}
+$\dim\{q(T):q\in\F[z]\}=\deg m_T$.
+\end{axexercise}
+\solutionhead
+With $d=\deg m_T$, every $q(T)$ is an $r(T)$ with $\deg r<d$ (5B.13), so
+$\id,\dots,T^{d-1}$ span the space; they are independent because a
+relation would be a non-zero polynomial of degree $<d$ killing $T$.
+
+\begin{axexercise}{5B.20}{}
+If $T\in\Lin(\F^4)$ has eigenvalues $3$, $5$, $8$, then
+$(T-3\id)^2(T-5\id)^2(T-8\id)^2=0$.
+\end{axexercise}
+\solutionhead
+$m_T$ has $3$, $5$, $8$ among its roots and degree at most $4$, so
+$m_T=(z-3)(z-5)(z-8)s$ with $\deg s\le1$. If $\deg s=1$, $s=z-\mu$ and
+$\mu$ is a root of $m_T$, hence an eigenvalue, so $\mu\in\{3,5,8\}$. In
+all cases $m_T$ divides $(z-3)^2(z-5)^2(z-8)^2$.
+
+\begin{axexercise}{5B.21}{}
+$\deg m_T\le1+\dim\Img T$.
+\end{axexercise}
+\solutionhead
+$U=\Img T$ is invariant. Let $r=m_{T|_U}$, of degree at most $\dim U$.
+For $v\in V$, $r(T)Tv=r(T|_U)(Tv)=0$. So $zr(z)$ annihilates $T$, and
+$m_T$ divides it.
+
+\begin{axexercise}{5B.22}{}
+$T$ is invertible iff $\id\in\spn(T,T^2,\dots,T^n)$.
+\end{axexercise}
+\solutionhead
+If $\id=\sum_{k\ge1}c_kT^k=T\cdot\sum_kc_kT^{k-1}$, $T$ has a right
+inverse, so it is surjective, hence invertible. Conversely, if $T$ is
+invertible, $0$ is not an eigenvalue, so $m_T(0)\ne0$
+(Theorem~\bookref{eigen:thm:minimal-roots}). Write $m_T=m_T(0)+zs$ with
+$\deg s\le n-1$; then $\id=-Ts(T)/m_T(0)\in\spn(T,\dots,T^n)$.
+
+\begin{axexercise}{5B.24}{}
+If $V$ is complex and the eigenvalues of $T$ are exactly $5$ and $6$, then
+$(T-5\id)^{n-1}(T-6\id)^{n-1}=0$.
+\end{axexercise}
+\solutionhead
+$m_T=(z-5)^a(z-6)^b$ with $a,b\ge1$ and $a+b\le n$
+(Corollary~\bookref{eigen:cor:factor-C}). So $a,b\le n-1$, and $m_T$
+divides $(z-5)^{n-1}(z-6)^{n-1}$.
+
+\begin{axexercise}{5B.25}{}
+For $U$ invariant: (a) $m_{T/U}$ divides $m_T$; (b) $m_T$ divides
+$m_{T|_U}m_{T/U}$.
+\end{axexercise}
+\solutionhead
+$(T/U)^k(v+U)=T^kv+U$, so $p(T/U)(v+U)=p(T)v+U$ for every $p$.
+(a) $m_T(T/U)=0$. (b) Let $r=m_{T|_U}$, $s=m_{T/U}$. For $v\in V$,
+$s(T)v+U=0$, so $s(T)v\in U$ and $r(T)s(T)v=0$. So $(rs)(T)=0$.
+
+\begin{axexercise}{5B.26}{}
+For $U$ invariant, the eigenvalues of $T$ are those of $T|_U$ together
+with those of $T/U$.
+\end{axexercise}
+\solutionhead
+Eigenvalues of $T|_U$ are eigenvalues of $T$, and so are those of $T/U$
+(5A.38). Conversely let $Tv=\lambda v$, $v\ne0$. If $v\in U$, $\lambda$
+is an eigenvalue of $T|_U$; otherwise $v+U\ne0$ and
+$(T/U)(v+U)=\lambda(v+U)$.
+
+\begin{axexercise}{5B.27}{}
+For $\F=\R$, $m_{T_\C}=m_T$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} For a real polynomial $p$, $p(T_\C)(u+iv)=p(T)u+ip(T)v$.
+So $m_T(T_\C)=0$, and $m_{T_\C}$ divides $m_T$.
+
+\emph{Step 2.} Split $m_{T_\C}=a+ib$ with $a,b\in\R[z]$; $a$ is monic of
+the same degree. For $u\in V$, $0=m_{T_\C}(T_\C)u=a(T)u+i\,b(T)u$, so
+$a(T)u=0$. Hence $a(T)=0$ and $\deg m_T\le\deg a=\deg m_{T_\C}$.
+
+\emph{Step 3.} Two monic polynomials, one dividing the other, of the same
+degree, are equal.
+
+\begin{axexercise}{5B.28}{}
+$m_{T'}=m_T$.
+\end{axexercise}
+\solutionhead
+$p(T')=p(T)'$ (Proposition~\bookref{duality:prop:transpose-algebra}), and
+$S'=0$ iff $S=0$, since $S$ and $S'$ have the same rank
+(Theorem~\bookref{duality:thm:transpose-kernel}). So $T$ and $T'$ have the
+same annihilating polynomials.
+
+\begin{axexercise}{5B.29}{}
+If $\dim V\ge2$, $T$ has an invariant subspace of dimension $2$.
+\end{axexercise}
+\solutionhead
+Factor $m_T=LQ$, with $L$ a product of factors $z-\lambda$ and $Q$ a
+product of irreducible real quadratics (empty if $\F=\C$;
+Corollaries~\bookref{eigen:cor:factor-C},~\bookref{eigen:cor:factor-R}).
+
+\emph{Case 1: some quadratic factor $q$ has $q(T)$ not injective.} Take
+$v\ne0$ with $q(T)v=0$. Then $\spn(v,Tv)$ is invariant. It has dimension
+$2$: if $Tv=\lambda v$, then $0=q(T)v=q(\lambda)v$, but $q$ has no real
+root.
+
+\emph{Case 2: every $q(T)$ is invertible.} Then $Q(T)$ is invertible and
+$0=m_T(T)=Q(T)L(T)$ gives $L(T)=0$. So $m_T$ splits into linear factors,
+$T$ has an upper-triangular matrix in some basis $v_1,\dots,v_n$
+(Theorem~\bookref{triangular:thm:triangularisation}), and
+$\spn(v_1,v_2)$ is invariant
+(Proposition~\bookref{triangular:prop:flag}).

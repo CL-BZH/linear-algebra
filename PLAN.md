@@ -51,7 +51,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 5 | determinants | 05-determinants | drafted |
 | 6 | eigen | 06-eigenvalues | drafted |
 | 7 | triangular | 07-triangular-diagonal | drafted |
-| 8 | jordan | 08-jordan | planned |
+| 8 | jordan | 08-jordan | drafted |
 | 9 | inner | 09-inner-products | planned |
 | 10 | normal | 10-normal-operators | planned |
 | 11 | svd | 11-svd | planned |

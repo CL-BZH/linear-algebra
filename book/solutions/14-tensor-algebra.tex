@@ -1,4 +1,80 @@
-% Solutions to the exercises of Chapter 14
+% Solutions to the exercises of Chapter 14: The Tensor Algebra
 \solchapter{ch:tensor-algebra}{The Tensor Algebra}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:dims}
+$\Sym^2\R^3$: $e_1e_1$, $e_1e_2$, $e_1e_3$, $e_2e_2$, $e_2e_3$, $e_3e_3$,
+one for each multiset of size $2$ from $\{1,2,3\}$: $6=\binom42$.
+$\Sym^3\R^2$: $e_1e_1e_1$, $e_1e_1e_2$, $e_1e_2e_2$, $e_2e_2e_2$:
+$4=\binom43$.
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:two-three}
+(a) Let $P=P_{(2,1)}$, so $P^2=\id$. Every $t$ is
+$\frac12(t+Pt)+\frac12(t-Pt)$, with the first term in $\Sym^2V$ and the
+second in $\Lambda$. If $t$ is in both, $t=Pt=-t$, so $2t=0$ and $t=0$.
+
+(b) Take $\F=\R$ and let $\mathcal A=\frac16\sum_\sigma\sgn(\sigma)P_\sigma$
+on $\Tens^3V$. A tensor $t$ with $P_\sigma t=\sgn(\sigma)t$ for all
+$\sigma$ satisfies $\mathcal At=t$. For a transposition $\tau$,
+$\mathcal AP_\tau=\frac16\sum_\sigma\sgn(\sigma)P_{\sigma\tau}=-\mathcal A$
+(reindex by $\sigma\tau$). With $n=2$, every basis tensor
+$x=e_{i_1}\otimes e_{i_2}\otimes e_{i_3}$ has two equal indices, in
+positions $a<b$ say, so $P_{\tau_{ab}}x=x$ and $\mathcal Ax=\mathcal A
+P_{\tau_{ab}}x=-\mathcal Ax$, hence $\mathcal Ax=0$. So $\mathcal A=0$, and
+the only such $t$ is $0$. The symmetric tensors have dimension $4<8=
+\dim\Tens^3V$, so the two subspaces do not span.
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:relations}
+$\mathcal S(t-P_\sigma t)=\mathcal St-\mathcal SP_\sigma t=0$, because
+$\mathcal SP_\sigma=\mathcal S$ (reindex the sum by $\rho\sigma$). So
+$R\subseteq\Ker\mathcal S$. Conversely, if $\mathcal St=0$, then
+\[
+  t=t-\mathcal St=\frac1{k!}\sum_\sigma(t-P_\sigma t)\in R.
+\]
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:law}
+For $p=0$, $q=2$: $\beta'_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}=(P\tp\beta
+P)_{ij}$, so $\beta'=P\tp\beta P$, the congruence of
+Proposition~\ref*{book-forms:prop:matrix}. For $p=q=1$:
+$T'^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=(QTP)^i{}_j$, so $T'=P^{-1}TP$,
+the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:several}
+By induction on $n$. For $n=1$, a polynomial that vanishes on the
+infinite set $\F$ has more roots than its degree, so all its coefficients
+are $0$ (Lemma~\ref*{book-dimension:lem:roots}). For $n\ge2$, write
+$p=\sum_kq_k(x_1,\dots,x_{n-1})\,x_n^k$, collecting the monomials by the
+power of $x_n$. For each fixed $a\in\F^{n-1}$, the one-variable polynomial
+$x_n\mapsto p(a,x_n)=\sum_kq_k(a)x_n^k$ vanishes on $\F$, so $q_k(a)=0$
+for all $k$. Thus each $q_k$ vanishes on $\F^{n-1}$, and by the induction
+hypothesis its coefficients are $0$; these are the coefficients of $p$.
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:kernel}
+Write $x_j=\sum_ix_{j,i}e_i$. By multilinearity,
+$x_1\otimes\dots\otimes x_d=\sum_{i_1,\dots,i_d}x_{1,i_1}\cdots x_{d,i_d}\,
+e_{i_1}\otimes\dots\otimes e_{i_d}$, and likewise for the $y_j$. As the
+basis is orthonormal, the inner product is the sum of the products of
+coefficients:
+\[
+  \sum_{i_1,\dots,i_d}\prod_jx_{j,i_j}y_{j,i_j}=\prod_j\Bigl(\sum_i
+  x_{j,i}y_{j,i}\Bigr)=\prod_j(x_j\tp y_j).
+\]
+With all $x_j=x$ and $y_j=y$, $\inner{x^{\otimes d}}{y^{\otimes d}}=
+(x\tp y)^d$.
+
+% ---------------------------------------------------------------------
+\solution{tensor-algebra:exr:cubic}
+As in the proof of Theorem~\ref*{book-tensor-algebra:thm:polarisation},
+the coefficient of $x^\alpha$ in $p_\beta$ is $N_\alpha$ times the common
+value of $\beta$ on the rearrangements of $\alpha$. For $x_1^3$,
+$N_{(1,1,1)}=1$, so $\beta(e_1,e_1,e_1)=1$. For $x_1x_2^2$,
+$N_{(1,2,2)}=3$ and the coefficient is $3$, so $\beta(e_1,e_2,e_2)=
+\beta(e_2,e_1,e_2)=\beta(e_2,e_2,e_1)=1$. The monomials $x_1^2x_2$ and
+$x_2^3$ do not occur, so $\beta=0$ on the rearrangements of $(1,1,2)$ and
+on $(2,2,2)$. Check:
+$p_\beta(x)=\sum\beta(e_i,e_j,e_k)x_ix_jx_k=x_1^3+3x_1x_2^2$.

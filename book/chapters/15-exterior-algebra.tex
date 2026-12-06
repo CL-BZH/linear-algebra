@@ -1,11 +1,514 @@
+% Chapter 15: The Exterior Algebra
 \chapter{The Exterior Algebra}
 \label{ch:exterior}
 \chaptersubtitle{Alternating tensors, volume and the Hodge star}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item alternating tensors and exterior powers; the wedge product; bases of $\Lambda^k V$
-    \item the determinant revisited; induced maps; decomposable vectors
-    \item inner products on $\Lambda^k V$; the Hodge star; the cross product
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+In \cref{ch:determinants} the determinant came from the alternating
+$n$-linear forms. The exterior powers $\Ext^kV$ do the same for every
+$k\le n$: they linearise alternating $k$-linear maps, as $V^{\otimes k}$
+linearises all $k$-linear maps. An element $v_1\wedge\dots\wedge v_k$
+represents the oriented $k$-dimensional parallelepiped spanned by the
+$v_i$; it is zero exactly when the $v_i$ are dependent, and, up to a
+scalar, it remembers the subspace they span. The top power $\Ext^nV$ is a
+line, and an operator acts on it by its determinant; the multiplicativity
+of $\det$ and the Cauchy--Binet formula follow at once. With an inner
+product, $\norm{v_1\wedge\dots\wedge v_k}$ is the $k$-dimensional volume,
+and the Hodge star turns $k$-vectors into $(n-k)$-vectors; in $\R^3$ it
+gives the cross product.
+
+You will learn:
+\begin{itemize}
+  \item the exterior power $\Ext^kV$ by its universal property, and its
+        basis $e_{i_1}\wedge\dots\wedge e_{i_k}$;
+  \item the wedge product and the exterior algebra;
+  \item decomposable $k$-vectors and subspaces;
+  \item induced maps, the determinant, minors and Cauchy--Binet;
+  \item the inner product of $\Ext^kV$, volumes, the Hodge star and the
+        cross product.
+\end{itemize}
+\prerequisites{\cref{ch:determinants,ch:tensor}; \cref{ch:inner} for the
+last section.}
+\end{chapterintro}
+
+Throughout, $V$ is a vector space over $\F$ of dimension $n$, with basis
+$e_1,\dots,e_n$, and $0\le k\le n$.
+
+% =====================================================================
+\section{Exterior powers}
+\label{exterior:sec:powers}
+% =====================================================================
+
+\begin{definition}[Exterior power]
+\label{exterior:def:exterior}
+An \emph{exterior $k$-th power} of $V$ is a vector space $\Ext^kV$ with an
+alternating $k$-linear map $V^k\to\Ext^kV$, $(v_1,\dots,v_k)\mapsto
+v_1\wedge\dots\wedge v_k$, such that every alternating $k$-linear map
+$\alpha\colon V^k\to U$ is $\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge
+\dots\wedge v_k)$ for exactly one linear map $\tilde\alpha\colon\Ext^kV
+\to U$. By convention $\Ext^0V=\F$ and $\Ext^1V=V$.
+\end{definition}
+
+As for the tensor product (\cref{tensor:thm:unique}), the exterior power is
+unique up to a unique isomorphism. It exists: take the quotient of
+$\Tens^kV$ by the subspace $I_k$ spanned by the pure tensors
+$v_1\otimes\dots\otimes v_k$ with $v_i=v_j$ for some $i\ne j$, and let
+$v_1\wedge\dots\wedge v_k$ be the class of $v_1\otimes\dots\otimes v_k$.
+This map is $k$-linear and alternating; an alternating $k$-linear map
+$\alpha$ induces a linear map on $\Tens^kV$ that vanishes on $I_k$, hence
+one on the quotient (\cref{duality:thm:universal}), and it is unique
+because the $v_1\wedge\dots\wedge v_k$ span.
+
+Elements of $\Ext^kV$ are \emph{$k$-vectors}; those of the form
+$v_1\wedge\dots\wedge v_k$ are \emph{decomposable}. By
+\cref{determinants:lem:alternating}, applied to the alternating map
+$\wedge$:
+\begin{itemize}
+  \item exchanging two factors changes the sign, and
+        $v_{\sigma(1)}\wedge\dots\wedge v_{\sigma(k)}=\sgn\sigma\,v_1
+        \wedge\dots\wedge v_k$;
+  \item if $v_1,\dots,v_k$ is dependent, $v_1\wedge\dots\wedge v_k=0$;
+  \item adding to one factor a multiple of another does not change the
+        $k$-vector.
+\end{itemize}
+
+\begin{theorem}[Basis of the exterior power]
+\label{exterior:thm:basis}
+For $I=\{i_1<\dots<i_k\}\subseteq\{1,\dots,n\}$ put
+$e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$. The $e_I$ form a basis of
+$\Ext^kV$; hence $\dim\Ext^kV=\binom nk$, $\Ext^kV=\{0\}$ for $k>n$, and
+$\Ext^nV$ is a line spanned by $e_1\wedge\dots\wedge e_n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Spanning.} The $v_1\wedge\dots\wedge v_k$ span. Expanding each $v_j$
+in the basis writes $v_1\wedge\dots\wedge v_k$ as a combination of
+$e_{j_1}\wedge\dots\wedge e_{j_k}$ for lists $(j_1,\dots,j_k)$. A list with
+a repetition gives $0$; a list without repetition, once sorted, gives
+$\pm e_I$.
+
+\emph{Independence.} For $J=\{j_1<\dots<j_k\}$ and $v_1,\dots,v_k\in V$, let
+$\delta_J(v_1,\dots,v_k)$ be the determinant of the $k\times k$ matrix
+whose entry $(r,s)$ is the $j_r$-th coordinate of $v_s$. It is $k$-linear
+and alternating in $v_1,\dots,v_k$ (they are its columns;
+\cref{determinants:thm:leibniz}), so it induces a linear form
+$\tilde\delta_J$ on $\Ext^kV$. For $e_I$ the matrix is the identity if
+$I=J$, and has a zero row if $I\ne J$ (a $j_r\notin I$); so
+$\tilde\delta_J(e_I)=\delta_{IJ}$. Applying $\tilde\delta_J$ to a relation
+$\sum_Ic_Ie_I=0$ gives $c_J=0$.
+
+\emph{Counting.} There are $\binom nk$ subsets of size $k$, and none if
+$k>n$.
+\end{proof}
+
+The proof also gives the coordinates of a decomposable vector: if the
+columns of $M\in\Fmn nk$ are the coordinates of $v_1,\dots,v_k$, then
+\[
+  v_1\wedge\dots\wedge v_k=\sum_{\abs I=k}\det M_{I}\,e_I,
+\]
+where $M_I$ is the $k\times k$ submatrix of the rows in $I$. For $k=n$ this
+is $\det M\,e_1\wedge\dots\wedge e_n$.
+
+\begin{remark}[Alternating tensors]
+\label{exterior:rem:alternating-tensors}
+If $k!\ne0$ in $\F$, $\Ext^kV$ can also be realised inside $\Tens^kV$, as
+the alternating tensors $\{t:P_\sigma t=\sgn(\sigma)t\}$ (compare
+\cref{tensor-algebra:sec:symmetric}), the image of the antisymmetriser
+$\frac1{k!}\sum_\sigma\sgn(\sigma)P_\sigma$. Some texts (Johnston, Greub
+in part) work with this model, in which
+$v_1\wedge v_2=\frac12(v_1\otimes v_2-v_2\otimes v_1)$ up to a
+normalisation that differs between authors. The quotient definition used
+here works in every characteristic and needs no normalisation.
+\end{remark}
+
+% =====================================================================
+\section{The wedge product}
+\label{exterior:sec:wedge}
+% =====================================================================
+
+\begin{proposition}[Wedge product]
+\label{exterior:prop:wedge}
+There is a unique bilinear map $\Ext^kV\times\Ext^lV\to\Ext^{k+l}V$,
+$(\alpha,\beta)\mapsto\alpha\wedge\beta$, with
+\[
+  (v_1\wedge\dots\wedge v_k)\wedge(w_1\wedge\dots\wedge w_l)=v_1\wedge\dots
+  \wedge v_k\wedge w_1\wedge\dots\wedge w_l.
+\]
+It is associative, and $\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$ for
+$\alpha\in\Ext^kV$, $\beta\in\Ext^lV$.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} Fix $w_1,\dots,w_l$. The map $(v_1,\dots,v_k)\mapsto
+v_1\wedge\dots\wedge w_l$ is $k$-linear and alternating, so it induces a
+linear map $L_w\colon\Ext^kV\to\Ext^{k+l}V$. For fixed $\alpha$,
+$(w_1,\dots,w_l)\mapsto L_w(\alpha)$ is $l$-linear and alternating (check
+on decomposable $\alpha$, then by linearity), so it induces a linear map
+on $\Ext^lV$. This defines $\alpha\wedge\beta$, bilinear, with the given
+values; uniqueness holds because decomposable vectors span.
+
+\emph{Associativity} holds on decomposable vectors (both sides are the
+wedge of all the factors), hence everywhere.
+
+\emph{Graded commutativity.} Moving each of the $l$ factors $w_j$ past the
+$k$ factors $v_i$ takes $kl$ exchanges of adjacent factors, each changing
+the sign.
+\end{proof}
+
+In particular $v\wedge v=0$ and $v\wedge w=-w\wedge v$ for vectors, while
+a $2$-vector commutes with everything. The \emph{exterior algebra}
+$\Ext(V)=\bigoplus_{k=0}^n\Ext^kV$, with the wedge product, is an algebra
+of dimension $\sum_k\binom nk=2^n$.
+
+\begin{example}[Wedges in $\R^2$ and $\R^3$]
+\label{exterior:ex:wedge}
+In $\Ext^2\R^2$, $(ae_1+be_2)\wedge(ce_1+de_2)=ad\,e_1\wedge e_2+bc\,
+e_2\wedge e_1=(ad-bc)\,e_1\wedge e_2$: the coefficient is the determinant,
+the signed area of \cref{determinants:sec:area}. In $\Ext^2\R^3$,
+\[
+  u\wedge v=(u_1v_2-u_2v_1)\,e_1\wedge e_2+(u_1v_3-u_3v_1)\,e_1\wedge e_3
+  +(u_2v_3-u_3v_2)\,e_2\wedge e_3,
+\]
+whose coefficients are the $2\times2$ minors of the $3\times2$ matrix
+$(u\ v)$: the signed areas of the projections of the parallelogram onto
+the three coordinate planes (\cref{exterior:fig:bivector}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.5cm,-0.4cm)}]
+  % u = (2,0,1), v = (0,1,1) in (x1,x2,x3) drawn with x1 right, x2 up,
+  % x3 toward the viewer. u x v = (0*1-1*1, 1*0-2*1, 2*1-0*0) = (-1,-2,2)
+  \draw[->,gray] (0,0,0) -- (3,0,0) node[right] {$x_1$};
+  \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,2.6) node[below left] {$x_3$};
+  \filldraw[blue!70!black,fill=blue!15,opacity=0.85]
+    (0,0,0) -- (2,0,1) -- (2,1,2) -- (0,1,1) -- cycle;
+  \draw[->,very thick,red!70!black] (0,0,0) -- (2,0,1) node[below] {$u$};
+  \draw[->,very thick,green!50!black] (0,0,0) -- (0,1,1)
+    node[left] {$v$};
+  \draw[->,thick,blue!70!black] (1.4,0.35,0.9) arc[start angle=200,
+    end angle=480,x radius=0.25cm,y radius=0.13cm];
+  % shadow in the x1x2-plane: (2,0),(0,1)
+  \filldraw[orange!80!black,fill=orange!15,opacity=0.7]
+    (0,0,0) -- (2,0,0) -- (2,1,0) -- (0,1,0) -- cycle;
+  \draw[->,very thick,violet] (0,0,0) -- (-0.5,-1,1)
+    node[below] {$u\times v$};
+  \node[orange!80!black] at (2.6,0.6,0) {$2\,e_1\wedge e_2$};
+\end{tikzpicture}
+\caption{The bivector $u\wedge v$ for $u=(2,0,1)$, $v=(0,1,1)$ is the
+oriented parallelogram they span (blue; the arrow shows the orientation,
+from $u$ towards $v$). Its coordinates are the signed areas of its
+projections on the coordinate planes: on the $x_1x_2$-plane the shadow is
+the rectangle on $(2,0)$ and $(0,1)$ (orange), area $2$, so the
+coefficient of $e_1\wedge e_2$ is $2$; in full,
+$u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3+(-1)\,e_2\wedge e_3$. The
+normal vector $u\times v=\star(u\wedge v)=(-1,-2,2)$ (drawn at half
+length) is \cref{exterior:def:cross}.}
+\label{exterior:fig:bivector}
+\end{figure}
+
+\begin{proposition}[Decomposable vectors and subspaces]
+\label{exterior:prop:subspaces}
+\leavevmode
+\begin{enumerate}
+  \item $v_1\wedge\dots\wedge v_k\ne0$ if and only if $v_1,\dots,v_k$ is
+        linearly independent.
+  \item If $v_1,\dots,v_k$ and $w_1,\dots,w_k$ are independent, then
+        $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots\wedge v_k$ for some
+        $c\ne0$ if and only if they span the same subspace; and then $c$
+        is the determinant of the change-of-basis matrix.
+  \item $v\in\spn(v_1,\dots,v_k)$ iff $v\wedge v_1\wedge\dots\wedge v_k=0$,
+        for independent $v_1,\dots,v_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Dependent lists give $0$. An independent list extends to a basis, and
+by \cref{exterior:thm:basis} (with this basis) $v_1\wedge\dots\wedge v_k$
+is a basis vector, not $0$.
+
+(iii) $v,v_1,\dots,v_k$ is dependent iff $v\in\spn(v_1,\dots,v_k)$ (the
+$v_i$ being independent); apply (i).
+
+(ii) If the spans are equal, $w_j=\sum_iC_{ij}v_i$, and expanding as in
+\cref{exterior:thm:basis} (the subspace has basis $v_1,\dots,v_k$, and its
+$k$-th exterior power maps into $\Ext^kV$) gives
+$w_1\wedge\dots\wedge w_k=\det C\,v_1\wedge\dots\wedge v_k$ with
+$\det C\ne0$. Conversely, if $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots
+\wedge v_k$ with $c\ne0$, then for each $j$,
+$w_j\wedge(v_1\wedge\dots\wedge v_k)=c^{-1}w_j\wedge w_1\wedge\dots\wedge
+w_k=0$, since $w_j$ appears twice. By (iii), $w_j\in\spn(v_1,\dots,v_k)$.
+So the span of the $w$'s is contained in that of the $v$'s, and they have
+the same dimension $k$.
+\end{proof}
+
+So a $k$-dimensional subspace is determined by the line of $\Ext^kV$
+spanned by the wedge of any of its bases: this embeds the set of
+$k$-dimensional subspaces (the \emph{Grassmannian}) into the lines of
+$\Ext^kV$, and the coordinates $\det M_I$ are its \emph{Plücker
+coordinates}.
+
+% =====================================================================
+\section{Induced maps and determinants}
+\label{exterior:sec:determinant}
+% =====================================================================
+
+\begin{proposition}[Induced maps]
+\label{exterior:prop:induced}
+For $T\in\Lin(V,W)$ there is a unique linear map
+$\Ext^kT\colon\Ext^kV\to\Ext^kW$ with
+$\Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k$, and
+$\Ext^k(ST)=\Ext^kS\,\Ext^kT$, $\Ext^k\id=\id$. In the bases $(e_I)$ and
+$(f_J)$, the entry $(J,I)$ of the matrix of $\Ext^kT$ is the minor
+$\det A_{J,I}$ of the matrix $A$ of $T$ (rows $J$, columns $I$).
+\end{proposition}
+
+\begin{proof}
+$(v_1,\dots,v_k)\mapsto Tv_1\wedge\dots\wedge Tv_k$ is $k$-linear and
+alternating, which gives existence and uniqueness. The composition rule
+holds on decomposable vectors. For the matrix, $\Ext^kT(e_I)=
+Te_{i_1}\wedge\dots\wedge Te_{i_k}$, and the columns of $A$ in positions
+$I$ are the coordinates of these vectors; by the formula after
+\cref{exterior:thm:basis}, the coefficient of $f_J$ is $\det A_{J,I}$.
+\end{proof}
+
+\begin{theorem}[The determinant as the top exterior power]
+\label{exterior:thm:det}
+For $T\in\Lin(V)$, $\Ext^nT$ is multiplication by $\det T$ on the line
+$\Ext^nV$.
+\end{theorem}
+
+\begin{proof}
+By the proposition with $k=n$, the matrix of $\Ext^nT$ in the basis
+$e_1\wedge\dots\wedge e_n$ is the $1\times1$ matrix $(\det A)$, and
+$\det A=\det T$ (\cref{determinants:thm:leibniz}).
+\end{proof}
+
+Read backwards, this is a second definition of the determinant, and
+$\det(ST)=\det S\det T$ becomes $\Ext^n(ST)=\Ext^nS\,\Ext^nT$. Applying
+the composition rule with other $k$ gives a new identity.
+
+\begin{corollary}[Cauchy--Binet]
+\label{exterior:cor:cauchy-binet}
+For $A\in\Fmn mn$, $B\in\Fmn np$ and subsets $J\subseteq\{1,\dots,m\}$,
+$K\subseteq\{1,\dots,p\}$ of size $k$,
+\[
+  \det(AB)_{J,K}=\sum_{\abs I=k}\det A_{J,I}\det B_{I,K}.
+\]
+In particular, for $m=p=k\le n$: $\det(AB)=\sum_{\abs I=k}\det A_{\cdot,I}
+\det B_{I,\cdot}$.
+\end{corollary}
+
+\begin{proof}
+This is the entry $(J,K)$ of the matrix identity
+$\mat{\Ext^k(T_AT_B)}=\mat{\Ext^kT_A}\mat{\Ext^kT_B}$
+(\cref{exterior:prop:induced,linear-maps:thm:composite}).
+\end{proof}
+
+For $m=p=2$, $n=3$ and $B=A\tp$, Cauchy--Binet says that $\det(AA\tp)$ is
+the sum of the squares of the three $2\times2$ minors of $A$: for two
+vectors of $\R^3$ this is Lagrange's identity
+$\norm u^2\norm v^2-(u\dotp v)^2=\norm{u\times v}^2$.
+
+\begin{remark}[Forms]
+\label{exterior:rem:forms}
+By the universal property, $\dual{(\Ext^kV)}$ is the space of alternating
+$k$-linear forms on $V$, and the pairing
+$\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge v_k}=
+\det\bigl(\varphi^i(v_j)\bigr)$ identifies it with $\Ext^k\dual V$
+(\cref{exterior:exr:dual}). Alternating forms that depend smoothly on a
+point are the differential forms of \emph{Advanced Calculus for Machine
+Learning}, where $\wedge$ and the formulas of this chapter are used to
+integrate over surfaces.
+\end{remark}
+
+% =====================================================================
+\section{Volume, the Hodge star and the cross product}
+\label{exterior:sec:hodge}
+% =====================================================================
+
+In this section $V$ is a real inner product space with an orthonormal
+basis $e_1,\dots,e_n$.
+
+\begin{proposition}[Inner product on $\Ext^kV$]
+\label{exterior:prop:inner}
+There is a unique inner product on $\Ext^kV$ with
+\[
+  \inner{v_1\wedge\dots\wedge v_k}{w_1\wedge\dots\wedge w_k}=
+  \det\bigl(\inner{v_i}{w_j}\bigr)_{i,j}.
+\]
+The basis $(e_I)$ is orthonormal for it, and $\norm{v_1\wedge\dots\wedge
+v_k}^2=\det G$, where $G_{ij}=\inner{v_i}{v_j}$ is the Gram matrix.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} For fixed $w$'s, the right side is $k$-linear and
+alternating in the $v$'s (they index the rows), so it defines a linear
+form on $\Ext^kV$; the result is then $k$-linear and alternating in the
+$w$'s, so it defines a bilinear form $b$ on $\Ext^kV$.
+
+\emph{On the basis.} $b(e_I,e_J)=\det(\inner{e_{i_r}}{e_{j_s}})$. If
+$I=J$ the matrix is the identity; if $I\ne J$ some $i_r\notin J$ and row
+$r$ is zero. So $b(e_I,e_J)=\delta_{IJ}$: $b$ is symmetric and positive
+definite (it is the standard inner product in the coordinates $c_I$), an
+inner product, unique because decomposable vectors span.
+\end{proof}
+
+By the Gram--Schmidt process, $v_1\wedge\dots\wedge v_k=\norm{f_1}\cdots
+\norm{f_k}\,u_1\wedge\dots\wedge u_k$, where $u_i=f_i/\norm{f_i}$ are the
+orthonormalised vectors (adding to $v_i$ a combination of earlier vectors
+does not change the wedge). So $\norm{v_1\wedge\dots\wedge v_k}=
+\norm{f_1}\cdots\norm{f_k}$, ``base times heights'': the $k$-dimensional
+volume of the parallelepiped spanned by the $v_i$, for any $k\le n$.
+
+\begin{definition}[Orientation, volume form]
+\label{exterior:def:volume}
+An \emph{orientation} of $V$ is a choice of one of the two unit vectors of
+the line $\Ext^nV$, the \emph{volume element} $\mathrm{vol}$; an
+orthonormal basis is \emph{positive} if $e_1\wedge\dots\wedge e_n=
+\mathrm{vol}$.
+\end{definition}
+
+\begin{theorem}[Hodge star]
+\label{exterior:thm:hodge}
+On an oriented $n$-dimensional real inner product space there is a unique
+linear map $\star\colon\Ext^kV\to\Ext^{n-k}V$ with
+\[
+  \alpha\wedge\star\beta=\inner\alpha\beta\,\mathrm{vol}\qquad
+  \text{for all }\alpha,\beta\in\Ext^kV.
+\]
+For a positive orthonormal basis and $I=\{i_1<\dots<i_k\}$,
+$\star e_I=\sgn(I,I^c)\,e_{I^c}$, where $I^c$ is the complement of $I$ in
+increasing order and $\sgn(I,I^c)$ the sign of the permutation
+$(i_1,\dots,i_k,I^c)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness.} The pairing $\Ext^kV\times\Ext^{n-k}V\to\Ext^nV\cong\R$,
+$(\alpha,\gamma)\mapsto\alpha\wedge\gamma$, is non-degenerate: for basis
+vectors, $e_I\wedge e_K$ is $0$ unless $K=I^c$, and
+$e_I\wedge e_{I^c}=\sgn(I,I^c)\mathrm{vol}$. So $\star\beta$ is determined
+by the numbers $\alpha\wedge\star\beta$, for $\alpha$ running over a basis.
+
+\emph{Existence.} Define $\star$ on the basis by the formula and extend
+linearly. For basis vectors, $e_I\wedge\star e_J=\sgn(J,J^c)\,e_I\wedge
+e_{J^c}$, which is $0$ unless $I=J$ (if $I\ne J$, $I$ meets $J^c$), and
+equals $\sgn(I,I^c)^2\,\mathrm{vol}=\mathrm{vol}$ if $I=J$. So
+$e_I\wedge\star e_J=\delta_{IJ}\mathrm{vol}=\inner{e_I}{e_J}\mathrm{vol}$,
+and both sides of the defining identity are bilinear.
+\end{proof}
+
+In $\R^3$ with $\mathrm{vol}=e_1\wedge e_2\wedge e_3$:
+$\star e_1=e_2\wedge e_3$, $\star e_2=-e_1\wedge e_3=e_3\wedge e_1$,
+$\star e_3=e_1\wedge e_2$, and $\star(e_2\wedge e_3)=e_1$,
+$\star(e_3\wedge e_1)=e_2$, $\star(e_1\wedge e_2)=e_3$.
+
+\begin{definition}[Cross product]
+\label{exterior:def:cross}
+For $u,v$ in an oriented three-dimensional real inner product space,
+$u\times v=\star(u\wedge v)$.
+\end{definition}
+
+From \cref{exterior:ex:wedge} and the table above,
+$u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)$ in a positive
+orthonormal basis, the usual formula. The definition explains its
+properties: $u\times v$ is bilinear and antisymmetric (as $\wedge$ is),
+$\norm{u\times v}=\norm{u\wedge v}$ is the area of the parallelogram
+($\star$ is an isometry on the basis, hence everywhere), and
+$\inner{u\times v}w=\det(u,v,w)$ (\cref{exterior:exr:triple}), so
+$u\times v$ is orthogonal to $u$ and $v$. In dimension $n\ne3$, $\star$
+of a bivector is an $(n-2)$-vector, not a vector: the cross product is a
+three-dimensional accident.
+
+\begin{mlthread}
+Volumes of parallelepipeds, $\sqrt{\det G}$ for a Gram matrix $G$, measure
+the diversity of a set of feature vectors. A \emph{determinantal point
+process} chooses a subset $S$ of items with probability proportional to
+$\det L_S$, the squared volume spanned by their feature vectors, which
+favours diverse subsets; it is used for diverse recommendations and for
+selecting representative data points. Subspace methods (comparing two
+$k$-dimensional subspaces of embeddings, as in principal angles) work on
+the Grassmannian, which the Plücker coordinates of
+\cref{exterior:prop:subspaces} embed in $\Ext^kV$. In \emph{Advanced
+Calculus for Machine Learning}, the exterior algebra underlies
+differential forms and the change-of-variables formula.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 9B (alternating multilinear forms), 9C (determinants; the
+volume interpretation). Axler does not construct $\Ext^kV$.
+\textbf{Johnston.} 3.3 (the antisymmetric subspace of $V^{\otimes k}$, its
+basis and dimension, wedge products). \textbf{Greub.} Chapter~5 (the
+exterior algebra, its universal property, determinants, duality),
+Chapter~6 (mixed exterior algebra), Chapter~7 (applications to linear
+transformations: induced maps, characteristic coefficients).
+\textbf{Garling}, \emph{Clifford Algebras} (Chapter~5), and
+\textbf{Macdonald}, \emph{Linear and Geometric Algebra}, for the
+geometric reading of $k$-vectors.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\Ext^kV$ linearises alternating $k$-linear maps; it has basis
+        $e_I$, $\abs I=k$, and dimension $\binom nk$; $\Ext^nV$ is a line.
+  \item The wedge product is associative and graded commutative,
+        $\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$; $\Ext(V)$ has
+        dimension $2^n$.
+  \item $v_1\wedge\dots\wedge v_k\ne0$ iff the $v_i$ are independent; up
+        to a scalar it determines their span.
+  \item $\Ext^kT$ has the $k\times k$ minors as matrix entries;
+        $\Ext^nT=\det T$; composition gives Cauchy--Binet.
+  \item With an inner product, $\inner{\wedge v_i}{\wedge w_j}=
+        \det(\inner{v_i}{w_j})$, $\norm{v_1\wedge\dots\wedge v_k}$ is the
+        $k$-volume, and the Hodge star $\star$ maps $\Ext^k$ to
+        $\Ext^{n-k}$; in $\R^3$, $u\times v=\star(u\wedge v)$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[A wedge in the plane]
+\label{exterior:exr:plane}
+Compute $(e_1+2e_2)\wedge(3e_1-e_2)$ in $\Ext^2\R^2$.
+\end{exercise}
+
+\begin{exercise}[A bivector that is not decomposable]
+\label{exterior:exr:decomposable}
+Let $\omega=e_1\wedge e_2+e_3\wedge e_4\in\Ext^2\R^4$. Compute
+$\omega\wedge\omega$, and deduce that $\omega$ is not decomposable.
+\end{exercise}
+
+\begin{exercise}[An area in space]
+\label{exterior:exr:area}
+Find the area of the parallelogram spanned by $u=(1,2,2)$ and
+$v=(0,1,3)$ in $\R^3$, in two ways: by the Gram determinant and by the
+cross product.
+\end{exercise}
+
+\begin{exercise}[Cauchy--Binet]
+\label{exterior:exr:cauchy-binet}
+Check Cauchy--Binet for $A=\begin{psmallmatrix}1&2&0\\0&1&1
+\end{psmallmatrix}$ and $B=A\tp$.
+\end{exercise}
+
+\begin{exercise}[Triple product]
+\label{exterior:exr:triple}
+Show that $\inner{u\times v}w=\det(u,v,w)$ (the matrix with columns
+$u,v,w$) in $\R^3$. Deduce that $u\times v\perp u,v$.
+\end{exercise}
+
+\begin{exercise}[The dual of an exterior power]
+\label{exterior:exr:dual}
+Show that $\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge
+v_k}=\det(\varphi^i(v_j))$ defines a non-degenerate pairing of
+$\Ext^k\dual V$ with $\Ext^kV$, and find the basis of $\Ext^k\dual V$
+dual to $(e_I)$.
+\end{exercise}
+
+\begin{exercise}[The star twice]
+\label{exterior:exr:star-star}
+Show that $\star\star=(-1)^{k(n-k)}$ on $\Ext^kV$. What is it in $\R^3$?
+\end{exercise}

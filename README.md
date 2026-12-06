@@ -70,7 +70,7 @@ dash means that the textbook does not treat the topic.
 | 12 | Bilinear and Quadratic Forms | drafted | 9A | 2.A | 11 | — |
 | 13 | Tensor Products | drafted | 9D | 3.1–3.3 | 14 | 1 |
 | 14 | The Tensor Algebra | drafted | — | 3.2, 3.B | 14 | 3–4, 9 |
-| 15 | The Exterior Algebra | planned | 9B–9C | 3.3 | — | 5–6 |
+| 15 | The Exterior Algebra | drafted | 9B–9C | 3.3 | — | 5–6 |
 | 16 | Tensors in Coordinates | planned | — | 3.1, 3.A | — | — |
 
 ## Layout

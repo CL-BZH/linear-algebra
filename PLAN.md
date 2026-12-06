@@ -58,7 +58,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 12 | forms | 12-bilinear-forms | drafted |
 | 13 | tensor | 13-tensor-products | drafted |
 | 14 | tensor-algebra | 14-tensor-algebra | drafted |
-| 15 | exterior | 15-exterior-algebra | planned |
+| 15 | exterior | 15-exterior-algebra | drafted |
 | 16 | computation | 16-tensor-computation | planned |
 
 A planned chapter prints its planned contents (environment

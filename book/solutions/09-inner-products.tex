@@ -1,4 +1,108 @@
-% Solutions to the exercises of Chapter 09
+% Solutions to the exercises of Chapter 9: Inner Product Spaces
 \solchapter{ch:inner}{Inner Product Spaces}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{inner:exr:nonstandard}
+The formula is $\inner xy=x\tp My$ with
+$M=\begin{psmallmatrix}1&-1\\-1&2\end{psmallmatrix}$ symmetric, so it is
+bilinear and symmetric. Positivity: $\inner xx=x_1^2-2x_1x_2+2x_2^2=
+(x_1-x_2)^2+x_2^2\ge0$, and it is $0$ only if $x_2=0$ and $x_1=x_2$, that
+is $x=0$.
+
+Gram--Schmidt on $e_1,e_2$: $\norm{e_1}^2=1$, so $u_1=e_1$. Then
+$\inner{e_2}{u_1}=-1$, $f_2=e_2+e_1=(1,1)$, and
+$\norm{f_2}^2=1-1-1+2=1$. So $(1,0)$, $(1,1)$ is an orthonormal basis for
+this inner product (although not for the dot product).
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:legendre}
+$\norm1^2=\int_{-1}^11=2$, so $e_1=1/\sqrt2$. Next, $\inner t{e_1}=0$ (odd
+integrand), so $f_2=t$ with $\norm t^2=\int_{-1}^1s^2\dd s=\frac23$, and
+$e_2=\sqrt{3/2}\,t$. Finally $\inner{t^2}{e_2}=0$ (odd integrand) and
+$\inner{t^2}{e_1}e_1=\frac1{\sqrt2}\cdot\frac23\cdot\frac1{\sqrt2}=\frac13$,
+so $f_3=t^2-\frac13$, with
+\[
+  \norm{f_3}^2=\int_{-1}^1\Bigl(s^4-\frac{2s^2}3+\frac19\Bigr)\dd s
+  =\frac25-\frac49+\frac29=\frac8{45},
+\]
+and $e_3=\sqrt{45/8}\,(t^2-\frac13)=\sqrt{5/8}\,(3t^2-1)$. These are,
+up to normalisation, the Legendre polynomials $1$, $t$, $\frac12(3t^2-1)$.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:plane}
+$U^\perp=\spn(n)$ with $n=(1,1,1)$, by
+Theorem~\ref*{book-inner:thm:complement} ($U=\{n\}^\perp$ has dimension
+$2$, so $U^\perp=(\spn n)^{\perp\perp}=\spn n$). The projection onto
+$U^\perp$ is $\frac{\inner vn}{\norm n^2}n=\frac63(1,1,1)=(2,2,2)$, so
+$P_Uv=v-(2,2,2)=(-1,0,1)$, which indeed satisfies $x_1+x_2+x_3=0$. The
+distance is $\norm{v-P_Uv}=\norm{(2,2,2)}=2\sqrt3$
+(Theorem~\ref*{book-inner:thm:best}).
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:rank-one}
+$e=a/\norm a$ is an orthonormal basis of $\spn(a)$, so
+$Pv=\inner ve\,e=\frac{(a\tp v)}{a\tp a}a=\frac{a(a\tp v)}{a\tp a}=
+\frac{aa\tp}{a\tp a}v$, using associativity of matrix products.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:cs}
+Apply Cauchy--Schwarz to $a=(a_1,\dots,a_n)$ and $(1,\dots,1)$ in $\R^n$:
+$\abs{\sum a_k}\le\sqrt{\sum a_k^2}\sqrt n$; square. Equality iff $a$ is a
+multiple of $(1,\dots,1)$: all $a_k$ equal. Likewise, in $C[0,1]$,
+$\abs{\inner f1}\le\norm f\norm1$ gives $\bigl(\int_0^1f\bigr)^2\le
+\int_0^1f^2$, with equality iff $f$ is constant.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:parallelogram}
+(a) For $c\in\K$,
+$\norm{u+cv}^2=\norm u^2+\conj c\inner uv+c\inner vu+\abs c^2\norm v^2$.
+Over $\R$ with $c=\pm1$, subtracting gives
+$\norm{u+v}^2-\norm{u-v}^2=4\inner uv$. Over $\C$ with $c=i^k$, multiply by
+$i^k$ and sum over $k=0,1,2,3$: $\sum_ki^k=0$ kills the terms with
+$\norm u^2$ and $\norm v^2$; $\sum_ki^k\conj{i^k}=4$; and
+$\sum_ki^ki^k=\sum_k(-1)^k=0$ kills the $\inner vu$ terms. So the sum is
+$4\inner uv$.
+
+(b) Every norm that comes from an inner product satisfies the
+parallelogram law. For $u=(1,0)$, $v=(0,1)$:
+$\norm{u+v}_\infty^2+\norm{u-v}_\infty^2=1+1=2$, while
+$2\norm u_\infty^2+2\norm v_\infty^2=4$.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:qr}
+Columns $a_1=(1,1,0)$, $a_2=(1,0,1)$. First $\norm{a_1}=\sqrt2$,
+$q_1=\frac1{\sqrt2}(1,1,0)$. Then $\inner{a_2}{q_1}=\frac1{\sqrt2}$ and
+$f_2=a_2-\frac1{\sqrt2}q_1=(1,0,1)-(\frac12,\frac12,0)=(\frac12,-\frac12,1)$,
+with $\norm{f_2}=\sqrt{3/2}$, so $q_2=\frac1{\sqrt6}(1,-1,2)$. Hence
+\[
+  Q=\begin{pmatrix}1/\sqrt2&1/\sqrt6\\1/\sqrt2&-1/\sqrt6\\0&2/\sqrt6
+  \end{pmatrix},\qquad
+  R=\begin{pmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{pmatrix}.
+\]
+Check: column $2$ of $QR$ is $\frac1{\sqrt2}q_1+\sqrt{3/2}\,q_2=
+(\frac12,\frac12,0)+\frac12(1,-1,2)=(1,0,1)$.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:sum}
+\emph{First identity.} $v$ is orthogonal to every $u+w$ iff it is
+orthogonal to every $u\in U$ and every $w\in W$ (take $w=0$, then $u=0$;
+conversely use linearity).
+
+\emph{Second identity.} Apply the first to $U^\perp$ and $W^\perp$, and use
+$(X^\perp)^\perp=X$ (Theorem~\ref*{book-inner:thm:complement}):
+$(U^\perp+W^\perp)^\perp=U\cap W$. Taking complements,
+$U^\perp+W^\perp=(U\cap W)^\perp$.
+
+% ---------------------------------------------------------------------
+\solution{inner:exr:ridge}
+\emph{Invertibility.} For $x\ne0$,
+$x\tp(A\tp A+\lambda I)x=\norm{Ax}^2+\lambda\norm x^2>0$, so the kernel is
+$\{0\}$ and the square matrix is invertible.
+
+\emph{Minimiser.} With $\tilde A=\begin{psmallmatrix}A\\\sqrt\lambda I
+\end{psmallmatrix}\in\R^{(m+n)\times n}$ and $\tilde b=(b,0)$,
+$\norm{\tilde Ax-\tilde b}^2=\norm{Ax-b}^2+\lambda\norm x^2$. The columns
+of $\tilde A$ are independent (look at the block $\sqrt\lambda I$), so by
+Theorem~\ref*{book-inner:thm:least-squares} the unique minimiser solves
+$\tilde A\tp\tilde Ax=\tilde A\tp\tilde b$, that is
+$(A\tp A+\lambda I)x=A\tp b$.

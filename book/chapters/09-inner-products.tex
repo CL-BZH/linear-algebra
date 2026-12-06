@@ -1,11 +1,625 @@
+% Chapter 9: Inner Product Spaces
 \chapter{Inner Product Spaces}
 \label{ch:inner}
 \chaptersubtitle{Norms, orthogonality and least squares}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item inner products and norms; Cauchy--Schwarz; orthonormal bases and Gram--Schmidt; QR
-    \item orthogonal complements and orthogonal projections; the Riesz representation
-    \item minimisation problems and least squares
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A vector space has no notion of length or angle. An \emph{inner product}
+adds both, generalising the dot product of $\R^n$. With it come
+orthogonality, orthonormal bases, in which coordinates are computed by
+inner products, and orthogonal projections, which solve the problem of
+finding the point of a subspace closest to a given vector. That problem,
+for the column space of a matrix, is the method of least squares, the
+first algorithm of statistics and machine learning.
+
+You will learn:
+\begin{itemize}
+  \item inner products and norms; the Cauchy--Schwarz and triangle
+        inequalities;
+  \item orthonormal bases, the Gram--Schmidt procedure, the QR
+        decomposition and Schur's theorem;
+  \item the Riesz representation of linear forms;
+  \item orthogonal complements and orthogonal projections;
+  \item minimisation and least squares.
+\end{itemize}
+\prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; for
+Schur's theorem, \cref{ch:triangular}.}
+\end{chapterintro}
+
+From now on $\K$ denotes $\R$ or $\C$, and $V$ is a vector space over
+$\K$. For $a\in\K$, $\conj a$ is the complex conjugate, which is $a$
+itself when $\K=\R$.
+
+% =====================================================================
+\section{Inner products and norms}
+\label{inner:sec:inner}
+% =====================================================================
+
+\begin{definition}[Inner product]
+\label{inner:def:inner}
+An \emph{inner product} on $V$ is a map $V\times V\to\K$,
+$(u,v)\mapsto\inner uv$, such that for all $u,v,w\in V$ and $a\in\K$:
+\begin{enumerate}[label=(I\arabic*)]
+  \item $\inner{u+w}v=\inner uv+\inner wv$ and $\inner{au}v=a\inner uv$
+        (linear in the first slot);
+  \item $\inner vu=\conj{\inner uv}$ (conjugate symmetry);
+  \item $\inner vv\ge0$, with equality only for $v=0$ (positive
+        definiteness).
+\end{enumerate}
+An \emph{inner product space} is a vector space with an inner product.
+\end{definition}
+
+By (I1) and (I2), $\inner u{v+w}=\inner uv+\inner uw$ and
+$\inner u{av}=\conj a\inner uv$: the inner product is conjugate-linear in
+the second slot, and $\inner u0=\inner0u=0$. Over $\R$ it is bilinear and
+symmetric.
+
+\begin{example}[Inner products]
+\label{inner:ex:inner}
+\leavevmode
+\begin{enumerate}
+  \item On $\K^n$, the \emph{standard inner product} is
+        $\inner xy=\sum_kx_k\conj{y_k}=y^*x$, where $y^*=\conj y\tp$ is
+        the conjugate transpose. Over $\R$ it is the dot product $x\dotp
+        y$.
+  \item On $\R^n$, $\inner xy=\sum_kw_kx_ky_k$ with weights $w_k>0$.
+  \item On $C[a,b]$ (continuous $\K$-valued functions),
+        $\inner fg=\int_a^bf\,\conj g$. Positive definiteness: if
+        $\int_a^b\abs f^2=0$ with $\abs f^2$ continuous and non-negative,
+        then $f=0$ (\emph{Real Analysis}, Chapter~8).
+  \item On $\K^{m\times n}$, the \emph{Frobenius inner product}
+        $\inner AB=\tr(B^*A)=\sum_{i,j}A_{ij}\conj{B_{ij}}$, which is the
+        standard inner product of the matrices viewed as lists of $mn$
+        entries.
+\end{enumerate}
+\end{example}
+
+\begin{definition}[Norm, orthogonality]
+\label{inner:def:norm}
+The \emph{norm} of $v$ is $\norm v=\sqrt{\inner vv}$. Vectors $u,v$ are
+\emph{orthogonal}, $u\perp v$, if $\inner uv=0$. A \emph{unit vector}
+has norm $1$.
+\end{definition}
+
+$\norm v=0$ iff $v=0$, and $\norm{av}=\abs a\norm v$ since
+$\inner{av}{av}=a\conj a\inner vv$.
+
+\begin{proposition}[Pythagoras]
+\label{inner:prop:pythagoras}
+If $u\perp v$, then $\norm{u+v}^2=\norm u^2+\norm v^2$.
+\end{proposition}
+
+\begin{proof}
+$\norm{u+v}^2=\inner uu+\inner uv+\inner vu+\inner vv$, and the middle
+terms are $0$.
+\end{proof}
+
+\begin{lemma}[Orthogonal decomposition along a vector]
+\label{inner:lem:decomposition}
+Let $v\ne0$. Every $u\in V$ is $u=cv+w$ with $w\perp v$, where
+$c=\inner uv/\norm v^2$ and $w=u-cv$; and $c$ is the only scalar for
+which $u-cv\perp v$.
+\end{lemma}
+
+\begin{proof}
+$\inner{u-cv}v=\inner uv-c\norm v^2$, which is $0$ iff
+$c=\inner uv/\norm v^2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2,>=Stealth]
+  % v = (4,1), u = (2,2): c = <u,v>/|v|^2 = 10/17, cv = (40/17, 10/17)
+  \coordinate (v) at (4,1);
+  \coordinate (u) at (2,2);
+  \coordinate (p) at (2.3529,0.5882);
+  \draw[gray] (-0.4,-0.1) -- (4.6,1.15);
+  \draw[->,very thick,blue!70!black] (0,0) -- (v) node[below right] {$v$};
+  \draw[->,very thick,red!70!black] (0,0) -- (u) node[above left] {$u$};
+  \draw[->,very thick,green!50!black] (0,0) -- (p)
+    node[below=3pt] {$cv$};
+  \draw[->,thick,violet,dashed] (p) -- (u) node[midway,right] {$w$};
+  \draw ($(p)!0.18cm!(u)$) -- ($($(p)!0.18cm!(u)$)!0.18cm!90:(u)$)
+    -- ($(p)!0.18cm!(v)$);
+  \fill (0,0) circle (1.2pt) node[below left] {$0$};
+\end{tikzpicture}
+\caption{The orthogonal decomposition of $u=(2,2)$ along $v=(4,1)$ in
+$\R^2$: $c=\inner uv/\norm v^2=\frac{8+2}{17}=\frac{10}{17}$, so
+$cv=(\frac{40}{17},\frac{10}{17})\approx(2.35,0.59)$ and
+$w=u-cv\approx(-0.35,1.41)$, which is orthogonal to $v$:
+$4\cdot(-0.35)+1\cdot1.41\approx0$. The point $cv$ is the foot of the
+perpendicular from $u$ to the line $\R v$.}
+\label{inner:fig:projection}
+\end{figure}
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{inner:thm:cauchy-schwarz}
+$\abs{\inner uv}\le\norm u\norm v$ for all $u,v\in V$, with equality if
+and only if one of $u$, $v$ is a scalar multiple of the other.
+\end{theorem}
+
+\begin{proof}
+If $v=0$ both sides are $0$, and $v=0\cdot u$. Let $v\ne0$ and write
+$u=cv+w$ as in \cref{inner:lem:decomposition}. By Pythagoras,
+\[
+  \norm u^2=\abs c^2\norm v^2+\norm w^2\ge\abs c^2\norm v^2
+  =\frac{\abs{\inner uv}^2}{\norm v^2}.
+\]
+Multiplying by $\norm v^2$ and taking square roots gives the inequality.
+Equality holds iff $\norm w=0$, that is $u=cv$.
+\end{proof}
+
+\begin{theorem}[Triangle inequality]
+\label{inner:thm:triangle}
+$\norm{u+v}\le\norm u+\norm v$, with equality iff one of $u,v$ is a
+non-negative real multiple of the other.
+\end{theorem}
+
+\begin{proof}
+$\norm{u+v}^2=\norm u^2+2\Re\inner uv+\norm v^2\le\norm u^2+2\abs{\inner
+uv}+\norm v^2\le(\norm u+\norm v)^2$, by $\Re z\le\abs z$ and
+Cauchy--Schwarz. Equality requires both $\Re\inner uv=\abs{\inner uv}$
+and equality in Cauchy--Schwarz; if $u=cv$ with $v\ne0$, the first
+condition says $\Re(c)\norm v^2=\abs c\norm v^2$, that is $c\ge0$.
+\end{proof}
+
+So $\norm\cdot$ is a norm in the sense of analysis, and
+$d(u,v)=\norm{u-v}$ is a metric (\emph{Topology}, Chapter on normed
+spaces). The \emph{parallelogram law}
+$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$ follows by expanding
+both squares; it characterises the norms that come from inner products
+(\cref{inner:exr:parallelogram}). Over $\R$, Cauchy--Schwarz allows one
+to define the angle $\theta\in[0,\pi]$ between non-zero vectors by
+$\cos\theta=\inner uv/(\norm u\norm v)$.
+
+% =====================================================================
+\section{Orthonormal bases}
+\label{inner:sec:orthonormal}
+% =====================================================================
+
+\begin{definition}[Orthonormal list]
+\label{inner:def:orthonormal}
+A list $e_1,\dots,e_m$ is \emph{orthonormal} if $\inner{e_j}{e_k}=
+\delta_{jk}$: its vectors are unit vectors, pairwise orthogonal. An
+\emph{orthonormal basis} is an orthonormal list that is a basis.
+\end{definition}
+
+\begin{proposition}[Coordinates in an orthonormal list]
+\label{inner:prop:orthonormal}
+Let $e_1,\dots,e_m$ be orthonormal.
+\begin{enumerate}
+  \item $\norm{\sum_ka_ke_k}^2=\sum_k\abs{a_k}^2$; hence the list is
+        linearly independent.
+  \item If $e_1,\dots,e_n$ is an orthonormal basis of $V$, then for every
+        $v\in V$
+        \[
+          v=\sum_{k=1}^n\inner v{e_k}e_k,\qquad\norm v^2=\sum_{k=1}^n
+          \abs{\inner v{e_k}}^2\quad\text{(Parseval)}.
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Expanding, $\inner{\sum_ja_je_j}{\sum_ka_ke_k}=\sum_{j,k}a_j\conj{a_k}
+\delta_{jk}=\sum_k\abs{a_k}^2$. If $\sum a_ke_k=0$, all $a_k=0$.
+
+(ii) Write $v=\sum_ka_ke_k$. Then $\inner v{e_j}=\sum_ka_k\delta_{kj}=a_j$.
+The norm formula is (i).
+\end{proof}
+
+\begin{theorem}[Gram--Schmidt]
+\label{inner:thm:gram-schmidt}
+Let $v_1,\dots,v_m$ be linearly independent. Define recursively
+\[
+  f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j,\qquad e_k=\frac{f_k}{\norm{f_k}}
+  \qquad(k=1,\dots,m).
+\]
+Then $f_k\ne0$, the list $e_1,\dots,e_m$ is orthonormal, and
+$\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ for each $k$.
+\end{theorem}
+
+\begin{proof}
+By induction on $k$, assuming that $e_1,\dots,e_{k-1}$ is orthonormal with
+$\spn(e_1,\dots,e_{k-1})=\spn(v_1,\dots,v_{k-1})$ (true for $k=1$, with
+empty lists).
+
+\emph{$f_k\ne0$.} Otherwise $v_k\in\spn(e_1,\dots,e_{k-1})=\spn(v_1,
+\dots,v_{k-1})$, contradicting independence.
+
+\emph{Orthogonality.} For $i<k$, $\inner{f_k}{e_i}=\inner{v_k}{e_i}-
+\sum_{j<k}\inner{v_k}{e_j}\delta_{ji}=0$; so $e_k\perp e_i$, and
+$\norm{e_k}=1$.
+
+\emph{Spans.} $e_k$ is a combination of $v_k$ and $e_1,\dots,e_{k-1}$,
+hence lies in $\spn(v_1,\dots,v_k)$; conversely
+$v_k=\norm{f_k}e_k+\sum_{j<k}\inner{v_k}{e_j}e_j$. With the induction
+hypothesis, the two spans are equal.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3,>=Stealth]
+  % v1 = (3,0), v2 = (2,2); e1 = (1,0); f2 = v2 - 2 e1 = (0,2); e2=(0,1)
+  \draw[->,gray] (-0.3,0) -- (3.5,0);
+  \draw[->,gray] (0,-0.3) -- (0,2.5);
+  \draw[->,very thick,blue!70!black] (0,0) -- (3,0) node[below] {$v_1$};
+  \draw[->,very thick,red!70!black] (0,0) -- (2,2) node[above right] {$v_2$};
+  \draw[->,thick,green!50!black] (0,0) -- (2,0)
+    node[below] {$\inner{v_2}{e_1}e_1$};
+  \draw[->,thick,violet,dashed] (2,0) -- (2,2) node[midway,right] {$f_2$};
+  \draw[->,ultra thick,black] (0,0) -- (1,0);
+  \draw[->,ultra thick,black] (0,0) -- (0,1) node[left] {$e_2$};
+  \node[below left] at (1,0) {$e_1$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}
+\caption{Gram--Schmidt for $v_1=(3,0)$, $v_2=(2,2)$ in $\R^2$:
+$e_1=v_1/\norm{v_1}=(1,0)$; the component of $v_2$ along $e_1$ is
+$\inner{v_2}{e_1}e_1=(2,0)$; the remainder $f_2=v_2-(2,0)=(0,2)$ is
+orthogonal to $e_1$, and $e_2=f_2/\norm{f_2}=(0,1)$.}
+\label{inner:fig:gram-schmidt}
+\end{figure}
+
+\begin{corollary}[Orthonormal bases exist]
+\label{inner:cor:onb}
+Every finite-dimensional inner product space has an orthonormal basis, and
+every orthonormal list extends to one.
+\end{corollary}
+
+\begin{proof}
+Apply Gram--Schmidt to a basis. For the extension, extend the orthonormal
+list $e_1,\dots,e_m$ to a basis $e_1,\dots,e_m,v_{m+1},\dots,v_n$ and apply
+Gram--Schmidt: the first $m$ vectors are unchanged, since
+$f_k=e_k-\sum_{j<k}\inner{e_k}{e_j}e_j=e_k$ for $k\le m$.
+\end{proof}
+
+\begin{theorem}[QR decomposition]
+\label{inner:thm:qr}
+Let $A\in\K^{m\times n}$ have linearly independent columns. Then $A=QR$,
+with $Q\in\K^{m\times n}$ having orthonormal columns ($Q^*Q=I_n$) and
+$R\in\K^{n\times n}$ upper triangular with positive diagonal entries.
+\end{theorem}
+
+\begin{proof}
+Apply Gram--Schmidt to the columns $a_1,\dots,a_n$, giving
+$q_1,\dots,q_n$, the columns of $Q$. The relation
+$a_k=\norm{f_k}q_k+\sum_{j<k}\inner{a_k}{q_j}q_j$ from the proof says
+$A=QR$ with $R_{jk}=\inner{a_k}{q_j}$ for $j<k$, $R_{kk}=\norm{f_k}>0$ and
+$R_{jk}=0$ for $j>k$. The entry $(j,k)$ of $Q^*Q$ is $q_j^*q_k=\inner{q_k}
+{q_j}=\delta_{jk}$.
+\end{proof}
+
+\begin{theorem}[Schur]
+\label{inner:thm:schur}
+Let $V$ be a finite-dimensional complex inner product space and
+$T\in\Lin(V)$. There is an orthonormal basis of $V$ in which the matrix
+of $T$ is upper triangular.
+\end{theorem}
+
+\begin{proof}
+Take a basis $v_1,\dots,v_n$ in which $T$ is upper triangular
+(\cref{triangular:thm:triangularisation}): each $\spn(v_1,\dots,v_k)$ is
+invariant. Gram--Schmidt gives an orthonormal basis with the same spans
+$\spn(e_1,\dots,e_k)$, which are therefore invariant; by
+\cref{triangular:prop:flag}, the matrix is upper triangular.
+\end{proof}
+
+% =====================================================================
+\section{Linear forms and the Riesz representation}
+\label{inner:sec:riesz}
+% =====================================================================
+
+For $u\in V$, $v\mapsto\inner vu$ is a linear form. All linear forms
+arise in this way.
+
+\begin{theorem}[Riesz representation]
+\label{inner:thm:riesz}
+Let $V$ be finite-dimensional and $\varphi\in\dual V$. There is a unique
+$u\in V$ with $\varphi(v)=\inner vu$ for all $v\in V$, namely
+$u=\sum_k\conj{\varphi(e_k)}e_k$ for any orthonormal basis $(e_k)$. The
+map $u\mapsto\inner\cdot u$ from $V$ to $\dual V$ is bijective, additive,
+and conjugate-linear.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} By \cref{inner:prop:orthonormal},
+$\varphi(v)=\varphi\bigl(\sum_k\inner v{e_k}e_k\bigr)=\sum_k\inner v{e_k}
+\varphi(e_k)=\bigl\langle v,\sum_k\conj{\varphi(e_k)}e_k\bigr\rangle$.
+
+\emph{Uniqueness.} If $\inner vu=\inner v{u'}$ for all $v$, then
+$\inner v{u-u'}=0$ for $v=u-u'$, so $u=u'$.
+
+\emph{The map.} $\inner v{u+u'}=\inner vu+\inner v{u'}$ and
+$\inner v{au}=\conj a\inner vu$; it is surjective by existence and
+injective by uniqueness.
+\end{proof}
+
+Over $\R$, the Riesz map is a linear isomorphism $V\to\dual V$: this is
+the choice of identification announced in \cref{duality:rem:canonical},
+made by the inner product. In infinite dimension the theorem holds for
+continuous forms on complete spaces, the Riesz--Fréchet theorem of
+\emph{Functional Analysis}.
+
+% =====================================================================
+\section{Orthogonal complements and projections}
+\label{inner:sec:complements}
+% =====================================================================
+
+\begin{definition}[Orthogonal complement]
+\label{inner:def:complement}
+For a subset $U\subseteq V$, $U^\perp=\{v\in V:\inner uv=0\text{ for all
+}u\in U\}$.
+\end{definition}
+
+$U^\perp$ is a subspace (the conditions $\inner uv=0$ are linear in $v$,
+by conjugate-linearity in the second slot), $U\cap U^\perp\subseteq\{0\}$
+(a vector orthogonal to itself is $0$), $\{0\}^\perp=V$ and
+$V^\perp=\{0\}$.
+
+\begin{theorem}[Orthogonal decomposition]
+\label{inner:thm:complement}
+Let $U$ be a finite-dimensional subspace of $V$, with orthonormal basis
+$e_1,\dots,e_m$. Then $V=U\oplus U^\perp$: each $v\in V$ is uniquely
+$v=u+w$ with $u\in U$, $w\in U^\perp$, and
+\[
+  u=\sum_{k=1}^m\inner v{e_k}e_k.
+\]
+If $V$ is finite-dimensional, then $\dim U^\perp=\dim V-\dim U$ and
+$(U^\perp)^\perp=U$.
+\end{theorem}
+
+\begin{proof}
+\emph{Decomposition.} With $u$ as in the statement and $w=v-u$,
+$\inner w{e_j}=\inner v{e_j}-\inner v{e_j}=0$ for each $j$, so $w$ is
+orthogonal to every combination of the $e_j$: $w\in U^\perp$. So
+$V=U+U^\perp$, and the sum is direct because $U\cap U^\perp=\{0\}$.
+
+\emph{Dimensions.} $\dim U^\perp=\dim V-\dim U$ by
+\cref{dimension:thm:sum}.
+
+\emph{Double complement.} $U\subseteq(U^\perp)^\perp$, since each $u\in U$
+is orthogonal to $U^\perp$. Both have dimension
+$\dim V-(\dim V-\dim U)=\dim U$, so they are equal.
+\end{proof}
+
+\begin{definition}[Orthogonal projection]
+\label{inner:def:projection}
+For a finite-dimensional subspace $U$, the \emph{orthogonal projection}
+$P_U\colon V\to V$ sends $v=u+w$ ($u\in U$, $w\in U^\perp$) to $u$.
+\end{definition}
+
+\begin{proposition}[Properties of the orthogonal projection]
+\label{inner:prop:projection}
+$P_U$ is linear, $P_U^2=P_U$, $\Img P_U=U$, $\Ker P_U=U^\perp$,
+$v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
+$P_Uv=\sum_k\inner v{e_k}e_k$ for any orthonormal basis $(e_k)$ of $U$.
+If $V=\K^n$ and $Q$ is the matrix whose columns are an orthonormal basis
+of $U$, the matrix of $P_U$ is $QQ^*$.
+\end{proposition}
+
+\begin{proof}
+The formula of \cref{inner:thm:complement} is linear in $v$ and shows the
+other claims: $P_Uu=u$ for $u\in U$, $P_Uw=0$ for $w\in U^\perp$, and
+$\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2\ge\norm{P_Uv}^2$ by Pythagoras.
+For the matrix: $\inner v{q_k}q_k=q_k(q_k^*v)$, so
+$P_Uv=\sum_kq_kq_k^*v=QQ^*v$.
+\end{proof}
+
+\begin{remark}[Complements and annihilators]
+\label{inner:rem:annihilator}
+The Riesz map $u\mapsto\inner\cdot u$ sends $U^\perp$ onto the annihilator
+$\ann U$ (\cref{duality:def:annihilator}): a form $\inner\cdot w$
+vanishes on $U$ iff $w\in U^\perp$. So \cref{inner:thm:complement} is the
+inner product version of \cref{duality:thm:annihilator-dim}, and the four
+fundamental subspaces of a real matrix (\cref{duality:fig:four}) are
+orthogonal in pairs: $\Ker A=(\Img A\tp)^\perp$ and
+$\Ker A\tp=(\Img A)^\perp$.
+\end{remark}
+
+% =====================================================================
+\section{Minimisation and least squares}
+\label{inner:sec:least-squares}
+% =====================================================================
+
+\begin{theorem}[Best approximation]
+\label{inner:thm:best}
+Let $U$ be a finite-dimensional subspace of $V$ and $v\in V$. For every
+$u\in U$, $\norm{v-P_Uv}\le\norm{v-u}$, with equality only if
+$u=P_Uv$.
+\end{theorem}
+
+\begin{proof}
+$v-u=(v-P_Uv)+(P_Uv-u)$, with the first term in $U^\perp$ and the second
+in $U$. By Pythagoras,
+$\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
+\end{proof}
+
+\begin{theorem}[Least squares]
+\label{inner:thm:least-squares}
+Let $A\in\K^{m\times n}$ and $b\in\K^m$. A vector $x\in\K^n$ minimises
+$\norm{Ax-b}$ if and only if it solves the \emph{normal equations}
+\[
+  A^*Ax=A^*b.
+\]
+Solutions always exist. The solution is unique iff the columns of $A$ are
+independent, and then $x=(A^*A)^{-1}A^*b$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: minimisers.} As $x$ varies, $Ax$ runs over $U=\Img A$. By
+\cref{inner:thm:best}, $\norm{Ax-b}$ is minimal iff $Ax=P_Ub$, iff
+$Ax-b\in U^\perp$. Such $x$ exist since $P_Ub\in\Img A$.
+
+\emph{Step 2: normal equations.} $Ax-b\in(\Img A)^\perp$ iff
+$\inner{Ay}{Ax-b}=0$ for all $y\in\K^n$. With the standard inner products,
+$\inner{Ay}{z}=z^*Ay=(A^*z)^*y=\inner y{A^*z}$, so the condition is
+$\inner y{A^*(Ax-b)}=0$ for all $y$, that is $A^*(Ax-b)=0$.
+
+\emph{Step 3: uniqueness.} $\Ker A^*A=\Ker A$: if $A^*Ax=0$, then
+$\norm{Ax}^2=x^*A^*Ax=0$. So $A^*A$ (a square $n\times n$ matrix) is
+invertible iff $\Ker A=\{0\}$, iff the columns of $A$ are independent;
+then the normal equations have the unique solution $(A^*A)^{-1}A^*b$. If
+$\Ker A\ne\{0\}$, adding to a solution an element of $\Ker A$ gives
+another.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.55cm,-0.45cm)}]
+  \filldraw[blue!70!black,fill=blue!10]
+    (-1,0,-1.5) -- (3.4,0,-1.5) -- (3.4,0,2.2) -- (-1,0,2.2) -- cycle;
+  \node[blue!70!black,left] at (-1,0,2.2) {$\Img A$};
+  \coordinate (b) at (2,2.2,1);
+  \coordinate (p) at (2,0,1);
+  \draw[->,very thick,red!70!black] (0,0,0) -- (b) node[above] {$b$};
+  \draw[->,very thick,green!50!black] (0,0,0) -- (p)
+    node[below right] {$A\hat x=P_Ub$};
+  \draw[->,thick,violet,dashed] (p) -- (b)
+    node[midway,right] {$b-A\hat x\perp\Img A$};
+  \draw[->,thick,orange!80!black] (0,0,0) -- (0.6,0,1.9)
+    node[left] {$Ax$};
+  \draw[thick,orange!80!black,dotted] (0.6,0,1.9) -- (b);
+  \fill (0,0,0) circle (1.2pt);
+\end{tikzpicture}
+\caption{Least squares. The vector $b$ is not in the column space
+$\Img A$ (here a plane in $\R^3$). The closest point is its orthogonal
+projection $A\hat x$, characterised by $b-A\hat x\perp\Img A$, that is
+$A\tp(b-A\hat x)=0$. Any other $Ax$ is farther from $b$ (dotted), by
+Pythagoras.}
+\label{inner:fig:least-squares}
+\end{figure}
+
+\begin{example}[Fitting a line]
+\label{inner:ex:line}
+Find the line $y=x_1+x_2s$ closest, in the sense of least squares, to the
+points $(s,y)=(0,1),(1,2),(2,2),(3,4)$. The equations
+$x_1+x_2s_k=y_k$ form $Ax=b$ with
+\[
+  A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix},\quad
+  b=\begin{pmatrix}1\\2\\2\\4\end{pmatrix},\quad
+  A\tp A=\begin{pmatrix}4&6\\6&14\end{pmatrix},\quad
+  A\tp b=\begin{pmatrix}9\\18\end{pmatrix}.
+\]
+($A\tp A$ has entries $\sum1=4$, $\sum s_k=6$, $\sum s_k^2=14$; $A\tp b$ has
+$\sum y_k=9$ and $\sum s_ky_k=0+2+4+12=18$.) Then $\det A\tp A=56-36=20$,
+and
+\[
+  \hat x=\frac1{20}\begin{pmatrix}14&-6\\-6&4\end{pmatrix}
+  \begin{pmatrix}9\\18\end{pmatrix}=\frac1{20}\begin{pmatrix}18\\18
+  \end{pmatrix}=\begin{pmatrix}0.9\\0.9\end{pmatrix}.
+\]
+The line is $y=0.9+0.9s$. Its residuals $b-A\hat x=(0.1,0.2,-0.7,0.4)$
+sum to $0$ and are orthogonal to $(0,1,2,3)$: $0.2-1.4+1.2=0$, as the
+normal equations require.
+\end{example}
+
+\begin{mlthread}
+Linear regression is least squares: with a design matrix $A$ whose rows
+are the feature vectors and targets $b$, the fitted weights solve
+$A\tp A\hat x=A\tp b$, and the predictions $A\hat x$ are the orthogonal
+projection of $b$ onto the span of the features. Numerically, one does not
+form $A\tp A$ (it squares the condition number); one uses the QR
+decomposition, $A=QR$, which turns the normal equations into the
+triangular system $R\hat x=Q^*b$. Ridge regression replaces $A\tp A$ by
+$A\tp A+\lambda I$, which is invertible for every $\lambda>0$
+(\cref{inner:exr:ridge}), and the singular value decomposition of
+\cref{ch:svd} handles the case of dependent features.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 6A (inner products, norms, Cauchy--Schwarz, triangle
+inequality, parallelogram law), 6B (orthonormal bases, Gram--Schmidt,
+Schur's theorem, Riesz representation), 6C (orthogonal complements,
+projections, minimisation, pseudo-inverse). \textbf{Johnston.} 1.4
+(orthogonality and adjoints, projections), 1.C (QR decomposition), 1.D
+(norms and isometries). \textbf{Roman.} Chapter~9 (real and complex inner
+product spaces, also in infinite dimension). \textbf{Advanced Calculus for
+Machine Learning}, chapter on inner products, for Hilbert spaces and the
+link with gradients.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item An inner product is linear in the first slot, conjugate
+        symmetric and positive definite; $\norm v=\sqrt{\inner vv}$
+        satisfies Cauchy--Schwarz and the triangle inequality.
+  \item Orthonormal lists are independent; in an orthonormal basis the
+        coordinates of $v$ are $\inner v{e_k}$ and Parseval holds.
+  \item Gram--Schmidt turns any independent list into an orthonormal one
+        with the same nested spans; it gives the QR decomposition and
+        Schur's unitary triangularisation.
+  \item Every linear form is $\inner\cdot u$ for a unique $u$ (Riesz).
+  \item $V=U\oplus U^\perp$; $P_U$ is the closest-point map onto $U$.
+  \item Least squares: $\min\norm{Ax-b}$ is attained exactly at the
+        solutions of $A^*Ax=A^*b$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[A non-standard inner product]
+\label{inner:exr:nonstandard}
+Show that $\inner xy=x_1y_1-x_1y_2-x_2y_1+2x_2y_2$ is an inner product on
+$\R^2$, and find an orthonormal basis for it.
+\end{exercise}
+
+\begin{exercise}[Legendre polynomials]
+\label{inner:exr:legendre}
+On $\Poly_2(\R)$ with $\inner pq=\int_{-1}^1p(s)q(s)\dd s$, apply
+Gram--Schmidt to $1,t,t^2$.
+\end{exercise}
+
+\begin{exercise}[Projection onto a plane]
+\label{inner:exr:plane}
+Find the orthogonal projection of $v=(1,2,3)$ onto the plane
+$U=\{x\in\R^3:x_1+x_2+x_3=0\}$, and the distance from $v$ to $U$.
+\end{exercise}
+
+\begin{exercise}[Projection onto a line]
+\label{inner:exr:rank-one}
+Let $a\in\R^n$ be non-zero. Show that the matrix of the orthogonal
+projection onto $\spn(a)$ is $aa\tp/(a\tp a)$.
+\end{exercise}
+
+\begin{exercise}[Two inequalities]
+\label{inner:exr:cs}
+Deduce from Cauchy--Schwarz that $(a_1+\dots+a_n)^2\le n(a_1^2+\dots+
+a_n^2)$ for real $a_k$, and that $\bigl(\int_0^1f\bigr)^2\le\int_0^1f^2$ for
+$f\in C[0,1]$ real. When is there equality?
+\end{exercise}
+
+\begin{exercise}[Polarisation and the parallelogram law]
+\label{inner:exr:parallelogram}
+(a) Show that
+\[
+  \inner uv=\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)\ \text{over }
+  \R,\qquad\inner uv=\tfrac14\sum_{k=0}^3i^k\norm{u+i^kv}^2\ \text{over }
+  \C.
+\]
+(b) Show that the norm
+$\norm x_\infty=\max(\abs{x_1},\abs{x_2})$ on $\R^2$ does not come from an
+inner product.
+\end{exercise}
+
+\begin{exercise}[A QR decomposition]
+\label{inner:exr:qr}
+Find the QR decomposition of
+$A=\begin{psmallmatrix}1&1\\1&0\\0&1\end{psmallmatrix}$.
+\end{exercise}
+
+\begin{exercise}[Complements of sums]
+\label{inner:exr:sum}
+Let $U,W$ be subspaces of a finite-dimensional inner product space. Show
+that $(U+W)^\perp=U^\perp\cap W^\perp$ and $(U\cap W)^\perp=U^\perp+
+W^\perp$.
+\end{exercise}
+
+\begin{exercise}[Ridge regression]
+\label{inner:exr:ridge}
+Let $A\in\R^{m\times n}$ and $\lambda>0$. Show that $A\tp A+\lambda I$ is
+invertible, and that $x=(A\tp A+\lambda I)^{-1}A\tp b$ minimises
+$\norm{Ax-b}^2+\lambda\norm x^2$.
+\hint{write the function as $\norm{\tilde Ax-\tilde b}^2$ with
+$\tilde A=\begin{psmallmatrix}A\\\sqrt\lambda I\end{psmallmatrix}$.}
+\end{exercise}

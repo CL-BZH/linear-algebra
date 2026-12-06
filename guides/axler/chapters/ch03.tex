@@ -439,8 +439,8 @@ iff $\dim X+\dim Y=\dim V$.
 \solutionhead
 ``Only if'' is rank--nullity. ``If'': extend a basis
 $x_1,\dots,x_l$ of $X$ to a basis of $V$ by vectors $v_1,\dots,v_r$;
-then $r=\dim Y$. With a basis $y_1,\dots,y_r$ of $Y$, let $Tx_i=0$ and $Tv_j=y_j$. The range is
-$Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$ iff all $b_j=0$, so
+then $r=\dim Y$. With a basis $y_1,\dots,y_r$ of $Y$, let $Tx_i=0$ and
+$Tv_j=y_j$. The range is $Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$ iff all $b_j=0$, so
 the null space is $X$.
 
 \begin{axexercise}{3B.32}{}
@@ -465,3 +465,143 @@ $T_\C\bigl((a+bi)(u+iv)\bigr)=(aTu-bTv)+i(aTv+bTu)=(a+bi)(Tu+iTv)$.
 iff $\operatorname{null}T=\{0\}$. (c) $\operatorname{range}T_\C=
 \{Tu+iTv\}$ consists of the $x+iy$ with $x,y\in\operatorname{range}T$; it
 is $W_\C$ iff $\operatorname{range}T=W$.
+
+\subsection*{Section 3C}
+
+\begin{axexercise}{3C.1}{}
+In every pair of bases, $\mat T$ has at least $\dim\operatorname{range}T$
+non-zero entries.
+\end{axexercise}
+\solutionhead
+The columns of $\mat T$ are the coordinate columns of the $Tv_k$, which
+span $\operatorname{range}T$; through the coordinate isomorphism, the
+non-zero columns span a space of dimension $r=\dim\operatorname{range}T$.
+So there are at least $r$ non-zero columns, each with a non-zero entry.
+
+\begin{axexercise}{3C.2}{}
+$\dim\operatorname{range}T=1$ iff some bases make all entries of $\mat T$
+equal to $1$.
+\end{axexercise}
+\solutionhead
+If all entries are $1$, every $Tv_k$ equals the vector $w_0$ with all
+coordinates $1$, and the range is $\spn(w_0)$, of dimension $1$.
+Conversely, let $\operatorname{range}T=\spn(w_0)$, $w_0\ne0$.
+\emph{Basis of $V$.} Choose $v_1$ with $Tv_1=w_0$ and a basis
+$z_2,\dots,z_n$ of $\operatorname{null}T$ (dimension $n-1$). Then
+$v_1,z_2,\dots,z_n$ is a basis ($v_1\notin\operatorname{null}T$; 2A.13 and
+a count), and so is $v_1,v_1+z_2,\dots,v_1+z_n$ (it spans the same
+space); every vector of it is sent to $w_0$. \emph{Basis of $W$.} Extend
+$w_0$ to a basis $w_0,y_2,\dots,y_m$ and put $w_1=w_0-y_2-\dots-y_m$,
+$w_j=y_j$ for $j\ge2$; this list spans the same space, so it is a basis,
+and $w_0=w_1+\dots+w_m$ has all coordinates $1$.
+
+\begin{axexercise}{3C.3}{}
+$\mat{S+T}=\mat S+\mat T$ and $\mat{\lambda T}=\lambda\mat T$.
+\end{axexercise}
+\solutionhead
+Column $k$ of $\mat{S+T}$ is the coordinate column of
+$(S+T)v_k=Sv_k+Tv_k$, the sum of the coordinate columns of $Sv_k$ and $Tv_k$,
+since taking coordinates is linear. Likewise for $\lambda T$.
+
+\begin{axexercise}{3C.4}{}
+Bases in which differentiation $\Poly_3(\R)\to\Poly_2(\R)$ has matrix
+$(I_3\mid0)$.
+\end{axexercise}
+\solutionhead
+Take $x,\frac{x^2}2,\frac{x^3}3,1$ in $\Poly_3(\R)$ and $1,x,x^2$ in
+$\Poly_2(\R)$: $D$ sends them to $1$, $x$, $x^2$, $0$.
+
+\begin{axexercise}{3C.5}{}
+Some bases make $\mat T$ zero except for $1$'s at positions $(k,k)$,
+$k\le\dim\operatorname{range}T$.
+\end{axexercise}
+\solutionhead
+Choose $v_1,\dots,v_r$ such that $Tv_1,\dots,Tv_r$ is a basis of the
+range, and a basis $u_1,\dots,u_s$ of $\operatorname{null}T$. As in the
+proof of rank--nullity, $v_1,\dots,v_r,u_1,\dots,u_s$ is a basis of $V$
+(it spans, by the argument of 3B.15, and has length $\dim V$). Put
+$w_k=Tv_k$ for $k\le r$ and extend to a basis of $W$. Then $Tv_k=w_k$ for
+$k\le r$ and $Tu_i=0$.
+
+\begin{axexercise}{3C.6}{}
+Given a basis of $V$, there is a basis of $W$ in which the first column
+of $\mat T$ is $0$ except possibly a $1$ at the top.
+\end{axexercise}
+\solutionhead
+If $Tv_1=0$, any basis of $W$ works. Otherwise extend $w_1=Tv_1$ to a
+basis of $W$.
+
+\begin{axexercise}{3C.7}{}
+Given a basis of $W$, there is a basis of $V$ in which the first row of
+$\mat T$ is $0$ except possibly a $1$ at the left.
+\end{axexercise}
+\solutionhead
+Let $\varphi(v)$ be the first coordinate of $Tv$ in the given basis; it is
+a linear form on $V$, and row $1$ of $\mat T$ lists $\varphi(v_1),\dots,
+\varphi(v_m)$. If $\varphi=0$ any basis works. Otherwise
+$\operatorname{null}\varphi$ has dimension $m-1$; take a basis
+$v_2,\dots,v_m$ of it and $v_1$ with $\varphi(v_1)=1$. Then
+$v_1\notin\spn(v_2,\dots,v_m)$, so the list is a basis, and row $1$ is
+$(1,0,\dots,0)$.
+
+\begin{axexercise}{3C.8--3C.9}{Rows}
+Row $j$ of $AB$ is (row $j$ of $A$)$\,B$, and $aB=\sum_ra_rB_{r,\cdot}$ for a
+row $a$.
+\end{axexercise}
+\solutionhead
+$(AB)_{jk}=\sum_rA_{jr}B_{rk}$, which is entry $k$ of the product of the
+row $A_{j,\cdot}$ with $B$. For a row $a$, entry $k$ of $aB$ is
+$\sum_ra_rB_{rk}$, which is entry $k$ of $\sum_ra_rB_{r,\cdot}$.
+
+\begin{axexercise}{3C.10}{}
+$2\times2$ matrices with $AB\ne BA$.
+\end{axexercise}
+\solutionhead
+$A=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$,
+$B=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$: $AB=B$ and $BA=0$.
+
+\begin{axexercise}{3C.11--3C.13}{}
+Distributivity and associativity of matrix products; the entries of
+$A^3$.
+\end{axexercise}
+\solutionhead
+If $A$ is $m\times n$ and $B,C$ are $n\times p$, then $AB$, $AC$ are
+$m\times p$ and can be added, and
+$\sum_rA_{jr}(B_{rk}+C_{rk})=\sum_rA_{jr}B_{rk}+\sum_rA_{jr}C_{rk}$; the
+other law is the same. For associativity, if $(AB)C$ makes sense, the
+sizes are $m\times n$, $n\times p$, $p\times q$, so $BC$ and $A(BC)$ make
+sense; matrices are the matrices of the maps $x\mapsto Ax$ in the standard
+bases, products of matrices are matrices of composites, and composition
+is associative (the book's Theorem~\bookref{linear-maps:thm:composite}),
+which is the ``matrix-free'' proof Artin's remark asks for. For $A^3$:
+$(A(AA))_{jk}=\sum_pA_{jp}(AA)_{pk}=\sum_p\sum_rA_{jp}A_{pr}A_{rk}$.
+
+\begin{axexercise}{3C.14--3C.15}{Transposes}
+$A\mapsto A\tp$ is linear, and $(AC)\tp=C\tp A\tp$.
+\end{axexercise}
+\solutionhead
+$((A+B)\tp)_{kj}=A_{jk}+B_{jk}$ and $((\lambda A)\tp)_{kj}=\lambda A_{jk}$.
+The entry $(k,j)$ of $(AC)\tp$ is $(AC)_{jk}=\sum_rA_{jr}C_{rk}=
+\sum_r(C\tp)_{kr}(A\tp)_{rj}$, the entry $(k,j)$ of $C\tp A\tp$.
+
+\begin{axexercise}{3C.16}{}
+$A\ne0$ has rank $1$ iff $A_{jk}=c_jd_k$.
+\end{axexercise}
+\solutionhead
+This is the book's Exercise~\bookref{linear-maps:exr:rank-one} ($A=cd\tp$):
+if $A_{jk}=c_jd_k$, every column is a multiple of $c$; conversely, if the
+column space is $\spn(c)$, column $k$ is $d_kc$.
+
+\begin{axexercise}{3C.17}{}
+For $T\in\Lin(V)$ and bases $(u_k)$, $(v_k)$, the following are
+equivalent: $T$ injective; the columns of $\mat T$ independent; they span
+$\F^{n,1}$; the rows span $\F^{1,n}$; the rows are independent.
+\end{axexercise}
+\solutionhead
+Let $A=\mat T$. Through the coordinate isomorphisms, $T$ corresponds to
+$x\mapsto Ax$ on $\F^{n,1}$, so $T$ is injective iff $Ax=0$ only for $x=0$,
+iff the columns are independent ($Ax=\sum x_kA_{\cdot k}$). $n$ vectors in
+the $n$-dimensional $\F^{n,1}$ are independent iff they span (2.38, 2.42);
+so the column rank is $n$ in both cases. The row rank equals the column
+rank (3.57), so the rows span $\F^{1,n}$ iff the column rank is $n$; and
+again $n$ rows span iff they are independent.

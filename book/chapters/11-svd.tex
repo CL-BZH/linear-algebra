@@ -1,11 +1,471 @@
+% Chapter 11: The Singular Value Decomposition
 \chapter{The Singular Value Decomposition}
 \label{ch:svd}
 \chaptersubtitle{Singular values, pseudo-inverse and low-rank approximation}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item singular values and the SVD; geometric picture
-    \item the Moore--Penrose pseudo-inverse and least squares
-    \item operator and Frobenius norms; the Eckart--Young theorem; principal component analysis
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The spectral theorem diagonalises normal operators in one orthonormal
+basis. Every linear map, between any two inner product spaces, can be
+diagonalised if one allows \emph{two} orthonormal bases, one in the domain
+and one in the target: $T$ sends the $k$-th vector of the first to
+$\sigma_k$ times the $k$-th vector of the second. The numbers
+$\sigma_1\ge\sigma_2\ge\dots\ge0$ are the \emph{singular values}. This
+singular value decomposition (SVD) gives the norm of a map, its
+pseudo-inverse (the least-squares solver for every matrix), and the best
+approximation of a matrix by matrices of low rank, which is principal
+component analysis.
+
+You will learn:
+\begin{itemize}
+  \item singular values and the SVD, with its geometric meaning;
+  \item the operator norm and the Frobenius norm in terms of singular
+        values;
+  \item the Moore--Penrose pseudo-inverse and minimal-norm least squares;
+  \item the Eckart--Young theorem on low-rank approximation;
+  \item principal component analysis.
+\end{itemize}
+\prerequisites{\cref{ch:inner,ch:normal}.}
+\end{chapterintro}
+
+Throughout, $V$ and $W$ are finite-dimensional inner product spaces over
+$\K$, with $\dim V=n$ and $\dim W=m$, and $T\in\Lin(V,W)$.
+
+% =====================================================================
+\section{Singular values and the SVD}
+\label{svd:sec:svd}
+% =====================================================================
+
+The operator $T^*T\in\Lin(V)$ is positive (\cref{normal:sec:positive}), so
+it has an orthonormal basis of eigenvectors with eigenvalues $\ge0$.
+
+\begin{definition}[Singular values]
+\label{svd:def:singular-values}
+The \emph{singular values} of $T$ are the square roots of the eigenvalues
+of $T^*T$, repeated according to multiplicity and listed in decreasing
+order: $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_n\ge0$. They are the
+eigenvalues of $\sqrt{T^*T}$.
+\end{definition}
+
+\begin{theorem}[Singular value decomposition]
+\label{svd:thm:svd}
+Let $r=\rank T$. There are orthonormal bases $e_1,\dots,e_n$ of $V$ and
+$f_1,\dots,f_m$ of $W$ such that
+\[
+  Te_k=\sigma_kf_k\quad(k\le r),\qquad Te_k=0\quad(k>r),
+\]
+where $\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular values;
+$\sigma_k=0$ for $k>r$. Consequently
+\[
+  Tv=\sum_{k=1}^r\sigma_k\inner v{e_k}f_k\qquad(v\in V),
+\]
+and $T^*f_k=\sigma_ke_k$ for $k\le r$, $T^*f_k=0$ for $k>r$. In matrix
+form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with $U\in\K^{m\times
+m}$ and $V\in\K^{n\times n}$ unitary and $\Sigma\in\R^{m\times n}$ zero
+except for $\Sigma_{kk}=\sigma_k$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the right singular vectors.} By the spectral theorem
+(\cref{normal:thm:complex-spectral,normal:thm:real-spectral}) there is an
+orthonormal basis $e_1,\dots,e_n$ of $V$ with $T^*Te_k=\sigma_k^2e_k$,
+ordered so that $\sigma_1\ge\dots\ge\sigma_n\ge0$.
+
+\emph{Step 2: inner products of the images.}
+$\inner{Te_j}{Te_k}=\inner{T^*Te_j}{e_k}=\sigma_j^2\delta_{jk}$. So the
+$Te_k$ are pairwise orthogonal, with $\norm{Te_k}=\sigma_k$.
+
+\emph{Step 3: the rank.} The non-zero vectors among $Te_1,\dots,Te_n$ are
+orthogonal, hence independent, and they span $\Img T$; so their number is
+$r$, that is, $\sigma_k>0$ exactly for $k\le r$.
+
+\emph{Step 4: the left singular vectors.} For $k\le r$ put
+$f_k=Te_k/\sigma_k$; by Step~2 these are orthonormal. Extend them to an
+orthonormal basis of $W$ (\cref{inner:cor:onb}). Then $Te_k=\sigma_kf_k$
+for $k\le r$ and $Te_k=0$ for $k>r$.
+
+\emph{Step 5: consequences.} Expanding $v=\sum_k\inner v{e_k}e_k$ gives
+the formula for $Tv$. For the adjoint,
+$\inner{e_j}{T^*f_k}=\inner{Te_j}{f_k}$, which is $\sigma_k$ if $j=k\le r$
+and $0$ otherwise. For matrices, apply this to $x\mapsto Ax$ on $\K^n$:
+$V$ and $U$ have the $e_k$ and the $f_k$ as columns, and $AV=U\Sigma$ is the
+statement $Ae_k=\sigma_kf_k$; multiply on the right by $V^{-1}=V^*$.
+\end{proof}
+
+The $e_k$ are the \emph{right singular vectors}, the $f_k$ the \emph{left
+singular vectors}. The formula $Tv=\sum\sigma_k\inner v{e_k}f_k$ reads, for
+matrices,
+\[
+  A=\sum_{k=1}^r\sigma_kf_ke_k^*,
+\]
+a sum of $r$ matrices of rank one (\cref{linear-maps:exr:rank-one}),
+with weights decreasing.
+
+\begin{intuition}
+Every linear map is a rotation (or reflection), followed by a stretch
+along the coordinate axes, followed by another rotation: $A=U\Sigma V^*$.
+The unit sphere of $V$ is mapped onto an ellipsoid (flattened in the
+directions of the kernel) whose semi-axes are $\sigma_kf_k$
+(\cref{svd:fig:svd}).
+\end{intuition}
+
+\begin{example}[A $2\times2$ SVD]
+\label{svd:ex:svd}
+Let $A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$. Then
+$A\tp A=\begin{psmallmatrix}25&20\\20&25\end{psmallmatrix}$, with
+eigenvalues $45$ and $5$ and unit eigenvectors $e_1=\frac1{\sqrt2}(1,1)$,
+$e_2=\frac1{\sqrt2}(1,-1)$. So $\sigma_1=\sqrt{45}=3\sqrt5$ and
+$\sigma_2=\sqrt5$. Then
+\[
+  f_1=\frac{Ae_1}{\sigma_1}=\frac{(3,9)}{\sqrt2\cdot3\sqrt5}=
+  \frac{(1,3)}{\sqrt{10}},\qquad
+  f_2=\frac{Ae_2}{\sigma_2}=\frac{(3,-1)}{\sqrt2\cdot\sqrt5}=
+  \frac{(3,-1)}{\sqrt{10}},
+\]
+which are orthonormal, as they must be: $3-3=0$. The singular values are
+not the eigenvalues of $A$, which are $3$ and $5$ (triangular matrix); the
+product $\sigma_1\sigma_2=15=\abs{\det A}$, as in \cref{svd:exr:det}.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  % A = (3 0; 4 5); e1=(1,1)/sqrt2, e2=(1,-1)/sqrt2;
+  % sigma1 f1 = (3,9)/sqrt2, sigma2 f2 = (3,-1)/sqrt2
+  \begin{scope}
+    \draw[->,gray] (-2,0) -- (2.2,0);
+    \draw[->,gray] (0,-2) -- (0,2.2);
+    \draw[thick,blue!60!black] (0,0) circle (1.5);
+    \draw[->,very thick,red!70!black] (0,0) -- ({1.5/sqrt(2)},{1.5/sqrt(2)})
+      node[above right] {$e_1$};
+    \draw[->,very thick,green!50!black] (0,0)
+      -- ({1.5/sqrt(2)},{-1.5/sqrt(2)}) node[below right] {$e_2$};
+    \node at (0,-2.7) {unit circle};
+  \end{scope}
+  \draw[->,thick] (2.6,0) -- (4.2,0) node[midway,above] {$A$};
+  \begin{scope}[xshift=9.5cm,scale=0.5]
+    \draw[->,gray] (-5,0) -- (5.5,0);
+    \draw[->,gray] (0,-7.5) -- (0,8);
+    \draw[thick,orange!80!black,domain=0:360,samples=120,smooth,
+      variable=\s] plot ({1.5*3*cos(\s)},{1.5*(4*cos(\s)+5*sin(\s))});
+    \draw[->,very thick,red!70!black] (0,0)
+      -- ({1.5*3/sqrt(2)},{1.5*9/sqrt(2)}) node[above] {$\sigma_1f_1$};
+    \draw[->,very thick,green!50!black] (0,0)
+      -- ({1.5*3/sqrt(2)},{-1.5/sqrt(2)}) node[right] {$\sigma_2f_2$};
+  \end{scope}
+  \node at (9.5,-4.6) {image ellipse};
+\end{tikzpicture}
+\caption{The SVD of $A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$
+(\cref{svd:ex:svd}). The orthonormal vectors $e_1,e_2$ (left) are sent to
+the orthogonal semi-axes $\sigma_1f_1=\frac1{\sqrt2}(3,9)$ and
+$\sigma_2f_2=\frac1{\sqrt2}(3,-1)$ of the image ellipse (right, drawn as
+the image of the circle), of lengths
+$\sigma_1=3\sqrt5\approx6.71$ and $\sigma_2=\sqrt5\approx2.24$. The axes
+of $A$'s image are orthogonal although $A$ is not symmetric. The left
+panel is drawn at scale $1.5$, the right one at scale $0.75$.}
+\label{svd:fig:svd}
+\end{figure}
+
+% =====================================================================
+\section{Norms}
+\label{svd:sec:norms}
+% =====================================================================
+
+\begin{definition}[Operator norm, Frobenius norm]
+\label{svd:def:norms}
+The \emph{operator norm} of $T$ is $\norm T=\max\{\norm{Tv}:\norm v=1\}$.
+The \emph{Frobenius norm} of a matrix is
+$\norm A_F=\bigl(\sum_{i,j}\abs{A_{ij}}^2\bigr)^{1/2}=\sqrt{\tr(A^*A)}$.
+\end{definition}
+
+That the maximum exists is part of the next theorem.
+
+\begin{theorem}[Norms and singular values]
+\label{svd:thm:norms}
+$\norm{Tv}\le\sigma_1\norm v$ for all $v$, with equality for $v=e_1$; so
+the maximum defining $\norm T$ exists and $\norm T=\sigma_1$. For a matrix,
+$\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
+\end{theorem}
+
+\begin{proof}
+By the SVD and Parseval in $W$,
+$\norm{Tv}^2=\sum_{k\le r}\sigma_k^2\abs{\inner v{e_k}}^2\le\sigma_1^2
+\sum_k\abs{\inner v{e_k}}^2=\sigma_1^2\norm v^2$, and $\norm{Te_1}=\sigma_1$.
+For the Frobenius norm, $\tr(A^*A)$ is the sum of the eigenvalues of
+$A^*A$ (\cref{jordan:prop:trace}), which are the $\sigma_k^2$.
+\end{proof}
+
+For an invertible square matrix, $\norm{A^{-1}}=1/\sigma_n$
+(\cref{svd:exr:inverse-norm}), and the \emph{condition number}
+$\kappa(A)=\norm A\norm{A^{-1}}=\sigma_1/\sigma_n$ measures how much the
+relative error of a solution of $Ax=b$ can exceed that of $b$.
+
+% =====================================================================
+\section{The pseudo-inverse}
+\label{svd:sec:pseudo-inverse}
+% =====================================================================
+
+\begin{definition}[Moore--Penrose pseudo-inverse]
+\label{svd:def:pinv}
+With the bases of \cref{svd:thm:svd}, the \emph{pseudo-inverse}
+$\pinv T\in\Lin(W,V)$ is the linear map with
+\[
+  \pinv Tf_k=\frac1{\sigma_k}e_k\quad(k\le r),\qquad\pinv Tf_k=0\quad
+  (k>r).
+\]
+For matrices, $\pinv A=V\Sigma^+U^*$, where $\Sigma^+\in\R^{n\times m}$ has
+$\Sigma^+_{kk}=1/\sigma_k$ for $k\le r$ and zeros elsewhere.
+\end{definition}
+
+The definition uses a choice of singular vectors, which is not unique (a
+sign can be changed, or a basis of an eigenspace of $T^*T$ rotated). The
+next theorem describes $\pinv T$ without any choice, so it does not depend
+on it.
+
+\begin{theorem}[Characterisation of the pseudo-inverse]
+\label{svd:thm:pinv}
+For $w\in W$, $\pinv Tw$ is the unique vector of $(\Ker T)^\perp$ with
+$T\pinv Tw=P_{\Img T}w$. Equivalently, among the minimisers of
+$\norm{Tv-w}$, $\pinv Tw$ is the one of smallest norm. Moreover
+$T\pinv T=P_{\Img T}$ and $\pinv TT=P_{(\Ker T)^\perp}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the subspaces.} By \cref{svd:thm:svd}, $f_1,\dots,f_r$ is an
+orthonormal basis of $\Img T$, and $e_{r+1},\dots,e_n$ one of $\Ker T$; so
+$e_1,\dots,e_r$ is an orthonormal basis of $(\Ker T)^\perp$.
+
+\emph{Step 2: $T\pinv T$ and $\pinv TT$.} $T\pinv Tf_k=f_k$ for $k\le r$
+and $0$ for $k>r$: this is $P_{\Img T}$ (\cref{inner:prop:projection}).
+Likewise $\pinv TTe_k=e_k$ for $k\le r$ and $0$ for $k>r$: this is
+$P_{(\Ker T)^\perp}$.
+
+\emph{Step 3: uniqueness.} $\pinv Tw\in\spn(e_1,\dots,e_r)=(\Ker T)^\perp$
+and $T\pinv Tw=P_{\Img T}w$. If $x,x'\in(\Ker T)^\perp$ both satisfy
+$Tx=Tx'=P_{\Img T}w$, then $x-x'\in\Ker T\cap(\Ker T)^\perp=\{0\}$.
+
+\emph{Step 4: minimal norm.} $v$ minimises $\norm{Tv-w}$ iff
+$Tv=P_{\Img T}w$ (\cref{inner:thm:best}). Writing $v=x+y$ with
+$x\in(\Ker T)^\perp$, $y\in\Ker T$, this says $Tx=P_{\Img T}w$, that is
+$x=\pinv Tw$ by Step~3. So the minimisers are $\pinv Tw+y$, $y\in\Ker T$,
+of norm $\norm{\pinv Tw}^2+\norm y^2$ by Pythagoras; the smallest is
+$y=0$.
+\end{proof}
+
+If $A$ has independent columns, $A^*A$ is invertible and the minimiser is
+unique, so $\pinv A=(A^*A)^{-1}A^*$ (\cref{inner:thm:least-squares}); if $A$
+is invertible, $\pinv A=A^{-1}$.
+
+% =====================================================================
+\section{Low-rank approximation}
+\label{svd:sec:eckart-young}
+% =====================================================================
+
+For $k<r$, the \emph{truncated SVD} keeps the $k$ largest terms:
+\[
+  A_k=\sum_{j=1}^k\sigma_jf_je_j^*,
+\]
+a matrix of rank $k$. Its error is $A-A_k=\sum_{j>k}\sigma_jf_je_j^*$, whose
+singular values are $\sigma_{k+1},\dots,\sigma_r$; so
+$\norm{A-A_k}=\sigma_{k+1}$ and $\norm{A-A_k}_F^2=\sum_{j>k}\sigma_j^2$
+(\cref{svd:thm:norms}).
+
+\begin{lemma}[Singular values under low-rank perturbation]
+\label{svd:lem:weyl}
+Let $A,B\in\K^{m\times n}$ with $\rank B\le k$, and $C=A-B$. Then
+$\sigma_{i+k}(A)\le\sigma_i(C)$ for every $i\ge1$ with $i+k\le n$.
+\end{lemma}
+
+\begin{proof}
+Let $e_j$ be right singular vectors of $A$ and $g_j$ right singular
+vectors of $C$. Consider the subspaces of $\K^n$
+\[
+  S=\spn(e_1,\dots,e_{i+k}),\quad R=\spn(g_i,\dots,g_n),\quad K=\Ker B,
+\]
+of dimensions $i+k$, $n-i+1$ and at least $n-k$. Applying twice
+$\dim(X\cap Y)\ge\dim X+\dim Y-n$ (\cref{dimension:thm:sum}),
+$\dim(S\cap R\cap K)\ge(i+k)+(n-i+1)+(n-k)-2n=1$. Take a unit vector $x$
+in this intersection. As $x\in S$, $\norm{Ax}^2=\sum_{j\le i+k}\sigma_j(A)^2
+\abs{\inner x{e_j}}^2\ge\sigma_{i+k}(A)^2$. As $x\in K$, $Ax=Cx$. As $x\in
+R$, $\norm{Cx}^2=\sum_{j\ge i}\sigma_j(C)^2\abs{\inner x{g_j}}^2\le
+\sigma_i(C)^2$. So $\sigma_{i+k}(A)\le\norm{Ax}=\norm{Cx}\le\sigma_i(C)$.
+\end{proof}
+
+\begin{theorem}[Eckart--Young]
+\label{svd:thm:eckart-young}
+For every $B\in\K^{m\times n}$ of rank at most $k$,
+\[
+  \norm{A-B}\ge\norm{A-A_k}=\sigma_{k+1},\qquad
+  \norm{A-B}_F\ge\norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2}.
+\]
+So the truncated SVD is a best approximation of rank at most $k$, in both
+norms.
+\end{theorem}
+
+\begin{proof}
+With $C=A-B$, the lemma for $i=1$ gives $\norm C=\sigma_1(C)\ge
+\sigma_{k+1}(A)$. For the Frobenius norm,
+$\norm C_F^2=\sum_i\sigma_i(C)^2\ge\sum_{i\ge1,\,i+k\le n}\sigma_{i+k}(A)^2
+=\sum_{j>k}\sigma_j(A)^2$, using \cref{svd:thm:norms} and the lemma for
+each $i$.
+\end{proof}
+
+% =====================================================================
+\section{Principal component analysis}
+\label{svd:sec:pca}
+% =====================================================================
+
+Let $x_1,\dots,x_N\in\R^n$ be data points with mean $\bar x$, and let
+$X\in\R^{N\times n}$ be the \emph{centred data matrix}, whose $k$-th row is
+$(x_k-\bar x)\tp$. The \emph{sample covariance matrix} is
+$\Sigma=\frac1NX\tp X$, positive semidefinite. For a unit vector $u$, the
+numbers $\inner{x_k-\bar x}u$ are the coordinates of the centred points
+along $u$, and their mean square is
+\[
+  \frac1N\sum_k\inner{x_k-\bar x}u^2=\frac1N\norm{Xu}^2=u\tp\Sigma u.
+\]
+
+\begin{theorem}[Principal components]
+\label{svd:thm:pca}
+Let $X=U\Sigma_XV\tp$ be an SVD of the centred data matrix, with singular
+values $s_1\ge s_2\ge\dots$ and right singular vectors $v_1,v_2,\dots$.
+\begin{enumerate}
+  \item The variance $u\tp\Sigma u$ along a unit vector $u$ is maximal for
+        $u=v_1$, with value $s_1^2/N$; given $u\perp v_1,\dots,v_{k-1}$, it
+        is maximal for $u=v_k$, with value $s_k^2/N$.
+  \item Among all subspaces $L$ of dimension $k$, the subspace
+        $\spn(v_1,\dots,v_k)$ minimises the mean squared distance
+        $\frac1N\sum_k\norm{(x_k-\bar x)-P_L(x_k-\bar x)}^2$ of the
+        centred points to $L$; the minimum is $\frac1N\sum_{j>k}s_j^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\norm{Xu}^2=\sum_js_j^2\abs{\inner u{v_j}}^2$ (proof of
+\cref{svd:thm:norms}). Under $\norm u=1$ and $u\perp v_1,\dots,v_{k-1}$,
+this is at most $s_k^2\sum_{j\ge k}\abs{\inner u{v_j}}^2=s_k^2$, with
+equality for $u=v_k$.
+
+(ii) If $Q\in\R^{n\times k}$ has an orthonormal basis of $L$ as columns,
+the projected points are the rows of $XQQ\tp$
+(\cref{inner:prop:projection}), a matrix of rank at most $k$, and the
+quantity to minimise is $\frac1N\norm{X-XQQ\tp}_F^2$. By Eckart--Young it
+is at least $\frac1N\sum_{j>k}s_j^2$. For $L=\spn(v_1,\dots,v_k)$,
+$XQQ\tp=\sum_{j\le k}s_ju_jv_j\tp=X_k$, the truncated SVD, which attains
+the bound.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{figures/pca-data}
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[->,gray] (-4,0) -- (3.6,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-3) -- (0,2.4) node[above] {$x_2$};
+  \foreach \x/\y in \pcapoints {\fill[blue!60!black] (\x,\y) circle (1.6pt);}
+  \coordinate (m) at (\pcameanx,\pcameany);
+  \draw[->,very thick,red!70!black] (m)
+    -- ++(\pcaax,\pcaay) node[above left] {$v_1$};
+  \draw[->,very thick,red!70!black] (m) -- ++(-\pcaax,-\pcaay);
+  \draw[->,very thick,green!50!black] (m)
+    -- ++(\pcabx,\pcaby) node[left] {$v_2$};
+  \draw[->,very thick,green!50!black] (m) -- ++(-\pcabx,-\pcaby);
+  \fill[orange!90!black] (m) circle (2.5pt);
+\end{tikzpicture}
+\caption{Principal component analysis of $40$ points of $\R^2$ (generated
+and analysed by \texttt{tools/pca\_data.py}). The arrows start at the mean
+(orange) and have length twice the standard deviation $s_k/\sqrt N$ along
+the principal directions $v_1$ and $v_2$:
+$s_1/\sqrt N\approx\pcastdA$ and $s_2/\sqrt N\approx\pcastdB$. The first
+component carries $\pcaexplained\%$ of the variance, and projecting the
+points onto the line $\bar x+\R v_1$ is the best one-dimensional
+approximation of the cloud (\cref{svd:thm:pca}).}
+\label{svd:fig:pca}
+\end{figure}
+
+\begin{mlthread}
+Truncated SVDs are the workhorse of dimensionality reduction (PCA, latent
+semantic analysis), of recommender systems (a ratings matrix approximated
+by a product of two thin factors), and of model compression: replacing a
+weight matrix $W$ by its truncated SVD $W_k$ cuts the parameters from
+$mn$ to $k(m+n)$, with the error controlled by Eckart--Young. The singular
+values of a weight matrix bound how much a layer can amplify its input
+($\norm{Wx}\le\sigma_1\norm x$); spectral normalisation divides $W$ by
+$\sigma_1$ to make a network Lipschitz, a standard device in GANs. The
+pseudo-inverse solves the least-squares problems of linear regression even
+when features are dependent, and gradient descent started at $0$ on such
+a problem converges to the minimal-norm solution $\pinv Ab$.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 7E (singular values, the SVD, the polar decomposition
+revisited), 7F (consequences: norms, approximation by lower rank, the
+pseudo-inverse is in 6C). \textbf{Johnston.} 2.3 (the singular value
+decomposition, its geometry), 2.C (applications: pseudo-inverse,
+low-rank approximation, the Eckart--Young theorem). \textbf{Roman.}
+Chapter~17 (singular values and the Moore--Penrose inverse).
+\textbf{Strang}, \emph{The fundamental theorem of linear algebra}, gives
+the SVD as the last layer of the four-subspace picture:
+$e_1,\dots,e_r$ span the row space, $f_1,\dots,f_r$ the column space.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Singular values are the square roots of the eigenvalues of
+        $T^*T$; $T$ sends an orthonormal basis $(e_k)$ to $(\sigma_kf_k)$
+        with $(f_k)$ orthonormal: $A=U\Sigma V^*=\sum\sigma_kf_ke_k^*$.
+  \item $\norm T=\sigma_1$, $\norm A_F^2=\sum\sigma_k^2$, and
+        $\rank T$ is the number of non-zero singular values.
+  \item $\pinv T$ inverts $T$ from $\Img T$ back to $(\Ker T)^\perp$;
+        $\pinv Tw$ is the minimal-norm least-squares solution.
+  \item Eckart--Young: the truncated SVD is the best approximation of
+        rank $k$ in the operator and Frobenius norms.
+  \item PCA: principal directions are the right singular vectors of the
+        centred data matrix, and the top $k$ span the best-fitting
+        $k$-dimensional subspace.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Normal operators]
+\label{svd:exr:normal}
+Show that the singular values of a normal operator are the absolute values
+of its eigenvalues (with multiplicity). Give a $2\times2$ matrix for which
+this fails.
+\end{exercise}
+
+\begin{exercise}[Determinant]
+\label{svd:exr:det}
+Show that $\abs{\det A}=\sigma_1\cdots\sigma_n$ for $A\in\K^{n\times n}$.
+\end{exercise}
+
+\begin{exercise}[Norm of the inverse]
+\label{svd:exr:inverse-norm}
+Let $A\in\K^{n\times n}$ be invertible. Show that $\sigma_n>0$ and
+$\norm{A^{-1}}=1/\sigma_n$.
+\end{exercise}
+
+\begin{exercise}[A pseudo-inverse]
+\label{svd:exr:pinv}
+Find the SVD and the pseudo-inverse of
+$A=\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}$, and the
+minimal-norm least-squares solution of $Ax=(1,0)$.
+\end{exercise}
+
+\begin{exercise}[Penrose equations]
+\label{svd:exr:penrose}
+Show that $X=\pinv A$ satisfies $AXA=A$, $XAX=X$, $(AX)^*=AX$ and
+$(XA)^*=XA$.
+\end{exercise}
+
+\begin{exercise}[Best rank-one approximation]
+\label{svd:exr:rank-one}
+Find the best rank-one approximation of
+$A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$ (\cref{svd:ex:svd}) and
+its errors in the operator and Frobenius norms.
+\end{exercise}
+
+\begin{exercise}[Singular values of the adjoint]
+\label{svd:exr:adjoint}
+Show that $T$ and $T^*$ have the same non-zero singular values.
+\end{exercise}

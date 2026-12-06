@@ -54,7 +54,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 8 | jordan | 08-jordan | drafted |
 | 9 | inner | 09-inner-products | drafted |
 | 10 | normal | 10-normal-operators | drafted |
-| 11 | svd | 11-svd | planned |
+| 11 | svd | 11-svd | drafted |
 | 12 | forms | 12-bilinear-forms | planned |
 | 13 | tensor | 13-tensor-products | planned |
 | 14 | tensor-algebra | 14-tensor-algebra | planned |

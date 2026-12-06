@@ -1,4 +1,79 @@
-% Solutions to the exercises of Chapter 11
+% Solutions to the exercises of Chapter 11: The Singular Value
+% Decomposition
 \solchapter{ch:svd}{The Singular Value Decomposition}
 
-This chapter is not written yet.
+% ---------------------------------------------------------------------
+\solution{svd:exr:normal}
+Let $T$ be normal with an orthonormal basis of eigenvectors $e_k$,
+$Te_k=\lambda_ke_k$ (spectral theorem). Then $T^*e_k=\conj{\lambda_k}e_k$
+(Proposition~\ref*{book-normal:prop:normal}), so
+$T^*Te_k=\abs{\lambda_k}^2e_k$: the eigenvalues of $T^*T$ are the
+$\abs{\lambda_k}^2$, and the singular values are the $\abs{\lambda_k}$.
+For $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ the eigenvalues
+are $0,0$, but $A\tp A=\diag(0,1)$ gives the singular values $1,0$.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:det}
+$\det(A^*A)=\det(A^*)\det A=\conj{\det A}\det A=\abs{\det A}^2$, since
+$\det A^*=\det\conj A\tp=\conj{\det A}$ (Leibniz's formula). On the other
+hand $\det(A^*A)$ is the product of the eigenvalues of $A^*A$
+(Proposition~\ref*{book-jordan:prop:trace}), which is
+$\sigma_1^2\cdots\sigma_n^2$. Take square roots.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:inverse-norm}
+$A$ is invertible, so $\rank A=n$ and all $\sigma_k>0$
+(Theorem~\ref*{book-svd:thm:svd}). From $Ae_k=\sigma_kf_k$,
+$A^{-1}f_k=\sigma_k^{-1}e_k$. For $w=\sum_kc_kf_k$,
+$\norm{A^{-1}w}^2=\sum_k\sigma_k^{-2}\abs{c_k}^2\le\sigma_n^{-2}\norm w^2$,
+with equality for $w=f_n$. So $\norm{A^{-1}}=1/\sigma_n$.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:pinv}
+$A\tp A=\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}$ has eigenvalues
+$25$ and $0$, with unit eigenvectors $e_1=\frac1{\sqrt5}(1,2)$ and
+$e_2=\frac1{\sqrt5}(2,-1)$. So $\sigma_1=5$, $\sigma_2=0$, $r=1$, and
+$f_1=Ae_1/5=\frac{(5,10)}{5\sqrt5}=\frac1{\sqrt5}(1,2)$; complete with
+$f_2=\frac1{\sqrt5}(2,-1)$. Then
+\[
+  \pinv A=\frac1{\sigma_1}e_1f_1\tp=\frac15\cdot\frac15
+  \begin{pmatrix}1&2\\2&4\end{pmatrix}=\frac1{25}A.
+\]
+The minimal-norm least-squares solution of $Ax=(1,0)$ is
+$\pinv A(1,0)=\frac1{25}(1,2)$ (Theorem~\ref*{book-svd:thm:pinv}). Check:
+it is a multiple of $e_1$, so it lies in $(\Ker A)^\perp$, and
+$A\cdot\frac1{25}(1,2)=\frac15(1,2)$, the projection of $(1,0)$ onto
+$\Img A=\spn((1,2))$.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:penrose}
+Write $A=U\Sigma V^*$ and $X=V\Sigma^+U^*$, with $U^*U=I$, $V^*V=I$. Then
+$AXA=U\Sigma\Sigma^+\Sigma V^*$ and $XAX=V\Sigma^+\Sigma\Sigma^+U^*$. The
+matrix $\Sigma\Sigma^+\in\R^{m\times m}$ is diagonal with $1$ in the first
+$r$ positions and $0$ elsewhere; likewise $\Sigma^+\Sigma\in\R^{n\times n}$.
+Hence $\Sigma\Sigma^+\Sigma=\Sigma$ and $\Sigma^+\Sigma\Sigma^+=\Sigma^+$,
+giving the first two equations. Next $AX=U(\Sigma\Sigma^+)U^*$ and
+$XA=V(\Sigma^+\Sigma)V^*$ are Hermitian, because the middle factors are
+real diagonal.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:rank-one}
+From Example~\ref*{book-svd:ex:svd},
+\[
+  A_1=\sigma_1f_1e_1\tp=3\sqrt5\cdot\frac1{\sqrt{10}}\begin{pmatrix}1\\3
+  \end{pmatrix}\cdot\frac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
+  =\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix}.
+\]
+By Eckart--Young, the errors are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
+$\norm{A-A_1}_F=\sigma_2=\sqrt5$. Check:
+$A-A_1=\begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$, and
+$1.5^2+1.5^2+0.5^2+0.5^2=5$.
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:adjoint}
+By Theorem~\ref*{book-svd:thm:svd}, $T^*f_k=\sigma_ke_k$ for $k\le r$ and
+$T^*f_k=0$ for $k>r$, where $(f_k)$ and $(e_k)$ are orthonormal bases of
+$W$ and $V$. This is a singular value decomposition of $T^*$, with the
+roles of the two bases exchanged, so the non-zero singular values of
+$T^*$ are $\sigma_1,\dots,\sigma_r$. (The eigenvalues of $TT^*$ are those
+of $T^*T$ plus extra zeros when $m>n$.)

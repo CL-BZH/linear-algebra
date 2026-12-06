@@ -1,11 +1,480 @@
+% Chapter 12: Bilinear and Quadratic Forms
 \chapter{Bilinear and Quadratic Forms}
 \label{ch:forms}
 \chaptersubtitle{Congruence, signature and symplectic forms}
 
-\begin{chapterplan}
-  \begin{itemize}
-    \item bilinear forms and their matrices; congruence; non-degeneracy
-    \item symmetric forms and quadratic forms; diagonalisation; Sylvester's law of inertia
-    \item alternating forms and symplectic bases; sesquilinear and Hermitian forms
-  \end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+An inner product is a special bilinear form: symmetric and positive
+definite. Dropping positivity gives the symmetric bilinear forms and their
+quadratic forms, such as $x_1^2-x_2^2$, which describe conic sections, the
+second derivative of a function at a critical point, and the geometry of
+spacetime. Dropping symmetry gives, among others, the alternating forms of
+classical mechanics. This chapter works over an arbitrary field where
+possible. A bilinear form has a matrix, which changes by
+$A\mapsto P\tp AP$ (congruence) rather than by similarity. Symmetric
+forms can always be diagonalised by congruence (if $2\ne0$), and over $\R$
+the numbers of positive and negative diagonal entries do not depend on the
+choice (Sylvester). Non-degenerate alternating forms have a standard form
+too: the symplectic basis.
+
+You will learn:
+\begin{itemize}
+  \item bilinear forms, their matrices, and congruence;
+  \item non-degeneracy, and the map $V\to\dual V$ of a form;
+  \item quadratic forms and polarisation;
+  \item diagonalisation of symmetric forms, and Sylvester's law of
+        inertia;
+  \item Hermitian forms;
+  \item symplectic bases of alternating forms.
+\end{itemize}
+\prerequisites{\cref{ch:duality}; \cref{ch:normal} for the real
+spectral theorem.}
+\end{chapterintro}
+
+Throughout, $V$ is a vector space over $\F$ of finite dimension $n$.
+
+% =====================================================================
+\section{Bilinear forms and their matrices}
+\label{forms:sec:bilinear}
+% =====================================================================
+
+\begin{definition}[Bilinear form]
+\label{forms:def:bilinear}
+A \emph{bilinear form} on $V$ is a map $\beta\colon V\times V\to\F$ that is
+linear in each argument when the other is fixed. The bilinear forms on $V$
+form a vector space $\Bil(V)$. $\beta$ is \emph{symmetric} if
+$\beta(u,v)=\beta(v,u)$, and \emph{alternating} if $\beta(v,v)=0$ for all
+$v$.
+\end{definition}
+
+Alternating forms are antisymmetric, $\beta(u,v)=-\beta(v,u)$, and the
+converse holds when $2\ne0$ (\cref{determinants:lem:alternating} and
+\cref{determinants:rem:char2}).
+
+\begin{definition}[Matrix of a bilinear form]
+\label{forms:def:matrix}
+Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$. The matrix of $\beta$
+is $\mat{\beta;\mathcal B}\in\Fmn nn$ with entries
+$\mat\beta_{ij}=\beta(v_i,v_j)$.
+\end{definition}
+
+\begin{proposition}[Forms and matrices]
+\label{forms:prop:matrix}
+With $A=\mat{\beta;\mathcal B}$ and coordinates $x=\coord u{\mathcal B}$,
+$y=\coord v{\mathcal B}$,
+\[
+  \beta(u,v)=x\tp Ay=\sum_{i,j}A_{ij}x_iy_j.
+\]
+The map $\beta\mapsto\mat{\beta;\mathcal B}$ is an isomorphism
+$\Bil(V)\to\Fmn nn$, so $\dim\Bil(V)=n^2$. $\beta$ is symmetric
+(alternating) iff $A\tp=A$ (iff $A\tp=-A$ with zero diagonal). If
+$\mathcal B'$ is another basis and $P$ the change-of-basis matrix from
+$\mathcal B'$ to $\mathcal B$, then
+\[
+  \mat{\beta;\mathcal B'}=P\tp\,\mat{\beta;\mathcal B}\,P.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{The formula.} Expand $u=\sum x_iv_i$ and $v=\sum y_jv_j$ by
+bilinearity.
+
+\emph{Isomorphism.} The map is linear. Conversely every $A$ defines a
+bilinear form by the formula, whose matrix is $A$ (take $u=v_i$, $v=v_j$);
+and a form is determined by its matrix, by the formula.
+
+\emph{Symmetry.} $\beta(v_i,v_j)=\beta(v_j,v_i)$ for basis vectors is
+$A\tp=A$, and implies symmetry by the formula. If $\beta$ is alternating,
+$A_{ii}=\beta(v_i,v_i)=0$ and $A$ is antisymmetric; conversely, with zero
+diagonal and $A_{ij}=-A_{ji}$,
+$\beta(u,u)=\sum_iA_{ii}x_i^2+\sum_{i<j}(A_{ij}+A_{ji})x_ix_j=0$.
+
+\emph{Change of basis.} The coordinates are $x=Px'$, $y=Py'$
+(\cref{linear-maps:def:change}), so $\beta(u,v)=(Px')\tp A(Py')=
+x'^{\mathsf T}(P\tp AP)y'$, and the matrix in $\mathcal B'$ is the matrix of
+this expression, $P\tp AP$.
+\end{proof}
+
+\begin{definition}[Congruence]
+\label{forms:def:congruence}
+$A,A'\in\Fmn nn$ are \emph{congruent} if $A'=P\tp AP$ for some invertible
+$P$: they are the matrices of one bilinear form in two bases.
+\end{definition}
+
+\begin{pitfall}
+An operator has matrices related by \emph{similarity}, $P^{-1}AP$; a
+bilinear form by \emph{congruence}, $P\tp AP$. The two agree when
+$P\tp=P^{-1}$, that is for orthogonal changes of basis. Eigenvalues are
+invariants of similarity, not of congruence: $\diag(1,1)$ and $\diag(4,9)$
+are congruent ($P=\diag(2,3)$) but not similar. What congruence preserves
+is the rank and, over $\R$, the signs (\cref{forms:thm:sylvester}).
+\end{pitfall}
+
+\begin{definition}[Radical, non-degenerate]
+\label{forms:def:nondegenerate}
+For $\beta\in\Bil(V)$ let $\beta^\flat\colon V\to\dual V$,
+$\beta^\flat(u)=\beta(u,\cdot)$. The \emph{rank} of $\beta$ is the rank of
+its matrix (well defined, since $P\tp AP$ has the rank of $A$). $\beta$ is
+\emph{non-degenerate} if its matrix is invertible.
+\end{definition}
+
+\begin{proposition}[Non-degeneracy]
+\label{forms:prop:nondegenerate}
+The matrix of $\beta^\flat$ in the bases $\mathcal B$ and $\mathcal B^*$
+is $\mat{\beta;\mathcal B}\tp$. So $\beta$ is non-degenerate iff
+$\beta^\flat$ is an isomorphism, iff the only $u$ with $\beta(u,v)=0$ for
+all $v$ is $u=0$.
+\end{proposition}
+
+\begin{proof}
+The coefficient of $\varphi_i$ (dual basis) in $\beta^\flat(v_j)$ is
+$\beta^\flat(v_j)(v_i)=\beta(v_j,v_i)=A_{ji}$
+(\cref{duality:thm:dual-basis}), so the matrix of $\beta^\flat$ is $A\tp$.
+It is invertible iff $A$ is, iff $\Ker\beta^\flat=\{0\}$.
+\end{proof}
+
+An inner product on a real space is a non-degenerate symmetric form, and
+$\beta^\flat$ is then the Riesz map of \cref{inner:thm:riesz}. Every
+non-degenerate form gives in this way an isomorphism $V\cong\dual V$.
+
+% =====================================================================
+\section{Quadratic forms}
+\label{forms:sec:quadratic}
+% =====================================================================
+
+\begin{definition}[Quadratic form]
+\label{forms:def:quadratic}
+The \emph{quadratic form} of $\beta\in\Bil(V)$ is $q(v)=\beta(v,v)$. In
+coordinates, $q(u)=x\tp Ax=\sum_iA_{ii}x_i^2+\sum_{i<j}(A_{ij}+A_{ji})
+x_ix_j$, a homogeneous polynomial of degree $2$.
+\end{definition}
+
+\begin{proposition}[Polarisation]
+\label{forms:prop:polarisation}
+If $2\ne0$ in $\F$, a symmetric bilinear form is determined by its
+quadratic form:
+\[
+  \beta(u,v)=\tfrac12\bigl(q(u+v)-q(u)-q(v)\bigr).
+\]
+Every quadratic form $x\tp Ax$ equals $x\tp A_sx$ for the symmetric matrix
+$A_s=\frac12(A+A\tp)$, and $A_s$ is the only symmetric matrix with this
+property.
+\end{proposition}
+
+\begin{proof}
+$q(u+v)=q(u)+\beta(u,v)+\beta(v,u)+q(v)=q(u)+2\beta(u,v)+q(v)$. For the
+matrix, $x\tp Ax=(x\tp Ax)\tp=x\tp A\tp x$ (a scalar is its own transpose),
+so $x\tp Ax=x\tp A_sx$; uniqueness follows from polarisation.
+\end{proof}
+
+For instance $q(x)=x_1^2+4x_1x_2+x_2^2$ has symmetric matrix
+$\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$: the coefficient of the
+cross term is split equally between the two off-diagonal entries. Over
+$\F_2$ polarisation fails (\cref{forms:exr:char2}).
+
+% =====================================================================
+\section{Diagonalisation and Sylvester's law}
+\label{forms:sec:diagonal}
+% =====================================================================
+
+\begin{definition}[Orthogonal vectors for a form]
+\label{forms:def:orthogonal}
+For a symmetric $\beta$, vectors $u,v$ are \emph{$\beta$-orthogonal} if
+$\beta(u,v)=0$; a basis is $\beta$-orthogonal if its vectors are
+pairwise $\beta$-orthogonal, that is, if the matrix of $\beta$ is
+diagonal. For $v\in V$, $v^{\perp_\beta}=\{u:\beta(u,v)=0\}$.
+\end{definition}
+
+\begin{theorem}[Diagonalisation of symmetric forms]
+\label{forms:thm:diagonalise}
+If $2\ne0$ in $\F$, every symmetric bilinear form on $V$ has a
+$\beta$-orthogonal basis. Equivalently, every symmetric matrix is congruent
+to a diagonal matrix.
+\end{theorem}
+
+\begin{proof}
+By induction on $n$; $n\le1$ is clear (a $1\times1$ matrix is diagonal).
+If $\beta=0$, every basis works. Otherwise $q\ne0$ by polarisation: there
+is $v_1$ with $q(v_1)\ne0$. The map $u\mapsto\beta(u,v_1)$ is a non-zero
+linear form (it is $q(v_1)\ne0$ at $v_1$), so its kernel
+$W=v_1^{\perp_\beta}$ has dimension $n-1$, and $v_1\notin W$. Hence
+$V=\spn(v_1)\oplus W$. By the induction hypothesis, $\beta$ restricted to
+$W$ has a $\beta$-orthogonal basis $v_2,\dots,v_n$; together with $v_1$,
+which is $\beta$-orthogonal to all of $W$, it is a $\beta$-orthogonal basis
+of $V$.
+\end{proof}
+
+In practice one diagonalises by \emph{completing squares} (Lagrange's
+method).
+
+\begin{example}[Completing squares]
+\label{forms:ex:squares}
+Let $q(x)=x_1^2+4x_1x_2+x_2^2$ on $\R^2$. Gather the terms with $x_1$:
+$x_1^2+4x_1x_2=(x_1+2x_2)^2-4x_2^2$. So
+$q(x)=(x_1+2x_2)^2-3x_2^2=y_1^2-3y_2^2$ with $y_1=x_1+2x_2$, $y_2=x_2$.
+In the basis dual to the coordinates $y$, that is the basis
+$v_1=(1,0)$, $v_2=(-2,1)$ (solve $x=y_1v_1+y_2v_2$), the matrix is
+$\diag(1,-3)$. Check: $q(v_1)=1$, $q(v_2)=4-8+1=-3$, and with
+$A=\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$,
+$Av_2=(0,-3)$, so $\beta(v_1,v_2)=v_1\tp Av_2=0$.
+\end{example}
+
+The diagonal entries are not unique: $q=y_1^2-3y_2^2=y_1^2-(\sqrt3y_2)^2$.
+Over $\C$ every non-zero diagonal entry can be made $1$ (divide the basis
+vector by a square root), so a symmetric complex form is determined up to
+congruence by its rank. Over $\R$ one can make the entries $\pm1$ or $0$,
+and their signs are invariants.
+
+\begin{theorem}[Sylvester's law of inertia]
+\label{forms:thm:sylvester}
+Let $\beta$ be a symmetric bilinear form on a real space $V$. In every
+$\beta$-orthogonal basis, the number $p$ of vectors with $q(v)>0$, the
+number $m$ with $q(v)<0$ and the number $z$ with $q(v)=0$ are the same.
+The triple $(p,m,z)$ is the \emph{signature} (or inertia) of $\beta$.
+Moreover $p$ is the largest dimension of a subspace on which $q$ is
+positive definite.
+\end{theorem}
+
+\begin{proof}
+Let $v_1,\dots,v_n$ be $\beta$-orthogonal, with $q(v_i)>0$ for $i\le p$,
+$q(v_i)<0$ for $p<i\le p+m$, $q(v_i)=0$ for $i>p+m$. We show that $p$ is
+the largest dimension of a subspace on which $q$ is positive definite
+($q(u)>0$ for $u\ne0$); this does not depend on the basis.
+
+\emph{Step 1: such a subspace of dimension $p$ exists.} On
+$P=\spn(v_1,\dots,v_p)$,
+\[
+  q\Bigl(\sum_{i\le p}x_iv_i\Bigr)=\sum_{i\le p}x_i^2q(v_i)>0
+\]
+unless all $x_i=0$.
+
+\emph{Step 2: none is larger.} Let $U$ be a subspace on which $q$ is
+positive definite, and $N=\spn(v_{p+1},\dots,v_n)$. On $N$,
+$q(\sum_{i>p}x_iv_i)=\sum_{i>p}x_i^2q(v_i)\le0$. So $U\cap N=\{0\}$, and
+$\dim U+\dim N\le n$ (\cref{dimension:thm:sum}), that is $\dim U\le p$.
+
+\emph{Step 3: $m$ and $z$.} Applying this to $-\beta$ shows that $m$ is
+also independent of the basis; and $p+m$ is the rank of the (diagonal)
+matrix, so $z=n-\rank\beta$.
+\end{proof}
+
+\begin{corollary}[Signature from eigenvalues]
+\label{forms:cor:eigen-signature}
+For a real symmetric matrix $A$, the signature of $x\mapsto x\tp Ax$ is
+(number of positive, negative, zero eigenvalues of $A$, with
+multiplicity). In particular $A$ is positive definite iff all its
+eigenvalues are positive.
+\end{corollary}
+
+\begin{proof}
+By the real spectral theorem, $A=QDQ\tp$ with $Q$ orthogonal and $D$
+diagonal with the eigenvalues; so $Q\tp AQ=D$ is a congruence (as
+$Q^{-1}=Q\tp$), and the columns of $Q$ form a $\beta$-orthogonal basis
+with $q(q_k)=\lambda_k$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % left: q = 3x^2+2xy+2y^2, A=(3 1;1 2), eigenvalues l1,l2 with
+  % eigenvectors (1,l-3)/norm; level set q = 1 and q = 4
+  \pgfmathsetmacro{\la}{(5+sqrt(5))/2}
+  \pgfmathsetmacro{\lb}{(5-sqrt(5))/2}
+  \pgfmathsetmacro{\na}{sqrt(1+(\la-3)^2)}
+  \pgfmathsetmacro{\nb}{sqrt(1+(\lb-3)^2)}
+  \begin{scope}
+    \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
+    \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
+    \foreach \c/\col in {1/blue!70!black,4/blue!40} {
+      \draw[thick,\col,domain=0:360,samples=100,smooth,variable=\t] plot
+        ({sqrt(\c)*(cos(\t)/sqrt(\la)/\na+sin(\t)/sqrt(\lb)/\nb)},
+         {sqrt(\c)*(cos(\t)/sqrt(\la)*(\la-3)/\na
+          +sin(\t)/sqrt(\lb)*(\lb-3)/\nb)});
+    }
+    \draw[dashed,red!70!black] ({-2/\na},{-2*(\la-3)/\na})
+      -- ({2/\na},{2*(\la-3)/\na});
+    \draw[dashed,red!70!black] ({-1.6/\nb},{-1.6*(\lb-3)/\nb})
+      -- ({1.6/\nb},{1.6*(\lb-3)/\nb});
+    \node at (0,-2.7) {$3x_1^2+2x_1x_2+2x_2^2$: signature $(2,0,0)$};
+  \end{scope}
+  % right: q = x^2+4xy+y^2, eigenvalues 3 on (1,1), -1 on (1,-1);
+  % q = 3s^2 - t^2 with s,t coordinates along (1,1)/sqrt2,(1,-1)/sqrt2
+  \begin{scope}[xshift=7.2cm]
+    \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
+    \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
+    \foreach \sg in {1,-1} {
+      % q = 1: s = sg*cosh(u)/sqrt3, t = sinh(u)
+      \draw[thick,blue!70!black,domain=-1.5:1.5,samples=50,smooth,
+        variable=\u] plot
+        ({(\sg*cosh(\u)/sqrt(3)+sinh(\u))/sqrt(2)},
+         {(\sg*cosh(\u)/sqrt(3)-sinh(\u))/sqrt(2)});
+      % q = -1: t = sg*cosh(u), s = sinh(u)/sqrt3
+      \draw[thick,orange!80!black,domain=-1.15:1.15,samples=50,smooth,
+        variable=\u] plot
+        ({(sinh(\u)/sqrt(3)+\sg*cosh(\u))/sqrt(2)},
+         {(sinh(\u)/sqrt(3)-\sg*cosh(\u))/sqrt(2)});
+    }
+    \draw[dashed,gray] (-2,{-2*(1-sqrt(3))/(1+sqrt(3))})
+      -- (2,{2*(1-sqrt(3))/(1+sqrt(3))});
+    \draw[dashed,red!70!black] (-1.7,-1.7) -- (1.7,1.7);
+    \draw[dashed,red!70!black] (-1.7,1.7) -- (1.7,-1.7);
+    \node at (0,-2.7) {$x_1^2+4x_1x_2+x_2^2$: signature $(1,1,0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Level sets of two quadratic forms on $\R^2$, with the eigenvector
+directions of their symmetric matrices (red, dashed). Left: positive
+definite, eigenvalues $\frac{5\pm\sqrt5}2>0$; the level sets $q=1$ and
+$q=4$ are ellipses with axes along the eigenvectors. Right: indefinite,
+eigenvalues $3$ on $(1,1)$ and $-1$ on $(1,-1)$; the level set $q=1$
+(blue) and $q=-1$ (orange) are hyperbolas, with asymptotes $q=0$, the
+lines $x_2=(-2\pm\sqrt3)x_1$ (one is drawn in grey). All curves are drawn
+from the parametrisations $q=\lambda_1s^2+\lambda_2t^2$ in eigenvector
+coordinates.}
+\label{forms:fig:conics}
+\end{figure}
+
+\begin{remark}[Hermitian forms]
+\label{forms:rem:hermitian}
+Over $\C$, the analogue of a symmetric form that includes inner products
+is a \emph{Hermitian form}: linear in the first argument, with
+$h(v,u)=\conj{h(u,v)}$. Its matrix satisfies $A^*=A$, a change of basis
+gives $P\tp A\conj P$, and $h(v,v)$ is real. The proofs of
+\cref{forms:thm:diagonalise,forms:thm:sylvester} carry over word for word
+(with $\abs{x_i}^2$ in place of $x_i^2$), so a Hermitian form has a
+signature, given by the signs of the eigenvalues of its matrix.
+\end{remark}
+
+% =====================================================================
+\section{Alternating forms and symplectic bases}
+\label{forms:sec:symplectic}
+% =====================================================================
+
+\begin{theorem}[Symplectic basis]
+\label{forms:thm:symplectic}
+Let $\omega$ be a non-degenerate alternating form on $V$. Then $n=2m$ is
+even, and $V$ has a basis $e_1,\dots,e_m,f_1,\dots,f_m$ with
+\[
+  \omega(e_i,f_j)=\delta_{ij},\qquad\omega(e_i,e_j)=\omega(f_i,f_j)=0.
+\]
+In this basis the matrix of $\omega$ is
+$J=\begin{psmallmatrix}0&I_m\\-I_m&0\end{psmallmatrix}$.
+\end{theorem}
+
+\begin{proof}
+By induction on $n$. If $n=0$, there is nothing to prove; $n=1$ is
+impossible, since an alternating form on a line is $0$
+($\omega(av,bv)=ab\,\omega(v,v)=0$), which is degenerate.
+
+Let $n\ge2$. Take $e_1\ne0$. By non-degeneracy there is $w$ with
+$\omega(e_1,w)\ne0$; put $f_1=w/\omega(e_1,w)$, so $\omega(e_1,f_1)=1$ and
+$\omega(f_1,e_1)=-1$. The vectors $e_1,f_1$ are independent (if
+$f_1=ce_1$, then $\omega(e_1,f_1)=0$). Let
+\[
+  W=\{v:\omega(v,e_1)=\omega(v,f_1)=0\},
+\]
+the kernel of two independent linear forms (their values on $e_1,f_1$
+form the invertible matrix $\begin{psmallmatrix}0&-1\\1&0
+\end{psmallmatrix}$), so $\dim W=n-2$. And $V=\spn(e_1,f_1)\oplus W$: a
+vector $ae_1+bf_1$ in $W$ has $\omega(ae_1+bf_1,f_1)=a=0$ and
+$\omega(ae_1+bf_1,e_1)=-b=0$, so the sum is direct, and the dimensions add
+to $n$.
+
+The restriction of $\omega$ to $W$ is non-degenerate: if $w\in W$ has
+$\omega(w,w')=0$ for all $w'\in W$, it also vanishes against $e_1$ and
+$f_1$ (definition of $W$, and antisymmetry), hence against all of $V$,
+so $w=0$. By the induction hypothesis $\dim W$ is even and $W$ has a
+symplectic basis $e_2,\dots,e_m,f_2,\dots,f_m$. Adding $e_1,f_1$ gives
+the basis of $V$.
+\end{proof}
+
+On $\R^{2m}$ with coordinates $(q_1,\dots,q_m,p_1,\dots,p_m)$, the standard
+symplectic form $\omega(x,y)=x\tp Jy=\sum_i(q_i(x)p_i(y)-p_i(x)q_i(y))$ is
+the form of Hamiltonian mechanics; it measures oriented area in each
+$(q_i,p_i)$-plane and adds them.
+
+\begin{mlthread}
+At a critical point $x^*$ of a twice differentiable loss $L$, the Taylor
+expansion is $L(x^*+h)=L(x^*)+\frac12h\tp H h+o(\norm h^2)$, with $H$ the
+Hessian, a symmetric matrix. The signature of the quadratic form $h\tp Hh$
+decides the nature of the critical point: $(n,0,0)$ a strict local
+minimum, $(0,n,0)$ a maximum, $p,m>0$ a saddle. In high dimension almost
+all critical points of a neural network's loss are saddles. Quadratic
+forms also give the Mahalanobis distance $(x-\mu)\tp\Sigma^{-1}(x-\mu)$,
+whose level sets are the ellipsoids of a Gaussian distribution, and the
+attention score $q\tp W_Q\tp W_Kk$ of a transformer is a bilinear form
+(not symmetric) in the query and the key, of rank at most the head
+dimension.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Axler.} 9A (bilinear forms and quadratic forms, their matrices,
+congruence, diagonalisation of symmetric forms, Sylvester's law of
+inertia). \textbf{Johnston.} 2.A (quadratic forms and conic sections),
+2.B (Schur complements), 3.2 (bilinear forms as multilinear maps).
+\textbf{Roman.} Chapter~11 (metric vector spaces: symmetric, alternating
+and Hermitian forms; orthogonal and symplectic geometries; Witt's
+theorems). \textbf{Le Stum.} The chapters on bilinear algebra (quadratic
+forms over a field, Gauss reduction). \textbf{Loehr.} Chapter~14.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A bilinear form has a matrix $A_{ij}=\beta(v_i,v_j)$ with
+        $\beta(u,v)=x\tp Ay$; a change of basis gives the congruent
+        matrix $P\tp AP$.
+  \item $\beta$ is non-degenerate iff its matrix is invertible, iff
+        $u\mapsto\beta(u,\cdot)$ is an isomorphism $V\to\dual V$.
+  \item If $2\ne0$, symmetric forms correspond to quadratic forms
+        (polarisation) and can be diagonalised (completing squares).
+  \item Over $\R$, the signature $(p,m,z)$ is invariant (Sylvester); it
+        is given by the signs of the eigenvalues of the symmetric matrix.
+  \item A non-degenerate alternating form lives in even dimension and has
+        a symplectic basis.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Symmetric and alternating parts]
+\label{forms:exr:parts}
+Let $\beta(x,y)=x_1y_2-2x_2y_1+x_2y_2$ on $\R^2$. Find its matrix, and
+write $\beta$ as the sum of a symmetric and an alternating form.
+\end{exercise}
+
+\begin{exercise}[Completing squares]
+\label{forms:exr:squares}
+Diagonalise $q(x)=x_1^2+4x_1x_2+x_2^2+2x_2x_3$ on $\R^3$ by completing
+squares, and find its signature.
+\end{exercise}
+
+\begin{exercise}[The hyperbolic plane]
+\label{forms:exr:hyperbolic}
+Find the signature of $q(x)=x_1x_2$ on $\R^2$, and a $\beta$-orthogonal
+basis.
+\end{exercise}
+
+\begin{exercise}[Positive definite $2\times2$ matrices]
+\label{forms:exr:sylvester-criterion}
+Show that the real symmetric matrix $\begin{psmallmatrix}a&b\\b&c
+\end{psmallmatrix}$ is positive definite iff $a>0$ and $ac-b^2>0$.
+\end{exercise}
+
+\begin{exercise}[A critical point]
+\label{forms:exr:critical}
+Classify the critical point $(0,0)$ of $f(x,y)=x^2+3xy+y^2$, using the
+signature of its Hessian.
+\end{exercise}
+
+\begin{exercise}[Odd dimension]
+\label{forms:exr:odd}
+Let $2\ne0$ in $\F$. Show directly, using determinants, that an
+alternating form on a space of odd dimension is degenerate.
+\end{exercise}
+
+\begin{exercise}[Characteristic $2$]
+\label{forms:exr:char2}
+On $\F_2^2$ let $\beta(x,y)=x_1y_2+x_2y_1$. Show that $\beta$ is
+symmetric and non-zero, that $\beta(v,v)=0$ for all $v$, and that
+$\beta$ has no $\beta$-orthogonal basis.
+\end{exercise}

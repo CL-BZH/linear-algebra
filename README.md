@@ -67,7 +67,7 @@ dash means that the textbook does not treat the topic.
 | 9 | Inner Product Spaces | drafted | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
 | 10 | Operators on Inner Product Spaces | drafted | 7A–7D | 2.1–2.2, 2.B | 10 | — |
 | 11 | The Singular Value Decomposition | drafted | 7E–7F | 2.3, 2.C | 17 | — |
-| 12 | Bilinear and Quadratic Forms | planned | 9A | 2.A | 11 | — |
+| 12 | Bilinear and Quadratic Forms | drafted | 9A | 2.A | 11 | — |
 | 13 | Tensor Products | planned | 9D | 3.1–3.3 | 14 | 1 |
 | 14 | The Tensor Algebra | planned | — | 3.2, 3.B | 14 | 3–4, 9 |
 | 15 | The Exterior Algebra | planned | 9B–9C | 3.3 | — | 5–6 |

@@ -1,0 +1,98 @@
+# Linear and Multilinear Algebra
+
+A course in linear and multilinear algebra, from vector spaces and linear
+maps to the Jordan form, the spectral theorems, the singular value
+decomposition, bilinear forms, tensor products and the exterior algebra,
+written to be read alongside two textbooks:
+
+- **Axler**, *Linear Algebra Done Right* (4th edition, Springer, 2024) —
+  the theory of operators on finite-dimensional spaces, with determinants
+  postponed to the end; open access, no solutions;
+- **Johnston**, *Advanced Linear and Matrix Algebra* (Springer, 2021) — the
+  matrix decompositions (Schur, spectral, singular value, Jordan) and an
+  introduction to tensors, with solutions to selected exercises.
+
+Roman, *Advanced Linear Algebra*, is the reference for quotients,
+duality, bilinear forms and tensor products over an arbitrary field;
+Greub, *Multilinear Algebra*, for the tensor, symmetric and exterior
+algebras; Loehr, *Advanced Linear Algebra*, for universal mapping
+properties.
+
+The repository holds the same two kinds of documents as the other books
+of the series.
+
+- **The book** (`book/`) explains each topic once, with step-by-step
+  proofs and a figure for every result that has a picture. Each chapter
+  ends with a box giving the matching sections of the textbooks, and with
+  exercises; the solutions are in a separate volume.
+- **The reading guides** (`guides/`, planned), one to Axler and one to
+  Johnston. A guide does not explain the theory again. For each chapter of
+  its textbook it says where the material is in the book, what the author
+  does differently and what to watch for, and it deals with the textbook's
+  exercises.
+
+**Prerequisites.** The language of sets and functions and the complex
+numbers ([*Real Analysis*](https://github.com/CL-BZH/real-analysis),
+Appendix A and Chapter 1). No earlier course in linear algebra is
+assumed. [*Advanced Calculus for Machine
+Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) and
+[*Functional Analysis*](https://github.com/CL-BZH/functional-analysis)
+build on this book.
+
+**Status: in progress.** The status column below says, for each chapter,
+whether it is *planned* (a plan of its contents is printed in its place),
+*drafted* (written, not yet checked) or *reviewed* (checked by the
+author). `PLAN.md` records the plan of the book and the state of the work.
+
+The PDFs are rebuilt by GitHub Actions on every push to `main`:
+
+- [the book](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra.pdf)
+- [solutions to the exercises](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra_Solutions.pdf)
+
+## Contents and concordance
+
+Sections of Axler and of Johnston, and chapters of Roman and Greub. A
+dash means that the textbook does not treat the topic.
+
+| | Chapter | Status | Axler | Johnston | Roman | Greub |
+|---|---|---|---|---|---|---|
+| 1 | Vector Spaces | planned | 1A–1C | 1.1 | 1 | — |
+| 2 | Bases and Dimension | planned | 2A–2C | 1.1–1.2 | 1 | — |
+| 3 | Linear Maps and Matrices | planned | 3A–3D | 1.2–1.3 | 2 | — |
+| 4 | Quotients and Duality | planned | 3E–3F | 1.3, 1.B | 3 | — |
+| 5 | Determinants | planned | 9B–9C | — | — | 5 |
+| 6 | Eigenvalues and the Minimal Polynomial | planned | 4, 5A–5B | — | 7–8 | — |
+| 7 | Triangular and Diagonal Forms | planned | 5C–5E | 2.1 | 8 | — |
+| 8 | The Jordan Form | planned | 8A–8D | 2.4 | 7 | — |
+| 9 | Inner Product Spaces | planned | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
+| 10 | Operators on Inner Product Spaces | planned | 7A–7D | 2.1–2.2, 2.B | 10 | — |
+| 11 | The Singular Value Decomposition | planned | 7E–7F | 2.3, 2.C | 17 | — |
+| 12 | Bilinear and Quadratic Forms | planned | 9A | 2.A | 11 | — |
+| 13 | Tensor Products | planned | 9D | 3.1–3.3 | 14 | 1 |
+| 14 | The Tensor Algebra | planned | — | 3.2, 3.B | 14 | 3–4, 9 |
+| 15 | The Exterior Algebra | planned | 9B–9C | 3.3 | — | 5–6 |
+| 16 | Tensors in Coordinates | planned | — | 3.1, 3.A | — | — |
+
+## Layout
+
+```
+book/main.tex            the book            book/chapters/NN-slug.tex
+book/solutions.tex       the solutions       book/solutions/NN-slug.tex
+tex/                     packages and style shared by all documents
+tools/                   scripts that compute the data of figures
+STYLE.md                 conventions (environments, notation, writing)
+PLAN.md                  plan of the book and state of the work
+```
+
+Build with `make` in `book/` (`make solutions` for the solutions volume),
+or `latexmk -pdf main.tex`.
+
+## Conventions
+
+See `STYLE.md`. In short: every result is proved, proofs are cut into
+labelled steps, a definition only defines, and every result that has a
+picture has a figure.
+
+## License
+
+MIT, see `LICENSE`.

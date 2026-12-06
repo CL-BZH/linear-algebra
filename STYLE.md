@@ -1,0 +1,158 @@
+# Style guide
+
+Conventions shared by the book and its solutions volume. All environments
+and macros are defined in `tex/style.tex`; the visual language is the one
+of the companion books of the series (*Real Analysis*, *Topology*,
+*Measure Theory*, *Functional Analysis*). Documents use only the
+environments listed here.
+
+## Structure of a chapter of the book
+
+```latex
+\chapter{Title}
+\label{ch:slug}
+\chaptersubtitle{One-line subtitle}
+
+\begin{chapterintro}
+  One paragraph of motivation, then "You will learn" + itemize.
+  \prerequisites{...}
+\end{chapterintro}
+
+\section{...}   % motivation, definitions, results with proofs, examples
+
+\begin{sources} matching sections of the textbooks \end{sources}
+\begin{chaptersummary} itemize of the key results \end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+\begin{exercise} ... \hint{...} \end{exercise}
+```
+
+Labels are prefixed with the chapter slug: `slug:sec:...`, `slug:def:...`,
+`slug:thm:...`, `slug:ex:...`, `slug:fig:...`, `slug:exr:N`. Cross
+references use `\cref`.
+
+Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced by
+`\solution{slug:exr:name}`; the solutions volume reads the numbers from
+`book/main.aux` (package `xr-hyper`, prefix `book-`).
+
+## The textbooks
+
+| Short name | Book |
+|---|---|
+| Axler | S. Axler, *Linear Algebra Done Right*, 4th edition, Springer (UTM), 2024 (open access) |
+| Johnston | N. Johnston, *Advanced Linear and Matrix Algebra*, Springer, 2021 |
+| Roman | S. Roman, *Advanced Linear Algebra*, 3rd edition, Springer (GTM 135), 2008 |
+| Greub | W. Greub, *Multilinear Algebra*, 2nd edition, Springer (Universitext), 1978 |
+| Loehr | N. Loehr, *Advanced Linear Algebra*, 2nd edition, CRC Press, 2024 (cited for universal mapping properties) |
+| Weintraub | S. H. Weintraub, *A Guide to Advanced Linear Algebra*, MAA (Dolciani Mathematical Expositions), 2011 (cited for canonical forms) |
+| Woerdeman | H. J. Woerdeman, *Advanced Linear Algebra*, CRC Press, 2016 (cited for constructions of new spaces) |
+| Le Stum | B. Le Stum, *Algèbre linéaire et bilinéaire*, course notes, Université de Rennes 1, version of 2020 (cited for bilinear forms) |
+
+The `sources` box at the end of a chapter gives section numbers for Axler
+(for example 3E) and Johnston (for example 2.3 or 2.C), and chapter numbers
+for the others.
+
+## Cross-references to the other books of the series
+
+This book assumes only the language of sets and functions and the complex
+numbers (*Real Analysis*, Appendix A and Chapter 1). *Advanced Calculus
+for Machine Learning* (duality, inner products, spectral theorem,
+multilinear algebra) and *Functional Analysis* (inner product spaces in
+infinite dimension) may cite its results by name and number. Where a
+topic continues in another book, a remark points there.
+
+## Environments
+
+| Environment | Use | Look |
+|---|---|---|
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `definition` | definitions | green left bar |
+| `example` | worked examples with numbers | orange left bar |
+| `remark` | side comments | unboxed |
+| `intuition` | what a definition or result says, in words | blue box "In words" |
+| `keyidea` | the one thing to remember from a section | purple box |
+| `pitfall` | common mistakes; misprints in a textbook | red box |
+| `mlthread` | where the mathematics shows up in machine learning | teal box |
+| `sources` | matching sections of the textbooks | brown box |
+| `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
+| `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Notation
+
+| Symbol | Macro | Meaning |
+|---|---|---|
+| $\mathbb F$ | `\F` | a field (Parts I–II, Chapter 12–16) |
+| $\mathbb K$ | `\K` | $\mathbb R$ or $\mathbb C$ (inner products) |
+| $\mathbb N=\{1,2,3,\dots\}$ | `\N` | the natural numbers start at $1$ |
+| $\operatorname{span}$ | `\spn` | linear span |
+| $\mathcal L(V,W)$, $\mathcal L(V)$ | `\Lin` | linear maps $V\to W$; operators on $V$ |
+| $\ker T$, $\operatorname{im} T$ | `\Ker`, `\Img` | kernel and image |
+| $\operatorname{rank}$, $\operatorname{nullity}$ | `\rank`, `\nullity` | dimensions of image and kernel |
+| $\mathbb F^{m\times n}$ | `\Fmn{m}{n}` | $m\times n$ matrices |
+| $\mathcal M(T)$ | `\mat{T}` | matrix of $T$ in given bases |
+| $[v]_{\mathcal B}$ | `\coord{v}{\mathcal B}` | coordinate column of $v$ in the basis $\mathcal B$ |
+| $V^*$, $V^{**}$ | `\dual{V}`, `\bidual{V}` | dual and double dual |
+| $T^{\mathsf T}$, $A^{\mathsf T}$ | `T\tp` | transpose (dual map) of $T$; transpose matrix |
+| $U^0$ | `\ann{U}` | annihilator of $U$ in $V^*$ |
+| $T^*$, $A^*$ | | adjoint for inner products; conjugate transpose |
+| $\langle u,v\rangle$ | `\inner{u}{v}` | inner product (linear in the first slot) |
+| $\langle \varphi,v\rangle$ | `\pair{\varphi}{v}` | duality pairing $\varphi(v)$ |
+| $\mathcal P(\mathbb F)$, $\mathcal P_m(\mathbb F)$ | `\Poly` | polynomials; of degree at most $m$ |
+| $E(\lambda,T)$, $G(\lambda,T)$ | `\Eig`, `\GEig` | eigenspace; generalised eigenspace |
+| $\mathfrak S_n$ | `\perm` | permutations of $\{1,\dots,n\}$ |
+| $\otimes$ | `\tensor` | tensor product |
+| $T^kV$, $S^kV$, $\Lambda^kV$ | `\Tens`, `\SymP`, `\Ext` | tensor, symmetric, exterior powers |
+| $A^+$ | `\pinv{A}` | Moore–Penrose pseudo-inverse |
+
+Inner products are linear in the first slot and conjugate-linear in the
+second (Axler's convention; physics texts use the other one). The dual map
+is written $T^{\mathsf T}$ (Axler writes $T'$), so that its matrix is the
+transpose; $T^*$ is reserved for the adjoint. Vectors of $\mathbb F^n$ are
+columns. Where the textbooks use other symbols, the chapter that
+introduces a notion gives the translation once.
+
+## Proofs and figures
+
+- Proofs are written step by step. A proof longer than a few lines is cut
+  into labelled steps (\emph{Step 1}, \emph{Step 2}, \dots), each saying
+  what it proves before proving it. A proof by induction says what is
+  being induced on and states the induction hypothesis.
+- A figure accompanies every definition or result that has a picture: a
+  span or a direct sum, a linear map acting on a grid, a quotient, a
+  projection, Gram–Schmidt, the singular value decomposition, a
+  determinant as a volume, a level set of a quadratic form. Figures are drawn with
+  TikZ or pgfplots in the source, and are labelled `slug:fig:...`.
+
+## Writing
+
+- Explain before formalizing: motivation, then definition, then result
+  and proof, then a worked example with numbers.
+- Clarity before elegance, in the book and its solutions: every step of a
+  proof or computation is written out, including the ones a specialist
+  would skip; a reader should never have to guess a detail. When a short,
+  elegant argument and a longer, explicit one are both available, use the
+  explicit one (the short one may follow, as a remark). Rigour is never
+  traded for brevity or for readability: the explicit argument is a
+  complete proof.
+- A definition only defines. When a definition relies on a fact (the
+  defined object is a topology, a quantity does not depend on a choice, a
+  supremum is finite), the fact gets its own statement and proof, before
+  the definition or right after it, and the definition refers to it.
+- Every result that is stated is proved; a result that is only quoted is
+  attributed.
+- After a definition or a proof, say in words what it means.
+- Computations are written first as an expression, then with the numbers;
+  solutions restate the values they use.
+- Each figure and caption stands on its own: what is needed is redrawn,
+  and the caption says which earlier figure or example it relates to.
+- Data of figures that are read quantitatively are computed by a script in
+  `tools/`, not sketched by hand.
+- Results used by the other books of the series keep stable labels, so
+  that those books can cite them instead of proving them again.
+- Prose over bullet lists; lists only for genuinely parallel items.
+- In a titled list, the first item starts on the line after the title.
+- Nothing is copied from the textbooks: statements, proofs and exercises
+  are written in our own words, exercises are referred to by number, and a
+  textbook is cited where it is followed.
+- LaTeX sources are wrapped at 80 columns.

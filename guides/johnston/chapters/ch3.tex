@@ -213,3 +213,87 @@ $\abs{v\cdot w}\le\sum_j(\abs{v_j}^p+\abs{w_j}^q)=2$. (d) Since
 $(v\otimes v')\cdot(w\otimes w')=(v\cdot w)(v'\cdot w')$ and by 3.1.25,
 (c) for $v^{\otimes k}$, $w^{\otimes k}$ gives $\abs{v\cdot w}^k\le2$, so
 $\abs{v\cdot w}\le2^{1/k}\to1$.
+
+\subsection*{Section 3.2}
+
+Johnston's standard block matrix $A$ of a multilinear $T\colon\F^{d_1}
+\times\dots\times\F^{d_p}\to\F^{d}$ satisfies $A(v_1\otimes\dots\otimes
+v_p)=T(v_1,\dots,v_p)$; $T$ has type $(p,0)$ if its values are scalars
+and $(p,1)$ otherwise.
+
+\solvedbyjohnston{478}{3.2.1(a, c, e), 3.2.2(b, c), 3.2.3(a, c),
+3.2.8--3.2.11, 3.2.13, 3.2.15}
+
+\begin{joexercise}{3.2.1}{the other parts}
+Multilinear or not? (b) $T(v,w)=(v_1w_2+v_2w_1,v_1w_1-2v_2w_2)$; (d)
+$T(A,B)=A+B$ on $\mathcal M_n$; (f) the permanent
+$\sum_{\sigma}v^{(1)}_{\sigma(1)}\cdots v^{(n)}_{\sigma(n)}$.
+\end{joexercise}
+\solutionhead
+(b) Yes: each coordinate is bilinear. (d) No: $T(2A,B)\ne2T(A,B)$ unless
+$B=O$. (f) Yes: each term is linear in each $v^{(j)}$ separately.
+
+\begin{joexercise}{3.2.2}{the other parts}
+Standard block matrices of (a) $T(v,w)=(2v_1w_1-v_2w_2,v_1w_1+2v_2w_1+
+3v_2w_2)$; (d) $T_X(A,v)=AXv$ on $\mathcal M_2\times\R^2$.
+\end{joexercise}
+\solutionhead
+Columns are indexed by the basis tensors in Kronecker order. (a) Columns
+$e_1\otimes e_1,e_1\otimes e_2,e_2\otimes e_1,e_2\otimes e_2$:
+$\begin{psmallmatrix}2&0&0&-1\\1&0&2&3\end{psmallmatrix}$. (d) $T_X(E_{ij},
+e_k)=E_{ij}Xe_k=x_{jk}e_i$, so with columns $E_{ij}\otimes e_k$ the matrix
+is
+$\begin{psmallmatrix}x_{11}&x_{12}&x_{21}&x_{22}&0&0&0&0\\
+0&0&0&0&x_{11}&x_{12}&x_{21}&x_{22}\end{psmallmatrix}=I_2\otimes
+\operatorname{vec}(X)\tp$.
+
+\begin{joexercise}{3.2.3}{the other parts}
+True or false? (b) The map of 3.2.2(b) has type $(2,1)$. (d) The standard
+block matrix of $(v,w)\mapsto v\otimes w$ is $I_{mn}$.
+\end{joexercise}
+\solutionhead
+(b) True: two inputs, vector values. (d) True: $A(v\otimes w)=v\otimes
+w$.
+
+\begin{joexercise}{3.2.4, 3.2.7}{}
+A multilinear $T$ vanishes when one argument is $0$. The range of a
+multilinear form is $\{0\}$ or $\F$.
+\end{joexercise}
+\solutionhead
+$T(\dots,0,\dots)=T(\dots,0\cdot0,\dots)=0\cdot T(\dots,0,\dots)$. If
+$f(v_1,\dots,v_p)=c\ne0$, then $f(\frac tcv_1,v_2,\dots,v_p)=t$ for every
+$t\in\F$.
+
+\begin{joexercise}{3.2.5--3.2.6}{}
+The operator norm of matrix multiplication
+$\mathcal M_{m,n}\times\mathcal M_{n,p}\to\mathcal M_{m,p}$ (Frobenius
+norms); the operator norm of multilinear maps is a norm.
+\end{joexercise}
+\solutionhead
+$\norm{AB}_F\le\norm A\norm B_F\le\norm A_F\norm B_F$ (2.3.12), with
+equality for $A=E_{11}$, $B=E_{11}$; so $\norm{T_\times}=1$. For 3.2.6:
+if $T\ne0$, some value with unit arguments (rescale) is non-zero; the
+norm of $cT$ is $\abs c\norm T$; and $\norm{(S+T)(v_1,\dots)}\le
+\norm{S(v_1,\dots)}+\norm{T(v_1,\dots)}$ gives the triangle inequality.
+
+\begin{joexercise}{3.2.12}{}
+For the dot product $D$ on $\R^n$: $\norm D=1$ and $\operatorname{rank}D=n$.
+\end{joexercise}
+\solutionhead
+$\abs{v\cdot w}\le\norm v\norm w$ with equality at $v=w$. $D(v,w)=
+\sum_{j=1}^nv_jw_j$ is a sum of $n$ products of linear forms, so the rank
+is at most $n$; and if $D(v,w)=\sum_{k=1}^rf_k(v)g_k(w)$, then
+$I_n=\sum_kf_kg_k\tp$ (as row vectors) has rank at most $r$.
+
+\begin{joexercise}{3.2.14}{}
+The cross product with $5$ multiplications, from the decomposition of
+3.2.13(b).
+\end{joexercise}
+\solutionhead
+Compute $m_1=v_1(w_2+w_3)$, $m_2=-(v_1+v_3)w_2$, $m_3=-v_2(w_1+w_3)$,
+$m_4=(v_2+v_3)w_1$, $m_5=(v_2-v_1)w_3$; then
+\[
+  v\times w=(m_1+m_2+m_5,\ m_3+m_4+m_5,\ m_1+m_3+m_5),
+\]
+from $x_1=e_1+e_3$, $x_2=e_1$, $x_3=e_2+e_3$, $x_4=e_2$,
+$x_5=e_1+e_2+e_3$. (Expanded and checked by computer.)

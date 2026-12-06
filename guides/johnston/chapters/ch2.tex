@@ -263,3 +263,135 @@ assemble.
 (2.1.16). Conversely diagonal matrices commute.
 
 2.1.29: Theorem~\bookref{triangular:thm:simultaneous}.
+
+\subsection*{Section 2.2}
+
+\solvedbyjohnston{467}{2.2.1(a, c, e, g), 2.2.2(a, c, e), 2.2.3(a, c, e),
+2.2.4(a, d), 2.2.5(a, c, e, g, i), 2.2.6(a, c), 2.2.7, 2.2.11, 2.2.13,
+2.2.14, 2.2.16, 2.2.19--2.2.25, 2.2.28}
+
+\begin{joexercise}{2.2.1}{the other parts}
+Positive semidefinite? definite? (b) $\begin{psmallmatrix}4&-2i\\2i&1
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}0&0&1\\0&1&0\\1&0&0
+\end{psmallmatrix}$; (f) $\begin{psmallmatrix}1&1&1\\1&2&1\\1&1&2
+\end{psmallmatrix}$; (h) $\begin{psmallmatrix}1&1&1&0\\1&2&1&1\\
+1&1&2&i\\0&1&-i&2\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+(b) Hermitian with trace $5$ and determinant $0$: eigenvalues $0$, $5$;
+semidefinite, not definite. (d) Eigenvalues $1,1,-1$: neither.
+(f) $x\tp Ax=(x_1+x_2+x_3)^2+x_2^2+x_3^2$, positive unless $x=0$: definite.
+(h) Expanding, $x^*Ax=\abs{x_1+x_2+x_3}^2+\abs{x_2+x_4}^2+
+\abs{x_3+ix_4}^2\ge0$, and it vanishes at $x=(-1-i,1,i,-1)$:
+semidefinite, not definite.
+
+\begin{joexercise}{2.2.2}{the other parts}
+Gershgorin row discs of (b) $\begin{psmallmatrix}2&-2\\-i&3
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}0&0&1\\0&3&0\\2&0&0
+\end{psmallmatrix}$; (f) $\begin{psmallmatrix}-1&1&1&0\\0&1&1&i\\
+0&1&0&0\\1&0&-1&i\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+Disc $k$ has centre $a_{kk}$ and radius $\sum_{j\ne k}\abs{a_{kj}}$.
+(b) $D(2,2)$, $D(3,1)$. (d) $D(0,1)$, $D(3,0)=\{3\}$, $D(0,2)$.
+(f) $D(-1,2)$, $D(1,2)$, $D(0,1)$, $D(i,2)$.
+
+\begin{joexercise}{2.2.3}{the other parts}
+Principal square roots of (b) $\begin{psmallmatrix}2&3\\3&5
+\end{psmallmatrix}$; (d) $\begin{psmallmatrix}2&1&1\\1&2&1\\1&1&2
+\end{psmallmatrix}$; (f) $\begin{psmallmatrix}2&2&0&0\\2&2&0&0\\
+0&0&1&\sqrt3\\0&0&\sqrt3&4\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+For a $2\times2$ positive semidefinite $M$, Cayley--Hamilton gives
+$\sqrt M=(M+\sqrt{\det M}\,I)/\sqrt{\tr M+2\sqrt{\det M}}$ (square it).
+(b) $\frac13\begin{psmallmatrix}3&3\\3&6\end{psmallmatrix}=
+\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$. (d) The matrix is $I+J$
+($J$ all ones, $J^2=3J$); $(I+cJ)^2=I+J$ for $3c^2+2c=1$, $c=\frac13$:
+$\sqrt A=I+\frac13J$. (f) Blockwise: $\begin{psmallmatrix}1&1\\1&1
+\end{psmallmatrix}$ and $\frac1{\sqrt7}\begin{psmallmatrix}2&\sqrt3\\
+\sqrt3&5\end{psmallmatrix}$. (Each squared and checked.)
+
+\begin{joexercise}{2.2.4}{the other parts}
+Polar decompositions $A=UP$ of (b) $\begin{psmallmatrix}1&0\\3&2
+\end{psmallmatrix}$; (c) $\diag(-1,1+i,2i)$.
+\end{joexercise}
+\solutionhead
+(b) $A\tp A=\begin{psmallmatrix}10&6\\6&4\end{psmallmatrix}$, so by the
+formula of 2.2.3, $P=\sqrt2\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$,
+and $U=AP^{-1}=\frac1{\sqrt2}\begin{psmallmatrix}1&-1\\1&1
+\end{psmallmatrix}$. (c) $P=\diag(1,\sqrt2,2)$ and
+$U=\diag(-1,\frac{1+i}{\sqrt2},i)$.
+
+\begin{joexercise}{2.2.5}{the other parts}
+True or false? (b) $O$ is positive semidefinite. (d) Sums of positive
+semidefinite matrices are. (f) If $A$ is, so is $A^2$. (h) $I$ is its own
+principal square root. (j) Polar decompositions are unique.
+\end{joexercise}
+\solutionhead
+(b), (d), (f), (h) True. (j) False: $O=UO$ for every unitary $U$.
+
+\begin{joexercise}{2.2.6}{the other parts}
+For which real $x$ are (b) $\begin{psmallmatrix}1&x\\x&9\end{psmallmatrix}$
+and (d) $\begin{psmallmatrix}1&x&0\\x&1&x\\0&x&1\end{psmallmatrix}$
+positive semidefinite?
+\end{joexercise}
+\solutionhead
+(b) Trace $10>0$ and determinant $9-x^2\ge0$: $\abs x\le3$. (d) The
+matrix is $I+xG$, where $G$ (ones next to the diagonal) has eigenvalues
+$0,\pm\sqrt2$; the eigenvalues are $1$, $1\pm\sqrt2x$:
+$\abs x\le1/\sqrt2$.
+
+\begin{joexercise}{2.2.8--2.2.10}{}
+A positive definite matrix is invertible with positive definite inverse.
+For $A$ self-adjoint, $A+cI$ is positive definite for some $c$. The
+all-ones $J$ is positive semidefinite.
+\end{joexercise}
+\solutionhead
+The eigenvalues are positive, those of $A^{-1}$ are their inverses, and
+$A^{-1}$ is self-adjoint. Take $c>-\lambda_{\min}$. And
+$v^*Jv=\abs{\sum v_i}^2$.
+
+\begin{joexercise}{2.2.12, 2.2.15}{}
+Strictly diagonally dominant matrices are invertible. The eigenvalues of
+a row-stochastic matrix satisfy $\abs\lambda\le1$.
+\end{joexercise}
+\solutionhead
+Both from Gershgorin. If $\abs{a_{kk}}>\sum_{j\ne k}\abs{a_{kj}}$, no
+disc contains $0$. For a row-stochastic matrix, disc $k$ has centre
+$a_{kk}\ge0$ and radius $1-a_{kk}$, so it lies in the closed unit disc.
+
+\begin{joexercise}{2.2.17}{}
+If $A$ is self-adjoint with $p$ positive eigenvalues, the largest $r$
+with $P^*AP$ positive definite for some $P\in\mathcal M_{n,r}$ is $p$.
+\end{joexercise}
+\solutionhead
+With $P$ the $n\times p$ matrix of orthonormal eigenvectors for the
+positive eigenvalues, $P^*AP$ is diagonal with positive entries. If
+$P^*AP$ is positive definite with $P\in\mathcal M_{n,r}$, then $P$ is
+injective and $v^*Av>0$ on $W=\Img P\setminus\{0\}$, with $\dim W=r$. If
+$r>p$, $W$ meets the span of the eigenvectors for the eigenvalues $\le0$
+(dimensions $r+(n-p)>n$) in some $v\ne0$, where $v^*Av\le0$.
+
+\begin{joexercise}{2.2.18}{}
+$\tr\sqrt{B^*B}\ge\abs{\tr B}$.
+\end{joexercise}
+\solutionhead
+Write $B=UP$ (polar) with $P=\sqrt{B^*B}=\sum_ks_ke_ke_k^*$. Then
+$\tr B=\tr(UP)=\sum_ks_k\,e_k^*Ue_k$ and $\abs{e_k^*Ue_k}\le1$, so
+$\abs{\tr B}\le\sum s_k=\tr P$.
+
+\begin{joexercise}{2.2.26--2.2.27}{}
+For $A$, $B$ positive definite: the eigenvalues of $AB$ are real and
+positive, but $AB$ need not be positive definite;
+$\det(I+B)\ge1+\det B$ and $\det(A+B)\ge\det A+\det B$.
+\end{joexercise}
+\solutionhead
+$\sqrt A^{-1}(AB)\sqrt A=\sqrt AB\sqrt A$ is positive definite, and similar
+to $AB$. But $AB$ need not be self-adjoint: $A=\diag(1,2)$,
+$B=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ give
+$AB=\begin{psmallmatrix}2&1\\2&4\end{psmallmatrix}$. With $\mu_k>0$ the
+eigenvalues of $B$, $\det(I+B)=\prod(1+\mu_k)$ expands into $1$, $\prod
+\mu_k$ and other positive terms. Finally
+$\det(A+B)=\det A\det(I+C)$ with $C=\sqrt A^{-1}B\sqrt A^{-1}$ positive
+definite, and $\det A\,(1+\det C)=\det A+\det B$.

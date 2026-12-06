@@ -401,3 +401,149 @@ inner product has Gram matrix $G\otimes H$, with diagonal
 $g_{11}h_{11},g_{11}h_{22},g_{22}h_{11},g_{22}h_{22}$; the first three
 equal to $1$ force $h_{11}=h_{22}$ and $g_{11}=g_{22}$, so the fourth is
 $1$, not $2$.
+
+\subsection*{Section 3.A}
+
+Johnston's Choi matrix puts the output first,
+$C_\Phi=\sum_{i,j}\Phi(E_{i,j})\otimes E_{i,j}$, and his operator-sum
+representations read $\Phi(X)=\sum_iA_iXB_i^T$. Other sources use
+$\sum_{i,j}E_{i,j}\otimes\Phi(E_{i,j})$; the two differ by a swap, which
+changes no eigenvalue. The tool used throughout is Theorem~3.A.6:
+$\Phi$ is completely positive if and only if $C_\Phi$ is positive
+semidefinite, if and only if $\Phi(X)=\sum_iA_iXA_i^*$.
+
+\solvedbyjohnston{481}{3.A.1(a, c), 3.A.2, 3.A.4, 3.A.5, 3.A.7, 3.A.8,
+3.A.12--3.A.16, 3.A.18, 3.A.19, 3.A.22}
+
+\begin{joexercise}{3.A.1}{part (b)}
+True or false? If $\Phi:\mathcal M_n(\C)\to\mathcal M_n(\C)$ is
+Hermiticity-preserving, then $\Phi^*=\Phi$.
+\end{joexercise}
+\solutionhead
+False for $n\ge2$. The map $\Phi(X)=E_{1,2}XE_{2,1}$ has the form
+$AXA^*$, so it is Hermiticity-preserving, and $\Phi^*(Y)=E_{2,1}YE_{1,2}$.
+But $\Phi(E_{2,2})=E_{1,1}$ while $\Phi^*(E_{2,2})=O$.
+
+\begin{joexercise}{3.A.3}{}
+$\Phi_p(X)=\tr(X)I+pX^T$ on $\mathcal M_n$ is completely positive if and
+only if $-1\le p\le1$.
+\end{joexercise}
+\solutionhead
+$C_{\Phi_p}=\sum_iI\otimes E_{i,i}+p\sum_{i,j}E_{j,i}\otimes E_{i,j}
+=I\otimes I+pW_{n,n}$, where $W_{n,n}$ is the swap matrix. For $n\ge2$ the
+swap has eigenvalues $1$ (on the symmetric subspace) and $-1$ (on the
+antisymmetric one), so $C_{\Phi_p}$ has eigenvalues $1+p$ and $1-p$, and
+it is positive semidefinite exactly when $-1\le p\le1$. (For $n=1$,
+$\Phi_p(x)=(1+p)x$, and only $p\ge-1$ is needed: the statement assumes
+$n\ge2$.)
+
+\begin{joexercise}{3.A.6}{}
+Every adjoint-preserving $\Phi:\mathcal M_n\to\mathcal M_m$ is a difference
+$\Psi_1-\Psi_2$ of completely positive maps.
+\end{joexercise}
+\solutionhead
+By Theorems 3.A.1 and 3.A.2, $C_\Phi$ is self-adjoint. The spectral
+decomposition splits it as $C_\Phi=P-N$, with $P$ and $N$ positive
+semidefinite (keep the positive, resp.\ the negative, eigenvalues). Since
+$\Phi\mapsto C_\Phi$ is a linear bijection, there are maps $\Psi_1$,
+$\Psi_2$ with $C_{\Psi_1}=P$, $C_{\Psi_2}=N$, both completely positive
+(Theorem 3.A.6), and $\Phi=\Psi_1-\Psi_2$.
+
+\begin{joexercise}{3.A.9}{}
+$\Phi$ is trace-preserving $\iff$ $\tr_1(C_\Phi)=I_n$ $\iff$
+$\sum_jB_j^TA_j=I_n$ whenever $\Phi(X)=\sum_jA_jXB_j^T$.
+\end{joexercise}
+\solutionhead
+$\tr_1(C_\Phi)=\sum_{i,j}\tr(\Phi(E_{i,j}))E_{i,j}$, while
+$I_n=\sum_{i,j}\tr(E_{i,j})E_{i,j}$. These agree if and only if
+$\tr\Phi(E_{i,j})=\tr E_{i,j}$ for all $i,j$, that is, if and only if
+$\Phi$ is trace-preserving. For (iii),
+$\tr\Phi(X)=\tr\bigl((\sum_jB_j^TA_j)X\bigr)$, and $\tr(MX)=\tr X$ for all
+$X$ if and only if $M=I_n$ (take $X=E_{i,j}$).
+
+\begin{joexercise}{3.A.10}{}
+(a) $C_{\Psi\circ\Phi}=(\Psi\otimes I)(C_\Phi)$.
+(b) $C_{\Phi\circ\Psi^*}=(I\otimes\overline\Psi)(C_\Phi)$.
+\end{joexercise}
+\solutionhead
+(a) Apply $\Psi\otimes I$ to each term $\Phi(E_{i,j})\otimes E_{i,j}$.
+(b) The $(k,l)$-entry of $\Psi^*(E_{i,j})$ is
+$\inner{E_{k,l}}{\Psi^*(E_{i,j})}=\inner{\Psi(E_{k,l})}{E_{i,j}}
+=\conj{\Psi(E_{k,l})_{i,j}}$. Hence
+\[
+  C_{\Phi\circ\Psi^*}
+  =\sum_{k,l}\Phi(E_{k,l})\otimes\sum_{i,j}\conj{\Psi(E_{k,l})_{i,j}}\,
+  E_{i,j}
+  =\sum_{k,l}\Phi(E_{k,l})\otimes\overline\Psi(E_{k,l}),
+\]
+since $E_{k,l}$ is real; this is $(I\otimes\overline\Psi)(C_\Phi)$.
+
+\begin{joexercise}{3.A.11}{}
+$\Phi$ is completely positive if and only if $T\circ\Phi\circ T$ is.
+\end{joexercise}
+\solutionhead
+If $\Phi(X)=\sum_iA_iXA_i^*$, then
+$(T\circ\Phi\circ T)(X)=\sum_i(A_iX^TA_i^*)^T=\sum_i\conj{A_i}X
+\conj{A_i}^*$, which is completely positive by Theorem 3.A.6. The converse
+follows since $T\circ(T\circ\Phi\circ T)\circ T=\Phi$.
+
+\begin{joexercise}{3.A.17}{}
+For a linear form $f:\mathcal M_n(\F)\to\F$ the following are equivalent:
+(i) $f$ is positive; (ii) $f$ is completely positive; (iii)
+$f(X)=\tr(AX)$ for some positive semidefinite $A$.
+\end{joexercise}
+\solutionhead
+(iii)$\Rightarrow$(ii): $C_f=\sum_{i,j}\tr(AE_{i,j})E_{i,j}
+=\sum_{i,j}a_{j,i}E_{i,j}=A^T$, which is positive semidefinite.
+(ii)$\Rightarrow$(i) is immediate. (i)$\Rightarrow$(iii): every linear
+form is $f(X)=\tr(AX)$ for a unique $A$ (namely $A=C_f^T$). Positivity
+gives $v^*Av=\tr(Avv^*)=f(vv^*)\ge0$ for all $v$. Over $\C$ this already
+makes $A$ positive semidefinite. Over $\R$, adjoint-preservation means
+$f(X^T)=f(X)$, so $\tr(A^TX)=\tr(AX)$ for all $X$, hence $A=A^T$, and
+again $A$ is positive semidefinite.
+
+\begin{joexercise}{3.A.20}{}
+For a skew-symmetric unitary $U\in\mathcal M_n(\C)$, the map
+$\Phi_U(X)=\tr(X)I-X-UX^TU^*$ is positive.
+\end{joexercise}
+\solutionhead
+$\Phi_U$ is adjoint-preserving, since $(UX^TU^*)^*=U(X^*)^TU^*$. It
+suffices to show that $\Phi_U(xx^*)$ is positive semidefinite for unit
+vectors $x$. Let $y=U\conj x$, a unit vector. Then
+$\Phi_U(xx^*)=I-xx^*-yy^*$, and $x\cdot y=\conj x^TU\conj x=0$ because
+$z^TUz=0$ for every $z$ when $U^T=-U$. So $\{x,y\}$ is orthonormal,
+$xx^*+yy^*$ is the orthogonal projection onto $\spn(x,y)$, and $I$ minus
+a projection is positive semidefinite.
+
+\begin{joexercise}{3.A.21}{}
+For the map $\Phi:\mathcal M_2\to\mathcal M_4$ given in Johnston:
+(a) $\Phi$ is positive; (b) construct $C_\Phi$; (c) $\Phi$ is not
+completely positive.
+\end{joexercise}
+\solutionhead
+(a) Write $t=\tr X$. One checks entry by entry that
+$\Phi(X^*)=\Phi(X)^*$. If $X$ is positive semidefinite, then
+$x_{1,1},x_{2,2}\ge0$ and
+$\abs{x_{1,2}}=\abs{x_{2,1}}\le\sqrt{x_{1,1}x_{2,2}}\le t/2$. Every
+diagonal entry of $\Phi(X)$ is $t$, and the off-diagonal moduli in each
+row add up to at most $t/2+t/2=t$. So the Hermitian matrix $\Phi(X)$ is
+diagonally dominant with nonnegative diagonal, hence positive
+semidefinite (Gershgorin discs).
+
+(b) With dots for zeros (computed by machine),
+\[
+  C_\Phi=\begin{bmatrix}
+  1&\cdot&\cdot&\cdot&\cdot&-1&-\frac12&\cdot\\
+  \cdot&1&\cdot&\cdot&\cdot&\cdot&\cdot&-\frac12\\
+  \cdot&\cdot&1&\cdot&\cdot&\cdot&\cdot&-1\\
+  \cdot&\cdot&\cdot&1&-1&\cdot&\cdot&\cdot\\
+  \cdot&\cdot&\cdot&-1&1&\cdot&\cdot&\cdot\\
+  -1&\cdot&\cdot&\cdot&\cdot&1&\cdot&\cdot\\
+  -\frac12&\cdot&\cdot&\cdot&\cdot&\cdot&1&\cdot\\
+  \cdot&-\frac12&-1&\cdot&\cdot&\cdot&\cdot&1
+  \end{bmatrix}.
+\]
+
+(c) For $v=2e_1+2e_6+e_7\in\F^8$, $v^*C_\Phi v=4+4+1-8-2=-1<0$, so
+$C_\Phi$ is not positive semidefinite. (Its eigenvalues are $0$, $1$, $1$,
+$2$, $1\pm\sqrt5/2$, each of the last two twice.)

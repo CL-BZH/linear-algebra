@@ -79,9 +79,10 @@ algebra (proved in Complex Analysis).
 
 - `guides/axler`: complete, Chapters 1--9 (every exercise of 1A--9D solved). Exercise texts are in Axler's open-access PDF; the solutions
   restate each exercise in our words.
-- `guides/johnston`: not started (Johnston has solutions to selected
-  exercises in his Appendix C; the guide should point to them and solve
-  the others).
+- `guides/johnston`: in progress, by section (1.1, 1.2, ..., 3.C). For each
+  section: list the starred exercises (solved in Johnston's Appendix C)
+  and solve the others. Exercise texts: pdftotext of the PDF in
+  `~/la/Linear_Algebra_and_Matrix/` (PDF page = book page + 14).
 
 ## After the chapters
 

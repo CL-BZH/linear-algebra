@@ -1,0 +1,224 @@
+% Reading guide to Johnston, Chapter 1: Vector Spaces
+\chapter{Vector Spaces}
+\label{jo1}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}L{0.09\linewidth}L{0.33\linewidth}L{0.50\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+1.1 & vector spaces, subspaces, span, independence, bases &
+  Definition~\bookref{vector-spaces:def:vector-space},
+  Sections~\bookref{vector-spaces:sec:subspaces},
+  \bookref{vector-spaces:sec:span},
+  \bookref{dimension:sec:independence},
+  \bookref{dimension:sec:bases} \\
+1.2 & dimension, coordinates, change of basis, linear maps and their
+  matrices &
+  Theorem~\bookref{dimension:thm:invariance},
+  Definition~\bookref{dimension:def:coordinates},
+  Sections~\bookref{linear-maps:sec:linear-maps}--%
+  \bookref{linear-maps:sec:change-basis} \\
+1.3 & isomorphisms, linear forms, dual space, bilinear and multilinear
+  forms, inner products &
+  Theorem~\bookref{linear-maps:thm:iso-dim},
+  Sections~\bookref{duality:sec:dual}, \bookref{duality:sec:double-dual};
+  Definitions~\bookref{forms:def:bilinear},
+  \bookref{tensor:def:multilinear}, \bookref{inner:def:inner} \\
+1.4 & orthonormal bases, adjoints, unitary matrices, projections &
+  Definition~\bookref{inner:def:orthonormal},
+  Theorem~\bookref{inner:thm:gram-schmidt},
+  Definitions~\bookref{normal:def:adjoint}, \bookref{normal:def:isometry},
+  \bookref{inner:def:projection} \\
+1.A & the trace &
+  Definition~\bookref{jordan:def:trace},
+  Proposition~\bookref{jordan:prop:trace},
+  Proposition~\bookref{tensor:prop:trace} \\
+1.B & direct sums, orthogonal complements, the four fundamental subspaces &
+  Sections~\bookref{vector-spaces:sec:sums}, \bookref{dimension:sec:sums},
+  \bookref{duality:sec:four};
+  Theorem~\bookref{inner:thm:complement} \\
+1.C & the QR decomposition & Theorem~\bookref{inner:thm:qr} \\
+1.D & norms, isometries & Definition~\bookref{svd:def:norms} (operator and
+  Frobenius norms); general norms are not in the book \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Johnston does differently}
+% =====================================================================
+
+\paragraph{Many examples, fewer axioms.} Johnston recalls the axioms of a
+vector space and spends his effort on examples (matrices, polynomials,
+functions, sequences). The book proves the basic facts from the axioms,
+over an arbitrary field
+(Proposition~\bookref{vector-spaces:prop:rules}).
+
+\paragraph{Infinite bases.} Johnston allows infinite bases from the start
+(the monomials of $\mathcal P$) and works with spaces such as $\mathcal F$
+where no basis can be written down. The book proves that every space has
+a basis only in Section~\bookref{dimension:sec:infinite}, through Zorn's
+lemma.
+
+\paragraph{Bilinear and multilinear forms early.} Johnston meets
+bilinear forms in 1.3, as a step towards inner products. The book has
+them in \bookch{ch:forms} and multilinear maps in \bookch{ch:tensor}.
+
+\paragraph{Projections.} Johnston treats projections in general (any
+$P$ with $P^2=P$) and orthogonal ones ($P^2=P=P^*$) in 1.4. The book
+defines orthogonal projections onto a subspace
+(Definition~\bookref{inner:def:projection}); general projections appear
+in exercises and in Lemma~\bookref{triangular:lem:split}.
+
+\paragraph{Norms.} Johnston's 1.D studies arbitrary norms on $\F^n$
+($p$-norms, equivalence of norms, isometries). The book uses only the
+norm of an inner product and the operator and Frobenius norms
+(\bookch{ch:svd}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Inner products]
+Johnston's inner products are linear in the second argument. In his
+Gram--Schmidt formulas and projections the inner products appear as
+$\inner{u}{v}u$ where the book writes $\inner vuu$.
+\end{pitfall}
+
+\begin{pitfall}[The space $\mathcal F$]
+$\mathcal F$ is the space of \emph{all} functions $\R\to\R$. A condition
+involving derivatives (Exercise~1.1.1(h)--(j)) implicitly restricts to
+differentiable functions; the resulting set is still a subset of
+$\mathcal F$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 1.1}
+
+\solvedbyjohnston{449}{1.1.1(a, c, e, g, i, k), 1.1.2(a, c, e, g),
+1.1.3(a, c, e, g), 1.1.4(b, d, f, h), 1.1.5, 1.1.7, 1.1.8, 1.1.10, 1.1.11,
+1.1.13, 1.1.14, 1.1.17, 1.1.19--1.1.22}
+
+\begin{joexercise}{1.1.1}{the other parts}
+Which are subspaces? (b) the skew-symmetric matrices in $\mathcal M_n$;
+(d) the $f\in\mathcal P^3$ with $f(4)=0$; (f) the polynomials of even
+degree in $\mathcal P$; (h) the $f$ with $f'+f=2$; (j) the $f$ with
+$\sin(x)f'(x)+e^xf(x)=0$.
+\end{joexercise}
+\solutionhead
+(b) Yes: $0$ is skew-symmetric and $(A+cB)\tp=-(A+cB)$ when $A$, $B$
+are. (d) Yes: $f\mapsto f(4)$ is linear, and this is its kernel. (f) No:
+$x^2+x$ and $-x^2$ have degree $2$, their sum $x$ has degree $1$. (h) No:
+$0$ does not satisfy it. (j) Yes: the zero function satisfies it, and if
+$f$, $g$ do, so does $f+cg$, by linearity of differentiation.
+
+\begin{joexercise}{1.1.2}{the other parts}
+Independent or not? (b) $\{1+x,1+x^2,x^2-x\}$ in $\mathcal P^2$; (d)
+$\{\sin x,\cos x,1\}$; (f) $\{e^x,e^{-x}\}$.
+\end{joexercise}
+\solutionhead
+(b) Dependent: $x^2-x=(1+x^2)-(1+x)$. (d) Independent: if
+$a\sin x+b\cos x+c=0$ for all $x$, then $x=0$ and $x=\pi$ give $b+c=0$ and
+$-b+c=0$, so $b=c=0$, and $x=\pi/2$ gives $a=0$. (f) Independent:
+$ae^x+be^{-x}=0$ at $x=0$ and $x=1$ gives $a+b=0$ and $ae+b/e=0$, so
+$a(e-1/e)=0$ and $a=b=0$.
+
+\begin{joexercise}{1.1.3}{the other parts}
+Bases or not? (b) $I$,
+$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$,
+$\begin{psmallmatrix}1&0\\1&1\end{psmallmatrix}$,
+$\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ in $\mathcal M_2$;
+(d) $\{x+1,x-1\}$ in $\mathcal P^1$; (f) $\{x^2+1,x+1,x^2-x+1\}$ in
+$\mathcal P^2$; (h) $\{e^x,e^{-x}\}$ in $\mathcal F$.
+\end{joexercise}
+\solutionhead
+(b) No. Call the matrices $A_1,\dots,A_4$; then $A_2-A_1=E_{12}$,
+$A_3-A_1=E_{21}$ and $A_4-A_1=E_{12}+E_{21}$, so $A_4=A_2+A_3-A_1$.
+(d) Yes: they are independent (neither is a multiple of the other), and
+$\dim\mathcal P^1=2$. (f) Yes: in the coordinates $(1,x,x^2)$ the three
+vectors are the rows of $\begin{psmallmatrix}1&0&1\\1&1&0\\1&-1&1
+\end{psmallmatrix}$, whose determinant is $-1$. (h) No: the constant
+$1$ is not in the span, since $ae^x+be^{-x}=1$ for all $x$ forces $a=0$
+(let $x\to\infty$) and $b=0$ (let $x\to-\infty$).
+
+\begin{joexercise}{1.1.4}{the other parts}
+True or false? (a) The empty set is a vector space. (c) $B\subseteq C$
+implies $\spn B\subseteq\spn C$. (e) Linear combinations are finite sums.
+(g) Bases are finite.
+\end{joexercise}
+\solutionhead
+(a) False: a vector space contains a zero vector. (c) True: a
+combination of vectors of $B$ is one of vectors of $C$. (e) True, by
+definition. (g) False: $\{1,x,x^2,\dots\}$ is a basis of $\mathcal P$.
+
+\begin{joexercise}{1.1.6}{}
+$S=\{(a+bi,a-bi):a,b\in\R\}\subseteq\C^2$ is a vector space over $\R$ but
+not over $\C$.
+\end{joexercise}
+\solutionhead
+$S$ contains $0$ and is closed under addition and real scalars, so it is
+a real subspace of $\C^2$. But $(1,1)\in S$ while $i(1,1)=(i,i)\notin S$,
+since $\conj i=-i\ne i$.
+
+\begin{joexercise}{1.1.9}{}
+The polynomials in $n$ variables form a vector space $\mathcal P_n$; those
+of degree at most $p$ a subspace; the homogeneous ones of degree $p$,
+with $0$, a subspace of the latter.
+\end{joexercise}
+\solutionhead
+$\mathcal P_n$ is a subset of the space of functions $\R^n\to\R$
+containing $0$ and closed under sums and scalar multiples, so it is a
+vector space. A sum or multiple of polynomials of degree $\le p$ has
+degree $\le p$. A sum of homogeneous polynomials of degree $p$ is
+homogeneous of degree $p$ or is $0$, and so is a scalar multiple.
+
+\begin{joexercise}{1.1.12}{}
+(a) Why is $1/(1-x)=\sum x^k$ not a linear combination? (b) On $(-1,1)$,
+$\{1/(1-x),1,x,x^2,\dots\}$ is independent.
+\end{joexercise}
+\solutionhead
+(a) A linear combination has finitely many terms; the series is a limit
+of finite sums. (b) Suppose $c/(1-x)+p(x)=0$ on $(-1,1)$ with $p$ a
+polynomial. Then $c+(1-x)p(x)=0$ at infinitely many points, so it is the
+zero polynomial; at $x=1$ this gives $c=0$, then $(1-x)p=0$ gives $p=0$,
+and the monomials are independent.
+
+\begin{joexercise}{1.1.15}{}
+The Pauli matrices $I,X,Y,Z$ form a basis of the real space
+$\mathcal M^H_2$ of Hermitian $2\times2$ matrices.
+\end{joexercise}
+\solutionhead
+They are Hermitian. A Hermitian matrix is
+$\begin{psmallmatrix}a&b-ci\\b+ci&d\end{psmallmatrix}$ with $a,b,c,d$
+real, and equals $\frac{a+d}2I+bX+cY+\frac{a-d}2Z$, with
+$X=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$,
+$Y=\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}$,
+$Z=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$. They are
+independent over $\C$, hence over $\R$.
+
+\begin{joexercise}{1.1.16}{}
+In $\F^{\mathbb N}$: the $e_j$ form a basis of $c_{00}$ (finitely
+supported sequences) but not of $\F^{\mathbb N}$.
+\end{joexercise}
+\solutionhead
+A finitely supported sequence is the finite combination
+$\sum_jx_je_j$ over its support, and $\sum_{j\le N}c_je_j=0$ forces all
+$c_j=0$. The sequence $(1,1,1,\dots)$ is not a finite combination of the
+$e_j$.
+
+\begin{joexercise}{1.1.18}{}
+$\spn(B\cap C)\subseteq\spn B\cap\spn C$; examples of equality and of
+strict inclusion.
+\end{joexercise}
+\solutionhead
+$B\cap C$ lies in $B$ and in $C$, so its span lies in both spans.
+Equality: $B=C$. Strict: in $\R$, $B=\{1\}$ and $C=\{2\}$ give
+$\spn(B\cap C)=\{0\}$ but $\spn B\cap\spn C=\R$.

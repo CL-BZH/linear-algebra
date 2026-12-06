@@ -37,12 +37,19 @@ jobs:
           root_file: main.tex
           working_directory: guides/axler
 
+      - name: Compile the guide to Johnston
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/johnston
+
       - name: Rename PDFs
         run: |
           mkdir -p out
           cp book/main.pdf out/Linear_Algebra.pdf
           cp book/solutions.pdf out/Linear_Algebra_Solutions.pdf
           cp guides/axler/main.pdf out/Guide_Axler.pdf
+          cp guides/johnston/main.pdf out/Guide_Johnston.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4

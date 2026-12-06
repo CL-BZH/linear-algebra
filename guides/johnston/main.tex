@@ -1,0 +1,97 @@
+% =====================================================================
+%  Reading guide to Johnston, Advanced Linear and Matrix Algebra
+%  Chapter and result numbers of the book "Linear and Multilinear
+%  Algebra" are read from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book: \bookref{label} prints the number of the
+% chapter, section or result; \bookch{label} prints "Chapter n".
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Johnston solved here, restated in our words:
+%   \begin{joexercise}{1.1.6}{Title} ... \end{joexercise}
+%   \solutionhead ...
+\newtcolorbox{joexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+% The exercises Johnston solves himself, listed at the start of a section.
+\newcommand{\solvedbyjohnston}[2]{\par\noindent\textbf{Solved in
+  Johnston's Appendix~C (page~#1):} #2.\par\medskip}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Nathaniel Johnston, \emph{Advanced Linear and Matrix
+  Algebra}\\[0.3em]
+  \large Springer, 2021\\[1.2em]
+  \normalsize a companion to the book \emph{Linear and Multilinear
+  Algebra}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Nathaniel Johnston's \emph{Advanced Linear and Matrix
+Algebra} (2021), keeping his section numbers (1.1, \dots, 1.D) and his
+numbering of results and exercises. It does not explain the theory again:
+that is the job of the book \emph{Linear and Multilinear Algebra},
+referred to below as \emph{the book}. For each chapter of Johnston it has
+four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book.
+  \item \textbf{What Johnston does differently}: definitions, proof
+        strategies, notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book,
+        and places to read carefully.
+  \item \textbf{Exercises}: Johnston solves the exercises marked with an
+        asterisk in his Appendix~C. For each section the guide lists
+        those, and solves every other exercise (or part of an exercise),
+        restated in our own words.
+\end{itemize}
+
+\paragraph{Notation.} Johnston writes $\mathcal M_{m,n}$ and $\mathcal
+M_n$ for the book's $\Fmn mn$ and $\Fmn nn$, $\mathcal P^p$ for the
+polynomials of degree at most $p$ (the book's $\Poly_p$), $\mathcal F$
+for the real functions on $\R$, $\mathcal C$ for the continuous ones,
+$[T]_{D\leftarrow B}$ for the matrix of $T$ in the bases $B$ and $D$ (the
+book's $\mat{T;B,D}$), $P_{C\leftarrow B}$ for a change-of-basis matrix,
+$\operatorname{range}$ and $\operatorname{null}$ for $\Img$ and $\Ker$,
+and $\mathcal M^S_n$, $\mathcal M^{sS}_n$, $\mathcal M^H_n$ for the
+symmetric, skew-symmetric and Hermitian matrices.
+
+\paragraph{The inner product.} Johnston's inner products are linear in
+the \emph{second} argument and conjugate-linear in the first
+($\inner vw=v^*w$ on $\C^n$); the book's are linear in the first. So
+$\inner vw_{\text{Johnston}}=\inner wv_{\text{book}}$, and formulas with a
+scalar pulled out of an inner product must be conjugated when moving
+between the two texts.
+
+\paragraph{The overall difference.} Johnston writes for readers who
+already know a first course of matrix algebra (summarised in his
+Appendix~A), and is matrix-centred: decompositions (Schur, spectral, SVD,
+Jordan) and their applications, then tensors through the Kronecker
+product. The book develops the same material from the axioms, mostly
+basis-free, and treats tensor products and exterior algebra at greater
+length (Part~IV).
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch1}
+
+\backmatter
+\end{document}

@@ -297,3 +297,107 @@ $m_4=(v_2+v_3)w_1$, $m_5=(v_2-v_1)w_3$; then
 \]
 from $x_1=e_1+e_3$, $x_2=e_1$, $x_3=e_2+e_3$, $x_4=e_2$,
 $x_5=e_1+e_2+e_3$. (Expanded and checked by computer.)
+
+\subsection*{Section 3.3}
+
+Johnston's Example 3.3.4 shows that
+$W=e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+e_2\otimes e_1\otimes
+e_1\in(\F^2)^{\otimes3}$ has tensor rank $3$; we use it below.
+
+\solvedbyjohnston{479}{3.3.1(a, c), 3.3.2, 3.3.3(a, c, e), 3.3.4--3.3.6,
+3.3.10, 3.3.12}
+
+\begin{joexercise}{3.3.1}{part (b)}
+The tensor rank of $e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2$
+in $(\C^2)^{\otimes3}$.
+\end{joexercise}
+\solutionhead
+At most $2$. Not $1$: grouping the first factor against the other two
+gives the $2\times4$ matrix $\begin{psmallmatrix}1&0&0&0\\0&0&0&1
+\end{psmallmatrix}$ of rank $2$, while an elementary tensor gives rank
+$1$. So the rank is $2$.
+
+\begin{joexercise}{3.3.3}{the other parts}
+True or false? (b) Over $\R$, $\C\otimes\C\cong\C$. (d) For $v\in\F^m
+\otimes\F^n\otimes\F^p$, $\operatorname{rank}v\le\min\{mn,mp,np\}$.
+\end{joexercise}
+\solutionhead
+(b) False: $\dim_\R(\C\otimes_\R\C)=4\ne2$. (d) True: writing
+$v=\sum_{i,j}e_i\otimes e_j\otimes w_{ij}$ uses $mn$ elementary tensors, and
+similarly for the other pairs of factors.
+
+\begin{joexercise}{3.3.7}{}
+If each $T_j$ is an isomorphism, $\operatorname{rank}((T_1\otimes\dots
+\otimes T_p)v)=\operatorname{rank}v$.
+\end{joexercise}
+\solutionhead
+$T=T_1\otimes\dots\otimes T_p$ maps elementary tensors to elementary
+tensors, so it does not increase the rank; neither does its inverse
+$T_1^{-1}\otimes\dots\otimes T_p^{-1}$.
+
+\begin{joexercise}{3.3.8}{}
+For bases $\{x_i\}$, $\{y_i\}$, $\{z_i\}$ of $\C^2$, $v=x_1\otimes y_1
+\otimes z_2+x_1\otimes y_2\otimes z_1+x_2\otimes y_1\otimes z_1$ has
+tensor rank $3$ and border rank $2$.
+\end{joexercise}
+\solutionhead
+With $T_1e_i=x_i$, $T_2e_i=y_i$, $T_3e_i=z_i$, $v=(T_1\otimes T_2\otimes
+T_3)W$, so $\operatorname{rank}v=3$ by 3.3.7. For the border rank,
+\[
+  v=\lim_{t\to0}\frac1t\Bigl((x_1+tx_2)\otimes(y_1+ty_2)\otimes(z_1+tz_2)
+  -x_1\otimes y_1\otimes z_1\Bigr),
+\]
+a limit of tensors of rank at most $2$ (expand: the terms of order $t$
+are the three terms of $v$). It is not a limit of elementary tensors, which
+form a closed set (3.3.12), since $v$ is not elementary.
+
+\begin{joexercise}{3.3.9}{}
+$x+y+z\ne p_1(x)q_1(y)r_1(z)+p_2(x)q_2(y)r_2(z)$ for polynomials.
+\end{joexercise}
+\solutionhead
+Polynomials in $x,y,z$ form $\mathcal P\otimes\mathcal P\otimes\mathcal P$
+(products of monomials give a basis). Let $\Pi$ project $\mathcal P$ onto
+$\spn(1,x)$ along $\spn(x^2,x^3,\dots)$. A decomposition of rank $2$
+would give, after $\Pi\otimes\Pi\otimes\Pi$ (which fixes $x+y+z$), one in
+$\spn(1,x)^{\otimes3}\cong(\F^2)^{\otimes3}$, where $x+y+z=x\cdot1\cdot1+
+1\cdot y\cdot1+1\cdot1\cdot z$ corresponds to $W$, of rank $3$.
+
+\begin{joexercise}{3.3.11}{}
+$(V\oplus W)\otimes X\cong(V\otimes X)\oplus(W\otimes X)$.
+\end{joexercise}
+\solutionhead
+The bilinear map $((v,w),x)\mapsto(v\otimes x,w\otimes x)$ induces a
+linear $\phi$. The bilinear maps $(v,x)\mapsto(v,0)\otimes x$ and
+$(w,x)\mapsto(0,w)\otimes x$ induce linear maps on $V\otimes X$ and
+$W\otimes X$, whose sum $\psi$ is a linear map back. Both composites fix
+elementary tensors, which span, so $\psi=\phi^{-1}$.
+
+\subsection*{Section 3.4 (Summary and Review)}
+
+\solvedbyjohnston{481}{3.4.1(a, c, e, g), 3.4.2}
+
+\begin{joexercise}{3.4.1}{the other parts}
+True or false? (b) For $A\in\mathcal M_{m,n}$, $B\in\mathcal M_{n,m}$,
+$\tr(A\otimes B)=\tr(B\otimes A)$. (d) The cross product is multilinear
+of type $(2,1)$. (f) $V\otimes W\cong W\otimes V$.
+\end{joexercise}
+\solutionhead
+(b) False for $m\ne n$: with $A=E_{11}\in\mathcal M_{2,3}$ and
+$B=E_{22}\in\mathcal M_{3,2}$, $A\otimes B$ has the entry $a_{11}b_{22}=1$
+at diagonal position $2$, and $\tr(A\otimes B)=1$, while
+$\tr(B\otimes A)=0$. (For $m=n$ both equal $\tr A\tr B$.) (d) True.
+(f) True (3.3.10).
+
+\begin{joexercise}{3.4.3}{}
+$\inner{v_1\otimes w_1}{v_2\otimes w_2}=\inner{v_1}{v_2}\inner{w_1}{w_2}$
+defines an inner product on $V\otimes W$; not every inner product on
+$V\otimes W$ arises this way.
+\end{joexercise}
+\solutionhead
+(a) As in the guide to Axler, 9D.12: declare the products of orthonormal
+bases orthonormal and check the formula. (b) On $\R^2\otimes\R^2$, let the
+Gram matrix in the basis $e_i\otimes e_j$ be $\diag(1,1,1,2)$. A product
+inner product has Gram matrix $G\otimes H$, with diagonal
+$g_{11}h_{11},g_{11}h_{22},g_{22}h_{11},g_{22}h_{22}$; the first three
+equal to $1$ force $h_{11}=h_{22}$ and $g_{11}=g_{22}$, so the fourth is
+$1$, not $2$.

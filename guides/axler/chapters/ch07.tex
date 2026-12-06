@@ -1,0 +1,511 @@
+% Reading guide to Axler, Chapter 7: Operators on Inner Product Spaces
+\chapter{Operators on Inner Product Spaces}
+\label{ax7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.40\linewidth}p{0.13\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Topic & Axler & The book \\
+\midrule
+adjoint & 7.1--7.10 &
+  Definition~\bookref{normal:def:adjoint},
+  Proposition~\bookref{normal:prop:adjoint} \\
+self-adjoint and normal operators & 7.11--7.25 &
+  Definition~\bookref{normal:def:normal},
+  Propositions~\bookref{normal:prop:self-adjoint},
+  \bookref{normal:prop:normal} \\
+spectral theorems & 7.26--7.33 &
+  Lemma~\bookref{normal:lem:real-eigenvalue},
+  Theorems~\bookref{normal:thm:real-spectral},
+  \bookref{normal:thm:complex-spectral} \\
+positive operators, square roots & 7.34--7.43 &
+  Definition~\bookref{normal:def:positive},
+  Theorem~\bookref{normal:thm:positive} \\
+isometries, unitary operators & 7.44--7.57 &
+  Definition~\bookref{normal:def:isometry},
+  Proposition~\bookref{normal:prop:isometry} \\
+QR and Cholesky factorisations & 7.58--7.63 &
+  Theorems~\bookref{inner:thm:qr}, \bookref{normal:thm:cholesky} \\
+singular value decomposition & 7.64--7.81 &
+  Definition~\bookref{svd:def:singular-values},
+  Theorem~\bookref{svd:thm:svd} \\
+norm of a linear map; best rank-$k$ approximation & 7.82--7.92 &
+  Definition~\bookref{svd:def:norms},
+  Theorems~\bookref{svd:thm:norms}, \bookref{svd:thm:eckart-young} \\
+polar decomposition & 7.93 & Theorem~\bookref{normal:thm:polar} \\
+ellipsoids, parallelepipeds, volume & 7.95--7.111 &
+  Theorem~\bookref{determinants:thm:volume} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Axler does differently}
+% =====================================================================
+
+\paragraph{Spectral theorems.} Both texts prove the complex spectral
+theorem from Schur's theorem. For the real one, Axler shows that
+$T^2+bT+c\id$ is invertible when $T$ is self-adjoint and $b^2<4c$ (7.26),
+so that $m_T$ has only linear factors (7.27).
+Lemma~\bookref{normal:lem:real-eigenvalue} is the book's version.
+
+\paragraph{SVD before polar decomposition.} Axler derives the polar
+decomposition (7.93) from the SVD. The book proves it first
+(Theorem~\bookref{normal:thm:polar}) by extending $Rv\mapsto Tv$ from
+$\Img\sqrt{T^*T}$ to an isometry, and does the SVD in
+Chapter~\bookref{ch:svd}.
+
+\paragraph{Volume.} Axler defines volume through boxes and shows that $T$
+multiplies volume by the product of its singular values (7.111), without
+determinants. The book reaches $\abs{\det T}$ from the determinant
+(Theorem~\bookref{determinants:thm:volume}); the two agree because
+$\abs{\det T}=\sqrt{\det T^*T}=\prod_k\sigma_k$.
+
+\paragraph{Operator norm.} Axler's $\norm T$ is a supremum over the unit
+ball (7.86); the book defines it as a maximum and shows it is $\sigma_1$
+(Theorem~\bookref{svd:thm:norms}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Conjugate transpose needs orthonormal bases]
+The matrix of $T^*$ is the conjugate transpose of the matrix of $T$ only
+for orthonormal bases (Exercise~7A.14 below).
+\end{pitfall}
+
+\begin{pitfall}[Normal over $\R$]
+A real normal operator need not be diagonalisable (a rotation). The
+real spectral theorem is about self-adjoint operators.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+As in Axler's Chapter~7, $V$ and $W$ are non-zero finite-dimensional
+inner product spaces.
+
+\subsection*{Section 7A}
+
+\begin{axexercise}{7A.1}{}
+The adjoint of $T(z_1,\dots,z_n)=(0,z_1,\dots,z_{n-1})$ on $\F^n$.
+\end{axexercise}
+\solutionhead
+$\inner{Tz}w=\sum_{j=1}^{n-1}z_j\conj{w_{j+1}}$, so
+$T^*(w_1,\dots,w_n)=(w_2,\dots,w_n,0)$.
+
+\begin{axexercise}{7A.2}{}
+$T=0$ iff $T^*=0$ iff $T^*T=0$ iff $TT^*=0$.
+\end{axexercise}
+\solutionhead
+$(T^*)^*=T$ gives the first equivalence. If $T^*T=0$, then
+$\norm{Tv}^2=\inner{T^*Tv}v=0$. If $TT^*=0$, the same argument gives
+$T^*=0$.
+
+\begin{axexercise}{7A.3}{}
+$\lambda$ is an eigenvalue of $T$ iff $\conj\lambda$ is an eigenvalue of
+$T^*$.
+\end{axexercise}
+\solutionhead
+$(T-\lambda\id)^*=T^*-\conj\lambda\id$, and
+$\Ker S^*=(\Img S)^\perp$ (Proposition~\bookref{normal:prop:adjoint}). So
+$T^*-\conj\lambda\id$ is not injective iff $T-\lambda\id$ is not
+surjective, iff it is not injective.
+
+\begin{axexercise}{7A.4}{}
+$U$ is $T$-invariant iff $U^\perp$ is $T^*$-invariant.
+\end{axexercise}
+\solutionhead
+If $T(U)\subseteq U$, $w\in U^\perp$ and $u\in U$, then $\inner u{T^*w}=
+\inner{Tu}w=0$. The converse is this statement for $T^*$ and $U^\perp$,
+since $T^{**}=T$ and $U^{\perp\perp}=U$.
+
+\begin{axexercise}{7A.5}{}
+$\sum_k\norm{Te_k}^2=\sum_j\norm{T^*f_j}^2$ for orthonormal bases
+$(e_k)$, $(f_j)$.
+\end{axexercise}
+\solutionhead
+By Parseval, both sides equal $\sum_{j,k}\abs{\inner{Te_k}{f_j}}^2=
+\sum_{j,k}\abs{\inner{e_k}{T^*f_j}}^2$.
+
+\begin{axexercise}{7A.6--7A.8}{}
+$T$ is injective iff $T^*$ is surjective, and surjective iff $T^*$ is
+injective; $\dim\Ker T^*=\dim\Ker T+\dim W-\dim V$ and
+$\dim\Img T^*=\dim\Img T$; hence row rank equals column rank.
+\end{axexercise}
+\solutionhead
+By Proposition~\bookref{normal:prop:adjoint}, $\Img T^*=(\Ker T)^\perp$
+and $\Ker T^*=(\Img T)^\perp$, which give 7A.6 and
+\[
+  \dim\Img T^*=\dim V-\dim\Ker T=\dim\Img T,\qquad
+  \dim\Ker T^*=\dim W-\dim\Img T.
+\]
+Rank--nullity turns the second into 7A.7(a). For 7A.8, take $T x=Ax$ with
+the standard bases; $T^*$ has matrix $A^*$, whose columns are the
+conjugated rows of $A$. Conjugation preserves linear independence, so the
+row rank of $A$ is the column rank of $A^*$, which is $\dim\Img T^*=
+\dim\Img T$.
+
+\begin{axexercise}{7A.9--7A.10}{}
+A product of self-adjoint operators is self-adjoint iff they commute.
+Over $\C$, $T$ is self-adjoint iff $\inner{Tv}v=\inner{T^*v}v$ for all
+$v$.
+\end{axexercise}
+\solutionhead
+$(ST)^*=T^*S^*=TS$, which is $ST$ iff they commute. For 7A.10 the
+condition says $\inner{(T-T^*)v}v=0$ for all $v$, which over $\C$ means
+$T-T^*=0$ (Proposition~\bookref{normal:prop:self-adjoint}).
+
+\begin{axexercise}{7A.11}{}
+$S(w,z)=(-z,w)$: adjoint, normal but not self-adjoint, eigenvalues.
+\end{axexercise}
+\solutionhead
+$\inner{S(a,b)}{(w,z)}=-b\conj w+a\conj z$, so $S^*(w,z)=(z,-w)=-S(w,z)$.
+Then $SS^*=S^*S=-S^2=\id$, and $S^*\ne S$. $S^2=-\id$ forces
+$\lambda^2=-1$: no eigenvalue over $\R$, and $\pm i$ over $\C$ (with
+eigenvectors $(1,\mp i)$).
+
+\begin{axexercise}{7A.12}{}
+$T$ is normal iff $T=A+B$ with $A$ self-adjoint, $B$ skew and $AB=BA$.
+\end{axexercise}
+\solutionhead
+Every $T$ is $A+B$ with $A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$, and
+expanding gives $AB-BA=\frac12(T^*T-TT^*)$. So if $T$ is normal, $A$ and
+$B$ commute. Conversely, if $T=A+B$ with these properties, then $T^*=A-B$
+and $TT^*=A^2-B^2=T^*T$.
+
+\begin{axexercise}{7A.13}{}
+Over $\R$, eigenvalues and minimal polynomial of $\mathcal A(T)=T^*$ on
+$\Lin(V)$.
+\end{axexercise}
+\solutionhead
+$\mathcal A^2=\id$, so $m_{\mathcal A}$ divides $z^2-1$, and the
+eigenvectors for $1$ and $-1$ are the non-zero self-adjoint and skew
+operators. If $\dim V=1$ every operator is self-adjoint: $\mathcal
+A=\id$, eigenvalue $1$, $m_{\mathcal A}=z-1$. If $\dim V\ge2$, in an
+orthonormal basis $E_{12}+E_{21}$ is self-adjoint and $E_{12}-E_{21}$ is
+skew: eigenvalues $\pm1$ and $m_{\mathcal A}=z^2-1$.
+
+\begin{axexercise}{7A.14}{}
+On $\Poly_2(\R)$ with $\inner pq=\int_0^1pq$, $T(ax^2+bx+c)=bx$ is not
+self-adjoint, though its matrix in $1,x,x^2$ is symmetric.
+\end{axexercise}
+\solutionhead
+$\inner{T1}x=0$ but $\inner1{Tx}=\int_0^1x=\frac12$. There is no
+contradiction: the conjugate-transpose rule holds for orthonormal bases,
+and $1,x,x^2$ is not one.
+
+\begin{axexercise}{7A.15}{}
+For $T$ invertible: $T$ is self-adjoint (normal) iff $T^{-1}$ is.
+\end{axexercise}
+\solutionhead
+$(T^{-1})^*=(T^*)^{-1}$. If $T^*=T$, then $(T^{-1})^*=T^{-1}$. If
+$TT^*=T^*T$, inverting both sides gives $(T^*)^{-1}T^{-1}=T^{-1}(T^*)^{-1}$,
+that is, $T^{-1}$ is normal. Apply the same to $T^{-1}$ for the converses.
+
+\begin{axexercise}{7A.16--7A.18}{}
+Over $\R$ the self-adjoint operators form a subspace, of dimension
+$n(n+1)/2$; over $\C$ they do not; for $n\ge2$ the normal operators do not.
+\end{axexercise}
+\solutionhead
+Over $\R$, $(S+T)^*=S+T$ and $(aT)^*=aT$; in an orthonormal basis they are
+the symmetric matrices, determined by the entries on and above the
+diagonal: $n(n+1)/2$. Over $\C$, $\id$ is self-adjoint but
+$(i\id)^*=-i\id$. For normal operators, in an orthonormal basis,
+$E_{12}+E_{21}$ and $E_{12}-E_{21}$ are normal, but their sum $2E_{12}$
+is not: $E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}$.
+
+\begin{axexercise}{7A.19}{}
+If $\norm{T^*v}\le\norm{Tv}$ for all $v$, then $T$ is normal.
+\end{axexercise}
+\solutionhead
+Let $v$ be a unit vector and extend it to an orthonormal basis
+$e_1=v,e_2,\dots,e_n$. By 7A.5 with $f_j=e_j$,
+$\sum_k\bigl(\norm{Te_k}^2-\norm{T^*e_k}^2\bigr)=0$, and each term is
+$\ge0$, so $\norm{Tv}=\norm{T^*v}$. By homogeneity this holds for all $v$,
+and $T$ is normal (Proposition~\bookref{normal:prop:normal}).
+
+\begin{axexercise}{7A.20}{}
+For $P^2=P$: $P$ self-adjoint iff $P$ normal iff $P=P_U$ for some $U$.
+\end{axexercise}
+\solutionhead
+Self-adjoint implies normal. If $P$ is normal, $\Ker P=\Ker P^*=
+(\Img P)^\perp$, so $P=P_U$ with $U=\Img P$ (6C.9). Finally $P_U$ is
+self-adjoint: $\inner{P_Ux}y=\inner{P_Ux}{P_Uy}=\inner x{P_Uy}$, since
+$y-P_Uy\perp U$ and $x-P_Ux\perp U$.
+
+\begin{axexercise}{7A.21}{}
+No inner product on $\Poly_8(\R)$ makes differentiation normal.
+\end{axexercise}
+\solutionhead
+For a normal operator $\Ker D^2=\Ker D$ (7A.27), but $\Ker D$ is the
+constants and $\Ker D^2=\Poly_1(\R)$.
+
+\begin{axexercise}{7A.22--7A.23}{}
+A normal, not self-adjoint operator on $\R^3$. If $T$ is normal,
+$\norm v=\norm w=2$, $Tv=3v$, $Tw=4w$, then $\norm{T(v+w)}=10$.
+\end{axexercise}
+\solutionhead
+$T(x,y,z)=(-y,x,z)$: its matrix is orthogonal, so $TT^*=T^*T=\id$, and it
+is not symmetric. For 7A.23, $v\perp w$
+(Proposition~\bookref{normal:prop:normal}), so
+$\norm{3v+4w}^2=9\cdot4+16\cdot4=100$.
+
+\begin{axexercise}{7A.24--7A.25}{}
+If $m_T=\sum_ka_kz^k$, then $m_{T^*}=\sum_k\conj{a_k}z^k$. $T$ is
+diagonalisable iff $T^*$ is.
+\end{axexercise}
+\solutionhead
+$p(T)^*=\conj p(T^*)$, where $\conj p$ has the conjugated coefficients,
+since $(aT^k)^*=\conj a(T^*)^k$. So $p(T)=0$ iff $\conj p(T^*)=0$, and
+$p\mapsto\conj p$ preserves degree and monicity. For 7A.25: $m_T$ has
+distinct linear factors $z-\lambda_j$ iff $m_{T^*}$ has the distinct
+factors $z-\conj{\lambda_j}$.
+
+\begin{axexercise}{7A.26}{}
+$Tv=\inner vux$: over $\R$, $T$ is self-adjoint iff $u,x$ is dependent;
+in general $T$ is normal iff $u,x$ is dependent.
+\end{axexercise}
+\solutionhead
+\emph{Step 1.} $\inner{Tv}w=\inner vu\inner xw=\inner v{\inner wxu}$, so
+$T^*w=\inner wxu$. Hence $TT^*w=\norm u^2\inner wxx$ and
+$T^*Tw=\norm x^2\inner wuu$.
+
+\emph{Step 2: dependent.} If $u=0$ or $x=0$, $T=0$. If $x=cu$, then
+$T^*w=\conj c\inner wuu$, which is $Tw=c\inner wuu$ when $c$ is real,
+and $TT^*w=\abs c^2\norm u^2\inner wuu=T^*Tw$.
+
+\emph{Step 3: independent.} $TT^*x=\norm u^2\norm x^2x$ is a non-zero
+multiple of $x$, while $T^*Tx$ and $T^*x$ are multiples of $u$; and
+$Tu=\norm u^2x$ is not a multiple of $u$ while $T^*u$ is. So $T$ is
+neither normal nor self-adjoint.
+
+\begin{axexercise}{7A.27--7A.28}{}
+For $T$ normal, $\Ker T^k=\Ker T$ and $\Img T^k=\Img T$; and no
+$(z-\lambda)^2$ divides $m_T$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: $\Ker T^2=\Ker T$.} If $T^2v=0$, then $Tv\in\Ker T=\Ker T^*$,
+so $\norm{Tv}^2=\inner{T^*Tv}v=0$.
+
+\emph{Step 2.} By induction, if $T^kv=0$ then $T^{k-1}(Tv)=0$, so
+$Tv\in\Ker T$, so $T^2v=0$ and $Tv=0$. The ranges satisfy
+$\Img T^k\subseteq\Img T$ with equal dimensions (rank--nullity).
+
+\emph{Step 3: 7A.28.} $T-\lambda\id$ is normal. If $m_T=(z-\lambda)^2s$,
+some $v$ has $(T-\lambda\id)s(T)v\ne0$ (the polynomial $(z-\lambda)s$ has
+smaller degree than $m_T$), while $(T-\lambda\id)^2s(T)v=0$: this
+contradicts Step~1 for $T-\lambda\id$.
+
+\begin{axexercise}{7A.29}{}
+Prove or refute: if $\norm{Te_k}=\norm{T^*e_k}$ for one orthonormal basis,
+$T$ is normal.
+\end{axexercise}
+\solutionhead
+False. On $\R^2$ let $A=\begin{psmallmatrix}1&1\\-1&0\end{psmallmatrix}$.
+$\norm{Te_k}$ is the norm of column $k$ and $\norm{T^*e_k}$ that of row
+$k$: $\sqrt2,1$ in both cases. But $AA\tp=
+\begin{psmallmatrix}2&-1\\-1&1\end{psmallmatrix}\ne
+\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}=A\tp A$.
+
+\begin{axexercise}{7A.30}{}
+If $T\in\Lin(\F^3)$ is normal, $T(1,1,1)=(2,2,2)$ and $z\in\Ker T$, then
+$z_1+z_2+z_3=0$.
+\end{axexercise}
+\solutionhead
+$z$ (if non-zero) and $(1,1,1)$ are eigenvectors for the distinct
+eigenvalues $0$ and $2$, hence orthogonal.
+
+\begin{axexercise}{7A.31}{}
+On the span $V$ of $1,\cos kx,\sin kx$ ($k\le n$) in $C[-\pi,\pi]$:
+$D^*=-D$, and $D^2$ is self-adjoint.
+\end{axexercise}
+\solutionhead
+$D$ maps $V$ into $V$. For $f,g\in V$, integration by parts gives
+$\inner{Df}g=[fg]_{-\pi}^\pi-\inner f{Dg}$, and the bracket vanishes as
+$f$, $g$ are $2\pi$-periodic. So $D^*=-D$, which commutes with $D$; $D$
+is normal, and not self-adjoint since $D\ne0$. $(D^2)^*=(D^*)^2=D^2$.
+
+\begin{axexercise}{7A.32}{}
+Under $w\mapsto\varphi_w=\inner\cdot w$, $T'$ corresponds to $T^*$:
+$T'(\varphi_w)=\varphi_{T^*w}$.
+\end{axexercise}
+\solutionhead
+$T'(\varphi_w)(v)=\varphi_w(Tv)=\inner{Tv}w=\inner v{T^*w}=
+\varphi_{T^*w}(v)$.
+
+\subsection*{Section 7B}
+
+\begin{axexercise}{7B.1--7B.4}{}
+Over $\C$, a normal $T$ is self-adjoint iff its eigenvalues are real, a
+multiple of $\id$ if it has one eigenvalue, an orthogonal projection iff
+its eigenvalues lie in $\{0,1\}$, and skew iff they are imaginary.
+\end{axexercise}
+\solutionhead
+Take an orthonormal basis of eigenvectors, $Te_k=\lambda_ke_k$
+(Theorem~\bookref{normal:thm:complex-spectral}). Then $T^*e_k=
+\conj{\lambda_k}e_k$. So $T^*=T$ iff all $\lambda_k$ are real, and
+$T^*=-T$ iff all are imaginary. If all $\lambda_k=\lambda$, $T=\lambda\id$.
+If all lie in $\{0,1\}$, $T=P_U$ with $U$ the span of the $e_k$ with
+$\lambda_k=1$, since the others span $U^\perp$. Conversely $P_U^2=P_U$
+forces eigenvalues in $\{0,1\}$.
+
+\begin{axexercise}{7B.5}{}
+Prove or refute: a diagonalisable operator on $\C^3$ is normal.
+\end{axexercise}
+\solutionhead
+False: $\begin{psmallmatrix}1&1&0\\0&2&0\\0&0&3\end{psmallmatrix}$ has
+three distinct eigenvalues, but the eigenvectors $e_1$ (for $1$) and
+$(1,1,0)$ (for $2$) are not orthogonal.
+
+\begin{axexercise}{7B.6--7B.7}{}
+Over $\C$, a normal $T$ with $T^9=T^8$ is self-adjoint with $T^2=T$; this
+fails without normality.
+\end{axexercise}
+\solutionhead
+Eigenvalues satisfy $\lambda^9=\lambda^8$, so lie in $\{0,1\}$, and
+7B.3 gives $T=P_U$. Without normality, $T=E_{12}$ on $\C^2$ has
+$T^9=T^8=0$ and $T^2=0\ne T$.
+
+\begin{axexercise}{7B.8}{}
+Over $\C$, $T$ is normal iff every eigenvector of $T$ is one of $T^*$.
+\end{axexercise}
+\solutionhead
+Normal operators have this property
+(Proposition~\bookref{normal:prop:normal}). Conversely induct on
+$\dim V$. Take a unit eigenvector $v$ of $T$; then $T^*v=\mu v$, and
+$U=v^\perp$ is $T$-invariant: for $u\perp v$,
+$\inner{Tu}v=\inner u{T^*v}=\conj\mu\inner uv=0$. An eigenvector $u\in U$
+of $T|_U$ satisfies $T^*u=\mu'u\in U$, so $(T|_U)^*u=P_UT^*u=\mu'u$:
+$T|_U$ has the same property. By induction $U$ has an orthonormal basis
+of eigenvectors; adding $v$ gives one of $V$, and $T$ is normal.
+
+\begin{axexercise}{7B.9--7B.12}{}
+Over $\C$: $T$ is normal iff $T^*=p(T)$ for a polynomial $p$; normal
+operators have square roots; self-adjoint operators (over $\R$ or $\C$)
+have cube roots; if $T$ is normal and $ST=TS$, then $ST^*=T^*S$.
+\end{axexercise}
+\solutionhead
+If $T^*=p(T)$, $T^*$ commutes with $T$. For the rest take an orthonormal
+basis of eigenvectors, $Te_k=\lambda_ke_k$, with distinct eigenvalues
+$\mu_1,\dots,\mu_m$.
+
+7B.9: by Lagrange interpolation there is $p$ with $p(\mu_j)=\conj{\mu_j}$;
+then $p(T)e_k=\conj{\lambda_k}e_k=T^*e_k$.
+
+7B.10--7B.11: let $Re_k=r_ke_k$ with $r_k^2=\lambda_k$ (any complex square
+root), or with $r_k^3=\lambda_k$ the real cube root of the real
+$\lambda_k$ in the self-adjoint case (real spectral theorem over $\R$).
+
+7B.12: $S$ commutes with $T$, hence with $p(T)=T^*$.
+
+\begin{axexercise}{7B.13}{}
+Prove the complex spectral theorem from Schur's theorem for the commuting
+pair $T$, $T^*$.
+\end{axexercise}
+\solutionhead
+By 6B.20 there is an orthonormal basis in which $T$ and $T^*$ both have
+upper-triangular matrices. The matrix of $T^*$ is the conjugate transpose
+of that of $T$, so the matrix of $T$ is also lower triangular: it is
+diagonal.
+
+\begin{axexercise}{7B.14--7B.15}{}
+Over $\R$ (resp.\ $\C$), $T$ is self-adjoint (resp.\ normal) iff the
+eigenspaces are pairwise orthogonal and their sum is $V$.
+\end{axexercise}
+\solutionhead
+The spectral theorems give an orthonormal basis of eigenvectors; group it
+by eigenvalue. Conversely, orthonormal bases of the pairwise orthogonal
+eigenspaces together form an orthonormal basis of eigenvectors of $V$, in
+which the matrix is diagonal (and real over $\R$ since eigenvalues lie in
+$\F$), hence self-adjoint over $\R$, normal over $\C$.
+
+\begin{axexercise}{7B.16--7B.17}{}
+Over $\C$ (resp.\ $\R$), a family $\mathcal E$ has a common orthonormal
+basis of eigenvectors iff its elements are commuting normal (resp.\
+self-adjoint) operators.
+\end{axexercise}
+\solutionhead
+Diagonal matrices commute, and in an orthonormal basis they give normal
+(and over $\R$ self-adjoint) operators. Conversely induct on $\dim V$, as
+in 5E.2. If some $S\in\mathcal E$ is not scalar, its eigenspaces $E_k$
+are pairwise orthogonal with sum $V$, have smaller dimension, and are
+invariant under each $T\in\mathcal E$. The restrictions $T|_{E_k}$ are
+normal (resp.\ self-adjoint) by 7B.20 (resp.\ 7B.19) and commute. By
+induction each $E_k$ has a common orthonormal basis of eigenvectors; their
+union is one for $V$.
+
+\begin{axexercise}{7B.18}{}
+A real $T$ and $b^2<4c$ with $T^2+bT+c\id$ not invertible.
+\end{axexercise}
+\solutionhead
+The rotation $T(x,y)=(-y,x)$ with $b=0$, $c=1$: $T^2+\id=0$.
+
+\begin{axexercise}{7B.19--7B.20}{}
+If $U$ is invariant under a self-adjoint (resp.\ normal) $T$, then
+$U^\perp$ is invariant, and $T|_U$, $T|_{U^\perp}$ are self-adjoint (resp.\
+normal); for $T$ normal also $T^*(U)\subseteq U$ and $(T|_U)^*=T^*|_U$.
+\end{axexercise}
+\solutionhead
+\emph{Self-adjoint.} $U^\perp$ is $T^*=T$-invariant by 7A.4, and
+$\inner{Tu}{u'}=\inner u{Tu'}$ holds in particular on $U$ and on $U^\perp$.
+
+\emph{Normal, Step 1.} Extend an orthonormal basis of $U$ to one of $V$.
+The matrix of $T$ is $\begin{psmallmatrix}A&B\\0&C\end{psmallmatrix}$. For
+the first $m=\dim U$ basis vectors, $\sum_{j\le m}\norm{Te_j}^2=\norm
+A_F^2$ (columns) and $\sum_{j\le m}\norm{T^*e_j}^2=\norm A_F^2+\norm B_F^2$
+(rows). Normality equates them, so $B=0$ and $U^\perp$ is invariant.
+
+\emph{Step 2.} The matrix of $T^*$ is then block diagonal too, so
+$T^*(U)\subseteq U$. For $u,u'\in U$,
+$\inner{Tu}{u'}=\inner u{T^*u'}$ with $T^*u'\in U$: $(T|_U)^*=T^*|_U$.
+Then $T|_U$ commutes with its adjoint; likewise on $U^\perp$.
+
+\begin{axexercise}{7B.21--7B.22}{}
+If $T$ is self-adjoint with eigenvalues exactly $2$ and $3$, then
+$T^2-5T+6\id=0$; not so for an arbitrary $T\in\Lin(\C^3)$.
+\end{axexercise}
+\solutionhead
+$T$ is diagonalisable with eigenvalues $2$, $3$, so
+$m_T=(z-2)(z-3)=z^2-5z+6$. For 7B.22, $T=\begin{psmallmatrix}2&1&0\\
+0&2&0\\0&0&3\end{psmallmatrix}$: $(T-2\id)(T-3\id)e_2=(T-2\id)(e_1-e_2)=
+-e_1\ne0$.
+
+\begin{axexercise}{7B.23}{}
+If $T$ is self-adjoint, $\norm v=1$ and $\norm{Tv-\lambda v}<\epsilon$,
+some eigenvalue $\lambda'$ has $\abs{\lambda-\lambda'}<\epsilon$.
+\end{axexercise}
+\solutionhead
+With an orthonormal basis of eigenvectors, $Te_k=\lambda_ke_k$, and
+$v=\sum a_ke_k$,
+\[
+  \epsilon^2>\norm{Tv-\lambda v}^2=\sum_k\abs{\lambda_k-\lambda}^2
+  \abs{a_k}^2\ge\min_k\abs{\lambda_k-\lambda}^2\sum_k\abs{a_k}^2
+  =\min_k\abs{\lambda_k-\lambda}^2.
+\]
+
+\begin{axexercise}{7B.24}{}
+On a vector space $U$ without inner product: over $\R$, $T$ is
+diagonalisable iff some matrix of $T$ is symmetric; over $\C$, iff some
+matrix commutes with its conjugate transpose.
+\end{axexercise}
+\solutionhead
+Diagonal matrices have both properties. Conversely, given such a matrix
+in a basis $u_1,\dots,u_n$, define the inner product making this basis
+orthonormal. The matrix of $T^*$ is then the (conjugate) transpose, so $T$
+is self-adjoint (resp.\ normal), and the spectral theorem diagonalises it.
+
+\begin{axexercise}{7B.25}{}
+If $Te_k=\lambda_ke_k$ for an orthonormal basis, then
+$T^\dagger e_k=e_k/\lambda_k$ if $\lambda_k\ne0$ and $0$ otherwise.
+\end{axexercise}
+\solutionhead
+$\Ker T=\spn(e_k:\lambda_k=0)$ and $\Img T=\spn(e_k:\lambda_k\ne0)=
+(\Ker T)^\perp$. If $\lambda_k\ne0$, $e_k/\lambda_k\in(\Ker T)^\perp$ is
+sent by $T$ to $e_k=P_{\Img T}e_k$. If $\lambda_k=0$, $e_k\in
+(\Img T)^\perp=\Ker T^\dagger$ (6C.20).

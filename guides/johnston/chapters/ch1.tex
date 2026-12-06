@@ -222,3 +222,196 @@ strict inclusion.
 $B\cap C$ lies in $B$ and in $C$, so its span lies in both spans.
 Equality: $B=C$. Strict: in $\R$, $B=\{1\}$ and $C=\{2\}$ give
 $\spn(B\cap C)=\{0\}$ but $\spn B\cap\spn C=\R$.
+
+\subsection*{Section 1.2}
+
+\solvedbyjohnston{452}{1.2.1(a, c), 1.2.2(b, d, f, h, j, l), 1.2.3(b, d, f),
+1.2.4(a, c, e, g, i), 1.2.5(b, d), 1.2.6(b, d), 1.2.8, 1.2.10(b), 1.2.12,
+1.2.13, 1.2.15, 1.2.18, 1.2.21--1.2.25, 1.2.27, 1.2.28, 1.2.30--1.2.32}
+
+\begin{joexercise}{1.2.1}{the other parts}
+Coordinates of (b) $2x^2+3$ in $\{x^2+1,x+1,x^2-x+1\}$; (d)
+$\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$ in
+$\{\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix},
+\begin{psmallmatrix}1&0\\1&1\end{psmallmatrix},
+\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix},
+\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}\}$.
+\end{joexercise}
+\solutionhead
+(b) $a(x^2+1)+b(x+1)+c(x^2-x+1)$: comparing coefficients, $a+c=2$,
+$b-c=0$, $a+b+c=3$, so $(a,b,c)=(1,1,1)$.
+(d) Entry by entry, $b+c+d=1$, $a+c+d=2$, $a+b+d=3$, $a+b+c=4$. Adding,
+$a+b+c+d=\frac{10}3$, so $(a,b,c,d)=(\frac73,\frac43,\frac13,-\frac23)$.
+
+\begin{joexercise}{1.2.2}{the other parts}
+A basis and the dimension of (a) $\mathcal M^S_2$; (c) $\mathcal
+M^{sS}_2$; (e) $\mathcal M^H_2$; (g) $\{f\in\mathcal P^2:f(0)=0\}$; (i)
+$\{f\in\mathcal P^4:f(0)=f(1)=0\}$; (k)
+$\spn\{(0,1,1),(1,2,-1),(-1,-1,2)\}$.
+\end{joexercise}
+\solutionhead
+(a) $E_{11},E_{22},E_{12}+E_{21}$: dimension $3$. (c) $E_{12}-E_{21}$:
+dimension $1$. (e) The Pauli matrices (1.1.15): dimension $4$ over $\R$.
+(g) $x,x^2$: dimension $2$. (i) The space is $x(x-1)\mathcal P^2$ (both
+roots divide $f$), with basis $x(x-1),x^2(x-1),x^3(x-1)$: dimension $3$.
+(k) $(-1,-1,2)=(0,1,1)-(1,2,-1)$, and the first two are independent:
+dimension $2$.
+
+\begin{joexercise}{1.2.3}{the other parts}
+Linear or not? (a) reversing the coordinates on $\R^n$; (c) $A\mapsto
+A^{-1}$; (e) $A\mapsto BAB^*$; (g) $f\mapsto f(0)+f(1)x+f(2)x^2$ on
+$\mathcal P^2$.
+\end{joexercise}
+\solutionhead
+(a) Linear. (c) Not linear: it is not defined on singular matrices, and
+$(2I)^{-1}=\frac12I\ne2I^{-1}$. (e) Linear: $B(A+cA')B^*=BAB^*+cBA'B^*$.
+(g) Linear, since evaluation at a point is linear.
+
+\begin{joexercise}{1.2.4}{the other parts}
+True or false? (b) $\dim\mathcal M_{3,4}=12$. (d) If $4$ vectors span
+$V$, any $6$ vectors of $V$ are dependent. (f) A spanning list is a basis.
+(h) $\tr A=\tr A\tp$. (j) $D$ is invertible on $\mathcal P^5$.
+\end{joexercise}
+\solutionhead
+(b) True. (d) True: $\dim V\le4$ (Theorem~\bookref{dimension:thm:replacement}).
+(f) False: $\{e_1,e_2,e_1+e_2\}$ spans $\R^2$. (h) True: same diagonal.
+(j) False: $D1=0$.
+
+\begin{joexercise}{1.2.5}{the other parts}
+$P_{C\leftarrow B}$ for (a) $B=\{1+2x,2-x^2,1+x+2x^2\}$,
+$C=\{1,x,x^2\}$; (c) $B=\{1-x,2+x+x^2,1-x^2\}$,
+$C=\{x+3x^2,x,1-x+x^2\}$; (e) $B=\{I,\begin{psmallmatrix}1&1\\0&1
+\end{psmallmatrix},\begin{psmallmatrix}1&0\\1&1\end{psmallmatrix},
+\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}\}$ and $C$ the Pauli
+matrices $I,X,Y,Z$.
+\end{joexercise}
+\solutionhead
+The columns are the coordinates $[b_j]_C$. (a) Read off directly:
+$\begin{psmallmatrix}1&2&1\\2&0&1\\0&-1&2\end{psmallmatrix}$.
+(c) Solving three small systems,
+$\begin{psmallmatrix}-1/3&-1/3&-2/3\\1/3&10/3&5/3\\1&2&1
+\end{psmallmatrix}$; for instance $1-x=-\frac13(x+3x^2)+\frac13x+
+(1-x+x^2)$. (e) With $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=
+\frac{a+d}2I+\frac{b+c}2X+\frac{i(b-c)}2Y+\frac{a-d}2Z$,
+\[
+  P_{C\leftarrow B}=\begin{pmatrix}1&1&1&1/2\\0&1/2&1/2&1\\
+  0&i/2&-i/2&0\\0&0&0&1/2\end{pmatrix}.
+\]
+(Checked by computer.)
+
+\begin{joexercise}{1.2.6}{the other parts}
+Standard matrices of (a) $T(v)=(v_1-v_2+2v_3,2v_1-3v_2+v_3)$; (c)
+$T(f)=\int_1^xf(t)\dd t$ from $\mathcal P^2$ (basis $1,x,x^2$) to
+$\mathcal P^3$ (basis $1,x,x^2,x^3$).
+\end{joexercise}
+\solutionhead
+(a) $\begin{psmallmatrix}1&-1&2\\2&-3&1\end{psmallmatrix}$.
+(c) $T1=x-1$, $Tx=\frac{x^2-1}2$, $Tx^2=\frac{x^3-1}3$, so the matrix is
+$\begin{psmallmatrix}-1&-1/2&-1/3\\1&0&0\\0&1/2&0\\0&0&1/3
+\end{psmallmatrix}$.
+
+\begin{joexercise}{1.2.7}{}
+The dimension of $\C^n$ over $\C$ and over $\R$.
+\end{joexercise}
+\solutionhead
+$n$ over $\C$ (basis $e_1,\dots,e_n$) and $2n$ over $\R$ (basis
+$e_1,ie_1,\dots,e_n,ie_n$).
+
+\begin{joexercise}{1.2.9}{}
+For $C=\{1+x,1+x+x^2,x+x^2\}$, find $B$ with
+$P_{C\leftarrow B}=\begin{psmallmatrix}1&1&2\\1&2&1\\2&1&1
+\end{psmallmatrix}$.
+\end{joexercise}
+\solutionhead
+Column $j$ gives the coordinates of $b_j$ in $C$:
+$b_1=(1+x)+(1+x+x^2)+2(x+x^2)=2+4x+3x^2$, $b_2=3+4x+3x^2$,
+$b_3=3+4x+2x^2$. The matrix has determinant $-4\ne0$, so $B$ is a basis.
+
+\begin{joexercise}{1.2.10}{the other parts}
+With the matrix of $D$: (a) $\int(e^{-x}+2xe^{-x})\dd x$; (c) $\int
+x\sin x\dd x$.
+\end{joexercise}
+\solutionhead
+(a) On $\spn(e^{-x},xe^{-x})$, $D(ae^{-x}+bxe^{-x})=(b-a)e^{-x}-bxe^{-x}$;
+equal to $e^{-x}+2xe^{-x}$ for $b=-2$, $a=-3$. So the integral is
+$-(3+2x)e^{-x}+C$. (c) On $\spn(\sin x,\cos x,x\sin x,x\cos x)$,
+$D(a\sin x+b\cos x+cx\sin x+dx\cos x)=(c-b)\sin x+(a+d)\cos x+
+cx\cos x-dx\sin x$; equal to $x\sin x$ for $d=-1$, $c=b=0$, $a=1$. So the
+integral is $\sin x-x\cos x+C$.
+
+\begin{joexercise}{1.2.11}{}
+For the transpose map $T$ on $\mathcal M_2$: compute $[T]^2$, and explain
+it without computing.
+\end{joexercise}
+\solutionhead
+In the basis $E_{11},E_{12},E_{21},E_{22}$, $[T]$ swaps the middle two
+coordinates, and $[T]^2=I_4$. Without computing: $T\circ T=I$, so
+$[T]^2=[T^2]=[I]=I$.
+
+\begin{joexercise}{1.2.14}{}
+Why the transpose $\mathcal M_{2,3}\to\mathcal M_{3,2}$ has no
+eigenvalues.
+\end{joexercise}
+\solutionhead
+$Tv=\lambda v$ compares $Tv\in\mathcal M_{3,2}$ with $\lambda v\in
+\mathcal M_{2,3}$; eigenvalues are only defined for maps of a space to
+itself.
+
+\begin{joexercise}{1.2.16}{}
+$D^r(\sin x)$ and $D^r(\cos x)$ for real $r$, generalising Example 1.2.19.
+\end{joexercise}
+\solutionhead
+In the basis $\sin x,\cos x$, $D$ acts as the rotation by $\pi/2$, so
+define $D^r$ as the rotation by $\theta=r\pi/2$. Its columns give
+$D^r\sin x=\cos\theta\sin x+\sin\theta\cos x=\sin(x+r\pi/2)$ and
+$D^r\cos x=-\sin\theta\sin x+\cos\theta\cos x=\cos(x+r\pi/2)$. For $r=1$
+these are $\cos x$ and $-\sin x$.
+
+\begin{joexercise}{1.2.17}{}
+For differentiation $D$: an eigenvector for $1$; every real $\lambda$ is
+an eigenvalue.
+\end{joexercise}
+\solutionhead
+$De^{\lambda x}=\lambda e^{\lambda x}$, and $e^{\lambda x}\ne0$; $\lambda=1$
+gives $e^x$.
+
+\begin{joexercise}{1.2.19}{}
+For $B=\{v_1,\dots,v_n\}\subseteq V$ and $C=\{w_1,\dots,w_n\}\subseteq W$,
+$T(\sum c_iv_i)=\sum c_iw_i$: (a) linear if $B$ is a basis; (b)
+invertible if $C$ is one too; (c) why $B$ must be a basis.
+\end{joexercise}
+\solutionhead
+(a) Coordinates in a basis are unique, so $T$ is well defined; it is
+linear because coordinates are
+(Proposition~\bookref{dimension:prop:unique-coordinates}). (b) The same
+formula from $C$ to $B$ is an inverse. (c) If $B$ is dependent, a vector
+has two expressions and the formula can give two values (for instance
+$v_1=v_2$ but $w_1\ne w_2$); if $B$ does not span, $T$ is not defined on
+all of $V$.
+
+\begin{joexercise}{1.2.20}{}
+An invertible $T$ maps independent, spanning, basis lists to lists of the
+same kind; not so for non-invertible $T$.
+\end{joexercise}
+\solutionhead
+(a) $\sum c_iTv_i=0$ gives $T(\sum c_iv_i)=0$, so $\sum c_iv_i=0$ and all
+$c_i=0$. (b) Each $w=Tv$ with $v=\sum c_iv_i$, so $w=\sum c_iTv_i$. (c)
+Combine. (d) $T=0\colon\R\to\R$ and $B=\{1\}$: $T(B)=\{0\}$ is neither
+independent nor spanning.
+
+\begin{joexercise}{1.2.26}{}
+In finite dimension, an independent $B$ extends to a basis, and a
+spanning $B$ contains one.
+\end{joexercise}
+\solutionhead
+Proposition~\bookref{dimension:prop:shrink-extend}.
+
+\begin{joexercise}{1.2.29, 1.2.33}{}
+$P_{C\leftarrow B}=I$ iff $B=C$. The right shift on $\F^{\mathbb N}$ has
+no eigenvalue.
+\end{joexercise}
+\solutionhead
+Column $j$ of $P_{C\leftarrow B}$ is $[b_j]_C$, which is $e_j$ iff
+$b_j=c_j$. For the shift, $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)=\lambda x$
+gives $\lambda x_1=0$ and $x_k=\lambda x_{k+1}$. If $\lambda=0$, then
+$x=0$; otherwise $x_1=0$ and by induction every $x_k=0$.

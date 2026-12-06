@@ -807,3 +807,155 @@ invertible. (23) Column $k$ of both matrices is the coordinate column, in
 the basis $(v_j)$, of $u_k$. (24) $T_AT_B=\id$ makes $T_B$ injective, hence
 invertible, and then $T_A=T_B^{-1}$; so $BA=I$ (the book's
 Definition~\bookref{linear-maps:def:invertible-matrix}).
+
+\subsection*{Section 3E}
+
+\begin{axexercise}{3E.1}{Graphs}
+A function $T\colon V\to W$ is linear iff its graph is a subspace of
+$V\times W$.
+\end{axexercise}
+\solutionhead
+If $T$ is linear, the graph is the image of the linear map
+$v\mapsto(v,Tv)$, hence a subspace. Conversely, if the graph is a
+subspace, $(v,Tv)+(w,Tw)=(v+w,Tv+Tw)$ lies in it; but the only element of
+the graph with first entry $v+w$ is $(v+w,T(v+w))$, so
+$T(v+w)=Tv+Tw$. Likewise $\lambda(v,Tv)=(\lambda v,\lambda Tv)$ gives
+$T(\lambda v)=\lambda Tv$.
+
+\begin{axexercise}{3E.2}{}
+If $V_1\times\dots\times V_m$ is finite-dimensional, so is each $V_k$.
+\end{axexercise}
+\solutionhead
+The map $\iota_k$ putting $v$ in position $k$ and $0$ elsewhere is
+injective and linear, so $V_k$ is isomorphic to a subspace of the product,
+which is finite-dimensional (2.25).
+
+\begin{axexercise}{3E.3--3E.5}{}
+$\Lin(V_1\times\dots\times V_m,W)\cong\prod_k\Lin(V_k,W)$,
+$\Lin(V,W_1\times\dots\times W_m)\cong\prod_k\Lin(V,W_k)$, and
+$V^m\cong\Lin(\F^m,V)$.
+\end{axexercise}
+\solutionhead
+(3) $T\mapsto(T\iota_1,\dots,T\iota_m)$ is linear, with inverse
+$(S_1,\dots,S_m)\mapsto\bigl((v_1,\dots,v_m)\mapsto\sum_kS_kv_k\bigr)$: the
+composite in one order gives $T(\sum_k\iota_kv_k)=T(v_1,\dots,v_m)$, in
+the other $S_k$ back. (4) $T\mapsto(\pi_1T,\dots,\pi_mT)$, with $\pi_k$ the
+$k$-th coordinate map, has inverse $(S_k)_k\mapsto(v\mapsto(S_1v,\dots,
+S_mv))$. (5) $T\mapsto(Te_1,\dots,Te_m)$ has inverse
+$(v_k)_k\mapsto(x\mapsto\sum x_kv_k)$, by the linear map lemma.
+
+\begin{axexercise}{3E.6}{}
+If $v+U=x+W$, then $U=W$.
+\end{axexercise}
+\solutionhead
+$v=v+0\in x+W$, so $v-x\in W$. For $u\in U$, $v+u\in x+W$, so
+$v+u-x\in W$, and subtracting $v-x$ gives $u\in W$. So $U\subseteq W$, and
+by symmetry $W\subseteq U$.
+
+\begin{axexercise}{3E.7}{}
+The translates of $U=\{2x+3y+5z=0\}$ are the sets $\{2x+3y+5z=c\}$.
+\end{axexercise}
+\solutionhead
+Let $\varphi(x,y,z)=2x+3y+5z$, so $U=\operatorname{null}\varphi$. For any
+$v$, $w\in v+U$ iff $\varphi(w-v)=0$ iff $\varphi(w)=\varphi(v)$; so
+$v+U=\{\varphi=\varphi(v)\}$. Conversely, $\{\varphi=c\}=v+U$ for
+$v=(c/2,0,0)$.
+
+\begin{axexercise}{3E.8}{}
+$\{x:Tx=c\}$ is empty or a translate of $\operatorname{null}T$; hence so
+is the solution set of a linear system.
+\end{axexercise}
+\solutionhead
+(a) If $Tx_0=c$, then $Tx=c$ iff $T(x-x_0)=0$, so the set is
+$x_0+\operatorname{null}T$. (b) A system is $Ax=c$, that is $T_Ax=c$.
+
+\begin{axexercise}{3E.9}{Affine subsets}
+A non-empty $A\subseteq V$ is a translate of a subspace iff
+$\lambda v+(1-\lambda)w\in A$ for all $v,w\in A$, $\lambda\in\F$.
+\end{axexercise}
+\solutionhead
+If $A=a+U$: $\lambda(a+u)+(1-\lambda)(a+u')=a+\lambda u+(1-\lambda)u'\in
+A$. Conversely, fix $a\in A$ and let $U=\{x-a:x\in A\}$; then $A=a+U$, and
+we show that $U$ is a subspace. It contains $0$. For $x\in A$ and
+$\lambda\in\F$, $\lambda(x-a)=(\lambda x+(1-\lambda)a)-a\in U$. For
+$x,y\in A$, $\frac12x+\frac12y\in A$, so $\frac{x+y}2-a\in U$, and by the
+previous step $2(\frac{x+y}2-a)=(x-a)+(y-a)\in U$. (This uses $2\ne0$,
+true for $\F=\R,\C$.)
+
+\begin{axexercise}{3E.10}{}
+$(v+U_1)\cap(w+U_2)$ is empty or a translate of a subspace.
+\end{axexercise}
+\solutionhead
+If $a$ is in the intersection, then $v+U_1=a+U_1$ and $w+U_2=a+U_2$
+(Axler 3.101), and the intersection is $a+(U_1\cap U_2)$.
+
+\begin{axexercise}{3E.11}{}
+The finitely supported sequences $U$ form a subspace of $\F^\infty$, and
+$\F^\infty/U$ is infinite-dimensional.
+\end{axexercise}
+\solutionhead
+(a) The book's Exercise~\bookref{vector-spaces:exr:sequences}(c).
+(b) Split $\N$ into infinitely many disjoint infinite sets $N_1,N_2,\dots$
+(for instance $N_k=\{2^{k-1}j:j\text{ odd}\}$), and let $x^{(k)}$ be the
+sequence equal to $1$ on $N_k$ and $0$ elsewhere. If
+$\sum_{k\le m}a_kx^{(k)}\in U$, this sequence equals $a_k$ on the infinite
+set $N_k$, so $a_k=0$. Hence $x^{(1)}+U,\dots,x^{(m)}+U$ is independent
+for every $m$, and 2A.17 applies.
+
+\begin{axexercise}{3E.12}{Affine hulls}
+$A=\{\sum\lambda_kv_k:\sum\lambda_k=1\}$ is a translate of a subspace, of
+dimension less than $m$, contained in every translate that contains the
+$v_k$.
+\end{axexercise}
+\solutionhead
+(a, c) $\sum\lambda_kv_k=v_1+\sum_{k\ge2}\lambda_k(v_k-v_1)$ when
+$\sum\lambda_k=1$, and conversely $v_1+\sum_{k\ge2}\mu_k(v_k-v_1)$ has this
+form with $\lambda_1=1-\sum\mu_k$. So $A=v_1+\spn(v_2-v_1,\dots,v_m-v_1)$,
+a translate of a subspace of dimension at most $m-1$.
+(b) If $B=b+W$ contains the $v_k$, then $B=v_1+W$ and $v_k-v_1\in W$, so
+$A\subseteq v_1+W=B$.
+
+\begin{axexercise}{3E.13--3E.15, 3E.18}{Quotients and complements}
+(14) If $V=U\oplus W$ and $(w_k)$ is a basis of $W$, then $(w_k+U)$ is a
+basis of $V/U$. (15) If $(v_k+U)$ is a basis of $V/U$ and $(u_j)$ a basis
+of $U$, then $v_1,\dots,v_m,u_1,\dots,u_n$ is a basis of $V$. (13, 18) If
+$V/U$ is finite-dimensional, then $V\cong U\times(V/U)$; a finite-dimensional
+$W$ with $V=U+W$ has $\dim W\ge\dim V/U$; and some $W$ has
+$V=U\oplus W$ with $\dim W=\dim V/U$.
+\end{axexercise}
+\solutionhead
+(14) $\pi|_W\colon W\to V/U$ is injective ($W\cap U=\{0\}$) and surjective
+($v=u+w$ gives $v+U=w+U$), so it maps a basis to a basis.
+(15) Spanning: $v+U=\sum a_k(v_k+U)$ gives $v-\sum a_kv_k\in U$, a
+combination of the $u_j$. Independence: if $\sum a_kv_k+\sum b_ju_j=0$,
+applying $\pi$ gives $\sum a_k(v_k+U)=0$, so all $a_k=0$, then all
+$b_j=0$.
+(18a) If $V=U+W$, then $\pi|_W$ is surjective, so $\dim W\ge\dim V/U$.
+(18b, 13) Choose $v_k$ with $(v_k+U)$ a basis of $V/U$ and let
+$W=\spn(v_1,\dots,v_m)$. The proof of (15) shows that $V=U+W$ and
+$U\cap W=\{0\}$ (a vector $\sum a_kv_k\in U$ has all $a_k=0$), and that
+$v_1,\dots,v_m$ is independent, so $\dim W=m$. Then $V=U\oplus W\cong
+U\times W$ (Axler 3.93), and $W\cong V/U$ through $\pi|_W$; so $V\cong
+U\times(V/U)$.
+
+\begin{axexercise}{3E.16--3E.17}{Hyperplanes}
+(16) If $\varphi\ne0$ is a linear form, $\dim V/\operatorname{null}
+\varphi=1$. (17) If $\dim V/U=1$, then $U=\operatorname{null}\varphi$ for
+some linear form $\varphi$.
+\end{axexercise}
+\solutionhead
+(16) $\operatorname{range}\varphi=\F$, and $V/\operatorname{null}\varphi
+\cong\operatorname{range}\varphi$ (3.107; the book's
+Theorem~\bookref{duality:thm:first-iso}). (17) Choose an isomorphism
+$\psi\colon V/U\to\F$ and let $\varphi=\psi\circ\pi$; its null space is
+$\operatorname{null}\pi=U$.
+
+\begin{axexercise}{3E.19}{}
+$T=S\circ\pi$ for some $S\in\Lin(V/U,W)$ iff $U\subseteq
+\operatorname{null}T$.
+\end{axexercise}
+\solutionhead
+If $T=S\pi$, $T$ vanishes on $\operatorname{null}\pi=U$. The converse is
+the universal property of the quotient, the book's
+Theorem~\bookref{duality:thm:universal}: $S(v+U)=Tv$ is well defined
+because $v+U=v'+U$ implies $v-v'\in U\subseteq\operatorname{null}T$.

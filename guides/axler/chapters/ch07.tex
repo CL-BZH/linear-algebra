@@ -999,3 +999,226 @@ has adjoint $v\mapsto\sum_{k\le r}s_k^{-1}\inner v{e_k}f_k$ (Step~2 of
 7E.8): the same map. For 7E.17, if $T=T^*$ then
 $T^\dagger=(T^*)^\dagger=(T^\dagger)^*$; conversely apply this to
 $T^\dagger$, as $(T^\dagger)^\dagger=T$.
+
+\subsection*{Section 7F}
+
+Recall $\norm T=s_1$, $\norm{Tv}\le\norm T\norm v$, and (7F.2 below)
+$\norm T=\max\abs\lambda$ for $T$ self-adjoint, or normal over $\C$. For
+$A$ self-adjoint, also $\norm A=\max_{\norm v=1}\abs{\inner{Av}v}$: in an
+orthonormal basis of eigenvectors, $\inner{Av}v=\sum\lambda_k\abs{a_k}^2$.
+
+\begin{axexercise}{7F.1, 7F.5, 7F.7, 7F.23}{}
+$\abs{\norm S-\norm T}\le\norm{S-T}$; $\norm{ST}\le\norm S\norm T$;
+$d(S,T)=\norm{S-T}$ is a metric; each $T$ is uniformly continuous.
+\end{axexercise}
+\solutionhead
+$\norm{(S+T)v}\le\norm{Sv}+\norm{Tv}$ gives $\norm{S+T}\le\norm S+\norm
+T$, hence the reverse triangle inequality and the triangle inequality for
+$d$; $\norm T=0$ iff $T=0$, and $\norm{-T}=\norm T$. Next,
+$\norm{STv}\le\norm S\norm{Tv}\le\norm S\norm T\norm v$. Finally
+$\norm{Tu-Tv}\le\norm T\norm{u-v}$.
+
+\begin{axexercise}{7F.2--7F.4}{}
+$\norm T=\max\abs\lambda$ if $T$ is self-adjoint, or normal over $\C$.
+$\norm{Tv}=\norm T\norm v$ iff $T^*Tv=\norm T^2v$, and then $u\perp v$
+implies $Tu\perp Tv$.
+\end{axexercise}
+\solutionhead
+For 7F.2 the singular values are the $\abs{\lambda_k}$ (7E.7). For 7F.3,
+with $T^*Te_k=s_k^2e_k$ and $v=\sum a_ke_k$, $\norm{Tv}^2=\sum s_k^2
+\abs{a_k}^2$ equals $s_1^2\sum\abs{a_k}^2$ iff $a_k=0$ whenever $s_k<s_1$,
+that is, iff $v\in\Eig(s_1^2,T^*T)$. Then
+$\inner{Tu}{Tv}=\inner u{T^*Tv}=\norm T^2\inner uv=0$.
+
+\begin{axexercise}{7F.6}{}
+Prove or refute: $\norm{ST}=\norm{TS}$.
+\end{axexercise}
+\solutionhead
+False: $S=E_{12}$, $T=E_{11}$ give $ST=0$ and $TS=E_{12}$, of norm $1$.
+
+\begin{axexercise}{7F.8--7F.10}{}
+If $\norm{\id-T}<1$, or $\norm{S-T}<1/\norm{S^{-1}}$ with $S$ invertible,
+then $T$ is invertible. Every $T$ has invertible $S$ with
+$0<\norm{T-S}<\epsilon$; if $\dim V>1$ and $T$ is not invertible, also
+non-invertible such $S$.
+\end{axexercise}
+\solutionhead
+7F.8: if $Tv=0$, $\norm v=\norm{(\id-T)v}\le\norm{\id-T}\norm v$ forces
+$v=0$. For (b), $T=S\bigl(\id-S^{-1}(S-T)\bigr)$ and
+$\norm{S^{-1}(S-T)}\le\norm{S^{-1}}\norm{S-T}<1$.
+
+7F.9: only finitely many $\lambda$ are eigenvalues; take
+$0<\abs\lambda<\epsilon$ not one, and $S=T-\lambda\id$.
+
+7F.10: take a unit $u\in\Ker T$ and a unit $w\perp u$, and
+$Sv=Tv+\frac\epsilon2\inner vww$. Then $Su=0$ and
+$\norm{S-T}=\frac\epsilon2$.
+
+\begin{axexercise}{7F.11}{}
+Over $\C$, diagonalisable operators come arbitrarily close to $T$.
+\end{axexercise}
+\solutionhead
+By Schur, $T$ has an upper-triangular matrix in an orthonormal basis,
+with diagonal $a_1,\dots,a_n$. Choose $d_1,\dots,d_n$ one at a time with
+$0<\abs{d_k}<\epsilon$ and $a_k+d_k$ different from the earlier
+$a_j+d_j$. Let $D$ be diagonal with entries $d_k$ in this basis; then
+$\norm D=\max\abs{d_k}\in(0,\epsilon)$ (7F.2), and $S=T+D$ is upper
+triangular with $n$ distinct eigenvalues, hence diagonalisable.
+
+\begin{axexercise}{7F.12--7F.13}{}
+For $T$ positive, $\norm{\sqrt T}=\sqrt{\norm T}$. For $S$, $T$ positive,
+$\norm{S-T}\le\max(\norm S,\norm T)\le\norm{S+T}$.
+\end{axexercise}
+\solutionhead
+$\sqrt T$ has eigenvalues $\sqrt{\lambda_k}$; use 7F.2. For 7F.13, with
+$v$ a unit vector, $0\le\inner{Sv}v\le\norm S$ and likewise for $T$, so
+$\abs{\inner{(S-T)v}v}\le\max(\norm S,\norm T)$, and the left inequality
+follows from the remark at the start. And
+$\norm{S+T}\ge\inner{(S+T)v}v\ge\inner{Sv}v$, whose maximum is $\norm S$.
+
+\begin{axexercise}{7F.14}{}
+If $\norm{P_U-P_W}<1$, then $\dim U=\dim W$.
+\end{axexercise}
+\solutionhead
+If $\dim U>\dim W$, then $\dim U+\dim W^\perp>\dim V$, so some unit
+$u\in U\cap W^\perp$ exists, and $(P_U-P_W)u=u$ has norm $1$. By symmetry
+$\dim U<\dim W$ is impossible too.
+
+\begin{axexercise}{7F.15}{}
+Polar decomposition of $T(z_1,z_2,z_3)=(z_3,2z_1,3z_2)$.
+\end{axexercise}
+\solutionhead
+$Te_1=2e_2$, $Te_2=3e_3$, $Te_3=e_1$: the images are orthogonal, so
+$T^*Te_1=4e_1$, $T^*Te_2=9e_2$, $T^*Te_3=e_3$ and
+$\sqrt{T^*T}=\diag(2,3,1)$. Then $S=T(\sqrt{T^*T})^{-1}$ is
+$S(z_1,z_2,z_3)=(z_3,z_1,z_2)$, a permutation, hence unitary.
+
+\begin{axexercise}{7F.16}{}
+For $S$ positive invertible there is $\delta>0$ such that every
+self-adjoint $T$ with $\norm{S-T}<\delta$ is positive.
+\end{axexercise}
+\solutionhead
+Let $\delta$ be the least eigenvalue of $S$, so $\inner{Sv}v\ge\delta\norm
+v^2$. Then $\inner{Tv}v\ge\inner{Sv}v-\norm{S-T}\norm v^2\ge0$.
+
+\begin{axexercise}{7F.17}{}
+$\norm{\varphi_u}=\norm u$ for $\varphi_u=\inner\cdot u$.
+\end{axexercise}
+\solutionhead
+Cauchy--Schwarz gives $\le$, and $v=u$ gives equality.
+
+\begin{axexercise}{7F.18}{}
+For an orthonormal basis, $\max\norm{Te_k}\le\norm T\le(\sum\norm
+{Te_k}^2)^{1/2}$, with equality on the right iff $\dim\Img T\le1$.
+\end{axexercise}
+\solutionhead
+The left inequality is clear. For $v=\sum a_ke_k$, the triangle
+inequality and Cauchy--Schwarz give $\norm{Tv}\le\sum\abs{a_k}
+\norm{Te_k}\le\norm v(\sum\norm{Te_k}^2)^{1/2}$. The right side is
+$(\sum s_k^2)^{1/2}$ (7E.11) and $\norm T=s_1$; they agree iff
+$s_2=\dots=s_n=0$, iff $\rank T\le1$.
+
+\begin{axexercise}{7F.19--7F.20}{}
+$\norm{T^*T}=\norm T^2$; for $T$ normal, $\norm{T^k}=\norm T^k$.
+\end{axexercise}
+\solutionhead
+$T^*T$ is positive with eigenvalues $s_k^2$, so $\norm{T^*T}=s_1^2$. For
+a positive $A$, $\norm{A^k}=\norm A^k$ (eigenvalues). If $T$ is normal,
+$(T^k)^*T^k=(T^*T)^k$, so $\norm{T^k}^2=\norm{(T^*T)^k}=\norm{T^*T}^k=
+\norm T^{2k}$. This works over $\R$ as well.
+
+\begin{axexercise}{7F.21}{}
+For $\dim V,\dim W>1$ the operator norm does not come from an inner
+product.
+\end{axexercise}
+\solutionhead
+Take orthonormal $e_1,e_2\in V$, $f_1,f_2\in W$, $S=\inner\cdot{e_1}f_1$
+and $T=\inner\cdot{e_2}f_2$. $S\pm T$ maps $e_1\mapsto f_1$,
+$e_2\mapsto\pm f_2$ and kills $\spn(e_1,e_2)^\perp$, so all four norms
+are $1$, and $\norm{S+T}^2+\norm{S-T}^2=2\ne4$: the parallelogram
+equality fails.
+
+\begin{axexercise}{7F.22}{}
+$\min\{\norm{T|_U}:\dim U=k\}=s_{n-k+1}$.
+\end{axexercise}
+\solutionhead
+With $T^*Te_j=s_j^2e_j$: on $U=\spn(e_{n-k+1},\dots,e_n)$,
+$\norm{Tu}^2=\sum_{j>n-k}s_j^2\abs{a_j}^2\le s_{n-k+1}^2\norm u^2$, with
+equality at $e_{n-k+1}$. For any $U$ of dimension $k$,
+$U\cap\spn(e_1,\dots,e_{n-k+1})$ contains a unit $u$ (dimensions add to
+$n+1$), and $\norm{Tu}^2=\sum_{j\le n-k+1}s_j^2\abs{a_j}^2\ge
+s_{n-k+1}^2$.
+
+\begin{axexercise}{7F.24}{}
+For $T$ invertible, $\norm{T^{-1}}=\norm T^{-1}$ iff $T/\norm T$ is
+unitary.
+\end{axexercise}
+\solutionhead
+$\norm{T^{-1}}=1/s_n$ (7E.10), so the condition is $s_n=s_1$: all singular
+values of $T/s_1$ equal $1$, that is, $(T/s_1)^*(T/s_1)=\id$.
+
+\begin{axexercise}{7F.25}{}
+For $Tv=\inner vux$ with $u\ne0$:
+$\sqrt{T^*T}v=\frac{\norm x}{\norm u}\inner vuu$.
+\end{axexercise}
+\solutionhead
+$T^*Tv=\norm x^2\inner vuu$ (7A.26). The operator $R$ on the right is
+self-adjoint with $\inner{Rv}v=\frac{\norm x}{\norm u}\abs{\inner vu}^2
+\ge0$, and $R^2v=\frac{\norm x^2}{\norm u^2}\inner vu\norm u^2u=T^*Tv$.
+The positive square root is unique.
+
+\begin{axexercise}{7F.26}{}
+$T$ is invertible iff exactly one unitary $S$ has $T=S\sqrt{T^*T}$.
+\end{axexercise}
+\solutionhead
+Let $R=\sqrt{T^*T}$; $\Ker R=\Ker T$ (7C.16 and
+$\Ker T^*T=\Ker T$). If $T$ is invertible, so is $R$, and
+$S=TR^{-1}$ is forced. If not, take a polar decomposition $T=SR$
+(Theorem~\bookref{normal:thm:polar}) and a unit $u\in\Ker R$; then
+$S'=S(\id-2\inner\cdot uu)$ is unitary, $S'R=SR$ since
+$\inner{Rv}u=\inner v{Ru}=0$, and $S'u=-Su\ne Su$.
+
+\begin{axexercise}{7F.27}{}
+With an SVD $Tv=\sum s_k\inner v{e_k}f_k$, $Sv=\sum\inner v{e_k}f_k$ is a
+unitary operator closest to $T$, at distance $\max\abs{s_k-1}$.
+\end{axexercise}
+\solutionhead
+$S$ maps an orthonormal basis to one. $(T-S)v=\sum(s_k-1)\inner v{e_k}
+f_k$ has singular values $\abs{s_k-1}$ (7E.8 applied to the non-zero
+terms), so $\norm{T-S}=\max\abs{s_k-1}$. For $E$ unitary,
+$\norm{T-E}\ge\abs{\norm{Te_k}-\norm{Ee_k}}=\abs{s_k-1}$ for each $k$.
+
+\begin{axexercise}{7F.28--7F.30}{}
+$T=\sqrt{TT^*}\,S$ for a unitary $S$; $TT^*=ST^*TS^*$ for a unitary $S$,
+so $T$ and $T^*$ have the same singular values; if $T=SR$ with $S$
+unitary and $R$ positive, then $R=\sqrt{T^*T}$.
+\end{axexercise}
+\solutionhead
+Apply the polar decomposition to $T^*$: $T^*=S_1\sqrt{TT^*}$; take
+adjoints, $T=\sqrt{TT^*}S_1^*$. From $T=S\sqrt{T^*T}$,
+$TT^*=S\sqrt{T^*T}\sqrt{T^*T}S^*=ST^*TS^*$: $TT^*$ and $T^*T$ have the
+same eigenvalues, and these give the singular values of $T^*$ and $T$.
+For 7F.30, $T^*T=RS^*SR=R^2$, and positive square roots are unique.
+
+\begin{axexercise}{7F.31}{}
+Over $\C$, a normal $T$ has a polar decomposition $T=S\sqrt{T^*T}$ with
+$S$ and $\sqrt{T^*T}$ diagonal in one orthonormal basis.
+\end{axexercise}
+\solutionhead
+With $Te_k=\lambda_ke_k$, $\sqrt{T^*T}e_k=\abs{\lambda_k}e_k$. Let
+$Se_k=\frac{\lambda_k}{\abs{\lambda_k}}e_k$ if $\lambda_k\ne0$ and
+$Se_k=e_k$ otherwise.
+
+\begin{axexercise}{7F.32}{}
+For $T\ne0$ with positive singular values $s_1,\dots,s_m$, some
+orthonormal basis of $(\Ker T)^\perp$ has
+$T\bigl(E(\frac{e_1}{s_1},\dots,\frac{e_m}{s_m})\bigr)$ equal to the
+open unit ball of $\Img T$.
+\end{axexercise}
+\solutionhead
+Take an SVD $Tv=\sum_{k\le m}s_k\inner v{e_k}f_k$; the $e_k$ are an
+orthonormal basis of $(\Ker T)^\perp$ (7E.8). The ellipsoid is
+$\{v\in(\Ker T)^\perp:\sum s_k^2\abs{\inner v{e_k}}^2<1\}$, and
+$\norm{Tv}^2=\sum s_k^2\abs{\inner v{e_k}}^2$. Since $T$ maps
+$(\Ker T)^\perp$ bijectively onto $\Img T$, it maps the ellipsoid onto
+$\{w\in\Img T:\norm w<1\}$.

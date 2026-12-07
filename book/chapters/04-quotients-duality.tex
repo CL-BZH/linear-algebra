@@ -70,7 +70,9 @@ $U_1\oplus\dots\oplus U_m$.
 \end{proposition}
 
 \begin{proof}
-Linearity and the image are clear from the definitions. $\Gamma$ is
+Linearity: $\Gamma((u_k)+(u'_k))=\sum_k(u_k+u'_k)=\Gamma(u_k)+\Gamma(u'_k)$
+and $\Gamma(a(u_k))=\sum_kau_k=a\Gamma(u_k)$. The set of values
+$u_1+\dots+u_m$ is the sum by \cref{vector-spaces:def:sum}. $\Gamma$ is
 injective iff $\Ker\Gamma=\{0\}$, iff $u_1+\dots+u_m=0$ forces all
 $u_k=0$, which is the criterion of
 \cref{vector-spaces:prop:direct-criterion}.
@@ -136,11 +138,29 @@ which are well defined by \cref{duality:lem:well-defined}. The
 \emph{quotient map} is $\pi\colon V\to V/U$, $\pi(v)=v+U$.
 \end{definition}
 
-The axioms of a vector space hold in $V/U$ because they hold in $V$: for
-instance $a\bigl((v+U)+(w+U)\bigr)=a(v+w)+U=(av+aw)+U=a(v+U)+a(w+U)$. The
-zero of $V/U$ is $0+U=U$, and $-(v+U)=(-v)+U$. By construction $\pi$ is
-linear and surjective, and $\Ker\pi=\{v:v+U=U\}=U$ by
-\cref{duality:lem:translates}.
+\begin{proposition}[The quotient space]
+\label{duality:prop:quotient}
+$V/U$ is a vector space, with zero $0+U=U$ and $-(v+U)=(-v)+U$. The
+quotient map $\pi$ is linear and surjective, with $\Ker\pi=U$.
+\end{proposition}
+
+\begin{proof}
+Each axiom for translates is the same axiom for representatives, read
+through the definitions of the operations:
+\begin{itemize}
+  \item (V1): $(u+U)+((v+U)+(w+U))=(u+(v+w))+U=((u+v)+w)+U
+        =((u+U)+(v+U))+(w+U)$, and
+        $(u+U)+(v+U)=(u+v)+U=(v+u)+U=(v+U)+(u+U)$;
+  \item (V2): $(v+U)+(0+U)=(v+0)+U=v+U$;
+  \item (V3): $(v+U)+((-v)+U)=(v-v)+U=0+U$;
+  \item (V4): $a(b(v+U))=a(bv)+U=(ab)v+U=(ab)(v+U)$, and $1(v+U)=v+U$;
+  \item (V5): $a((v+U)+(w+U))=a(v+w)+U=(av+aw)+U=a(v+U)+a(w+U)$, and
+        $(a+b)(v+U)=(av+bv)+U=a(v+U)+b(v+U)$.
+\end{itemize}
+$\pi(v+w)=\pi(v)+\pi(w)$ and $\pi(av)=a\pi(v)$ are the definitions of the
+operations, so $\pi$ is linear; it is surjective by definition of $V/U$.
+Finally $\Ker\pi=\{v:v+U=0+U\}=U$ by \cref{duality:lem:translates}.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -293,14 +313,17 @@ $v$ crosses.
     \clip (-2.5,-1.6) rectangle (3.5,2.2);
     \foreach \c in {-3,-2,-1,1,2,3,4,5} {
       \draw[blue!55] ({\c-6},3) -- ({\c+6},-3);
-      \node[blue!70!black,font=\scriptsize] at ({\c-1.9},0.95) {$\c$};
+      % label on the line x1 + 2 x2 = c, at (c/5, 2c/5) + s(2,-1)
+      \pgfmathsetmacro\s{-0.6+0.1*\c}
+      \node[blue!70!black,font=\scriptsize,fill=white,inner sep=0.5pt]
+        at ({\c/5+2*\s},{2*\c/5-\s}) {$\c$};
     }
     \draw[very thick,red!70!black] (-6,3) -- (6,-3);
   \end{scope}
   \node[red!70!black] at (3.1,-1.9) {$\Ker\varphi$};
   \draw[->,gray] (-2.5,0) -- (3.6,0) node[right] {$x_1$};
   \draw[->,gray] (0,-1.6) -- (0,2.3) node[above] {$x_2$};
-  \draw[->,very thick,violet] (0,0) -- (3,1) node[above right] {$v$};
+  \draw[->,very thick,violet] (0,0) -- (3,1) node[below right] {$v$};
   \fill (0,0) circle (1.2pt);
 \end{tikzpicture}
 \caption{The linear form $\varphi(x_1,x_2)=x_1+2x_2$ on $\R^2$, drawn by
@@ -396,15 +419,26 @@ they vanish.
 
 \begin{definition}[Transpose, or dual map]
 \label{duality:def:transpose}
-For $T\in\Lin(V,W)$, the \emph{transpose} (or \emph{dual map})
-$T\tp\in\Lin(\dual W,\dual V)$ is $T\tp\psi=\psi\circ T$; that is,
+For $T\in\Lin(V,W)$, the \emph{transpose} (or \emph{dual map}) is the map
+$T\tp\colon\dual W\to\dual V$, $T\tp\psi=\psi\circ T$; that is,
 $\pair{T\tp\psi}v=\pair\psi{Tv}$.
 \end{definition}
 
-$T\tp\psi$ is linear as a composite of linear maps, and
-$T\tp(\psi_1+\psi_2)=T\tp\psi_1+T\tp\psi_2$, $T\tp(c\psi)=cT\tp\psi$, by
-evaluating at $v$. Note that $T\tp$ goes in the opposite direction: forms
-on $W$ are pulled back to forms on $V$.
+\begin{lemma}[The transpose is linear]
+\label{duality:lem:transpose-linear}
+$T\tp\psi\in\dual V$ for every $\psi\in\dual W$, and $T\tp$ is linear:
+$T\tp\in\Lin(\dual W,\dual V)$.
+\end{lemma}
+
+\begin{proof}
+$T\tp\psi=\psi\circ T$ is linear as a composite of linear maps. Evaluating
+at $v$: $(\psi_1+\psi_2)(Tv)=\psi_1(Tv)+\psi_2(Tv)$ and
+$(c\psi)(Tv)=c\psi(Tv)$, so $T\tp(\psi_1+\psi_2)=T\tp\psi_1+T\tp\psi_2$
+and $T\tp(c\psi)=cT\tp\psi$.
+\end{proof}
+
+Note that $T\tp$ goes in the opposite direction: forms on $W$ are pulled
+back to forms on $V$.
 
 \begin{proposition}[Algebra of the transpose]
 \label{duality:prop:transpose-algebra}
@@ -437,9 +471,10 @@ $(T\tp\psi_j)(v_k)=\psi_j(Tv_k)=\sum_iA_{ik}\psi_j(w_i)=A_{jk}$.
 \begin{theorem}[Kernel and image of the transpose]
 \label{duality:thm:transpose-kernel}
 Let $T\in\Lin(V,W)$. Then $\Ker T\tp=\ann{(\Img T)}$. If $V$ and $W$ are
-finite-dimensional, also $\Img T\tp=\ann{(\Ker T)}$ and
-$\rank T\tp=\rank T$. Consequently $T$ is surjective iff $T\tp$ is
-injective, and $T$ is injective iff $T\tp$ is surjective.
+finite-dimensional, then moreover:
+(a) $\Img T\tp=\ann{(\Ker T)}$; (b) $\rank T\tp=\rank T$; (c) $T$ is
+surjective iff $T\tp$ is injective; (d) $T$ is injective iff $T\tp$ is
+surjective.
 \end{theorem}
 
 \begin{proof}
@@ -489,7 +524,7 @@ $\dual V$ since $(\varphi+\psi)(v)=\varphi(v)+\psi(v)$.
 \emph{Injective.} Let $v\ne0$. Extend $v$ to a basis (in infinite
 dimension, use \cref{dimension:thm:hamel}), and let $\varphi$ be the form
 that is $1$ on $v$ and $0$ on the other basis vectors
-(\cref{linear-maps:thm:basis-values}, whose proof works for any basis).
+(\cref{linear-maps:prop:basis-values-any}).
 Then $\iota(v)(\varphi)=1$, so $\iota(v)\ne0$.
 
 \emph{Isomorphism.} If $\dim V=n$, then $\dim\bidual V=\dim\dual V=n$,
@@ -518,7 +553,8 @@ Let $A\in\Fmn mn$ have rank $r$. It defines $T_A\colon\F^n\to\F^m$, and,
 identifying forms on $\F^m$ and $\F^n$ with columns through
 $\pair yx=y\tp x$ (\cref{duality:ex:forms}(i)), its transpose is
 $T_{A\tp}\colon\F^m\to\F^n$ (\cref{duality:thm:transpose-matrix}). The
-four subspaces are
+four subspaces are, writing $\Ker A=\Ker T_A$ and $\Img A=\Img T_A$ for a
+matrix,
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -534,7 +570,9 @@ By \cref{duality:thm:transpose-kernel}, read with this identification, the
 row space is the annihilator of the null space: $y\in\Img A\tp$ iff
 $y\tp x=0$ for every $x$ with $Ax=0$. Likewise the left null space is the
 annihilator of the column space: $Ax=b$ has a solution iff $y\tp b=0$ for
-every $y$ with $A\tp y=0$. Over $\R$, $y\tp x$ is the dot product, the
+every $y$ with $A\tp y=0$ (the ``if'' direction is
+\cref{duality:cor:cut-out} applied to $U=\Img A$). Over $\R$, $y\tp x$ is the
+dot product, the
 annihilators become orthogonal complements (\cref{ch:inner}), and one gets
 Strang's picture (\cref{duality:fig:four}).
 
@@ -557,11 +595,19 @@ Strang's picture (\cref{duality:fig:four}).
   \node at (3.05,2.6) {$\F^m$};
   \draw[->,thick] (-1.1,1.4) -- (1.1,1.4) node[midway,above] {$A$};
   \draw[->,thick] (1.1,0.9) -- (-1.1,0.9) node[midway,below] {$A\tp$};
-  \draw[->,thick] (-1.1,-1.2) -- (0,-0.1) node[pos=1,right] {$0$};
+  \draw[->,thick] (-1.1,-1.2) -- (0,-0.15);
+  \draw[->,thick] (1.1,-1.2) -- (0,-0.15);
+  \node[below] at (0,-0.15) {$0$};
+  \node[font=\scriptsize] at (-0.75,-0.45) {$A$};
+  \node[font=\scriptsize] at (0.75,-0.45) {$A\tp$};
 \end{tikzpicture}
 \caption{The four fundamental subspaces of $A\in\Fmn mn$ of rank $r$. $A$
-sends the null space to $0$ and the row space onto the column space; $A\tp$
-sends the left null space to $0$. Each subspace of the left box is the
+sends the null space to $0$ and maps $\F^n$ onto the column space; $A\tp$
+sends the left null space to $0$ and maps $\F^m$ onto the row space. Over
+$\R$ the row space is a complement of the null space (\cref{ch:inner}), and
+$A$ maps it isomorphically onto the column space (top arrow); over other
+fields the row space may meet the null space, as for $A=(1\ \ i)$ over
+$\C$, where $A(1,i)\tp=0$. Each subspace of the left box is the
 annihilator of the other (under $y\tp x$), and likewise on the right. The
 dimensions on each side add up to $n$ and to $m$.}
 \label{duality:fig:four}

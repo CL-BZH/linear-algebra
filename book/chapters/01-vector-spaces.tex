@@ -162,12 +162,15 @@ $a,b\in\F$:
 \begin{enumerate}[label=(V\arabic*)]
   \item $u+(v+w)=(u+v)+w$ and $u+v=v+u$;
   \item there is an element $0\in V$ with $v+0=v$ for every $v\in V$;
-  \item for every $v\in V$ there is $w\in V$ with $v+w=0$;
+  \item for every $v\in V$ there is $w\in V$ with $v+w=0$, for the element
+        $0$ of (V2);
   \item $a(bv)=(ab)v$ and $1v=v$;
   \item $a(u+v)=au+av$ and $(a+b)v=av+bv$.
 \end{enumerate}
 The elements of $V$ are called \emph{vectors}, and $0$ the \emph{zero
-vector}. A \emph{real} vector space is a vector space over $\R$, a
+vector} (it is unique by \cref{vector-spaces:prop:rules}(i), whose proof
+uses only (V1) and (V2)). A \emph{real} vector space is a vector space over
+$\R$, a
 \emph{complex} one over $\C$.
 \end{definition}
 
@@ -199,8 +202,9 @@ Let $V$ be a vector space over $\F$, $v\in V$ and $a\in\F$.
 for $0$, then commutativity (V1), then (V2) for $0'$. If $v+w=0$ and
 $v+w'=0$, then
 \[
-  w=w+0=w+(v+w')=(w+v)+w'=0+w'=w'.
+  w=w+0=w+(v+w')=(w+v)+w'=0+w'=w',
 \]
+using (V1) for $w+v=v+w=0$ and for $0+w'=w'+0=w'$.
 
 (ii) By distributivity (V5), $0v=(0+0)v=0v+0v$. Adding $-(0v)$ to both
 sides and using associativity gives $0=0v$. In the same way
@@ -475,11 +479,11 @@ on one line is the plane through $0$ that contains them
   \draw[->,gray] (0,0,0) -- (0,0,3.2) node[below left] {$x_3$};
   \draw[->,very thick,red!70!black] (0,0,0) -- (1,2,0)
     node[right] {$u$};
-  \draw[->,very thick,green!50!black] (0,0,0) -- (0,0,1.5)
+  \draw[->,very thick,green!50!black] (0,0,0) -- (0,0,1)
     node[left] {$w$};
-  \draw[dashed] (1,2,0) -- (1,2,1.5) -- (0,0,1.5);
-  \draw[->,very thick,violet] (0,0,0) -- (1,2,1.5)
-    node[left] {$u+w$};
+  \draw[dashed] (1,2,0) -- (1,2,1) -- (0,0,1);
+  \draw[->,very thick,violet] (0,0,0) -- (1,2,1)
+    node[above left] {$u+w$};
   \fill (0,0,0) circle (1.3pt);
 \end{tikzpicture}
 \caption{The span of $u=(1,2,0)$ and $w=(0,0,1)$ in $\R^3$ is the plane
@@ -629,11 +633,16 @@ $U$ is not unique: any line through $0$ other than $U$ is one.}
   \item $\F^n=\spn(e_1)\oplus\dots\oplus\spn(e_n)$: the decomposition of
         $x$ is $x_1e_1+\dots+x_ne_n$, and it is unique because the $k$-th
         entry of $a_1e_1+\dots+a_ne_n$ is $a_k$.
-  \item In $\R^2$, two distinct lines $U$, $W$ through $0$ meet only at
-        $0$, so their sum is direct, and $U\oplus W=\R^2$
-        (\cref{vector-spaces:fig:direct-sum}; that the sum is all of
-        $\R^2$ is shown by solving for the decomposition, or by
-        dimension, \cref{ch:dimension}).
+  \item In $\R^2$, let $U=\spn(a)$ and $W=\spn(b)$ be two distinct lines
+        through $0$. They meet only at $0$: if $v=sa=tb\ne0$, then
+        $s,t\ne0$ and $b=(s/t)a\in U$, so $W\subseteq U$, and
+        symmetrically $U\subseteq W$, so the lines would be equal. Hence
+        the sum is direct. It is all of $\R^2$: if $a_1b_2-a_2b_1$ were
+        $0$, then $b=(b_1/a_1)a$ when $a_1\ne0$, and $b=(b_2/a_2)a$ when
+        $a_1=0$ (then $a_2\ne0$ and $b_1=0$), so $W=U$; hence
+        $a_1b_2-a_2b_1\ne0$ and $U+W=\R^2$ by
+        \cref{vector-spaces:exr:r2}(b). So $U\oplus W=\R^2$
+        (\cref{vector-spaces:fig:direct-sum}).
   \item The three lines $U_1,U_2,U_3$ of the paragraph before
         \cref{vector-spaces:def:direct-sum} meet pairwise only at $0$,
         yet their sum is not direct, since $(1,1)$ has two
@@ -647,13 +656,15 @@ $U$ is not unique: any line through $0$ other than $U$ is one.}
 \Cref{vector-spaces:prop:direct-criterion}(ii) is about two subspaces
 only. For $m\ge3$ the right condition is not ``$U_j\cap U_k=\{0\}$ for
 $j\ne k$'' but, for instance, ``$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for
-$k=2,\dots,m$'' (\cref{vector-spaces:exr:three}).
+$k=2,\dots,m$'' (\cref{vector-spaces:exr:three}, for any $m$).
 \end{pitfall}
 
 \begin{example}[Even and odd functions]
 \label{vector-spaces:ex:even-odd}
-Let $V=\R^\R$, $U_e$ the subspace of even functions ($f(-t)=f(t)$ for all
-$t$) and $U_o$ the subspace of odd functions ($f(-t)=-f(t)$). Then
+Let $V=\R^\R$, $U_e$ the set of even functions ($f(-t)=f(t)$ for all
+$t$) and $U_o$ the set of odd functions ($f(-t)=-f(t)$). Both are
+subspaces: they contain $0$, and $(f+g)(-t)=f(-t)+g(-t)=\pm(f+g)(t)$,
+$(cf)(-t)=\pm(cf)(t)$ (with $+$ for $U_e$, $-$ for $U_o$). Then
 $V=U_e\oplus U_o$.
 
 \emph{Step 1: the sum is $V$.} For $f\in V$ put
@@ -670,7 +681,9 @@ $U_e\cap U_o=\{0\}$, and the sum is direct by
 
 The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
 uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
-statement is false (\cref{vector-spaces:exr:symmetric}).
+statement is false: $-t=t$ and $-1=1$, so every function $\F_2\to\F_2$ is
+both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
+phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
 \end{example}
 
 \begin{mlthread}
@@ -719,7 +732,7 @@ direct sums, including infinite families). \textbf{Loehr.} Chapter~1
 \begin{exercise}[The field with two elements]
 \label{vector-spaces:exr:f2}
 (a) Check that $\F_2$ (\cref{vector-spaces:ex:fields}) satisfies the
-axioms (F3), (F4) and (F5). (b) Show that in every vector space $V$ over
+axioms (F1)--(F5). (b) Show that in every vector space $V$ over
 $\F_2$, $v+v=0$ for all $v\in V$. (c) List the elements of $\F_2^3$. How
 many are there?
 \hint{for (b), $v+v=1v+1v$.}
@@ -728,12 +741,13 @@ many are there?
 \begin{exercise}[The fields $\F_p$]
 \label{vector-spaces:exr:fp}
 Let $p$ be a prime and $\F_p=\{0,1,\dots,p-1\}$, with $a+b$ and $ab$ the
-remainders of the integer sum and product in the division by $p$. Granting
-(F1), (F2), (F3) and (F5) (they are inherited from $\Z$), prove (F4): every
+remainders of the integer sum and product in the division by $p$.
+(a) Prove (F1), (F2), (F3) and (F5). (b) Prove (F4): every
 $a$ has an additive inverse, and every $a\ne0$ has a multiplicative
 inverse. Why does the construction fail for $p=4$?
-\hint{for $a\ne0$, the map $x\mapsto ax$ on $\F_p$ is injective, because
-$p$ is prime.}
+\hint{for (a), if $a\equiv a'$ and $b\equiv b'$ modulo $p$, then
+$a+b\equiv a'+b'$ and $ab\equiv a'b'$. For (b), with $a\ne0$, the map
+$x\mapsto ax$ on $\F_p$ is injective, because $p$ is prime.}
 \end{exercise}
 
 \begin{exercise}[Is $1v=v$ needed?]
@@ -755,6 +769,7 @@ Which of the following subsets of $\R^3$ are subspaces? Justify.
 \label{vector-spaces:exr:sequences}
 Which of the following subsets of $\R^\infty$ are subspaces? Justify.
 (a) the convergent sequences; (b) the sequences converging to $1$;
+(b$'$) the sequences converging to $0$;
 (c) the sequences with only finitely many non-zero terms; (d) the bounded
 sequences; (e) the sequences $(x_n)$ with $x_{n+2}=x_{n+1}+x_n$ for every
 $n$.
@@ -796,10 +811,11 @@ $\Fmn nn$ is their direct sum when $2\ne0$ in $\F$. (c) Show that over
 $\F_2$ the two subspaces are equal, so (b) fails.
 \end{exercise}
 
-\begin{exercise}[Direct sums of three subspaces]
+\begin{exercise}[Direct sums of several subspaces]
 \label{vector-spaces:exr:three}
-Let $U_1,U_2,U_3$ be subspaces of $V$. (a) Prove that the sum
-$U_1+U_2+U_3$ is direct if and only if $U_1\cap U_2=\{0\}$ and
-$(U_1+U_2)\cap U_3=\{0\}$. (b) Give three subspaces of $\R^2$ that pairwise
-meet only at $0$ but whose sum is not direct.
+Let $U_1,\dots,U_m$ be subspaces of $V$, $m\ge2$. (a) Prove that the sum
+$U_1+\dots+U_m$ is direct if and only if
+$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$. (b) Give three
+subspaces of $\R^2$ that pairwise meet only at $0$ but whose sum is not
+direct.
 \end{exercise}

@@ -3,7 +3,12 @@
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:f2}
-(a) (F3): $0+0=0$ and $1+0=1$; $0\cdot1=0$ and $1\cdot1=1$. (F4): $0+0=0$
+(a) (F1) and (F2): both tables are symmetric, so $+$ and $\cdot$ are
+commutative. They are the operations on the remainders modulo $2$ of
+integers, so associativity follows as in
+Exercise~\ref*{book-vector-spaces:exr:fp}(a): for instance $(a+b)+c$ and
+$a+(b+c)$ are both the remainder of the integer $a+b+c$. (F3): $0+0=0$
+and $1+0=1$; $0\cdot1=0$ and $1\cdot1=1$. (F4): $0+0=0$
 and $1+1=0$, so $-0=0$ and $-1=1$; the only non-zero element is $1$, and
 $1\cdot1=1$, so $1^{-1}=1$. (F5): if $a=0$, both sides of $a(b+c)=ab+ac$
 are $0$; if $a=1$, both sides are $b+c$.
@@ -17,14 +22,26 @@ $(0,1,1)$, $(1,1,1)$. There are $2\cdot2\cdot2=8$ of them.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:fp}
-\emph{Additive inverses.} $-0=0$, and for $0<a<p$ the remainder of
+(a) Write $r(n)$ for the remainder of the integer $n$ modulo $p$, so
+$a+b=r(a+b)$ and $ab=r(ab)$ in $\F_p$. If $n\equiv n'$ and $m\equiv m'$
+modulo $p$, then $n+m\equiv n'+m'$ and $nm\equiv n'm'$, because
+$(n+m)-(n'+m')=(n-n')+(m-m')$ and $nm-n'm'=n(m-m')+(n-n')m'$ are
+multiples of $p$. Hence each side of an identity in $\F_p$ is the
+remainder of the corresponding integer expression: for instance
+$(a+b)+c=r(r(a+b)+c)=r(a+b+c)$ and $a+(b+c)=r(a+b+c)$. So each of the
+identities (F1), (F2), (F5) of $\Z$ gives the same identity in $\F_p$. For
+(F3), $a+0=a$ and $a\cdot1=a$ for $0\le a<p$, and $1\ne0$.
+
+(b) \emph{Additive inverses.} $-0=0$, and for $0<a<p$ the remainder of
 $a+(p-a)=p$ is $0$, so $-a=p-a$.
 
 \emph{Multiplicative inverses.} Let $0<a<p$ and consider the map
 $m_a\colon\F_p\to\F_p$, $x\mapsto ax$ (product modulo $p$). It is
 injective: if $ax$ and $ay$ have the same remainder, then $p$ divides
 $a(x-y)$. As $p$ is prime and does not divide $a$ (because $0<a<p$), $p$
-divides $x-y$; since $\abs{x-y}<p$, this forces $x=y$. An injective map from
+divides $x-y$ (Euclid's lemma: a prime dividing a product divides one of
+the factors; quoted from arithmetic); since $\abs{x-y}<p$, this forces $x=y$. An
+injective map from
 a finite set to itself is surjective, so there is $x$ with $ax=1$, and
 $x=a^{-1}$.
 
@@ -70,6 +87,10 @@ $y_n\to y$ then $x_n+y_n\to x+y$ and $ax_n\to ax$ (limit laws,
 \emph{Real Analysis}, Chapter~3).
 
 (b) Not a subspace: the zero sequence does not converge to $1$.
+
+(b$'$) A subspace: the zero sequence converges to $0$, and if $x_n\to0$ and
+$y_n\to0$ then $x_n+y_n\to0+0=0$ and $ax_n\to a\cdot0=0$ (the same limit
+laws).
 
 (c) A subspace: the zero sequence has no non-zero term. If $x_n=0$ for
 $n>N$ and $y_n=0$ for $n>M$, then $x_n+y_n=0$ and $ax_n=0$ for
@@ -165,19 +186,24 @@ identity matrix, so it is not $\{0\}$ and the sum is not direct.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:three}
-(a) Suppose the sum is direct. If $v\in U_1\cap U_2$, then
-$0=v+(-v)+0$ with $v\in U_1$, $-v\in U_2$, $0\in U_3$, so $v=0$ by
-Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i). If
-$v\in(U_1+U_2)\cap U_3$, write $v=u_1+u_2$; then $0=u_1+u_2+(-v)$ with
-$-v\in U_3$, so $-v=0$ and $v=0$.
+(a) Suppose the sum is direct, and let $2\le k\le m$. If
+$v\in(U_1+\dots+U_{k-1})\cap U_k$, write $v=u_1+\dots+u_{k-1}$ with
+$u_j\in U_j$; then $0=u_1+\dots+u_{k-1}+(-v)+0+\dots+0$ with $-v\in U_k$,
+so all terms are $0$ by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i); in
+particular $v=0$.
 
-Conversely, suppose the two intersections are $\{0\}$, and let
-$0=u_1+u_2+u_3$ with $u_k\in U_k$. Then $u_3=-(u_1+u_2)$ lies in
-$(U_1+U_2)\cap U_3$, so $u_3=0$. Then $u_1=-u_2$ lies in $U_1\cap U_2$, so
-$u_1=u_2=0$. The sum is direct by
+Conversely, by induction on $m$, suppose the intersections are $\{0\}$,
+and let $0=u_1+\dots+u_m$ with $u_k\in U_k$. Then
+$u_m=-(u_1+\dots+u_{m-1})$ lies in $(U_1+\dots+U_{m-1})\cap U_m$, so
+$u_m=0$. Then $0=u_1+\dots+u_{m-1}$, and the hypothesis for $k\le m-1$
+says that $U_1+\dots+U_{m-1}$ is direct (by induction; for $m-1=1$ there
+is nothing to prove), so $u_1=\dots=u_{m-1}=0$. The sum is direct by
 Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i).
 
-(b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$: two
-distinct lines through $0$ meet only at $0$, but
+(b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$. They
+meet pairwise only at $0$: $(t,0)=(0,s)$ forces $t=s=0$; $(t,0)=(s,s)$
+forces $s=0=t$; $(0,t)=(s,s)$ likewise. But
 $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$ has two decompositions. In
-terms of (a): $U_1+U_2=\R^2$, and $(U_1+U_2)\cap U_3=U_3\ne\{0\}$.
+terms of (a): $U_1+U_2=\R^2$, since $(x_1,x_2)=(x_1,0)+(0,x_2)$, and
+$(U_1+U_2)\cap U_3=U_3\ne\{0\}$.

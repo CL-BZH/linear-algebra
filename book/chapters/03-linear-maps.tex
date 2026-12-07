@@ -78,7 +78,12 @@ let $x\in\F^n$. Then
   \item The rotation $R_\theta$ of $\R^2$ by the angle $\theta$ is linear:
         it is $T_A$ for
         $A=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
-        \cos\theta\end{psmallmatrix}$. The shear
+        \cos\theta\end{psmallmatrix}$. Indeed, in polar form
+        $x=(\rho\cos\alpha,\rho\sin\alpha)$ and
+        $R_\theta x=(\rho\cos(\alpha+\theta),\rho\sin(\alpha+\theta))$,
+        and the addition formulas give
+        $R_\theta x=(x_1\cos\theta-x_2\sin\theta,\,
+        x_1\sin\theta+x_2\cos\theta)=Ax$. The shear
         $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ is $T_A$ for
         $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
         (\cref{linear-maps:fig:grid}).
@@ -130,8 +135,7 @@ parallelograms, and is determined by the images of $e_1$ (red) and $e_2$
 (green), which are the columns of its matrix
 (\cref{linear-maps:ex:linear}(iii)). Middle: the rotation by $\pi/6$,
 whose columns are $(\cos\frac\pi6,\sin\frac\pi6)\approx(0.87,0.5)$ and
-$(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$;
-the TikZ transformation in the source uses exactly these columns.}
+$(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$.}
 \label{linear-maps:fig:grid}
 \end{figure}
 
@@ -164,6 +168,23 @@ and $cu$, so
 $T(u+v)=\sum(a_k+b_k)w_k=Tu+Tv$ and $T(cu)=\sum ca_kw_k=c\,Tu$.
 \end{proof}
 
+\begin{proposition}[Values on a basis of any space]
+\label{linear-maps:prop:basis-values-any}
+Let $B$ be a basis of $V$ in the sense of \cref{dimension:def:hamel}, and
+$f\colon B\to W$ any map. There is exactly one linear map $T\colon V\to W$
+with $Tb=f(b)$ for every $b\in B$, namely
+$T(\sum_ba_bb)=\sum_ba_bf(b)$ (finite sums).
+\end{proposition}
+
+\begin{proof}
+The three steps of the proof of \cref{linear-maps:thm:basis-values} apply
+word for word, with the unique finite coordinates $(a_b)_{b\in B}$ of
+\cref{dimension:prop:hamel-coordinates} in place of $a_1,\dots,a_n$: a
+linear $T$ with $Tb=f(b)$ must be given by the formula; the formula is well
+defined and gives $Tb=f(b)$; and the coordinates of $u+v$ and $cu$ are
+$a_b+a'_b$ and $ca_b$, which gives linearity.
+\end{proof}
+
 \begin{proposition}[Operations on linear maps]
 \label{linear-maps:prop:operations}
 \leavevmode
@@ -174,7 +195,8 @@ $T(u+v)=\sum(a_k+b_k)w_k=Tu+Tv$ and $T(cu)=\sum ca_kw_k=c\,Tu$.
   \item If $T\in\Lin(U,V)$ and $S\in\Lin(V,W)$, the composite $ST=S\circ
         T$ is in $\Lin(U,W)$.
   \item Composition is associative, $\id$ is neutral, and composition is
-        bilinear: $(S_1+S_2)T=S_1T+S_2T$, $S(T_1+T_2)=ST_1+ST_2$ and
+        linear in each factor: $(S_1+S_2)T=S_1T+S_2T$, $S(T_1+T_2)=ST_1+ST_2$
+        and
         $(aS)T=a(ST)=S(aT)$.
 \end{enumerate}
 \end{proposition}
@@ -327,7 +349,8 @@ the kernel and one survives in the image: $2=1+1$
 A linear map squeezes its domain in the directions of the kernel and keeps
 the others: the dimension of the domain splits into what is lost
 ($\dim\Ker T$) and what is kept ($\dim\Img T$). Each fibre $T^{-1}(w)$, for
-$w\in\Img T$, is a translate $v+\Ker T$ of the kernel
+$w\in\Img T$, is a translate $v+\Ker T$ of the kernel, for any $v$ with
+$Tv=w$: $Tv'=w$ if and only if $T(v'-v)=0$, that is $v'\in v+\Ker T$
 (\cref{linear-maps:fig:rank-nullity}); these translates are the subject
 of \cref{ch:duality}.
 \end{intuition}
@@ -449,8 +472,9 @@ which is the $k$-th column of $\mat S\mat T$.
 \emph{Step 2: associativity and distributivity.} Take
 $A$, $B$, $C$ as the matrices of $T_A$, $T_B$, $T_C$ in the standard
 bases: $(AB)C$ and $A(BC)$ are both the matrix of $T_AT_BT_C$, by what we
-just proved and associativity of composition. Distributivity follows in
-the same way from \cref{linear-maps:prop:operations}(iii).
+just proved and associativity of composition. For distributivity, compute
+entries: $(A(B+C))_{ik}=\sum_jA_{ij}(B_{jk}+C_{jk})=(AB)_{ik}+(AC)_{ik}$,
+and in the same way $((A+B)C)_{ik}=(AC)_{ik}+(BC)_{ik}$.
 \end{proof}
 
 \begin{pitfall}
@@ -495,12 +519,20 @@ $\sum_jA_{kj}B_{ji}$. The transpose is the matrix of the dual map of
 
 \begin{definition}[Invertible map, isomorphism]
 \label{linear-maps:def:invertible}
-$T\in\Lin(V,W)$ is \emph{invertible} if there is $S\in\Lin(W,V)$ with
-$ST=\id_V$ and $TS=\id_W$. Such an $S$ is unique (if $S'$ is another,
-$S'=S'(TS)=(S'T)S=S$), is written $T^{-1}$, and $T$ is called an
-\emph{isomorphism}. $V$ and $W$ are \emph{isomorphic}, $V\cong W$, if
-there is an isomorphism between them.
+$T\in\Lin(V,W)$ is \emph{invertible}, or an \emph{isomorphism}, if there
+is $S\in\Lin(W,V)$ with $ST=\id_V$ and $TS=\id_W$. $V$ and $W$ are
+\emph{isomorphic}, $V\cong W$, if there is an isomorphism between them.
 \end{definition}
+
+\begin{lemma}[The inverse is unique]
+\label{linear-maps:lem:inverse-unique}
+If $T\in\Lin(V,W)$ is invertible, the map $S$ of
+\cref{linear-maps:def:invertible} is unique. It is written $T^{-1}$.
+\end{lemma}
+
+\begin{proof}
+If $S'$ is another, then $S'=S'(TS)=(S'T)S=S$.
+\end{proof}
 
 \begin{proposition}[Invertible means bijective]
 \label{linear-maps:prop:bijective}
@@ -577,11 +609,25 @@ surjective and $L$ is not injective.
 \begin{definition}[Invertible matrix]
 \label{linear-maps:def:invertible-matrix}
 $A\in\Fmn nn$ is \emph{invertible} if there is $B\in\Fmn nn$ with
-$AB=BA=I_n$; then $B=A^{-1}$. By
-\cref{linear-maps:thm:operator-invertible} applied to $T_A$, either of
-$AB=I_n$ or $BA=I_n$ suffices. The invertible $n\times n$ matrices form
-the \emph{general linear group} $\GL_n(\F)$.
+$AB=BA=I_n$. The invertible $n\times n$ matrices form the \emph{general
+linear group} $\GL_n(\F)$.
 \end{definition}
+
+\begin{proposition}[One-sided inverses of matrices]
+\label{linear-maps:prop:matrix-inverse}
+Let $A,B\in\Fmn nn$. If $AB=I_n$, then $BA=I_n$; the same holds with $A$
+and $B$ exchanged. The matrix $B$ with $AB=BA=I_n$ is unique; it is
+written $A^{-1}$.
+\end{proposition}
+
+\begin{proof}
+If $AB=I_n$, then $T_AT_B=T_{AB}=\id$ (\cref{linear-maps:thm:composite}),
+so $T_A$ is surjective, hence invertible by
+\cref{linear-maps:thm:operator-invertible}, and
+$T_B=T_A^{-1}T_AT_B=T_A^{-1}$. Then $T_BT_A=\id$, that is $BA=I_n$. If
+$BA=I_n$, exchange the roles. Uniqueness: $B$ is the matrix of $T_A^{-1}$,
+which is unique by \cref{linear-maps:lem:inverse-unique}.
+\end{proof}
 
 % =====================================================================
 \section{Change of basis}
@@ -630,9 +676,40 @@ $\mat{\id_W;\mathcal C,\mathcal C'}=Q^{-1}$.
 \begin{definition}[Similar matrices]
 \label{linear-maps:def:similar}
 $A,A'\in\Fmn nn$ are \emph{similar} if $A'=P^{-1}AP$ for some
-$P\in\GL_n(\F)$; by \cref{linear-maps:thm:change}, similar matrices are
-the matrices of one operator in two bases.
+$P\in\GL_n(\F)$.
 \end{definition}
+
+\begin{proposition}[Similarity]
+\label{linear-maps:prop:similar}
+\leavevmode
+\begin{enumerate}
+  \item Similarity is an equivalence relation on $\Fmn nn$.
+  \item Two matrices are similar if and only if they are the matrices of
+        one operator $T\in\Lin(\F^n)$ in two bases.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Reflexive}: $A=I^{-1}AI$. \emph{Symmetric}: if $A'=P^{-1}AP$,
+then $A=PA'P^{-1}=(P^{-1})^{-1}A'P^{-1}$. \emph{Transitive}: if
+$A'=P^{-1}AP$ and $A''=Q^{-1}A'Q$, then
+\[
+  A''=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ),
+\]
+since $(PQ)(Q^{-1}P^{-1})=I$, so $(PQ)^{-1}=Q^{-1}P^{-1}$
+(\cref{linear-maps:prop:matrix-inverse}).
+
+(ii) The matrices of one operator in two bases are similar by
+\cref{linear-maps:thm:change}. Conversely, let $A'=P^{-1}AP$. The columns
+$b_k=T_Pe_k$ of $P$ form a basis $\mathcal B'$ of $\F^n$: $T_P$ is
+invertible, hence surjective, so the $n$ vectors $b_k$ span
+$\Img T_P=\F^n$, and a spanning list of length $n$ is a basis
+(\cref{dimension:prop:right-length}). By construction $P=\mat{\id;\mathcal
+B',\mathcal E}$ for the
+standard basis $\mathcal E$, so by \cref{linear-maps:thm:change}
+$\mat{T_A;\mathcal B'}=P^{-1}\mat{T_A;\mathcal E}P=P^{-1}AP=A'$, while
+$\mat{T_A;\mathcal E}=A$.
+\end{proof}
 
 \begin{example}[A better basis]
 \label{linear-maps:ex:change}
@@ -673,8 +750,11 @@ value is the \emph{rank} of $A$, and $\rank A=\rank A\tp$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: a factorisation.} Let $r$ be the column rank and
-$c_1,\dots,c_r\in\F^m$ a basis of the span of the columns. Each column
+If $A=0$, both ranks are $0$. Otherwise the column rank $r$ is at least
+$1$.
+
+\emph{Step 1: a factorisation.} Let
+$c_1,\dots,c_r\in\F^m$ be a basis of the span of the columns. Each column
 $A_{\cdot k}$ is a combination $\sum_{j=1}^rC_{jk}c_j$. With $B\in\Fmn mr$
 the matrix of columns $c_1,\dots,c_r$ and $C\in\Fmn rn$ the matrix of
 coefficients, this says $A=BC$ (\cref{linear-maps:def:product}).
@@ -689,6 +769,22 @@ rank of $A$ is at most $r$.
 rank of $A$). The two inequalities give equality.
 \end{proof}
 
+\begin{proposition}[Matrices of rank one]
+\label{linear-maps:prop:rank-one}
+$A\in\Fmn mn$ has rank $1$ if and only if $A=uv\tp$ for some non-zero
+$u\in\F^m$ and $v\in\F^n$ (columns, so that $uv\tp\in\Fmn mn$).
+\end{proposition}
+
+\begin{proof}
+The entry $(i,k)$ of $uv\tp$ is $u_iv_k$, so its $k$-th column is $v_ku$.
+If $A=uv\tp$ with $u,v\ne0$, every column of $A$ is a multiple of $u$, and
+the $k$-th column is non-zero when $v_k\ne0$. So the column space is
+$\spn(u)$, of dimension $1$. Conversely, if $\rank A=1$, the column space
+is $\spn(u)$ for some $u\ne0$, so the $k$-th column is $v_ku$ for a scalar
+$v_k$. With $v=(v_1,\dots,v_n)$ this says $A=uv\tp$, and $v\ne0$ because
+$A\ne0$.
+\end{proof}
+
 To compute ranks, kernels and images, we simplify a matrix by operations
 that do not change the solutions of $Ax=0$.
 
@@ -699,11 +795,34 @@ rows; (R2) multiply a row by a non-zero scalar; (R3) add to one row a
 multiple of another row.
 \end{definition}
 
-Each operation on $A\in\Fmn mn$ is $A\mapsto EA$, where $E$ is the result
-of the same operation on $I_m$ (check on the definition of the product:
-row $i$ of $EA$ is $\sum_jE_{ij}(\text{row $j$ of }A)$). Each $E$ is
-invertible: the inverse operation (exchange back, divide by the scalar,
-subtract the multiple) is again elementary.
+\begin{definition}[Elementary matrices]
+\label{linear-maps:def:elementary}
+The \emph{elementary matrices} of size $m$ are the results of one
+elementary row operation on $I_m$: $I_m$ with rows $i\ne j$ exchanged;
+$I_m$ with the entry $(i,i)$ replaced by $c\ne0$; and $I_m+cE_{ij}$ with
+$i\ne j$ (row $i$ plus $c$ times row $j$), where $E_{ij}$ has a single
+entry $1$ in position $(i,j)$.
+\end{definition}
+
+\begin{lemma}[Row operations are products]
+\label{linear-maps:lem:elementary}
+Applying an elementary row operation to $A\in\Fmn mn$ gives $EA$, where
+$E$ is the result of the same operation on $I_m$. Every elementary matrix
+is invertible, and its inverse is elementary.
+\end{lemma}
+
+\begin{proof}
+By the definition of the product, row $i$ of $EA$ is
+$\sum_jE_{ij}(\text{row $j$ of }A)$. For the exchange matrix, row $i$ of
+$EA$ is row $j$ of $A$ and conversely, the other rows being unchanged; for
+the scaling matrix, row $i$ is multiplied by $c$; for $I_m+cE_{ij}$, row
+$i$ of $EA$ is row $i$ plus $c$ times row $j$ of $A$. Let $E'$ be the
+elementary matrix of the inverse operation (exchange back, divide row $i$
+by $c$, subtract $c$ times row $j$). By the first part, $E'E$ is the result
+of applying the inverse operation to $E$, which is $I_m$; so $E'E=I_m$, and
+$E$ is invertible with $E^{-1}=E'$ by
+\cref{linear-maps:prop:matrix-inverse}.
+\end{proof}
 
 \begin{proposition}[What row operations preserve]
 \label{linear-maps:prop:row-preserve}
@@ -763,6 +882,22 @@ has a new pivot $1$ at position $(r+1,n)$, to the right of all earlier
 pivots, with zeros elsewhere in its column: it is in reduced form.
 \end{proof}
 
+\begin{corollary}[Invertible matrices are products of elementary ones]
+\label{linear-maps:cor:elementary-product}
+Every $A\in\GL_n(\F)$ is a product of elementary matrices.
+\end{corollary}
+
+\begin{proof}
+Let $E$ be a product of elementary matrices with $R=EA$ in reduced row
+echelon form (\cref{linear-maps:thm:gauss-jordan}). As a product of
+invertible matrices, $R$ is invertible, so $\rank R=n$ and $R$ has $n$
+pivots (\cref{linear-maps:thm:read-off} below, which does not use this
+corollary). Its pivot columns are then $e_1,\dots,e_n$ in this order, so
+$R=I_n$ and $A=E^{-1}$. If $E=E_1\cdots E_k$, then
+$A=E_k^{-1}\cdots E_1^{-1}$, a product of elementary matrices
+(\cref{linear-maps:lem:elementary}).
+\end{proof}
+
 \begin{theorem}[Bases of the kernel and of the image]
 \label{linear-maps:thm:read-off}
 Let $A\in\Fmn mn$ and let $R=EA$ be in reduced row echelon form, with $r$
@@ -781,9 +916,18 @@ pivots, in columns $p_1<\dots<p_r$.
 (i) In $R$, the pivot column $p_i$ is the standard vector $e_i\in\F^m$,
 and every column has zeros below row $r$, so every column of $R$ is a
 combination of $e_1,\dots,e_r$: the pivot columns of $R$ are independent
-and span the column space of $R$. Both facts are statements about linear
-relations among columns, so by \cref{linear-maps:prop:row-preserve} they
-hold for the same columns of $A$.
+and span the column space of $R$. We transfer both facts to $A$ with
+\cref{linear-maps:prop:row-preserve} (same linear relations among the
+columns of $A$ and of $R$).
+
+\emph{Independence.} A relation $\sum_ic_iA_{\cdot p_i}=0$ is $Ax=0$ with
+$x_{p_i}=c_i$ and $x_q=0$ otherwise; then $Rx=0$, that is
+$\sum_ic_ie_i=0$, so $c=0$.
+
+\emph{Spanning.} For a non-pivot $q$,
+$R_{\cdot q}=\sum_iR_{iq}e_i=\sum_iR_{iq}R_{\cdot p_i}$ is a relation among
+the columns of $R$, hence $A_{\cdot q}=\sum_iR_{iq}A_{\cdot p_i}$. So the
+pivot columns of $A$ span its column space $\Img T_A$.
 
 (ii) $\Ker T_A=\Ker T_R$, and $Rx=0$ reads, row by row,
 $x_{p_i}+\sum_{q\text{ non-pivot}}R_{iq}x_q=0$ for $i=1,\dots,r$. So a
@@ -817,8 +961,11 @@ do: if $m<n$, the layer has a kernel of dimension at least $n-m$, a
 subspace of inputs it cannot distinguish from $0$. Low-rank adaptation
 (LoRA) fine-tunes a large model by adding to $W$ a product $BC$ with
 $B\in\R^{m\times r}$, $C\in\R^{r\times n}$ and small $r$; by the
-factorisation in the proof of \cref{linear-maps:thm:row-column}, these
-are exactly the updates of rank at most $r$.
+factorisation in the proof of \cref{linear-maps:thm:row-column} (padded
+with zero columns of $B$ and zero rows of $C$ when the rank is less than
+$r$), every update of rank at most $r$ has this form; conversely the
+columns of $BC$ lie in the span of the $r$ columns of $B$, so
+$\rank BC\le r$.
 \end{mlthread}
 
 \begin{sources}
@@ -870,7 +1017,7 @@ real vector space; (f) the same map, on $\C$ as a complex vector space.
 \label{linear-maps:exr:rref}
 Let
 $A=\begin{psmallmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{psmallmatrix}$.
-Find the reduced row echelon form of $A$, its rank, a basis of $\Ker T_A$
+Find a reduced row echelon form of $A$, its rank, a basis of $\Ker T_A$
 and a basis of $\Img T_A$.
 \end{exercise}
 
@@ -878,8 +1025,8 @@ and a basis of $\Img T_A$.
 \label{linear-maps:exr:translate}
 Let $T\colon\Poly_2(\R)\to\Poly_2(\R)$, $(Tp)(t)=p(t+1)$. Find the matrix
 of $T$ in the basis $1,t,t^2$, show that $T$ is invertible, and find the
-matrix of $T^{-1}$ in two ways: from the formula for $T^{-1}$, and by
-checking a candidate inverse matrix.
+matrix of $T^{-1}$ from the formula $(T^{-1}p)(t)=p(t-1)$, and check that
+it is the inverse of the matrix of $T$.
 \end{exercise}
 
 \begin{exercise}[Interpolation]
@@ -916,14 +1063,7 @@ operator $T\in\Lin(V)$ with $\Ker T=U$, and one with $\Img T=U$.
 
 \begin{exercise}[Similar matrices]
 \label{linear-maps:exr:similar}
-(a) Show that similarity is an equivalence relation on $\Fmn nn$, and
-that similar matrices have the same rank. (b) Show that
+(a) Show that similar matrices have the same rank. (b) Show that
 $\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is not similar to
 $I_2$, although both have rank $2$.
-\end{exercise}
-
-\begin{exercise}[Rank one]
-\label{linear-maps:exr:rank-one}
-Show that $A\in\Fmn mn$ has rank $1$ if and only if $A=uv\tp$ for some
-non-zero $u\in\F^m$ and $v\in\F^n$ (columns, so that $uv\tp\in\Fmn mn$).
 \end{exercise}

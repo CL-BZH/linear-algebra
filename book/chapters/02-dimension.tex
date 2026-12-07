@@ -67,8 +67,10 @@ j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
         contains the same vector twice, is dependent: $1\cdot0=0$, and
         $1\cdot v-1\cdot v=0$.
   \item Two vectors $u,w$ are dependent if and only if one is a multiple
-        of the other. In $\R^2$ this means that they lie on one line
-        through $0$.
+        of the other: if $au+bw=0$ with $a\ne0$, then $u=-(b/a)w$, and
+        with $b\ne0$, $w=-(a/b)u$; conversely $u=cw$ gives the relation
+        $1u-cw=0$ (and $w=cu$ the relation $cu-1w=0$). In $\R^2$ this
+        means that they lie on one line through $0$.
   \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is independent: the
         combination $a_1e_1+\dots+a_ne_n$ is the column $(a_1,\dots,a_n)$,
         which is $0$ only if every $a_k$ is $0$.
@@ -262,11 +264,14 @@ be written in exactly one way as
 \end{proposition}
 
 \begin{proof}
-``Every $v$ can be written in at least one way'' is the statement that the
-list spans $V$. Uniqueness for $v=0$ is the definition of independence;
-uniqueness for every $v$ follows from it, as in the box after
-\cref{dimension:def:independent}. Conversely, uniqueness for $v=0$ is
-independence.
+\emph{Step 1: a basis gives existence and uniqueness.} Existence is
+spanning. If $\sum_ka_kv_k=\sum_kb_kv_k$, then $\sum_k(a_k-b_k)v_k=0$, so
+$a_k=b_k$ for every $k$ by independence.
+
+\emph{Step 2: the converse.} Existence for every $v$ says that the list
+spans $V$. Uniqueness for $v=0$, which has the decomposition with all
+$a_k=0$, says that the only relation $\sum_ka_kv_k=0$ is the trivial one:
+the list is independent.
 \end{proof}
 
 \begin{definition}[Coordinates]
@@ -330,7 +335,8 @@ its coordinates in the standard basis are $(3,1)$.}
 \label{dimension:fig:coordinates}
 \end{figure}
 
-\begin{lemma}[A polynomial of degree at most $m$ has at most $m$ roots]
+\begin{lemma}[A non-zero polynomial $a_0+\dots+a_mt^m$ has at most $m$
+roots]
 \label{dimension:lem:roots}
 Let $a_0,\dots,a_m\in\F$, and suppose that $p(t)=a_0+a_1t+\dots+a_mt^m$
 vanishes at $m+1$ distinct points $r_0,\dots,r_m$ of $\F$. Then
@@ -488,7 +494,8 @@ removed.
 \begin{example}[Checking a basis by counting]
 \label{dimension:ex:counting}
 The list $1,\,t-1,\,(t-1)^2$ is a basis of $\Poly_2(\R)$: it spans
-$\Poly_2(\R)$ (\cref{vector-spaces:exr:poly-span}) and has length
+$\Poly_2(\R)$, since $t=(t-1)+1$ and $t^2=(t-1)^2+2(t-1)+1$
+(\cref{vector-spaces:exr:poly-span}), and has length
 $3=\dim\Poly_2(\R)$. No independence check is needed.
 \end{example}
 
@@ -574,7 +581,7 @@ only if $U\cap W=\{0\}$, that is $\dim(U\cap W)=0$.
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.5cm,-0.4cm)}]
-  % U: plane x3 = 0 ; W: plane x1 = 0 ; intersection: x2-axis
+  % U: plane x2 = 0 ; W: plane x1 = 0 ; intersection: x3-axis
   \filldraw[blue!70!black,fill=blue!12,opacity=0.85]
     (-1.5,0,-1.5) -- (2,0,-1.5) -- (2,0,2) -- (-1.5,0,2) -- cycle;
   \filldraw[green!50!black,fill=green!12,opacity=0.75]
@@ -588,7 +595,10 @@ only if $U\cap W=\{0\}$, that is $\dim(U\cap W)=0$.
 \caption{Two planes $U$ and $W$ through $0$ in $\R^3$, meeting in a line:
 $\dim(U+W)=2+2-1=3$, so $U+W=\R^3$ although neither plane is $\R^3$
 (\cref{dimension:thm:sum}). Two distinct planes through $0$ in $\R^3$
-always meet in a line, since $\dim(U\cap W)=4-\dim(U+W)\ge4-3=1$.}
+always meet in a line, since $\dim(U\cap W)=4-\dim(U+W)\ge4-3=1$, and
+$\dim(U\cap W)\le1$: otherwise $U\cap W=U$ (it would be a subspace of $U$
+of dimension $2$, \cref{dimension:prop:subspace-dim}), so $U\subseteq W$
+and $U=W$.}
 \label{dimension:fig:sum}
 \end{figure}
 
@@ -630,6 +640,28 @@ a linearly independent subset that spans $V$. (Such a basis is sometimes
 called a \emph{Hamel basis}, to distinguish it from the bases of
 \emph{Functional Analysis}, where infinite sums are allowed.)
 \end{definition}
+
+A list of distinct vectors is independent (a basis) in the sense of
+\cref{dimension:def:independent,dimension:def:basis} if and only if the
+set of its entries is in the sense of \cref{dimension:def:hamel}: a
+relation among some of the entries is a relation among all of them, with
+the other coefficients $0$.
+
+\begin{proposition}[Unique coordinates in any basis]
+\label{dimension:prop:hamel-coordinates}
+Let $B$ be a basis of $V$ in the sense of \cref{dimension:def:hamel}.
+Every $v\in V$ is a linear combination $v=\sum_{b\in B}a_bb$ in which only
+finitely many $a_b\in\F$ are non-zero, and the family $(a_b)_{b\in B}$ is
+unique.
+\end{proposition}
+
+\begin{proof}
+Existence is spanning. If $v=\sum_ba_bb=\sum_ba'_bb$, let
+$b_1,\dots,b_k$ be the finitely many (distinct) elements with $a_b\ne0$ or
+$a'_b\ne0$. Then $\sum_{j}(a_{b_j}-a'_{b_j})b_j=0$, and the list
+$b_1,\dots,b_k$ is independent, so $a_{b_j}=a'_{b_j}$ for every $j$; for
+the other $b$ both coefficients are $0$.
+\end{proof}
 
 For instance $\{1,t,t^2,\dots\}$ is a basis of $\Poly(\R)$, and the
 vectors $e_k=(0,\dots,0,1,0,\dots)$ form a basis of the space of
@@ -679,9 +711,8 @@ $B$. So $V=\spn(B)$.
 \begin{remark}[Dimension of an infinite-dimensional space]
 \label{dimension:rem:cardinal}
 Any two bases of a vector space have the same cardinality (Roman,
-Chapter~1), which is then the dimension. We shall not need this: from
-\cref{ch:duality} on, infinite-dimensional spaces appear only as examples
-and counterexamples.
+Chapter~1), which is then the dimension. We shall not need this: no
+later argument uses the dimension of an infinite-dimensional space.
 \end{remark}
 
 \begin{mlthread}

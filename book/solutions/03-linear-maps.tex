@@ -60,7 +60,7 @@ $St^2=(t-1)^2=1-2t+t^2$,
 \emph{Check.} The product of the two matrices has rows
 $(1,\,-1+1,\,1-2+1)=(1,0,0)$, $(0,\,1,\,-2+2)=(0,1,0)$ and $(0,0,1)$: it
 is $I_3$, which suffices for square matrices
-(Definition~\ref*{book-linear-maps:def:invertible-matrix}).
+(Proposition~\ref*{book-linear-maps:prop:matrix-inverse}).
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:interpolation}
@@ -120,12 +120,7 @@ $\Img T=U$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:similar}
-(a) \emph{Reflexive}: $A=I^{-1}AI$. \emph{Symmetric}: if $A'=P^{-1}AP$,
-then $A=PA'P^{-1}=(P^{-1})^{-1}A'P^{-1}$. \emph{Transitive}: if
-$A'=P^{-1}AP$ and $A''=Q^{-1}A'Q$, then $A''=(PQ)^{-1}A(PQ)$, using
-$(PQ)^{-1}=Q^{-1}P^{-1}$ (check: $PQQ^{-1}P^{-1}=I$).
-
-\emph{Rank.} $T_P$ is surjective, so $\Img(T_AT_P)=\Img T_A$, and $AP$
+(a) $T_P$ is surjective, so $\Img(T_AT_P)=\Img T_A$, and $AP$
 has the rank of $A$. $T_{P^{-1}}$ is injective, so
 $\rank P^{-1}(AP)=\rank AP$ by
 Exercise~\ref*{book-linear-maps:exr:rank-product}. Hence
@@ -136,15 +131,3 @@ similar to $I_2$ is $I_2$ itself. The matrix
 $\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is not $I_2$, so it is
 not similar to it.
 
-% ---------------------------------------------------------------------
-\solution{linear-maps:exr:rank-one}
-The entry $(i,k)$ of $uv\tp$ is $u_iv_k$, so its $k$-th column is
-$v_ku$.
-
-If $A=uv\tp$ with $u,v\ne0$, every column of $A$ is a multiple of $u$, and
-the $k$-th column is non-zero when $v_k\ne0$. So the column space is
-$\spn(u)$, of dimension $1$.
-
-Conversely, if $\rank A=1$, the column space is $\spn(u)$ for some
-$u\ne0$, so the $k$-th column is $v_ku$ for a scalar $v_k$. With
-$v=(v_1,\dots,v_n)$ this says $A=uv\tp$, and $v\ne0$ because $A\ne0$.

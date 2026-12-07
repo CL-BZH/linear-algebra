@@ -37,7 +37,7 @@ Throughout, $\F=\R$ unless stated otherwise, and $n_1,\dots,n_k\ge1$.
 \label{computation:sec:arrays}
 % =====================================================================
 
-By \cref{tensor:thm:basis}, $\R^{n_1}\otimes\dots\otimes\R^{n_k}$ has the
+By \cref{tensor:thm:several}, $\R^{n_1}\otimes\dots\otimes\R^{n_k}$ has the
 basis $e_{i_1}\otimes\dots\otimes e_{i_k}$, so a tensor $T$ is the same as
 its array of coordinates
 \[
@@ -71,8 +71,10 @@ fibres $T_{i:k}$ the rows, the mode-$3$ fibres $T_{ij:}$ the ``tubes''.
   }
   \fill[red!40,opacity=0.9] (1,0,0) -- (2,0,0) -- (2,-3,0) -- (1,-3,0)
     -- cycle;
+  \foreach \i in {0,1,2} {\draw[blue!50!black] (1,-\i,0) rectangle
+    ++(1,-1,0);}
   \draw[->,thick] (-0.6,0,0) -- (-0.6,-3.2,0) node[left] {$i$};
-  \draw[->,thick] (0,0.6,0) -- (4.2,0.6,0) node[above] {$j$};
+  \draw[->,thick] (0,1.3,0) -- (4.2,1.3,0) node[above] {$j$};
   \draw[->,thick] (4.4,0,0) -- (4.4,0,1.8) node[right] {$k$};
   \node[red!70!black] at (1.5,-3.8,0) {fibre $T_{:,2,1}$};
   % unfolding
@@ -87,6 +89,8 @@ fibres $T_{i:k}$ the rows, the mode-$3$ fibres $T_{ij:}$ the ``tubes''.
       }
     }
     \fill[red!40,opacity=0.9] (1,0,0) rectangle (2,-3,0);
+    \foreach \i in {0,1,2} {\draw[blue!50!black] (1,-\i,0) rectangle
+      ++(1,-1,0);}
     \draw[very thick] (4,0.2,0) -- (4,-3.2,0);
     \node at (2,0.7,0) {$k=1$};
     \node at (6,0.7,0) {$k=2$};
@@ -130,24 +134,34 @@ with a form slot (a contraction).
 
 \begin{proposition}[What einsum computes]
 \label{computation:prop:einsum}
-Every \texttt{einsum} expression is a composition of three operations of
-\cref{ch:tensor,ch:tensor-algebra}: the tensor product of the inputs, a
-permutation of the factors, and contractions (summing an index that is
-repeated) or diagonal extractions (keeping a repeated index once, as in
-\texttt{ii->i}). In particular its result is multilinear in the inputs.
+Every \texttt{einsum} expression with inputs $A^{(1)},\dots,A^{(m)}$ is a
+composition of: the tensor product of the inputs; for each letter that
+occurs more than once, the linear map that keeps only the entries where
+all occurrences of the letter carry the same value (a \emph{diagonal
+extraction}, defined in the standard basis); summation over the letters
+absent from the output; and a permutation of the remaining modes. In
+particular the result is multilinear in the inputs, taken as separate
+arguments. For a letter that occurs exactly twice and is summed, the
+diagonal extraction followed by the summation is the contraction of
+\cref{tensor-algebra:def:contraction}, under the identification
+$\R^n\cong\dual{(\R^n)}$ given by the standard basis.
 \end{proposition}
 
 \begin{proof}
-An expression with inputs $A^{(1)},\dots,A^{(m)}$ assigns a letter to
-each index. Form the tensor product $A^{(1)}\otimes\dots\otimes A^{(m)}$,
-whose entries are the products of entries of the inputs, indexed by all
-the letters. Letters that are repeated and absent from the output are
-summed: that is a contraction of two (or more) modes of equal size, in
-which one sums over the diagonal. Letters that are repeated and present in
-the output keep only the diagonal. The remaining letters are listed in
-the order of the output, which permutes the factors. Each step is linear
-in the tensor product, and the tensor product is multilinear in the
-inputs.
+By definition, the entry of the result at given values of the output
+letters is the sum, over all values of the letters absent from the
+output, of the product of the entries of the inputs, each indexed by its
+letters. Form the tensor product $A^{(1)}\otimes\dots\otimes A^{(m)}$,
+whose entries are the products of entries of the inputs, with one index
+per occurrence of a letter (\cref{tensor:thm:several}). Keeping the
+entries where all occurrences of each letter agree leaves one index per
+letter. Summing over the absent letters (whether they occurred once, as
+in \texttt{ij->i}, or several times, as in \texttt{ii->}) and listing the
+remaining letters in the order of the output gives the formula. Each step
+after the first is linear, and the tensor product is multilinear in the
+inputs. For a letter occurring twice and summed, the two steps give
+$\sum_lt_{\dots l\dots l\dots}$, which is the formula of the contraction
+in coordinates.
 \end{proof}
 
 \begin{example}[The order of contractions]
@@ -158,9 +172,10 @@ multiplications for $AB$ and $n^2$ for the product with $x$, or as
 $A(Bx)$, costing $2n^2$. For $n=1000$ this is $10^9$ against $2\cdot10^6$
 operations. The result is the same, by associativity
 (\cref{linear-maps:thm:composite}). Choosing a good order of pairwise
-contractions is a shortest-path problem that libraries solve
-(\texttt{optimize=True} in NumPy's \texttt{einsum}); it is the main
-cost consideration in tensor networks.
+contractions is a combinatorial optimisation problem, NP-hard in general;
+libraries use exhaustive search for a few operands and greedy heuristics
+otherwise (\texttt{optimize='optimal'} or \texttt{'greedy'} in NumPy's
+\texttt{einsum}). It is the main cost consideration in tensor networks.
 \end{example}
 
 In NumPy:
@@ -180,20 +195,52 @@ T = np.einsum('i,j,k->ijk', x[:3], x[:4], x)  # pure tensor, shape (3,4,5)
 \label{computation:def:unfolding}
 Let $T\in\R^{n_1\times\dots\times n_k}$. Its \emph{mode-$j$ unfolding}
 $T_{(j)}\in\R^{n_j\times(N/n_j)}$, with $N=n_1\cdots n_k$, is the matrix
-whose columns are the mode-$j$ fibres of $T$ (in a fixed order). For
-$M\in\R^{m\times n_j}$, the \emph{mode-$j$ product} $T\times_jM$ is the
-tensor obtained by applying $M$ to every mode-$j$ fibre:
-$(T\times_jM)_{(j)}=MT_{(j)}$.
+whose columns are the mode-$j$ fibres of $T$, ordered so that the
+earliest remaining index varies fastest (for an order-three tensor,
+$T_{(1)}$ places the slices $k=1,2,\dots$ side by side, each with $j$
+increasing). For $M\in\R^{m\times n_j}$, the \emph{mode-$j$ product}
+$T\times_jM$ is the tensor obtained by applying $M$ to every mode-$j$
+fibre: $(T\times_jM)_{(j)}=MT_{(j)}$.
 \end{definition}
 
+The \emph{Frobenius norm} of $T$ is $\norm T_F=\bigl(\sum T_{i_1\dots
+i_k}^2\bigr)^{1/2}$; as $T_{(j)}$ has the same entries, rearranged,
+$\norm T_F=\norm{T_{(j)}}_F$ for every $j$.
+
+\begin{proposition}[Mode products]
+\label{computation:prop:mode}
+Let $T\in\R^{n_1\times\dots\times n_k}$.
+\begin{enumerate}
+  \item $(T\times_jM)_{i_1\dots i'\dots i_k}=\sum_{i_j}M_{i'i_j}
+        T_{i_1\dots i_j\dots i_k}$ (with $i'$ in position $j$).
+  \item For $i\ne j$, $(T\times_iM)\times_jM'=(T\times_jM')\times_iM$.
+  \item $(T\times_jM)\times_jM'=T\times_j(M'M)$.
+  \item For $i\ne j$, $(T\times_iM)_{(j)}=T_{(j)}K$, where $K$ is the
+        Kronecker product, over $l\ne j$ in decreasing order, of the
+        matrices $M\tp$ for $l=i$ and $I_{n_l}$ for $l\ne i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Column $(i_l)_{l\ne j}$ of $T_{(j)}$ is the fibre with these indices,
+and $M$ is applied to it. (ii) By (i), both sides have the entry
+$\sum_{i_i,i_j}M_{i'i_i}M'_{j'i_j}T_{\dots i_i\dots i_j\dots}$: the two
+finite sums are exchanged. (iii) In mode $j$, $M'(MT_{(j)})=(M'M)T_{(j)}$.
+(iv) Index the columns of $T_{(j)}$ by $c=(c_l)_{l\ne j}$. By (i), column
+$c'$ of $(T\times_iM)_{(j)}$ is $\sum_cT_{(j)}[\cdot,c]\,M_{c'_ic_i}
+\prod_{l\ne i,j}\delta_{c_lc'_l}$. The coefficient
+$M_{c'_ic_i}\prod_{l\ne i,j}\delta_{c_lc'_l}=(M\tp)_{c_ic'_i}
+\prod_{l\ne i,j}(I)_{c_lc'_l}$ is the entry $(c,c')$ of $K$: with the
+earliest index varying fastest, the column order of the unfolding is the
+lexicographic order of $(c_l)$ read from the last $l$ to the first, which
+is the order of the Kronecker product in decreasing $l$
+(\cref{tensor:thm:several}(iv)).
+\end{proof}
+
 Under the identification of $T$ with an element of
-$\R^{n_1}\otimes\dots\otimes\R^{n_k}$, the mode-$j$ product is
-$\id\otimes\dots\otimes M\otimes\dots\otimes\id$ (with $M$ in position
-$j$), and $T_{(j)}$ is $T$ viewed in $\R^{n_j}\otimes\bigl(\bigotimes_{i\ne
-j}\R^{n_i}\bigr)$, through the matrix model and the associativity of
-\cref{tensor:prop:associative}. Consequently mode products in different
-modes commute, and $(T\times_jM)\times_jM'=T\times_j(M'M)$
-(\cref{tensor:prop:maps}).
+$\R^{n_1}\otimes\dots\otimes\R^{n_k}$, (i) says that the mode-$j$ product
+is $\id\otimes\dots\otimes M\otimes\dots\otimes\id$, with $M$ in position
+$j$ (\cref{tensor:thm:several}(iv)).
 
 \begin{definition}[Multilinear rank]
 \label{computation:def:multilinear-rank}
@@ -258,7 +305,7 @@ and the \emph{rank} of $T$ is the smallest such $r$
   \node at (23.6,-1.2,0) {$+\ \cdots\ +$};
   \cpterm{27.9}{r}
 \end{tikzpicture}
-\caption{A CP decomposition of $T\in\F^{3\times4\times2}$ with $r$ terms
+\caption{A CP decomposition of $T\in\R^{3\times4\times2}$ with $r$ terms
 (\cref{computation:def:cp}), drawn with mode~$1$ vertical, mode~$2$
 horizontal and mode~$3$ in depth. Each term $a_l\otimes b_l\otimes c_l$
 (here $a_l=a^{(1)}_l$, $b_l=a^{(2)}_l$, $c_l=a^{(3)}_l$) is the tensor with
@@ -285,8 +332,11 @@ T_{i_1\dots:\dots i_k}\otimes\bigl(\bigotimes_{l>j}e_{i_l}\bigr)$, a sum
 over the mode-$j$ fibres of pure tensors.
 \end{proof}
 
-For matrices, rank is well behaved: it is the same over $\R$ and $\C$, it
-can be computed by row reduction, and Eckart--Young gives a best
+For matrices, rank is well behaved: it is the same over $\R$ and $\C$
+(row reduction of a real matrix uses only real operations, and a reduced
+row echelon form over $\R$ is one over $\C$, with the same number of
+pivots, \cref{linear-maps:thm:read-off}), it can be computed by row
+reduction, and Eckart--Young gives a best
 low-rank approximation. For tensors of order at least $3$, all three
 properties fail.
 
@@ -343,10 +393,10 @@ matrices $U_j\in\R^{n_j\times r_j}$.
 
 \begin{theorem}[Higher-order SVD]
 \label{computation:thm:hosvd}
-For each $j$ let $U_j\in\R^{n_j\times n_j}$ be orthogonal, with as
-columns the left singular vectors of $T_{(j)}$, in the order of
-decreasing singular values $\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, and
-let $G=T\times_1U_1\tp\cdots\times_kU_k\tp$. Then:
+For each $j$ let $T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD, with
+$U_j\in\R^{n_j\times n_j}$ and $V_j$ square orthogonal and singular values
+$\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, where $\sigma^{(j)}_i=0$ for
+$i>\min(n_j,N/n_j)$; let $G=T\times_1U_1\tp\cdots\times_kU_k\tp$. Then:
 \begin{enumerate}
   \item $T=G\times_1U_1\cdots\times_kU_k$, and $\norm G_F=\norm T_F$;
   \item the slices of $G$ in each mode are orthogonal: for each $j$, the
@@ -365,12 +415,15 @@ is the norm of the array, and applying an orthogonal matrix to every
 fibre of a mode preserves it (it preserves the norm of each column of the
 unfolding).
 
-\emph{(ii)} Fix $j$. Unfolding in mode $j$, the products in the other
-modes act on the columns' index set: $G_{(j)}=U_j\tp T_{(j)}Z$, where $Z$
-is the Kronecker product of the $U_i$, $i\ne j$ (in the appropriate
-order), which is orthogonal by \cref{tensor:prop:kronecker}. With an SVD
-$T_{(j)}=U_j\Sigma_jV_j\tp$, $G_{(j)}=\Sigma_j(V_j\tp Z)$, and
-$V_j\tp Z$ has orthonormal rows. So row $i$ of $G_{(j)}$ is
+\emph{(ii)} Fix $j$. By \cref{computation:prop:mode}(ii) the mode products
+can be taken with mode $j$ first; by (iv) of that proposition, applied to
+each $l\ne j$, and the product rule for Kronecker products of several
+factors (\cref{tensor:thm:several}(iv)), $G_{(j)}=U_j\tp T_{(j)}Z$, where
+$Z$ is the Kronecker product of the $U_l$, $l\ne j$, in decreasing order
+of $l$ (as $(U_l\tp)\tp=U_l$). By the transpose and product rules factor by
+factor, $Z\tp Z$ is the Kronecker product of the $U_l\tp U_l=I$, so $Z$ is
+orthogonal. Then $G_{(j)}=\Sigma_j(V_j\tp Z)$, and $V_j\tp Z$ is
+orthogonal, so it has orthonormal rows. So row $i$ of $G_{(j)}$ is
 $\sigma^{(j)}_i$ times a unit vector, and distinct rows are orthogonal.
 
 \emph{(iii)} If $\rank T_{(j)}=r_j$, then $\sigma^{(j)}_i=0$ for $i>r_j$,
@@ -380,13 +433,19 @@ first $r_j$ columns $U_j'$ of each $U_j$, $T=G'\times_1U_1'\cdots
 \times_kU_k'$, since the discarded entries of $G$ are $0$.
 \end{proof}
 
-Truncating the HOSVD (keeping fewer columns than the multilinear rank)
-gives an approximation whose squared error is at most
-$\sum_j\sum_{i>r_j}(\sigma^{(j)}_i)^2$ (De Lathauwer, De Moor and
+Truncating the HOSVD, keeping $s_j\le r_j$ columns of each $U_j$, gives
+an approximation $\hat T$ whose squared error is at most
+$\sum_j\sum_{i>s_j}(\sigma^{(j)}_i)^2$ (De Lathauwer, De Moor and
 Vandewalle, \emph{A multilinear singular value decomposition}, SIAM J.\
-Matrix Anal.\ Appl.\ 2000); unlike the matrix case, it is not in general
-the best approximation of that multilinear rank, but it is within a
-factor $\sqrt k$ of the best.
+Matrix Anal.\ Appl.\ 2000). Unlike the matrix case, it is not in general
+the best approximation of multilinear rank $(s_1,\dots,s_k)$, but from
+this bound its error $\norm{T-\hat T}_F$ is at most $\sqrt k$ times the
+smallest possible: each $\sum_{i>s_j}(\sigma^{(j)}_i)^2$ is the squared
+error of the best rank-$s_j$ approximation of $T_{(j)}$ (Eckart--Young),
+hence at most the squared error of any approximation of multilinear rank
+$(s_1,\dots,s_k)$ (whose mode-$j$ unfolding has rank at most $s_j$);
+summing over the $k$ modes bounds the squared error by $k$ times the
+smallest one.
 
 \begin{mlthread}
 Deep-learning code is full of \texttt{einsum}: attention computes
@@ -453,12 +512,6 @@ Show that its rank is $2$.
 \label{computation:exr:border}
 Verify the expansion of \cref{computation:ex:border}, and show that $W$
 has multilinear rank $(2,2,2)$, so that $\rank W\ge2$.
-\end{exercise}
-
-\begin{exercise}[Mode products]
-\label{computation:exr:mode}
-Show from the definition that $(T\times_1A)\times_2B=(T\times_2B)
-\times_1A$ for an order-three tensor, by writing both entries as sums.
 \end{exercise}
 
 \begin{exercise}[Cost of contraction orders]

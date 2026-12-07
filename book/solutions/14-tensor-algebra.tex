@@ -12,27 +12,21 @@ $4=\binom43$.
 \solution{tensor-algebra:exr:two-three}
 (a) Let $P=P_{(2,1)}$, so $P^2=\id$. Every $t$ is
 $\frac12(t+Pt)+\frac12(t-Pt)$, with the first term in $\Sym^2V$ and the
-second in $\Lambda$. If $t$ is in both, $t=Pt=-t$, so $2t=0$ and $t=0$.
+second in $A$. If $t$ is in both, $t=Pt=-t$, so $2t=0$ and $t=0$.
 
-(b) Take $\F=\R$ and let $\mathcal A=\frac16\sum_\sigma\sgn(\sigma)P_\sigma$
-on $\Tens^3V$. A tensor $t$ with $P_\sigma t=\sgn(\sigma)t$ for all
-$\sigma$ satisfies $\mathcal At=t$. For a transposition $\tau$,
-$\mathcal AP_\tau=\frac16\sum_\sigma\sgn(\sigma)P_{\sigma\tau}=-\mathcal A$
-(reindex by $\sigma\tau$). With $n=2$, every basis tensor
-$x=e_{i_1}\otimes e_{i_2}\otimes e_{i_3}$ has two equal indices, in
-positions $a<b$ say, so $P_{\tau_{ab}}x=x$ and $\mathcal Ax=\mathcal A
-P_{\tau_{ab}}x=-\mathcal Ax$, hence $\mathcal Ax=0$. So $\mathcal A=0$, and
-the only such $t$ is $0$. The symmetric tensors have dimension $4<8=
-\dim\Tens^3V$, so the two subspaces do not span.
-
-% ---------------------------------------------------------------------
-\solution{tensor-algebra:exr:relations}
-$\mathcal S(t-P_\sigma t)=\mathcal St-\mathcal SP_\sigma t=0$, because
-$\mathcal SP_\sigma=\mathcal S$ (reindex the sum by $\rho\sigma$). So
-$R\subseteq\Ker\mathcal S$. Conversely, if $\mathcal St=0$, then
-\[
-  t=t-\mathcal St=\frac1{k!}\sum_\sigma(t-P_\sigma t)\in R.
-\]
+(b) Let $t=\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$ satisfy
+$P_\sigma t=\sgn(\sigma)t$ for all $\sigma$. With $n=2$, every index
+triple $(i,j,k)$ has two equal entries, in positions $a<b$ say. The
+coefficient of $e_i\otimes e_j\otimes e_k$ in $P_{\tau_{ab}}t$ is
+$t_{ijk}$ (exchanging two equal indices), and in $-t$ it is $-t_{ijk}$;
+so $2t_{ijk}=0$. If $2\ne0$, these tensors are $\{0\}$; if $2=0$, then
+$\sgn\sigma=1$ for all $\sigma$, and they are the symmetric tensors. In
+both cases the span of the two subspaces is $\Sym^3V$. This space has the
+basis of the four orbit sums $e_1^{\otimes3}$, $e_2^{\otimes3}$, the sum
+of the three rearrangements of $e_1\otimes e_1\otimes e_2$, and that of
+$e_1\otimes e_2\otimes e_2$ (a tensor is symmetric iff its coefficients
+are constant on rearrangements of the indices), so its dimension is
+$4<8=\dim\Tens^3V$: the two subspaces do not span.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:law}
@@ -41,17 +35,6 @@ P)_{ij}$, so $\beta'=P\tp\beta P$, the congruence of
 Proposition~\ref*{book-forms:prop:matrix}. For $p=q=1$:
 $T'^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=(QTP)^i{}_j$, so $T'=P^{-1}TP$,
 the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
-
-% ---------------------------------------------------------------------
-\solution{tensor-algebra:exr:several}
-By induction on $n$. For $n=1$, a polynomial that vanishes on the
-infinite set $\F$ has more roots than its degree, so all its coefficients
-are $0$ (Lemma~\ref*{book-dimension:lem:roots}). For $n\ge2$, write
-$p=\sum_kq_k(x_1,\dots,x_{n-1})\,x_n^k$, collecting the monomials by the
-power of $x_n$. For each fixed $a\in\F^{n-1}$, the one-variable polynomial
-$x_n\mapsto p(a,x_n)=\sum_kq_k(a)x_n^k$ vanishes on $\F$, so $q_k(a)=0$
-for all $k$. Thus each $q_k$ vanishes on $\F^{n-1}$, and by the induction
-hypothesis its coefficients are $0$; these are the coefficients of $p$.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:kernel}

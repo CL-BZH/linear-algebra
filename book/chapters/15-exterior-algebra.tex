@@ -32,7 +32,12 @@ last section.}
 \end{chapterintro}
 
 Throughout, $V$ is a vector space over $\F$ of dimension $n$, with basis
-$e_1,\dots,e_n$, and $0\le k\le n$.
+$e_1,\dots,e_n$, and $k\ge0$.
+
+A $k$-linear map $\alpha\colon V^k\to U$ is \emph{alternating} if it
+vanishes whenever two of its arguments are equal. The four properties of
+\cref{determinants:lem:alternating} hold for such maps, with the same
+proof, which uses only multilinearity and this vanishing.
 
 % =====================================================================
 \section{Exterior powers}
@@ -46,18 +51,43 @@ alternating $k$-linear map $V^k\to\Ext^kV$, $(v_1,\dots,v_k)\mapsto
 v_1\wedge\dots\wedge v_k$, such that every alternating $k$-linear map
 $\alpha\colon V^k\to U$ is $\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge
 \dots\wedge v_k)$ for exactly one linear map $\tilde\alpha\colon\Ext^kV
-\to U$. By convention $\Ext^0V=\F$ and $\Ext^1V=V$.
+\to U$. For $k=0$ we take $\Ext^0V=\F$.
 \end{definition}
 
-As for the tensor product (\cref{tensor:thm:unique}), the exterior power is
-unique up to a unique isomorphism. It exists: take the quotient of
-$\Tens^kV$ by the subspace $I_k$ spanned by the pure tensors
-$v_1\otimes\dots\otimes v_k$ with $v_i=v_j$ for some $i\ne j$, and let
+For $k=1$ every linear map is alternating (there is no pair of
+arguments), and $V$ with the identity has the universal property, so
+$\Ext^1V=V$.
+
+\begin{theorem}[Existence and uniqueness of exterior powers]
+\label{exterior:thm:exists}
+For $k\ge1$, an exterior $k$-th power of $V$ exists, is spanned by the
+$v_1\wedge\dots\wedge v_k$, and is unique up to a unique isomorphism
+compatible with the maps $\wedge$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the construction.} Let $I_k\subseteq\Tens^kV$ be the
+subspace spanned by the pure tensors $v_1\otimes\dots\otimes v_k$ with
+$v_i=v_j$ for some $i\ne j$, put $\Ext^kV=\Tens^kV/I_k$, and let
 $v_1\wedge\dots\wedge v_k$ be the class of $v_1\otimes\dots\otimes v_k$.
-This map is $k$-linear and alternating; an alternating $k$-linear map
-$\alpha$ induces a linear map on $\Tens^kV$ that vanishes on $I_k$, hence
-one on the quotient (\cref{duality:thm:universal}), and it is unique
-because the $v_1\wedge\dots\wedge v_k$ span.
+This map is $k$-linear, as the composite of $\otimes$ with the linear
+quotient map, and alternating, because a pure tensor with two equal
+factors lies in $I_k$.
+
+\emph{Step 2: the universal property.} Let $\alpha$ be alternating and
+$k$-linear, and $\tilde\alpha$ the linear map on $\Tens^kV$ with
+$\tilde\alpha(v_1\otimes\dots\otimes v_k)=\alpha(v_1,\dots,v_k)$. It
+vanishes on the generators of $I_k$, hence on $I_k$, and so induces a
+linear map on the quotient (\cref{duality:thm:universal}) with the
+required values.
+
+\emph{Step 3: uniqueness of the induced map.} The classes of the pure
+tensors span the quotient, since pure tensors span $\Tens^kV$.
+
+\emph{Step 4: uniqueness of $\Ext^kV$.} The argument of
+\cref{tensor:thm:unique} uses only the universal property, and applies
+word for word.
+\end{proof}
 
 Elements of $\Ext^kV$ are \emph{$k$-vectors}; those of the form
 $v_1\wedge\dots\wedge v_k$ are \emph{decomposable}. By
@@ -136,9 +166,13 @@ $(\alpha,\beta)\mapsto\alpha\wedge\beta$, with
 \]
 It is associative, and $\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$ for
 $\alpha\in\Ext^kV$, $\beta\in\Ext^lV$.
+For $k=0$ or $l=0$ the product is multiplication by the scalar.
 \end{proposition}
 
 \begin{proof}
+If $k=0$ or $l=0$, the product is defined as multiplication by the scalar,
+which is bilinear. Let $k,l\ge1$.
+
 \emph{Existence.} Fix $w_1,\dots,w_l$. The map $(v_1,\dots,v_k)\mapsto
 v_1\wedge\dots\wedge w_l$ is $k$-linear and alternating, so it induces a
 linear map $L_w\colon\Ext^kV\to\Ext^{k+l}V$. For fixed $\alpha$,
@@ -157,8 +191,12 @@ the sign.
 
 In particular $v\wedge v=0$ and $v\wedge w=-w\wedge v$ for vectors, while
 a $2$-vector commutes with everything. The \emph{exterior algebra}
-$\Ext(V)=\bigoplus_{k=0}^n\Ext^kV$, with the wedge product, is an algebra
-of dimension $\sum_k\binom nk=2^n$.
+$\Ext(V)=\bigoplus_{k=0}^n\Ext^kV$ (the lists $(\alpha_0,\dots,\alpha_n)$,
+$\alpha_k\in\Ext^kV$; $\Ext^kV=\{0\}$ for $k>n$ by
+\cref{exterior:thm:basis}), with the wedge product extended bilinearly, is
+an algebra of dimension $\sum_k\binom nk=2^n$: the product is bilinear by
+construction, associative by the proposition, and $1\in\Ext^0V=\F$ is a
+unit.
 
 \begin{example}[Wedges in $\R^2$ and $\R^3$]
 \label{exterior:ex:wedge}
@@ -199,11 +237,12 @@ the three coordinate planes (\cref{exterior:fig:bivector}).
     node[left] {$\tfrac12\,u\times v$};
 \end{scope}
 % ---- three projections
-\foreach \i/\P/\Q/\R/\S/\lab/\la/\lb [count=\k] in
-   {1/\ua/\ub/\va/\vb/{e_1\wedge e_2}/x_1/x_2,
-    2/\ua/\uc/\va/\vc/{e_1\wedge e_3}/x_1/x_3,
-    3/\ub/\uc/\vb/\vc/{e_2\wedge e_3}/x_2/x_3}{
-  \begin{scope}[shift={(2.6+2.55*\k,-0.6)},scale=0.72]
+% ---- three projections, in a row under the 3D panel
+\foreach \P/\Q/\R/\S/\lab/\la/\lb [count=\k] in
+   {\ua/\ub/\va/\vb/{e_1\wedge e_2}/x_1/x_2,
+    \ua/\uc/\va/\vc/{e_1\wedge e_3}/x_1/x_3,
+    \ub/\uc/\vb/\vc/{e_2\wedge e_3}/x_2/x_3}{
+  \begin{scope}[shift={(-7.0+3.6*\k,-5.0)},scale=0.95]
     \pgfmathsetmacro\A{\P*\S-\Q*\R}
     \pgfmathsetmacro\au{atan2(\Q,\P)}
     \pgfmathsetmacro\av{atan2(\S,\R)}
@@ -219,9 +258,9 @@ the three coordinate planes (\cref{exterior:fig:bivector}).
   \end{scope}}
 \end{tikzpicture}
 \caption{The bivector $u\wedge v$ for $u=(2,0,1)$ (red) and $v=(0,1,1)$
-(green). Left: the oriented parallelogram they span (blue), and the
+(green). Top: the oriented parallelogram they span (blue), and the
 normal vector $u\times v=\star(u\wedge v)=(-1,-2,2)$ of
-\cref{exterior:def:cross}, drawn at half length. Right: its projections
+\cref{exterior:def:cross}, drawn at half length. Bottom: its projections
 on the coordinate planes $x_1x_2$, $x_1x_3$, $x_2x_3$, spanned by the
 projections of $u$ and $v$. The signed area of each is the $2\times2$
 minor of $(u\ v)$, positive
@@ -254,11 +293,14 @@ is a basis vector, not $0$.
 (iii) $v,v_1,\dots,v_k$ is dependent iff $v\in\spn(v_1,\dots,v_k)$ (the
 $v_i$ being independent); apply (i).
 
-(ii) If the spans are equal, $w_j=\sum_iC_{ij}v_i$, and expanding as in
-\cref{exterior:thm:basis} (the subspace has basis $v_1,\dots,v_k$, and its
-$k$-th exterior power maps into $\Ext^kV$) gives
-$w_1\wedge\dots\wedge w_k=\det C\,v_1\wedge\dots\wedge v_k$ with
-$\det C\ne0$. Conversely, if $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots
+(ii) If the spans are equal, $w_j=\sum_iC_{ij}v_i$, where $C\in\Fmn kk$
+is the change-of-basis matrix of the common span, invertible. Extend
+$v_1,\dots,v_k$ to a basis of $V$. In it the coordinate matrix of
+$w_1,\dots,w_k$ is $M=\begin{psmallmatrix}C\\0\end{psmallmatrix}$, so by
+the formula after \cref{exterior:thm:basis},
+$w_1\wedge\dots\wedge w_k=\sum_I\det M_I\,v_I=\det C\,v_1\wedge\dots\wedge
+v_k$: every $I\ne\{1,\dots,k\}$ contains a zero row. And $\det C\ne0$.
+Conversely, if $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots
 \wedge v_k$ with $c\ne0$, then for each $j$,
 $w_j\wedge(v_1\wedge\dots\wedge v_k)=c^{-1}w_j\wedge w_1\wedge\dots\wedge
 w_k=0$, since $w_j$ appears twice. By (iii), $w_j\in\spn(v_1,\dots,v_k)$.
@@ -282,7 +324,8 @@ coordinates}.
 For $T\in\Lin(V,W)$ there is a unique linear map
 $\Ext^kT\colon\Ext^kV\to\Ext^kW$ with
 $\Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k$, and
-$\Ext^k(ST)=\Ext^kS\,\Ext^kT$, $\Ext^k\id=\id$. In the bases $(e_I)$ and
+$\Ext^k(ST)=\Ext^kS\,\Ext^kT$, $\Ext^k\id=\id$. Let $f_1,\dots,f_m$ be a
+basis of $W$, and $f_J$ defined as $e_I$. In the bases $(e_I)$ and
 $(f_J)$, the entry $(J,I)$ of the matrix of $\Ext^kT$ is the minor
 $\det A_{J,I}$ of the matrix $A$ of $T$ (rows $J$, columns $I$).
 \end{proposition}
@@ -332,7 +375,8 @@ $\mat{\Ext^k(T_AT_B)}=\mat{\Ext^kT_A}\mat{\Ext^kT_B}$
 For $m=p=2$, $n=3$ and $B=A\tp$, Cauchy--Binet says that $\det(AA\tp)$ is
 the sum of the squares of the three $2\times2$ minors of $A$: for two
 vectors of $\R^3$ this is Lagrange's identity
-$\norm u^2\norm v^2-(u\dotp v)^2=\norm{u\times v}^2$.
+$\norm u^2\norm v^2-(u\dotp v)^2=\norm{u\times v}^2$, for the cross product
+of \cref{exterior:def:cross} below.
 
 \begin{remark}[Forms]
 \label{exterior:rem:forms}
@@ -378,14 +422,22 @@ definite (it is the standard inner product in the coordinates $c_I$), an
 inner product, unique because decomposable vectors span.
 \end{proof}
 
-By the Gram--Schmidt process, $v_1\wedge\dots\wedge v_k=\norm{f_1}\cdots
-\norm{f_k}\,u_1\wedge\dots\wedge u_k$, where $u_i=f_i/\norm{f_i}$ are the
-orthonormalised vectors (adding to $v_i$ a combination of earlier vectors
-does not change the wedge). So $\norm{v_1\wedge\dots\wedge v_k}=
-\norm{f_1}\cdots\norm{f_k}$, ``base times heights'': the $k$-dimensional
-volume of the parallelepiped spanned by the $v_i$, for any $k\le n$.
+Let $v_1,\dots,v_k$ be independent, and $f_i$, $u_i=f_i/\norm{f_i}$ as in
+the Gram--Schmidt process (\cref{inner:thm:gram-schmidt}). Since
+$f_i-v_i\in\spn(v_1,\dots,v_{i-1})$ and adding to a factor a combination
+of the others does not change the wedge,
+$v_1\wedge\dots\wedge v_k=f_1\wedge\dots\wedge f_k=\norm{f_1}\cdots
+\norm{f_k}\,u_1\wedge\dots\wedge u_k$, and $\norm{u_1\wedge\dots\wedge
+u_k}^2=\det I_k=1$ by \cref{exterior:prop:inner}. So
+$\norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\cdots\norm{f_k}$, ``base times
+heights'': the $k$-dimensional volume of the parallelepiped spanned by the
+$v_i$, for any $k\le n$. For a dependent list both sides are $0$.
 
-\begin{definition}[Orientation, volume form]
+The line $\Ext^nV$ has exactly two unit vectors, $\pm w/\norm w$ for any
+$w\ne0$ in it; by \cref{exterior:prop:inner}, $e_1\wedge\dots\wedge e_n$
+has norm $1$ for every orthonormal basis, so it is one of them.
+
+\begin{definition}[Orientation, volume element]
 \label{exterior:def:volume}
 An \emph{orientation} of $V$ is a choice of one of the two unit vectors of
 the line $\Ext^nV$, the \emph{volume element} $\mathrm{vol}$; an
@@ -439,8 +491,14 @@ orthonormal basis, the usual formula. The definition explains its
 properties: $u\times v$ is bilinear and antisymmetric (as $\wedge$ is),
 $\norm{u\times v}=\norm{u\wedge v}$ is the area of the parallelogram
 ($\star$ is an isometry on the basis, hence everywhere), and
-$\inner{u\times v}w=\det(u,v,w)$ (\cref{exterior:exr:triple}), so
-$u\times v$ is orthogonal to $u$ and $v$. In dimension $n\ne3$, $\star$
+\[
+  \inner{u\times v}w=w_1(u_2v_3-u_3v_2)+w_2(u_3v_1-u_1v_3)+w_3(u_1v_2-
+  u_2v_1)=\det(u,v,w),
+\]
+the cofactor expansion of $\det(u,v,w)$ along its third column
+(\cref{determinants:thm:cofactor}). Taking $w=u$ or $w=v$ gives a
+determinant with two equal columns, so $u\times v$ is orthogonal to $u$
+and $v$. In dimension $n\ne3$, $\star$
 of a bivector is an $(n-2)$-vector, not a vector: the cross product is a
 three-dimensional accident.
 
@@ -461,14 +519,15 @@ differential forms and the change-of-variables formula.
 \begin{sources}
 \textbf{Axler.} 9B (alternating multilinear forms), 9C (determinants; the
 volume interpretation). Axler does not construct $\Ext^kV$.
-\textbf{Johnston.} 3.3 (the antisymmetric subspace of $V^{\otimes k}$, its
-basis and dimension, wedge products). \textbf{Greub.} Chapter~5 (the
+\textbf{Johnston.} 3.1.3 (the antisymmetric subspace of $V^{\otimes k}$,
+its basis and dimension). \textbf{Greub.} Chapter~5 (the
 exterior algebra, its universal property, determinants, duality),
 Chapter~6 (mixed exterior algebra), Chapter~7 (applications to linear
 transformations: induced maps, characteristic coefficients).
-\textbf{Garling}, \emph{Clifford Algebras} (Chapter~5), and
-\textbf{Macdonald}, \emph{Linear and Geometric Algebra}, for the
-geometric reading of $k$-vectors.
+\textbf{Garling}, \emph{Clifford Algebras: An Introduction} (Cambridge
+University Press, 2011), Section~3.4 (alternating mappings and the
+exterior algebra), and \textbf{Macdonald}, \emph{Linear and Geometric
+Algebra} (2010), for the geometric reading of $k$-vectors.
 \end{sources}
 
 \begin{chaptersummary}
@@ -514,12 +573,6 @@ cross product.
 \label{exterior:exr:cauchy-binet}
 Check Cauchy--Binet for $A=\begin{psmallmatrix}1&2&0\\0&1&1
 \end{psmallmatrix}$ and $B=A\tp$.
-\end{exercise}
-
-\begin{exercise}[Triple product]
-\label{exterior:exr:triple}
-Show that $\inner{u\times v}w=\det(u,v,w)$ (the matrix with columns
-$u,v,w$) in $\R^3$. Deduce that $u\times v\perp u,v$.
 \end{exercise}
 
 \begin{exercise}[The dual of an exterior power]

@@ -10,15 +10,17 @@
 
 % ---------------------------------------------------------------------
 \solution{computation:exr:unfold}
-The non-zero entries are $T_{111}=T_{221}=1$. Order the columns of each
-unfolding by the remaining two indices, lexicographically.
+The non-zero entries are $T_{111}=T_{221}=1$. The columns of each
+unfolding are ordered with the earliest remaining index varying fastest
+(Definition~\ref*{book-computation:def:unfolding}).
 \[
-  T_{(1)}=\begin{pmatrix}1&0&0&0\\0&0&1&0\end{pmatrix},\quad
-  T_{(2)}=\begin{pmatrix}1&0&0&0\\0&0&1&0\end{pmatrix},\quad
+  T_{(1)}=\begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix},\quad
+  T_{(2)}=\begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix},\quad
   T_{(3)}=\begin{pmatrix}1&0&0&1\\0&0&0&0\end{pmatrix}.
 \]
-(In $T_{(1)}$ the columns are $(j,k)=(1,1),(1,2),(2,1),(2,2)$, and row $i$
-holds $T_{ijk}$; similarly for the others.) The ranks are $2$, $2$, $1$:
+(In $T_{(1)}$ the columns are $(j,k)=(1,1),(2,1),(1,2),(2,2)$, and row $i$
+holds $T_{ijk}$; in $T_{(2)}$ they are $(i,k)$ and in $T_{(3)}$ they are
+$(i,j)$, in the same order.) The ranks are $2$, $2$, $1$:
 the multilinear rank is $(2,2,1)$. The rank of $T$ is at most $2$ (it is
 written as a sum of two pure tensors) and at least $\rank T_{(1)}=2$
 (Proposition~\ref*{book-computation:prop:bounds}), so it is $2$.
@@ -43,17 +45,11 @@ three unfoldings have rank $2$, and $\rank W\ge2$ by
 Proposition~\ref*{book-computation:prop:bounds}.
 
 % ---------------------------------------------------------------------
-\solution{computation:exr:mode}
-$(T\times_1A)_{i'jk}=\sum_iA_{i'i}T_{ijk}$, so
-$((T\times_1A)\times_2B)_{i'j'k}=\sum_jB_{j'j}\sum_iA_{i'i}T_{ijk}$. In the
-other order, $((T\times_2B)\times_1A)_{i'j'k}=\sum_iA_{i'i}\sum_j
-B_{j'j}T_{ijk}$. Both are the finite double sum
-$\sum_{i,j}A_{i'i}B_{j'j}T_{ijk}$.
-
-% ---------------------------------------------------------------------
 \solution{computation:exr:cost}
 Computing $AB$ takes $mnp$ multiplications and then $(AB)C$ takes $mpq$:
 in all $mp(n+q)$. Computing $BC$ takes $npq$ and then $A(BC)$ takes
-$mnq$: in all $nq(m+p)$. For $m=q=1$ (a row vector times two matrices
-times... a product ending in a column), $(AB)C$ costs $p(n+1)$ and $A(BC)$
-costs $n(p+1)$; the first is cheaper iff $p<n$.
+$mnq$: in all $nq(m+p)$. So $(AB)C$ is cheaper iff $mp(n+q)<nq(m+p)$,
+that is, dividing by $mnpq$, iff $\frac1q+\frac1n<\frac1p+\frac1m$. For
+$m=q=1$ ($A$ is a row $1\times n$, $B$ is $n\times p$, $C$ is a column
+$p\times1$), $(AB)C$ costs $p(n+1)$ and $A(BC)$ costs $n(p+1)$; the first
+is cheaper iff $p<n$.

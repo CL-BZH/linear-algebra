@@ -46,9 +46,13 @@ $\dim V=m$ and $\dim W=n$.
 \label{tensor:def:multilinear}
 A map $\beta\colon V_1\times\dots\times V_k\to U$ is \emph{multilinear}
 ($k$-linear; \emph{bilinear} for $k=2$) if it is linear in each argument
-when the others are fixed. The $k$-linear maps form a vector space
+when the others are fixed. The set of $k$-linear maps is written
 $\Multi(V_1,\dots,V_k;U)$.
 \end{definition}
+
+Sums and scalar multiples of $k$-linear maps are $k$-linear, so
+$\Multi(V_1,\dots,V_k;U)$ is a subspace of the space of all maps
+$V_1\times\dots\times V_k\to U$.
 
 \begin{example}[Bilinear maps]
 \label{tensor:ex:bilinear}
@@ -66,9 +70,10 @@ $\Multi(V_1,\dots,V_k;U)$.
 \end{enumerate}
 \end{example}
 
-A bilinear map is \emph{not} linear on $V\times W$: $\beta(2v,2w)=
-4\beta(v,w)$, while a linear map on $V\times W$ would give $2\beta(v,w)$.
-The tensor product repairs this.
+A bilinear map that is also linear on $V\times W$ is zero:
+$\beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0$, since
+a bilinear map vanishes when one argument is $0$. So bilinear maps are
+not linear maps on $V\times W$; the tensor product repairs this.
 
 % =====================================================================
 \section{The universal property}
@@ -124,7 +129,8 @@ $\id\circ\tau=\tau$. By the uniqueness in the universal property of $X$
 $\phi\psi=\id_{X'}$.
 \end{proof}
 
-So we may speak of \emph{the} tensor product, written $V\otimes W$, with
+So, once existence is proved (\cref{tensor:thm:exists}), we may speak of
+\emph{the} tensor product, written $V\otimes W$, with
 $\tau(v,w)=v\otimes w$. Bilinearity of $\tau$ means
 \begin{gather*}
   (v+v')\otimes w=v\otimes w+v'\otimes w,\qquad
@@ -161,8 +167,9 @@ each identity of bilinearity says that the corresponding element of $R$
 is $0$ in $X$.
 
 \emph{Step 3: the universal property.} Let $\beta\colon V\times W\to U$ be
-bilinear. By \cref{linear-maps:thm:basis-values} (for an arbitrary
-basis), there is a linear map $B\colon F\to U$ with
+bilinear. Define $B\colon F\to U$ by
+$B(f)=\sum_{(v,w)}f(v,w)\,\beta(v,w)$, a finite sum because $f$ vanishes
+outside a finite set; $B$ is linear in $f$, and
 $B(\delta_{(v,w)})=\beta(v,w)$. It vanishes on the generators of $R$,
 because $\beta$ is bilinear; so it vanishes on $R$, and by
 \cref{duality:thm:universal} it induces a linear $\tilde\beta\colon X\to
@@ -235,11 +242,10 @@ isomorphism.
   \node at (-0.7,0.6) {$x\backslash y$};
   \node at (2,-3.8) {$x\otimes y=xy\tp$, rank $1$};
   \begin{scope}[xshift=8cm]
-    % x y^T + e_1 e_4^T*(-1)... second term: (1,0,0)(0,1,0,0)
-    \def\M{{{1,1,2,1},{2,0,4,2},{3,0,6,3}}}
+    % x y^T + e_1 e_2^T: add 1 at position (1,2)
     \foreach \i in {0,1,2} {
       \foreach \j in {0,1,2,3} {
-        \pgfmathsetmacro{\v}{\M[\i][\j]}
+        \pgfmathsetmacro{\v}{\xs[\i]*\ys[\j]+and(\i==0,\j==1)}
         \pgfmathsetmacro{\shade}{60*\v/6}
         \fill[blue!\shade!white] (\j,-\i) rectangle ++(1,-1);
         \node at (\j+0.5,-\i-0.5) {$\pgfmathprintnumber{\v}$};
@@ -264,6 +270,9 @@ The \emph{rank} of $t\in V\otimes W$ is the smallest $r$ such that $t$ is
 a sum of $r$ pure tensors.
 \end{definition}
 
+Such an $r$ exists because the pure tensors span $V\otimes W$
+(\cref{tensor:thm:exists}); the zero tensor has rank $0$ (the empty sum).
+
 \begin{proposition}[Rank of a tensor of order two]
 \label{tensor:prop:rank}
 The rank of $t=\sum c_{ij}v_i\otimes w_j$ is the rank of the matrix
@@ -271,10 +280,15 @@ $C=(c_{ij})$. In particular $t$ is pure iff $\rank C\le1$.
 \end{proposition}
 
 \begin{proof}
-Transport the question to $\Fmn mn$ through the coordinate isomorphisms
-$V\cong\F^m$, $W\cong\F^n$ and \cref{tensor:cor:matrix-model}: pure tensors
-become the matrices $xy\tp$, which are the matrices of rank at most $1$
-(\cref{linear-maps:prop:rank-one}). A matrix of rank $r$ is a sum of $r$
+\emph{Step 1: coefficient matrices of pure tensors.} If $v=\sum_ia_iv_i$
+and $w=\sum_jb_jw_j$, then $v\otimes w=\sum_{i,j}a_ib_j\,v_i\otimes w_j$
+by bilinearity, so the coefficient matrix of a pure tensor is $ab\tp$, and
+every $ab\tp$ arises. These are the matrices of rank at most $1$: $ab\tp$
+has all its columns in $\spn(a)$, and conversely a matrix of rank at most
+$1$ is $0=0\cdot0\tp$ or $ab\tp$ (\cref{linear-maps:prop:rank-one}). The
+coefficient matrix of a sum is the sum of the coefficient matrices.
+
+\emph{Step 2: counting.} A matrix of rank $r$ is a sum of $r$
 matrices of rank one (for instance by the factorisation $C=BC'$ in the
 proof of \cref{linear-maps:thm:row-column}: $C=\sum_{k\le r}b_kc_k'$, with
 $b_k$ the columns of $B$ and $c_k'$ the rows of $C'$), and a sum of $s$
@@ -297,8 +311,8 @@ computing it is hard.
 The linear map $\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with
 $\Phi(\varphi\otimes w)(v)=\varphi(v)\,w$ is an isomorphism. In bases,
 $\Phi$ sends $\sum_{i,j}c_{ij}\varphi_i\otimes w_j$ to the map whose matrix
-is $(c_{ij})\tp$; the operators of rank one are exactly the images of the
-non-zero pure tensors.
+is $(c_{ij})\tp$; the linear maps of rank one are exactly the images of
+the non-zero pure tensors.
 \end{theorem}
 
 \begin{proof}
@@ -306,8 +320,10 @@ $(\varphi,w)\mapsto(v\mapsto\varphi(v)w)$ is bilinear, so $\Phi$ exists.
 $\Phi(\varphi_i\otimes w_j)$ sends $v_k$ to $\delta_{ik}w_j$: its matrix
 is $E_{ji}$. So $\Phi$ maps a basis to a basis, and is an isomorphism; the
 matrix of $\Phi(\sum c_{ij}\varphi_i\otimes w_j)$ is $\sum c_{ij}E_{ji}$.
-A non-zero pure tensor $\varphi\otimes w$ gives $v\mapsto\varphi(v)w$, of
-rank $1$; conversely a rank-one map has image $\spn(w)$, so it is
+A non-zero pure tensor $\varphi\otimes w$ has $\varphi\ne0$ and $w\ne0$
+(if $\varphi=0$ or $w=0$, then $\varphi\otimes w=0$ by bilinearity), so it
+gives $v\mapsto\varphi(v)w$, of rank $1$; conversely a rank-one map has image
+$\spn(w)$, so it is
 $v\mapsto\varphi(v)w$ for the linear form $\varphi$ of its coordinate along
 $w$.
 \end{proof}
@@ -326,12 +342,26 @@ $\Bil(V\times W)$ is the space of bilinear forms on $V\times W$.
 \end{theorem}
 
 \begin{proof}
-The first map sends the basis $\varphi_k\otimes\psi_l$ to the forms
-$\theta_{kl}$ of the proof of \cref{tensor:thm:basis}, which are the dual
-basis of $(v_i\otimes w_j)$; so it is an isomorphism. The second is
-bijective by the universal property (with $U=\F$): bilinear forms on
-$V\times W$ correspond exactly to linear forms on $V\otimes W$; it is
-clearly linear.
+\emph{Step 1: the first map exists.} For fixed $(\varphi,\psi)$, the map
+$(v,w)\mapsto\varphi(v)\psi(w)$ is bilinear, so it induces a form
+$\theta_{\varphi,\psi}\in\dual{(V\otimes W)}$ with
+$\theta_{\varphi,\psi}(v\otimes w)=\varphi(v)\psi(w)$. The map
+$(\varphi,\psi)\mapsto\theta_{\varphi,\psi}$ is bilinear: for instance
+$\theta_{\varphi+\varphi',\psi}$ and $\theta_{\varphi,\psi}+
+\theta_{\varphi',\psi}$ agree on pure tensors, which span, so they are
+equal. By the universal property it induces the linear map of the
+statement.
+
+\emph{Step 2: it is an isomorphism.} It sends the basis
+$\varphi_k\otimes\psi_l$ to the forms $\theta_{kl}$ of the proof of
+\cref{tensor:thm:basis}, which are the dual basis of $(v_i\otimes w_j)$.
+
+\emph{Step 3: the second map.} It is linear:
+$(\theta+\theta')(v\otimes w)=\theta(v\otimes w)+\theta'(v\otimes w)$,
+and likewise for scalars. It is bijective by the universal property (with
+$U=\F$): every bilinear form $\beta$ on $V\times W$ is
+$\beta(v,w)=\tilde\beta(v\otimes w)$ for exactly one linear form
+$\tilde\beta$ on $V\otimes W$.
 \end{proof}
 
 % =====================================================================
@@ -343,8 +373,9 @@ clearly linear.
 \label{tensor:prop:maps}
 For $S\in\Lin(V,V')$ and $T\in\Lin(W,W')$ there is a unique linear map
 $S\otimes T\colon V\otimes W\to V'\otimes W'$ with
-$(S\otimes T)(v\otimes w)=Sv\otimes Tw$. Moreover
-$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$ and $\id\otimes\id=\id$.
+$(S\otimes T)(v\otimes w)=Sv\otimes Tw$. Moreover, for
+$S'\in\Lin(V'',V)$ and $T'\in\Lin(W'',W)$,
+$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$, and $\id\otimes\id=\id$.
 \end{proposition}
 
 \begin{proof}
@@ -368,10 +399,10 @@ $A\otimes B\in\Fmn{pq}{mn}$ is the block matrix
 If $S$ and $T$ have matrices $A$ and $B$ in given bases, then the matrix of
 $S\otimes T$ in the bases $(v_i\otimes w_j)$, ordered
 lexicographically ($v_1\otimes w_1,\dots,v_1\otimes w_n,v_2\otimes w_1,
-\dots$), is $A\otimes B$. Consequently $(A\otimes B)(C\otimes D)=
-AC\otimes BD$, $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$ when both are
-invertible, $(A\otimes B)\tp=A\tp\otimes B\tp$ and
-$\tr(A\otimes B)=\tr A\tr B$.
+\dots$), is $A\otimes B$. Consequently, whenever the products are
+defined, $(A\otimes B)(C\otimes D)=AC\otimes BD$; for square $A$, $B$,
+$(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$ when both are invertible, and
+$\tr(A\otimes B)=\tr A\tr B$; and $(A\otimes B)\tp=A\tp\otimes B\tp$.
 \end{proposition}
 
 \begin{proof}
@@ -380,7 +411,8 @@ v'_i\otimes w'_j$. So the entry in row $(i,j)$ and column $(k,l)$ is
 $A_{ik}B_{jl}$, which is the entry $(j,l)$ of the block $A_{ik}B$. The
 product rule is \cref{tensor:prop:maps} in matrices, and the inverse
 follows from it with $C=A^{-1}$, $D=B^{-1}$. The transpose has entry
-$A_{ki}B_{lj}$ in row $(i,j)$, column $(k,l)$. For the trace, the diagonal
+$A_{ki}B_{lj}=(A\tp)_{ik}(B\tp)_{jl}$ in row $(i,j)$, column $(k,l)$, the
+entry of $A\tp\otimes B\tp$. For the trace, the diagonal
 entries are $A_{ii}B_{jj}$, and $\sum_{i,j}A_{ii}B_{jj}=\tr A\tr B$.
 \end{proof}
 
@@ -450,15 +482,89 @@ linearity.
 \label{tensor:sec:several}
 % =====================================================================
 
-The tensor product $V_1\otimes\dots\otimes V_k$ is defined by the same
-universal property with $k$-linear maps in place of bilinear ones; the
-same proofs give its uniqueness, its existence (relations in each
-argument), and the basis $v^{(1)}_{i_1}\otimes\dots\otimes v^{(k)}_{i_k}$,
-so $\dim(V_1\otimes\dots\otimes V_k)=\prod_j\dim V_j$.
+\begin{definition}[Tensor product of several spaces]
+\label{tensor:def:several}
+Let $k\ge1$. A \emph{tensor product} of $V_1,\dots,V_k$ is a vector space
+$X$ with a $k$-linear map $\tau\colon V_1\times\dots\times V_k\to X$ such
+that, for every vector space $U$ and every $k$-linear
+$\beta\colon V_1\times\dots\times V_k\to U$, there is exactly one linear
+$\tilde\beta\colon X\to U$ with $\tilde\beta\circ\tau=\beta$. We write
+$X=V_1\otimes\dots\otimes V_k$ and $\tau(v_1,\dots,v_k)=v_1\otimes\dots
+\otimes v_k$ (a \emph{pure} tensor).
+\end{definition}
+
+\begin{theorem}[Several factors]
+\label{tensor:thm:several}
+\leavevmode
+\begin{enumerate}
+  \item A tensor product of $V_1,\dots,V_k$ exists, is spanned by the pure
+        tensors, and is unique up to a unique isomorphism compatible with
+        the maps $\tau$.
+  \item If $(v^{(j)}_i)_{i\le n_j}$ is a basis of $V_j$ for each $j$, the
+        $n_1\cdots n_k$ tensors $v^{(1)}_{i_1}\otimes\dots\otimes
+        v^{(k)}_{i_k}$ form a basis, so
+        $\dim(V_1\otimes\dots\otimes V_k)=\prod_jn_j$.
+  \item A $k$-linear map on $V_1\times\dots\times V_k$ is determined by
+        its values on the lists $(v^{(1)}_{i_1},\dots,v^{(k)}_{i_k})$ of
+        basis vectors, and these values can be prescribed freely.
+  \item For $S_j\in\Lin(V_j,W_j)$ there is a unique linear
+        $S_1\otimes\dots\otimes S_k$ with $v_1\otimes\dots\otimes v_k
+        \mapsto S_1v_1\otimes\dots\otimes S_kv_k$, and
+        $(S_1\otimes\dots\otimes S_k)(S'_1\otimes\dots\otimes S'_k)=
+        S_1S'_1\otimes\dots\otimes S_kS'_k$. In the bases of (ii), ordered
+        lexicographically, its matrix is the Kronecker product
+        $A_1\otimes\dots\otimes A_k$ of the matrices of the $S_j$
+        (computed from the left); so the product and transpose rules of
+        \cref{tensor:prop:kronecker} hold factor by factor.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Uniqueness}: the proof of \cref{tensor:thm:unique} uses only the
+universal property, and applies word for word. \emph{Existence}: let $F$
+be the space of finitely supported functions on $V_1\times\dots\times
+V_k$, with basis $\delta_x$, and $R$ the span of the elements
+$\delta_{(\dots,v_j+v'_j,\dots)}-\delta_{(\dots,v_j,\dots)}
+-\delta_{(\dots,v'_j,\dots)}$ and $\delta_{(\dots,av_j,\dots)}
+-a\delta_{(\dots,v_j,\dots)}$ (relations in the $j$-th argument, the
+others fixed), for each $j$. With $X=F/R$ and $\tau(x)=\delta_x+R$, $\tau$
+is $k$-linear. For a $k$-linear $\beta$, $B(f)=\sum_xf(x)\beta(x)$ (a
+finite sum) is linear, vanishes on $R$, and induces $\tilde\beta$ on $X$
+(\cref{duality:thm:universal}); it is unique because the $\tau(x)$ span.
+
+(ii) \emph{Spanning}: expand each $v_j=\sum_ia_{ji}v^{(j)}_i$ in a pure
+tensor by multilinearity. \emph{Independence}: let $\varphi^{(j)}_l$ be the
+dual bases. For a list $L=(l_1,\dots,l_k)$, the map
+$(v_1,\dots,v_k)\mapsto\prod_j\varphi^{(j)}_{l_j}(v_j)$ is $k$-linear, so
+it induces a linear form $\theta_L$ with $\theta_L(v^{(1)}_{i_1}\otimes
+\dots\otimes v^{(k)}_{i_k})=1$ if $(i_1,\dots,i_k)=L$ and $0$ otherwise.
+Applying $\theta_L$ to a vanishing combination of the basis tensors gives
+the coefficient of index $L$, which is therefore $0$.
+
+(iii) Determined: expand by multilinearity, as in (ii). Free: for given
+values $c_I$, the map $(v_1,\dots,v_k)\mapsto\sum_Ic_I\prod_j
+\varphi^{(j)}_{i_j}(v_j)$ is $k$-linear and takes the value $c_I$ on the
+list of index $I$.
+
+(iv) $(v_1,\dots,v_k)\mapsto S_1v_1\otimes\dots\otimes S_kv_k$ is
+$k$-linear; apply the universal property. Both sides of the composition
+rule are linear and agree on pure tensors, which span. The coefficient of
+$w^{(1)}_{i_1}\otimes\dots\otimes w^{(k)}_{i_k}$ in the image of
+$v^{(1)}_{l_1}\otimes\dots\otimes v^{(k)}_{l_k}$ is
+$\prod_j(A_j)_{i_jl_j}$, and by \cref{tensor:prop:kronecker} applied
+$k-1$ times this is the entry of $(\cdots(A_1\otimes A_2)\otimes\dots)
+\otimes A_k$ in lexicographic order.
+\end{proof}
+
+With $U=\F$ in the universal property, the $k$-linear forms on
+$V_1\times\dots\times V_k$ correspond to the linear forms on
+$V_1\otimes\dots\otimes V_k$; by (ii) and the forms $\theta_L$ of its
+proof, these are $\dual{V_1}\otimes\dots\otimes\dual{V_k}$, as in
+\cref{tensor:thm:dual}.
 
 \begin{proposition}[Associativity and commutativity]
 \label{tensor:prop:associative}
-There are unique isomorphisms
+For finite-dimensional $U$, $V$, $W$ there are unique isomorphisms
 \[
   (U\otimes V)\otimes W\cong U\otimes V\otimes W\cong U\otimes(V\otimes W),
   \qquad V\otimes W\cong W\otimes V,\qquad\F\otimes V\cong V,
@@ -468,13 +574,25 @@ sending $(u\otimes v)\otimes w\mapsto u\otimes v\otimes w\mapsto u\otimes
 \end{proposition}
 
 \begin{proof}
-Each map is defined on generators by a multilinear expression, so it
-exists by the universal property: for instance $(u,v,w)\mapsto(u\otimes
-v)\otimes w$ is trilinear, giving $U\otimes V\otimes W\to(U\otimes
-V)\otimes W$. In finite dimension each map sends a basis
-($u_i\otimes v_j\otimes w_k$ and its rearrangements; $1\otimes v_j$ and
-$v_j$) to a basis, so it is an isomorphism. Uniqueness: pure tensors
-span.
+\emph{Step 1: maps out of the triple product.} $(u,v,w)\mapsto(u\otimes
+v)\otimes w$ is trilinear, giving a linear map $U\otimes V\otimes
+W\to(U\otimes V)\otimes W$; likewise $U\otimes V\otimes W\to U\otimes
+(V\otimes W)$. Each sends the basis $u_i\otimes v_j\otimes w_k$
+(\cref{tensor:thm:several}) to the basis $(u_i\otimes v_j)\otimes w_k$,
+resp.\ $u_i\otimes(v_j\otimes w_k)$ (\cref{tensor:thm:basis} applied
+twice), so it is an isomorphism; its inverse sends $(u\otimes v)\otimes
+w\mapsto u\otimes v\otimes w$, as both are linear and agree on the basis
+and then, by multilinearity, on these tensors.
+
+\emph{Step 2: the other maps.} $(v,w)\mapsto w\otimes v$ is bilinear and
+sends the basis $v_j\otimes w_k$ to the basis $w_k\otimes v_j$;
+$(a,v)\mapsto av$ is bilinear and sends the basis $1\otimes v_j$ of
+$\F\otimes V$ to the basis $v_j$.
+
+\emph{Step 3: uniqueness.} The tensors $(u\otimes v)\otimes w$ span
+$(U\otimes V)\otimes W$, by bilinearity, because the $u\otimes v$ span
+$U\otimes V$; likewise for the other spaces. A linear map is determined
+by its values on a spanning set.
 \end{proof}
 
 \begin{mlthread}
@@ -499,15 +617,16 @@ transformations), 3.3 (the tensor product by its universal property, the
 rank of a tensor). \textbf{Roman.} Chapter~14 (universal property,
 existence, tensor products of maps, $\Lin(V,W)\cong\dual V\otimes W$,
 contraction). \textbf{Greub.} Chapter~1 (tensor products, from the
-universal property, in full generality). \textbf{Loehr.} Chapter~19--20
+universal property, in full generality). \textbf{Loehr.} Chapters~19--20
 (universal mapping properties).
 \end{sources}
 
 \begin{chaptersummary}
 \begin{itemize}
   \item The tensor product $V\otimes W$ linearises bilinear maps: every
-        bilinear $\beta$ is $\tilde\beta(v\otimes w)$ for a unique linear
-        $\tilde\beta$. It is unique up to unique isomorphism and exists
+        bilinear $\beta$ satisfies $\beta(v,w)=\tilde\beta(v\otimes w)$ for
+        a unique linear $\tilde\beta$. It is unique up to unique isomorphism and
+        exists
         (free space modulo relations).
   \item $(v_i\otimes w_j)$ is a basis; $\dim V\otimes W=\dim V\dim W$;
         $\F^m\otimes\F^n\cong\Fmn mn$ with $x\otimes y=xy\tp$; the rank of

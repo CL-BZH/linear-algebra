@@ -125,7 +125,8 @@ is normal ($R^*=R\tp=-R$ commutes with $R$) but not self-adjoint.
 \[
   4\inner{Tu}w=\sum_{k=0}^3i^k\inner{T(u+i^kw)}{u+i^kw}
 \]
-(as in \cref{inner:exr:parallelogram}). If all the terms on the right
+(expand each term as in the proof of \cref{inner:prop:polarisation}). If
+all the terms on the right
 vanish, $\inner{Tu}w=0$ for all $u,w$; with $w=Tu$, $Tu=0$. For the second
 statement, $\inner{Tv}v-\conj{\inner{Tv}v}=\inner{Tv}v-\inner{v}{Tv}=
 \inner{(T-T^*)v}v$; it vanishes for all $v$ iff $T-T^*=0$.
@@ -183,14 +184,23 @@ is diagonal, and that of $T^*$ is its conjugate transpose
 \emph{If.} By Schur's theorem (\cref{inner:thm:schur}), $T$ has an upper
 triangular matrix $A$ in an orthonormal basis $e_1,\dots,e_n$. We show
 that $A$ is diagonal, by showing that row $j$ of $A$ is $0$ off the
-diagonal, for $j=1,\dots,n$ in turn. Assume this for rows $1,\dots,j-1$.
-The vector $e_j$ then satisfies $Te_j=A_{jj}e_j+\sum_{i<j}A_{ij}e_i=
-A_{jj}e_j$, since $A_{ij}=0$ for $i<j$ by the assumption. Its norm is
-$\norm{Te_j}^2=\abs{A_{jj}}^2$. On the other hand $T^*e_j$ has
-coordinates $\conj{A_{jk}}$, $k=1,\dots,n$ (row $j$ of $A$, conjugated),
-so $\norm{T^*e_j}^2=\sum_{k\ge j}\abs{A_{jk}}^2$. By
-\cref{normal:prop:normal} the two norms are equal, so $A_{jk}=0$ for
-$k>j$. Hence $A$ is diagonal, and $e_1,\dots,e_n$ are eigenvectors.
+diagonal, by induction on $j=1,\dots,n$.
+
+\emph{Step 1: induction hypothesis.} Rows $1,\dots,j-1$ of $A$ are zero
+off the diagonal (vacuous for $j=1$).
+
+\emph{Step 2: $\norm{Te_j}^2=\abs{A_{jj}}^2$.} Column $j$ of $A$ gives
+$Te_j=A_{jj}e_j+\sum_{i<j}A_{ij}e_i=A_{jj}e_j$, since $A_{ij}=0$ for
+$i<j$ by Step~1.
+
+\emph{Step 3: $\norm{T^*e_j}^2=\sum_{k\ge j}\abs{A_{jk}}^2$.} The matrix of
+$T^*$ is the conjugate transpose $A^*$ (\cref{normal:prop:adjoint}), so
+$T^*e_j$ has coordinates $\conj{A_{jk}}$, $k=1,\dots,n$ (row $j$ of $A$,
+conjugated), and $A_{jk}=0$ for $k<j$.
+
+\emph{Step 4: conclusion.} By \cref{normal:prop:normal} the two norms are
+equal, so $A_{jk}=0$ for $k>j$. Hence $A$ is diagonal, and
+$e_1,\dots,e_n$ are eigenvectors.
 \end{proof}
 
 Over $\R$ normal operators need not have eigenvalues (the rotation by
@@ -245,7 +255,9 @@ $e_1,\dots,e_n$ is an orthonormal basis of $V$ of eigenvectors of $T$.
 
 \emph{Matrices.} Apply this to $x\mapsto Ax$ on $\R^n$ with the dot
 product: $Q$ has the orthonormal eigenvectors as columns, so $Q\tp Q=I$,
-and $Q\tp AQ=D$ (\cref{linear-maps:thm:change}, with $Q^{-1}=Q\tp$).
+and $Q\tp AQ=D$ (\cref{linear-maps:thm:change}, with $Q^{-1}=Q\tp$), that
+is $A=QDQ\tp$. Conversely, if $A=QDQ\tp$ with $D$ diagonal, then
+$A\tp=(Q\tp)\tp D\tp Q\tp=QDQ\tp=A$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -315,8 +327,9 @@ if moreover $\inner{Tv}v>0$ for $v\ne0$. Same terms for matrices.
 
 Over $\C$ self-adjointness follows from $\inner{Tv}v\ge0$
 (\cref{normal:prop:self-adjoint}(ii)); over $\R$ it is part of the
-definition. For any $B\in\Lin(V,W)$, $B^*B$ is positive:
-$\inner{B^*Bv}v=\norm{Bv}^2$.
+definition. For any $B\in\Lin(V,W)$, $B^*B$ is positive: it is
+self-adjoint, $(B^*B)^*=B^*B^{**}=B^*B$ (\cref{normal:prop:adjoint}), and
+$\inner{B^*Bv}v=\norm{Bv}^2\ge0$.
 
 \begin{theorem}[Characterisations of positive operators]
 \label{normal:thm:positive}
@@ -350,6 +363,29 @@ $\mu_j^2=\lambda_k$, that is $\mu_j=\sqrt{\lambda_k}$. Hence
 $Re_k=\sum_j\mu_ja_jf_j=\sqrt{\lambda_k}e_k$: $R$ is determined.
 \end{proof}
 
+\begin{lemma}[Products and inverses of triangular matrices]
+\label{normal:lem:triangular}
+Let $A,B\in\K^{n\times n}$ be upper triangular. Then $AB$ is upper
+triangular with diagonal entries $A_{ii}B_{ii}$. If $A$ is invertible,
+its diagonal entries are non-zero, and $A^{-1}$ is upper triangular with
+diagonal entries $1/A_{ii}$. The same holds for lower triangular
+matrices.
+\end{lemma}
+
+\begin{proof}
+By \cref{triangular:prop:flag} (for $T_A$ and the standard basis), $A$ is
+upper triangular iff each $U_k=\spn(e_1,\dots,e_k)$ is invariant under
+$T_A$. Invariance passes to products, so $AB$ is upper triangular, and
+$(AB)_{ii}=\sum_jA_{ij}B_{ji}=A_{ii}B_{ii}$, because $A_{ij}=0$ for $j<i$
+and $B_{ji}=0$ for $j>i$. If $A$ is invertible, $T_A$ is injective, so it
+maps each $U_k$ injectively into itself, hence onto itself (equal
+finite dimensions); then $T_A^{-1}(U_k)=U_k$, and $A^{-1}$ is upper
+triangular. Its diagonal: $1=(AA^{-1})_{ii}=A_{ii}(A^{-1})_{ii}$, so
+$A_{ii}\ne0$ and $(A^{-1})_{ii}=1/A_{ii}$. For lower triangular matrices,
+apply this to the transposes, using $(AB)\tp=B\tp A\tp$ and
+$(A^{-1})\tp=(A\tp)^{-1}$.
+\end{proof}
+
 \begin{theorem}[Cholesky factorisation]
 \label{normal:thm:cholesky}
 A matrix $A\in\K^{n\times n}$ is positive definite if and only if
@@ -367,9 +403,9 @@ positive because $A$ is definite). The QR decomposition $B=QR$
 (\cref{inner:thm:qr}) gives $A=R^*Q^*QR=R^*R$; take $L=R^*$.
 
 \emph{Uniqueness.} If $LL^*=MM^*$, then $M^{-1}L=M^*(L^*)^{-1}$. The left
-side is lower triangular and the right side upper triangular (inverses
-and products of triangular matrices of one kind are of the same kind), so
-both are a diagonal matrix $D$ with positive diagonal; then
+side is lower triangular and the right side upper triangular
+(\cref{normal:lem:triangular}), so both are a diagonal matrix $D$, whose
+entries $(M^{-1}L)_{ii}=L_{ii}/M_{ii}$ are positive (same lemma); then
 $L=MD$ and $LL^*=MD^2M^*=MM^*$ gives $D^2=I$, so $D=I$.
 \end{proof}
 
@@ -391,13 +427,14 @@ if $Q^*Q=I$.
 For $S\in\Lin(V,W)$ the following are equivalent: (a) $S$ is an isometry;
 (b) $\inner{Su}{Sv}=\inner uv$ for all $u,v$; (c) $S^*S=\id$; (d) $S$
 maps some (equivalently every) orthonormal basis of $V$ to an orthonormal
-list. For $S\in\Lin(V)$ they are also equivalent to $SS^*=\id$; and over
-$\C$ a unitary operator is normal with all eigenvalues of modulus $1$.
+list. For $S\in\Lin(V)$ they are also equivalent to $SS^*=\id$; and a
+unitary operator is normal, with all eigenvalues of modulus $1$.
 \end{proposition}
 
 \begin{proof}
 (a)$\Rightarrow$(b): the polarisation identities
-(\cref{inner:exr:parallelogram}) express inner products through norms.
+(\cref{inner:prop:polarisation}) express inner products through norms,
+and $S$ preserves norms of $u+v$, $u-v$, $u+i^kv$.
 (b)$\Rightarrow$(c): $\inner u{S^*Sv}=\inner uv$ for all $u$.
 (c)$\Rightarrow$(d): $\inner{Se_j}{Se_k}=\inner{e_j}{S^*Se_k}=\delta_{jk}$
 for every orthonormal basis. (d)$\Rightarrow$(a): if $Se_1,\dots,Se_n$ is
@@ -413,8 +450,8 @@ $\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
 \end{psmallmatrix}$ (determinant $1$) and the reflections
 $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
 \end{psmallmatrix}$ (determinant $-1$) (\cref{normal:exr:orthogonal}).
-By the complex spectral theorem, every unitary operator is diagonal in an
-orthonormal basis, with entries $e^{i\theta_k}$.
+Over $\C$, by the complex spectral theorem, every unitary operator is
+diagonal in an orthonormal basis, with entries $e^{i\theta_k}$.
 
 % =====================================================================
 \section{The polar decomposition}
@@ -487,7 +524,7 @@ leads to the singular value decomposition of \cref{ch:svd}
       (\polarsigB*\polarfBx,\polarsigB*\polarfBy)
       node[left,inner sep=2pt] {$\sigma_2f_2$};
     \fill (\polarRvx,\polarRvy) circle (1.6pt)
-      node[above left,inner sep=1pt] {$Rv$};
+      node[pin={[pin distance=10pt,inner sep=1pt]165:$Rv$}] {};
     \node at (0,-2.2) {$R(\text{circle})$};
   \end{scope}
   \draw[->,thick] (7.1,0.4) -- node[above] {$S$} (8.2,0.4);
@@ -504,7 +541,7 @@ leads to the singular value decomposition of \cref{ch:svd}
       (\polarsigB*\polaruBx,\polarsigB*\polaruBy)
       node[above left,inner sep=1pt] {$\sigma_2Sf_2$};
     \fill (\polarTvx,\polarTvy) circle (1.6pt)
-      node[above,inner sep=3pt] {$Tv=SRv$};
+      node[above left,inner sep=1pt] {$Tv=SRv$};
     \node at (0,-2.2) {$T(\text{circle})$};
   \end{scope}
 \end{tikzpicture}
@@ -537,7 +574,7 @@ Laplacian of a similarity graph.
 \begin{sources}
 \textbf{Axler.} 7A (adjoints, self-adjoint and normal operators), 7B (the
 complex and real spectral theorems), 7C (positive operators, square
-roots), 7D (isometries, unitary operators, QR and Cholesky, polar
+roots), 7D (isometries, unitary operators, QR and Cholesky), 7F (polar
 decomposition). \textbf{Johnston.} 2.1 (Schur and spectral decompositions),
 2.2 (positive semidefiniteness, square roots, polar decomposition), 2.B
 (Schur complements and Cholesky). \textbf{Roman.} Chapter~10 (structure

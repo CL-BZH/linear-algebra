@@ -146,7 +146,10 @@ $u=cv+w$ as in \cref{inner:lem:decomposition}. By Pythagoras,
   =\frac{\abs{\inner uv}^2}{\norm v^2}.
 \]
 Multiplying by $\norm v^2$ and taking square roots gives the inequality.
-Equality holds iff $\norm w=0$, that is $u=cv$.
+Equality holds iff $\norm w=0$, that is $u=cv$. This says that one is a
+multiple of the other: conversely, if $u=av$, then $u-av=0\perp v$, so
+$a=c$ by the uniqueness in \cref{inner:lem:decomposition} and $w=0$; if
+$v=au$ with $v\ne0$, then $a\ne0$ and $u=a^{-1}v$, the previous case.
 \end{proof}
 
 \begin{theorem}[Triangle inequality]
@@ -158,19 +161,46 @@ non-negative real multiple of the other.
 \begin{proof}
 $\norm{u+v}^2=\norm u^2+2\Re\inner uv+\norm v^2\le\norm u^2+2\abs{\inner
 uv}+\norm v^2\le(\norm u+\norm v)^2$, by $\Re z\le\abs z$ and
-Cauchy--Schwarz. Equality requires both $\Re\inner uv=\abs{\inner uv}$
-and equality in Cauchy--Schwarz; if $u=cv$ with $v\ne0$, the first
-condition says $\Re(c)\norm v^2=\abs c\norm v^2$, that is $c\ge0$.
+Cauchy--Schwarz. If $v=0$, equality holds and $v=0\cdot u$. Let $v\ne0$.
+Equality holds iff both inequalities are equalities: iff $u=cv$ for some
+scalar $c$ (Cauchy--Schwarz, since $v\ne0$) and
+$\Re\inner uv=\abs{\inner uv}$, that is $\Re(c)\norm v^2=\abs c\norm v^2$,
+that is $c\ge0$. (If $v=au$ with $a\ge0$ and $v\ne0$, then $a>0$ and
+$u=a^{-1}v$ with $a^{-1}\ge0$.)
 \end{proof}
 
 So $\norm\cdot$ is a norm in the sense of analysis, and
 $d(u,v)=\norm{u-v}$ is a metric (\emph{Topology}, Chapter on normed
 spaces). The \emph{parallelogram law}
 $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$ follows by expanding
-both squares; it characterises the norms that come from inner products
-(\cref{inner:exr:parallelogram}). Over $\R$, Cauchy--Schwarz allows one
+both squares. A norm that violates it does not come from an inner product
+(\cref{inner:exr:parallelogram}); conversely, a norm satisfying it does
+(the Jordan--von Neumann theorem, not proved here). Over $\R$,
+Cauchy--Schwarz allows one
 to define the angle $\theta\in[0,\pi]$ between non-zero vectors by
 $\cos\theta=\inner uv/(\norm u\norm v)$.
+
+\begin{proposition}[Polarisation identities]
+\label{inner:prop:polarisation}
+For all $u,v\in V$,
+\[
+  \inner uv=\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)\ \text{if }
+  \K=\R,\qquad\inner uv=\tfrac14\sum_{k=0}^3i^k\norm{u+i^kv}^2\ \text{if }
+  \K=\C.
+\]
+So the inner product is determined by the norm.
+\end{proposition}
+
+\begin{proof}
+For $c\in\K$,
+$\norm{u+cv}^2=\norm u^2+\conj c\inner uv+c\inner vu+\abs c^2\norm v^2$.
+Over $\R$ with $c=\pm1$, subtracting gives
+$\norm{u+v}^2-\norm{u-v}^2=4\inner uv$. Over $\C$ with $c=i^k$, multiply by
+$i^k$ and sum over $k=0,1,2,3$: $\sum_ki^k=0$ kills the terms with
+$\norm u^2$ and $\norm v^2$ (note $\abs{i^k}^2=1$); $\sum_ki^k\conj{i^k}=4$;
+and $\sum_ki^ki^k=\sum_k(-1)^k=0$ kills the $\inner vu$ terms. So the sum
+is $4\inner uv$.
+\end{proof}
 
 % =====================================================================
 \section{Orthonormal bases}
@@ -322,8 +352,10 @@ and conjugate-linear.
 
 \begin{proof}
 \emph{Existence.} By \cref{inner:prop:orthonormal},
-$\varphi(v)=\varphi\bigl(\sum_k\inner v{e_k}e_k\bigr)=\sum_k\inner v{e_k}
-\varphi(e_k)=\bigl\langle v,\sum_k\conj{\varphi(e_k)}e_k\bigr\rangle$.
+\[
+  \varphi(v)=\varphi\Bigl(\sum_k\inner v{e_k}e_k\Bigr)=\sum_k\inner v{e_k}
+  \varphi(e_k)=\Bigl\langle v,\sum_k\conj{\varphi(e_k)}e_k\Bigr\rangle.
+\]
 
 \emph{Uniqueness.} If $\inner vu=\inner v{u'}$ for all $v$, then
 $\inner v{u-u'}=0$ for $v=u-u'$, so $u=u'$.
@@ -350,8 +382,9 @@ For a subset $U\subseteq V$, $U^\perp=\{v\in V:\inner uv=0\text{ for all
 }u\in U\}$.
 \end{definition}
 
-$U^\perp$ is a subspace (the conditions $\inner uv=0$ are linear in $v$,
-by conjugate-linearity in the second slot), $U\cap U^\perp\subseteq\{0\}$
+$U^\perp$ is a subspace (it contains $0$, and if $\inner uv=\inner
+u{v'}=0$ then $\inner u{av+v'}=\conj a\inner uv+\inner u{v'}=0$), $U\cap
+U^\perp\subseteq\{0\}$
 (a vector orthogonal to itself is $0$), $\{0\}^\perp=V$ and
 $V^\perp=\{0\}$.
 
@@ -384,7 +417,8 @@ $\dim V-(\dim V-\dim U)=\dim U$, so they are equal.
 \begin{definition}[Orthogonal projection]
 \label{inner:def:projection}
 For a finite-dimensional subspace $U$, the \emph{orthogonal projection}
-$P_U\colon V\to V$ sends $v=u+w$ ($u\in U$, $w\in U^\perp$) to $u$.
+$P_U\colon V\to V$ sends $v$ to $u$, where $v=u+w$ ($u\in U$, $w\in
+U^\perp$) is the unique decomposition of \cref{inner:thm:complement}.
 \end{definition}
 
 \begin{proposition}[Properties of the orthogonal projection]
@@ -392,8 +426,8 @@ $P_U\colon V\to V$ sends $v=u+w$ ($u\in U$, $w\in U^\perp$) to $u$.
 $P_U$ is linear, $P_U^2=P_U$, $\Img P_U=U$, $\Ker P_U=U^\perp$,
 $v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
 $P_Uv=\sum_k\inner v{e_k}e_k$ for any orthonormal basis $(e_k)$ of $U$.
-If $V=\K^n$ and $Q$ is the matrix whose columns are an orthonormal basis
-of $U$, the matrix of $P_U$ is $QQ^*$.
+If $V=\K^n$ with the standard inner product and $Q$ is the matrix whose
+columns are an orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$.
 \end{proposition}
 
 \begin{proof}
@@ -412,7 +446,9 @@ vanishes on $U$ iff $w\in U^\perp$. So \cref{inner:thm:complement} is the
 inner product version of \cref{duality:thm:annihilator-dim}, and the four
 fundamental subspaces of a real matrix (\cref{duality:fig:four}) are
 orthogonal in pairs: $\Ker A=(\Img A\tp)^\perp$ and
-$\Ker A\tp=(\Img A)^\perp$.
+$\Ker A\tp=(\Img A)^\perp$ for the dot product. Indeed
+$x\in(\Img A\tp)^\perp$ iff $(A\tp y)\tp x=y\tp Ax=0$ for all $y$, iff
+$Ax=0$; apply this to $A\tp$ for the second.
 \end{remark}
 
 % =====================================================================
@@ -435,8 +471,9 @@ $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
 
 \begin{theorem}[Least squares]
 \label{inner:thm:least-squares}
-Let $A\in\K^{m\times n}$ and $b\in\K^m$. A vector $x\in\K^n$ minimises
-$\norm{Ax-b}$ if and only if it solves the \emph{normal equations}
+Let $A\in\K^{m\times n}$ and $b\in\K^m$, with the standard inner products.
+A vector $x\in\K^n$ minimises $\norm{Ax-b}$ if and only if it solves the
+\emph{normal equations}
 \[
   A^*Ax=A^*b.
 \]
@@ -519,8 +556,10 @@ are the feature vectors and targets $b$, the fitted weights solve
 $A\tp A\hat x=A\tp b$, and the predictions $A\hat x$ are the orthogonal
 projection of $b$ onto the span of the features. Numerically, one does not
 form $A\tp A$ (it squares the condition number); one uses the QR
-decomposition, $A=QR$, which turns the normal equations into the
-triangular system $R\hat x=Q^*b$. Ridge regression replaces $A\tp A$ by
+decomposition, $A=QR$, which, for independent columns, turns the normal
+equations into the triangular system $R\hat x=Q^*b$: $A^*A=R^*Q^*QR=R^*R$
+and $A^*b=R^*Q^*b$, and $R^*$ is invertible. Ridge regression replaces $A\tp A$
+by
 $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
 (\cref{inner:exr:ridge}), and the singular value decomposition of
 \cref{ch:svd} handles the case of dependent features.
@@ -589,17 +628,10 @@ a_n^2)$ for real $a_k$, and that $\bigl(\int_0^1f\bigr)^2\le\int_0^1f^2$ for
 $f\in C[0,1]$ real. When is there equality?
 \end{exercise}
 
-\begin{exercise}[Polarisation and the parallelogram law]
+\begin{exercise}[A norm without inner product]
 \label{inner:exr:parallelogram}
-(a) Show that
-\[
-  \inner uv=\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)\ \text{over }
-  \R,\qquad\inner uv=\tfrac14\sum_{k=0}^3i^k\norm{u+i^kv}^2\ \text{over }
-  \C.
-\]
-(b) Show that the norm
-$\norm x_\infty=\max(\abs{x_1},\abs{x_2})$ on $\R^2$ does not come from an
-inner product.
+Show that the norm $\norm x_\infty=\max(\abs{x_1},\abs{x_2})$ on $\R^2$
+does not come from an inner product.
 \end{exercise}
 
 \begin{exercise}[A QR decomposition]

@@ -4,8 +4,13 @@
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:normal}
-Let $T$ be normal with an orthonormal basis of eigenvectors $e_k$,
-$Te_k=\lambda_ke_k$ (spectral theorem). Then $T^*e_k=\conj{\lambda_k}e_k$
+Let $T$ be normal (if $\K=\C$) or self-adjoint (if $\K=\R$). By the
+spectral theorem
+(Theorems~\ref*{book-normal:thm:complex-spectral}
+and~\ref*{book-normal:thm:real-spectral}) it has an orthonormal basis of
+eigenvectors $e_k$, $Te_k=\lambda_ke_k$. (Over $\R$ a normal operator need
+not have one: the rotation by $\pi/2$ has no eigenvalue, but singular
+values $1,1$.) Then $T^*e_k=\conj{\lambda_k}e_k$
 (Proposition~\ref*{book-normal:prop:normal}), so
 $T^*Te_k=\abs{\lambda_k}^2e_k$: the eigenvalues of $T^*T$ are the
 $\abs{\lambda_k}^2$, and the singular values are the $\abs{\lambda_k}$.
@@ -34,7 +39,9 @@ $A\tp A=\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}$ has eigenvalues
 $25$ and $0$, with unit eigenvectors $e_1=\frac1{\sqrt5}(1,2)$ and
 $e_2=\frac1{\sqrt5}(2,-1)$. So $\sigma_1=5$, $\sigma_2=0$, $r=1$, and
 $f_1=Ae_1/5=\frac{(5,10)}{5\sqrt5}=\frac1{\sqrt5}(1,2)$; complete with
-$f_2=\frac1{\sqrt5}(2,-1)$. Then
+$f_2=\frac1{\sqrt5}(2,-1)$. The SVD is $A=U\Sigma V\tp$ with
+$U=V=\frac1{\sqrt5}\begin{psmallmatrix}1&2\\2&-1\end{psmallmatrix}$ and
+$\Sigma=\diag(5,0)$. Then
 \[
   \pinv A=\frac1{\sigma_1}e_1f_1\tp=\frac15\cdot\frac15
   \begin{pmatrix}1&2\\2&4\end{pmatrix}=\frac1{25}A.
@@ -64,8 +71,10 @@ From Example~\ref*{book-svd:ex:svd},
   \end{pmatrix}\cdot\frac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
   =\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix}.
 \]
-By Eckart--Young, the errors are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
-$\norm{A-A_1}_F=\sigma_2=\sqrt5$. Check:
+The errors are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
+$\norm{A-A_1}_F=\sigma_2=\sqrt5$ (only one singular value remains, by the
+discussion before Theorem~\ref*{book-svd:thm:eckart-young}), and by
+Eckart--Young no matrix of rank one does better. Check:
 $A-A_1=\begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$, and
 $1.5^2+1.5^2+0.5^2+0.5^2=5$.
 
@@ -73,7 +82,8 @@ $1.5^2+1.5^2+0.5^2+0.5^2=5$.
 \solution{svd:exr:adjoint}
 By Theorem~\ref*{book-svd:thm:svd}, $T^*f_k=\sigma_ke_k$ for $k\le r$ and
 $T^*f_k=0$ for $k>r$, where $(f_k)$ and $(e_k)$ are orthonormal bases of
-$W$ and $V$. This is a singular value decomposition of $T^*$, with the
-roles of the two bases exchanged, so the non-zero singular values of
-$T^*$ are $\sigma_1,\dots,\sigma_r$. (The eigenvalues of $TT^*$ are those
+$W$ and $V$. This is a form as in
+Proposition~\ref*{book-svd:prop:converse} for $T^*$, with the roles of
+the two bases exchanged, so the non-zero singular values of $T^*$ are
+$\sigma_1,\dots,\sigma_r$. (The eigenvalues of $TT^*$ are those
 of $T^*T$ plus extra zeros when $m>n$.)

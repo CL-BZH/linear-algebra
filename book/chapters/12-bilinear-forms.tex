@@ -41,11 +41,15 @@ Throughout, $V$ is a vector space over $\F$ of finite dimension $n$.
 \begin{definition}[Bilinear form]
 \label{forms:def:bilinear}
 A \emph{bilinear form} on $V$ is a map $\beta\colon V\times V\to\F$ that is
-linear in each argument when the other is fixed. The bilinear forms on $V$
-form a vector space $\Bil(V)$. $\beta$ is \emph{symmetric} if
+linear in each argument when the other is fixed. The set of bilinear forms
+on $V$ is written $\Bil(V)$. $\beta$ is \emph{symmetric} if
 $\beta(u,v)=\beta(v,u)$, and \emph{alternating} if $\beta(v,v)=0$ for all
 $v$.
 \end{definition}
+
+$\Bil(V)$ is a vector space, a subspace of the space of all maps
+$V\times V\to\F$: sums and multiples of bilinear forms are bilinear, as
+for $\Lin(V,W)$ (\cref{linear-maps:prop:operations}).
 
 Alternating forms are antisymmetric, $\beta(u,v)=-\beta(v,u)$, and the
 converse holds when $2\ne0$ (\cref{determinants:lem:alternating} and
@@ -98,8 +102,19 @@ this expression, $P\tp AP$.
 \begin{definition}[Congruence]
 \label{forms:def:congruence}
 $A,A'\in\Fmn nn$ are \emph{congruent} if $A'=P\tp AP$ for some invertible
-$P$: they are the matrices of one bilinear form in two bases.
+$P$.
 \end{definition}
+
+Congruent matrices are the matrices of one bilinear form in two bases:
+given $A'=P\tp AP$, the columns of $P$ form a basis $\mathcal B'$ of
+$\F^n$ with $P=\mat{\id;\mathcal B',\mathcal E}$ (as in the proof of
+\cref{linear-maps:prop:similar}(ii)), and by the change of basis above the
+form $\beta(x,y)=x\tp Ay$ has matrix $A$ in $\mathcal E$ and $A'$ in
+$\mathcal B'$. Conversely, the two matrices of one form are congruent, by
+the same formula. Congruent matrices have the same rank: multiplying by
+the invertible matrices $P\tp$ and $P$ does not change the rank
+(\cref{linear-maps:prop:row-preserve}, and the same for columns by
+transposing, \cref{linear-maps:thm:row-column}).
 
 \begin{pitfall}
 An operator has matrices related by \emph{similarity}, $P^{-1}AP$; a
@@ -110,20 +125,21 @@ are congruent ($P=\diag(2,3)$) but not similar. What congruence preserves
 is the rank and, over $\R$, the signs (\cref{forms:thm:sylvester}).
 \end{pitfall}
 
-\begin{definition}[Radical, non-degenerate]
+\begin{definition}[Rank, radical, non-degenerate]
 \label{forms:def:nondegenerate}
 For $\beta\in\Bil(V)$ let $\beta^\flat\colon V\to\dual V$,
 $\beta^\flat(u)=\beta(u,\cdot)$. The \emph{rank} of $\beta$ is the rank of
-its matrix (well defined, since $P\tp AP$ has the rank of $A$). $\beta$ is
-\emph{non-degenerate} if its matrix is invertible.
+its matrix in any basis (the same in all bases, by the remark above). The
+\emph{radical} of $\beta$ is $\Ker\beta^\flat=\{u:\beta(u,v)=0\text{ for
+all }v\}$. $\beta$ is \emph{non-degenerate} if its matrix is invertible.
 \end{definition}
 
 \begin{proposition}[Non-degeneracy]
 \label{forms:prop:nondegenerate}
-The matrix of $\beta^\flat$ in the bases $\mathcal B$ and $\mathcal B^*$
-is $\mat{\beta;\mathcal B}\tp$. So $\beta$ is non-degenerate iff
-$\beta^\flat$ is an isomorphism, iff the only $u$ with $\beta(u,v)=0$ for
-all $v$ is $u=0$.
+The matrix of $\beta^\flat$ in the basis $\mathcal B$ of $V$ and its dual
+basis $\varphi_1,\dots,\varphi_n$ of $\dual V$ is $\mat{\beta;\mathcal
+B}\tp$. So $\beta$ is non-degenerate iff $\beta^\flat$ is an isomorphism,
+iff the radical is $\{0\}$.
 \end{proposition}
 
 \begin{proof}
@@ -304,7 +320,7 @@ with $q(q_k)=\lambda_k$.
     \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
     \foreach \sg in {1,-1} {
       % q = 1: s = sg*cosh(u)/sqrt3, t = sinh(u)
-      \draw[thick,blue!70!black,domain=-1.5:1.5,samples=50,smooth,
+      \draw[thick,blue!70!black,domain=-1.35:1.35,samples=50,smooth,
         variable=\u] plot
         ({(\sg*cosh(\u)/sqrt(3)+sinh(\u))/sqrt(2)},
          {(\sg*cosh(\u)/sqrt(3)-sinh(\u))/sqrt(2)});
@@ -314,8 +330,10 @@ with $q(q_k)=\lambda_k$.
         ({(sinh(\u)/sqrt(3)+\sg*cosh(\u))/sqrt(2)},
          {(sinh(\u)/sqrt(3)-\sg*cosh(\u))/sqrt(2)});
     }
-    \draw[dashed,gray] (-2,{-2*(1-sqrt(3))/(1+sqrt(3))})
-      -- (2,{2*(1-sqrt(3))/(1+sqrt(3))});
+    % asymptotes x2 = (-2 + sqrt3) x1 and x2 = (-2 - sqrt3) x1
+    \draw[dashed,gray] (-2,{-2*(-2+sqrt(3))}) -- (2,{2*(-2+sqrt(3))});
+    \draw[dashed,gray] ({2.2/(2+sqrt(3))},-2.2)
+      -- ({-2.2/(2+sqrt(3))},2.2);
     \draw[dashed,red!70!black] (-1.7,-1.7) -- (1.7,1.7);
     \draw[dashed,red!70!black] (-1.7,1.7) -- (1.7,-1.7);
     \node at (0,-2.7) {$x_1^2+4x_1x_2+x_2^2$: signature $(1,1,0)$};
@@ -327,7 +345,7 @@ definite, eigenvalues $\frac{5\pm\sqrt5}2>0$; the level sets $q=1$ and
 $q=4$ are ellipses with axes along the eigenvectors. Right: indefinite,
 eigenvalues $3$ on $(1,1)$ and $-1$ on $(1,-1)$; the level set $q=1$
 (blue) and $q=-1$ (orange) are hyperbolas, with asymptotes $q=0$, the
-lines $x_2=(-2\pm\sqrt3)x_1$ (one is drawn in grey). All curves are drawn
+lines $x_2=(-2\pm\sqrt3)x_1$ (grey). All curves are drawn
 from the parametrisations $q=\lambda_1s^2+\lambda_2t^2$ in eigenvector
 coordinates.}
 \label{forms:fig:conics}
@@ -339,9 +357,13 @@ Over $\C$, the analogue of a symmetric form that includes inner products
 is a \emph{Hermitian form}: linear in the first argument, with
 $h(v,u)=\conj{h(u,v)}$. Its matrix satisfies $A^*=A$, a change of basis
 gives $P\tp A\conj P$, and $h(v,v)$ is real. The proofs of
-\cref{forms:thm:diagonalise,forms:thm:sylvester} carry over word for word
-(with $\abs{x_i}^2$ in place of $x_i^2$), so a Hermitian form has a
-signature, given by the signs of the eigenvalues of its matrix.
+\cref{forms:thm:diagonalise,forms:thm:sylvester} carry over, using the
+complex polarisation identity $4h(u,v)=\sum_{k=0}^3i^kh(u+i^kv,u+i^kv)$
+(proved as \cref{inner:prop:polarisation}) in place of the real one, and
+$\abs{x_i}^2$ in place of $x_i^2$. So a Hermitian form has a signature.
+It is given by the signs of the eigenvalues of its matrix: if $A=QDQ^*$
+with $Q$ unitary (complex spectral theorem), then $P=\conj Q$ gives
+$P\tp A\conj P=Q^*AQ=D$.
 \end{remark}
 
 % =====================================================================
@@ -390,7 +412,11 @@ $\omega(w,w')=0$ for all $w'\in W$, it also vanishes against $e_1$ and
 $f_1$ (definition of $W$, and antisymmetry), hence against all of $V$,
 so $w=0$. By the induction hypothesis $\dim W$ is even and $W$ has a
 symplectic basis $e_2,\dots,e_m,f_2,\dots,f_m$. Adding $e_1,f_1$ gives
-the basis of $V$.
+a basis of $V$, because $V=\spn(e_1,f_1)\oplus W$. It is symplectic: for
+$j\ge2$, $e_j,f_j\in W$ give
+$\omega(e_j,e_1)=\omega(e_j,f_1)=\omega(f_j,e_1)=\omega(f_j,f_1)=0$, hence
+by antisymmetry $\omega(e_1,e_j)=\omega(e_1,f_j)=\omega(f_1,e_j)=
+\omega(f_1,f_j)=0$; and $\omega(e_1,f_1)=1$ by Step~1.
 \end{proof}
 
 On $\R^{2m}$ with coordinates $(q_1,\dots,q_m,p_1,\dots,p_m)$, the standard
@@ -403,8 +429,11 @@ At a critical point $x^*$ of a twice differentiable loss $L$, the Taylor
 expansion is $L(x^*+h)=L(x^*)+\frac12h\tp H h+o(\norm h^2)$, with $H$ the
 Hessian, a symmetric matrix. The signature of the quadratic form $h\tp Hh$
 decides the nature of the critical point: $(n,0,0)$ a strict local
-minimum, $(0,n,0)$ a maximum, $p,m>0$ a saddle. In high dimension almost
-all critical points of a neural network's loss are saddles. Quadratic
+minimum, $(0,n,0)$ a maximum, $p,m>0$ a saddle. In high dimension most
+critical points of a neural network's loss are expected to be saddles
+rather than local minima (Dauphin et al., \emph{Identifying and attacking
+the saddle point problem in high-dimensional non-convex optimization},
+2014). Quadratic
 forms also give the Mahalanobis distance $(x-\mu)\tp\Sigma^{-1}(x-\mu)$,
 whose level sets are the ellipsoids of a Gaussian distribution, and the
 attention score $q\tp W_Q\tp W_Kk$ of a transformer is a bilinear form
@@ -414,12 +443,13 @@ dimension.
 
 \begin{sources}
 \textbf{Axler.} 9A (bilinear forms and quadratic forms, their matrices,
-congruence, diagonalisation of symmetric forms, Sylvester's law of
-inertia). \textbf{Johnston.} 2.A (quadratic forms and conic sections),
+congruence, diagonalisation of symmetric forms). \textbf{Johnston.} 2.A
+(quadratic forms and conic sections),
 2.B (Schur complements), 3.2 (bilinear forms as multilinear maps).
 \textbf{Roman.} Chapter~11 (metric vector spaces: symmetric, alternating
 and Hermitian forms; orthogonal and symplectic geometries; Witt's
-theorems). \textbf{Le Stum.} The chapters on bilinear algebra (quadratic
+theorems; Sylvester's law of inertia, Theorem~11.25). \textbf{Le Stum.} The
+chapters on bilinear algebra (quadratic
 forms over a field, Gauss reduction). \textbf{Loehr.} Chapter~14.
 \end{sources}
 

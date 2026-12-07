@@ -28,7 +28,11 @@ characteristic polynomial, \cref{ch:determinants}.}
 \end{chapterintro}
 
 Throughout, $V$ is a finite-dimensional vector space over $\F$, of
-dimension $n$, and $T\in\Lin(V)$.
+dimension $n$, and $T\in\Lin(V)$. The definitions of
+\cref{eigen:sec:eigen} (invariant subspace, eigenvalue, eigenvector,
+eigenspace) and evaluation at an operator
+(\cref{eigen:prop:evaluation}) make sense, and are used in examples, on
+any vector space.
 
 % =====================================================================
 \section{Polynomials}
@@ -44,22 +48,25 @@ scalars. So we now take a polynomial to be its list of coefficients.
 \label{eigen:def:polynomial}
 A \emph{polynomial} over $\F$ is a sequence $p=(a_0,a_1,a_2,\dots)$ of
 elements of $\F$ with only finitely many non-zero terms, written
-$p=\sum_ka_kt^k$. The set of polynomials is $\F[t]$. Sums and scalar
+$p=\sum_ka_kt^k$, where $t^k$ denotes the sequence with $1$ in position
+$k$ and $0$ elsewhere, and $c\in\F$ is identified with $(c,0,0,\dots)$. The set
+of polynomials is $\F[t]$. Sums and scalar
 multiples are taken coefficientwise, and the product of
 $p=\sum a_it^i$ and $q=\sum b_jt^j$ is
 \[
   pq=\sum_kc_kt^k,\qquad c_k=\sum_{i+j=k}a_ib_j.
 \]
 The \emph{degree} $\deg p$ of $p\ne0$ is the largest $k$ with $a_k\ne0$,
-and $a_k$ is the \emph{leading coefficient}; $p$ is \emph{monic} if it is
+and $a_{\deg p}$ is the \emph{leading coefficient}; $p$ is \emph{monic} if it is
 $1$. By convention $\deg0=-\infty$.
 \end{definition}
 
 $\F[t]$ is the vector space of finitely supported sequences, with basis
 $1,t,t^2,\dots$. The product is commutative ($c_k$ is symmetric in $p$ and
 $q$), distributes over sums (each $c_k$ is bilinear in the coefficients),
-and is associative: the coefficient of $t^k$ in $(pq)r$ and in $p(qr)$ is
-$\sum_{i+j+l=k}a_ib_jc_l$ in both cases. If $p,q\ne0$ have degrees $d$,
+and is associative: for $r=\sum_ld_lt^l$, the coefficient of $t^k$ in
+$(pq)r$ and in $p(qr)$ is $\sum_{i+j+l=k}a_ib_jd_l$ in both cases. If $p,q\ne0$
+have degrees $d$,
 $e$ and leading coefficients $a_d$, $b_e$, then the coefficient of
 $t^{d+e}$ in $pq$ is $a_db_e\ne0$ and all higher ones vanish; so
 \[
@@ -138,10 +145,34 @@ roots in $\F$.
 Divide by $s=t-\lambda$: $p=(t-\lambda)q+r$ with $\deg r<1$, so $r$ is a
 constant, and evaluating at $\lambda$ (\cref{eigen:prop:evaluation})
 gives $r=p(\lambda)$. So $p(\lambda)=0$ iff $r=0$ iff $(t-\lambda)\mid p$.
-For the count, by induction on $d$: if $p$ has a root $\lambda$, then
+For the count, by induction on $d$. For $d=0$, $p$ is a non-zero
+constant and has no root. Let $d\ge1$; if $p$ has no root there is
+nothing to prove. If $p$ has a root $\lambda$, then
 $p=(t-\lambda)q$ with $\deg q=d-1$; any other root $\mu\ne\lambda$
 satisfies $(\mu-\lambda)q(\mu)=0$, so $q(\mu)=0$, and $q$ has at most
 $d-1$ roots.
+\end{proof}
+
+\begin{lemma}[Divisors of a split polynomial]
+\label{eigen:lem:split-divisor}
+A monic divisor $q$ of $p=(t-\lambda_1)\cdots(t-\lambda_n)$, with
+$\lambda_1,\dots,\lambda_n\in\F$, is the product of some of the factors
+$t-\lambda_k$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$; for $n=0$, $p=1$ and $q=1$. Let $n\ge1$, write
+$p=qs$ and $p'=(t-\lambda_2)\cdots(t-\lambda_n)$. Evaluating at
+$\lambda_1$ gives $q(\lambda_1)s(\lambda_1)=0$.
+\begin{itemize}
+  \item If $q(\lambda_1)=0$, then $q=(t-\lambda_1)q'$ with $q'$ monic
+        (\cref{eigen:cor:roots}). Cancelling $t-\lambda_1$ in
+        $(t-\lambda_1)q's=(t-\lambda_1)p'$ ($\F[t]$ has no zero divisors)
+        gives $q's=p'$, so $q'$ is a product of factors of $p'$ by the
+        induction hypothesis, and $q=(t-\lambda_1)q'$ is one of $p$.
+  \item If $s(\lambda_1)=0$, then $s=(t-\lambda_1)s'$, and in the same way
+        $qs'=p'$: $q$ is a product of factors of $p'$, hence of $p$.
+\end{itemize}
 \end{proof}
 
 \begin{theorem}[Fundamental theorem of algebra]
@@ -167,12 +198,14 @@ to order.
 (\cref{eigen:thm:fta}), so $p=(t-\lambda_1)q$ with $\deg q=d-1$
 (\cref{eigen:cor:roots}); if $d=1$, $q=c$, and otherwise factor $q$.
 
-\emph{Uniqueness}, by induction on $d$: if
+\emph{Uniqueness}, by induction on $d$. For $d=1$,
+$c(t-\lambda_1)=c(t-\mu_1)$ gives $\lambda_1=\mu_1$. Let $d\ge2$; if
 $c(t-\lambda_1)\cdots(t-\lambda_d)=c(t-\mu_1)\cdots(t-\mu_d)$, evaluate at
 $\lambda_1$: the left side is $0$, so some $\mu_j=\lambda_1$; renumber so
 that $j=1$. Cancelling the factor $t-\lambda_1$ (possible because
-$\F[t]$ has no zero divisors: $(t-\lambda_1)(u-v)=0$ implies $u=v$) gives
-two factorisations of degree $d-1$.
+$\C[t]$ has no zero divisors: $(t-\lambda_1)(u-v)=0$ implies $u=v$) gives
+two factorisations of degree $d-1$, which have the same roots up to order
+by the induction hypothesis.
 \end{proof}
 
 \begin{corollary}[Factorisation over $\R$]
@@ -183,18 +216,24 @@ with $b^2<4c$.
 \end{corollary}
 
 \begin{proof}
-By induction on $\deg p$. View $p$ in $\C[t]$; it has a root $\lambda$.
-If $\lambda\in\R$, then $p=(t-\lambda)q$ with $q\in\R[t]$ (the division
-algorithm stays in $\R[t]$). If not, $p(\conj\lambda)=\conj{p(\lambda)}=0$
-because the coefficients are real, so $\conj\lambda\ne\lambda$ is another
-root, and $p$ is divisible in $\C[t]$ by
+By strong induction on $\deg p\ge1$. View $p$ in $\C[t]$; it has a root
+$\lambda$ (\cref{eigen:thm:fta}). If $\lambda\in\R$, then
+$p=(t-\lambda)q$ with $q\in\R[t]$ (the division algorithm stays in
+$\R[t]$). If not, $p(\conj\lambda)=\sum_ka_k\conj\lambda^k
+=\conj{\sum_ka_k\lambda^k}=\conj{p(\lambda)}=0$, because the coefficients
+$a_k$ are real; so $\conj\lambda\ne\lambda$ is another root. Write
+$p=(t-\lambda)q_1$ in $\C[t]$; evaluating at $\conj\lambda$ gives
+$(\conj\lambda-\lambda)q_1(\conj\lambda)=0$, so $q_1(\conj\lambda)=0$ and
+$q_1=(t-\conj\lambda)q_2$ (\cref{eigen:cor:roots}). So $p$ is divisible in
+$\C[t]$ by
 \[
   (t-\lambda)(t-\conj\lambda)=t^2-2\Re\lambda\,t+\abs\lambda^2,
 \]
 a real polynomial with $b^2-4c=4(\Re\lambda)^2-4\abs\lambda^2=
 -4(\Im\lambda)^2<0$. The quotient of the division in $\R[t]$ is also the
 quotient in $\C[t]$, by uniqueness, and the remainder is $0$; so
-$p=(t^2+bt+c)q$ with $q\in\R[t]$. Apply the induction hypothesis to $q$.
+$p=(t^2+bt+c)q$ with $q\in\R[t]$. If $\deg q=0$, we are done; otherwise
+apply the induction hypothesis to $q$, of smaller degree.
 \end{proof}
 
 % =====================================================================
@@ -209,11 +248,21 @@ Then the \emph{restriction} $T|_U\in\Lin(U)$ is defined by
 $T|_Uu=Tu$.
 \end{definition}
 
-$\{0\}$, $V$, $\Ker T$ and $\Img T$ are invariant. If $V=U\oplus W$ with
-$U$ and $W$ invariant, then in a basis of $V$ made of a basis of $U$
-followed by one of $W$, the matrix of $T$ is block diagonal
-$\begin{psmallmatrix}A&0\\0&B\end{psmallmatrix}$, with $A$ and $B$ the
-matrices of $T|_U$ and $T|_W$: the operator splits into two smaller ones.
+$\{0\}$, $V$, $\Ker T$ and $\Img T$ are invariant.
+
+\begin{remark}[Block diagonal matrices]
+\label{eigen:rem:block-diagonal}
+If $V=U_1\oplus\dots\oplus U_m$ with each $U_i$ invariant, then in a basis
+of $V$ made of bases of $U_1,\dots,U_m$ in this order
+(\cref{dimension:cor:direct-bases}), the matrix of $T$ is block diagonal,
+with diagonal blocks the matrices of the $T|_{U_i}$. Indeed, column $k$
+holds the coordinates of $Tv_k$, which lies in $U_i$ when $v_k\in U_i$, so
+it is a combination of the basis vectors of $U_i$ only, with the
+coefficients of $T|_{U_i}v_k$. We write $A_1\oplus\dots\oplus A_m$ for the
+block diagonal matrix with diagonal blocks $A_1,\dots,A_m$. The operator
+splits into smaller ones.
+\end{remark}
+
 The simplest invariant subspaces are lines.
 
 \begin{definition}[Eigenvalue, eigenvector]
@@ -263,11 +312,12 @@ eigenvector. By rank--nullity (\cref{linear-maps:thm:operator-invertible}),
     plot ({2*cos(\s)+sin(\s)},{cos(\s)+2*sin(\s)});
   \draw[dashed,red!70!black] (-3,-3) -- (3,3);
   \draw[dashed,green!50!black] (-2.4,2.4) -- (2.4,-2.4);
-  \draw[->,very thick,red!70!black] (0,0) -- (0.7071,0.7071);
   \draw[->,very thick,red!70!black] (0,0) -- (2.1213,2.1213)
-    node[above left] {$3v_1$};
+    node[above left] {$Tv_1=3v_1$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0.7071,0.7071)
+    node[below right=-1pt] {$v_1$};
   \draw[->,very thick,green!50!black] (0,0) -- (0.7071,-0.7071)
-    node[below=2pt] {$v_2=Tv_2$};
+    node[right=4pt] {$v_2=Tv_2$};
   \draw[->,thick,violet] (0,0) -- (1,0) node[above right=-2pt] {$e_1$};
   \draw[->,thick,violet] (0,0) -- (2,1) node[right] {$Te_1$};
 \end{tikzpicture}
@@ -358,8 +408,13 @@ is monic, so it is $1$).
 The \emph{minimal polynomial} $m_T$ of $T$ is the monic polynomial of
 smallest degree with $m_T(T)=0$
 (\cref{eigen:prop:minimal-unique}). For a square matrix $A$, $m_A$ is
-defined in the same way, and $m_A=m_T$ when $A$ is the matrix of $T$.
+defined in the same way.
 \end{definition}
+
+If $A$ is the matrix of $T$ in some basis, then $p(A)$ is the matrix of
+$p(T)$ (\cref{eigen:prop:evaluation}) and $T\mapsto\mat T$ is injective
+(\cref{linear-maps:thm:L-matrices}), so $p(A)=0$ iff $p(T)=0$; hence
+$m_A=m_T$.
 
 \Cref{eigen:lem:annihilating} gives $\deg m_T\le n^2$; the
 Cayley--Hamilton theorem (\cref{ch:triangular}) will show
@@ -399,6 +454,7 @@ of dimension $1$ or $2$.
 \end{theorem}
 
 \begin{proof}
+$m_T$ is not constant, as in the proof of \cref{eigen:cor:exists}.
 Factor $m_T=q_1\cdots q_k$ into monic real factors of degree $1$ or $2$
 (\cref{eigen:cor:factor-R}). The product $q_1(T)\cdots q_k(T)=m_T(T)=0$ is
 not injective, so some $q_j(T)$ is not injective (a composite of injective
@@ -431,8 +487,12 @@ $1\le\dim U\le2$.
 \end{example}
 
 A procedure that always works: find the smallest $k$ such that
-$\id,T,\dots,T^k$ is dependent; the relation $T^k=-\sum_{j<k}c_jT^j$ gives
-$m_T=t^k+\sum_{j<k}c_jt^j$. This is row reduction in $\Lin(V)\cong\Fmn nn$.
+$\id,T,\dots,T^k$ is dependent. By the linear dependence lemma
+(\cref{dimension:lem:dependence}), as $\id,\dots,T^{k-1}$ is independent,
+$T^k=-\sum_{j<k}c_jT^j$, so $p=t^k+\sum_{j<k}c_jt^j$ annihilates $T$. A
+monic annihilating polynomial of degree $d<k$ would make $\id,\dots,T^d$
+dependent, against the choice of $k$. So $p=m_T$. Finding $k$ is row
+reduction in $\Lin(V)\cong\Fmn nn$.
 
 % =====================================================================
 \section{The characteristic polynomial}
@@ -443,7 +503,8 @@ The eigenvalues are the $\lambda$ with $\det(\lambda\id-T)=0$
 (\cref{determinants:thm:properties}). We want to see
 $\lambda\mapsto\det(\lambda\id-T)$ as a polynomial. Leibniz's formula
 makes sense for a matrix whose entries are polynomials, since it only
-adds and multiplies entries.
+adds and multiplies entries. From here on, $n\ge1$, as in
+\cref{ch:determinants}.
 
 \begin{definition}[Determinant over $\F{[t]}$]
 \label{eigen:def:det-poly}
@@ -469,8 +530,15 @@ $\F[t]$ and two equal columns, $\det X=0$: the proof of Step~3 of
 \cref{determinants:thm:line} pairs the terms of $\sigma$ and
 $\sigma\tau_{kl}$, which cancel, and uses only commutativity of the
 product. For the same reason, permuting the columns of $X$ by $\rho$
-multiplies $\det X$ by $\sgn\rho$: reindexing the sum by
-$\sigma\mapsto\sigma\rho$ and using $\sgn(\sigma\rho)=\sgn\sigma\sgn\rho$.
+multiplies $\det X$ by $\sgn\rho$: with $X'_{ij}=X_{i\rho(j)}$,
+\[
+  \det X'=\sum_\sigma\sgn\sigma\prod_kX_{\sigma(k)\rho(k)}
+  =\sum_\sigma\sgn\sigma\prod_kX_{\sigma\rho^{-1}(k)\,k}
+  =\sum_{\sigma'}\sgn(\sigma'\rho)\prod_kX_{\sigma'(k)k}=\sgn\rho\det X,
+\]
+reindexing the product by $k\mapsto\rho^{-1}(k)$, then the sum by
+$\sigma'=\sigma\rho^{-1}$, and using $\sgn(\sigma'\rho)=\sgn\sigma'\sgn
+\rho$.
 
 \emph{Step 3: expansion.} The $(i,j)$ entry of $MN$ is $\sum_kM_{ik}N_{kj}$,
 so expanding the product in Leibniz's formula,
@@ -483,6 +551,36 @@ sum is the determinant of the matrix whose $j$-th column is column $f(j)$
 of $M$. If $f$ is not injective, two columns are equal and it is $0$
 (Step~2). If $f$ is a permutation, it is $\sgn f\det M$ (Step~2). Hence
 $\det(MN)=\det M\sum_f\sgn f\prod_jN_{f(j)j}=\det M\det N$.
+\end{proof}
+
+\begin{proposition}[Further rules over $\F{[t]}$]
+\label{eigen:prop:det-poly-rules}
+Let $M$ be an $n\times n$ matrix with entries in $\F[t]$.
+\begin{enumerate}
+  \item $\det M\tp=\det M$.
+  \item If $M$ is upper or lower triangular, $\det M=M_{11}\cdots M_{nn}$.
+  \item If $M$ is block upper triangular with square diagonal blocks
+        $A_1,\dots,A_m$, then $\det M=\det A_1\cdots\det A_m$.
+  \item For $n\ge2$, $\det M$ has the cofactor expansions of
+        \cref{determinants:thm:cofactor} along every column and every row.
+  \item If $M$ has constant entries, $\det M$ is the constant polynomial
+        equal to the determinant of \cref{determinants:def:det-matrix}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proofs of \cref{determinants:cor:consequences}(ii),(iii) and of
+\cref{determinants:prop:block} manipulate Leibniz's formula only: they
+reindex sums and products, use the signs of permutations
+(\cref{determinants:prop:sign}) and the commutativity of the product, all
+of which hold in $\F[t]$. So (i), (ii) and (iii) hold. For (iv), the proof
+of \cref{determinants:thm:cofactor} uses, besides Leibniz's formula
+(Step~1), that exchanging two columns changes the sign of the determinant
+(Step~2 of \cref{eigen:lem:det-poly}), and two rows as well (by (i)), that
+$\det$ is linear in each column (each term of Leibniz's formula contains
+exactly one entry of each column), and (i) for Step~4; all hold over
+$\F[t]$. (v) The Leibniz formula of \cref{eigen:def:det-poly} with constant
+entries is the formula of \cref{determinants:thm:leibniz}.
 \end{proof}
 
 \begin{definition}[Characteristic polynomial]
@@ -511,13 +609,15 @@ Let $A\in\Fmn nn$.
 $\prod_j(t-A_{jj})=t^n-(\sum_jA_{jj})t^{n-1}+(\text{lower terms})$. A
 permutation $\sigma\ne\id$ moves at least two indices, and for each moved
 $j$ the factor $-A_{\sigma(j)j}$ is a constant; so its term has degree at
-most $n-2$. The constant term is the value at $t=0$, which is
-$\det(-A)=(-1)^n\det A$ by \cref{eigen:lem:det-poly}.
+most $n-2$. The constant term is the value at $t=0$, which is $\det(-A)$
+by \cref{eigen:lem:det-poly}, and $\det(-A)=(-1)^n\det A$ by
+\cref{determinants:thm:properties}(i).
 
 (ii) If $A'=P^{-1}AP$, then $tI-A'=P^{-1}(tI-A)P$, and by
 \cref{eigen:lem:det-poly}
-$\chi_{A'}=\det P^{-1}\,\chi_A\det P=\chi_A$, since $\det P^{-1}\det
-P=\det I=1$.
+$\chi_{A'}=\det P^{-1}\,\chi_A\det P=\chi_A$, since $\det P^{-1}$ and
+$\det P$ are the constants of \cref{determinants:def:det-matrix}
+(\cref{eigen:prop:det-poly-rules}(v)) and $\det P^{-1}\det P=\det I=1$.
 
 (iii) By \cref{eigen:lem:det-poly}, $\chi_T(\lambda)=\det(\lambda I-A)=
 \det(\lambda\id-T)$, which is $0$ iff $\lambda\id-T$ is not invertible,
@@ -535,12 +635,16 @@ polynomials have the same roots but can differ in the multiplicities.
 \begin{example}[A $3\times3$ example]
 \label{eigen:ex:three}
 Let $A=\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$. Since
-$tI-A$ is lower triangular, $\chi_A=(t-2)^2(t-3)$. The eigenvalues are $2$
+$tI-A$ is lower triangular, $\chi_A=(t-2)^2(t-3)$
+(\cref{eigen:prop:det-poly-rules}(ii)). The eigenvalues are $2$
 and $3$. For the minimal polynomial, first
 $(A-2I)^2=\diag(0,0,1)$, and $\diag(0,0,1)(A-3I)$ is the third row of
 $A-3I$ placed in row $3$, which is $0$; so $(t-2)^2(t-3)$ annihilates
-$A$, and $m_A$ divides it (\cref{eigen:prop:minimal-unique}). As $m_A$
-has the roots $2$ and $3$, it is $(t-2)(t-3)$ or $(t-2)^2(t-3)$. The
+$A$, and $m_A$ divides it (\cref{eigen:prop:minimal-unique}), so it is a
+product of some of the factors $t-2$, $t-2$, $t-3$
+(\cref{eigen:lem:split-divisor}). As $m_A$ has the roots $2$ and $3$
+(\cref{eigen:thm:characteristic}(iii)), it is $(t-2)(t-3)$ or
+$(t-2)^2(t-3)$. The
 $(2,1)$ entry of $(A-2I)(A-3I)$ is $1\cdot(-1)=-1\ne0$, so
 $m_A=(t-2)^2(t-3)=\chi_A$.
 \end{example}
@@ -616,7 +720,7 @@ factors of degree $2$.
 \label{eigen:exr:minimal}
 Find the minimal polynomial of: (a) a projection $P\ne0,\id$ with
 $P^2=P$; (b) differentiation $D$ on $\Poly_m(\R)$; (c) the operator
-$c\,\id$.
+$c\,\id$ on $V\ne\{0\}$.
 \end{exercise}
 
 \begin{exercise}[The inverse is a polynomial]
@@ -648,6 +752,9 @@ a characteristic polynomial.)
 
 \begin{exercise}[Upper-triangular matrices]
 \label{eigen:exr:triangular}
-Show that the eigenvalues of an upper-triangular matrix are its diagonal
-entries.
+Show, without determinants, that the eigenvalues of an upper-triangular
+matrix are its diagonal entries.
+\hint{$B=A-\lambda I$ is upper triangular. If its diagonal has no zero,
+solve $Bx=0$ from the last row up; if $B_{kk}=0$, look at the span of its
+first $k$ columns.}
 \end{exercise}

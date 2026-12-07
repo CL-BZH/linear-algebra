@@ -46,7 +46,9 @@ distance from $w$ to the line $\R u$, which is
 $\abs{u_1w_2-u_2w_1}/\norm u$ (\cref{determinants:exr:height}); the product
 is $\abs{D(u,w)}$. The sign of $D(u,w)$ is positive when $w$ lies to the
 left of $u$ (turning counterclockwise from $u$ to $w$ by less than half a
-turn) and negative otherwise (\cref{determinants:fig:area}). The function
+turn), negative when $w$ lies to the right of $u$, and $D(u,w)=0$ exactly
+when $u$ and $w$ are collinear (\cref{determinants:fig:area}). This
+section is motivation only: nothing later depends on it. The function
 $D$ has three properties:
 \begin{itemize}
   \item it is linear in $u$ for fixed $w$, and linear in $w$ for fixed
@@ -100,15 +102,20 @@ $D(u,w+u)=3\cdot3-1\cdot4=5$. Exchanging $u$ and $w$ gives $D(w,u)=-5$.}
 \label{determinants:def:permutation}
 A \emph{permutation} of $\{1,\dots,n\}$ is a bijection
 $\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}$; we write it as the list
-$(\sigma(1),\dots,\sigma(n))$. The permutations form the set $\perm_n$,
-with $n!$ elements, which is closed under composition and inverses. An
+$(\sigma(1),\dots,\sigma(n))$. The permutations form the set $\perm_n$. An
 \emph{inversion} of $\sigma$ is a pair $i<j$ with $\sigma(i)>\sigma(j)$.
 The \emph{sign} of $\sigma$ is $\sgn\sigma=(-1)^{N(\sigma)}$, where
 $N(\sigma)$ is the number of inversions.
 \end{definition}
 
+A composite of bijections and the inverse of a bijection are bijections,
+so $\perm_n$ is closed under composition, written
+$\sigma\rho=\sigma\circ\rho$, and under inverses. Choosing
+$\sigma(1),\dots,\sigma(n)$ successively, with $n,n-1,\dots,1$ choices,
+gives $n!$ permutations.
+
 For example $\sigma=(2,3,1)\in\perm_3$ has the inversions $(1,3)$ and
-$(2,3)$ (since $2>1$ and $3>1$), so $\sgn\sigma=+1$. A
+$(2,3)$ (since $2>1$ and $3>1$), so $\sgn\sigma=+1$. For $i\ne j$, the
 \emph{transposition} $\tau_{ij}$ exchanges $i$ and $j$ and fixes
 everything else.
 
@@ -150,7 +157,10 @@ $\prod_{k<l}\frac{\sigma(l)-\sigma(k)}{l-k}=\sgn\sigma$.
 
 \emph{Step 2: transpositions.} Let $i<j$. The inversions of $\tau_{ij}$
 are $(i,j)$, and the pairs $(i,k)$ and $(k,j)$ for each $k$ with
-$i<k<j$: there are $1+2(j-i-1)$ of them, an odd number.
+$i<k<j$: there are $1+2(j-i-1)$ of them, an odd number. There are no
+others: a pair $(a,b)$, $a<b$, with $a,b\notin\{i,j\}$ is not moved; a
+pair $(k,i)$ or $(k,j)$ with $k<i$ becomes $(k,j)$ or $(k,i)$, still
+increasing; a pair $(i,k)$ or $(j,k)$ with $k>j$ likewise.
 
 \emph{Step 3: inverses.} $\sgn\sigma\,\sgn\sigma^{-1}=\sgn(\id)=1$, and
 both signs are $\pm1$.
@@ -166,13 +176,22 @@ both signs are $\pm1$.
 Let $m\ge1$. A map $\alpha\colon V^m=V\times\dots\times V\to\F$ is an
 \emph{$m$-linear form} if it is linear in each argument when the others
 are fixed. It is \emph{alternating} if $\alpha(v_1,\dots,v_m)=0$ whenever
-$v_i=v_j$ for some $i\ne j$. The alternating $m$-linear forms on $V$ form
-a vector space, written $\Lin^m_{\mathrm{alt}}(V)$.
+$v_i=v_j$ for some $i\ne j$. The set of alternating $m$-linear forms on
+$V$ is written $\Lin^m_{\mathrm{alt}}(V)$.
 \end{definition}
 
-That they form a vector space is checked as for $\Lin(V,W)$: sums and
-multiples of $m$-linear alternating forms are again $m$-linear and
-alternating.
+\begin{lemma}[The space of alternating forms]
+\label{determinants:lem:alt-space}
+$\Lin^m_{\mathrm{alt}}(V)$ is a subspace of the space $\F^{V^m}$ of all
+maps $V^m\to\F$.
+\end{lemma}
+
+\begin{proof}
+The zero map is $m$-linear and alternating. If $\alpha,\beta$ are, then
+$\alpha+\beta$ and $c\alpha$ are linear in each argument, as sums and
+multiples of linear maps (\cref{linear-maps:prop:operations}), and vanish
+when two arguments are equal.
+\end{proof}
 
 \begin{lemma}[Properties of alternating forms]
 \label{determinants:lem:alternating}
@@ -196,18 +215,28 @@ multilinearity and the alternating property,
   =\alpha(v,w)+\alpha(w,v).
 \]
 
-(ii) Every permutation is a product of transpositions: by induction on
-$m$, if $\sigma(m)=k$, then $\rho=\tau_{km}\sigma$ fixes $m$, and $\rho$
-restricted to $\{1,\dots,m-1\}$ is a product of transpositions by the
-induction hypothesis, so $\sigma=\tau_{km}\rho$ is too (with
-$\tau_{mm}=\id$). Reordering the arguments by one transposition changes
-the sign by (i), and $\sgn$ of a transposition is $-1$
-(\cref{determinants:prop:sign}). So, writing
-$\sigma=\tau_1\cdots\tau_k$, the value is multiplied by $(-1)^k=\sgn
-\sigma$.
+(ii) \emph{Step 1: every permutation is a product of transpositions}, by
+induction on $m$. For $m=1$, $\sigma=\id$ is the empty product. Let
+$m\ge2$ and $j=\sigma(m)$. If $j=m$ put $\rho=\sigma$; otherwise
+$\rho=\tau_{jm}\sigma$, which fixes $m$. Then $\rho$ restricted to
+$\{1,\dots,m-1\}$ is a product of transpositions by the induction
+hypothesis, so $\rho$ is, and so is $\sigma=\rho$ or
+$\sigma=\tau_{jm}\rho$.
+
+\emph{Step 2: the sign.} For $\sigma\in\perm_m$ and a transposition
+$\tau$, put $w_i=v_{\sigma(i)}$. Then
+$\alpha(v_{\sigma\tau(1)},\dots,v_{\sigma\tau(m)})
+=\alpha(w_{\tau(1)},\dots,w_{\tau(m)})=-\alpha(w_1,\dots,w_m)$ by (i). By
+induction on the number $r$ of factors in $\sigma=\tau_1\cdots\tau_r$
+(Step~1), $\alpha(v_{\sigma(1)},\dots,v_{\sigma(m)})
+=(-1)^r\alpha(v_1,\dots,v_m)$, and $(-1)^r=\sgn\sigma$ because every
+transposition has sign $-1$ and the sign is multiplicative
+(\cref{determinants:prop:sign}).
 
 (iii) By the linear dependence lemma (\cref{dimension:lem:dependence}),
-some $v_j$ is a combination $\sum_{i<j}c_iv_i$. Expanding in the $j$-th
+some $v_j$ is a combination $\sum_{i<j}c_iv_i$; if $j=1$, this says
+$v_1=0$, and $\alpha$ vanishes by linearity in the first argument. Expanding in
+the $j$-th
 argument, each term $c_i\alpha(\dots,v_i,\dots,v_i,\dots)$ has a repeated
 argument and vanishes.
 
@@ -289,16 +318,27 @@ form $\alpha_T$ defined by
 \[
   \alpha_T(w_1,\dots,w_n)=\alpha(Tw_1,\dots,Tw_n)
 \]
-is again $n$-linear and alternating (if $w_k=w_l$ then $Tw_k=Tw_l$). The
-map $\alpha\mapsto \alpha_T$ is linear, from a one-dimensional space to
-itself, and a linear map of a line is multiplication by a scalar: if
-$\alpha_0\ne0$ spans the line, $\alpha_{0,T}=c\,\alpha_0$ for some $c$,
-and then $(a\alpha_0)_T=c\,(a\alpha_0)$. So the scalar does not depend on
-the form.
+is again $n$-linear and alternating (if $w_k=w_l$ then $Tw_k=Tw_l$).
+
+\begin{lemma}[The scalar of an operator]
+\label{determinants:lem:det-scalar}
+For $T\in\Lin(V)$ there is exactly one $c\in\F$ with $\alpha_T=c\,\alpha$
+for every $\alpha\in\Lin^n_{\mathrm{alt}}(V)$.
+\end{lemma}
+
+\begin{proof}
+The map $\alpha\mapsto\alpha_T$ is linear, from the one-dimensional space
+$\Lin^n_{\mathrm{alt}}(V)$ (\cref{determinants:thm:line}) to itself. Let
+$\alpha_0\ne0$ span it. Then $\alpha_{0,T}=c\,\alpha_0$ for some $c$, and
+for every $\alpha=a\alpha_0$, $\alpha_T=a\,\alpha_{0,T}=c\,\alpha$. The
+scalar is unique: if also $\alpha_{0,T}=c'\alpha_0$, then
+$(c-c')\alpha_0=0$ with $\alpha_0\ne0$, so $c=c'$.
+\end{proof}
 
 \begin{definition}[Determinant of an operator]
 \label{determinants:def:det}
-The \emph{determinant} of $T\in\Lin(V)$ is the scalar $\det T$ such that
+The \emph{determinant} of $T\in\Lin(V)$ is the scalar $\det T$ of
+\cref{determinants:lem:det-scalar}, such that
 \[
   \alpha(Tw_1,\dots,Tw_n)=\det T\cdot\alpha(w_1,\dots,w_n)
 \]
@@ -333,9 +373,10 @@ $\alpha(cw_1,\dots,cw_n)=c^n\alpha(w_1,\dots,w_n)$ by multilinearity.
 (ii) $\alpha(STw_1,\dots,STw_n)=\det S\,\alpha(Tw_1,\dots,Tw_n)=\det S
 \det T\,\alpha(w_1,\dots,w_n)$.
 
-(iii) If $T$ is not invertible, it is not injective, so
-$Tv_1,\dots,Tv_n$ is dependent (an independent list of length $n$ would
-be a basis of $\Img T$, giving $\rank T=n$). Then
+(iii) If $T$ is not invertible, it is not injective
+(\cref{linear-maps:thm:operator-invertible}): pick $v\ne0$ with $Tv=0$
+and write $v=\sum_kc_kv_k$, not all $c_k=0$. Then $\sum_kc_kTv_k=0$, so
+$Tv_1,\dots,Tv_n$ is dependent. Then
 $\det T\,\alpha(v_1,\dots,v_n)=\alpha(Tv_1,\dots,Tv_n)=0$ by
 \cref{determinants:lem:alternating}(iii), so $\det T=0$. If $T$ is
 invertible, (i) and (ii) give $\det T\det T^{-1}=\det\id=1$.
@@ -389,8 +430,11 @@ method; row reduction is.
 \label{determinants:cor:consequences}
 Let $A,B\in\Fmn nn$.
 \begin{enumerate}
-  \item $\det(AB)=\det A\det B$; $A$ is invertible iff $\det A\ne0$; similar
-        matrices have the same determinant.
+  \item $\det(AB)=\det A\det B$; $A$ is invertible iff $\det A\ne0$ ($A$
+        is invertible iff $T_A$ is, since $T_{AB}=T_AT_B$ and
+        $T_{I_n}=\id$, \cref{linear-maps:thm:composite}); similar matrices have
+        the same
+        determinant.
   \item $\det A\tp=\det A$. Hence $\det A$ is also $n$-linear and
         alternating in the rows of $A$.
   \item If $A$ is upper or lower triangular, $\det A=A_{11}A_{22}\cdots
@@ -426,6 +470,33 @@ taken), and so on: $\sigma=\id$. The lower triangular case follows by
 the rows.
 \end{proof}
 
+\begin{proposition}[Block triangular matrices]
+\label{determinants:prop:block}
+Let $M=\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ with
+$A\in\Fmn kk$, $D\in\Fmn ll$, $B\in\Fmn kl$. Then $\det M=\det A\det D$.
+By induction, the determinant of a block upper triangular matrix with
+square diagonal blocks $A_1,\dots,A_m$ is $\det A_1\cdots\det A_m$.
+\end{proposition}
+
+\begin{proof}
+Let $n=k+l$. The entries $M_{ij}$ with $i>k$ and $j\le k$ are $0$. In
+Leibniz's formula, a term $\prod_jM_{\sigma(j)j}$ can be non-zero only if
+$\sigma(j)\le k$ for all $j\le k$. Then $\sigma$ maps $\{1,\dots,k\}$
+into, hence onto, itself, and therefore maps $\{k+1,\dots,n\}$ onto
+itself. Such a $\sigma$ is a pair $(\rho,\pi)\in\perm_k\times\perm_l$, with
+$\sigma(j)=\rho(j)$ for $j\le k$ and $\sigma(k+j)=k+\pi(j)$. Its
+inversions are those of $\rho$, those of $\pi$, and none between the two
+blocks (every value of the first block is smaller than every value of
+the second), so $\sgn\sigma=\sgn\rho\,\sgn\pi$. The product is
+$\prod_{j\le k}A_{\rho(j)j}\prod_{j\le l}D_{\pi(j)j}$, so
+\[
+  \det M=\Bigl(\sum_\rho\sgn\rho\prod_jA_{\rho(j)j}\Bigr)
+  \Bigl(\sum_\pi\sgn\pi\prod_jD_{\pi(j)j}\Bigr)=\det A\det D.
+\]
+For $m$ blocks, apply this with $A=A_1$ and $D$ the block triangular
+matrix of $A_2,\dots,A_m$, and use induction on $m$.
+\end{proof}
+
 \begin{example}[Determinant by row reduction]
 \label{determinants:ex:row-reduce}
 Let $A=\begin{psmallmatrix}0&2&1\\1&1&1\\2&4&5\end{psmallmatrix}$.
@@ -449,7 +520,8 @@ $0-1\cdot(2\cdot5-1\cdot4)+2\cdot(2\cdot1-1\cdot1)=-6+2=-4$.
 \label{determinants:sec:cofactors}
 % =====================================================================
 
-For $A\in\Fmn nn$ and $1\le i,j\le n$, let $A^{(ij)}\in\Fmn{n-1}{n-1}$ be
+Let $n\ge2$. For $A\in\Fmn nn$ and $1\le i,j\le n$, let
+$A^{(ij)}\in\Fmn{n-1}{n-1}$ be
 the matrix obtained by deleting row $i$ and column $j$, and
 $C_{ij}=(-1)^{i+j}\det A^{(ij)}$ the \emph{cofactor}.
 
@@ -481,12 +553,14 @@ $\det A=(-1)^{i+j-2}\det B=(-1)^{i+j}\det A^{(ij)}=C_{ij}$, by Step~1.
 \emph{Step 3: the column expansion.} Column $j$ of $A$ is
 $\sum_iA_{ij}e_i$. By linearity of $\det$ in column $j$, $\det A$ is the
 sum over $i$ of $A_{ij}$ times the determinant of $A$ with column $j$
-replaced by $e_i$. That matrix has the same $(i,j)$-minor as $A$, so by
-Step~2 its determinant is $C_{ij}$.
+replaced by $e_i$. That matrix has the same submatrix $A^{(ij)}$ as $A$,
+so by Step~2 its determinant is $C_{ij}$.
 
 \emph{Step 4: the row expansion.} Apply Step~3 to $A\tp$ and use
-$\det A\tp=\det A$ (\cref{determinants:cor:consequences}); the minors of
-$A\tp$ are the transposes of those of $A$.
+$\det A\tp=\det A$ (\cref{determinants:cor:consequences}):
+$(A\tp)^{(ij)}=(A^{(ji)})\tp$, so the cofactor $C_{ij}$ of $A\tp$ is the
+cofactor $C_{ji}$ of $A$, and the expansion of $\det A\tp$ along column $i$
+is the expansion of $\det A$ along row $i$.
 \end{proof}
 
 \begin{definition}[Adjugate]
@@ -508,8 +582,12 @@ $k=j$ it is $\det A$ by the expansion along column $j$. For $k\ne j$, it is
 the expansion along column $k$ of the matrix $A'$ obtained from $A$ by
 replacing column $k$ with column $j$ (the cofactors $C_{ik}$ do not
 involve column $k$). $A'$ has two equal columns, so the entry is
-$\det A'=0$. The product in the other order is treated with rows in the
-same way.
+$\det A'=0$. In the other order, the $(i,k)$ entry of
+$A\operatorname{adj}A$ is $\sum_jA_{ij}C_{kj}$: for $k=i$ it is the
+expansion along row $i$, and for $k\ne i$ it is the expansion along row
+$k$ of the matrix obtained from $A$ by replacing row $k$ with row $i$,
+which has two equal rows, so its determinant is $0$
+(\cref{determinants:cor:consequences}(ii)).
 \end{proof}
 
 \begin{corollary}[Cramer's rule]
@@ -543,7 +621,9 @@ columns $w_1,\dots,w_n$.
 \begin{theorem}[Volume of a parallelepiped]
 \label{determinants:thm:volume}
 For $T\in\Lin(\R^n)$ and every Lebesgue measurable set $E\subseteq\R^n$,
-$\lambda(T(E))=\abs{\det T}\,\lambda(E)$. In particular the parallelepiped
+$\lambda(T(E))=\abs{\det T}\,\lambda(E)$, where $\lambda$ denotes
+Lebesgue measure on $\R^n$ (\emph{Measure Theory}). In particular the
+parallelepiped
 spanned by $w_1,\dots,w_n$ has volume $\abs{\det(w_1\cdots w_n)}$.
 \end{theorem}
 
@@ -552,7 +632,9 @@ Calculus for Machine Learning} (chapter on measures, theorem on linear
 images of Lebesgue measure). Its idea is visible here: both sides are
 multiplicative in $T$ (\cref{determinants:thm:properties}), so it suffices
 to check them on elementary matrices, by which every invertible matrix is
-a product (\cref{linear-maps:cor:elementary-product}); scaling one coordinate
+a product (\cref{linear-maps:cor:elementary-product}); if $T$ is not
+invertible, $T(E)$ lies in a proper subspace, of measure $0$, and both
+sides are $0$. Scaling one coordinate
 multiplies volumes by $\abs c$, an exchange of coordinates preserves them,
 and a shear preserves them by Cavalieri's principle, as in
 \cref{determinants:fig:area}. For $n=2$ it is the computation of
@@ -623,8 +705,12 @@ through the exterior algebra, revisited in \cref{ch:exterior}).
 
 \begin{exercise}[The height of a parallelogram]
 \label{determinants:exr:height}
-Let $u,w\in\R^2$ with $u\ne0$. Show that the distance from $w$ to the
-line $\R u$, that is $\min_{t\in\R}\norm{w-tu}$, equals
+Let $u,w\in\R^2$ with $u\ne0$, and $\norm x=\sqrt{x_1^2+x_2^2}$. Show
+that the distance from $w$ to the line $\R u$, that is
+\[
+  \min_{t\in\R}\norm{w-tu},
+\]
+equals
 $\abs{u_1w_2-u_2w_1}/\norm u$.
 \hint{minimise the quadratic $t\mapsto\norm{w-tu}^2$.}
 \end{exercise}
@@ -651,13 +737,6 @@ $\det A=0$.
 \label{determinants:exr:char2}
 On $\F_2^2$ let $\alpha(x,y)=x_1y_1$. Show that $\alpha$ is bilinear and
 antisymmetric but not alternating.
-\end{exercise}
-
-\begin{exercise}[Block triangular matrices]
-\label{determinants:exr:block}
-Let $M=\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ with
-$A\in\Fmn kk$, $D\in\Fmn ll$, $B\in\Fmn kl$. Show that
-$\det M=\det A\det D$.
 \end{exercise}
 
 \begin{exercise}[Vandermonde determinant]

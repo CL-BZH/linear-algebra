@@ -13,7 +13,9 @@ $A(0,1)=(1,3)=(1,1)+2(0,1)$.
 % ---------------------------------------------------------------------
 \solution{jordan:exr:three}
 $A$ is block diagonal with blocks $B=\begin{psmallmatrix}3&1\\-1&1
-\end{psmallmatrix}$ and $(2)$; $\chi_B=t^2-4t+4$, so $\chi_A=(t-2)^3$.
+\end{psmallmatrix}$ and $(2)$; $\chi_B=t^2-4t+4$, so $\chi_A=(t-2)^3$
+(block determinant over $\F[t]$,
+Proposition~\ref*{book-eigen:prop:det-poly-rules}(iii)).
 \[
   A-2I=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix},\qquad
   (A-2I)^2=\begin{pmatrix}1-1&1-1&0\\-1+1&-1+1&0\\0&0&0\end{pmatrix}=0.
@@ -23,8 +25,11 @@ Theorem~\ref*{book-jordan:thm:jordan} there are $2$ blocks, of which
 $3-2=1$ has size at least $2$: the Jordan form is $J_2(2)\oplus J_1(2)$.
 
 A Jordan basis: $v=e_1$ has $(A-2I)e_1=(1,-1,0)\ne0$, which gives the
-chain $e_1\mapsto(1,-1,0)\mapsto0$. Complete with $e_3$, an eigenvector
-independent of $(1,-1,0)$. In the basis $(1,-1,0)$, $e_1$, $e_3$:
+chain $e_1\mapsto(1,-1,0)\mapsto0$. Complete with $e_3$, an eigenvector.
+The three vectors $(1,-1,0)$, $e_1$, $e_3$ form a basis: the matrix with
+these columns,
+$\begin{psmallmatrix}1&1&0\\-1&0&0\\0&0&1\end{psmallmatrix}$, has
+determinant $1\ne0$. In the basis $(1,-1,0)$, $e_1$, $e_3$:
 $Ae_1=(3,-1,0)=2e_1+(1,-1,0)$, so the matrix is
 $\begin{psmallmatrix}2&1&0\\0&2&0\\0&0&2\end{psmallmatrix}$.
 
@@ -42,7 +47,10 @@ determined by the list of block sizes, a list of positive integers adding
 up to $4$, up to order (Corollary~\ref*{book-jordan:cor:similar}). These
 are $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$: five classes, with Jordan forms
 $J_4(0)$, $J_3(0)\oplus J_1(0)$, $J_2(0)\oplus J_2(0)$,
-$J_2(0)\oplus J_1(0)\oplus J_1(0)$ and the zero matrix.
+$J_2(0)\oplus J_1(0)\oplus J_1(0)$ and the zero matrix. Each of these
+block diagonal matrices is nilpotent (its $4$th power is $0$), so each
+list occurs, and two of them are similar iff they have the same blocks
+(Corollary~\ref*{book-jordan:cor:similar}).
 
 % ---------------------------------------------------------------------
 \solution{jordan:exr:commutator}

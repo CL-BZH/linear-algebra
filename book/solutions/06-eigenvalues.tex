@@ -40,14 +40,18 @@ Corollary~\ref*{book-eigen:cor:factor-R}.
 
 % ---------------------------------------------------------------------
 \solution{eigen:exr:minimal}
-(a) $P^2-P=0$, so $m_P$ divides $t^2-t=t(t-1)$. It is not $t$ (as
-$P\ne0$) nor $t-1$ (as $P\ne\id$), nor $1$; so $m_P=t^2-t$.
+(a) $P^2-P=0$, so $m_P$ divides $t^2-t=t(t-1)$. A monic divisor of
+degree $1$ is some $t-c$, and its root $c$ is a root of $t(t-1)$
+(Corollary~\ref*{book-eigen:cor:roots}), so it is $t$ or $t-1$. It is not
+$t$ (as $P\ne0$) nor $t-1$ (as $P\ne\id$), nor $1$ (as $\id\ne0$); so
+$m_P=t^2-t$.
 
 (b) $D^{m+1}=0$ on $\Poly_m(\R)$, since each derivative lowers the degree
-by one. So $m_D$ divides $t^{m+1}$, hence is $t^k$ for some $k\le m+1$
-(a monic divisor of $t^{m+1}$ has only the root $0$, so it is a power of
-$t$, by Corollary~\ref*{book-eigen:cor:roots}). But
-$D^mt^m=m!\ne0$, so $k=m+1$: $m_D=t^{m+1}$.
+by one. So $t^{m+1}$ annihilates $D$, and $\deg m_D\le m+1$. Let
+$p=\sum_{k\le m}c_kt^k\ne0$ and let $j$ be the smallest index with
+$c_j\ne0$. Then $p(D)t^j=\sum_{k\ge j}c_kD^kt^j=c_j\,j!\ne0$, because
+$D^kt^j=0$ for $k>j$. So no non-zero polynomial of degree at most $m$
+annihilates $D$, and $m_D=t^{m+1}$.
 
 (c) $c\,\id-c\,\id=0$, so $m=t-c$ (no monic polynomial of degree $0$
 annihilates an operator on a non-zero space).
@@ -87,9 +91,11 @@ $TS(Tv)=T(STv)=\lambda Tv$: $\lambda$ is an eigenvalue of $TS$. By
 symmetry, the converse holds.
 
 \emph{The eigenvalue $0$.} $0$ is an eigenvalue of $ST$ iff $ST$ is not
-invertible, iff $\det S\det T=0$
-(Theorem~\ref*{book-determinants:thm:properties}), and the same condition
-characterises $TS$.
+injective, iff $ST$ is not invertible
+(Theorem~\ref*{book-linear-maps:thm:operator-invertible}). If $TS$ were
+invertible, $T$ would be surjective and $S$ injective, hence both
+invertible (same theorem), and so would $ST$ be. So if $0$ is an
+eigenvalue of $ST$, it is one of $TS$, and by symmetry conversely.
 
 % ---------------------------------------------------------------------
 \solution{eigen:exr:companion}
@@ -101,8 +107,8 @@ Expand $\det(tI-C)$ along the first row:
   =t\bigl(t(t+a_2)+a_1\bigr)+a_0,
 \]
 which is $t^3+a_2t^2+a_1t+a_0$. (The expansion along a row is valid over
-$\F[t]$: its proof uses only Leibniz's formula and Step~2 of
-Lemma~\ref*{book-eigen:lem:det-poly}.) For the minimal polynomial: $Ce_1=e_2$
+$\F[t]$ by Proposition~\ref*{book-eigen:prop:det-poly-rules}(iv).) For the
+minimal polynomial: $Ce_1=e_2$
 and $C^2e_1=e_3$, so for $p=c_0+c_1t+c_2t^2\ne0$,
 $p(C)e_1=c_0e_1+c_1e_2+c_2e_3\ne0$. No non-zero polynomial of degree at
 most $2$ annihilates $C$, so $\deg m_C\ge3$. Moreover $\chi_C(C)=0$:
@@ -114,8 +120,19 @@ $m_C=\chi_C$.
 
 % ---------------------------------------------------------------------
 \solution{eigen:exr:triangular}
-If $A$ is upper triangular, so is $tI-A$, with diagonal entries
-$t-A_{jj}$. Its determinant is the product of the diagonal (the proof of
-Corollary~\ref*{book-determinants:cor:consequences}(iii) only uses
-Leibniz's formula), so $\chi_A=\prod_j(t-A_{jj})$, whose roots are the
-$A_{jj}$.
+Let $A\in\Fmn nn$ be upper triangular, $\lambda\in\F$ and $B=A-\lambda I$,
+upper triangular with diagonal entries $B_{jj}=A_{jj}-\lambda$. The scalar
+$\lambda$ is an eigenvalue iff $B$ is not injective.
+
+If no $B_{jj}$ is $0$, let $Bx=0$. Row $n$ reads $B_{nn}x_n=0$, so
+$x_n=0$; if $x_{j+1}=\dots=x_n=0$, row $j$ reads $B_{jj}x_j=0$, so
+$x_j=0$. Hence $x=0$, $B$ is injective, and $\lambda$ is not an
+eigenvalue.
+
+If $B_{kk}=0$ for some $k$, the first $k$ columns of $B$ have zero entries
+in rows $k,\dots,n$ (column $j<k$ below the diagonal, column $k$ from the
+diagonal down). So they lie in $\spn(e_1,\dots,e_{k-1})$, of dimension
+$k-1$, and these $k$ columns are dependent
+(Proposition~\ref*{book-dimension:prop:right-length}): $Bx=0$ for some $x\ne0$,
+and
+$\lambda=A_{kk}$ is an eigenvalue.

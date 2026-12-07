@@ -37,6 +37,7 @@ so $\det A=1\cdot1+0\cdot C_{22}+1\cdot2=3$.
 $2\times$row~1 from row~2 and $4\times$row~1 from row~3, then row~2 from
 row~3:
 \[
+  \begin{pmatrix}2&1&3\\1&0&1\\4&1&2\end{pmatrix}\to
   \begin{pmatrix}1&0&1\\2&1&3\\4&1&2\end{pmatrix}\to
   \begin{pmatrix}1&0&1\\0&1&1\\0&1&-2\end{pmatrix}\to
   \begin{pmatrix}1&0&1\\0&1&1\\0&0&-3\end{pmatrix}.
@@ -57,23 +58,6 @@ $\alpha(x,y)=x_1y_1$ is linear in $x$ for fixed $y$ and in $y$ for fixed
 $x$. It is symmetric, $\alpha(y,x)=y_1x_1=\alpha(x,y)$, and in $\F_2$
 we have $-a=a$, so $\alpha(y,x)=-\alpha(x,y)$: it is antisymmetric. But
 $\alpha(e_1,e_1)=1\ne0$, so it is not alternating.
-
-% ---------------------------------------------------------------------
-\solution{determinants:exr:block}
-Let $n=k+l$. The entries $M_{ij}$ with $i>k$ and $j\le k$ are $0$. In
-Leibniz's formula, a term $\prod_jM_{\sigma(j)j}$ can be non-zero only if
-$\sigma(j)\le k$ for all $j\le k$. Then $\sigma$ maps $\{1,\dots,k\}$
-into, hence onto, itself, and therefore maps $\{k+1,\dots,n\}$ onto
-itself. Such a $\sigma$ is a pair $(\rho,\pi)\in\perm_k\times\perm_l$, with
-$\sigma(j)=\rho(j)$ for $j\le k$ and $\sigma(k+j)=k+\pi(j)$. Its
-inversions are those of $\rho$, those of $\pi$, and none between the two
-blocks (every value of the first block is smaller than every value of
-the second), so $\sgn\sigma=\sgn\rho\,\sgn\pi$. The product is
-$\prod_{j\le k}A_{\rho(j)j}\prod_{j\le l}D_{\pi(j)j}$, so
-\[
-  \det M=\Bigl(\sum_\rho\sgn\rho\prod_jA_{\rho(j)j}\Bigr)
-  \Bigl(\sum_\pi\sgn\pi\prod_jD_{\pi(j)j}\Bigr)=\det A\det D.
-\]
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:vandermonde}
@@ -98,15 +82,21 @@ by the induction hypothesis.
 \emph{Interpolation.} The matrix of $E\colon p\mapsto(p(r_0),\dots,
 p(r_m))$ in the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$ has entry
 $r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
-$V(r_0,\dots,r_m)$. Its determinant is a product of non-zero factors
-$r_j-r_i$, so it is invertible, and so is $E$.
+$V(r_0,\dots,r_m)$. Its determinant is a product of factors $r_j-r_i$,
+$i<j$, which are non-zero because the $r_k$ are distinct. So the matrix
+is invertible (Corollary~\ref*{book-determinants:cor:consequences}(i)),
+and so is $E$, since a map between spaces of the same finite dimension is
+invertible iff its matrix is
+(Theorem~\ref*{book-linear-maps:thm:L-matrices}).
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:triangle}
 The triangle with vertices $0$, $u$, $w$ is half the parallelogram built
 on $u$ and $w$: the diagonal from $u$ to $w$ cuts the parallelogram into
 this triangle and its image under the point reflection
-$x\mapsto u+w-x$, which preserves areas. For $u=(4,1)$, $w=(1,3)$ the
+$x\mapsto u+w-x$, which preserves areas (point reflections and translations
+preserve areas, and $\abs{D(u,w)}$ is the area of the parallelogram:
+Theorem~\ref*{book-determinants:thm:volume}). For $u=(4,1)$, $w=(1,3)$ the
 area is $\frac12\abs{4\cdot3-1\cdot1}=\frac{11}2$.
 
 The second triangle is the first one translated by $(1,1)$ (subtract

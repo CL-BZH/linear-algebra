@@ -8,9 +8,6 @@ an inner product with a fixed vector (Riesz). $V=U\oplus U^\perp$, and the
 orthogonal projection $P_Uv$ is the point of $U$ closest to $v$, which solves
 least squares through the normal equations $A^*Ax=A^*b$.}
 
-\noindent Throughout, $\K$ is $\R$ or $\C$, $\conj a$ is the complex conjugate
-of $a$, and, after the first box, $V$ is an inner product space over $\K$.
-
 \esssection{Inner products and norms}
 
 \begin{essdef}[3]{Inner product, norm}{inner:def:inner}
@@ -60,10 +57,9 @@ product (\exr{inner:exr:parallelogram}).
 
 \begin{essthm}[3]{Orthonormal lists}{inner:prop:orthonormal}
 A list $e_1,\dots,e_m$ in an inner product space $V$ is orthonormal if
-$\inner{e_j}{e_k}=\delta_{jk}$
-(\bk{inner:def:orthonormal}). Then $\norm{\sum_ka_ke_k}^2=\sum_k\abs{a_k}^2$,
-so the list is independent. If $e_1,\dots,e_n$ is an orthonormal basis of $V$,
-then for every $v\in V$,
+$\inner{e_j}{e_k}=\delta_{jk}$ (\bk{inner:def:orthonormal}). Then
+$\norm{\sum_ka_ke_k}^2=\sum_k\abs{a_k}^2$, so the list is independent. If
+$e_1,\dots,e_n$ is an orthonormal basis of $V$, then for every $v\in V$,
 \[
   v=\sum_{k=1}^n\inner v{e_k}e_k,\qquad\norm v^2=\sum_{k=1}^n
   \abs{\inner v{e_k}}^2\quad\text{(Parseval)}.
@@ -117,9 +113,8 @@ V-\dim U$ and $(U^\perp)^\perp=U$.
 
 \begin{essthm}[3]{Orthogonal projection}{inner:prop:projection}
 For a finite-dimensional subspace $U$ of an inner product space $V$, the
-orthogonal projection $P_U$ sends
-$v$ to its component $u\in U$ in $V=U\oplus U^\perp$
-(\bk{inner:def:projection}). It is linear, $P_U^2=P_U$, $\Img P_U=U$,
+orthogonal projection $P_U$ sends $v$ to its component $u\in U$ in $V=U\oplus
+U^\perp$ (\bk{inner:def:projection}). It is linear, $P_U^2=P_U$, $\Img P_U=U$,
 $\Ker P_U=U^\perp$, $v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
 $P_Uv=\sum_k\inner v{e_k}e_k$ for an orthonormal basis $(e_k)$ of $U$. On
 $\K^n$ with the standard inner product, if the columns of $Q$ are an
@@ -137,9 +132,8 @@ $U$ the span of the list, and $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$.
 
 \begin{essthm}[3]{Best approximation}{inner:thm:best}
 Let $U$ be a finite-dimensional subspace of an inner product space $V$ and
-$v\in V$. For every
-$u\in U$, $\norm{v-P_Uv}\le\norm{v-u}$, with equality only if $u=P_Uv$: by
-Pythagoras, $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
+$v\in V$. For every $u\in U$, $\norm{v-P_Uv}\le\norm{v-u}$, with equality only
+if $u=P_Uv$: by Pythagoras, $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Least squares}{inner:thm:least-squares}
@@ -199,8 +193,7 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
   \item \exr{inner:exr:plane}: the projection of $(1,2,3)$ on the plane
         $x_1+x_2+x_3=0$ is $(-1,0,1)$, at distance $2\sqrt3$ (\stars{3}).
   \item \exr{inner:exr:rank-one}: for $a\ne0$ in $\R^n$, the projection onto
-        $\spn(a)$ has matrix
-        $aa\tp/(a\tp a)$ (\stars{3}).
+        $\spn(a)$ has matrix $aa\tp/(a\tp a)$ (\stars{3}).
   \item \exr{inner:exr:cs}: $(\sum_ka_k)^2\le n\sum_ka_k^2$ and
         $(\int_0^1f)^2\le\int_0^1f^2$ from Cauchy--Schwarz, with the cases
         of equality (\stars{3}).

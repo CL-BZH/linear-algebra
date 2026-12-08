@@ -10,12 +10,6 @@ terms; unlike matrix rank it is hard to compute and best approximations may
 not exist. The Tucker decomposition and the higher-order SVD compress each
 mode by an SVD of the unfolding.}
 
-\noindent Throughout, $\F=\R$, and a tensor
-$T\in\R^{n_1}\otimes\dots\otimes\R^{n_k}$ is identified with its array of
-coordinates $(T_{i_1\dots i_k})\in\R^{n_1\times\dots\times n_k}$ in the basis
-$e_{i_1}\otimes\dots\otimes e_{i_k}$; $k$ is its order, and index $j$ its
-mode $j$.
-
 \esssection{Contractions}
 
 \begin{essthm}[2]{What \texttt{einsum} computes}{computation:prop:einsum}
@@ -79,10 +73,9 @@ T_{(j)}\le\rank T\le\prod_{i\ne j}n_i$ for every $j$
 
 \begin{esspitfall}
 \begin{tight}
-  \item For order at least $3$, tensor rank behaves unlike matrix rank.
-        The tensor
-        $W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$, for
-        independent $a,b\in\R^2$, has rank $3$, but it is the limit of
+  \item For order at least $3$, tensor rank behaves unlike matrix rank. The
+        tensor $W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes
+        a$, for independent $a,b\in\R^2$, has rank $3$, but it is the limit of
         $\frac1\eps((a+\eps b)^{\otimes3}-a^{\otimes3})$, of rank at most $2$:
         the tensors of rank at most $2$ do not form a closed set, and $W$ has
         no best approximation of rank $2$ (\bk{computation:ex:border}).
@@ -133,9 +126,8 @@ possible.
   \item \exr{computation:exr:border}: the expansion behind the border-rank
         example, and $\rank W\ge2$ from its multilinear rank $(2,2,2)$
         (\stars{1}).
-  \item \exr{computation:exr:cost}: for $A\in\R^{m\times n}$,
-  $B\in\R^{n\times p}$,
-        $C\in\R^{p\times q}$, $(AB)C$ is cheaper than $A(BC)$ iff
-        $\frac1q+\frac1n<\frac1p+\frac1m$ (\stars{2}).
+  \item \exr{computation:exr:cost}: for $A\in\R^{m\times n}$, $B\in\R^{n\times
+  p}$, $C\in\R^{p\times q}$, $(AB)C$ is cheaper than $A(BC)$ iff
+  $\frac1q+\frac1n<\frac1p+\frac1m$ (\stars{2}).
 \end{tight}
 \end{essexercises}

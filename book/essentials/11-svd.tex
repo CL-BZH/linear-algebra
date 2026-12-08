@@ -1,0 +1,165 @@
+% Essentials of Chapter 11: The Singular Value Decomposition
+\esschapter{ch:svd}{The Singular Value Decomposition}{Every linear map
+between inner product spaces sends an orthonormal basis $e_k$ to orthogonal
+vectors $\sigma_kf_k$: $A=U\Sigma V^*$, with the singular values
+$\sigma_k=\sqrt{\text{eigenvalues of }A^*A}$. The largest is the operator
+norm, and their squares add up to the squared Frobenius norm. The SVD gives
+the pseudo-inverse, the minimal-norm least-squares solution; truncating it
+gives the best approximation of low rank (Eckart--Young); applied to centred
+data, it gives the principal components.}
+
+\noindent Throughout, $V$ and $W$ are finite-dimensional inner product
+spaces over $\K=\R$ or $\C$, $\dim V=n$, $\dim W=m$, and $T\in\Lin(V,W)$.
+
+\esssection{The decomposition}
+
+\begin{essdef}[3]{Singular values}{svd:def:singular-values}
+The singular values of $T$ are the square roots of the eigenvalues of the
+positive operator $T^*T$, repeated according to multiplicity and in
+decreasing order: $\sigma_1\ge\dots\ge\sigma_n\ge0$.
+\end{essdef}
+
+\begin{essthm}[3]{Singular value decomposition}{svd:thm:svd}
+Let $r=\rank T$. There are orthonormal bases $e_1,\dots,e_n$ of $V$ and
+$f_1,\dots,f_m$ of $W$ with $Te_k=\sigma_kf_k$ for $k\le r$ and $Te_k=0$ for
+$k>r$, where $\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular
+values. So $Tv=\sum_{k\le r}\sigma_k\inner v{e_k}f_k$, and $T^*f_k=\sigma_ke_k$
+($k\le r$). In matrix form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$,
+with unitary matrices $U\in\K^{m\times m}$ (columns $f_k$) and
+$V\in\K^{n\times n}$ (columns $e_k$; here $V$ is a matrix, not the space)
+and $\Sigma\in\R^{m\times n}$ zero except $\Sigma_{kk}=\sigma_k$;
+equivalently $A=\sum_{k\le r}\sigma_kf_ke_k^*$.
+\end{essthm}
+
+\begin{essproof}[3]{Diagonalise $T^*T$, then normalise the images}{svd:thm:svd}
+\emph{Step 1.} The spectral theorem gives an orthonormal basis $e_k$ with
+$T^*Te_k=\sigma_k^2e_k$. \emph{Step 2.} $\inner{Te_j}{Te_k}=\inner{T^*Te_j}
+{e_k}=\sigma_j^2\delta_{jk}$, so the $Te_k$ are orthogonal with
+$\norm{Te_k}=\sigma_k$; exactly $r$ of them are non-zero. \emph{Step 3.}
+$f_k=Te_k/\sigma_k$ for $k\le r$ are orthonormal; extend them to an
+orthonormal basis of $W$.
+\end{essproof}
+
+\begin{essthm}[2]{Any such form shows the singular values}{svd:prop:converse}
+If $(e_k)_{k\le n}$ and $(f_k)_{k\le m}$ are orthonormal bases of $V$ and $W$,
+$p\le\min(m,n)$, $s_1,\dots,s_p\ge0$, $Te_k=s_kf_k$ for $k\le p$ and $Te_k=0$
+for $k>p$, then the
+singular values of $T$ are the $s_k$ in decreasing order, completed by
+zeros.
+\end{essthm}
+
+\begin{essex}[3]{A $2\times2$ SVD}{svd:ex:svd}
+For $A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$,
+$A\tp A=\begin{psmallmatrix}25&20\\20&25\end{psmallmatrix}$ has eigenvalues
+$45$ and $5$, with $e_1=\frac1{\sqrt2}(1,1)$, $e_2=\frac1{\sqrt2}(1,-1)$. So
+$\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$, $f_1=\frac{(1,3)}{\sqrt{10}}$ and
+$f_2=\frac{(3,-1)}{\sqrt{10}}$. The eigenvalues of $A$ are $3$ and $5$: the
+singular values are not the eigenvalues.
+\end{essex}
+
+\begin{essmethod}[3]{compute an SVD}
+\begin{steps}
+  \item Diagonalise $A^*A$ orthogonally: eigenvalues $\sigma_k^2$ in
+        decreasing order, orthonormal eigenvectors $e_k$.
+  \item For $\sigma_k>0$, put $f_k=Ae_k/\sigma_k$; they are orthonormal.
+  \item Complete the $f_k$ to an orthonormal basis of $\K^m$ if $r<m$; then
+        $U=(f_1\cdots f_m)$, $V=(e_1\cdots e_n)$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Singular values are not the absolute values of the eigenvalues in
+        general: $\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ has
+        eigenvalues $0,0$ and singular values $1,0$. They are for normal
+        operators over $\C$ and self-adjoint ones over $\R$; over $\R$ the
+        rotation by $\frac\pi2$ has singular values $1,1$ and no eigenvalue
+        (\exr{svd:exr:normal}).
+  \item The singular vectors are not unique: a sign can be changed, or a
+        basis of an eigenspace of $T^*T$ rotated. The singular values, and
+        the pseudo-inverse, do not depend on this choice.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Norms and the pseudo-inverse}
+
+\begin{essthm}[3]{Norms and singular values}{svd:thm:norms}
+The operator norm is $\norm T=\max\{\norm{Tv}:\norm v=1\}$ and the Frobenius
+norm of a matrix is $\norm A_F=(\sum_{i,j}\abs{A_{ij}}^2)^{1/2}=
+\sqrt{\tr(A^*A)}$ (\bk{svd:def:norms}). Then $\norm{Tv}\le\sigma_1\norm v$,
+with equality at the first right singular vector $e_1$, so
+$\norm T=\sigma_1$; and for a matrix $A$ with non-zero singular values
+$\sigma_1,\dots,\sigma_r$, $\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
+\end{essthm}
+
+\begin{essdef}[3]{Moore--Penrose pseudo-inverse}{svd:def:pinv}
+With the bases of the SVD, the pseudo-inverse $\pinv T\in\Lin(W,V)$ is the
+linear map with $\pinv Tf_k=\frac1{\sigma_k}e_k$ for $k\le r$ and $\pinv
+Tf_k=0$ for $k>r$. For matrices, $\pinv A=V\Sigma^+U^*$, where $\Sigma^+\in
+\R^{n\times m}$ has $\Sigma^+_{kk}=1/\sigma_k$ for $k\le r$ and zeros
+elsewhere.
+\end{essdef}
+
+\begin{essthm}[3]{Characterisation of the pseudo-inverse}{svd:thm:pinv}
+For $w\in W$, $\pinv Tw$ is the unique vector of $(\Ker T)^\perp$ with
+$T\pinv Tw=P_{\Img T}w$; equivalently, among the minimisers of
+$\norm{Tv-w}$, it is the one of smallest norm. Moreover $T\pinv T=P_{\Img
+T}$ and $\pinv TT=P_{(\Ker T)^\perp}$. If $T$ is invertible, $\pinv
+T=T^{-1}$.
+\end{essthm}
+
+\esssection{Low-rank approximation and principal components}
+
+\begin{essthm}[3]{Eckart--Young}{svd:thm:eckart-young}
+Let $A\in\K^{m\times n}$ have rank $r$ and SVD $A=\sum_{j\le r}\sigma_jf_j
+e_j^*$, and for $0\le k<r$ let $A_k=\sum_{j\le k}\sigma_jf_je_j^*$ be the
+truncated SVD. For every $B\in\K^{m\times n}$ of rank at most $k$,
+\[
+  \norm{A-B}\ge\norm{A-A_k}=\sigma_{k+1},\qquad
+  \norm{A-B}_F\ge\norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2}.
+\]
+\end{essthm}
+
+\begin{essproof}[1]{Interlacing under a rank-$k$ perturbation}{svd:thm:eckart-young}
+\emph{Step 1.} If $\rank B\le k$ and $C=A-B$, then
+$\sigma_{i+k}(A)\le\sigma_i(C)$ (\bk{svd:lem:weyl}). \emph{Step 2.} For
+$i=1$ this gives $\norm C=\sigma_1(C)\ge\sigma_{k+1}(A)$; summing the squares
+over $i$ gives the Frobenius bound.
+\end{essproof}
+
+\begin{essthm}[2]{Principal components}{svd:thm:pca}
+Let $x_1,\dots,x_N\in\R^n$ have mean $\bar x$, let $X\in\R^{N\times n}$ have
+rows $(x_i-\bar x)\tp$, and $C=\frac1NX\tp X$ the sample covariance matrix.
+Let $X=U\Sigma_XV\tp$ be an SVD, with singular values $s_1\ge s_2\ge\dots$
+and right singular vectors $v_1,v_2,\dots$. The variance $w\tp Cw$ along a
+unit vector $w$ is maximal at $w=v_1$, with value $s_1^2/N$, and, among
+$w\perp v_1,\dots,v_{k-1}$, at $w=v_k$, with value $s_k^2/N$. Among the
+subspaces of dimension $k$, $\spn(v_1,\dots,v_k)$ minimises the mean
+squared distance of the centred points to the subspace, which is then
+$\frac1N\sum_{j>k}s_j^2$.
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{svd:exr:normal}: for normal operators over $\C$, and self-adjoint
+        ones over $\R$, the singular values are the absolute values of the
+        eigenvalues; not for $\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$
+        (\stars{3}).
+  \item \exr{svd:exr:det}: $\abs{\det A}=\sigma_1\cdots\sigma_n$
+        (\stars{3}).
+  \item \exr{svd:exr:inverse-norm}: $\norm{A^{-1}}=1/\sigma_n$ (\stars{3}).
+  \item \exr{svd:exr:pinv}: $A=\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}$
+        has $\pinv A=\frac1{25}A$, and the minimal-norm least-squares
+        solution of $Ax=(1,0)$ is $\frac1{25}(1,2)$ (\stars{3}).
+  \item \exr{svd:exr:penrose}: $X=\pinv A$ satisfies the four Penrose
+        equations (\stars{2}).
+  \item \exr{svd:exr:rank-one}: the best rank-one approximation of
+        $\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$ is
+        $\frac32\begin{psmallmatrix}1&1\\3&3\end{psmallmatrix}$, with error
+        $\sqrt5$ in both norms (\stars{2}).
+  \item \exr{svd:exr:adjoint}: $T$ and $T^*$ have the same non-zero singular
+        values (\stars{2}).
+\end{tight}
+\end{essexercises}

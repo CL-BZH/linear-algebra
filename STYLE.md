@@ -1,10 +1,11 @@
 # Style guide
 
-Conventions shared by the book and its solutions volume. All environments
-and macros are defined in `tex/style.tex`; the visual language is the one
-of the companion books of the series (*Real Analysis*, *Topology*,
-*Measure Theory*, *Functional Analysis*). Documents use only the
-environments listed here.
+Conventions shared by the book, its solutions volume and the Essentials.
+All environments and macros are defined in `tex/style.tex` (and, for the
+Essentials, `tex/essentials.tex`); the visual language is the one of the
+companion books of the series (*Real Analysis*, *Topology*, *Measure
+Theory*, *Functional Analysis*). Documents use only the environments
+listed here.
 
 ## Structure of a chapter of the book
 
@@ -35,6 +36,35 @@ references use `\cref`.
 Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced by
 `\solution{slug:exr:name}`; the solutions volume reads the numbers from
 `book/main.aux` (package `xr-hyper`, prefix `book-`).
+
+## Structure of a chapter of the Essentials
+
+One file per chapter of the book in `book/essentials/`, opened by
+`\esschapter{chapter label}{title}{what to retain, in one or two
+sentences}`, in one column. The boxes (defined in
+`tex/essentials.tex`) take the stars and the label of the book result
+they restate: `\begin{essthm}[stars]{Title}{label}`. `essdef`, `essthm`,
+`essex`, `essproof` (the idea of a proof worth knowing, a few sentences)
+and `essmethod[stars]{what it does}` (numbered `steps`) are followed by
+one `essexercises` box per chapter; `esspitfall` boxes sit next to the
+results they concern. Rules:
+
+- Every box is readable on its own, in full sentences: it states its
+  setting ("Let $V$ be finite-dimensional and $T\in\Lin(V)$ \dots") and
+  all its hypotheses. The book reference in the corner is a pointer, never a
+  prerequisite.
+- A definition box only defines; a result it needs is cited with `\bk`
+  or given its own box.
+- A proof box follows the book's proof, cut into `\emph{Step k.}` when
+  it is longer.
+- A pitfall gives the counterexample itself; an exercise line says what
+  the exercise shows.
+- Stars: 3 core (statement by heart, and the proof idea if a box gives
+  it), 2 working knowledge, 1 recognise, 0 reference. They are proposed
+  from how often a result is cited later in the book and the solutions,
+  then adjusted by hand and against the weight the result has in standard
+  textbooks of the same level, English and French.
+- Nothing that is not in the book or its solutions.
 
 ## The textbooks
 

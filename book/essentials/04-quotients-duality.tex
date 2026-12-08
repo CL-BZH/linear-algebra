@@ -1,0 +1,153 @@
+% Essentials of Chapter 4: Quotients and Duality
+\esschapter{ch:duality}{Quotients and Duality}{The quotient $V/U$ makes the
+vectors of $U$ zero; its elements are the translates $v+U$, and
+$\dim V/U=\dim V-\dim U$. A linear map that kills $U$ factors through $V/U$,
+and $V/\Ker T\cong\Img T$. The dual space $\dual V$ of linear forms has the
+dual basis, of the same dimension; annihilators turn subspaces into
+subspaces of complementary dimension, and the transpose $T\tp$ of a linear
+map has the transposed matrix and the same rank. $V$ is canonically
+isomorphic to its double dual when finite-dimensional.}
+
+\esssection{Products and quotients}
+
+\begin{essthm}[2]{Products and direct sums}{duality:prop:direct-product}
+The product $V_1\times\dots\times V_m$ of vector spaces, with the operations
+entry by entry, has dimension $\sum_k\dim V_k$ when each $V_k$ is
+finite-dimensional (\bk{duality:prop:product-dim}). For subspaces $U_k$ of
+$V$, the map $(u_1,\dots,u_m)\mapsto u_1+\dots+u_m$ from $U_1\times\dots\times
+U_m$ to $V$ is linear with image $U_1+\dots+U_m$, and the sum is direct iff
+this map is injective.
+\end{essthm}
+
+\begin{essdef}[3]{Translates and quotient space}{duality:def:quotient}
+Let $U$ be a subspace of $V$. A translate of $U$ is a set
+$v+U=\{v+u:u\in U\}$; $v+U=w+U$ iff $v-w\in U$, and two translates are
+equal or disjoint (\bk{duality:lem:translates}). The quotient $V/U$ is the
+set of translates, with $(v+U)+(w+U)=(v+w)+U$ and $a(v+U)=av+U$, which do
+not depend on the representatives. It is a vector space with zero $U$, and
+the quotient map $\pi(v)=v+U$ is linear, surjective, with kernel $U$
+(\bk{duality:prop:quotient}).
+\end{essdef}
+
+\begin{essthm}[3]{Dimension of a quotient}{duality:prop:quotient-dim}
+If $V$ is finite-dimensional and $U$ is a subspace, then
+$\dim V/U=\dim V-\dim U$: apply rank--nullity to $\pi$.
+\end{essthm}
+
+\begin{essthm}[3]{Universal property of the quotient}{duality:thm:universal}
+Let $U$ be a subspace of $V$ and $T\in\Lin(V,W)$ with $U\subseteq\Ker T$.
+There is exactly one linear map $\tilde T\colon V/U\to W$ with
+$\tilde T\circ\pi=T$, namely $\tilde T(v+U)=Tv$. Its image is $\Img T$ and
+its kernel is $\{v+U:v\in\Ker T\}$.
+\inwords{a linear map that vanishes on $U$ is a map on $V/U$.}
+\end{essthm}
+
+\begin{essthm}[3]{Isomorphism theorems}{duality:thm:first-iso}
+For $T\in\Lin(V,W)$, $v+\Ker T\mapsto Tv$ is an isomorphism
+$V/\Ker T\to\Img T$. For subspaces $U$, $W$ of $V$,
+$u+(U\cap W)\mapsto u+W$ is an isomorphism $U/(U\cap W)\to(U+W)/W$
+(\bk{duality:thm:second-iso}).
+\end{essthm}
+
+\esssection{The dual space}
+
+\begin{essdef}[3]{Dual space}{duality:def:dual}
+The dual space of a vector space $V$ over $\F$ is $\dual V=\Lin(V,\F)$, the
+space of linear forms on $V$; one writes $\pair\varphi v=\varphi(v)$.
+\end{essdef}
+
+\begin{essex}[2]{Linear forms}{duality:ex:forms}
+The linear forms on $\F^n$ are the maps $x\mapsto a_1x_1+\dots+a_nx_n$, with
+$a_k=\varphi(e_k)$: they are the rows. On $\Poly(\R)$, evaluation
+$p\mapsto p(3)$, $p\mapsto p'(0)$ and $p\mapsto\int_0^1p$ are linear forms.
+\end{essex}
+
+\begin{essthm}[3]{Dual basis}{duality:thm:dual-basis}
+Let $v_1,\dots,v_n$ be a basis of $V$, and $\varphi_j\in\dual V$ the linear
+form with $\varphi_j(v_k)=\delta_{jk}$. Then $\varphi_1,\dots,\varphi_n$ is a
+basis of $\dual V$, the dual basis, so $\dim\dual V=\dim V$. $\varphi_j(v)$
+is the $j$-th coordinate of $v$, and every $\psi\in\dual V$ is
+$\sum_j\psi(v_j)\varphi_j$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $\varphi_j$ depends on the whole basis, not only on $v_j$. In $\R^2$,
+        with $v_1=(1,0)$ and $v_2=(0,1)$, $\varphi_1(x)=x_1$; with
+        $v_1=(1,0)$ and $v_2=(1,1)$, $\varphi_1(x)=x_1-x_2$.
+  \item $V$ and $\dual V$ have the same finite dimension, but no isomorphism
+        between them is canonical: each depends on a choice, such as a
+        basis or an inner product (\bk{duality:rem:canonical}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essdef}[2]{Annihilator}{duality:def:annihilator}
+The annihilator of a subset $U$ of $V$ is $\ann U=\{\varphi\in\dual V:
+\varphi(u)=0\text{ for all }u\in U\}$, a subspace of $\dual V$.
+\end{essdef}
+
+\begin{essthm}[3]{Dimension of the annihilator}{duality:thm:annihilator-dim}
+Let $\dim V=n$ and $U$ a subspace of dimension $m$. Then $\dim\ann U=n-m$: if a
+basis $u_1,\dots,u_m$ of $U$ is extended to a basis of $V$,
+the last $n-m$ forms of the dual basis are a basis of $\ann U$. Moreover
+$U=\{v:\varphi(v)=0\text{ for all }\varphi\in\ann U\}$, so a subspace of
+dimension $m$ of $\F^n$ is the solution set of $n-m$ homogeneous linear
+equations (\bk{duality:cor:cut-out}).
+\end{essthm}
+
+\begin{essdef}[3]{Transpose of a linear map}{duality:def:transpose}
+The transpose, or dual map, of $T\in\Lin(V,W)$ is $T\tp\colon\dual
+W\to\dual V$, $T\tp\psi=\psi\circ T$, that is, $\pair{T\tp\psi}v=\pair\psi
+{Tv}$; it is linear (\bk{duality:lem:transpose-linear}).
+\end{essdef}
+
+\begin{essthm}[3]{Matrix, kernel and image of the transpose}{duality:thm:transpose-matrix}
+Let $T\in\Lin(V,W)$. Then $(S+T)\tp=S\tp+T\tp$, $(aT)\tp=aT\tp$,
+$(ST)\tp=T\tp S\tp$ and $(T^{-1})\tp=(T\tp)^{-1}$
+(\bk{duality:prop:transpose-algebra}). If $\mathcal B$, $\mathcal C$ are
+bases of $V$, $W$ and $\mathcal B^*$, $\mathcal C^*$ the dual bases, the
+matrix of $T\tp$ is the transpose of that of $T$:
+$\mat{T\tp;\mathcal C^*,\mathcal B^*}=\mat{T;\mathcal B,\mathcal C}\tp$.
+$\Ker T\tp=\ann{(\Img T)}$; if $V$ and $W$ are finite-dimensional, also
+$\Img T\tp=\ann{(\Ker T)}$, $\rank T\tp=\rank T$, $T$ is surjective iff
+$T\tp$ is injective, and $T$ is injective iff $T\tp$ is surjective
+(\bk{duality:thm:transpose-kernel}).
+\end{essthm}
+
+\begin{essthm}[2]{The double dual}{duality:thm:double-dual}
+The map $\iota\colon V\to\bidual V$, $\iota(v)(\varphi)=\varphi(v)$, is
+linear and injective, and it is an isomorphism when $V$ is
+finite-dimensional. It involves no choice. In infinite dimension it is never
+surjective.
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{duality:exr:dual-basis}: the dual basis of $(1,1),(1,-1)$ is
+        $\frac{x_1+x_2}2,\frac{x_1-x_2}2$, so $(3,1)$ has coordinates $2$, $1$
+        (\stars{3}).
+  \item \exr{duality:exr:lagrange}: evaluations at $0,1,2$ form a basis of
+        $\dual{\Poly_2(\R)}$, dual to the Lagrange polynomials
+        $\frac{(t-1)(t-2)}2$, $t(2-t)$, $\frac{t(t-1)}2$ (\stars{3}).
+  \item \exr{duality:exr:annihilator}: the annihilator of $\spn((1,2,3))$ has
+        basis $(-2,1,0),(-3,0,1)$ (\stars{2}).
+  \item \exr{duality:exr:sum-intersection}: in a finite-dimensional space,
+        $\ann{(U+W)}=\ann U\cap\ann W$
+        and $\ann{(U\cap W)}=\ann U+\ann W$ (\stars{2}).
+  \item \exr{duality:exr:quotient}: $\R^3$ modulo a plane is $\R$; its
+        elements are the parallel planes (\stars{2}).
+  \item \exr{duality:exr:codim}: the kernel of a non-zero linear form has
+        codimension $1$ (\stars{2}).
+  \item \exr{duality:exr:proportional}: if $\Ker\varphi\subseteq\Ker\psi$,
+        then $\psi=c\varphi$ (\stars{2}).
+  \item \exr{duality:exr:third}: for $U\subseteq W$,
+        $(V/U)/(W/U)\cong V/W$ (\stars{1}).
+  \item \exr{duality:exr:transpose-D}: for $D\colon\Poly_3(\R)\to\Poly_2(\R)$,
+        $D\tp\psi_1=2\varphi_2$, and the matrix of $D\tp$ is the transpose of
+        that of $D$ (\stars{1}).
+  \item \exr{duality:exr:finite-support}: the dual of the finitely supported
+        sequences is $\F^\infty$ (\stars{1}).
+\end{tight}
+\end{essexercises}

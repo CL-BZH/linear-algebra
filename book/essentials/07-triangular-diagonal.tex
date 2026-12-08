@@ -1,0 +1,194 @@
+% Essentials of Chapter 7: Triangular and Diagonal Forms
+\esschapter{ch:triangular}{Triangular and Diagonal Forms}{An operator has
+an upper-triangular matrix iff its minimal polynomial splits into linear
+factors, always the case over $\C$; the diagonal entries are then the
+eigenvalues. Cayley--Hamilton says that $\chi_T(T)=0$. An operator is
+diagonalisable iff its minimal polynomial splits with distinct roots, iff
+the eigenspaces fill $V$, iff $\chi_T$ splits and each eigenvalue has equal
+geometric and algebraic multiplicities; $n=\dim V$ distinct eigenvalues
+suffice. Commuting
+diagonalisable operators diagonalise in one basis, and commuting complex
+operators triangularise in one basis.}
+
+\esssection{Triangular matrices}
+
+\begin{essthm}[2]{Triangular matrices and invariant flags}{triangular:prop:flag}
+Let $v_1,\dots,v_n$ be a basis of $V$ and $T\in\Lin(V)$. The matrix of $T$
+is upper triangular iff $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$, iff each
+$\spn(v_1,\dots,v_k)$ is invariant under $T$. If it is upper triangular with
+diagonal $\lambda_1,\dots,\lambda_n$, then
+$(T-\lambda_1\id)\cdots(T-\lambda_n\id)=0$, and the eigenvalues of $T$ are
+exactly the $\lambda_k$ (\bk{triangular:lem:diagonal}).
+\end{essthm}
+
+\begin{essthm}[3]{Triangularisation}{triangular:thm:triangularisation}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. $T$ has an upper-triangular
+matrix in some basis iff $m_T$ is a product of factors $t-\lambda$ with
+$\lambda\in\F$. In particular, over $\C$ every operator, and every square
+matrix, can be triangularised.
+\end{essthm}
+
+\begin{essproof}[2]{Induction on the image of $T-\lambda_m\id$}{triangular:thm:triangularisation}
+Strong induction on the number $m$ of factors of
+$m_T=(t-\lambda_1)\cdots(t-\lambda_m)$; for $m=1$, $T=\lambda_1\id$.
+\emph{Step 1.} For $m\ge2$, $U=\Img(T-\lambda_m\id)$ is invariant and not
+$\{0\}$, and the minimal polynomial of $T|_U$ divides $(t-\lambda_1)\cdots
+(t-\lambda_{m-1})$, so it has at most $m-1$ such factors
+(\bk{eigen:lem:split-divisor}); by induction $T|_U$ is triangular in some
+basis $u_1,\dots,u_k$. \emph{Step 2.} Extend it to a basis of $V$ by
+$v_1,\dots,v_l$: $Tv_j=(T-\lambda_m\id)v_j+\lambda_mv_j\in\spn(u_1,\dots,u_k,
+v_1,\dots,v_j)$, so the matrix is upper triangular. \emph{Converse.} The
+product of the $T-\lambda_k\id$ over the diagonal is $0$, so $m_T$ divides
+it and is a product of some of its factors (\bk{eigen:lem:split-divisor}).
+\end{essproof}
+
+\begin{essthm}[2]{Companion matrices}{triangular:lem:companion}
+For $p=t^k+c_{k-1}t^{k-1}+\dots+c_1t+c_0\in\F[t]$, $k\ge1$, the companion
+matrix $C_p\in\Fmn kk$ has $C_pe_j=e_{j+1}$ for $j<k$ and
+$C_pe_k=-c_0e_1-\dots-c_{k-1}e_k$: ones below the diagonal and
+$-c_0,\dots,-c_{k-1}$ in the last column. Its characteristic polynomial is
+$p$, so every monic polynomial is a characteristic polynomial. For $k=3$,
+$p$ is also its minimal polynomial (\exr{eigen:exr:companion}).
+\end{essthm}
+
+\begin{essthm}[3]{Cayley--Hamilton}{triangular:thm:cayley-hamilton}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Then $\chi_T(T)=0$. So
+$m_T$ divides $\chi_T$ and $\deg m_T\le\dim V$. For
+$A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$:
+$A^2-(a+d)A+(ad-bc)I=0$.
+\end{essthm}
+
+\begin{essproof}[2]{A cyclic subspace and a companion block}{triangular:thm:cayley-hamilton}
+\emph{Step 1.} For $v\ne0$, let $k$ be least with $v,Tv,\dots,T^kv$
+dependent, and $T^kv=-\sum_{j<k}c_jT^jv$; with $p=t^k+\sum_jc_jt^j$,
+$p(T)v=0$, and $U=\spn(v,\dots,T^{k-1}v)$ is invariant. \emph{Step 2.} In a
+basis of $V$ extending $v,\dots,T^{k-1}v$, the matrix of $T$ is
+$\begin{psmallmatrix}C_p&B\\0&D\end{psmallmatrix}$, with $C_p$ the companion
+matrix of $p$, whose characteristic polynomial is $p$
+(\bk{triangular:lem:companion}). So $\chi_T=p\,\chi_D$ and
+$\chi_T(T)v=\chi_D(T)p(T)v=0$.
+\end{essproof}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Substituting $A$ for $t$ in $\det(tI-A)$ gives $\det(A-A)=0$, a
+        scalar, which proves nothing: the theorem says that a matrix,
+        $\chi_A(A)$, is zero, and $A$ must be substituted in the expanded
+        polynomial.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Diagonalisation}
+
+\begin{essdef}[3]{Diagonalisable}{triangular:def:diagonalisable}
+Let $V$ be finite-dimensional. $T\in\Lin(V)$ is diagonalisable if its
+matrix in some basis of $V$ is diagonal, that is, if $V$ has a basis of
+eigenvectors of $T$. A square
+matrix is diagonalisable if it is similar to a diagonal matrix.
+\end{essdef}
+
+\begin{essthm}[3]{Criteria for diagonalisability}{triangular:thm:diagonalisable}
+Let $V$ be finite-dimensional and $\lambda_1,\dots,\lambda_m$ the distinct
+eigenvalues of $T\in\Lin(V)$. The following are equivalent: $T$ is
+diagonalisable; $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$;
+$\sum_i\dim\Eig(\lambda_i,T)=\dim V$; $m_T=(t-\lambda_1)\cdots(t-\lambda_m)$,
+that is, $m_T$ splits with distinct roots. In particular, if $T$ has
+$\dim V$ distinct eigenvalues, it is diagonalisable
+(\bk{triangular:cor:distinct}).
+\end{essthm}
+
+\begin{essproof}[2]{Lagrange polynomials give the components}{triangular:lem:split}
+If $p=(t-\lambda_1)\cdots(t-\lambda_m)$ with distinct $\lambda_i$ kills $T$,
+let $\ell_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}$.
+\emph{Step 1.} $\sum_i\ell_i=1$, as a polynomial of degree $<m$ equal to $1$
+at the $m$ points $\lambda_k$; so $v=\sum_i\ell_i(T)v$. \emph{Step 2.}
+$(T-\lambda_i\id)\ell_i(T)v$ is a multiple of $p(T)v=0$, so
+$\ell_i(T)v\in\Eig(\lambda_i,T)$. With the independence of eigenvectors,
+$V=\bigoplus_i\Eig(\lambda_i,T)$.
+\end{essproof}
+
+\begin{essdef}[3]{Algebraic and geometric multiplicity}{triangular:def:multiplicity}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $\lambda$ an eigenvalue of
+$T$. The geometric multiplicity of $\lambda$ is
+$\dim\Eig(\lambda,T)$, and the algebraic multiplicity is the exponent of
+$t-\lambda$ in $\chi_T$; on a triangular matrix it is the number of diagonal
+entries equal to $\lambda$ (\bk{triangular:lem:alg-count}).
+\end{essdef}
+
+\begin{essthm}[3]{Geometric is at most algebraic}{triangular:prop:geo-alg}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. The geometric multiplicity
+of an eigenvalue of $T$ is at most its algebraic multiplicity. $T$ is
+diagonalisable iff $\chi_T$ splits into linear factors
+and the two multiplicities are equal for every eigenvalue.
+\end{essthm}
+
+\begin{essex}[3]{Diagonalisable or not}{triangular:ex:diag}
+Over $\R$, $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ has the
+distinct eigenvalues $3$ and $1$, so it is diagonalisable.
+$N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ has $m_N=t^2$, and its
+eigenvalue $0$ has algebraic multiplicity $2$ and geometric multiplicity $1$;
+it is not diagonalisable over any field. The rotation by $\frac\pi2$ has
+$m=t^2+1$, so it is not diagonalisable over $\R$, but it is over $\C$. A
+projection, $P^2=P$, is diagonalisable.
+\end{essex}
+
+\begin{essmethod}[3]{diagonalise a matrix and use it}
+\begin{steps}
+  \item Find the eigenvalues, the roots of $\chi_A$, and a basis of each
+        eigenspace $\Ker(A-\lambda I)$.
+  \item If the dimensions add up to $n$, let $P$ have these eigenvectors as
+        columns and $D$ the diagonal of eigenvalues: $A=PDP^{-1}$.
+        Otherwise $A$ is not diagonalisable.
+  \item Then $A^k=PD^kP^{-1}$, with $D^k=\diag(\lambda_1^k,\dots,
+        \lambda_n^k)$. For Fibonacci, $A=\begin{psmallmatrix}1&1\\1&0
+        \end{psmallmatrix}$ has eigenvalues $\varphi,\psi=\frac{1\pm\sqrt5}2$,
+        and $F_k=\frac{\varphi^k-\psi^k}{\sqrt5}$
+        (\bk{triangular:ex:fibonacci}).
+\end{steps}
+\end{essmethod}
+
+\esssection{Commuting operators}
+
+\begin{essthm}[2]{Commuting operators preserve eigenspaces}{triangular:lem:commute}
+If $ST=TS$, then every eigenspace of $T$, and more generally $\Ker p(T)$ and
+$\Img p(T)$ for every polynomial $p$, is invariant under $S$.
+\end{essthm}
+
+\begin{essthm}[2]{Simultaneous diagonalisation}{triangular:thm:simultaneous}
+Two diagonalisable operators $S$, $T$ on a finite-dimensional space have a
+common basis of eigenvectors iff $ST=TS$. Any two commuting operators $S$,
+$T$ on a non-zero finite-dimensional complex space have a common eigenvector,
+and a common basis in which both matrices
+are upper triangular (\bk{triangular:thm:common-eigenvector}).
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{triangular:exr:powers}: $A=\begin{psmallmatrix}4&-2\\1&1
+        \end{psmallmatrix}$ has $P^{-1}AP=\diag(2,3)$ with $P$ of columns
+        $(1,1),(2,1)$, which gives $A^k$ (\stars{3}).
+  \item \exr{triangular:exr:triangularise}:
+        $\begin{psmallmatrix}1&1\\-1&3\end{psmallmatrix}$ has
+        $m=(t-2)^2$, so it is not diagonalisable, and it is triangular in
+        the basis $(1,1),(0,1)$ (\stars{3}).
+  \item \exr{triangular:exr:projection}: a projection $P^2=P$ gives
+        $V=\Ker P\oplus\Img P$ and is diagonalisable (\stars{3}).
+  \item \exr{triangular:exr:involution}: if $2\ne0$, $T^2=\id$ implies that $T$
+        is diagonalisable with eigenvalues in $\{1,-1\}$; over $\F_2$ this
+        fails for $\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
+        (\stars{2}).
+  \item \exr{triangular:exr:multiplicities}: for two $3\times3$ matrices, an
+        eigenvalue has geometric multiplicity smaller than its algebraic
+        one ($2<3$, $1<2$), so neither is diagonalisable (\stars{3}).
+  \item \exr{triangular:exr:recurrence}: $x_{k+2}=x_{k+1}+2x_k$, $x_0=0$,
+        $x_1=1$ gives $x_k=\frac{2^k-(-1)^k}3$ (\stars{2}).
+  \item \exr{triangular:exr:restriction}: the restriction of a
+        diagonalisable operator to an invariant subspace is diagonalisable
+        (\stars{2}).
+  \item \exr{triangular:exr:ch-inverse}: for
+        $A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$, Cayley--Hamilton
+        gives $A^{-1}=\frac12(A-5I)$ (\stars{2}).
+\end{tight}
+\end{essexercises}

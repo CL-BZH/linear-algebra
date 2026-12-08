@@ -1,0 +1,193 @@
+% Essentials of Chapter 2: Bases and Dimension
+\esschapter{ch:dimension}{Bases and Dimension}{A list is independent when
+the only linear relation among its vectors is the trivial one; a basis is
+an independent spanning list, and gives every vector unique coordinates.
+The replacement lemma, an independent list is never longer than a spanning
+list, makes all bases of a finite-dimensional space equally long: that
+length is the dimension. Spanning lists shrink to bases, independent lists
+extend to bases, and $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.}
+
+\esssection{Independence and the replacement lemma}
+
+\begin{essdef}[3]{Linear independence}{dimension:def:independent}
+A list $v_1,\dots,v_m$ in a vector space $V$ over $\F$ is linearly
+independent if $a_1v_1+\dots+a_mv_m=0$ with $a_k\in\F$ forces
+$a_1=\dots=a_m=0$; otherwise it is linearly dependent, and a non-trivial
+equation $\sum_ka_kv_k=0$ is a linear relation. The empty list is
+independent.
+\end{essdef}
+
+\begin{essex}[2]{Small cases}{dimension:ex:independent}
+One vector is independent iff it is non-zero; a list containing $0$ or the
+same vector twice is dependent. Two vectors are dependent iff one is a
+multiple of the other. The standard basis $e_1,\dots,e_n$ of $\F^n$ is
+independent.
+\end{essex}
+
+\begin{essthm}[2]{Linear dependence lemma}{dimension:lem:dependence}
+If $v_1,\dots,v_m$ is linearly dependent, there is an index $j$ such that
+$v_j\in\spn(v_1,\dots,v_{j-1})$ ($v_1=0$ if $j=1$), and removing $v_j$ does
+not change the span of the list. Take for $j$ the largest index with a
+non-zero coefficient in a linear relation.
+\end{essthm}
+
+\begin{essthm}[3]{Replacement (Steinitz) lemma}{dimension:thm:replacement}
+In a vector space $V$, let $u_1,\dots,u_m$ be linearly independent and
+$w_1,\dots,w_n$ span $V$. Then $m\le n$, and after renumbering the $w$'s,
+$u_1,\dots,u_m,w_{m+1},\dots,w_n$ spans $V$.
+\inwords{an independent list is never longer than a spanning list; any
+$n+1$ vectors of $\F^n$ are dependent.}
+\end{essthm}
+
+\begin{essproof}[2]{Insert one $u$, remove one $w$}{dimension:thm:replacement}
+Induction on $k=0,\dots,m$ for: $k\le n$, and after renumbering the $w$'s,
+$u_1,\dots,u_k,w_{k+1},\dots,w_n$ spans $V$. For $k=0$ this is the
+hypothesis. \emph{Step 1.} Adding $u_k$ to the spanning list
+$u_1,\dots,u_{k-1},w_k,\dots,w_n$, in front of the $w$'s, makes it
+dependent. \emph{Step 2.} By the dependence lemma some vector lies in the
+span of those before it; it cannot be a $u$, since the $u$'s are
+independent, so it is a $w$ (hence $k\le n$), and it can be removed without
+changing the span. The case $k=m$ is the theorem.
+\end{essproof}
+
+\begin{essdef}[2]{Finite-dimensional space}{dimension:def:finite-dim}
+A vector space is finite-dimensional if some finite list spans it, and
+infinite-dimensional otherwise. Every subspace of a finite-dimensional
+space is finite-dimensional (\bk{dimension:prop:subspace-fd}).
+\end{essdef}
+
+\esssection{Bases and dimension}
+
+\begin{essdef}[3]{Basis, coordinates}{dimension:def:basis}
+A basis of a vector space $V$ is a list of vectors of $V$ that is linearly
+independent and spans $V$. A list $v_1,\dots,v_n$ is a basis if and only if
+every $v\in V$ can be written in exactly one way as $a_1v_1+\dots+a_nv_n$
+(\bk{dimension:prop:unique-coordinates}); the $a_k$ are the coordinates of
+$v$, and the column $(a_1,\dots,a_n)$ is its coordinate column
+(\bk{dimension:def:coordinates}).
+\end{essdef}
+
+\begin{essthm}[3]{Shrinking and extending to a basis}{dimension:prop:shrink-extend}
+Let $V$ be finite-dimensional. Every finite spanning list of $V$ contains a
+basis of $V$, and every linearly independent list of $V$ can be extended to
+a basis of $V$. In particular $V$ has a basis.
+\end{essthm}
+
+\begin{essthm}[3]{Dimension}{dimension:thm:invariance}
+Any two bases of a finite-dimensional space $V$ have the same length, by
+the replacement lemma applied both ways. This length is the dimension
+$\dim V$ (\bk{dimension:def:dimension}); $\dim V=\infty$ if $V$ is
+infinite-dimensional.
+\end{essthm}
+
+\begin{essex}[3]{Dimensions}{dimension:ex:dimensions}
+$\dim\F^n=n$; $\dim\Fmn mn=mn$, with basis the matrices $E_{ij}$; $\dim\{0\}=0$;
+$\dim\Poly_m(\F)=m+1$ when $\F$ has at least $m+1$ elements, since a
+non-zero polynomial of degree at most $m$ has at most $m$ roots
+(\bk{dimension:lem:roots}). $\dim_\C\C=1$ but $\dim_\R\C=2$. If $\F$ is
+infinite, $\Poly(\F)$ is infinite-dimensional, and so are $\F^\infty$ and
+$\R^\R$ (\bk{dimension:ex:infinite}).
+\end{essex}
+
+\begin{essthm}[3]{Lists of the right length}{dimension:prop:right-length}
+Let $\dim V=n<\infty$. An independent list in $V$ has at most $n$ vectors,
+and a spanning list at least $n$. An independent list of length $n$ is a
+basis, and so is a spanning list of length $n$.
+\end{essthm}
+
+\begin{essmethod}[3]{check that a list is a basis}
+\begin{steps}
+  \item Find $\dim V$, for instance from a known basis.
+  \item If the list has $\dim V$ vectors, check only one of independence and
+        spanning, whichever is easier: $1,t-1,(t-1)^2$ spans $\Poly_2(\R)$,
+        so it is a basis (\bk{dimension:ex:counting}).
+  \item Otherwise it is not a basis.
+\end{steps}
+\end{essmethod}
+
+\begin{essthm}[3]{Subspaces and complements}{dimension:prop:subspace-dim}
+Let $V$ be finite-dimensional and $U$ a subspace. Then $\dim U\le\dim V$,
+with equality only if $U=V$. And $U$ has a complement: extending a basis
+$u_1,\dots,u_m$ of $U$ to a basis $u_1,\dots,u_m,w_1,\dots,w_k$ of $V$,
+$V=U\oplus\spn(w_1,\dots,w_k)$ (\bk{dimension:prop:complement}).
+\end{essthm}
+
+\begin{essthm}[3]{Dimension of a sum (Grassmann)}{dimension:thm:sum}
+For finite-dimensional subspaces $U$, $W$ of a vector space,
+\[
+  \dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\]
+In particular $U+W$ is direct iff $\dim(U+W)=\dim U+\dim W$.
+\end{essthm}
+
+\begin{essproof}[3]{One basis of $U\cap W$, extended twice}{dimension:thm:sum}
+\emph{Step 1.} Take a basis $x_1,\dots,x_k$ of $U\cap W$, and extend it to
+bases $x,u_1,\dots,u_p$ of $U$ and $x,w_1,\dots,w_q$ of $W$. \emph{Step 2.}
+The list $x,u,w$ spans $U+W$. \emph{Step 3.} It is independent: in a relation
+$\sum a_ix_i+\sum b_ju_j+\sum c_lw_l=0$, the vector $\sum c_lw_l$ lies in
+$U\cap W$, so it is a combination of the $x$'s, which forces all $c_l=0$,
+and then all $a_i=b_j=0$. So $\dim(U+W)=k+p+q$.
+\end{essproof}
+
+\begin{essthm}[2]{Direct sums and bases}{dimension:cor:direct-bases}
+Let $U_1,\dots,U_m$ be finite-dimensional subspaces of $V$ with bases
+$\mathcal B_1,\dots,\mathcal B_m$. The sum $U_1+\dots+U_m$ is direct iff the
+concatenated list $\mathcal B_1,\dots,\mathcal B_m$ is independent; it is
+then a basis of the sum, and $\dim(U_1\oplus\dots\oplus U_m)=\sum_k\dim U_k$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Independence depends on the field: $(1,i)$ and $(i,-1)$ are
+        dependent in $\C^2$ over $\C$ (the second is $i$ times the first),
+        but independent over $\R$ (\exr{dimension:exr:field}).
+  \item There is no inclusion--exclusion formula for three subspaces: for
+        the two axes and the diagonal of $\R^2$, the sum has dimension $2$,
+        while the formula would give $1+1+1-0-0-0+0=3$
+        (\exr{dimension:exr:three}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Infinite dimension}
+
+\begin{essthm}[1]{Every vector space has a basis}{dimension:thm:hamel}
+A subset $S$ of a vector space $V$ is linearly independent if all its finite
+lists of distinct elements are; a basis of $V$ is an independent subset
+that spans $V$ (\bk{dimension:def:hamel}), and every $v\in V$ is then a
+unique finite linear combination of its elements
+(\bk{dimension:prop:hamel-coordinates}). By Zorn's lemma, every independent
+subset of $V$ is contained in a basis; so every vector space has a basis,
+though usually none can be written down, for instance for $\R^\infty$.
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{dimension:exr:which}: $(1,1,0),(0,1,1),(1,0,1)$ is independent
+        over $\R$ but dependent over $\F_2$; $1,\cos^2,\sin^2$ is dependent,
+        while $\sin,\cos$ and $e^t,e^{2t}$ are independent (\stars{3}).
+  \item \exr{dimension:exr:field}: $(1,i),(i,-1)$ is dependent over $\C$
+        and independent over $\R$ (\stars{2}).
+  \item \exr{dimension:exr:triangular}: if $v_1,\dots,v_m$ is independent,
+        so is $v_1-v_2,\dots,v_{m-1}-v_m,v_m$, with the same span as
+        $v_1,\dots,v_m$ (\stars{2}).
+  \item \exr{dimension:exr:poly}: $t-1,\dots,(t-1)^4$ is a basis of the
+        polynomials of $\Poly_4(\R)$ vanishing at $1$, of dimension $4$
+        (\stars{3}).
+  \item \exr{dimension:exr:symmetric}: the real symmetric $n\times n$ matrices
+        have dimension $\frac{n(n+1)}2$ and the antisymmetric ones
+        $\frac{n(n-1)}2$ (\stars{3}).
+  \item \exr{dimension:exr:intersection}: if $\dim U+\dim W>\dim V$, then
+        $U\cap W\ne\{0\}$ (\stars{3}).
+  \item \exr{dimension:exr:count}: $\F_2^n$ has
+        $(2^n-1)(2^n-2)\cdots(2^n-2^{n-1})$ ordered bases (\stars{1}).
+  \item \exr{dimension:exr:infinite}: $\F^\infty$ and $\R^\R$ are
+        infinite-dimensional (\stars{2}).
+  \item \exr{dimension:exr:three}: no inclusion--exclusion formula for the
+        dimension of a sum of three subspaces (\stars{1}).
+  \item \exr{dimension:exr:complexification}: if $v_1,\dots,v_n$ is a
+        complex basis, $v_1,iv_1,\dots,v_n,iv_n$ is a real basis, so
+        $\dim_\R V=2\dim_\C V$ (\stars{2}).
+\end{tight}
+\end{essexercises}

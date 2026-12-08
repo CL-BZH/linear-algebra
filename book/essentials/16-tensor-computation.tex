@@ -1,0 +1,115 @@
+% Essentials of Chapter 16: Tensors in Coordinates
+\esschapter{ch:computation}{Tensors in Coordinates}{In the standard bases
+a tensor is an array of numbers with $k$ indices, its modes. Every
+\texttt{einsum} expression is a tensor product followed by diagonal
+extractions, sums over repeated indices and a permutation, and the order of
+the contractions decides the cost. Unfoldings turn a tensor into matrices
+and mode products apply a matrix along one mode. The CP decomposition
+writes a tensor as a sum of pure tensors, its rank being the least number of
+terms; unlike matrix rank it is hard to compute and best approximations may
+not exist. The Tucker decomposition and the higher-order SVD compress each
+mode by an SVD of the unfolding.}
+
+\noindent Throughout, $\F=\R$, and a tensor
+$T\in\R^{n_1}\otimes\dots\otimes\R^{n_k}$ is identified with its array of
+coordinates $(T_{i_1\dots i_k})\in\R^{n_1\times\dots\times n_k}$ in the basis
+$e_{i_1}\otimes\dots\otimes e_{i_k}$; $k$ is its order, and index $j$ its
+mode $j$.
+
+\esssection{Contractions}
+
+\begin{essthm}[2]{What \texttt{einsum} computes}{computation:prop:einsum}
+Every \texttt{einsum} expression is a composition of the tensor product of
+its inputs; for each repeated letter, the diagonal extraction keeping the
+entries where its occurrences agree; summation over the letters absent from
+the output; and a permutation of the remaining modes. So the result is
+multilinear in the inputs. A letter that occurs twice and is summed is a
+contraction: \texttt{ij,jk->ik} is the matrix product, \texttt{ii->} the
+trace.
+\end{essthm}
+
+\begin{essex}[3]{The order of contractions}{computation:ex:order}
+$\sum_{j,k}A_{ij}B_{jk}x_k$ (\texttt{ij,jk,k->i}) with $n\times n$ matrices
+costs about $n^3$ multiplications as $(AB)x$, and $2n^2$ as $A(Bx)$; the
+result is the same by associativity. Choosing the order of pairwise
+contractions is NP-hard in general.
+\end{essex}
+
+\esssection{Unfoldings and ranks}
+
+\begin{essdef}[2]{Unfolding, mode product}{computation:def:unfolding}
+A mode-$j$ fibre of $T$ is the vector obtained by fixing all indices but the
+$j$-th. The mode-$j$ unfolding $T_{(j)}\in\R^{n_j\times(N/n_j)}$,
+$N=n_1\cdots n_k$, has as columns the mode-$j$ fibres of $T$, the earliest
+remaining index varying
+fastest. For $M\in\R^{m\times n_j}$, the mode-$j$ product $T\times_jM$
+applies $M$ to every mode-$j$ fibre: $(T\times_jM)_{(j)}=MT_{(j)}$. Mode
+products in different modes commute, and $(T\times_jM)\times_jM'=
+T\times_j(M'M)$ (\bk{computation:prop:mode}).
+\end{essdef}
+
+\begin{essdef}[2]{Multilinear rank, CP decomposition, tensor rank}{computation:def:cp}
+The multilinear rank of $T$ is $(r_1,\dots,r_k)$ with $r_j=\rank T_{(j)}$
+(\bk{computation:def:multilinear-rank}). A CP decomposition with $r$ terms is
+$T=\sum_{l=1}^ra^{(1)}_l\otimes\dots\otimes a^{(k)}_l$; the rank of $T$ is the
+least such $r$. Then $\rank T_{(j)}\le\rank T\le\prod_{i\ne j}n_i$ for every
+$j$ (\bk{computation:prop:bounds}).
+\end{essdef}
+
+\begin{esspitfall}
+\begin{tight}
+  \item For order at least $3$, tensor rank behaves unlike matrix rank.
+        The tensor
+        $W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$, for
+        independent $a,b\in\R^2$, has rank $3$, but it is the limit of
+        $\frac1\eps((a+\eps b)^{\otimes3}-a^{\otimes3})$, of rank at most $2$:
+        the tensors of rank at most $2$ do not form a closed set, and $W$ has
+        no best approximation of rank $2$ (\bk{computation:ex:border}).
+  \item The rank of a real tensor can be larger over $\R$ than over $\C$:
+        some $2\times2\times2$ real tensors have rank $3$ over $\R$ and $2$
+        over $\C$. Deciding whether a tensor has rank at most $r$ is
+        NP-hard.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Tucker decomposition and the higher-order SVD}
+
+\begin{essdef}[2]{Tucker decomposition}{computation:def:tucker}
+A Tucker decomposition of $T\in\R^{n_1\times\dots\times n_k}$ is
+$T=G\times_1U_1\times_2U_2\cdots\times_kU_k$, with a core tensor
+$G\in\R^{r_1\times\dots\times r_k}$ and factor matrices $U_j\in\R^{n_j\times
+r_j}$.
+\end{essdef}
+
+\begin{essthm}[2]{Higher-order SVD}{computation:thm:hosvd}
+For each mode $j$, let $T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD, with
+singular values $\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, and let $G=T\times_1
+U_1\tp\cdots\times_kU_k\tp$. Then $T=G\times_1U_1\cdots\times_kU_k$ and
+$\norm G_F=\norm T_F$; for each $j$, the rows of $G_{(j)}$ are pairwise
+orthogonal, row $i$ having norm $\sigma^{(j)}_i$; and if $T$ has multilinear
+rank $(r_1,\dots,r_k)$, then $G$ vanishes outside its first $r_1\times\dots
+\times r_k$ block. Keeping $s_j\le r_j$ columns of each $U_j$ gives an
+approximation that is not in general the best of multilinear rank
+$(s_1,\dots,s_k)$, but whose error in the Frobenius norm is at most
+$\sqrt k$ times the smallest possible.
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{computation:exr:einsum}: \texttt{einsum} strings for
+        $\tr(ABC)$, $\tr(A\tp B)$, batched outer products and a mode
+        product (\stars{2}).
+  \item \exr{computation:exr:unfold}: $e_1\otimes e_1\otimes e_1+e_2\otimes
+        e_2\otimes e_1$ has multilinear rank $(2,2,1)$ and rank $2$
+        (\stars{2}).
+  \item \exr{computation:exr:border}: the expansion behind the border-rank
+        example, and $\rank W\ge2$ from its multilinear rank $(2,2,2)$
+        (\stars{1}).
+  \item \exr{computation:exr:cost}: for $A\in\R^{m\times n}$,
+  $B\in\R^{n\times p}$,
+        $C\in\R^{p\times q}$, $(AB)C$ is cheaper than $A(BC)$ iff
+        $\frac1q+\frac1n<\frac1p+\frac1m$ (\stars{2}).
+\end{tight}
+\end{essexercises}

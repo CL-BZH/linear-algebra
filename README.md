@@ -18,8 +18,8 @@ Greub, *Multilinear Algebra*, for the tensor, symmetric and exterior
 algebras; Loehr, *Advanced Linear Algebra*, for universal mapping
 properties.
 
-The repository holds the same two kinds of documents as the other books
-of the series.
+The repository holds the same kinds of documents as the other books of
+the series.
 
 - **The book** (`book/`) explains each topic once, with step-by-step
   proofs and a figure for every result that has a picture. Each chapter
@@ -30,6 +30,11 @@ of the series.
   its textbook it says where the material is in the book, what the author
   does differently and what to watch for, and it deals with the textbook's
   exercises.
+- **The Essentials** (`book/essentials.tex`), a revision volume: for each
+  chapter of the book, the definitions, statements, methods, proofs worth
+  knowing, classic examples, pitfalls and typical exercises, ranked by
+  stars (0 to 3), without the full proofs. Every box can be read on its
+  own; its corner gives the number and page of the result in the book.
 
 **Prerequisites.** The language of sets and functions and the complex
 numbers ([*Real Analysis*](https://github.com/CL-BZH/real-analysis),
@@ -48,6 +53,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra_Essentials.pdf) (revision volume)
 - [reading guide to Axler](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Guide_Axler.pdf)
 - [reading guide to Johnston](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Guide_Johnston.pdf)
 
@@ -80,14 +86,20 @@ dash means that the textbook does not treat the topic.
 ```
 book/main.tex            the book            book/chapters/NN-slug.tex
 book/solutions.tex       the solutions       book/solutions/NN-slug.tex
+book/essentials.tex      the Essentials      book/essentials/NN-slug.tex
+book/figures/            figure data written by the scripts in tools/
 tex/                     packages and style shared by all documents
 tools/                   scripts that compute the data of figures
 STYLE.md                 conventions (environments, notation, writing)
 PLAN.md                  plan of the book and state of the work
 ```
 
-Build with `make` in `book/` (`make solutions` for the solutions volume),
-or `latexmk -pdf main.tex`.
+Build with `make` in `book/` (`make solutions` for the solutions volume,
+`make essentials` for the Essentials; both read their numbers from
+`book/main.aux`), or `latexmk -pdf main.tex`. The figure data in
+`book/figures/` are produced by the scripts in `tools/` (for instance
+`python3 tools/pca_data.py`, run from the repository root, with numpy)
+and committed; CI checks that they are up to date.
 
 ## Conventions
 

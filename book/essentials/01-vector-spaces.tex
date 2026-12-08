@@ -1,0 +1,171 @@
+% Essentials of Chapter 1: Vector Spaces
+\esschapter{ch:vector-spaces}{Vector Spaces}{A vector space over a field
+$\F$ is a set with an addition and a multiplication by scalars that obey
+the usual rules. A subspace is a subset that contains $0$ and is closed
+under both operations; spans and sums of subspaces are the smallest
+subspaces containing what they are built from. A sum of subspaces is direct
+when every vector decomposes in only one way, which, for two subspaces, means
+that they meet only at $0$.}
+
+\esssection{Fields and vector spaces}
+
+\begin{essdef}[2]{Field}{vector-spaces:def:field}
+A field is a set $\F$ with an addition and a multiplication, and two
+distinct elements $0$ and $1$, such that both operations are associative and
+commutative, $0$ and $1$ are neutral, every $a$ has an opposite $-a$, every
+$a\ne0$ has an inverse $a^{-1}$, and $a(b+c)=ab+ac$.
+\end{essdef}
+
+\begin{essex}[2]{Fields}{vector-spaces:ex:fields}
+$\Q$, $\R$ and $\C$ are fields, and so is $\F_2=\{0,1\}$ with $1+1=0$; $\Z$
+is not a field, as $2$ has no inverse in $\Z$.
+\end{essex}
+
+\begin{essdef}[3]{Vector space}{vector-spaces:def:vector-space}
+A vector space over a field $\F$ is a set $V$ with an addition
+$V\times V\to V$ and a scalar multiplication $\F\times V\to V$ such that,
+for all $u,v,w\in V$ and $a,b\in\F$: the addition is associative and
+commutative; there is a zero vector $0$ with $v+0=v$; every $v$ has an
+opposite $w$ with $v+w=0$; $a(bv)=(ab)v$ and $1v=v$; $a(u+v)=au+av$ and
+$(a+b)v=av+bv$.
+\end{essdef}
+
+\begin{essthm}[1]{First rules}{vector-spaces:prop:rules}
+In a vector space $V$ over $\F$: the zero vector and the opposite $-v$ of
+each $v$ are unique; $0v=0$ and $a0=0$; $(-1)v=-v$; and if $av=0$, then
+$a=0$ or $v=0$.
+\end{essthm}
+
+\begin{essex}[2]{The standard examples}{vector-spaces:ex:functions}
+For a non-empty set $S$, the functions $S\to\F$ form a vector space $\F^S$
+with the pointwise operations $(f+g)(s)=f(s)+g(s)$ and $(af)(s)=af(s)$. This
+gives $\F^n$ (lists of length $n$), the matrices $\Fmn mn$, the sequences
+$\F^\infty$ and the real functions $\R^\R$. The polynomials $\Poly(\F)$ and
+those of degree at most $m$, $\Poly_m(\F)$, are vector spaces with the same
+operations (\bk{vector-spaces:ex:polynomials}). A complex vector space is
+also a real one, with a different dimension: $\C$ is a line over $\C$ and a
+plane over $\R$ (\bk{vector-spaces:ex:restriction}).
+\end{essex}
+
+\esssection{Subspaces, spans and sums}
+
+\begin{essdef}[3]{Subspace}{vector-spaces:def:subspace}
+A subset $U$ of a vector space $V$ is a subspace of $V$ if it is a vector
+space for the addition and the scalar multiplication of $V$.
+\end{essdef}
+
+\begin{essthm}[3]{Subspace test}{vector-spaces:prop:subspace-test}
+A subset $U$ of a vector space $V$ over $\F$ is a subspace if and only if
+$0\in U$, $u+w\in U$ for all $u,w\in U$, and $au\in U$ for all $a\in\F$ and
+$u\in U$. The intersection of any non-empty family of subspaces is a
+subspace (\bk{vector-spaces:prop:intersection}).
+\end{essthm}
+
+\begin{essex}[3]{Subspaces and non-subspaces}{vector-spaces:ex:subspaces}
+$\{0\}$ and $V$ are subspaces of $V$. The solutions of a homogeneous linear
+equation $a_1x_1+\dots+a_nx_n=0$ form a subspace of $\F^n$; lines and planes
+through the origin are subspaces of $\R^3$. A line that misses the origin is
+not, since it does not contain $0$; nor is the union of the two axes of
+$\R^2$, which is not closed under addition.
+\end{essex}
+
+\begin{essdef}[3]{Linear combination, span}{vector-spaces:def:span}
+A linear combination of $v_1,\dots,v_m\in V$ is a vector
+$a_1v_1+\dots+a_mv_m$ with $a_k\in\F$. The span $\spn(v_1,\dots,v_m)$ is the
+set of all of them; the span of a subset $S$ is the set of the linear
+combinations of finite lists of elements of $S$, and $\spn(\emptyset)=\{0\}$.
+A list or set spans $V$ if its span is $V$.
+\end{essdef}
+
+\begin{essthm}[2]{The span is the smallest subspace}{vector-spaces:prop:span-smallest}
+For a subset $S$ of a vector space $V$, $\spn(S)$ is a subspace of $V$ that
+contains $S$, and it is contained in every subspace of $V$ that contains
+$S$.
+\end{essthm}
+
+\begin{essdef}[2]{Sum of subspaces}{vector-spaces:def:sum}
+The sum of subspaces $U_1,\dots,U_m$ of $V$ is
+$U_1+\dots+U_m=\{u_1+\dots+u_m:u_k\in U_k\}$. It is the smallest subspace of
+$V$ that contains every $U_k$, that is, $\spn(U_1\cup\dots\cup U_m)$
+(\bk{vector-spaces:prop:sum}).
+\end{essdef}
+
+\begin{essdef}[3]{Direct sum}{vector-spaces:def:direct-sum}
+The sum $U_1+\dots+U_m$ of subspaces of $V$ is direct if every vector of it
+is $u_1+\dots+u_m$ with $u_k\in U_k$ in only one way; it is then written
+$U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, then $U$ and $W$ are
+complements of each other in $V$.
+\end{essdef}
+
+\begin{essthm}[3]{Criterion for a direct sum}{vector-spaces:prop:direct-criterion}
+Let $U_1,\dots,U_m$ be subspaces of $V$. The sum $U_1+\dots+U_m$ is direct
+if and only if $0=u_1+\dots+u_m$ with $u_k\in U_k$ forces $u_1=\dots=u_m=0$.
+For two subspaces, $U+W$ is direct if and only if $U\cap W=\{0\}$.
+\end{essthm}
+
+\begin{essproof}[3]{Subtract two decompositions}{vector-spaces:prop:direct-criterion}
+\emph{Step 1.} If the sum is direct, $0=0+\dots+0$ is the only
+decomposition of $0$. Conversely, if $v=\sum_ku_k=\sum_kw_k$, then
+$0=\sum_k(u_k-w_k)$ with
+$u_k-w_k\in U_k$, so uniqueness for $0$ gives uniqueness for every $v$.
+\emph{Step 2.} If $v\in U\cap W$, then $0=v+(-v)$ is a decomposition of $0$,
+so $v=0$. Conversely, if $U\cap W=\{0\}$ and $0=u+w$, then $u=-w\in U\cap W$,
+so $u=w=0$.
+\end{essproof}
+
+\begin{essex}[2]{Even and odd functions}{vector-spaces:ex:even-odd}
+In $\R^\R$, the even functions and the odd functions are subspaces, and
+$\R^\R$ is their direct sum: $f=f_e+f_o$ with
+$f_e(t)=\frac{f(t)+f(-t)}2$ and $f_o(t)=\frac{f(t)-f(-t)}2$, and a function
+that is both even and odd is $0$. For $f=\exp$, this gives $\cosh$ and
+$\sinh$.
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The criterion $U\cap W=\{0\}$ is for two subspaces only. The two
+        axes and the diagonal $\{(t,t)\}$ of $\R^2$ meet pairwise only at
+        $0$, but their sum is not direct:
+        $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$
+        (\bk{vector-spaces:ex:direct}). For $m$ subspaces, the condition is
+        $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$
+        (\exr{vector-spaces:exr:three}).
+  \item A union of two subspaces is a subspace only if one contains the
+        other (\exr{vector-spaces:exr:union}); the sum, not the union, is
+        the smallest subspace containing both.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{vector-spaces:exr:f2}: $\F_2$ is a field, $v+v=0$ in every
+        vector space over $\F_2$, and $\F_2^3$ has $8$ elements (\stars{1}).
+  \item \exr{vector-spaces:exr:fp}: $\F_p$, the integers modulo a prime $p$,
+        is a field (\stars{1}).
+  \item \exr{vector-spaces:exr:one}: with $a\odot v=0$ on $\R^2$ every axiom
+        holds except $1v=v$, which is therefore not a consequence of the
+        others (\stars{0}).
+  \item \exr{vector-spaces:exr:which}: of six subsets of $\R^3$, the
+        solutions of $x_1+2x_2-x_3=0$, the line $x_1=x_2=x_3$ and the set
+        $x_1^2+x_2^2=0$ are subspaces; $x_1+2x_2-x_3=1$, $x_1x_2=0$ and
+        $x_1\le x_2$ are not (\stars{3}).
+  \item \exr{vector-spaces:exr:sequences}: the convergent, the null, the
+        bounded, the finitely supported and the linearly recursive sequences
+        form subspaces; those tending to $1$ do not (\stars{2}).
+  \item \exr{vector-spaces:exr:union}: $U_1\cup U_2$ is a subspace if and
+        only if one of them contains the other (\stars{3}).
+  \item \exr{vector-spaces:exr:r2}: the subspaces of $\R^2$ are $\{0\}$, the
+        lines through $0$ and $\R^2$ (\stars{2}).
+  \item \exr{vector-spaces:exr:poly-span}:
+        $\spn(1,t-1,(t-1)^2)=\Poly_2(\R)$, with
+        $t^2=(t-1)^2+2(t-1)+1$ (\stars{2}).
+  \item \exr{vector-spaces:exr:symmetric}: the square matrices are the
+        direct sum of the symmetric and the antisymmetric ones when
+        $2\ne0$ in $\F$, but not over $\F_2$ (\stars{2}).
+  \item \exr{vector-spaces:exr:three}: a sum of $m$ subspaces is direct iff
+        $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for every $k$; pairwise trivial
+        intersections are not enough (\stars{2}).
+\end{tight}
+\end{essexercises}

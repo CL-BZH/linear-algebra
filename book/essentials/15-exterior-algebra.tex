@@ -1,0 +1,171 @@
+% Essentials of Chapter 15: The Exterior Algebra
+\esschapter{ch:exterior}{The Exterior Algebra}{The exterior power
+$\Ext^kV$ turns alternating $k$-linear maps into linear maps; it has basis
+$e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, so dimension $\binom
+nk$. A wedge $v_1\wedge\dots\wedge v_k$ is non-zero iff the vectors are
+independent, and determines their span. A linear map induces $\Ext^kT$,
+whose matrix entries are the $k\times k$ minors; on the top power it is
+multiplication by the determinant, which gives Cauchy--Binet. With an inner
+product, $\norm{v_1\wedge\dots\wedge v_k}^2$ is the Gram determinant, and the
+Hodge star gives the cross product in $\R^3$.}
+
+\noindent Throughout, $V$ is a vector space over $\F$ of dimension $n$, with
+basis $e_1,\dots,e_n$, and $k\ge0$.
+
+\esssection{Exterior powers}
+
+\begin{essdef}[3]{Exterior power}{exterior:def:exterior}
+A $k$-linear map on $V^k$ is alternating if it vanishes whenever two
+arguments are equal. An exterior $k$-th power of $V$ is a vector space
+$\Ext^kV$ with an alternating $k$-linear map
+$(v_1,\dots,v_k)\mapsto v_1\wedge\dots\wedge v_k$
+such that every alternating $k$-linear $\alpha\colon V^k\to U$ is
+$\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge\dots\wedge v_k)$ for exactly one
+linear $\tilde\alpha$; $\Ext^0V=\F$. It exists (a quotient of $\Tens^kV$),
+is spanned by the wedges, and is unique up to a unique isomorphism
+(\bk{exterior:thm:exists}).
+\end{essdef}
+
+\begin{essthm}[3]{Basis of the exterior power}{exterior:thm:basis}
+For $I=\{i_1<\dots<i_k\}\subseteq\{1,\dots,n\}$ let $e_I=e_{i_1}\wedge\dots
+\wedge e_{i_k}$. The $e_I$ form a basis of $\Ext^kV$, so $\dim\Ext^kV=\binom
+nk$, $\Ext^kV=\{0\}$ for $k>n$, and $\Ext^nV$ is the line spanned by
+$e_1\wedge\dots\wedge e_n$.
+\end{essthm}
+
+\begin{essproof}[2]{Minors detect the coefficients}{exterior:thm:basis}
+\emph{Step 1.} Expanding the $v_j$ writes a wedge as a combination of
+$e_{j_1}\wedge\dots\wedge e_{j_k}$; repeated indices give $0$, and sorting
+gives $\pm e_I$. \emph{Step 2.} The $k\times k$ minor on rows $J$ of the
+coordinates of $v_1,\dots,v_k$ is alternating $k$-linear, so it induces a
+linear form $\tilde\delta_J$ with $\tilde\delta_J(e_I)=\delta_{IJ}$, which
+gives independence.
+\end{essproof}
+
+\begin{essthm}[3]{Wedge product}{exterior:prop:wedge}
+There is a unique bilinear map $\Ext^kV\times\Ext^lV\to\Ext^{k+l}V$ with
+$(v_1\wedge\dots\wedge v_k)\wedge(w_1\wedge\dots\wedge w_l)=v_1\wedge\dots
+\wedge v_k\wedge w_1\wedge\dots\wedge w_l$. It is associative, and
+$\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$ for $\alpha\in\Ext^kV$,
+$\beta\in\Ext^lV$.
+\end{essthm}
+
+\begin{essex}[3]{Wedges in $\R^2$ and $\R^3$}{exterior:ex:wedge}
+$(ae_1+be_2)\wedge(ce_1+de_2)=(ad-bc)\,e_1\wedge e_2$, the signed area. In
+$\R^3$, $u\wedge v=(u_1v_2-u_2v_1)e_1\wedge e_2+(u_1v_3-u_3v_1)e_1\wedge e_3
++(u_2v_3-u_3v_2)e_2\wedge e_3$: the $2\times2$ minors of $(u\ v)$, the signed
+areas of the projections of the parallelogram on the coordinate planes.
+\end{essex}
+
+\begin{essthm}[3]{Decomposable vectors and subspaces}{exterior:prop:subspaces}
+$v_1\wedge\dots\wedge v_k\ne0$ iff $v_1,\dots,v_k$ is independent. For
+independent lists, $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots\wedge v_k$
+with $c\ne0$ iff they span the same subspace, and then $c$ is the
+determinant of the change-of-basis matrix; so a $k$-dimensional subspace
+determines a line of $\Ext^kV$ (its Plücker coordinates). For independent
+$v_1,\dots,v_k$, $v\in\spn(v_1,\dots,v_k)$ iff $v\wedge v_1\wedge\dots\wedge
+v_k=0$.
+\end{essthm}
+
+\begin{essthm}[1]{Alternating tensors}{exterior:rem:alternating-tensors}
+If $k!\ne0$ in $\F$, $\Ext^kV$ can also be realised inside $\Tens^kV$, as
+the tensors with $P_\sigma t=\sgn(\sigma)t$; some texts use this model, with
+$v_1\wedge v_2=\frac12(v_1\otimes v_2-v_2\otimes v_1)$ up to a normalisation
+that differs between authors.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Not every element of $\Ext^kV$ is a wedge of vectors:
+        $\omega=e_1\wedge e_2+e_3\wedge e_4\in\Ext^2\R^4$ has
+        $\omega\wedge\omega=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0$, while a
+        decomposable $\omega$ has $\omega\wedge\omega=0$
+        (\exr{exterior:exr:decomposable}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Induced maps and determinants}
+
+\begin{essthm}[3]{Induced maps}{exterior:prop:induced}
+For $T\in\Lin(V,W)$ there is a unique linear $\Ext^kT\colon\Ext^kV\to\Ext^kW$
+with $\Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k$, and
+$\Ext^k(ST)=\Ext^kS\,\Ext^kT$ for $S\in\Lin(W,U)$. With $f_1,\dots,f_m$ a
+basis of $W$ and $f_J$ defined as $e_I$, in the bases $(e_I)$ and $(f_J)$ the
+entry
+$(J,I)$ of its matrix is the minor $\det A_{J,I}$ of the matrix $A$ of $T$
+(rows $J$, columns $I$).
+\end{essthm}
+
+\begin{essthm}[3]{The determinant and Cauchy--Binet}{exterior:thm:det}
+For $T\in\Lin(V)$, $\Ext^nT$ is multiplication by $\det T$ on the line
+$\Ext^nV$. Applying $\Ext^k(AB)=\Ext^kA\,\Ext^kB$ to matrices gives
+Cauchy--Binet: for $A\in\Fmn mn$, $B\in\Fmn np$ and $\abs J=\abs K=k$,
+$\det(AB)_{J,K}=\sum_{\abs I=k}\det A_{J,I}\det B_{I,K}$; for $m=p=k\le n$,
+$\det(AB)=\sum_{\abs I=k}\det A_{\cdot,I}\det B_{I,\cdot}$
+(\bk{exterior:cor:cauchy-binet}).
+\end{essthm}
+
+\begin{essthm}[1]{Alternating forms}{exterior:rem:forms}
+$\dual{(\Ext^kV)}$ is the space of alternating $k$-linear forms on $V$, and
+the pairing $\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge
+v_k}=\det(\varphi^i(v_j))$ identifies it with $\Ext^k\dual V$
+(\exr{exterior:exr:dual}). Smooth fields of such forms are the
+differential forms.
+\end{essthm}
+
+\esssection{Inner products, orientation and the Hodge star}
+
+\begin{essthm}[3]{Inner product on $\Ext^kV$}{exterior:prop:inner}
+If $V$ is a real inner product space, there is a unique inner product on
+$\Ext^kV$ with $\inner{v_1\wedge\dots\wedge v_k}{w_1\wedge\dots\wedge w_k}=
+\det(\inner{v_i}{w_j})_{i,j}$. The basis $(e_I)$ of an orthonormal basis is
+orthonormal, and $\norm{v_1\wedge\dots\wedge v_k}^2=\det G$ with $G_{ij}=
+\inner{v_i}{v_j}$ the Gram matrix: the squared $k$-dimensional volume of
+the parallelepiped on the $v_i$.
+\end{essthm}
+
+\begin{essthm}[2]{Hodge star}{exterior:thm:hodge}
+Let $V$ be a real inner product space. An orientation of $V$ is a choice of
+one of the two unit vectors $\mathrm{vol}$ of the line $\Ext^nV$; an
+orthonormal basis is positive if $e_1\wedge\dots\wedge e_n=\mathrm{vol}$
+(\bk{exterior:def:volume}). There is a unique linear
+$\star\colon\Ext^kV\to\Ext^{n-k}V$ with $\alpha\wedge\star\beta=\inner\alpha
+\beta\,\mathrm{vol}$. For a positive orthonormal basis and
+$I=\{i_1<\dots<i_k\}$, $\star e_I=\sgn(I,I^c)e_{I^c}$, where $I^c$ is the
+complement of $I$ in increasing order and $\sgn(I,I^c)$ the sign of the
+permutation $(i_1,\dots,i_k,I^c)$; and $\star\star=(-1)^{k(n-k)}$ on
+$\Ext^kV$ (\exr{exterior:exr:star-star}).
+\end{essthm}
+
+\begin{essdef}[3]{Cross product}{exterior:def:cross}
+For $u,v$ in an oriented three-dimensional real inner product space,
+$u\times v=\star(u\wedge v)$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of the cross product}{}
+In a positive orthonormal basis of an oriented three-dimensional real inner
+product space, $u\times v=(u_2v_3-u_3v_2,u_3v_1-u_1v_3,u_1v_2-u_2v_1)$. It is
+bilinear and antisymmetric, $\norm{u\times v}$ is the area of the
+parallelogram on $u$, $v$, and $\inner{u\times v}w=\det(u,v,w)$, the
+determinant of the coordinates in that basis.
+\end{essthm}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{exterior:exr:plane}: $(e_1+2e_2)\wedge(3e_1-e_2)=-7\,e_1\wedge e_2$
+        (\stars{2}).
+  \item \exr{exterior:exr:decomposable}: $e_1\wedge e_2+e_3\wedge e_4$ is not
+        decomposable, as its square is not $0$ (\stars{2}).
+  \item \exr{exterior:exr:area}: the parallelogram on $(1,2,2)$ and $(0,1,3)$
+        has area $\sqrt{26}$, by the Gram determinant and by the cross
+        product (\stars{3}).
+  \item \exr{exterior:exr:cauchy-binet}: for a $2\times3$ matrix $A$ and
+        $B=A\tp$, both sides of Cauchy--Binet equal $6$ (\stars{2}).
+  \item \exr{exterior:exr:dual}: $\Ext^k\dual V$ is dual to $\Ext^kV$
+        through $\det(\varphi^i(v_j))$ (\stars{1}).
+  \item \exr{exterior:exr:star-star}: $\star\star=(-1)^{k(n-k)}$, which is
+        $\id$ in $\R^3$ (\stars{1}).
+\end{tight}
+\end{essexercises}

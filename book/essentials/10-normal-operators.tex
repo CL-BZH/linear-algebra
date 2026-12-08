@@ -1,0 +1,200 @@
+% Essentials of Chapter 10: Operators on Inner Product Spaces
+\esschapter{ch:normal}{Operators on Inner Product Spaces}{The adjoint
+$T^*$ moves $T$ across the inner product, and its matrix in orthonormal
+bases is the conjugate transpose. An operator has an orthonormal basis of
+eigenvectors iff it is normal (over $\C$) or self-adjoint (over $\R$): the
+spectral theorems, $A=QDQ^*$. Positive operators are those with
+non-negative eigenvalues, the $B^*B$, and have unique positive square roots;
+positive definite matrices are $LL^*$ (Cholesky). Isometries preserve inner
+products, and every operator is an isometry times a positive operator (polar
+decomposition).}
+
+\noindent Throughout, $V$ and $W$ are finite-dimensional inner product
+spaces over $\K=\R$ or $\C$.
+
+\esssection{The adjoint}
+
+\begin{essdef}[3]{Adjoint}{normal:def:adjoint}
+For $T\in\Lin(V,W)$, the adjoint $T^*\colon W\to V$ is defined by
+$\inner{Tv}w=\inner v{T^*w}$ for all $v\in V$, $w\in W$: for each $w$, the
+linear form $v\mapsto\inner{Tv}w$ is represented by a unique vector (Riesz).
+\end{essdef}
+
+\begin{essthm}[3]{Properties of the adjoint}{normal:prop:adjoint}
+Let $S,T\in\Lin(V,W)$, $a\in\K$, and $R\in\Lin(W,U)$ for another inner
+product space $U$. Then $T^*$ is linear; $(S+T)^*=S^*+T^*$, $(aT)^*=\conj aT^*$,
+$(T^*)^*=T$,
+$(RT)^*=T^*R^*$. In orthonormal bases, the matrix of $T^*$ is the conjugate
+transpose of that of $T$, $(A^*)_{jk}=\conj{A_{kj}}$. And
+$\Ker T^*=(\Img T)^\perp$, $\Img T^*=(\Ker T)^\perp$.
+\end{essthm}
+
+\begin{essdef}[3]{Self-adjoint and normal operators}{normal:def:normal}
+$T\in\Lin(V)$ is self-adjoint if $T^*=T$, and normal if $TT^*=T^*T$. A
+matrix with $A^*=A$ is Hermitian; a real one with $A\tp=A$ is symmetric.
+\end{essdef}
+
+\begin{essthm}[3]{Self-adjoint operators}{normal:prop:self-adjoint}
+The eigenvalues of a self-adjoint operator are real. Over $\C$, if
+$\inner{Tv}v=0$ for all $v$, then $T=0$; hence $T$ is self-adjoint iff
+$\inner{Tv}v\in\R$ for every $v$. For self-adjoint $T$, also over $\R$,
+$\inner{Tv}v=0$ for all $v$ implies $T=0$.
+\end{essthm}
+
+\begin{essthm}[3]{Normal operators}{normal:prop:normal}
+$T\in\Lin(V)$ is normal iff $\norm{Tv}=\norm{T^*v}$ for all $v$. If $T$ is
+normal, $\Ker T=\Ker T^*$, $Tv=\lambda v$ iff $T^*v=\conj\lambda v$, and
+eigenvectors for distinct eigenvalues are orthogonal.
+\end{essthm}
+
+\esssection{The spectral theorems}
+
+\begin{essthm}[3]{Complex spectral theorem}{normal:thm:complex-spectral}
+Let $\K=\C$ and $T\in\Lin(V)$. $V$ has an orthonormal basis of eigenvectors
+of $T$ iff $T$ is normal.
+\end{essthm}
+
+\begin{essproof}[3]{Schur, then compare $\norm{Te_j}$ and $\norm{T^*e_j}$}{normal:thm:complex-spectral}
+\emph{Only if.} In an orthonormal basis of eigenvectors the matrices of $T$
+and $T^*$ are diagonal, and diagonal matrices commute. \emph{Step 1.} Schur
+gives an orthonormal basis in which $T$ is upper triangular, $A$.
+\emph{Step 2.} By induction on $j$, with rows $1,\dots,j-1$ zero off the
+diagonal: $\norm{Te_j}^2=\abs{A_{jj}}^2$ (column $j$), while
+$\norm{T^*e_j}^2=\sum_{k\ge j}\abs{A_{jk}}^2$ (row $j$). \emph{Step 3.} For
+normal $T$ the two are equal, so row $j$ is zero off the diagonal, and $A$ is
+diagonal.
+\end{essproof}
+
+\begin{essthm}[3]{Real spectral theorem}{normal:thm:real-spectral}
+Let $\K=\R$ and $T\in\Lin(V)$. $V$ has an orthonormal basis of eigenvectors
+of $T$ iff $T$ is self-adjoint. Equivalently, a real matrix $A$ is symmetric
+iff $A=QDQ\tp$ with $Q$ orthogonal ($Q\tp Q=I$) and $D$ diagonal.
+\end{essthm}
+
+\begin{essproof}[3]{An eigenvector, then its orthogonal complement}{normal:thm:real-spectral}
+\emph{Only if.} The matrix of $T$ in an orthonormal basis of eigenvectors is
+real diagonal, hence equal to its transpose, the matrix of $T^*$.
+\emph{Step 1.} For $V\ne\{0\}$, a real self-adjoint operator has an
+eigenvalue: its minimal polynomial is a product of real linear factors
+(\bk{normal:lem:real-eigenvalue}). \emph{Step 2.} For a unit eigenvector
+$e_1$, $U=e_1^\perp$ is invariant: $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda
+\inner u{e_1}=0$. \emph{Step 3.} $T|_U$ is self-adjoint; induction on the
+dimension gives the rest of the basis.
+\end{essproof}
+
+\begin{essthm}[3]{Spectral decomposition}{normal:cor:decomposition}
+If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
+eigenvalues $\lambda_1,\dots,\lambda_m$, then the eigenspaces are pairwise
+orthogonal, $V=\bigoplus_i\Eig(\lambda_i,T)$, and $T=\sum_i\lambda_iP_i$ with
+$P_i$ the orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
+$A=\sum_k\lambda_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$.
+\end{essthm}
+
+\begin{essmethod}[3]{diagonalise a symmetric matrix orthogonally}
+\begin{steps}
+  \item Find the eigenvalues, which are real, and an orthonormal basis of
+        each eigenspace (Gram--Schmidt inside an eigenspace if needed);
+        different eigenspaces are already orthogonal.
+  \item Put these vectors as columns of $Q$, and the eigenvalues in $D$:
+        $A=QDQ\tp$, with $Q^{-1}=Q\tp$.
+  \item Example: $\begin{psmallmatrix}2&1&1\\1&2&1\\1&1&2\end{psmallmatrix}$
+        has eigenvalue $4$ on $(1,1,1)$ and $1$ on the plane
+        $x_1+x_2+x_3=0$ (\exr{normal:exr:diagonalise}).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Over $\R$, normal is not enough: the rotation by $\frac\pi2$ of
+        $\R^2$ is normal (it is orthogonal) but has no real eigenvalue, so
+        no orthonormal basis of real eigenvectors.
+  \item Differentiation on $\spn(1,\cos t,\sin t,\cos2t,\sin2t)$, with
+        $\inner fg=\int_{-\pi}^\pi fg$, satisfies $D^*=-D$: it is normal but
+        not self-adjoint (\exr{normal:exr:derivative}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Positive operators}
+
+\begin{essdef}[3]{Positive operator}{normal:def:positive}
+$T\in\Lin(V)$ is positive, or positive semidefinite, if it is self-adjoint
+and $\inner{Tv}v\ge0$ for all $v$; positive definite if moreover
+$\inner{Tv}v>0$ for $v\ne0$. The same terms are used for matrices.
+\end{essdef}
+
+\begin{essthm}[3]{Characterisations of positive operators}{normal:thm:positive}
+For $T\in\Lin(V)$ the following are equivalent: $T$ is positive; $T$ is
+self-adjoint with eigenvalues $\ge0$; $T=R^2$ for some positive $R$;
+$T=B^*B$ for some $B\in\Lin(V)$. The positive $R$ with $R^2=T$ is unique,
+written $\sqrt T$: in an orthonormal basis of eigenvectors, take the square
+roots of the eigenvalues.
+\end{essthm}
+
+\begin{essthm}[2]{Cholesky factorisation}{normal:thm:cholesky}
+A matrix $A\in\K^{n\times n}$ is positive definite iff $A=LL^*$ with $L$
+lower triangular with positive diagonal entries; $L$ is then unique.
+\end{essthm}
+
+\esssection{Isometries and the polar decomposition}
+
+\begin{essdef}[3]{Isometry, unitary operator}{normal:def:isometry}
+$S\in\Lin(V,W)$ is an isometry if $\norm{Sv}=\norm v$ for all $v$. An
+isometry of $V$ onto itself is unitary (orthogonal over $\R$). A matrix
+$Q\in\K^{n\times n}$ is unitary, or orthogonal when real, if $Q^*Q=I$.
+\end{essdef}
+
+\begin{essthm}[3]{Characterisations of isometries}{normal:prop:isometry}
+For $S\in\Lin(V,W)$ the following are equivalent: $S$ is an isometry;
+$\inner{Su}{Sv}=\inner uv$ for all $u,v$; $S^*S=\id$; $S$ maps some, or
+every, orthonormal basis to an orthonormal list. For an operator they are
+also equivalent to $SS^*=\id$; the columns of a unitary matrix form an
+orthonormal basis; a unitary operator is normal, with
+eigenvalues of modulus $1$. The orthogonal $2\times2$ real matrices are the
+rotations $\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+\end{psmallmatrix}$ and the reflections
+$\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
+\end{psmallmatrix}$ (\exr{normal:exr:orthogonal}).
+\end{essthm}
+
+\begin{essthm}[3]{Polar decomposition}{normal:thm:polar}
+For every $T\in\Lin(V)$ there is a unitary $S$ with $T=S\sqrt{T^*T}$.
+\inwords{every operator is a stretching along orthogonal axes followed by an
+isometry, as $z=e^{i\theta}\abs z$.}
+\end{essthm}
+
+\begin{essproof}[2]{$\norm{Rv}=\norm{Tv}$ defines $S$ on $\Img R$}{normal:thm:polar}
+\emph{Step 1.} With $R=\sqrt{T^*T}$, $\norm{Rv}^2=\inner{T^*Tv}v=\norm{Tv}^2$.
+\emph{Step 2.} So $S_1(Rv)=Tv$ is a well-defined isometry of $\Img R$ onto
+$\Img T$. \emph{Step 3.} Extend it by any isometry of $(\Img R)^\perp$ onto
+$(\Img T)^\perp$, which have the same dimension.
+\end{essproof}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{normal:exr:adjoint}: the adjoint of $(x_1,x_2,x_3)\mapsto
+        (x_2+3x_3,2x_1)$ is $(y_1,y_2)\mapsto(2y_2,y_1,3y_1)$, and
+        $\Ker T^*=(\Img T)^\perp$ (\stars{3}).
+  \item \exr{normal:exr:derivative}: differentiation on trigonometric
+        polynomials is skew-adjoint, normal, not self-adjoint (\stars{2}).
+  \item \exr{normal:exr:diagonalise}: the matrix with $2$ on the diagonal and
+        $1$ elsewhere has eigenvalue $4$ on $(1,1,1)$ and $1$ on the plane
+        $x_1+x_2+x_3=0$, and an orthogonal diagonalisation (\stars{3}).
+  \item \exr{normal:exr:sqrt}: the positive square root of
+        $\begin{psmallmatrix}5&4\\4&5\end{psmallmatrix}$ is
+        $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ (\stars{2}).
+  \item \exr{normal:exr:cholesky}: the Cholesky factor of
+        $\begin{psmallmatrix}4&2\\2&3\end{psmallmatrix}$ is
+        $\begin{psmallmatrix}2&0\\1&\sqrt2\end{psmallmatrix}$ (\stars{2}).
+  \item \exr{normal:exr:polar}: $\begin{psmallmatrix}0&-2\\1&0
+        \end{psmallmatrix}$ is the rotation by $\frac\pi2$ times $\diag(1,2)$
+        (\stars{2}).
+  \item \exr{normal:exr:orthogonal}: the orthogonal $2\times2$ matrices are
+        the rotations and the reflections (\stars{3}).
+  \item \exr{normal:exr:nilpotent}: a nilpotent self-adjoint operator is $0$
+        (\stars{2}).
+  \item \exr{normal:exr:gram}: a Gram matrix is positive semidefinite, and
+        definite iff the vectors are independent (\stars{3}).
+\end{tight}
+\end{essexercises}

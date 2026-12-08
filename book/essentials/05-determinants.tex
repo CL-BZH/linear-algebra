@@ -1,0 +1,193 @@
+% Essentials of Chapter 5: Determinants
+\esschapter{ch:determinants}{Determinants}{On a space of dimension $n$
+the alternating $n$-linear forms make up a line; an operator $T$ multiplies
+each of them by one scalar, its determinant. Hence $\det(ST)=\det S\det T$,
+and $T$ is invertible iff $\det T\ne0$. For matrices this gives the Leibniz
+formula, the computation by row reduction, the cofactor expansion, the
+adjugate and Cramer's rule. Over $\R$, $\abs{\det T}$ is the factor by which
+$T$ multiplies volumes, and its sign tells whether $T$ preserves
+orientation.}
+
+\esssection{Permutations and alternating forms}
+
+\begin{essdef}[2]{Permutation, sign}{determinants:def:permutation}
+A permutation of $\{1,\dots,n\}$ is a bijection of this set; they form
+$\perm_n$. An inversion of $\sigma$ is a pair $i<j$ with $\sigma(i)>\sigma(j)$,
+and $\sgn\sigma=(-1)^{N(\sigma)}$, $N(\sigma)$ the number of inversions. The
+sign is multiplicative, $\sgn(\sigma\rho)=\sgn\sigma\sgn\rho$; every
+transposition has sign $-1$, and $\sgn\sigma^{-1}=\sgn\sigma$
+(\bk{determinants:prop:sign}).
+\end{essdef}
+
+\begin{essdef}[3]{Alternating multilinear forms}{determinants:def:alternating}
+A map $\alpha\colon V^m\to\F$ is an $m$-linear form if it is linear in each
+argument when the others are fixed, and it is alternating if
+$\alpha(v_1,\dots,v_m)=0$ whenever $v_i=v_j$ for some $i\ne j$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of alternating forms}{determinants:lem:alternating}
+Let $\alpha$ be an alternating $m$-linear form on $V$. Exchanging two
+arguments changes the sign of $\alpha$; more generally
+$\alpha(v_{\sigma(1)},\dots,v_{\sigma(m)})=\sgn\sigma\,\alpha(v_1,\dots,v_m)$
+for $\sigma\in\perm_m$. $\alpha$ vanishes on dependent lists, and adding to
+one argument a multiple of another does not change its value.
+\end{essthm}
+
+\begin{essthm}[3]{The line of alternating $n$-forms}{determinants:thm:line}
+Let $\dim V=n$, with basis $v_1,\dots,v_n$. For each $c\in\F$ there is
+exactly one alternating $n$-linear form $\alpha$ with
+$\alpha(v_1,\dots,v_n)=c$: writing $w_j=\sum_ia_{ij}v_i$,
+\[
+  \alpha(w_1,\dots,w_n)=c\sum_{\sigma\in\perm_n}\sgn\sigma\,
+  a_{\sigma(1)1}\cdots a_{\sigma(n)n}.
+\]
+So these forms make up a space of dimension $1$, and a non-zero one does
+not vanish on any basis.
+\end{essthm}
+
+\begin{essproof}[2]{Expand by multilinearity}{determinants:thm:line}
+\emph{Step 1: uniqueness.} Expanding each $w_j$ gives a sum over all maps
+$j\mapsto i_j$; the terms with two equal indices vanish, and the others are
+permutations, with $\alpha(v_{\sigma(1)},\dots,v_{\sigma(n)})=\sgn\sigma\,c$.
+\emph{Step 2: existence.} The formula is linear in each $w_j$, as each term
+contains one coefficient of each $w_j$. \emph{Step 3.} It is alternating: if
+$w_k=w_l$, composing with the transposition of $k$ and $l$ pairs the terms
+with opposite signs.
+\end{essproof}
+
+\esssection{The determinant}
+
+\begin{essdef}[3]{Determinant of an operator and of a matrix}{determinants:def:det}
+Let $\dim V=n\ge1$ and $T\in\Lin(V)$. The determinant $\det T$ is the scalar
+with $\alpha(Tw_1,\dots,Tw_n)=\det T\cdot\alpha(w_1,\dots,w_n)$ for every
+alternating $n$-linear form $\alpha$ on $V$ and all $w_k\in V$; it exists
+and is unique because these forms make up a line
+(\bk{determinants:lem:det-scalar}). For $A\in\Fmn nn$, $\det A=\det T_A$
+(\bk{determinants:def:det-matrix}).
+\end{essdef}
+
+\begin{essthm}[3]{Main properties}{determinants:thm:properties}
+For $S,T\in\Lin(V)$, $\dim V=n$: $\det\id=1$, $\det(cT)=c^n\det T$,
+\[
+  \det(ST)=\det S\det T,
+\]
+and $T$ is invertible iff $\det T\ne0$, with then $\det T^{-1}=(\det
+T)^{-1}$.
+\end{essthm}
+
+\begin{essproof}[3]{Apply $S$ and $T$ in turn to a form}{determinants:thm:properties}
+\emph{Step 1.} $\alpha(STw_1,\dots)=\det S\,\alpha(Tw_1,\dots)=\det S\det T\,
+\alpha(w_1,\dots)$. \emph{Step 2.} If $T$ is not invertible, it is not
+injective, so $Tv_1,\dots,Tv_n$ is dependent for a basis $v_1,\dots,v_n$, and
+$\det T\,\alpha(v_1,\dots,v_n)=\alpha(Tv_1,\dots,Tv_n)=0$ with
+$\alpha(v_1,\dots,v_n)\ne0$. If $T$ is invertible, $\det T\det
+T^{-1}=\det\id=1$.
+\end{essproof}
+
+\begin{essthm}[3]{Leibniz formula}{determinants:thm:leibniz}
+For $A\in\Fmn nn$,
+$\det A=\sum_{\sigma\in\perm_n}\sgn\sigma\,A_{\sigma(1)1}\cdots A_{\sigma(n)n}$.
+If $T\in\Lin(V)$ has matrix $A$ in some basis, then $\det T=\det A$. The
+determinant is the only function of the columns of $A$ that is $n$-linear,
+alternating, and equal to $1$ at $I_n$. For $n=2$:
+$\det\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=ad-bc$.
+\end{essthm}
+
+\begin{essthm}[3]{Rules for matrices}{determinants:cor:consequences}
+For $A,B\in\Fmn nn$: $\det(AB)=\det A\det B$; $A$ is invertible iff
+$\det A\ne0$; similar matrices have the same determinant; $\det A\tp=\det A$,
+so $\det$ is also $n$-linear and alternating in the rows; a triangular
+matrix has determinant $A_{11}\cdots A_{nn}$. Exchanging two rows changes
+the sign, multiplying a row by $c$ multiplies the determinant by $c$, and
+adding to a row a multiple of another does not change it. For square
+diagonal blocks, $\det\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}=
+\det A\det D$ (\bk{determinants:prop:block}).
+\end{essthm}
+
+\begin{essmethod}[3]{compute a determinant}
+\begin{steps}
+  \item Row reduce to a triangular matrix, counting the exchanges and the
+        factors taken out of rows; then multiply the diagonal entries.
+        For $\begin{psmallmatrix}0&2&1\\1&1&1\\2&4&5\end{psmallmatrix}$, one
+        exchange and two row additions give a triangular matrix with
+        diagonal $1,2,2$, so $\det=-4$ (\bk{determinants:ex:row-reduce}).
+  \item Or expand along a row or column with many zeros (cofactors).
+  \item Use block triangular structure when it is there.
+\end{steps}
+\end{essmethod}
+
+\begin{essthm}[3]{Cofactor expansion}{determinants:thm:cofactor}
+For $A\in\Fmn nn$, let the cofactor $C_{ij}$ be $(-1)^{i+j}$ times the
+determinant of $A$ with row $i$ and column $j$ deleted. Then, for every
+column $j$ and every row $i$,
+$\det A=\sum_iA_{ij}C_{ij}=\sum_jA_{ij}C_{ij}$.
+\end{essthm}
+
+\begin{essthm}[3]{Adjugate and Cramer's rule}{determinants:thm:adjugate}
+Let $A\in\Fmn nn$, $n\ge2$, with cofactors $C_{ij}$
+(\bk{determinants:thm:cofactor}). The adjugate $\operatorname{adj}A$ is the
+transpose of the matrix of cofactors, $(\operatorname{adj}A)_{ji}=C_{ij}$. Then
+$A\operatorname{adj}A=\operatorname{adj}A\,A=\det A\,I_n$, so
+$A^{-1}=\frac1{\det A}\operatorname{adj}A$ when $\det A\ne0$; for $n=2$,
+$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}^{-1}=\frac1{ad-bc}
+\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$. If $\det A\ne0$, the
+solution of $Ax=b$ is $x_j=\det A_j/\det A$, with $A_j$ the matrix $A$ with
+column $j$ replaced by $b$ (Cramer, \bk{determinants:cor:cramer}).
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $\det(cA)=c^n\det A$ for $A\in\Fmn nn$, not $c\det A$: the
+        determinant is linear in each column, not in the matrix
+        (\bk{determinants:thm:properties}).
+  \item Antisymmetric (exchanging two arguments changes the sign) implies
+        alternating only when $2\ne0$: on $\F_2^2$, $\alpha(x,y)=x_1y_1$ is
+        antisymmetric but $\alpha(e_1,e_1)=1$ (\exr{determinants:exr:char2}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Volume and orientation}
+
+\begin{essthm}[2]{Determinant and volume}{determinants:thm:volume}
+For $T\in\Lin(\R^n)$ and every Lebesgue measurable $E\subseteq\R^n$,
+$\lambda(T(E))=\abs{\det T}\lambda(E)$, with $\lambda$ the Lebesgue measure.
+In particular, the parallelepiped spanned by $w_1,\dots,w_n$ has volume
+$\abs{\det(w_1\cdots w_n)}$; in the plane, the parallelogram on $u$, $w$ has
+area $\abs{u_1w_2-u_2w_1}$.
+\end{essthm}
+
+\begin{essdef}[2]{Orientation}{determinants:def:orientation}
+On a real vector space of dimension $n$, two bases have the same orientation
+if the change-of-basis matrix between them has positive determinant; there
+are exactly two classes (\exr{determinants:exr:orientation}). An operator
+$T$ preserves orientation if $\det T>0$.
+\end{essdef}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{determinants:exr:height}: for $u\ne0$, the distance from $w$
+        to the line $\R u$ in $\R^2$ is $\abs{u_1w_2-u_2w_1}/\norm u$
+        (\stars{1}).
+  \item \exr{determinants:exr:sign}: $\sigma=(3,5,1,4,2)$ has six inversions
+        and is $\tau_{13}\tau_{25}$, so its sign is $+1$ (\stars{2}).
+  \item \exr{determinants:exr:three}: a $3\times3$ determinant, equal to $3$,
+        by cofactors and by row reduction (\stars{3}).
+  \item \exr{determinants:exr:antisym}: an antisymmetric matrix of odd size
+        has determinant $0$ when $2\ne0$ (\stars{3}).
+  \item \exr{determinants:exr:char2}: a bilinear form over $\F_2$ that is
+        antisymmetric but not alternating (\stars{1}).
+  \item \exr{determinants:exr:vandermonde}: the Vandermonde determinant
+        $\det(x_i^{j-1})=\prod_{i<j}(x_j-x_i)$, and interpolation again
+        (\stars{3}).
+  \item \exr{determinants:exr:triangle}: the triangle $(0,0),(4,1),(1,3)$ and
+        its translate by $(1,1)$ both have area $\frac{11}2$ (\stars{2}).
+  \item \exr{determinants:exr:cramer}: Cramer's rule gives $x=(1,3)$ for
+        $2x_1+x_2=5$, $x_1+3x_2=10$, and the adjugate gives
+        $\begin{psmallmatrix}2&1\\1&3\end{psmallmatrix}^{-1}=\frac15
+        \begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}$ (\stars{2}).
+  \item \exr{determinants:exr:orientation}: having the same orientation is
+        an equivalence relation with two classes (\stars{1}).
+\end{tight}
+\end{essexercises}

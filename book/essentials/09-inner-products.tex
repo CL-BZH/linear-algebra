@@ -1,0 +1,217 @@
+% Essentials of Chapter 9: Inner Product Spaces
+\esschapter{ch:inner}{Inner Product Spaces}{An inner product gives lengths
+and angles; Cauchy--Schwarz and the triangle inequality follow from
+Pythagoras and the decomposition of a vector along another. Orthonormal
+bases exist (Gram--Schmidt), give coordinates $\inner v{e_k}$, and yield the
+QR decomposition and Schur's unitary triangularisation. Every linear form is
+an inner product with a fixed vector (Riesz). $V=U\oplus U^\perp$, and the
+orthogonal projection $P_Uv$ is the point of $U$ closest to $v$, which solves
+least squares through the normal equations $A^*Ax=A^*b$.}
+
+\noindent Throughout, $\K$ is $\R$ or $\C$, $\conj a$ is the complex conjugate
+of $a$, and, after the first box, $V$ is an inner product space over $\K$.
+
+\esssection{Inner products and norms}
+
+\begin{essdef}[3]{Inner product, norm}{inner:def:inner}
+An inner product on $V$ is a map $(u,v)\mapsto\inner uv\in\K$ that is linear
+in the first slot, conjugate symmetric, $\inner vu=\conj{\inner uv}$, and
+positive definite, $\inner vv>0$ for $v\ne0$. The norm is
+$\norm v=\sqrt{\inner vv}$; $u\perp v$ if $\inner uv=0$
+(\bk{inner:def:norm}). Examples: $\inner xy=\sum_kx_k\conj{y_k}=y^*x$ on
+$\K^n$, the dot product on $\R^n$; $\inner fg=\int_a^bf\conj g$ on $C[a,b]$
+(\bk{inner:ex:inner}).
+\end{essdef}
+
+\begin{essthm}[3]{Pythagoras and orthogonal decomposition}{inner:prop:pythagoras}
+Let $V$ be an inner product space. If $u\perp v$, then
+$\norm{u+v}^2=\norm u^2+\norm v^2$. If $v\ne0$, every
+$u\in V$ is $u=cv+w$ with $w\perp v$, where $c=\inner uv/\norm v^2$, the only
+scalar with $u-cv\perp v$ (\bk{inner:lem:decomposition}).
+\end{essthm}
+
+\begin{essthm}[3]{Cauchy--Schwarz and triangle inequalities}{inner:thm:cauchy-schwarz}
+In an inner product space $V$, for all $u,v\in V$,
+$\abs{\inner uv}\le\norm u\norm v$, with equality iff one
+of $u$, $v$ is a multiple of the other; and $\norm{u+v}\le\norm u+\norm v$,
+with equality iff one of them is a non-negative real multiple of the other
+(\bk{inner:thm:triangle}).
+\end{essthm}
+
+\begin{essproof}[3]{Pythagoras on $u=cv+w$}{inner:thm:cauchy-schwarz}
+\emph{Step 1.} If $v=0$, both sides are $0$ and $v=0u$. \emph{Step 2.} For
+$v\ne0$, write $u=cv+w$ with $w\perp v$ and $c=\inner uv/\norm v^2$. Then
+$\norm u^2=\abs c^2\norm v^2+\norm w^2\ge\abs{\inner uv}^2/\norm v^2$; multiply
+by $\norm v^2$ and take square roots. \emph{Step 3.} Equality holds iff
+$w=0$, that is $u=cv$; conversely, if $u=av$, then $u-av\perp v$, so $a=c$ by
+uniqueness and $w=0$.
+\end{essproof}
+
+\begin{essthm}[2]{Polarisation and the parallelogram law}{inner:prop:polarisation}
+In an inner product space, the inner product is determined by the norm:
+$\inner uv=\frac14(\norm{u+v}^2-\norm{u-v}^2)$ if $\K=\R$, and
+$\inner uv=\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2$ if $\K=\C$. Every such norm
+satisfies $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$; the norm
+$\max(\abs{x_1},\abs{x_2})$ on $\R^2$ does not, so it comes from no inner
+product (\exr{inner:exr:parallelogram}).
+\end{essthm}
+
+\esssection{Orthonormal bases}
+
+\begin{essthm}[3]{Orthonormal lists}{inner:prop:orthonormal}
+A list $e_1,\dots,e_m$ in an inner product space $V$ is orthonormal if
+$\inner{e_j}{e_k}=\delta_{jk}$
+(\bk{inner:def:orthonormal}). Then $\norm{\sum_ka_ke_k}^2=\sum_k\abs{a_k}^2$,
+so the list is independent. If $e_1,\dots,e_n$ is an orthonormal basis, then
+for every $v$,
+\[
+  v=\sum_{k=1}^n\inner v{e_k}e_k,\qquad\norm v^2=\sum_{k=1}^n
+  \abs{\inner v{e_k}}^2\quad\text{(Parseval)}.
+\]
+\end{essthm}
+
+\begin{essthm}[3]{Gram--Schmidt}{inner:thm:gram-schmidt}
+Let $v_1,\dots,v_m$ be linearly independent in an inner product space, and
+define recursively
+\[
+  f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j,\qquad e_k=\frac{f_k}{\norm{f_k}}.
+\]
+Then $f_k\ne0$, $e_1,\dots,e_m$ is orthonormal, and
+$\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ for each $k$. Hence every
+finite-dimensional inner product space has an orthonormal basis, and every
+orthonormal list extends to one (\bk{inner:cor:onb}).
+\end{essthm}
+
+\begin{essthm}[3]{QR decomposition}{inner:thm:qr}
+Let $A\in\K^{m\times n}$ have linearly independent columns. Then $A=QR$, with
+$Q\in\K^{m\times n}$ having orthonormal columns, $Q^*Q=I_n$, and
+$R\in\K^{n\times n}$ upper triangular with positive diagonal entries: apply
+Gram--Schmidt to the columns of $A$.
+\end{essthm}
+
+\begin{essthm}[3]{Schur's theorem}{inner:thm:schur}
+Let $V$ be a finite-dimensional complex inner product space and
+$T\in\Lin(V)$. There is an orthonormal basis of $V$ in which the matrix of
+$T$ is upper triangular. Proof: Gram--Schmidt applied to a triangularising
+basis keeps the invariant spans $\spn(v_1,\dots,v_k)$.
+\end{essthm}
+
+\begin{essthm}[3]{Riesz representation}{inner:thm:riesz}
+Let $V$ be a finite-dimensional inner product space and $\varphi\in\dual V$.
+There is a unique $u\in V$ with $\varphi(v)=\inner vu$ for all $v$, namely
+$u=\sum_k\conj{\varphi(e_k)}e_k$ for any orthonormal basis $(e_k)$. The map
+$u\mapsto\inner\cdot u$ from $V$ to $\dual V$ is bijective, additive and
+conjugate-linear.
+\end{essthm}
+
+\esssection{Orthogonal projections}
+
+\begin{essthm}[3]{Orthogonal decomposition}{inner:thm:complement}
+Let $V$ be an inner product space and $U$ a finite-dimensional subspace with
+orthonormal basis $e_1,\dots,e_m$, and let $U^\perp=\{v:\inner uv=0\text{
+for all }u\in U\}$ (\bk{inner:def:complement}). Then $V=U\oplus
+U^\perp$: each $v$
+is uniquely $u+w$ with $u\in U$, $w\in U^\perp$, and
+$u=\sum_k\inner v{e_k}e_k$. If $V$ is finite-dimensional,
+$\dim U^\perp=\dim V-\dim U$ and $(U^\perp)^\perp=U$.
+\end{essthm}
+
+\begin{essthm}[3]{Orthogonal projection}{inner:prop:projection}
+For a finite-dimensional subspace $U$ of an inner product space $V$, the
+orthogonal projection $P_U$ sends
+$v$ to its component $u\in U$ in $V=U\oplus U^\perp$
+(\bk{inner:def:projection}). It is linear, $P_U^2=P_U$, $\Img P_U=U$,
+$\Ker P_U=U^\perp$, $v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
+$P_Uv=\sum_k\inner v{e_k}e_k$ for an orthonormal basis $(e_k)$ of $U$. On
+$\K^n$ with the standard inner product, if the columns of $Q$ are an
+orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$; onto the line
+$\spn(a)$ of $\R^n$, $a\ne0$, with the dot product, it is $aa\tp/(a\tp a)$
+(\exr{inner:exr:rank-one}).
+\end{essthm}
+
+\begin{essthm}[3]{Bessel's inequality}{inner:cor:bessel}
+Let $e_1,\dots,e_m$ be an orthonormal list in an inner product space $V$. For
+every $v\in V$, $\sum_{k=1}^m\abs{\inner v{e_k}}^2\le\norm v^2$, with equality
+iff $v\in\spn(e_1,\dots,e_m)$. Proof: the left side is $\norm{P_Uv}^2$ for
+$U$ the span of the list, and $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$.
+\end{essthm}
+
+\begin{essthm}[3]{Best approximation}{inner:thm:best}
+Let $U$ be a finite-dimensional subspace of an inner product space $V$ and
+$v\in V$. For every
+$u\in U$, $\norm{v-P_Uv}\le\norm{v-u}$, with equality only if $u=P_Uv$: by
+Pythagoras, $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
+\end{essthm}
+
+\begin{essthm}[3]{Least squares}{inner:thm:least-squares}
+Let $A\in\K^{m\times n}$ and $b\in\K^m$, with the standard inner products. A
+vector $x$ minimises $\norm{Ax-b}$ iff it solves the normal equations
+\[
+  A^*Ax=A^*b.
+\]
+Solutions always exist; the solution is unique iff the columns of $A$ are
+independent, and then $x=(A^*A)^{-1}A^*b$.
+\end{essthm}
+
+\begin{essproof}[3]{$Ax-b$ must be orthogonal to $\Img A$}{inner:thm:least-squares}
+\emph{Step 1.} By best approximation, $\norm{Ax-b}$ is least iff $Ax=P_Ub$
+for $U=\Img A$, iff $Ax-b\in(\Img A)^\perp$; such $x$ exist, as
+$P_Ub\in\Img A$. \emph{Step 2.} That is, $\inner{Ay}{Ax-b}=\inner
+y{A^*(Ax-b)}=0$ for all $y$, which is $A^*Ax=A^*b$. \emph{Step 3.}
+$\Ker A^*A=\Ker A$, since $A^*Ax=0$ gives $\norm{Ax}^2=x^*A^*Ax=0$; so
+$A^*A$ is invertible iff the columns of $A$ are independent.
+\end{essproof}
+
+\begin{essex}[3]{Fitting a line}{inner:ex:line}
+The least-squares line $y=x_1+x_2s$ through $(0,1),(1,2),(2,2),(3,4)$: with
+rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
+\end{psmallmatrix}$ and $A\tp b=(9,18)$, so $x_1=x_2=0.9$.
+\end{essex}
+
+\begin{essmethod}[2]{solve least squares numerically}
+\begin{steps}
+  \item Do not form $A\tp A$, which squares the condition number.
+  \item With independent columns, factor $A=QR$; the normal equations
+        become the triangular system $Rx=Q^*b$, solved from the bottom up.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Not every norm comes from an inner product: the norm
+        $\max(\abs{x_1},\abs{x_2})$ on $\R^2$ fails the parallelogram law
+        (\exr{inner:exr:parallelogram}).
+  \item The inner product is conjugate-linear in the second slot:
+        $\inner u{av}=\conj a\inner uv$, not $a\inner uv$.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{inner:exr:nonstandard}: a non-standard inner product on $\R^2$
+        and an orthonormal basis for it (\stars{2}).
+  \item \exr{inner:exr:legendre}: Gram--Schmidt on $1,t,t^2$ for
+        $\int_{-1}^1pq$ gives, up to normalisation, the Legendre polynomials
+        $1$, $t$, $3t^2-1$ (\stars{3}).
+  \item \exr{inner:exr:plane}: the projection of $(1,2,3)$ on the plane
+        $x_1+x_2+x_3=0$ is $(-1,0,1)$, at distance $2\sqrt3$ (\stars{3}).
+  \item \exr{inner:exr:rank-one}: for $a\ne0$ in $\R^n$, the projection onto
+        $\spn(a)$ has matrix
+        $aa\tp/(a\tp a)$ (\stars{3}).
+  \item \exr{inner:exr:cs}: $(\sum_ka_k)^2\le n\sum_ka_k^2$ and
+        $(\int_0^1f)^2\le\int_0^1f^2$ from Cauchy--Schwarz, with the cases
+        of equality (\stars{3}).
+  \item \exr{inner:exr:parallelogram}: $\max(\abs{x_1},\abs{x_2})$ fails the
+        parallelogram law (\stars{2}).
+  \item \exr{inner:exr:qr}: a QR decomposition of a $3\times2$ matrix
+        (\stars{3}).
+  \item \exr{inner:exr:sum}: in a finite-dimensional inner product space,
+        $(U+W)^\perp=U^\perp\cap W^\perp$ and
+        $(U\cap W)^\perp=U^\perp+W^\perp$ (\stars{2}).
+  \item \exr{inner:exr:ridge}: $A\tp A+\lambda I$ is invertible for
+        $\lambda>0$, and gives the minimiser of $\norm{Ax-b}^2+\lambda\norm
+        x^2$ (ridge regression) (\stars{2}).
+\end{tight}
+\end{essexercises}

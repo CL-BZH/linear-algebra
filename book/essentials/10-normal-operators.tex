@@ -15,43 +15,47 @@ spaces over $\K=\R$ or $\C$.
 \esssection{The adjoint}
 
 \begin{essdef}[3]{Adjoint}{normal:def:adjoint}
-For $T\in\Lin(V,W)$, the adjoint $T^*\colon W\to V$ is defined by
+Let $V$, $W$ be finite-dimensional inner product spaces over $\K$. For
+$T\in\Lin(V,W)$, the adjoint $T^*\colon W\to V$ is defined by
 $\inner{Tv}w=\inner v{T^*w}$ for all $v\in V$, $w\in W$: for each $w$, the
 linear form $v\mapsto\inner{Tv}w$ is represented by a unique vector (Riesz).
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the adjoint}{normal:prop:adjoint}
-Let $S,T\in\Lin(V,W)$, $a\in\K$, and $R\in\Lin(W,U)$ for another inner
-product space $U$. Then $T^*$ is linear; $(S+T)^*=S^*+T^*$, $(aT)^*=\conj aT^*$,
-$(T^*)^*=T$,
-$(RT)^*=T^*R^*$. In orthonormal bases, the matrix of $T^*$ is the conjugate
-transpose of that of $T$, $(A^*)_{jk}=\conj{A_{kj}}$. And
-$\Ker T^*=(\Img T)^\perp$, $\Img T^*=(\Ker T)^\perp$.
+Let $U$, $V$, $W$ be finite-dimensional inner product spaces over $\K$,
+$S,T\in\Lin(V,W)$, $a\in\K$ and $R\in\Lin(W,U)$. Then $T^*$ is linear;
+$(S+T)^*=S^*+T^*$, $(aT)^*=\conj aT^*$, $(T^*)^*=T$, $(RT)^*=T^*R^*$. In
+orthonormal bases of $V$ and $W$, the matrix of $T^*$ is the conjugate
+transpose of that of $T$, $(A^*)_{jk}=\conj{A_{kj}}$. And $\Ker T^*=(\Img
+T)^\perp$, $\Img T^*=(\Ker T)^\perp$.
 \end{essthm}
 
 \begin{essdef}[3]{Self-adjoint and normal operators}{normal:def:normal}
-$T\in\Lin(V)$ is self-adjoint if $T^*=T$, and normal if $TT^*=T^*T$. A
-matrix with $A^*=A$ is Hermitian; a real one with $A\tp=A$ is symmetric.
+An operator $T\in\Lin(V)$ on a finite-dimensional inner product space $V$ over
+$\K$ is self-adjoint if $T^*=T$, and normal if $TT^*=T^*T$. A matrix with
+$A^*=A$ is Hermitian; a real one with $A\tp=A$ is symmetric.
 \end{essdef}
 
 \begin{essthm}[3]{Self-adjoint operators}{normal:prop:self-adjoint}
-The eigenvalues of a self-adjoint operator are real. Over $\C$, if
+Let $T\in\Lin(V)$ be an operator on a finite-dimensional inner product space
+$V$ over $\K$. If $T$ is self-adjoint, its eigenvalues are real. Over $\C$, if
 $\inner{Tv}v=0$ for all $v$, then $T=0$; hence $T$ is self-adjoint iff
 $\inner{Tv}v\in\R$ for every $v$. For self-adjoint $T$, also over $\R$,
 $\inner{Tv}v=0$ for all $v$ implies $T=0$.
 \end{essthm}
 
 \begin{essthm}[3]{Normal operators}{normal:prop:normal}
-$T\in\Lin(V)$ is normal iff $\norm{Tv}=\norm{T^*v}$ for all $v$. If $T$ is
-normal, $\Ker T=\Ker T^*$, $Tv=\lambda v$ iff $T^*v=\conj\lambda v$, and
-eigenvectors for distinct eigenvalues are orthogonal.
+An operator $T\in\Lin(V)$ on a finite-dimensional inner product space $V$ over
+$\K$ is normal iff $\norm{Tv}=\norm{T^*v}$ for all $v\in V$. If $T$ is normal,
+$\Ker T=\Ker T^*$, $Tv=\lambda v$ iff $T^*v=\conj\lambda v$, and eigenvectors
+for distinct eigenvalues are orthogonal.
 \end{essthm}
 
 \esssection{The spectral theorems}
 
 \begin{essthm}[3]{Complex spectral theorem}{normal:thm:complex-spectral}
-Let $\K=\C$ and $T\in\Lin(V)$. $V$ has an orthonormal basis of eigenvectors
-of $T$ iff $T$ is normal.
+Let $V$ be a finite-dimensional complex inner product space and $T\in\Lin(V)$.
+$V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is normal.
 \end{essthm}
 
 \begin{essproof}[3]{Schur, then compare $\norm{Te_j}$ and $\norm{T^*e_j}$}{normal:thm:complex-spectral}
@@ -66,9 +70,10 @@ diagonal.
 \end{essproof}
 
 \begin{essthm}[3]{Real spectral theorem}{normal:thm:real-spectral}
-Let $\K=\R$ and $T\in\Lin(V)$. $V$ has an orthonormal basis of eigenvectors
-of $T$ iff $T$ is self-adjoint. Equivalently, a real matrix $A$ is symmetric
-iff $A=QDQ\tp$ with $Q$ orthogonal ($Q\tp Q=I$) and $D$ diagonal.
+Let $V$ be a finite-dimensional real inner product space and $T\in\Lin(V)$.
+$V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is self-adjoint.
+Equivalently, a real matrix $A$ is symmetric iff $A=QDQ\tp$ with $Q$
+orthogonal ($Q\tp Q=I$) and $D$ diagonal.
 \end{essthm}
 
 \begin{essproof}[3]{An eigenvector, then its orthogonal complement}{normal:thm:real-spectral}
@@ -83,7 +88,8 @@ dimension gives the rest of the basis.
 \end{essproof}
 
 \begin{essthm}[3]{Spectral decomposition}{normal:cor:decomposition}
-If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
+Let $T$ be an operator on a finite-dimensional inner product space $V$ over
+$\K$. If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
 eigenvalues $\lambda_1,\dots,\lambda_m$, then the eigenspaces are pairwise
 orthogonal, $V=\bigoplus_i\Eig(\lambda_i,T)$, and $T=\sum_i\lambda_iP_i$ with
 $P_i$ the orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
@@ -92,9 +98,9 @@ $A=\sum_k\lambda_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$.
 
 \begin{essmethod}[3]{diagonalise a symmetric matrix orthogonally}
 \begin{steps}
-  \item Find the eigenvalues, which are real, and an orthonormal basis of
-        each eigenspace (Gram--Schmidt inside an eigenspace if needed);
-        different eigenspaces are already orthogonal.
+  \item For a real symmetric matrix $A$, find the eigenvalues, which are real,
+        and an orthonormal basis of each eigenspace (Gram--Schmidt inside an
+        eigenspace if needed); different eigenspaces are already orthogonal.
   \item Put these vectors as columns of $Q$, and the eigenvalues in $D$:
         $A=QDQ\tp$, with $Q^{-1}=Q\tp$.
   \item Example: $\begin{psmallmatrix}2&1&1\\1&2&1\\1&1&2\end{psmallmatrix}$
@@ -117,17 +123,19 @@ $A=\sum_k\lambda_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$.
 \esssection{Positive operators}
 
 \begin{essdef}[3]{Positive operator}{normal:def:positive}
-$T\in\Lin(V)$ is positive, or positive semidefinite, if it is self-adjoint
-and $\inner{Tv}v\ge0$ for all $v$; positive definite if moreover
-$\inner{Tv}v>0$ for $v\ne0$. The same terms are used for matrices.
+An operator $T\in\Lin(V)$ on a finite-dimensional inner product space $V$ over
+$\K$ is positive, or positive semidefinite, if it is self-adjoint and
+$\inner{Tv}v\ge0$ for all $v$; positive definite if moreover $\inner{Tv}v>0$
+for $v\ne0$. The same terms are used for matrices.
 \end{essdef}
 
 \begin{essthm}[3]{Characterisations of positive operators}{normal:thm:positive}
-For $T\in\Lin(V)$ the following are equivalent: $T$ is positive; $T$ is
-self-adjoint with eigenvalues $\ge0$; $T=R^2$ for some positive $R$;
-$T=B^*B$ for some $B\in\Lin(V)$. The positive $R$ with $R^2=T$ is unique,
-written $\sqrt T$: in an orthonormal basis of eigenvectors, take the square
-roots of the eigenvalues.
+For an operator $T\in\Lin(V)$ on a finite-dimensional inner product space $V$
+over $\K$, the following are equivalent: $T$ is positive; $T$ is self-adjoint
+with eigenvalues $\ge0$; $T=R^2$ for some positive $R$; $T=B^*B$ for some
+$B\in\Lin(V)$. The positive $R$ with $R^2=T$ is unique, written $\sqrt T$: in
+an orthonormal basis of eigenvectors, take the square roots of the
+eigenvalues.
 \end{essthm}
 
 \begin{essthm}[2]{Cholesky factorisation}{normal:thm:cholesky}
@@ -138,26 +146,30 @@ lower triangular with positive diagonal entries; $L$ is then unique.
 \esssection{Isometries and the polar decomposition}
 
 \begin{essdef}[3]{Isometry, unitary operator}{normal:def:isometry}
-$S\in\Lin(V,W)$ is an isometry if $\norm{Sv}=\norm v$ for all $v$. An
+Let $V$, $W$ be finite-dimensional inner product spaces over $\K$. A map
+$S\in\Lin(V,W)$ is an isometry if $\norm{Sv}=\norm v$ for all $v\in V$. An
 isometry of $V$ onto itself is unitary (orthogonal over $\R$). A matrix
 $Q\in\K^{n\times n}$ is unitary, or orthogonal when real, if $Q^*Q=I$.
 \end{essdef}
 
 \begin{essthm}[3]{Characterisations of isometries}{normal:prop:isometry}
-For $S\in\Lin(V,W)$ the following are equivalent: $S$ is an isometry;
-$\inner{Su}{Sv}=\inner uv$ for all $u,v$; $S^*S=\id$; $S$ maps some, or
-every, orthonormal basis to an orthonormal list. For an operator they are
-also equivalent to $SS^*=\id$; the columns of a unitary matrix form an
-orthonormal basis; a unitary operator is normal, with
-eigenvalues of modulus $1$. The orthogonal $2\times2$ real matrices are the
-rotations $\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+Let $V$, $W$ be finite-dimensional inner product spaces over $\K$. For
+$S\in\Lin(V,W)$ the following are equivalent: $S$ is an isometry;
+$\inner{Su}{Sv}=\inner uv$ for all $u,v$; $S^*S=\id$; $S$ maps some, or every,
+orthonormal basis of $V$ to an orthonormal list. For an operator $S\in\Lin(V)$
+they are also equivalent to $SS^*=\id$; the columns of a unitary matrix form
+an orthonormal basis; a unitary operator is normal, with eigenvalues of
+modulus $1$. The orthogonal $2\times2$ real matrices are the rotations
+$\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
 \end{psmallmatrix}$ and the reflections
 $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
 \end{psmallmatrix}$ (\exr{normal:exr:orthogonal}).
 \end{essthm}
 
 \begin{essthm}[3]{Polar decomposition}{normal:thm:polar}
-For every $T\in\Lin(V)$ there is a unitary $S$ with $T=S\sqrt{T^*T}$.
+Let $V$ be a finite-dimensional inner product space over $\K$. For every
+$T\in\Lin(V)$ there is a unitary $S\in\Lin(V)$ with $T=S\sqrt{T^*T}$, where
+$\sqrt{T^*T}$ is the positive square root of $T^*T$.
 \inwords{every operator is a stretching along orthogonal axes followed by an
 isometry, as $z=e^{i\theta}\abs z$.}
 \end{essthm}
@@ -192,8 +204,8 @@ $(\Img T)^\perp$, which have the same dimension.
         (\stars{2}).
   \item \exr{normal:exr:orthogonal}: the orthogonal $2\times2$ matrices are
         the rotations and the reflections (\stars{3}).
-  \item \exr{normal:exr:nilpotent}: a nilpotent self-adjoint operator is $0$
-        (\stars{2}).
+  \item \exr{normal:exr:nilpotent}: a nilpotent self-adjoint operator on a
+        finite-dimensional inner product space is $0$ (\stars{2}).
   \item \exr{normal:exr:gram}: a Gram matrix is positive semidefinite, and
         definite iff the vectors are independent (\stars{3}).
 \end{tight}

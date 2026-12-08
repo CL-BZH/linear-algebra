@@ -20,23 +20,24 @@ transposition has sign $-1$, and $\sgn\sigma^{-1}=\sgn\sigma$
 \end{essdef}
 
 \begin{essdef}[3]{Alternating multilinear forms}{determinants:def:alternating}
-A map $\alpha\colon V^m\to\F$ is an $m$-linear form if it is linear in each
-argument when the others are fixed, and it is alternating if
-$\alpha(v_1,\dots,v_m)=0$ whenever $v_i=v_j$ for some $i\ne j$.
+Let $V$ be a vector space over $\F$ and $m\ge1$. A map $\alpha\colon V^m\to\F$
+is an $m$-linear form if it is linear in each argument when the others are
+fixed, and it is alternating if $\alpha(v_1,\dots,v_m)=0$ whenever $v_i=v_j$
+for some $i\ne j$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of alternating forms}{determinants:lem:alternating}
-Let $\alpha$ be an alternating $m$-linear form on $V$. Exchanging two
-arguments changes the sign of $\alpha$; more generally
+Let $\alpha$ be an alternating $m$-linear form on a vector space $V$.
+Exchanging two arguments changes the sign of $\alpha$; more generally
 $\alpha(v_{\sigma(1)},\dots,v_{\sigma(m)})=\sgn\sigma\,\alpha(v_1,\dots,v_m)$
 for $\sigma\in\perm_m$. $\alpha$ vanishes on dependent lists, and adding to
 one argument a multiple of another does not change its value.
 \end{essthm}
 
 \begin{essthm}[3]{The line of alternating $n$-forms}{determinants:thm:line}
-Let $\dim V=n$, with basis $v_1,\dots,v_n$. For each $c\in\F$ there is
-exactly one alternating $n$-linear form $\alpha$ with
-$\alpha(v_1,\dots,v_n)=c$: writing $w_j=\sum_ia_{ij}v_i$,
+Let $V$ be a vector space over $\F$ of dimension $n\ge1$, with basis
+$v_1,\dots,v_n$. For each $c\in\F$ there is exactly one alternating $n$-linear
+form $\alpha$ with $\alpha(v_1,\dots,v_n)=c$: writing $w_j=\sum_ia_{ij}v_i$,
 \[
   \alpha(w_1,\dots,w_n)=c\sum_{\sigma\in\perm_n}\sgn\sigma\,
   a_{\sigma(1)1}\cdots a_{\sigma(n)n}.
@@ -58,16 +59,17 @@ with opposite signs.
 \esssection{The determinant}
 
 \begin{essdef}[3]{Determinant of an operator and of a matrix}{determinants:def:det}
-Let $\dim V=n\ge1$ and $T\in\Lin(V)$. The determinant $\det T$ is the scalar
-with $\alpha(Tw_1,\dots,Tw_n)=\det T\cdot\alpha(w_1,\dots,w_n)$ for every
-alternating $n$-linear form $\alpha$ on $V$ and all $w_k\in V$; it exists
-and is unique because these forms make up a line
-(\bk{determinants:lem:det-scalar}). For $A\in\Fmn nn$, $\det A=\det T_A$
-(\bk{determinants:def:det-matrix}).
+Let $V$ be a vector space over $\F$ of dimension $n\ge1$ and $T\in\Lin(V)$.
+The determinant $\det T$ is the scalar with $\alpha(Tw_1,\dots,Tw_n)=\det
+T\cdot\alpha(w_1,\dots,w_n)$ for every alternating $n$-linear form $\alpha$ on
+$V$ and all $w_k\in V$; it exists and is unique because these forms make up a
+line (\bk{determinants:lem:det-scalar}). For $A\in\Fmn nn$, $\det A=\det T_A$,
+where $T_A\colon x\mapsto Ax$ on $\F^n$ (\bk{determinants:def:det-matrix}).
 \end{essdef}
 
 \begin{essthm}[3]{Main properties}{determinants:thm:properties}
-For $S,T\in\Lin(V)$, $\dim V=n$: $\det\id=1$, $\det(cT)=c^n\det T$,
+For operators $S,T\in\Lin(V)$ on a vector space $V$ over $\F$ of dimension
+$n\ge1$, and $c\in\F$: $\det\id=1$, $\det(cT)=c^n\det T$,
 \[
   \det(ST)=\det S\det T,
 \]
@@ -76,6 +78,7 @@ T)^{-1}$.
 \end{essthm}
 
 \begin{essproof}[3]{Apply $S$ and $T$ in turn to a form}{determinants:thm:properties}
+Let $\alpha$ be a non-zero alternating $n$-linear form on $V$, $n=\dim V$.
 \emph{Step 1.} $\alpha(STw_1,\dots)=\det S\,\alpha(Tw_1,\dots)=\det S\det T\,
 \alpha(w_1,\dots)$. \emph{Step 2.} If $T$ is not invertible, it is not
 injective, so $Tv_1,\dots,Tv_n$ is dependent for a basis $v_1,\dots,v_n$, and
@@ -87,10 +90,10 @@ T^{-1}=\det\id=1$.
 \begin{essthm}[3]{Leibniz formula}{determinants:thm:leibniz}
 For $A\in\Fmn nn$,
 $\det A=\sum_{\sigma\in\perm_n}\sgn\sigma\,A_{\sigma(1)1}\cdots A_{\sigma(n)n}$.
-If $T\in\Lin(V)$ has matrix $A$ in some basis, then $\det T=\det A$. The
-determinant is the only function of the columns of $A$ that is $n$-linear,
-alternating, and equal to $1$ at $I_n$. For $n=2$:
-$\det\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=ad-bc$.
+If an operator $T$ on a vector space of dimension $n$ over $\F$ has matrix $A$
+in some basis, then $\det T=\det A$. The determinant is the only function of
+the columns of $A$ that is $n$-linear, alternating, and equal to $1$ at $I_n$.
+For $n=2$: $\det\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=ad-bc$.
 \end{essthm}
 
 \begin{essthm}[3]{Rules for matrices}{determinants:cor:consequences}
@@ -178,8 +181,8 @@ area $\abs{u_1w_2-u_2w_1}$.
 \begin{essdef}[2]{Orientation}{determinants:def:orientation}
 On a real vector space of dimension $n$, two bases have the same orientation
 if the change-of-basis matrix between them has positive determinant; there
-are exactly two classes (\exr{determinants:exr:orientation}). An operator
-$T$ preserves orientation if $\det T>0$.
+are exactly two classes (\exr{determinants:exr:orientation}). An operator $T$
+on this space preserves orientation if $\det T>0$.
 \end{essdef}
 
 \esssection{Exercises}

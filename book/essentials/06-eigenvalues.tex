@@ -12,11 +12,13 @@ as $m_T$, and does not change under similarity.}
 \esssection{Polynomials}
 
 \begin{essthm}[3]{Evaluation at an operator}{eigen:prop:evaluation}
-For $p=\sum_ka_kt^k\in\F[t]$ and $T\in\Lin(V)$, let $p(T)=\sum_ka_kT^k$, with
-$T^0=\id$ (\bk{eigen:def:evaluation}). Then $(p+q)(T)=p(T)+q(T)$,
-$(cp)(T)=cp(T)$ and $(pq)(T)=p(T)q(T)$; in particular any two polynomials in
-$T$ commute. The same holds for a square matrix $A$, and $p(A)$ is the
-matrix of $p(T)$ when $A$ is the matrix of $T$.
+For $p=\sum_ka_kt^k\in\F[t]$ and an operator $T\in\Lin(V)$ on a vector space
+$V$ over $\F$, let $p(T)=\sum_ka_kT^k$, with $T^0=\id$
+(\bk{eigen:def:evaluation}). Then, for $p,q\in\F[t]$ and $c\in\F$,
+$(p+q)(T)=p(T)+q(T)$, $(cp)(T)=cp(T)$ and $(pq)(T)=p(T)q(T)$; in particular
+any two polynomials in $T$ commute. The same holds for a square matrix $A$,
+and $p(A)$ is the matrix of $p(T)$ when $A$ is the matrix of $T$ in a basis of
+a finite-dimensional $V$.
 \end{essthm}
 
 \begin{essthm}[3]{Division, roots and factorisation}{eigen:thm:division}
@@ -38,18 +40,19 @@ $1$ and of factors $t^2+bt+c$ with $b^2<4c$ (\bk{eigen:cor:factor-R}).
 \esssection{Eigenvalues}
 
 \begin{essdef}[3]{Invariant subspace}{eigen:def:invariant}
-A subspace $U$ of $V$ is invariant under $T\in\Lin(V)$ if $T(U)\subseteq U$;
-then $T|_U\in\Lin(U)$. If $V=U_1\oplus\dots\oplus U_m$ with each $U_i$
-invariant, then in a basis made of bases of the $U_i$ the matrix of $T$ is
-block diagonal, with blocks the matrices of the $T|_{U_i}$
+A subspace $U$ of a vector space $V$ is invariant under an operator
+$T\in\Lin(V)$ if $T(U)\subseteq U$; then $T|_U\in\Lin(U)$. If $V$ is
+finite-dimensional and $V=U_1\oplus\dots\oplus U_m$ with each $U_i$ invariant,
+then in a basis made of bases of the $U_i$ the matrix of $T$ is block
+diagonal, with blocks the matrices of the $T|_{U_i}$
 (\bk{eigen:rem:block-diagonal}).
 \end{essdef}
 
 \begin{essdef}[3]{Eigenvalue, eigenvector, eigenspace}{eigen:def:eigenvalue}
-$\lambda\in\F$ is an eigenvalue of $T\in\Lin(V)$ if $Tv=\lambda v$ for some
-$v\ne0$, an eigenvector. The eigenspace is
-$\Eig(\lambda,T)=\Ker(T-\lambda\id)$, and the set of eigenvalues is the
-spectrum of $T$.
+Let $T\in\Lin(V)$ be an operator on a vector space $V$ over $\F$. A scalar
+$\lambda\in\F$ is an eigenvalue of $T$ if $Tv=\lambda v$ for some $v\ne0$, an
+eigenvector. The eigenspace is $\Eig(\lambda,T)=\Ker(T-\lambda\id)$, and the
+set of eigenvalues is the spectrum of $T$.
 \end{essdef}
 
 \begin{essex}[3]{Eigenvalues in the plane}{eigen:ex:plane}
@@ -60,9 +63,10 @@ $e^{\pm i\theta}$ (\exr{eigen:exr:rotation}).
 \end{essex}
 
 \begin{essthm}[3]{Eigenvectors for distinct eigenvalues}{eigen:thm:independent}
-Eigenvectors $v_1,\dots,v_m$ of $T\in\Lin(V)$ for distinct eigenvalues
-$\lambda_1,\dots,\lambda_m$ are linearly independent. Hence, if $\dim V=n$,
-$T$ has at most $n$ eigenvalues, and the sum of its eigenspaces is direct.
+Let $T\in\Lin(V)$ be an operator on a vector space $V$ over $\F$. Eigenvectors
+$v_1,\dots,v_m$ of $T$ for distinct eigenvalues $\lambda_1,\dots,\lambda_m$
+are linearly independent. Hence, if $\dim V=n$, $T$ has at most $n$
+eigenvalues, and the sum of its eigenspaces is direct.
 \end{essthm}
 
 \begin{essproof}[3]{Apply $T-\lambda_k\id$ to the first relation}{eigen:thm:independent}
@@ -75,23 +79,25 @@ $v_k=\sum_{i<k}a_iv_i$; then $v_1,\dots,v_{k-1}$ is independent.
 \esssection{The minimal polynomial}
 
 \begin{essthm}[3]{Annihilating polynomials}{eigen:prop:minimal-unique}
-Let $\dim V=n$ and $T\in\Lin(V)$. Some non-zero polynomial kills $T$, since
-the $n^2+1$ operators $\id,T,\dots,T^{n^2}$ are dependent in $\Lin(V)$
-(\bk{eigen:lem:annihilating}). Among the monic polynomials that kill $T$
-there is exactly one of least degree, and a polynomial $q$ kills $T$ iff it
-is a multiple of this one.
+Let $V$ be a vector space over $\F$ of finite dimension $n$ and $T\in\Lin(V)$.
+Some non-zero polynomial kills $T$, since the $n^2+1$ operators
+$\id,T,\dots,T^{n^2}$ are dependent in $\Lin(V)$
+(\bk{eigen:lem:annihilating}). Among the monic polynomials that kill $T$ there
+is exactly one of least degree, and a polynomial $q$ kills $T$ iff it is a
+multiple of this one.
 \end{essthm}
 
 \begin{essdef}[3]{Minimal polynomial}{eigen:def:minimal}
-For $T\in\Lin(V)$, $V$ finite-dimensional, the minimal polynomial $m_T$ is
-the monic polynomial of least degree with $m_T(T)=0$
-(\bk{eigen:prop:minimal-unique}). For a square matrix $A$, $m_A$ is defined
-in the same way.
+For an operator $T\in\Lin(V)$ on a finite-dimensional vector space $V$ over
+$\F$, the minimal polynomial $m_T\in\F[t]$ is the monic polynomial of least
+degree with $m_T(T)=0$ (\bk{eigen:prop:minimal-unique}). For a square matrix
+$A$, $m_A$ is defined in the same way.
 \end{essdef}
 
 \begin{essthm}[3]{Eigenvalues are the roots of $m_T$}{eigen:thm:minimal-roots}
-Let $V$ be finite-dimensional and $T\in\Lin(V)$. Then $\lambda\in\F$ is an
-eigenvalue of $T$ if and only if $m_T(\lambda)=0$.
+Let $V$ be a finite-dimensional vector space over $\F$ and $T\in\Lin(V)$, with
+minimal polynomial $m_T$. Then $\lambda\in\F$ is an eigenvalue of $T$ if and
+only if $m_T(\lambda)=0$.
 \end{essthm}
 
 \begin{essproof}[3]{$p(T)v=p(\lambda)v$, and minimality}{eigen:thm:minimal-roots}
@@ -109,9 +115,10 @@ subspace of dimension $1$ or $2$ (\bk{eigen:thm:real-invariant}).
 
 \begin{essmethod}[3]{find a minimal polynomial}
 \begin{steps}
-  \item Find a polynomial that kills $T$, for instance from the eigenvalues
-        and the characteristic polynomial (Cayley--Hamilton, in the next
-        chapter).
+  \item For an operator $T$ on a finite-dimensional vector space, or a square
+        matrix, find a polynomial that kills $T$, for instance from the
+        eigenvalues and the characteristic polynomial (Cayley--Hamilton, in
+        the next chapter).
   \item $m_T$ divides it, so try its monic divisors of small degree, which
         are products of some of its factors when it splits; every
         eigenvalue must remain a root.
@@ -124,24 +131,27 @@ subspace of dimension $1$ or $2$ (\bk{eigen:thm:real-invariant}).
 \esssection{The characteristic polynomial}
 
 \begin{essdef}[3]{Characteristic polynomial}{eigen:def:characteristic}
-The characteristic polynomial of $A\in\Fmn nn$ is $\chi_A=\det(tI-A)$. For
-$T\in\Lin(V)$, $\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis.
+The characteristic polynomial of $A\in\Fmn nn$ is $\chi_A=\det(tI-A)$. For an
+operator $T\in\Lin(V)$ on a vector space $V$ of dimension $n$ over $\F$,
+$\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the characteristic polynomial}{eigen:thm:characteristic}
 For $A\in\Fmn nn$, $\chi_A$ is monic of degree $n$; its coefficient of
 $t^{n-1}$ is $-(A_{11}+\dots+A_{nn})$ and its constant term is
 $(-1)^n\det A$. Similar matrices have the same characteristic polynomial.
-The roots of $\chi_T$ in $\F$ are the eigenvalues of $T$, so $\chi_T$ and
-$m_T$ have the same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
+For an operator $T$ on a vector space of dimension $n$ over $\F$, the roots of
+$\chi_T$ in $\F$ are the eigenvalues of $T$, so $\chi_T$ and $m_T$ have the
+same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
 \end{essthm}
 
 \begin{esspitfall}
 \begin{tight}
   \item Eigenvalues depend on the field: a rotation of $\R^2$ by
         $\theta\in(0,\pi)$ has none over $\R$, two over $\C$.
-  \item $\chi_T$ and $m_T$ have the same roots but not the same
-        multiplicities: for $I_2$, $\chi=(t-1)^2$ and $m=t-1$.
+  \item For an operator $T$ on a finite-dimensional vector space, $\chi_T$ and
+        $m_T$ have the same roots but not the same multiplicities: for $I_2$,
+        $\chi=(t-1)^2$ and $m=t-1$.
   \item In infinite dimension an operator may have no eigenvalue: the
         forward shift $R$ on $\F^\infty$ has none
         (\exr{eigen:exr:shifts}).
@@ -164,8 +174,9 @@ $m_T$ have the same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
   \item \exr{eigen:exr:minimal}: the minimal polynomial is $t^2-t$ for a
         projection $P\ne0,\id$, $t^{m+1}$ for differentiation on
         $\Poly_m(\R)$, and $t-c$ for $c\,\id$ (\stars{3}).
-  \item \exr{eigen:exr:inverse}: $T^{-1}$ is a polynomial in $T$, and its
-        eigenvalues are the inverses of those of $T$ (\stars{2}).
+  \item \exr{eigen:exr:inverse}: for an invertible operator $T$ on a
+        finite-dimensional vector space, $T^{-1}$ is a polynomial in $T$, and
+        its eigenvalues are the inverses of those of $T$ (\stars{2}).
   \item \exr{eigen:exr:shifts}: on $\F^\infty$, every $\lambda$ is an
         eigenvalue of the backward shift, with eigenvector
         $(1,\lambda,\lambda^2,\dots)$, and the forward shift has none

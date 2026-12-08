@@ -11,22 +11,25 @@ sum of the eigenvalues, and the exponential of a Jordan block is explicit.}
 \esssection{Generalised eigenspaces}
 
 \begin{essthm}[2]{Kernels of powers stabilise}{jordan:lem:powers}
-For $S\in\Lin(V)$, $\dim V=n$, $\Ker S^0\subseteq\Ker S\subseteq\Ker
-S^2\subseteq\cdots$; once two consecutive kernels are equal, all later ones
-are, and $\Ker S^n=\Ker S^{n+1}=\cdots$.
+For an operator $S\in\Lin(V)$ on a vector space $V$ of finite dimension $n$,
+$\Ker S^0\subseteq\Ker S\subseteq\Ker S^2\subseteq\cdots$; once two
+consecutive kernels are equal, all later ones are, and $\Ker S^n=\Ker
+S^{n+1}=\cdots$.
 \end{essthm}
 
 \begin{essdef}[3]{Generalised eigenvector and eigenspace}{jordan:def:generalised}
-Let $\dim V=n$, $T\in\Lin(V)$ and $\lambda\in\F$. A generalised eigenvector of
-$T$ for $\lambda$ is a $v\ne0$ with $(T-\lambda\id)^kv=0$ for some $k\ge1$.
-The generalised eigenspace is $\GEig(\lambda,T)=\Ker(T-\lambda\id)^n$, the
-set of all such $v$ together with $0$.
+Let $V$ be a vector space over $\F$ of finite dimension $n$, $T\in\Lin(V)$ and
+$\lambda\in\F$. A generalised eigenvector of $T$ for $\lambda$ is a $v\ne0$
+with $(T-\lambda\id)^kv=0$ for some $k\ge1$. The generalised eigenspace is
+$\GEig(\lambda,T)=\Ker(T-\lambda\id)^n$, the set of all such $v$ together with
+$0$.
 \end{essdef}
 
 \begin{essthm}[3]{Generalised eigenspace decomposition}{jordan:thm:decomposition}
-Let $V$ be finite-dimensional, $T\in\Lin(V)$, and suppose
-$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct $\lambda_i$
-(always the case over $\C$). Then
+Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
+suppose that the minimal polynomial of $T$ is
+$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+$\lambda_i\in\F$ (always the case over $\C$). Then
 \[
   V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_m,T),\qquad
   \GEig(\lambda_i,T)=\Ker(T-\lambda_i\id)^{k_i}.
@@ -42,16 +45,16 @@ $P_i=a_i(T)q_i(T)$. Then $\sum_iP_i=\id$ and $(T-\lambda_i\id)^{k_i}P_i=
 a_i(T)m_T(T)=0$, so the kernels $K_i=\Ker(T-\lambda_i\id)^{k_i}$ sum to $V$.
 \emph{Step 2.} $P_i$ kills $K_j$ for $j\ne i$ and is the identity on $K_i$,
 which makes the sum direct. \emph{Step 3.} $K_i=\GEig(\lambda_i,T)$: by
-Cayley--Hamilton $k_i\le n$, and $T-\lambda_i\id$ is injective on each $K_j$,
-$j\ne i$, so a vector killed by $(T-\lambda_i\id)^n$ has no component
+Cayley--Hamilton $k_i\le n=\dim V$, and $T-\lambda_i\id$ is injective on each
+$K_j$, $j\ne i$, so a vector killed by $(T-\lambda_i\id)^n$ has no component
 outside $K_i$. \emph{Step 4.} On $K_i$, $T$ is triangular with diagonal
 $\lambda_i$, which gives the dimension.
 \end{essproof}
 
 \begin{essthm}[3]{Dunford decomposition}{jordan:cor:dunford}
-Let $V$ be finite-dimensional, $T\in\Lin(V)$, and suppose $m_T$ splits into
-linear factors (always the case over $\C$). Then $T=D+N$ with $D$
-diagonalisable, $N$
+Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
+suppose that the minimal polynomial $m_T$ splits into linear factors over $\F$
+(always the case over $\C$). Then $T=D+N$ with $D$ diagonalisable, $N$
 nilpotent and $DN=ND$, and $D$ and $N$ are polynomials in $T$. The pair is
 unique: if $T=D'+N'$ with $D'$ diagonalisable, $N'$ nilpotent and $D'N'=
 N'D'$, then $D'=D$ and $N'=N$.
@@ -71,9 +74,10 @@ commuting $N$, $N'$), hence $0$.
 \esssection{Nilpotent operators}
 
 \begin{essdef}[3]{Nilpotent operator, Jordan chain, Jordan block}{jordan:def:chain}
-$N\in\Lin(V)$ is nilpotent if $N^k=0$ for some $k\ge1$; then $N^n=0$ when
-$\dim V=n$ (\bk{jordan:def:nilpotent}). For $v\ne0$, the Jordan chain of $v$
-is $v,Nv,\dots,N^{m-1}v$, with $m$ least such that $N^mv=0$; it is
+An operator $N\in\Lin(V)$ on a vector space $V$ over $\F$ is nilpotent if
+$N^k=0$ for some $k\ge1$; then $N^n=0$ when $\dim V=n$
+(\bk{jordan:def:nilpotent}). For $N$ nilpotent and $v\ne0$, the Jordan chain
+of $v$ is $v,Nv,\dots,N^{m-1}v$, with $m$ least such that $N^mv=0$; it is
 independent, and in the basis $N^{m-1}v,\dots,Nv,v$ of its span $N$ acts by
 the Jordan block $J_m(0)$, with ones just above the diagonal and zeros
 elsewhere (\bk{jordan:lem:chain}). For $\lambda\in\F$, $J_m(\lambda)=\lambda
@@ -81,12 +85,12 @@ I_m+J_m(0)$.
 \end{essdef}
 
 \begin{essthm}[3]{Structure of nilpotent operators}{jordan:thm:nilpotent}
-Let $V$ be finite-dimensional and $N\in\Lin(V)$ nilpotent. There are vectors
-$v_1,\dots,v_r$ whose Jordan chains together form a basis of $V$; in such a
-basis the matrix of $N$ is block diagonal with Jordan blocks
+Let $V$ be a finite-dimensional vector space and $N\in\Lin(V)$ nilpotent.
+There are vectors $v_1,\dots,v_r$ whose Jordan chains together form a basis of
+$V$; in such a basis the matrix of $N$ is block diagonal with Jordan blocks
 $J_{m_1}(0),\dots,J_{m_r}(0)$, $m_j$ the length of the $j$-th chain. The
-number of chains of length at least $k$ is $\dim\Ker N^k-\dim\Ker N^{k-1}$,
-so the lengths depend only on $N$ (\bk{jordan:prop:block-count}).
+number of chains of length at least $k$ is $\dim\Ker N^k-\dim\Ker N^{k-1}$, so
+the lengths depend only on $N$ (\bk{jordan:prop:block-count}).
 \end{essthm}
 
 \begin{essproof}[2]{Lengthen the chains of $\Img N$, complete the kernel}{jordan:thm:nilpotent}
@@ -94,28 +98,29 @@ Induction on $\dim V$. \emph{Step 1.} $W=\Img N$ is smaller, so it has a basis
 of chains of vectors $w_j$. \emph{Step 2.} Choose $v_j$ with $Nv_j=w_j$; the
 chain of $v_j$ is one longer. \emph{Step 3.} The last vectors of the chains
 lie in $\Ker N$; complete them to a basis of $\Ker N$ with chains of length
-$1$. \emph{Step 4.} Rank--nullity counts $n$ vectors, and applying $N$ to a
-relation reduces it to one in $W$, which gives independence.
+$1$. \emph{Step 4.} Rank--nullity counts $n=\dim V$ vectors, and applying $N$
+to a relation reduces it to one in $W$, which gives independence.
 \end{essproof}
 
 \esssection{The Jordan form}
 
 \begin{essthm}[3]{Jordan form}{jordan:thm:jordan}
-Let $V$ be finite-dimensional, $T\in\Lin(V)$, and suppose $m_T$ splits into
-linear factors over $\F$ (always the case if $\F=\C$). There is a basis of $V$
-in which the
-matrix of $T$ is block diagonal with Jordan blocks $J_{m_1}(\mu_1),\dots,
-J_{m_r}(\mu_r)$, the $\mu_j$ eigenvalues of $T$, not necessarily distinct.
-The blocks are unique up to order: the number of blocks $J_m(\lambda)$ with
-$m\ge k$ is $\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$. Two
-complex $n\times n$ matrices are similar iff they have the same Jordan form,
-up to the order of the blocks (\bk{jordan:cor:similar}).
+Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
+suppose that the minimal polynomial $m_T$ splits into linear factors over $\F$
+(always the case if $\F=\C$). There is a basis of $V$ in which the matrix of
+$T$ is block diagonal with Jordan blocks $J_{m_1}(\mu_1),\dots,
+J_{m_r}(\mu_r)$, the $\mu_j$ eigenvalues of $T$, not necessarily distinct. The
+blocks are unique up to order: the number of blocks $J_m(\lambda)$ with $m\ge
+k$ is $\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$. Two complex
+$n\times n$ matrices are similar iff they have the same Jordan form, up to the
+order of the blocks (\bk{jordan:cor:similar}).
 \end{essthm}
 
 \begin{essmethod}[3]{find a Jordan form}
 \begin{steps}
-  \item Factor $\chi_A$ to get the eigenvalues and their algebraic
-        multiplicities.
+  \item For a square matrix $A$ over $\F$ whose minimal polynomial splits into
+        linear factors over $\F$, factor $\chi_A$ to get the eigenvalues and
+        their algebraic multiplicities.
   \item For each eigenvalue $\lambda$, compute $d_k=\dim\Ker(A-\lambda I)^k$
         until it reaches the algebraic multiplicity; there are
         $d_k-d_{k-1}$ blocks of size $\ge k$.
@@ -155,8 +160,8 @@ well defined (\bk{jordan:def:trace-operator}).
 \end{essthm}
 
 \begin{essthm}[3]{Trace, determinant and eigenvalues}{jordan:prop:trace-eigen}
-Let $\dim V=n$ and $T\in\Lin(V)$. Then $-\tr T$ is the coefficient of
-$t^{n-1}$ in $\chi_T$. If
+Let $V$ be a vector space over $\F$ of finite dimension $n\ge1$ and
+$T\in\Lin(V)$. Then $-\tr T$ is the coefficient of $t^{n-1}$ in $\chi_T$. If
 $\chi_T$ splits, $\tr T$ is the sum of the eigenvalues and $\det T$ their
 product, each counted with its algebraic multiplicity.
 \end{essthm}
@@ -180,7 +185,8 @@ matrix is block diagonal; and for a Jordan block and $s\in\F$,
         has Jordan form $J_2(2)$, in the basis $(1,1),(0,1)$ (\stars{3}).
   \item \exr{jordan:exr:three}: a $3\times3$ matrix with Jordan form
         $J_2(2)\oplus J_1(2)$, and a Jordan basis (\stars{3}).
-  \item \exr{jordan:exr:sizes}: $\dim\Ker N^k=3,5,6$ gives the blocks
+  \item \exr{jordan:exr:sizes}: for a nilpotent operator $N$ on a space of
+        dimension $6$, $\dim\Ker N^k=3,5,6$ for $k=1,2,3$ gives the blocks
         $J_3(0)\oplus J_2(0)\oplus J_1(0)$ (\stars{3}).
   \item \exr{jordan:exr:partitions}: there are five classes of $4\times4$
         nilpotent complex matrices, one for each partition of $4$
@@ -192,8 +198,8 @@ matrix is block diagonal; and for a Jordan block and $s\in\F$,
   \item \exr{jordan:exr:exp}: $e^{sA}$ for a nilpotent $2\times2$ matrix and
         for the rotation generator, which gives the rotation by $s$
         (\stars{3}).
-  \item \exr{jordan:exr:single}: on a complex space of dimension $n$, if
-        $\lambda$ is the only eigenvalue, then
+  \item \exr{jordan:exr:single}: on a complex vector space of dimension $n$,
+        if $\lambda$ is the only eigenvalue of the operator $T$, then
         $(T-\lambda\id)^n=0$ (\stars{2}).
 \end{tight}
 \end{essexercises}

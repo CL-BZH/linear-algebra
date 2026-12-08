@@ -26,23 +26,24 @@ and $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on $\F^\infty$ are linear.
 \end{essex}
 
 \begin{essthm}[3]{Linear maps are determined by a basis}{linear-maps:thm:basis-values}
-Let $v_1,\dots,v_n$ be a basis of $V$ and $w_1,\dots,w_n$ any vectors of $W$.
-There is exactly one linear map $T\colon V\to W$ with $Tv_k=w_k$ for all
-$k$, namely $T(\sum_ka_kv_k)=\sum_ka_kw_k$. The same holds for a basis of
-any vector space, finite sums being used
+Let $V$, $W$ be vector spaces over $\F$, $v_1,\dots,v_n$ a basis of $V$ and
+$w_1,\dots,w_n$ any vectors of $W$. There is exactly one linear map $T\colon
+V\to W$ with $Tv_k=w_k$ for all $k$, namely $T(\sum_ka_kv_k)=\sum_ka_kw_k$.
+The same holds for a basis of any vector space, finite sums being used
 (\bk{linear-maps:prop:basis-values-any}).
 \end{essthm}
 
 \begin{essdef}[3]{Kernel and image}{linear-maps:def:kernel}
-For $T\in\Lin(V,W)$, $\Ker T=\{v\in V:Tv=0\}$ is a subspace of $V$ and
-$\Img T=\{Tv:v\in V\}$ is a subspace of $W$. $T$ is injective if and only if
-$\Ker T=\{0\}$ (\bk{linear-maps:prop:kernel-subspace}). The rank of $T$ is
-$\dim\Img T$, its nullity $\dim\Ker T$ (\bk{linear-maps:def:rank}).
+For vector spaces $V$, $W$ over $\F$ and $T\in\Lin(V,W)$, $\Ker T=\{v\in
+V:Tv=0\}$ is a subspace of $V$ and $\Img T=\{Tv:v\in V\}$ is a subspace of
+$W$. $T$ is injective if and only if $\Ker T=\{0\}$
+(\bk{linear-maps:prop:kernel-subspace}). The rank of $T$ is $\dim\Img T$, its
+nullity $\dim\Ker T$ (\bk{linear-maps:def:rank}).
 \end{essdef}
 
 \begin{essthm}[3]{Rank--nullity}{linear-maps:thm:rank-nullity}
-Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. Then $\Img T$ is
-finite-dimensional and
+Let $V$, $W$ be vector spaces over $\F$, with $V$ finite-dimensional, and
+$T\in\Lin(V,W)$. Then $\Img T$ is finite-dimensional and
 \[
   \dim V=\dim\Ker T+\dim\Img T.
 \]
@@ -57,44 +58,47 @@ $u_i$, and independence in the basis of $V$ gives all $c_j=0$.
 \end{essproof}
 
 \begin{essthm}[3]{Consequences of rank--nullity}{linear-maps:cor:rank-nullity}
-Let $V$, $W$ be finite-dimensional and $T\in\Lin(V,W)$. If $\dim V>\dim W$,
-$T$ is not injective; if $\dim V<\dim W$, $T$ is not surjective; if
-$\dim V=\dim W$, $T$ is injective iff it is surjective. A homogeneous system
-of $m$ linear equations in $n>m$ unknowns has a non-zero solution.
+Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
+$T\in\Lin(V,W)$. If $\dim V>\dim W$, $T$ is not injective; if $\dim V<\dim W$,
+$T$ is not surjective; if $\dim V=\dim W$, $T$ is injective iff it is
+surjective. A homogeneous system of $m$ linear equations in $n>m$ unknowns has
+a non-zero solution.
 \end{essthm}
 
 \esssection{Matrices}
 
 \begin{essdef}[3]{Matrix of a linear map}{linear-maps:def:matrix}
 Let $\mathcal B=(v_1,\dots,v_n)$ and $\mathcal C=(w_1,\dots,w_m)$ be bases of
-$V$ and $W$, and $T\in\Lin(V,W)$. The matrix $\mat{T;\mathcal B,\mathcal C}
-\in\Fmn mn$ has as $k$-th column the coordinates of $Tv_k$ in $\mathcal C$:
-$Tv_k=\sum_j\mat T_{jk}w_j$. Then $\coord{Tv}{\mathcal C}=\mat T\coord
-v{\mathcal B}$ for every $v\in V$ (\bk{linear-maps:prop:coordinates}).
+finite-dimensional vector spaces $V$ and $W$ over $\F$, and $T\in\Lin(V,W)$.
+The matrix $\mat{T;\mathcal B,\mathcal C} \in\Fmn mn$ has as $k$-th column the
+coordinates of $Tv_k$ in $\mathcal C$: $Tv_k=\sum_j\mat T_{jk}w_j$. Then
+$\coord{Tv}{\mathcal C}=\mat T\coord v{\mathcal B}$ for every $v\in V$
+(\bk{linear-maps:prop:coordinates}).
 \end{essdef}
 
 \begin{essthm}[3]{The matrix of a composite}{linear-maps:thm:composite}
 The product of $A\in\Fmn mn$ and $B\in\Fmn np$ is $(AB)_{ik}=\sum_jA_{ij}B_{jk}$
-(\bk{linear-maps:def:product}). For $T\in\Lin(U,V)$, $S\in\Lin(V,W)$ and
-bases $\mathcal A$, $\mathcal B$, $\mathcal C$ of $U$, $V$, $W$,
-$\mat{ST;\mathcal A,\mathcal C}=\mat{S;\mathcal B,\mathcal C}\mat{T;\mathcal
-A,\mathcal B}$. Hence the matrix product is associative and distributive.
+(\bk{linear-maps:def:product}). For finite-dimensional vector spaces $U$, $V$,
+$W$ over $\F$, $T\in\Lin(U,V)$, $S\in\Lin(V,W)$ and bases $\mathcal A$,
+$\mathcal B$, $\mathcal C$ of $U$, $V$, $W$, $\mat{ST;\mathcal A,\mathcal
+C}=\mat{S;\mathcal B,\mathcal C}\mat{T;\mathcal A,\mathcal B}$. Hence the
+matrix product is associative and distributive.
 \end{essthm}
 
 \begin{essthm}[3]{Isomorphisms}{linear-maps:prop:bijective}
-$T\in\Lin(V,W)$ is invertible, or an isomorphism, if some $S\in\Lin(W,V)$
-has $ST=\id_V$ and $TS=\id_W$; this $S=T^{-1}$ is unique. $T$ is invertible
-iff it is bijective. Two finite-dimensional spaces over $\F$ are isomorphic
-iff they have the same dimension; a basis of $V$, $\dim V=n$, gives the
-coordinate isomorphism $V\to\F^n$ (\bk{linear-maps:thm:iso-dim}). If
-$\dim V=n$ and $\dim W=m$, with bases fixed, $T\mapsto\mat T$ is an isomorphism
-$\Lin(V,W)\to\Fmn mn$, so
+Let $V$, $W$ be vector spaces over $\F$. A map $T\in\Lin(V,W)$ is invertible,
+or an isomorphism, if some $S\in\Lin(W,V)$ has $ST=\id_V$ and $TS=\id_W$; this
+$S=T^{-1}$ is unique. $T$ is invertible iff it is bijective. Two
+finite-dimensional spaces over $\F$ are isomorphic iff they have the same
+dimension; a basis of $V$, $\dim V=n$, gives the coordinate isomorphism
+$V\to\F^n$ (\bk{linear-maps:thm:iso-dim}). If $\dim V=n$ and $\dim W=m$, with
+bases fixed, $T\mapsto\mat T$ is an isomorphism $\Lin(V,W)\to\Fmn mn$, so
 $\dim\Lin(V,W)=\dim V\dim W$ (\bk{linear-maps:thm:L-matrices}).
 \end{essthm}
 
 \begin{essthm}[3]{Operators on finite-dimensional spaces}{linear-maps:thm:operator-invertible}
-Let $V$ be finite-dimensional and $T\in\Lin(V)$. The following are
-equivalent: $T$ is invertible; $T$ is injective; $T$ is surjective;
+Let $V$ be a finite-dimensional vector space and $T\in\Lin(V)$. The following
+are equivalent: $T$ is invertible; $T$ is injective; $T$ is surjective;
 $ST=\id$ for some $S\in\Lin(V)$; $TS=\id$ for some $S\in\Lin(V)$. Then
 $S=T^{-1}$. For square matrices, $AB=I_n$ implies $BA=I_n$
 (\bk{linear-maps:prop:matrix-inverse}).
@@ -117,18 +121,20 @@ $S=T^{-1}$. For square matrices, $AB=I_n$ implies $BA=I_n$
 \esssection{Change of basis}
 
 \begin{essdef}[3]{Change-of-basis matrix}{linear-maps:def:change}
-For bases $\mathcal B$, $\mathcal B'$ of $V$, the change-of-basis matrix from
-$\mathcal B'$ to $\mathcal B$ is $P=\mat{\id;\mathcal B',\mathcal B}$: its
-$k$-th column holds the coordinates in $\mathcal B$ of the $k$-th vector of
-$\mathcal B'$. It is invertible, with inverse $\mat{\id;\mathcal B,\mathcal
-B'}$ (\bk{linear-maps:thm:composite}), and $\coord v{\mathcal B}=P\coord
-v{\mathcal B'}$ (\bk{linear-maps:prop:coordinates}).
+For bases $\mathcal B$, $\mathcal B'$ of a finite-dimensional vector space
+$V$, the change-of-basis matrix from $\mathcal B'$ to $\mathcal B$ is
+$P=\mat{\id;\mathcal B',\mathcal B}$: its $k$-th column holds the coordinates
+in $\mathcal B$ of the $k$-th vector of $\mathcal B'$. It is invertible, with
+inverse $\mat{\id;\mathcal B,\mathcal B'}$ (\bk{linear-maps:thm:composite}),
+and $\coord v{\mathcal B}=P\coord v{\mathcal B'}$
+(\bk{linear-maps:prop:coordinates}).
 \end{essdef}
 
 \begin{essthm}[3]{Change of basis}{linear-maps:thm:change}
-Let $T\in\Lin(V,W)$, let $\mathcal B$, $\mathcal B'$ be bases of $V$ and
-$\mathcal C$, $\mathcal C'$ bases of $W$, with $P=\mat{\id_V;\mathcal
-B',\mathcal B}$ and $Q=\mat{\id_W;\mathcal C',\mathcal C}$. Then
+Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
+$T\in\Lin(V,W)$, let $\mathcal B$, $\mathcal B'$ be bases of $V$ and $\mathcal
+C$, $\mathcal C'$ bases of $W$, with $P=\mat{\id_V;\mathcal B',\mathcal B}$
+and $Q=\mat{\id_W;\mathcal C',\mathcal C}$. Then
 \[
   \mat{T;\mathcal B',\mathcal C'}=Q^{-1}\mat{T;\mathcal B,\mathcal C}P,
 \]
@@ -138,7 +144,7 @@ composite.
 \end{essthm}
 
 \begin{essdef}[3]{Similar matrices}{linear-maps:def:similar}
-$A,A'\in\Fmn nn$ are similar if $A'=P^{-1}AP$ for some invertible $P$.
+$A,A'\in\Fmn nn$ are similar if $A'=P^{-1}AP$ for some invertible $P\in\Fmn nn$.
 Similarity is an equivalence relation, and two matrices are similar iff they
 are the matrices of one operator on $\F^n$ in two bases
 (\bk{linear-maps:prop:similar}).
@@ -189,9 +195,11 @@ is a product of elementary matrices (\bk{linear-maps:cor:elementary-product}).
 
 \begin{essmethod}[3]{compute rank, image and kernel}
 \begin{steps}
-  \item Row reduce $A$ to $R$; let the pivots be in columns $p_1<\dots<p_r$.
-        Then $\rank A=r$ (\bk{linear-maps:thm:read-off}).
-  \item A basis of $\Img T_A$: the columns $p_1,\dots,p_r$ of $A$, not of $R$.
+  \item Row reduce $A\in\Fmn mn$ to its reduced row echelon form $R$; let the
+        pivots be in columns $p_1<\dots<p_r$. Then $\rank A=r$
+        (\bk{linear-maps:thm:read-off}).
+  \item A basis of the image of $T_A\colon x\mapsto Ax$: the columns
+        $p_1,\dots,p_r$ of $A$, not of $R$.
   \item A basis of $\Ker T_A$: for each non-pivot column $q$, the vector with
         $1$ in position $q$, $-R_{iq}$ in position $p_i$, $0$ elsewhere.
   \item Check that $\dim\Ker T_A+\rank A=n$, the number of columns.
@@ -201,8 +209,8 @@ is a product of elementary matrices (\bk{linear-maps:cor:elementary-product}).
 \begin{essex}[3]{Kernel and image by elimination}{linear-maps:ex:rref}
 $A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$ reduces to
 $R=\begin{psmallmatrix}1&2&0\\0&0&1\\0&0&0\end{psmallmatrix}$, with pivots in
-columns $1$ and $3$. So $\rank A=2$, $\Img T_A$ has basis $(1,2,1),(1,3,2)$,
-and $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$.
+columns $1$ and $3$. So $\rank A=2$, the image of $T_A\colon x\mapsto Ax$ has
+basis $(1,2,1),(1,3,2)$, and $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$.
 \end{essex}
 
 \esssection{Exercises}
@@ -222,8 +230,10 @@ and $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$.
         $r_0,\dots,r_m$, $p\mapsto(p(r_0),\dots,p(r_m))$ is an isomorphism
         $\Poly_m(\R)\to\R^{m+1}$, so Lagrange interpolation has exactly one
         solution (\stars{3}).
-  \item \exr{linear-maps:exr:rank-product}: $\rank ST\le\min(\rank S,\rank
-        T)$, with $\rank ST=\rank T$ for injective $S$ (\stars{3}).
+  \item \exr{linear-maps:exr:rank-product}: for $T\in\Lin(U,V)$ and
+        $S\in\Lin(V,W)$ with $U$, $V$ finite-dimensional, $\rank
+        ST\le\min(\rank S,\rank T)$, with $\rank ST=\rank T$ for injective $S$
+        (\stars{3}).
   \item \exr{linear-maps:exr:one-sided}: for $V$, $W$ finite-dimensional,
         $T\in\Lin(V,W)$ is injective iff a left inverse exists, surjective iff a
         right inverse exists; for the shifts,

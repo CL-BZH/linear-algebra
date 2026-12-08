@@ -14,26 +14,27 @@ unless said otherwise.
 \esssection{The universal property}
 
 \begin{essdef}[3]{Multilinear map}{tensor:def:multilinear}
-A map $\beta\colon V_1\times\dots\times V_k\to U$ is multilinear ($k$-linear;
-bilinear for $k=2$) if it is linear in each argument when the others are
-fixed. Examples: the matrix product, evaluation $(\varphi,v)\mapsto
-\varphi(v)$, the outer product $(x,y)\mapsto xy\tp$, the determinant
-(\bk{tensor:ex:bilinear}).
+Let $V_1,\dots,V_k$ and $U$ be vector spaces over $\F$. A map $\beta\colon
+V_1\times\dots\times V_k\to U$ is multilinear ($k$-linear; bilinear for $k=2$)
+if it is linear in each argument when the others are fixed. Examples: the
+matrix product, evaluation $(\varphi,v)\mapsto \varphi(v)$, the outer product
+$(x,y)\mapsto xy\tp$, the determinant (\bk{tensor:ex:bilinear}).
 \end{essdef}
 
 \begin{essdef}[3]{Tensor product}{tensor:def:tensor-product}
-A tensor product of $V$ and $W$ is a vector space $X$ with a bilinear map
-$\tau\colon V\times W\to X$ such that, for every vector space $U$ and every
-bilinear $\beta\colon V\times W\to U$, there is exactly one linear
-$\tilde\beta\colon X\to U$ with $\tilde\beta\circ\tau=\beta$. One writes
-$X=V\otimes W$ and $\tau(v,w)=v\otimes w$, a pure tensor.
+A tensor product of two vector spaces $V$ and $W$ over $\F$ is a vector space
+$X$ over $\F$ with a bilinear map $\tau\colon V\times W\to X$ such that, for
+every vector space $U$ and every bilinear $\beta\colon V\times W\to U$, there
+is exactly one linear $\tilde\beta\colon X\to U$ with
+$\tilde\beta\circ\tau=\beta$. One writes $X=V\otimes W$ and
+$\tau(v,w)=v\otimes w$, a pure tensor.
 \end{essdef}
 
 \begin{essthm}[3]{Existence and uniqueness}{tensor:thm:unique}
-A tensor product of $V$ and $W$ exists, and it is spanned by the pure tensors
-(\bk{tensor:thm:exists}). If $(X,\tau)$ and $(X',\tau')$ are tensor products
-of $V$ and $W$, there is exactly one linear $\phi\colon X\to X'$ with
-$\phi\circ\tau=\tau'$, and it is an isomorphism.
+A tensor product of two vector spaces $V$ and $W$ over $\F$ exists, and it is
+spanned by the pure tensors (\bk{tensor:thm:exists}). If $(X,\tau)$ and
+$(X',\tau')$ are tensor products of $V$ and $W$, there is exactly one linear
+$\phi\colon X\to X'$ with $\phi\circ\tau=\tau'$, and it is an isomorphism.
 \end{essthm}
 
 \begin{essproof}[2]{Two universal properties give inverse maps}{tensor:thm:unique}
@@ -47,10 +48,12 @@ bilinearity.
 
 \begin{essmethod}[3]{work with $V\otimes W$}
 \begin{steps}
-  \item To define a linear map on $V\otimes W$, give a bilinear map on
-        $V\times W$: the universal property does the rest.
+  \item Let $V$, $W$ be finite-dimensional vector spaces over $\F$. To define
+        a linear map on $V\otimes W$, give a bilinear map on $V\times W$: the
+        universal property does the rest.
   \item To check that two linear maps on $V\otimes W$ agree, check them on
-        pure tensors, or on the basis $v_i\otimes w_j$.
+        pure tensors, or on the basis $v_i\otimes w_j$ built from bases
+        $(v_i)$ of $V$ and $(w_j)$ of $W$.
   \item Do not use the construction of $V\otimes W$ in proofs.
 \end{steps}
 \end{essmethod}
@@ -58,10 +61,10 @@ bilinearity.
 \esssection{Bases and models}
 
 \begin{essthm}[3]{Basis of a tensor product}{tensor:thm:basis}
-If $v_1,\dots,v_m$ is a basis of $V$ and $w_1,\dots,w_n$ a basis of $W$, the
-$mn$ tensors $v_i\otimes w_j$ form a basis of $V\otimes W$. So $\dim(V\otimes
-W)=\dim V\dim W$, and every $t\in V\otimes W$ is uniquely $\sum_{i,j}c_{ij}
-v_i\otimes w_j$.
+Let $V$, $W$ be finite-dimensional vector spaces over $\F$. If $v_1,\dots,v_m$
+is a basis of $V$ and $w_1,\dots,w_n$ a basis of $W$, the $mn$ tensors
+$v_i\otimes w_j$ form a basis of $V\otimes W$. So $\dim(V\otimes W)=\dim V\dim
+W$, and every $t\in V\otimes W$ is uniquely $\sum_{i,j}c_{ij} v_i\otimes w_j$.
 \end{essthm}
 
 \begin{essproof}[3]{Dual bases detect the coefficients}{tensor:thm:basis}
@@ -73,25 +76,27 @@ applied to a relation, it gives $c_{kl}=0$.
 \end{essproof}
 
 \begin{essthm}[3]{Matrix model and rank}{tensor:cor:matrix-model}
-$x\otimes y\mapsto xy\tp$ induces an isomorphism $\F^m\otimes\F^n\to\Fmn mn$,
-sending $e_i\otimes e_j$ to $E_{ij}$. The rank of $t\in V\otimes W$, the
-least number of pure tensors with sum $t$ (\bk{tensor:def:rank}), is the rank
-of its coefficient matrix $(c_{ij})$, where $t=\sum c_{ij}v_i\otimes w_j$ in
-bases $(v_i)$ of $V$ and $(w_j)$ of $W$; so $t$ is pure iff that rank is at
-most $1$ (\bk{tensor:prop:rank}).
+The outer product $x\otimes y\mapsto xy\tp$ induces an isomorphism
+$\F^m\otimes\F^n\to\Fmn mn$, sending $e_i\otimes e_j$ to $E_{ij}$. For
+finite-dimensional vector spaces $V$, $W$ over $\F$, the rank of $t\in
+V\otimes W$, the least number of pure tensors with sum $t$
+(\bk{tensor:def:rank}), is the rank of its coefficient matrix $(c_{ij})$,
+where $t=\sum c_{ij}v_i\otimes w_j$ in bases $(v_i)$ of $V$ and $(w_j)$ of
+$W$; so $t$ is pure iff that rank is at most $1$ (\bk{tensor:prop:rank}).
 \end{essthm}
 
 \begin{essex}[2]{A tensor that is not pure}{}
 $e_1\otimes e_1+e_2\otimes e_2\in\F^2\otimes\F^2$ has coefficient matrix $I_2$,
 of rank $2$: it is not of the form $v\otimes w$ (\exr{tensor:exr:not-pure}).
-And $v\otimes w=0$ iff $v=0$
-or $w=0$ (\exr{tensor:exr:zero}).
+In $V\otimes W$, for finite-dimensional vector spaces $V$, $W$ over $\F$,
+$v\otimes w=0$ iff $v=0$ or $w=0$ (\exr{tensor:exr:zero}).
 \end{essex}
 
 \begin{essthm}[3]{Linear maps and bilinear forms as tensors}{tensor:thm:hom}
-$\Phi\colon\dual V\otimes W\to\Lin(V,W)$, $\Phi(\varphi\otimes
-w)(v)=\varphi(v)w$, is an isomorphism. If $(\varphi_i)$ is the dual basis of
-a basis of $V$ and $(w_j)$ a basis of $W$, it sends $\sum c_{ij}\varphi_i\otimes
+Let $V$, $W$ be finite-dimensional vector spaces over $\F$. The linear map
+$\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with $\Phi(\varphi\otimes
+w)(v)=\varphi(v)w$ is an isomorphism. If $(\varphi_i)$ is the dual basis of a
+basis of $V$ and $(w_j)$ a basis of $W$, it sends $\sum c_{ij}\varphi_i\otimes
 w_j$ to the map with matrix $(c_{ij})\tp$, and the non-zero pure tensors to
 the maps of rank one. Also $\dual V\otimes\dual W\cong\dual{(V\otimes W)}$,
 and $\dual{(V\otimes W)}$ is the space of bilinear forms on $V\times W$
@@ -101,52 +106,59 @@ and $\dual{(V\otimes W)}$ is the space of bilinear forms on $V\times W$
 \esssection{Maps, Kronecker products and the trace}
 
 \begin{essthm}[3]{Tensor product of maps}{tensor:prop:maps}
-For $S\in\Lin(V,V')$ and $T\in\Lin(W,W')$ there is a unique linear
-$S\otimes T\colon V\otimes W\to V'\otimes W'$ with $(S\otimes
-T)(v\otimes w)=Sv\otimes Tw$; for $S'\in\Lin(V'',V)$ and $T'\in\Lin(W'',W)$,
-$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$, and $\id\otimes\id=\id$.
+Let $V$, $V'$, $V''$, $W$, $W'$, $W''$ be finite-dimensional vector spaces
+over $\F$. For $S\in\Lin(V,V')$ and $T\in\Lin(W,W')$ there is a unique linear
+$S\otimes T\colon V\otimes W\to V'\otimes W'$ with $(S\otimes T)(v\otimes
+w)=Sv\otimes Tw$; for $S'\in\Lin(V'',V)$ and $T'\in\Lin(W'',W)$, $(S\otimes
+T)(S'\otimes T')=SS'\otimes TT'$, and $\id\otimes\id=\id$.
 \end{essthm}
 
 \begin{essthm}[2]{Kronecker product}{tensor:prop:kronecker}
 For $A\in\Fmn pm$ and $B\in\Fmn qn$, $A\otimes B\in\Fmn{pq}{mn}$ is the block
-matrix $(A_{ij}B)_{i,j}$ (\bk{tensor:def:kronecker}). If $S$, $T$ have
-matrices $A$, $B$, then $S\otimes T$ has matrix $A\otimes B$ in the basis
-$v_i\otimes w_j$ ordered lexicographically. Hence $(A\otimes B)(C\otimes
-D)=AC\otimes BD$ whenever the products are defined, and
-$(A\otimes B)\tp=A\tp\otimes B\tp$; for square $A$, $B$,
-$\tr(A\otimes B)=\tr A\tr B$, and $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$
-when both are invertible. With $\operatorname{vec}X$ the columns of $X$
-stacked, $\operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X$ for
-$A\in\Fmn pm$, $X\in\Fmn mn$ and $B\in\Fmn nq$ (\bk{tensor:prop:vec}).
+matrix $(A_{ij}B)_{i,j}$ (\bk{tensor:def:kronecker}). If linear maps $S$, $T$
+between finite-dimensional vector spaces over $\F$ have matrices $A$, $B$ in
+bases $(v_i)$, $(w_j)$ of their domains and $(v'_k)$, $(w'_l)$ of their
+codomains, then $S\otimes T$ has matrix $A\otimes B$ in the bases $v_i\otimes
+w_j$ and $v'_k\otimes w'_l$ ordered lexicographically. Hence $(A\otimes
+B)(C\otimes D)=AC\otimes BD$ whenever the products are defined, and $(A\otimes
+B)\tp=A\tp\otimes B\tp$; for square $A$, $B$, $\tr(A\otimes B)=\tr A\tr B$,
+and $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$ when both are invertible. With
+$\operatorname{vec}X$ the columns of $X$ stacked,
+$\operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X$ for $A\in\Fmn
+pm$, $X\in\Fmn mn$ and $B\in\Fmn nq$ (\bk{tensor:prop:vec}).
 \end{essthm}
 
 \begin{essthm}[2]{Basis-free trace}{tensor:prop:trace}
-The contraction $c\colon\dual V\otimes V\to\F$, $c(\varphi\otimes
-v)=\varphi(v)$, is linear, and $\tr T=c(\Phi^{-1}(T))$ for every
-$T\in\Lin(V)$, where $\Phi\colon\dual V\otimes V\to\Lin(V)$ is the isomorphism
-with $\Phi(\varphi\otimes v)(u)=\varphi(u)v$.
+Let $V$ be a finite-dimensional vector space over $\F$. The contraction
+$c\colon\dual V\otimes V\to\F$, $c(\varphi\otimes v)=\varphi(v)$, is linear,
+and $\tr T=c(\Phi^{-1}(T))$ for every $T\in\Lin(V)$, where $\Phi\colon\dual
+V\otimes V\to\Lin(V)$ is the isomorphism with $\Phi(\varphi\otimes
+v)(u)=\varphi(u)v$.
 \end{essthm}
 
 \esssection{Several factors}
 
 \begin{essthm}[3]{Several factors}{tensor:thm:several}
-A tensor product $V_1\otimes\dots\otimes V_k$ turns $k$-linear maps on
-$V_1\times\dots\times V_k$ into linear maps, in the same way
-(\bk{tensor:def:several}). It exists, is spanned by the pure tensors
-$v_1\otimes\dots\otimes v_k$, and is unique up to a unique isomorphism; the
-tensors $v^{(1)}_{i_1}\otimes\dots\otimes v^{(k)}_{i_k}$ of basis vectors
-form a basis, so $\dim=\prod_j\dim V_j$. Moreover $(U\otimes V)\otimes W\cong
-U\otimes V\otimes W\cong U\otimes(V\otimes W)$, $V\otimes W\cong W\otimes V$
-and $\F\otimes V\cong V$ canonically (\bk{tensor:prop:associative}).
+A tensor product $V_1\otimes\dots\otimes V_k$ of finite-dimensional vector
+spaces over $\F$ turns $k$-linear maps on $V_1\times\dots\times V_k$ into
+linear maps, in the same way (\bk{tensor:def:several}). It exists, is spanned
+by the pure tensors $v_1\otimes\dots\otimes v_k$, and is unique up to a unique
+isomorphism; the tensors $v^{(1)}_{i_1}\otimes\dots\otimes v^{(k)}_{i_k}$ of
+basis vectors, for a basis $(v^{(j)}_i)_i$ of each $V_j$, form a basis, so
+$\dim=\prod_j\dim V_j$. Moreover, for finite-dimensional vector spaces $U$,
+$V$, $W$ over $\F$, $(U\otimes V)\otimes W\cong U\otimes V\otimes W\cong
+U\otimes(V\otimes W)$, $V\otimes W\cong W\otimes V$ and $\F\otimes V\cong V$
+canonically (\bk{tensor:prop:associative}).
 \end{essthm}
 
 \begin{esspitfall}
 \begin{tight}
-  \item Most tensors are not pure: $V\otimes W$ is spanned by the
-        $v\otimes w$, but it is not the set of them;
-        $e_1\otimes e_1+e_2\otimes e_2$ is not pure.
-  \item $v\otimes w$ does not determine $v$ and $w$: $v\otimes w=(cv)\otimes
-        (c^{-1}w)$ for every $c\ne0$ (\exr{tensor:exr:zero}).
+  \item Most tensors are not pure: the tensor product $V\otimes W$ of two
+        vector spaces is spanned by the $v\otimes w$, but it is not the set of
+        them; $e_1\otimes e_1+e_2\otimes e_2\in\F^2\otimes\F^2$ is not pure.
+  \item A pure tensor $v\otimes w\in V\otimes W$ does not determine $v$ and
+        $w$: $v\otimes w=(cv)\otimes (c^{-1}w)$ for every $c\ne0$
+        (\exr{tensor:exr:zero}).
 \end{tight}
 \end{esspitfall}
 
@@ -154,10 +166,12 @@ and $\F\otimes V\cong V$ canonically (\bk{tensor:prop:associative}).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{tensor:exr:not-pure}: $e_1\otimes e_1+e_2\otimes e_2$ is not
-        pure, shown without matrices (\stars{3}).
-  \item \exr{tensor:exr:zero}: $v\otimes w=0$ iff $v=0$ or $w=0$, and equal
-        non-zero pure tensors differ by $c$ and $c^{-1}$ (\stars{2}).
+  \item \exr{tensor:exr:not-pure}: $e_1\otimes e_1+e_2\otimes
+        e_2\in\F^2\otimes\F^2$ is not pure, shown without matrices
+        (\stars{3}).
+  \item \exr{tensor:exr:zero}: in $V\otimes W$, for finite-dimensional vector
+        spaces $V$, $W$, $v\otimes w=0$ iff $v=0$ or $w=0$, and equal non-zero
+        pure tensors differ by $c$ and $c^{-1}$ (\stars{2}).
   \item \exr{tensor:exr:eigen}: for $A\in\C^{m\times m}$ and $B\in\C^{n\times
         n}$, the eigenvalues of $A\otimes B$ are the
         products $\lambda_i\mu_j$, and $\det(A\otimes B)=(\det A)^n(\det
@@ -166,10 +180,11 @@ and $\F\otimes V\cong V$ canonically (\bk{tensor:prop:associative}).
         $A=\diag(1,2)$, $C=\begin{psmallmatrix}2&3\\3&8\end{psmallmatrix}$
         has the solution $X=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$
         (\stars{1}).
-  \item \exr{tensor:exr:dims}: the dimensions of $\Lin(V,W)$,
-        $\dual V\otimes W$, the bilinear forms and $\dual{(V\otimes W)}$
-        agree (\stars{1}).
-  \item \exr{tensor:exr:trace}: $\tr(ST)=\tr(TS)$ from the basis-free trace
-        (\stars{2}).
+  \item \exr{tensor:exr:dims}: for finite-dimensional vector spaces $V$, $W$,
+        the dimensions of $\Lin(V,W)$, $\dual V\otimes W$, the bilinear forms
+        on $V\times W$ and $\dual{(V\otimes W)}$ agree (\stars{1}).
+  \item \exr{tensor:exr:trace}: $\tr(ST)=\tr(TS)$ for $S\in\Lin(W,V)$ and
+        $T\in\Lin(V,W)$, with $V$, $W$ finite-dimensional vector spaces, from
+        the basis-free trace (\stars{2}).
 \end{tight}
 \end{essexercises}

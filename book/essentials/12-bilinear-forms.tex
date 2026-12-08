@@ -13,19 +13,22 @@ symplectic basis.}
 \esssection{Bilinear forms and their matrices}
 
 \begin{essdef}[3]{Bilinear form, matrix}{forms:def:bilinear}
-A bilinear form on $V$ is a map $\beta\colon V\times V\to\F$ that is linear in
-each argument; it is symmetric if $\beta(u,v)=\beta(v,u)$, and alternating if
-$\beta(v,v)=0$ for all $v$. Its matrix in a basis $v_1,\dots,v_n$ is
+Let $V$ be a vector space of finite dimension $n$ over $\F$. A bilinear form
+on $V$ is a map $\beta\colon V\times V\to\F$ that is linear in each argument;
+it is symmetric if $\beta(u,v)=\beta(v,u)$, and alternating if $\beta(v,v)=0$
+for all $v$. Its matrix in a basis $v_1,\dots,v_n$ is
 $\mat\beta_{ij}=\beta(v_i,v_j)$ (\bk{forms:def:matrix}).
 \end{essdef}
 
 \begin{essthm}[3]{Forms and matrices}{forms:prop:matrix}
-Let $\beta$ be a bilinear form on $V$, $\mathcal B$ a basis of $V$, and
-$A=\mat{\beta;\mathcal B}$. With $x=\coord u{\mathcal B}$ and
-$y=\coord v{\mathcal B}$, $\beta(u,v)=x\tp Ay=\sum_{i,j}A_{ij}x_iy_j$. So
-$\dim\Bil(V)=n^2$; $\beta$ is symmetric iff $A\tp=A$, alternating iff
-$A\tp=-A$ with zero diagonal. If $\mathcal B'$ is another basis of $V$ and
-$P$ the change-of-basis matrix from $\mathcal B'$ to $\mathcal B$,
+Let $\beta$ be a bilinear form on a vector space $V$ of finite dimension $n$
+over $\F$, $\mathcal B$ a basis of $V$, and $A=\mat{\beta;\mathcal B}$ the
+matrix of $\beta$ in $\mathcal B$. With $x=\coord u{\mathcal B}$ and $y=\coord
+v{\mathcal B}$, $\beta(u,v)=x\tp Ay=\sum_{i,j}A_{ij}x_iy_j$. So the space
+$\Bil(V)$ of bilinear forms on $V$ has dimension $n^2$; $\beta$ is symmetric
+iff $A\tp=A$, alternating iff $A\tp=-A$ with zero diagonal. If $\mathcal B'$
+is another basis of $V$ and $P$ the change-of-basis matrix from $\mathcal B'$
+to $\mathcal B$,
 \[
   \mat{\beta;\mathcal B'}=P\tp\mat{\beta;\mathcal B}P.
 \]
@@ -34,11 +37,12 @@ Matrices with $A'=P\tp AP$ for an invertible $P$ are congruent
 \end{essthm}
 
 \begin{essdef}[3]{Rank, radical, non-degenerate}{forms:def:nondegenerate}
-The rank of $\beta$ is the rank of its matrix in any basis. Its radical is
-$\{u:\beta(u,v)=0\text{ for all }v\}$, the kernel of $\beta^\flat\colon
+Let $\beta$ be a bilinear form on a finite-dimensional vector space $V$ over
+$\F$. The rank of $\beta$ is the rank of its matrix in any basis. Its radical
+is $\{u:\beta(u,v)=0\text{ for all }v\}$, the kernel of $\beta^\flat\colon
 V\to\dual V$, $u\mapsto\beta(u,\cdot)$. $\beta$ is non-degenerate if its
-matrix is invertible, iff $\beta^\flat$ is an isomorphism, iff the radical
-is $\{0\}$ (\bk{forms:prop:nondegenerate}).
+matrix is invertible, iff $\beta^\flat$ is an isomorphism, iff the radical is
+$\{0\}$ (\bk{forms:prop:nondegenerate}).
 \end{essdef}
 
 \begin{esspitfall}
@@ -53,59 +57,69 @@ is $\{0\}$ (\bk{forms:prop:nondegenerate}).
 \esssection{Quadratic forms}
 
 \begin{essdef}[3]{Quadratic form}{forms:def:quadratic}
-The quadratic form of $\beta$ is $q(v)=\beta(v,v)$; in coordinates
-$q=x\tp Ax=\sum_iA_{ii}x_i^2+\sum_{i<j}(A_{ij}+A_{ji})x_ix_j$, a homogeneous
+The quadratic form of a bilinear form $\beta$ on a finite-dimensional vector
+space $V$ over $\F$ is $q(v)=\beta(v,v)$; in the coordinates $x$ of $v$ in a
+basis where $\beta$ has matrix $A$, $q=x\tp
+Ax=\sum_iA_{ii}x_i^2+\sum_{i<j}(A_{ij}+A_{ji})x_ix_j$, a homogeneous
 polynomial of degree $2$.
 \end{essdef}
 
 \begin{essthm}[3]{Polarisation}{forms:prop:polarisation}
-If $2\ne0$ in $\F$, a symmetric bilinear form is determined by its quadratic
-form: $\beta(u,v)=\frac12(q(u+v)-q(u)-q(v))$. Every quadratic form $x\tp Ax$
-is $x\tp A_sx$ for the symmetric $A_s=\frac12(A+A\tp)$, the only symmetric
-matrix with this property.
+If $2\ne0$ in $\F$, a symmetric bilinear form $\beta$ on a finite-dimensional
+vector space over $\F$ is determined by its quadratic form $q$:
+$\beta(u,v)=\frac12(q(u+v)-q(u)-q(v))$. Every quadratic form $x\tp Ax$ is
+$x\tp A_sx$ for the symmetric $A_s=\frac12(A+A\tp)$, the only symmetric matrix
+with this property.
 \end{essthm}
 
 \begin{essthm}[3]{Diagonalisation of symmetric forms}{forms:thm:diagonalise}
-If $2\ne0$ in $\F$, every symmetric bilinear form on $V$ has a
-$\beta$-orthogonal basis, that is, one in which its matrix is diagonal
-($\beta(v_i,v_j)=0$ for $i\ne j$, \bk{forms:def:orthogonal}). Equivalently,
-every symmetric matrix is congruent to a diagonal one.
+If $2\ne0$ in $\F$, every symmetric bilinear form $\beta$ on a
+finite-dimensional vector space $V$ over $\F$ has a $\beta$-orthogonal basis,
+that is, one in which its matrix is diagonal ($\beta(v_i,v_j)=0$ for $i\ne j$,
+\bk{forms:def:orthogonal}). Equivalently, every symmetric matrix is congruent
+to a diagonal one.
 \end{essthm}
 
 \begin{essproof}[2]{Split off a vector with $q(v_1)\ne0$}{forms:thm:diagonalise}
-\emph{Step 1.} If $\beta\ne0$, then $q\ne0$ by polarisation: take $v_1$ with
-$q(v_1)\ne0$. \emph{Step 2.} $W=\{u:\beta(u,v_1)=0\}$ is the kernel of a
-non-zero linear form, of dimension $n-1$, and $v_1\notin W$, so
-$V=\spn(v_1)\oplus W$. \emph{Step 3.} By induction on the dimension, the
-restriction of $\beta$ to $W$ has a $\beta$-orthogonal basis $v_2,\dots,v_n$;
-with $v_1$, which is $\beta$-orthogonal to $W$, it is one of $V$.
+Let $q$ be the quadratic form of $\beta$ and $n=\dim V$. \emph{Step 1.} If
+$\beta\ne0$, then $q\ne0$ by polarisation: take $v_1$ with $q(v_1)\ne0$.
+\emph{Step 2.} $W=\{u:\beta(u,v_1)=0\}$ is the kernel of a non-zero linear
+form, of dimension $n-1$, and $v_1\notin W$, so $V=\spn(v_1)\oplus W$.
+\emph{Step 3.} By induction on the dimension, the restriction of $\beta$ to
+$W$ has a $\beta$-orthogonal basis $v_2,\dots,v_n$; with $v_1$, which is
+$\beta$-orthogonal to $W$, it is one of $V$.
 \end{essproof}
 
 \begin{essmethod}[3]{diagonalise a quadratic form by completing squares}
 \begin{steps}
-  \item Gather the terms containing $x_1$ and complete the square:
-        $x_1^2+4x_1x_2+x_2^2=(x_1+2x_2)^2-3x_2^2$ (\bk{forms:ex:squares}).
+  \item For a quadratic form in the coordinates $x_1,\dots,x_n$, over a field
+        with $2\ne0$, gather the terms containing $x_1$ and complete the
+        square: $x_1^2+4x_1x_2+x_2^2=(x_1+2x_2)^2-3x_2^2$
+        (\bk{forms:ex:squares}).
   \item Repeat with the remaining variables. A product without squares is a
         difference of squares: $x_1x_2=\frac14\bigl((x_1+x_2)^2-(x_1-x_2)^2
         \bigr)$ (\exr{forms:exr:hyperbolic}).
   \item The new coordinates $y$ give the $\beta$-orthogonal basis by solving
-        $x=\sum_iy_iv_i$; the signs of the coefficients give the signature.
+        $x=\sum_iy_iv_i$; over $\R$, the signs of the coefficients give the
+        signature.
 \end{steps}
 \end{essmethod}
 
 \begin{essthm}[3]{Sylvester's law of inertia}{forms:thm:sylvester}
-Let $\beta$ be a symmetric bilinear form on a finite-dimensional real space
-$V$. In every $\beta$-orthogonal basis, the number $p$ of vectors with
-$q(v)>0$, the number $m$ with $q(v)<0$ and the number $z$ with $q(v)=0$ are
-the same; $(p,m,z)$ is the signature of $\beta$. Moreover $p$ is the largest
-dimension of a subspace on which $q$ is positive definite.
+Let $\beta$ be a symmetric bilinear form on a finite-dimensional real vector
+space $V$, with quadratic form $q$. In every $\beta$-orthogonal basis, the
+number $p$ of vectors with $q(v)>0$, the number $m$ with $q(v)<0$ and the
+number $z$ with $q(v)=0$ are the same; $(p,m,z)$ is the signature of $\beta$.
+Moreover $p$ is the largest dimension of a subspace on which $q$ is positive
+definite.
 \end{essthm}
 
 \begin{essproof}[2]{A positive subspace meets the non-positive span only at $0$}{forms:thm:sylvester}
 \emph{Step 1.} $q$ is positive definite on the span of the $p$ positive
 vectors. \emph{Step 2.} If $q$ is positive definite on $U$, then $U$ meets
-the span $N$ of the other $n-p$ vectors, on which $q\le0$, only at $0$; so
-$\dim U\le p$. \emph{Step 3.} Apply this to $-\beta$ for $m$; $z=n-\rank\beta$.
+the span $N$ of the other $n-p$ vectors ($n=\dim V$), on which $q\le0$, only
+at $0$; so $\dim U\le p$. \emph{Step 3.} Apply this to $-\beta$ for $m$;
+$z=n-\rank\beta$.
 \end{essproof}
 
 \begin{essthm}[3]{Signature from eigenvalues}{forms:cor:eigen-signature}
@@ -117,19 +131,21 @@ and $ac-b^2>0$ (\exr{forms:exr:sylvester-criterion}).
 \end{essthm}
 
 \begin{essthm}[1]{Hermitian forms}{forms:rem:hermitian}
-Over $\C$, a Hermitian form is linear in the first argument with
-$h(v,u)=\conj{h(u,v)}$; its matrix satisfies $A^*=A$, a change of basis gives
-$P\tp A\conj P$, and $h(v,v)$ is real. The diagonalisation and Sylvester's
-law carry over, so a Hermitian form has a signature.
+On a finite-dimensional complex vector space, a Hermitian form $h$ is linear
+in the first argument with $h(v,u)=\conj{h(u,v)}$; its matrix satisfies
+$A^*=A$, a change of basis gives $P\tp A\conj P$, and $h(v,v)$ is real. The
+diagonalisation and Sylvester's law carry over, so a Hermitian form has a
+signature.
 \end{essthm}
 
 \esssection{Alternating forms}
 
 \begin{essthm}[2]{Symplectic basis}{forms:thm:symplectic}
-Let $\omega$ be a non-degenerate alternating form on $V$. Then $n=2m$ is
-even, and $V$ has a basis $e_1,\dots,e_m,f_1,\dots,f_m$ with
-$\omega(e_i,f_j)=\delta_{ij}$ and $\omega(e_i,e_j)=\omega(f_i,f_j)=0$. In it
-the matrix of $\omega$ is $J=\begin{psmallmatrix}0&I_m\\-I_m&0
+Let $\omega$ be a non-degenerate alternating bilinear form on a vector space
+$V$ of finite dimension $n$ over $\F$. Then $n=2m$ is even, and $V$ has a
+basis $e_1,\dots,e_m,f_1,\dots,f_m$ with $\omega(e_i,f_j)=\delta_{ij}$ and
+$\omega(e_i,e_j)=\omega(f_i,f_j)=0$. In it the matrix of $\omega$ is
+$J=\begin{psmallmatrix}0&I_m\\-I_m&0
 \end{psmallmatrix}$.
 \end{essthm}
 
@@ -156,8 +172,9 @@ the matrix of $\omega$ is $J=\begin{psmallmatrix}0&I_m\\-I_m&0
         iff $a>0$ and $ac-b^2>0$ (\stars{3}).
   \item \exr{forms:exr:critical}: the Hessian of $x^2+3xy+y^2$ at $(0,0)$ has
         signature $(1,1,0)$, so the critical point is a saddle (\stars{2}).
-  \item \exr{forms:exr:odd}: if $2\ne0$, an alternating form in odd dimension
-        is degenerate, since its matrix has determinant $0$ (\stars{2}).
+  \item \exr{forms:exr:odd}: if $2\ne0$ in $\F$, an alternating bilinear form
+        on a vector space of odd dimension over $\F$ is degenerate, since its
+        matrix has determinant $0$ (\stars{2}).
   \item \exr{forms:exr:char2}: a symmetric form over $\F_2$ without an
         orthogonal basis (\stars{1}).
 \end{tight}

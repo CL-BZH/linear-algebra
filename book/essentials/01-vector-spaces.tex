@@ -62,19 +62,34 @@ subspace (\bk{vector-spaces:prop:intersection}).
 \end{essthm}
 
 \begin{essex}[3]{Subspaces and non-subspaces}{vector-spaces:ex:subspaces}
-$\{0\}$ and $V$ are subspaces of $V$. The solutions of a homogeneous linear
-equation $a_1x_1+\dots+a_nx_n=0$ form a subspace of $\F^n$; lines and planes
-through the origin are subspaces of $\R^3$. A line that misses the origin is
-not, since it does not contain $0$; nor is the union of the two axes of
-$\R^2$, which is not closed under addition.
+$\{0\}$ and $V$ are subspaces of every vector space $V$. The solutions of a
+homogeneous linear equation $a_1x_1+\dots+a_nx_n=0$ form a subspace of $\F^n$;
+lines and planes through the origin are subspaces of $\R^3$. A line that
+misses the origin is not, since it does not contain $0$; nor is the union of
+the two axes of $\R^2$, which is not closed under addition.
 \end{essex}
 
+\begin{essmethod}[3]{decide whether a subset is a subspace}
+\begin{steps}
+  \item For a subset $U$ of a vector space $V$ over $\F$, check first that
+        $0\in U$; if not, $U$ is not a subspace.
+  \item Recognise $U$ as the solution set of homogeneous linear equations,
+        or as a span; or check, for arbitrary $u,w\in U$ and $c\in\F$, that
+        $u+w\in U$ and $cu\in U$ (\bk{vector-spaces:prop:subspace-test}).
+  \item To show that $U$ is not a subspace, give explicit elements of $U$
+        whose sum or multiple leaves $U$.
+\end{steps}
+In $\R^3$, $x_1+2x_2-x_3=0$ and the line $x_1=x_2=x_3$ are subspaces;
+$x_1+2x_2-x_3=1$ misses $0$; $x_1x_2=0$ contains $e_1$ and $e_2$ but not
+$e_1+e_2$ (\exr{vector-spaces:exr:which}).
+\end{essmethod}
+
 \begin{essdef}[3]{Linear combination, span}{vector-spaces:def:span}
-A linear combination of $v_1,\dots,v_m\in V$ is a vector
-$a_1v_1+\dots+a_mv_m$ with $a_k\in\F$. The span $\spn(v_1,\dots,v_m)$ is the
-set of all of them; the span of a subset $S$ is the set of the linear
-combinations of finite lists of elements of $S$, and $\spn(\emptyset)=\{0\}$.
-A list or set spans $V$ if its span is $V$.
+In a vector space $V$ over $\F$, a linear combination of $v_1,\dots,v_m\in V$
+is a vector $a_1v_1+\dots+a_mv_m$ with $a_k\in\F$. The span
+$\spn(v_1,\dots,v_m)$ is the set of all of them; the span of a subset $S$ is
+the set of the linear combinations of finite lists of elements of $S$, and
+$\spn(\emptyset)=\{0\}$. A list or set spans $V$ if its span is $V$.
 \end{essdef}
 
 \begin{essthm}[2]{The span is the smallest subspace}{vector-spaces:prop:span-smallest}
@@ -84,23 +99,24 @@ $S$.
 \end{essthm}
 
 \begin{essdef}[2]{Sum of subspaces}{vector-spaces:def:sum}
-The sum of subspaces $U_1,\dots,U_m$ of $V$ is
+The sum of subspaces $U_1,\dots,U_m$ of a vector space $V$ is
 $U_1+\dots+U_m=\{u_1+\dots+u_m:u_k\in U_k\}$. It is the smallest subspace of
 $V$ that contains every $U_k$, that is, $\spn(U_1\cup\dots\cup U_m)$
 (\bk{vector-spaces:prop:sum}).
 \end{essdef}
 
 \begin{essdef}[3]{Direct sum}{vector-spaces:def:direct-sum}
-The sum $U_1+\dots+U_m$ of subspaces of $V$ is direct if every vector of it
-is $u_1+\dots+u_m$ with $u_k\in U_k$ in only one way; it is then written
-$U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, then $U$ and $W$ are
+The sum $U_1+\dots+U_m$ of subspaces of a vector space $V$ is direct if every
+vector of it is $u_1+\dots+u_m$ with $u_k\in U_k$ in only one way; it is then
+written $U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, then $U$ and $W$ are
 complements of each other in $V$.
 \end{essdef}
 
 \begin{essthm}[3]{Criterion for a direct sum}{vector-spaces:prop:direct-criterion}
-Let $U_1,\dots,U_m$ be subspaces of $V$. The sum $U_1+\dots+U_m$ is direct
-if and only if $0=u_1+\dots+u_m$ with $u_k\in U_k$ forces $u_1=\dots=u_m=0$.
-For two subspaces, $U+W$ is direct if and only if $U\cap W=\{0\}$.
+Let $U_1,\dots,U_m$ be subspaces of a vector space $V$. The sum
+$U_1+\dots+U_m$ is direct if and only if $0=u_1+\dots+u_m$ with $u_k\in U_k$
+forces $u_1=\dots=u_m=0$. For two subspaces $U$, $W$ of $V$, the sum $U+W$ is
+direct if and only if $U\cap W=\{0\}$.
 \end{essthm}
 
 \begin{essproof}[3]{Subtract two decompositions}{vector-spaces:prop:direct-criterion}
@@ -154,8 +170,9 @@ $\sinh$.
   \item \exr{vector-spaces:exr:sequences}: the convergent, the null, the
         bounded, the finitely supported and the linearly recursive sequences
         form subspaces; those tending to $1$ do not (\stars{2}).
-  \item \exr{vector-spaces:exr:union}: $U_1\cup U_2$ is a subspace if and
-        only if one of them contains the other (\stars{3}).
+  \item \exr{vector-spaces:exr:union}: for subspaces $U_1$, $U_2$ of a vector
+        space, $U_1\cup U_2$ is a subspace if and only if one of them contains
+        the other (\stars{3}).
   \item \exr{vector-spaces:exr:r2}: the subspaces of $\R^2$ are $\{0\}$, the
         lines through $0$ and $\R^2$ (\stars{2}).
   \item \exr{vector-spaces:exr:poly-span}:
@@ -164,8 +181,8 @@ $\sinh$.
   \item \exr{vector-spaces:exr:symmetric}: the square matrices are the
         direct sum of the symmetric and the antisymmetric ones when
         $2\ne0$ in $\F$, but not over $\F_2$ (\stars{2}).
-  \item \exr{vector-spaces:exr:three}: a sum of $m$ subspaces is direct iff
-        $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for every $k$; pairwise trivial
-        intersections are not enough (\stars{2}).
+  \item \exr{vector-spaces:exr:three}: a sum of subspaces $U_1,\dots,U_m$ of a
+        vector space is direct iff $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for
+        every $k$; pairwise trivial intersections are not enough (\stars{2}).
 \end{tight}
 \end{essexercises}

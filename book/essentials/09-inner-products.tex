@@ -14,17 +14,17 @@ of $a$, and, after the first box, $V$ is an inner product space over $\K$.
 \esssection{Inner products and norms}
 
 \begin{essdef}[3]{Inner product, norm}{inner:def:inner}
-An inner product on $V$ is a map $(u,v)\mapsto\inner uv\in\K$ that is linear
-in the first slot, conjugate symmetric, $\inner vu=\conj{\inner uv}$, and
-positive definite, $\inner vv>0$ for $v\ne0$. The norm is
-$\norm v=\sqrt{\inner vv}$; $u\perp v$ if $\inner uv=0$
-(\bk{inner:def:norm}). Examples: $\inner xy=\sum_kx_k\conj{y_k}=y^*x$ on
-$\K^n$, the dot product on $\R^n$; $\inner fg=\int_a^bf\conj g$ on $C[a,b]$
-(\bk{inner:ex:inner}).
+Let $V$ be a vector space over $\K$, where $\K$ is $\R$ or $\C$. An inner
+product on $V$ is a map $(u,v)\mapsto\inner uv\in\K$ that is linear in the
+first slot, conjugate symmetric, $\inner vu=\conj{\inner uv}$, and positive
+definite, $\inner vv>0$ for $v\ne0$. The norm is $\norm v=\sqrt{\inner vv}$;
+$u\perp v$ if $\inner uv=0$ (\bk{inner:def:norm}). Examples: $\inner
+xy=\sum_kx_k\conj{y_k}=y^*x$ on $\K^n$, the dot product on $\R^n$; $\inner
+fg=\int_a^bf\conj g$ on $C[a,b]$ (\bk{inner:ex:inner}).
 \end{essdef}
 
 \begin{essthm}[3]{Pythagoras and orthogonal decomposition}{inner:prop:pythagoras}
-Let $V$ be an inner product space. If $u\perp v$, then
+Let $V$ be an inner product space over $\K$. If $u,v\in V$ and $u\perp v$, then
 $\norm{u+v}^2=\norm u^2+\norm v^2$. If $v\ne0$, every
 $u\in V$ is $u=cv+w$ with $w\perp v$, where $c=\inner uv/\norm v^2$, the only
 scalar with $u-cv\perp v$ (\bk{inner:lem:decomposition}).
@@ -48,9 +48,9 @@ uniqueness and $w=0$.
 \end{essproof}
 
 \begin{essthm}[2]{Polarisation and the parallelogram law}{inner:prop:polarisation}
-In an inner product space, the inner product is determined by the norm:
-$\inner uv=\frac14(\norm{u+v}^2-\norm{u-v}^2)$ if $\K=\R$, and
-$\inner uv=\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2$ if $\K=\C$. Every such norm
+In an inner product space over $\K$, the inner product is determined by the
+norm: $\inner uv=\frac14(\norm{u+v}^2-\norm{u-v}^2)$ if $\K=\R$, and $\inner
+uv=\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2$ if $\K=\C$. Every such norm
 satisfies $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$; the norm
 $\max(\abs{x_1},\abs{x_2})$ on $\R^2$ does not, so it comes from no inner
 product (\exr{inner:exr:parallelogram}).
@@ -62,8 +62,8 @@ product (\exr{inner:exr:parallelogram}).
 A list $e_1,\dots,e_m$ in an inner product space $V$ is orthonormal if
 $\inner{e_j}{e_k}=\delta_{jk}$
 (\bk{inner:def:orthonormal}). Then $\norm{\sum_ka_ke_k}^2=\sum_k\abs{a_k}^2$,
-so the list is independent. If $e_1,\dots,e_n$ is an orthonormal basis, then
-for every $v$,
+so the list is independent. If $e_1,\dots,e_n$ is an orthonormal basis of $V$,
+then for every $v\in V$,
 \[
   v=\sum_{k=1}^n\inner v{e_k}e_k,\qquad\norm v^2=\sum_{k=1}^n
   \abs{\inner v{e_k}}^2\quad\text{(Parseval)}.
@@ -71,8 +71,8 @@ for every $v$,
 \end{essthm}
 
 \begin{essthm}[3]{Gram--Schmidt}{inner:thm:gram-schmidt}
-Let $v_1,\dots,v_m$ be linearly independent in an inner product space, and
-define recursively
+Let $v_1,\dots,v_m$ be linearly independent in an inner product space over
+$\K$, and define recursively
 \[
   f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j,\qquad e_k=\frac{f_k}{\norm{f_k}}.
 \]
@@ -97,23 +97,22 @@ basis keeps the invariant spans $\spn(v_1,\dots,v_k)$.
 \end{essthm}
 
 \begin{essthm}[3]{Riesz representation}{inner:thm:riesz}
-Let $V$ be a finite-dimensional inner product space and $\varphi\in\dual V$.
-There is a unique $u\in V$ with $\varphi(v)=\inner vu$ for all $v$, namely
-$u=\sum_k\conj{\varphi(e_k)}e_k$ for any orthonormal basis $(e_k)$. The map
-$u\mapsto\inner\cdot u$ from $V$ to $\dual V$ is bijective, additive and
-conjugate-linear.
+Let $V$ be a finite-dimensional inner product space over $\K$ and
+$\varphi\in\dual V$. There is a unique $u\in V$ with $\varphi(v)=\inner vu$
+for all $v$, namely $u=\sum_k\conj{\varphi(e_k)}e_k$ for any orthonormal basis
+$(e_k)$. The map $u\mapsto\inner\cdot u$ from $V$ to $\dual V$ is bijective,
+additive and conjugate-linear.
 \end{essthm}
 
 \esssection{Orthogonal projections}
 
 \begin{essthm}[3]{Orthogonal decomposition}{inner:thm:complement}
-Let $V$ be an inner product space and $U$ a finite-dimensional subspace with
-orthonormal basis $e_1,\dots,e_m$, and let $U^\perp=\{v:\inner uv=0\text{
-for all }u\in U\}$ (\bk{inner:def:complement}). Then $V=U\oplus
-U^\perp$: each $v$
-is uniquely $u+w$ with $u\in U$, $w\in U^\perp$, and
-$u=\sum_k\inner v{e_k}e_k$. If $V$ is finite-dimensional,
-$\dim U^\perp=\dim V-\dim U$ and $(U^\perp)^\perp=U$.
+Let $V$ be an inner product space over $\K$ and $U$ a finite-dimensional
+subspace with orthonormal basis $e_1,\dots,e_m$, and let $U^\perp=\{v:\inner
+uv=0\text{ for all }u\in U\}$ (\bk{inner:def:complement}). Then $V=U\oplus
+U^\perp$: each $v$ is uniquely $u+w$ with $u\in U$, $w\in U^\perp$, and
+$u=\sum_k\inner v{e_k}e_k$. If $V$ is finite-dimensional, $\dim U^\perp=\dim
+V-\dim U$ and $(U^\perp)^\perp=U$.
 \end{essthm}
 
 \begin{essthm}[3]{Orthogonal projection}{inner:prop:projection}
@@ -170,7 +169,9 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
 
 \begin{essmethod}[2]{solve least squares numerically}
 \begin{steps}
-  \item Do not form $A\tp A$, which squares the condition number.
+  \item To minimise $\norm{Ax-b}$ for $A\in\K^{m\times n}$ and $b\in\K^m$, do
+        not form $A^*A$ ($A\tp A$ over $\R$), which squares the condition
+        number.
   \item With independent columns, factor $A=QR$; the normal equations
         become the triangular system $Rx=Q^*b$, solved from the bottom up.
 \end{steps}
@@ -181,8 +182,8 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
   \item Not every norm comes from an inner product: the norm
         $\max(\abs{x_1},\abs{x_2})$ on $\R^2$ fails the parallelogram law
         (\exr{inner:exr:parallelogram}).
-  \item The inner product is conjugate-linear in the second slot:
-        $\inner u{av}=\conj a\inner uv$, not $a\inner uv$.
+  \item An inner product on a complex vector space is conjugate-linear in the
+        second slot: $\inner u{av}=\conj a\inner uv$, not $a\inner uv$.
 \end{tight}
 \end{esspitfall}
 
@@ -207,11 +208,11 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
         parallelogram law (\stars{2}).
   \item \exr{inner:exr:qr}: a QR decomposition of a $3\times2$ matrix
         (\stars{3}).
-  \item \exr{inner:exr:sum}: in a finite-dimensional inner product space,
-        $(U+W)^\perp=U^\perp\cap W^\perp$ and
-        $(U\cap W)^\perp=U^\perp+W^\perp$ (\stars{2}).
-  \item \exr{inner:exr:ridge}: $A\tp A+\lambda I$ is invertible for
-        $\lambda>0$, and gives the minimiser of $\norm{Ax-b}^2+\lambda\norm
-        x^2$ (ridge regression) (\stars{2}).
+  \item \exr{inner:exr:sum}: for subspaces $U$, $W$ of a finite-dimensional
+        inner product space, $(U+W)^\perp=U^\perp\cap W^\perp$ and $(U\cap
+        W)^\perp=U^\perp+W^\perp$ (\stars{2}).
+  \item \exr{inner:exr:ridge}: for $A\in\R^{m\times n}$, $A\tp A+\lambda I$ is
+        invertible for $\lambda>0$, and gives the minimiser of
+        $\norm{Ax-b}^2+\lambda\norm x^2$ (ridge regression) (\stars{2}).
 \end{tight}
 \end{essexercises}

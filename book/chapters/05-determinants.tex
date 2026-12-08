@@ -23,7 +23,8 @@ You will learn:
   \item the determinant of an operator and of a matrix, and its main
         properties;
   \item how to compute determinants: Leibniz's formula, row reduction,
-        cofactor expansion; the adjugate and Cramer's rule;
+        cofactor expansion; the adjugate, Cramer's rule and the
+        Vandermonde determinant;
   \item the determinant as a signed volume, and orientation.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps}.}
@@ -608,6 +609,59 @@ $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}^{-1}=\frac1{ad-bc}
 \begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$. Cramer's rule is a
 formula, not an algorithm: for large $n$, elimination is far cheaper.
 
+\begin{theorem}[Vandermonde determinant]
+\label{determinants:thm:vandermonde}
+For $x_1,\dots,x_n\in\F$, let $V(x_1,\dots,x_n)\in\Fmn nn$ be the matrix
+with entries $V_{ij}=x_i^{j-1}$ (row $i$ is $(1,x_i,\dots,x_i^{n-1})$).
+Then
+\[
+  \det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i).
+\]
+In particular $V(x_1,\dots,x_n)$ is invertible if and only if the $x_i$
+are distinct.
+\end{theorem}
+
+\begin{proof}
+By induction on $n$. For $n=1$ the matrix is $(1)$ and the product is
+empty, equal to $1$. Let $n\ge2$.
+
+\emph{Step 1: column operations.} For $k=n-1,n-2,\dots,1$ in this order,
+subtract $x_1$ times column $k$ from column $k+1$. When column $k+1$ is
+changed, column $k$ has not been changed yet, so the new entry $(i,k+1)$
+is $x_i^k-x_1x_i^{k-1}=x_i^{k-1}(x_i-x_1)$. These operations do not change
+the determinant (\cref{determinants:cor:consequences}(iv)).
+
+\emph{Step 2: expansion.} The first row becomes $(1,0,\dots,0)$.
+Expanding along it (\cref{determinants:thm:cofactor}) leaves the
+$(n-1)\times(n-1)$ matrix with entries $x_i^{k-1}(x_i-x_1)$, for
+$i=2,\dots,n$ and $k=1,\dots,n-1$.
+
+\emph{Step 3: factoring the rows.} Row $i$ of this matrix is $(x_i-x_1)$
+times the row $(1,x_i,\dots,x_i^{n-2})$. By linearity in each row
+(\cref{determinants:cor:consequences}(ii)) and the induction hypothesis,
+\[
+  \det V(x_1,\dots,x_n)=\prod_{i=2}^n(x_i-x_1)\cdot\det V(x_2,\dots,x_n)
+  =\prod_{1\le i<j\le n}(x_j-x_i).
+\]
+\emph{Step 4: invertibility.} The product is non-zero iff no factor
+$x_j-x_i$ is, that is, iff the $x_i$ are distinct; and a square matrix is
+invertible iff its determinant is non-zero
+(\cref{determinants:cor:consequences}(i)).
+\end{proof}
+
+\begin{example}[Interpolation again]
+\label{determinants:ex:interpolation}
+Let $r_0,\dots,r_m\in\R$ be distinct. The map
+$E\colon\Poly_m(\R)\to\R^{m+1}$, $p\mapsto(p(r_0),\dots,p(r_m))$, has, in
+the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$, the matrix with entry
+$r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
+$V(r_0,\dots,r_m)$. By \cref{determinants:thm:vandermonde} it is
+invertible, so $E$ is an isomorphism
+(\cref{linear-maps:thm:L-matrices}): for any values $y_0,\dots,y_m$ there is
+exactly one polynomial of degree at most $m$ with $p(r_k)=y_k$, as in
+\cref{linear-maps:exr:interpolation}.
+\end{example}
+
 % =====================================================================
 \section{Volume and orientation}
 \label{determinants:sec:volume}
@@ -677,6 +731,7 @@ earlier, for the characteristic polynomial. \textbf{Johnston.} Assumes
 determinants from a first course. \textbf{Greub.} Chapter~5 (determinants
 through the exterior algebra, revisited in \cref{ch:exterior}).
 \textbf{Loehr.} Chapter~5 (permutations, sign, Leibniz formula, cofactors).
+Axler proves the Vandermonde determinant in 9C (9.67), as here.
 \end{sources}
 
 \begin{chaptersummary}
@@ -694,7 +749,8 @@ through the exterior algebra, revisited in \cref{ch:exterior}).
         \det A$; triangular matrices have the product of the diagonal as
         determinant; row operations change it predictably.
   \item Cofactor expansion along any row or column;
-        $A\operatorname{adj}A=\det A\cdot I$; Cramer's rule.
+        $A\operatorname{adj}A=\det A\cdot I$; Cramer's rule;
+        $\det(x_i^{j-1})=\prod_{i<j}(x_j-x_i)$ (Vandermonde).
   \item $\abs{\det T}$ is the factor by which $T$ multiplies volumes; its
         sign is the orientation.
 \end{itemize}
@@ -739,14 +795,12 @@ On $\F_2^2$ let $\alpha(x,y)=x_1y_1$. Show that $\alpha$ is bilinear and
 antisymmetric but not alternating.
 \end{exercise}
 
-\begin{exercise}[Vandermonde determinant]
-\label{determinants:exr:vandermonde}
-For $x_1,\dots,x_n\in\F$ let $V(x_1,\dots,x_n)$ be the $n\times n$ matrix
-with entries $V_{ij}=x_i^{j-1}$. Show that
-$\det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i)$. Deduce again the
-result of \cref{linear-maps:exr:interpolation}.
-\hint{subtract $x_1$ times column $k$ from column $k+1$, for
-$k=n-1,\dots,1$, then expand along the first row.}
+\begin{exercise}[Independent exponentials]
+\label{determinants:exr:exponentials}
+Let $x_1,\dots,x_n\in\R$ be distinct, and $f_k(t)=e^{x_kt}$. Show that
+$f_1,\dots,f_n$ is linearly independent in $\R^\R$.
+\hint{differentiate a relation $\sum_kc_kf_k=0$ $j$ times at $t=0$, for
+$j=0,\dots,n-1$, and use \cref{determinants:thm:vandermonde}.}
 \end{exercise}
 
 \begin{exercise}[Area of a triangle]

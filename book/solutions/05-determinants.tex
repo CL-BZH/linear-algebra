@@ -60,34 +60,16 @@ we have $-a=a$, so $\alpha(y,x)=-\alpha(x,y)$: it is antisymmetric. But
 $\alpha(e_1,e_1)=1\ne0$, so it is not alternating.
 
 % ---------------------------------------------------------------------
-\solution{determinants:exr:vandermonde}
-By induction on $n$; for $n=1$ the matrix is $(1)$ and the product is
-empty, equal to $1$.
-
-Let $n\ge2$. For $k=n-1,n-2,\dots,1$ in this order, subtract $x_1$ times
-column $k$ from column $k+1$. When column $k+1$ is changed, column $k$ has
-not been changed yet, so the new entry $(i,k+1)$ is
-$x_i^k-x_1x_i^{k-1}=x_i^{k-1}(x_i-x_1)$. These operations do not change
-the determinant (Corollary~\ref*{book-determinants:cor:consequences}(iv)).
-The first row becomes $(1,0,\dots,0)$, and expanding along it leaves the
-$(n-1)\times(n-1)$ matrix with entries $x_i^{k-1}(x_i-x_1)$, for
-$i=2,\dots,n$ and $k=1,\dots,n-1$. Row $i$ of it is $(x_i-x_1)$ times the
-row $(1,x_i,\dots,x_i^{n-2})$; by linearity in each row,
-\[
-  \det V(x_1,\dots,x_n)=\prod_{i=2}^n(x_i-x_1)\cdot
-  \det V(x_2,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i),
-\]
-by the induction hypothesis.
-
-\emph{Interpolation.} The matrix of $E\colon p\mapsto(p(r_0),\dots,
-p(r_m))$ in the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$ has entry
-$r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
-$V(r_0,\dots,r_m)$. Its determinant is a product of factors $r_j-r_i$,
-$i<j$, which are non-zero because the $r_k$ are distinct. So the matrix
-is invertible (Corollary~\ref*{book-determinants:cor:consequences}(i)),
-and so is $E$, since a map between spaces of the same finite dimension is
-invertible iff its matrix is
-(Theorem~\ref*{book-linear-maps:thm:L-matrices}).
+\solution{determinants:exr:exponentials}
+Suppose $\sum_kc_kf_k=0$ as a function. Each $f_k$ is differentiable, with
+$f_k^{(j)}(t)=x_k^je^{x_kt}$, so differentiating the relation $j$ times and
+evaluating at $t=0$ gives $\sum_kc_kx_k^j=0$, for $j=0,\dots,n-1$. In
+matrix form this is $V\tp c=0$, with $c=(c_1,\dots,c_n)$ and
+$V=V(x_1,\dots,x_n)$, since $(V\tp)_{jk}=x_k^{j-1}$. The $x_k$ are distinct,
+so $\det V\tp=\det V\ne0$
+(Theorem~\ref*{book-determinants:thm:vandermonde},
+Corollary~\ref*{book-determinants:cor:consequences}(ii)), $V\tp$ is
+invertible, and $c=0$.
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:triangle}

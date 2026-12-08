@@ -1,11 +1,11 @@
 % Essentials of Chapter 5: Determinants
-\esschapter{ch:determinants}{Determinants}{On a space of dimension $n$
-the alternating $n$-linear forms make up a line; an operator $T$ multiplies
-each of them by one scalar, its determinant. Hence $\det(ST)=\det S\det T$,
-and $T$ is invertible iff $\det T\ne0$. For matrices this gives the Leibniz
-formula, the computation by row reduction, the cofactor expansion, the
-adjugate and Cramer's rule. Over $\R$, $\abs{\det T}$ is the factor by which
-$T$ multiplies volumes, and its sign tells whether $T$ preserves
+\esschapter{ch:determinants}{Determinants}{On a space of dimension $n$ the
+alternating $n$-linear forms make up a line; an operator $T$ multiplies each of
+them by one scalar, its determinant. Hence $\det(ST)=\det S\det T$, and $T$ is
+invertible iff $\det T\ne0$. For matrices this gives the Leibniz formula, the
+computation by row reduction, the cofactor expansion, the adjugate, Cramer's
+rule and the Vandermonde determinant. Over $\R$, $\abs{\det T}$ is the factor by
+which $T$ multiplies volumes, and its sign tells whether $T$ preserves
 orientation.}
 
 \esssection{Permutations and alternating forms}
@@ -135,6 +135,25 @@ solution of $Ax=b$ is $x_j=\det A_j/\det A$, with $A_j$ the matrix $A$ with
 column $j$ replaced by $b$ (Cramer, \bk{determinants:cor:cramer}).
 \end{essthm}
 
+\begin{essthm}[3]{Vandermonde determinant}{determinants:thm:vandermonde}
+For $x_1,\dots,x_n\in\F$, the matrix $V(x_1,\dots,x_n)$ with entries
+$V_{ij}=x_i^{j-1}$ (row $i$ is $(1,x_i,\dots,x_i^{n-1})$) has
+\[
+  \det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i),
+\]
+so it is invertible iff the $x_i$ are distinct. Hence, for distinct real
+$r_0,\dots,r_m$ and any values $y_k$, exactly one polynomial of degree at most
+$m$ has $p(r_k)=y_k$ (\bk{determinants:ex:interpolation}).
+\end{essthm}
+
+\begin{essproof}[2]{Clear the first row, then induct}{determinants:thm:vandermonde}
+Induction on $n$. \emph{Step 1.} For $k=n-1,\dots,1$, subtract $x_1$ times
+column $k$ from column $k+1$; entry $(i,k+1)$ becomes $x_i^{k-1}(x_i-x_1)$,
+and the determinant does not change. \emph{Step 2.} Expand along the first
+row, now $(1,0,\dots,0)$. \emph{Step 3.} Take the factor $x_i-x_1$ out of
+each row $i\ge2$: what remains is $V(x_2,\dots,x_n)$.
+\end{essproof}
+
 \begin{esspitfall}
 \begin{tight}
   \item $\det(cA)=c^n\det A$ for $A\in\Fmn nn$, not $c\det A$: the
@@ -178,9 +197,9 @@ $T$ preserves orientation if $\det T>0$.
         has determinant $0$ when $2\ne0$ (\stars{3}).
   \item \exr{determinants:exr:char2}: a bilinear form over $\F_2$ that is
         antisymmetric but not alternating (\stars{1}).
-  \item \exr{determinants:exr:vandermonde}: the Vandermonde determinant
-        $\det(x_i^{j-1})=\prod_{i<j}(x_j-x_i)$, and interpolation again
-        (\stars{3}).
+  \item \exr{determinants:exr:exponentials}: for distinct real $x_k$, the
+        functions $e^{x_kt}$ are linearly independent: derivatives at $0$
+        give a Vandermonde system (\stars{2}).
   \item \exr{determinants:exr:triangle}: the triangle $(0,0),(4,1),(1,3)$ and
         its translate by $(1,1)$ both have area $\frac{11}2$ (\stars{2}).
   \item \exr{determinants:exr:cramer}: Cramer's rule gives $x=(1,3)$ for

@@ -19,7 +19,8 @@ You will learn:
   \item orthonormal bases, the Gram--Schmidt procedure, the QR
         decomposition and Schur's theorem;
   \item the Riesz representation of linear forms;
-  \item orthogonal complements and orthogonal projections;
+  \item orthogonal complements, orthogonal projections and Bessel's
+        inequality;
   \item minimisation and least squares.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; for
@@ -438,6 +439,31 @@ For the matrix: $\inner v{q_k}q_k=q_k(q_k^*v)$, so
 $P_Uv=\sum_kq_kq_k^*v=QQ^*v$.
 \end{proof}
 
+\begin{corollary}[Bessel's inequality]
+\label{inner:cor:bessel}
+Let $e_1,\dots,e_m$ be an orthonormal list in $V$. For every $v\in V$,
+\[
+  \sum_{k=1}^m\abs{\inner v{e_k}}^2\le\norm v^2,
+\]
+with equality if and only if $v\in\spn(e_1,\dots,e_m)$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: the projection.} Let $U=\spn(e_1,\dots,e_m)$, a
+finite-dimensional subspace with orthonormal basis $e_1,\dots,e_m$. By
+\cref{inner:prop:projection}, $P_Uv=\sum_k\inner v{e_k}e_k$, so
+$\norm{P_Uv}^2=\sum_k\abs{\inner v{e_k}}^2$ by
+\cref{inner:prop:orthonormal}(i).
+
+\emph{Step 2: Pythagoras.} As $v-P_Uv\in U^\perp$ is orthogonal to $P_Uv$,
+$\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$ (\cref{inner:prop:pythagoras}).
+This gives the inequality, with equality iff $v=P_Uv$, that is, iff $v\in U$
+(since $\Img P_U=U$ and $P_Uu=u$ for $u\in U$).
+\end{proof}
+
+When $e_1,\dots,e_m$ is a basis, equality holds for every $v$: this is
+Parseval's identity of \cref{inner:prop:orthonormal}(ii).
+
 \begin{remark}[Complements and annihilators]
 \label{inner:rem:annihilator}
 The Riesz map $u\mapsto\inner\cdot u$ sends $U^\perp$ onto the annihilator
@@ -566,15 +592,14 @@ $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
 \end{mlthread}
 
 \begin{sources}
-\textbf{Axler.} 6A (inner products, norms, Cauchy--Schwarz, triangle
-inequality, parallelogram law), 6B (orthonormal bases, Gram--Schmidt,
-Schur's theorem, Riesz representation), 6C (orthogonal complements,
-projections, minimisation, pseudo-inverse). \textbf{Johnston.} 1.4
-(orthogonality and adjoints, projections), 1.C (QR decomposition), 1.D
-(norms and isometries). \textbf{Roman.} Chapter~9 (real and complex inner
-product spaces, also in infinite dimension). \textbf{Advanced Calculus for
-Machine Learning}, chapter on inner products, for Hilbert spaces and the
-link with gradients.
+\textbf{Axler.} 6A (inner products, norms, Cauchy--Schwarz, triangle inequality,
+parallelogram law), 6B (orthonormal bases, Bessel's inequality, Gram--Schmidt,
+Schur's theorem, Riesz representation), 6C (orthogonal complements, projections,
+minimisation, pseudo-inverse). \textbf{Johnston.} 1.4 (orthogonality and
+adjoints, projections), 1.C (QR decomposition), 1.D (norms and isometries).
+\textbf{Roman.} Chapter~9 (real and complex inner product spaces, also in
+infinite dimension). \textbf{Advanced Calculus for Machine Learning}, chapter on
+inner products, for Hilbert spaces and the link with gradients.
 \end{sources}
 
 \begin{chaptersummary}
@@ -589,6 +614,8 @@ link with gradients.
         Schur's unitary triangularisation.
   \item Every linear form is $\inner\cdot u$ for a unique $u$ (Riesz).
   \item $V=U\oplus U^\perp$; $P_U$ is the closest-point map onto $U$.
+        Bessel: $\sum_k\abs{\inner v{e_k}}^2\le\norm v^2$ for an orthonormal
+        list.
   \item Least squares: $\min\norm{Ax-b}$ is attained exactly at the
         solutions of $A^*Ax=A^*b$.
 \end{itemize}

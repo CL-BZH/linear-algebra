@@ -16,8 +16,8 @@ operators up to similarity.
 
 You will learn:
 \begin{itemize}
-  \item generalised eigenvectors, and the decomposition of $V$ into
-        generalised eigenspaces;
+  \item generalised eigenvectors, the decomposition of $V$ into
+        generalised eigenspaces, and the Dunford decomposition $T=D+N$;
   \item the structure of nilpotent operators (Jordan chains), and how to
         read the block sizes from dimensions of kernels;
   \item the Jordan form and its uniqueness;
@@ -152,6 +152,44 @@ and $d_i$ is the algebraic multiplicity of $\lambda_i$
 The operators $P_i$ of the proof are the projections onto
 $\GEig(\lambda_i,T)$ along the other summands (by Step~2, $P_iu_j=
 \delta_{ij}u_j$ for $u_j\in K_j$), and they are polynomials in $T$.
+
+\begin{corollary}[Dunford decomposition]
+\label{jordan:cor:dunford}
+Suppose $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+$\lambda_i$ (always the case over $\C$). Then $T=D+N$ with $D$
+diagonalisable, $N$ nilpotent and $DN=ND$, and $D$ and $N$ are polynomials
+in $T$. The pair is unique: if $T=D'+N'$ with $D'$ diagonalisable, $N'$
+nilpotent and $D'N'=N'D'$, then $D'=D$ and $N'=N$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: existence.} With the projections $P_i$ above, let
+$D=\sum_i\lambda_iP_i$ and $N=T-D$. Both are polynomials in $T$, so they
+commute. On $\GEig(\lambda_i,T)$, $D$ acts as $\lambda_i\id$, since
+$P_ju=\delta_{ij}u$ there; so in a basis of $V$ made of bases of the
+generalised eigenspaces, the matrix of $D$ is diagonal. On
+$\GEig(\lambda_i,T)$, $N$ acts as $T-\lambda_i\id$, which is nilpotent
+there (\cref{jordan:thm:decomposition}). As $N$ maps each generalised
+eigenspace into itself and $V$ is their sum, $N^k=0$ for $k=\max_ik_i$.
+
+\emph{Step 2: $D'$ and $N'$ commute with $D$ and $N$.} $D'$ commutes with
+$T=D'+N'$, since $D'N'=N'D'$; so it commutes with every polynomial in $T$,
+in particular with $D$ and $N$. The same holds for $N'$.
+
+\emph{Step 3: uniqueness.} $D-D'=N'-N$. The left side is diagonalisable:
+$D$ and $D'$ commute, so they have a common basis of eigenvectors
+(\cref{triangular:thm:simultaneous}), in which $D-D'$ is diagonal. The
+right side is nilpotent. Let $N^k=0$ and $N'^{k'}=0$. As $N$ and $N'$
+commute, the binomial formula holds for them (by induction, as for
+numbers), so $(N'-N)^{k+k'}$ is a sum of multiples of $N'^aN^b$ with
+$a+b=k+k'$. In each term $a\ge k'$ or $b\ge k$, so every term
+vanishes. Finally, a diagonalisable nilpotent operator $M$ is $0$: if
+$M^j=0$, then in a basis of eigenvectors its diagonal entries $\mu$ satisfy
+$\mu^j=0$, so the diagonal matrix of $M$ is $0$. So $D=D'$ and $N=N'$.
+\end{proof}
+
+On a Jordan matrix (\cref{jordan:thm:jordan} below), $D$ is the diagonal
+part and $N$ the part above the diagonal.
 
 % =====================================================================
 \section{Nilpotent operators}
@@ -529,15 +567,16 @@ block would instead produce the polynomial factors $s^j$ of
 
 \begin{sources}
 \textbf{Axler.} 8A (generalised eigenvectors, nilpotent operators), 8B
-(generalised eigenspace decomposition, multiplicity, characteristic
-polynomial without determinants), 8C (Jordan form; Axler proves the
-nilpotent case by a different induction), 8D (trace).
-\textbf{Johnston.} 2.4 (the Jordan decomposition, with its computation
-through ranks of powers and the matrix exponential), 1.A (trace), 2.D
-(continuity and matrix functions). \textbf{Roman.} Chapter~7 (the
-structure of a linear operator: primary and cyclic decompositions,
-rational and Jordan canonical forms). \textbf{Weintraub.} Chapter~5
-(canonical forms, with an algorithm for Jordan bases).
+(generalised eigenspace decomposition, multiplicity, characteristic polynomial
+without determinants; the Dunford decomposition is Exercise~9), 8C (Jordan form;
+Axler proves the nilpotent case by a different induction), 8D (trace).
+\textbf{Johnston.} 2.4 (the Jordan decomposition, with its computation through
+ranks of powers and the matrix exponential; the Dunford, or Jordan--Chevalley,
+decomposition is Exercise~2.4.15), 1.A (trace), 2.D (continuity and matrix
+functions). \textbf{Roman.} Chapter~7 (the structure of a linear operator:
+primary and cyclic decompositions, rational and Jordan canonical forms).
+\textbf{Weintraub.} Chapter~5 (canonical forms, with an algorithm for Jordan
+bases).
 \end{sources}
 
 \begin{chaptersummary}
@@ -546,7 +585,8 @@ rational and Jordan canonical forms). \textbf{Weintraub.} Chapter~5
         eigenspace $\GEig(\lambda,T)=\Ker(T-\lambda\id)^n$.
   \item If $m_T$ splits, $V=\bigoplus_\lambda\GEig(\lambda,T)$, each of
         dimension the algebraic multiplicity, with $T-\lambda\id$
-        nilpotent on it.
+        nilpotent on it. Dunford: $T=D+N$ with $D$ diagonalisable, $N$
+        nilpotent, $DN=ND$, both polynomials in $T$; the pair is unique.
   \item A nilpotent operator has a basis of Jordan chains; the number of
         chains of length $\ge k$ is $\dim\Ker N^k-\dim\Ker N^{k-1}$.
   \item Jordan form: a block diagonal matrix of Jordan blocks

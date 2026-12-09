@@ -22,7 +22,7 @@ Let $V$ be a vector space over $\F$ of finite dimension $n$, $T\in\Lin(V)$ and
 $\lambda\in\F$. A generalised eigenvector of $T$ for $\lambda$ is a $v\ne0$
 with $(T-\lambda\id)^kv=0$ for some $k\ge1$. The generalised eigenspace is
 $\GEig(\lambda,T)=\Ker(T-\lambda\id)^n$, the set of all such $v$ together with
-$0$.
+$0$ (\bk{jordan:lem:powers}).
 \end{essdef}
 
 \begin{essthm}[3]{Generalised eigenspace decomposition}{jordan:thm:decomposition}
@@ -54,8 +54,10 @@ $\lambda_i$, which gives the dimension.
 
 \begin{essthm}[3]{Dunford decomposition}{jordan:cor:dunford}
 Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
-suppose that the minimal polynomial $m_T$ splits into linear factors over $\F$
-(always the case over $\C$). Then $T=D+N$ with $D$ diagonalisable, $N$
+suppose that the minimal polynomial splits into linear factors over $\F$,
+$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+$\lambda_i$ (always the case over $\C$). Then $T=D+N$ with $D$ diagonalisable,
+$N$
 nilpotent and $DN=ND$, and $D$ and $N$ are polynomials in $T$. The pair is
 unique: if $T=D'+N'$ with $D'$ diagonalisable, $N'$ nilpotent and $D'N'=
 N'D'$, then $D'=D$ and $N'=N$.
@@ -88,7 +90,8 @@ I_m+J_m(0)$.
 \begin{essthm}[3]{Structure of nilpotent operators}{jordan:thm:nilpotent}
 Let $V$ be a finite-dimensional vector space and $N\in\Lin(V)$ nilpotent.
 There are vectors $v_1,\dots,v_r$ whose Jordan chains together form a basis of
-$V$; in such a basis the matrix of $N$ is block diagonal with Jordan blocks
+$V$; in such a basis, each chain listed from its last vector to its first,
+the matrix of $N$ is block diagonal with Jordan blocks
 $J_{m_1}(0),\dots,J_{m_r}(0)$, $m_j$ the length of the $j$-th chain. The
 number of chains of length at least $k$ is $\dim\Ker N^k-\dim\Ker N^{k-1}$, so
 the lengths depend only on $N$ (\bk{jordan:prop:block-count}).
@@ -112,8 +115,10 @@ suppose that the minimal polynomial $m_T$ splits into linear factors over $\F$
 (always the case if $\F=\C$). There is a basis of $V$ in which the matrix of
 $T$ is block diagonal with Jordan blocks $J_{m_1}(\mu_1),\dots,
 J_{m_r}(\mu_r)$, the $\mu_j$ eigenvalues of $T$, not necessarily distinct. The
-blocks are unique up to order: the number of blocks $J_m(\lambda)$ with $m\ge
-k$ is $\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$. Two complex
+blocks are unique up to order: for every basis in which the matrix of $T$
+has this form, each eigenvalue $\lambda$ and each $k\ge1$, the number of
+blocks $J_m(\lambda)$ with $m\ge k$ is
+$\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$. Two complex
 $n\times n$ matrices are similar iff they have the same Jordan form, up to the
 order of the blocks (\bk{jordan:cor:similar}).
 \end{essthm}

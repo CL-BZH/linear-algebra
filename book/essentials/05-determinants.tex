@@ -121,7 +121,7 @@ diagonal blocks, $\det\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}=
 \end{essmethod}
 
 \begin{essthm}[3]{Cofactor expansion}{determinants:thm:cofactor}
-For $A\in\Fmn nn$, let the cofactor $C_{ij}$ be $(-1)^{i+j}$ times the
+For $A\in\Fmn nn$, $n\ge2$, let the cofactor $C_{ij}$ be $(-1)^{i+j}$ times the
 determinant of $A$ with row $i$ and column $j$ deleted. Then, for every column
 $j$ and every row $i$, $\det A=\sum_iA_{ij}C_{ij}=\sum_jA_{ij}C_{ij}$.
 \end{essthm}
@@ -181,10 +181,15 @@ area $\abs{u_1w_2-u_2w_1}$.
 
 \begin{essdef}[2]{Orientation}{determinants:def:orientation}
 On a real vector space of dimension $n$, two bases have the same orientation
-if the change-of-basis matrix between them has positive determinant; there
-are exactly two classes (\exr{determinants:exr:orientation}). An operator $T$
-on this space preserves orientation if $\det T>0$.
+if the change-of-basis matrix between them has positive determinant. An
+operator $T$ on this space preserves orientation if $\det T>0$.
 \end{essdef}
+
+\begin{essthm}[2]{Two orientations}{determinants:lem:orientation}
+On a real vector space of dimension $n\ge1$, having the same orientation is
+an equivalence relation on bases with exactly two classes; $(v_1,\dots,v_n)$
+and $(-v_1,v_2,\dots,v_n)$ are in different classes.
+\end{essthm}
 
 \esssection{Exercises}
 
@@ -210,7 +215,8 @@ on this space preserves orientation if $\det T>0$.
         $2x_1+x_2=5$, $x_1+3x_2=10$, and the adjugate gives
         $\begin{psmallmatrix}2&1\\1&3\end{psmallmatrix}^{-1}=\frac15
         \begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}$ (\stars{2}).
-  \item \exr{determinants:exr:orientation}: having the same orientation is
-        an equivalence relation with two classes (\stars{1}).
+  \item \exr{determinants:exr:orientation}: permuting a basis by $\sigma$
+        keeps the orientation iff $\sgn\sigma=1$; reversing a basis changes
+        it in $\R^3$, not in $\R^4$ (\stars{1}).
 \end{tight}
 \end{essexercises}

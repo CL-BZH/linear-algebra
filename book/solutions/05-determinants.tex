@@ -76,9 +76,13 @@ invertible, and $c=0$.
 The triangle with vertices $0$, $u$, $w$ is half the parallelogram built
 on $u$ and $w$: the diagonal from $u$ to $w$ cuts the parallelogram into
 this triangle and its image under the point reflection
-$x\mapsto u+w-x$, which preserves areas (point reflections and translations
-preserve areas, and $\abs{D(u,w)}$ is the area of the parallelogram:
-Theorem~\ref*{book-determinants:thm:volume}). For $u=(4,1)$, $w=(1,3)$ the
+$x\mapsto u+w-x$; the two triangles meet only along the diagonal, a
+segment, of area $0$. The point reflection is $-\id$, which preserves areas
+($\abs{\det(-\id)}=1$, Theorem~\ref*{book-determinants:thm:volume}),
+followed by a translation, which preserves areas too (\emph{Measure
+Theory}, Lemma~3.15, quoted after Theorem~\ref*{book-determinants:thm:volume});
+and $\abs{D(u,w)}$ is the area of the parallelogram. For $u=(4,1)$, $w=(1,3)$
+the
 area is $\frac12\abs{4\cdot3-1\cdot1}=\frac{11}2$.
 
 The second triangle is the first one translated by $(1,1)$ (subtract
@@ -101,23 +105,18 @@ $A\cdot\frac15\begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}=\frac15
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:orientation}
-Write $P(\mathcal B',\mathcal B)$ for the change-of-basis matrix from
-$\mathcal B'$ to $\mathcal B$. By Theorem~\ref*{book-linear-maps:thm:composite}
-applied to $\id=\id\circ\id$,
-$P(\mathcal B'',\mathcal B)=P(\mathcal B',\mathcal B)\,
-P(\mathcal B'',\mathcal B')$, and $P(\mathcal B,\mathcal B)=I$.
-
-\emph{Equivalence relation.} Reflexive: $\det I=1>0$. Symmetric:
-$P(\mathcal B,\mathcal B')=P(\mathcal B',\mathcal B)^{-1}$ has determinant
-$1/\det P(\mathcal B',\mathcal B)$, of the same sign. Transitive: the
-determinant of a product is the product of the determinants.
-
-\emph{Two classes.} Fix $\mathcal B=(v_1,\dots,v_n)$. Every basis
-$\mathcal B'$ has $\det P(\mathcal B',\mathcal B)\ne0$, so either positive
-(same class as $\mathcal B$) or negative. If $\mathcal B'$ and
-$\mathcal B''$ are both negative, then
-$\det P(\mathcal B'',\mathcal B')=\det P(\mathcal B',\mathcal B)^{-1}
-\det P(\mathcal B'',\mathcal B)>0$: they are in the same class. So there
-are at most two classes, and exactly two, because
-$(-v_1,v_2,\dots,v_n)$ has change-of-basis matrix
-$\diag(-1,1,\dots,1)$, of determinant $-1$.
+Let $\mathcal B=(v_1,\dots,v_n)$ and $\mathcal B'=(v_{\sigma(1)},\dots,
+v_{\sigma(n)})$. The $k$-th column of the change-of-basis matrix $P$ from
+$\mathcal B'$ to $\mathcal B$ is the coordinate vector of $v_{\sigma(k)}$,
+that is $e_{\sigma(k)}$. Let $\alpha$ be a non-zero alternating $n$-form on
+$\R^n$. Then $\det P=\det T_P$ and
+\[
+  \alpha(Pe_1,\dots,Pe_n)=\alpha(e_{\sigma(1)},\dots,e_{\sigma(n)})=
+  \sgn\sigma\,\alpha(e_1,\dots,e_n)
+\]
+(Lemma~\ref*{book-determinants:lem:alternating}(ii)), so $\det P=
+\sgn\sigma$ (Definition~\ref*{book-determinants:def:det}), positive iff
+$\sgn\sigma=1$. Reversing the order is $\sigma(k)=n+1-k$; every pair
+$i<j$ is an inversion, so $N(\sigma)=\frac{n(n-1)}2$, which is $3$ for
+$n=3$ (sign $-1$, the orientation changes) and $6$ for $n=4$ (sign $1$,
+it does not).

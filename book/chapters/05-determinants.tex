@@ -319,7 +319,9 @@ form $\alpha_T$ defined by
 \[
   \alpha_T(w_1,\dots,w_n)=\alpha(Tw_1,\dots,Tw_n)
 \]
-is again $n$-linear and alternating (if $w_k=w_l$ then $Tw_k=Tw_l$).
+is again $n$-linear (in each slot it is the linear map $T$ followed by the
+linear map $\alpha$ in that slot) and alternating (if $w_k=w_l$ then
+$Tw_k=Tw_l$).
 
 \begin{lemma}[The scalar of an operator]
 \label{determinants:lem:det-scalar}
@@ -328,7 +330,9 @@ for every $\alpha\in\Lin^n_{\mathrm{alt}}(V)$.
 \end{lemma}
 
 \begin{proof}
-The map $\alpha\mapsto\alpha_T$ is linear, from the one-dimensional space
+The map $\alpha\mapsto\alpha_T$ is linear, since
+$(a\alpha+b\beta)_T(w_1,\dots,w_n)=a\alpha(Tw_1,\dots)+b\beta(Tw_1,\dots)$;
+it goes from the one-dimensional space
 $\Lin^n_{\mathrm{alt}}(V)$ (\cref{determinants:thm:line}) to itself. Let
 $\alpha_0\ne0$ span it. Then $\alpha_{0,T}=c\,\alpha_0$ for some $c$, and
 for every $\alpha=a\alpha_0$, $\alpha_T=a\,\alpha_{0,T}=c\,\alpha$. The
@@ -368,8 +372,9 @@ Fix a non-zero alternating $n$-form $\alpha$ and a basis
 $v_1,\dots,v_n$; then $\alpha(v_1,\dots,v_n)\ne0$
 (\cref{determinants:thm:line}).
 
-(i) $\alpha(\id w_1,\dots)=\alpha(w_1,\dots)$, and
-$\alpha(cw_1,\dots,cw_n)=c^n\alpha(w_1,\dots,w_n)$ by multilinearity.
+(i) $\alpha(\id w_1,\dots)=\alpha(w_1,\dots)$, and, by multilinearity,
+$\alpha(cTw_1,\dots,cTw_n)=c^n\alpha(Tw_1,\dots,Tw_n)=c^n\det T\,
+\alpha(w_1,\dots,w_n)$.
 
 (ii) $\alpha(STw_1,\dots,STw_n)=\det S\,\alpha(Tw_1,\dots,Tw_n)=\det S
 \det T\,\alpha(w_1,\dots,w_n)$.
@@ -537,11 +542,9 @@ For every column $j$ and every row $i$,
 
 \begin{proof}
 \emph{Step 1: a block lemma.} If the first column of $B\in\Fmn nn$ is
-$e_1$, then $\det B=\det B^{(11)}$. In Leibniz's formula, the factor
-$B_{\sigma(1)1}$ is zero unless $\sigma(1)=1$; the permutations fixing $1$
-are the permutations $\rho$ of $\{2,\dots,n\}$, with the same inversions,
-and the remaining product $\prod_{j\ge2}B_{\rho(j)j}$ is the Leibniz term
-of $B^{(11)}$.
+$e_1$, then $\det B=\det B^{(11)}$: $B$ is block upper triangular with
+diagonal blocks $(1)$ and $B^{(11)}$, so this is \cref{determinants:prop:block}
+with $k=1$.
 
 \emph{Step 2: column $j$ equal to $e_i$.} Suppose column $j$ of $A$ is
 $e_i$. Move column $j$ to the first position by $j-1$ exchanges of
@@ -656,8 +659,11 @@ $E\colon\Poly_m(\R)\to\R^{m+1}$, $p\mapsto(p(r_0),\dots,p(r_m))$, has, in
 the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$, the matrix with entry
 $r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
 $V(r_0,\dots,r_m)$. By \cref{determinants:thm:vandermonde} it is
-invertible, so $E$ is an isomorphism
-(\cref{linear-maps:thm:L-matrices}): for any values $y_0,\dots,y_m$ there is
+invertible. Let $S\colon\R^{m+1}\to\Poly_m(\R)$ be the linear map with
+matrix $V(r_0,\dots,r_m)^{-1}$ in the same bases
+(\cref{linear-maps:thm:L-matrices}). By \cref{linear-maps:thm:composite}
+the matrices of $SE$ and $ES$ are $I_{m+1}$, so $SE=\id$ and $ES=\id$, and
+$E$ is an isomorphism: for any values $y_0,\dots,y_m$ there is
 exactly one polynomial of degree at most $m$ with $p(r_k)=y_k$, as in
 \cref{linear-maps:exr:interpolation}.
 \end{example}
@@ -675,15 +681,18 @@ columns $w_1,\dots,w_n$.
 \begin{theorem}[Volume of a parallelepiped]
 \label{determinants:thm:volume}
 For $T\in\Lin(\R^n)$ and every Lebesgue measurable set $E\subseteq\R^n$,
-$\lambda(T(E))=\abs{\det T}\,\lambda(E)$, where $\lambda$ denotes
-Lebesgue measure on $\R^n$ (\emph{Measure Theory}). In particular the
+$T(E)$ is Lebesgue measurable and $\lambda(T(E))=\abs{\det T}\,
+\lambda(E)$, where $\lambda$ denotes Lebesgue measure on $\R^n$
+(\emph{Measure Theory}, Theorem~8.15(i)). In particular the
 parallelepiped
 spanned by $w_1,\dots,w_n$ has volume $\abs{\det(w_1\cdots w_n)}$.
 \end{theorem}
 
-The proof belongs to measure theory: it is given in \emph{Advanced
-Calculus for Machine Learning} (chapter on measures, theorem on linear
-images of Lebesgue measure). Its idea is visible here: both sides are
+The proof belongs to measure theory: it is given in \emph{Measure Theory},
+Theorem~8.15 (for Borel sets and invertible $T$ also in \emph{Advanced
+Calculus for Machine Learning}, Theorem~16.40). Lebesgue measure is also
+translation invariant: $\lambda(E+x)=\lambda(E)$ (\emph{Measure Theory},
+Lemma~3.15). The idea of the proof is visible here: both sides are
 multiplicative in $T$ (\cref{determinants:thm:properties}), so it suffices
 to check them on elementary matrices, by which every invertible matrix is
 a product (\cref{linear-maps:cor:elementary-product}); if $T$ is not
@@ -702,8 +711,37 @@ matrix from $\mathcal B'$ to $\mathcal B$ has positive determinant. An
 operator $T$ \emph{preserves orientation} if $\det T>0$.
 \end{definition}
 
-Having the same orientation is an equivalence relation with exactly two
-classes (\cref{determinants:exr:orientation}). In $\R^2$ the bases
+\begin{lemma}[Two orientations]
+\label{determinants:lem:orientation}
+Let $n\ge1$. Having the same orientation is an equivalence relation on the
+bases of $V$, with exactly two classes.
+\end{lemma}
+
+\begin{proof}
+Write $P(\mathcal B',\mathcal B)$ for the change-of-basis matrix from
+$\mathcal B'$ to $\mathcal B$. By \cref{linear-maps:thm:composite} applied
+to $\id=\id\circ\id$, $P(\mathcal B'',\mathcal B)=P(\mathcal B',\mathcal
+B)\,P(\mathcal B'',\mathcal B')$, and $P(\mathcal B,\mathcal B)=I$.
+
+\emph{Equivalence relation.} Reflexive: $\det I=1>0$. Symmetric:
+$P(\mathcal B,\mathcal B')=P(\mathcal B',\mathcal B)^{-1}$ has determinant
+$1/\det P(\mathcal B',\mathcal B)$ (by \cref{determinants:cor:consequences}(i),
+as $\det I=1$),
+of the same sign. Transitive: the determinant of a product is the product
+of the determinants.
+
+\emph{Two classes.} Fix $\mathcal B=(v_1,\dots,v_n)$. Every basis
+$\mathcal B'$ has $\det P(\mathcal B',\mathcal B)\ne0$ (an invertible
+matrix), so either positive (same class as $\mathcal B$) or negative. If
+$\mathcal B'$ and $\mathcal B''$ are both negative, then
+$\det P(\mathcal B'',\mathcal B')=\det P(\mathcal B',\mathcal B)^{-1}
+\det P(\mathcal B'',\mathcal B)>0$: they are in the same class. So there
+are at most two classes, and exactly two, because
+$(-v_1,v_2,\dots,v_n)$ has change-of-basis matrix
+$\diag(-1,1,\dots,1)$, of determinant $-1$.
+\end{proof}
+
+In $\R^2$ the bases
 $(e_1,e_2)$ and $(u,w)$ of \cref{determinants:fig:area} have the same
 orientation, since $D(u,w)=5>0$, while $(w,u)$ has the other one. Rotations
 preserve orientation ($\det=\cos^2\theta+\sin^2\theta=1$); a reflection
@@ -818,7 +856,9 @@ adjugate.
 
 \begin{exercise}[Orientation]
 \label{determinants:exr:orientation}
-Show that ``having the same orientation'' is an equivalence relation on
-the bases of a real vector space of dimension $n\ge1$, with exactly two
-classes.
+Let $v_1,\dots,v_n$ be a basis of a real vector space and
+$\sigma\in\perm_n$. Show that $v_{\sigma(1)},\dots,v_{\sigma(n)}$ has the
+same orientation as $v_1,\dots,v_n$ if and only if $\sgn\sigma=1$. Deduce
+that reversing the order of a basis changes the orientation in $\R^3$ but
+not in $\R^4$.
 \end{exercise}

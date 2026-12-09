@@ -238,7 +238,8 @@ say.
 \label{jordan:thm:nilpotent}
 Let $N\in\Lin(V)$ be nilpotent. There are vectors $v_1,\dots,v_r$ such
 that the Jordan chains they generate, put together, form a basis of $V$.
-In such a basis the matrix of $N$ is block diagonal with Jordan blocks
+In such a basis, each chain being listed from its last vector to its
+first, the matrix of $N$ is block diagonal with Jordan blocks
 $J_{m_1}(0),\dots,J_{m_r}(0)$, where $m_j$ is the length of the $j$-th
 chain.
 \end{theorem}
@@ -246,7 +247,9 @@ chain.
 \begin{proof}
 By strong induction on $n=\dim V$. Induction hypothesis: the theorem holds
 for every nilpotent operator on a space of dimension less than $n$. If
-$n=1$, $N=0$ and any $v\ne0$ is a chain of length $1$. Let $n\ge2$.
+$n=0$, take $r=0$. If $n=1$, $N=c\,\id$ for some $c$, and $N^k=c^k\id=0$
+for some $k$ gives $c=0$, so $N=0$ and any $v\ne0$ is a chain of length
+$1$. Let $n\ge2$.
 
 \emph{Step 1: the image.} $N$ is not injective (otherwise $N^n$ would be
 injective, not $0$), so $W=\Img N$ has $\dim W<n$. It is invariant, and
@@ -307,7 +310,7 @@ invariant, so in this basis the matrix is block diagonal
   }
   \node[red!70!black] at (-0.4,1.5) {$N$};
 \end{tikzpicture}
-\caption{A basis of Jordan chains for a nilpotent $N$ on an
+\caption{A basis of Jordan chains for a nilpotent $N$ on a
 $9$-dimensional space, with chains of lengths $4,2,2,1$. Each dot is a
 basis vector, and $N$ moves it one step down (arrow); the bottom row is
 sent to $0$ and is a basis of $\Ker N$. Counting dots row by row:
@@ -482,8 +485,9 @@ multiplicity, and $\det T$ is their product.
 The coefficient is \cref{eigen:thm:characteristic}(i). If
 $\chi_T=\prod_k(t-\mu_k)$, the number of $k$ with $\mu_k=\lambda$ is the
 algebraic multiplicity of $\lambda$ (\cref{triangular:lem:alg-count}).
-Expanding gives the coefficient $-\sum_k\mu_k$ for $t^{n-1}$ and
-$(-1)^n\prod_k\mu_k$ for $t^0$, which is also $(-1)^n\det T$ by
+Expanding as in the proof of \cref{eigen:thm:characteristic}(i) gives the
+coefficient $-\sum_k\mu_k$ for $t^{n-1}$ and $(-1)^n\prod_k\mu_k$ for
+$t^0$, which is also $(-1)^n\det T$ by
 \cref{eigen:thm:characteristic}(i).
 \end{proof}
 
@@ -510,7 +514,10 @@ n\norm A_{\max}\norm B_{\max}$. By induction,
 $\norm{A^k}_{\max}\le n^{k-1}\norm A_{\max}^k\le(n\norm A_{\max})^k$ for
 $k\ge1$. So each entry of $A^k/k!$ is bounded by $c^k/k!$ with
 $c=n\norm A_{\max}$, and $\sum_kc^k/k!$ converges (to $e^c$), which gives
-absolute convergence by comparison (\emph{Real Analysis}, Chapter~4).
+absolute convergence by comparison (\emph{Real Analysis}, Theorem~4.7).
+For $\F=\C$, apply this to the real and imaginary parts of each entry,
+whose absolute values are at most that of the entry; absolute
+convergence implies convergence (\emph{Real Analysis}, Theorem~4.17).
 \end{proof}
 
 \begin{proposition}[Exponential of a Jordan block]
@@ -541,15 +548,17 @@ series in $k$),
 \[
   e^{sJ}=\sum_{j=0}^{m-1}\frac{s^jN^j}{j!}\sum_{k\ge j}
   \frac{(s\lambda)^{k-j}}{(k-j)!}=e^{s\lambda}\sum_{j=0}^{m-1}
-  \frac{s^j}{j!}N^j.\qedhere
+  \frac{s^j}{j!}N^j,
 \]
+where $\sum_{i\ge0}z^i/i!=e^z$ for complex $z$ is the definition of the
+complex exponential (\emph{Complex Analysis}, Definition~3.9).
 \end{proof}
 
 For example $e^{sJ_2(\lambda)}=e^{s\lambda}\begin{psmallmatrix}1&s\\0&1
 \end{psmallmatrix}$. The function $x(s)=e^{sA}x_0$ solves the linear
 differential equation $x'=Ax$, $x(0)=x_0$; the termwise differentiation of
-the series is justified in \emph{Advanced Calculus for Machine Learning}
-(chapter on ODEs and flows). The Jordan form shows what the solutions look
+the series is justified in \emph{Advanced Calculus for Machine Learning},
+Theorem~26.8. The Jordan form shows what the solutions look
 like: exponentials $e^{s\lambda}$, multiplied by polynomials in $s$ of
 degree less than the size of the block.
 

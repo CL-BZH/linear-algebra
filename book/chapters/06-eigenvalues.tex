@@ -181,9 +181,9 @@ Every polynomial of degree at least $1$ in $\C[t]$ has a root in $\C$.
 \end{theorem}
 
 This is a theorem of analysis: it uses the completeness of $\R$. A proof by
-Liouville's theorem is in \emph{Complex Analysis} (Chapter~6), and a proof
-using only the minimum of a continuous function on a disc in Axler,
-Chapter~4. We quote it.
+Liouville's theorem is \emph{Complex Analysis}, Theorem~6.9, and a proof
+using only the minimum of a continuous function on a disc is Axler, 4.12.
+We quote it.
 
 \begin{corollary}[Factorisation over $\C$]
 \label{eigen:cor:factor-C}
@@ -232,8 +232,10 @@ $\C[t]$ by
 a real polynomial with $b^2-4c=4(\Re\lambda)^2-4\abs\lambda^2=
 -4(\Im\lambda)^2<0$. The quotient of the division in $\R[t]$ is also the
 quotient in $\C[t]$, by uniqueness, and the remainder is $0$; so
-$p=(t^2+bt+c)q$ with $q\in\R[t]$. If $\deg q=0$, we are done; otherwise
-apply the induction hypothesis to $q$, of smaller degree.
+$p=(t^2+bt+c)q$ with $q\in\R[t]$. In both cases $p=sq$ with $s$ one of
+the allowed monic factors and $q\in\R[t]$ of smaller degree. If
+$\deg q=0$, we are done; otherwise apply the induction hypothesis to
+$q$.
 \end{proof}
 
 % =====================================================================
@@ -606,7 +608,12 @@ Let $A\in\Fmn nn$.
 
 \begin{proof}
 (i) In Leibniz's formula for $tI-A$, the term of $\sigma=\id$ is
-$\prod_j(t-A_{jj})=t^n-(\sum_jA_{jj})t^{n-1}+(\text{lower terms})$. A
+$\prod_j(t-A_{jj})=t^n-(\sum_jA_{jj})t^{n-1}+(\text{lower terms})$. (For
+scalars $a_1,\dots,a_n$, $\prod_{j\le n}(t-a_j)=t^n-(\sum_{j\le n}a_j)
+t^{n-1}+(\text{lower terms})$, by induction on $n$: multiplying
+$t^{n-1}-(\sum_{j<n}a_j)t^{n-2}+\dots$ by $t-a_n$ gives
+$t^n-(\sum_{j<n}a_j+a_n)t^{n-1}+\dots$; and its constant term, its value
+at $0$, is $\prod_j(-a_j)=(-1)^n\prod_ja_j$.) A
 permutation $\sigma\ne\id$ moves at least two indices, and for each moved
 $j$ the factor $-A_{\sigma(j)j}$ is a constant; so its term has degree at
 most $n-2$. The constant term is the value at $t=0$, which is $\det(-A)$

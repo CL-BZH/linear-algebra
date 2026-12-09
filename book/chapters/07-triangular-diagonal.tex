@@ -9,8 +9,9 @@ diagonal, and the operator stretches each axis by its eigenvalue. Not
 every operator has such a basis, but every operator whose minimal
 polynomial splits into linear factors (every complex operator) has a
 basis in which its matrix is upper triangular. This chapter proves both
-results, gives the exact criterion for diagonalisability, a repeated-root
-free minimal polynomial, and proves the Cayley--Hamilton theorem: an
+results, gives the exact criterion for diagonalisability, a minimal
+polynomial that splits into distinct linear factors, and proves the
+Cayley--Hamilton theorem: an
 operator is a root of its own characteristic polynomial.
 
 You will learn:
@@ -355,8 +356,12 @@ $\chi_T=(t-\lambda)^g\chi_D$ (block determinant over $\F[t]$,
 \emph{Criterion.} If $T$ is diagonalisable with diagonal matrix
 $\diag(\lambda_1,\dots,\lambda_n)$, then $\chi_T=\prod_k(t-\lambda_k)$
 splits, and the algebraic multiplicity of $\lambda$ is the number of
-diagonal entries equal to $\lambda$ (\cref{triangular:lem:alg-count}),
-which is $\dim\Eig(\lambda,T)$.
+diagonal entries equal to $\lambda$ (\cref{triangular:lem:alg-count}).
+In the eigenbasis $v_1,\dots,v_n$, $Tv_k=\lambda_kv_k$, we have
+$(T-\lambda\id)\sum_kc_kv_k=\sum_kc_k(\lambda_k-\lambda)v_k$, which is $0$
+iff $c_k=0$ whenever $\lambda_k\ne\lambda$; so $\Eig(\lambda,T)$ is the
+span of the $v_k$ with $\lambda_k=\lambda$, and its dimension is that
+number.
 Conversely, if $\chi_T=\prod_i(t-\lambda_i)^{a_i}$ with $\sum_ia_i=n$ and
 $\dim\Eig(\lambda_i,T)=a_i$, then the dimensions of the eigenspaces add up
 to $n$, and (d) of \cref{triangular:thm:diagonalisable} holds.

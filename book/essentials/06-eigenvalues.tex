@@ -11,6 +11,16 @@ as $m_T$, and does not change under similarity.}
 
 \esssection{Polynomials}
 
+\begin{essdef}[2]{Polynomials}{eigen:def:polynomial}
+A polynomial over $\F$ is a sequence $p=(a_0,a_1,\dots)$ in $\F$ with
+finitely many non-zero terms, written $\sum_ka_kt^k$; they form $\F[t]$,
+with coefficientwise sums and the product $(\sum a_it^i)(\sum b_jt^j)=
+\sum_k(\sum_{i+j=k}a_ib_j)t^k$. The degree of $p\ne0$ is the largest $k$
+with $a_k\ne0$, and $\deg0=-\infty$; $p$ is monic if $a_{\deg p}=1$.
+Polynomials are sequences, not functions: over $\F_2$, $t^2\ne t$ although
+both take the same values.
+\end{essdef}
+
 \begin{essthm}[3]{Evaluation at an operator}{eigen:prop:evaluation}
 For $p=\sum_ka_kt^k\in\F[t]$ and an operator $T\in\Lin(V)$ on a vector space
 $V$ over $\F$, let $p(T)=\sum_ka_kT^k$, with $T^0=\id$
@@ -133,16 +143,20 @@ subspace of dimension $1$ or $2$ (\bk{eigen:thm:real-invariant}).
 \esssection{The characteristic polynomial}
 
 \begin{essdef}[3]{Characteristic polynomial}{eigen:def:characteristic}
-The characteristic polynomial of $A\in\Fmn nn$ is $\chi_A=\det(tI-A)$. For an
-operator $T\in\Lin(V)$ on a vector space $V$ of dimension $n$ over $\F$,
-$\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$.
+The characteristic polynomial of $A\in\Fmn nn$, $n\ge1$, is
+$\chi_A=\det(tI-A)$, the determinant of a matrix with entries in $\F[t]$,
+given by Leibniz's formula (\bk{eigen:def:det-poly}). For an operator
+$T\in\Lin(V)$ on a vector space $V$ of dimension $n\ge1$ over $\F$,
+$\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$; this does
+not depend on the basis (\bk{eigen:thm:characteristic}).
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the characteristic polynomial}{eigen:thm:characteristic}
 For $A\in\Fmn nn$, $\chi_A$ is monic of degree $n$; its coefficient of
 $t^{n-1}$ is $-(A_{11}+\dots+A_{nn})$ and its constant term is
 $(-1)^n\det A$. Similar matrices have the same characteristic polynomial.
-For an operator $T$ on a vector space of dimension $n$ over $\F$, the roots of
+For an operator $T$ on a vector space of dimension $n\ge1$ over $\F$, the
+roots of
 $\chi_T$ in $\F$ are the eigenvalues of $T$, so $\chi_T$ and $m_T$ have the
 same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
 \end{essthm}

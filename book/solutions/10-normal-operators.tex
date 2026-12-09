@@ -68,14 +68,20 @@ the rotation by $\pi/2$. Check: $S\diag(1,2)=\begin{psmallmatrix}0&-2\\1&0
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:orthogonal}
-The columns of $Q$ are orthonormal. The first is a unit vector,
-$(\cos\theta,\sin\theta)$ for some $\theta$. The second is a unit vector
-orthogonal to it; the vectors orthogonal to $(\cos\theta,\sin\theta)$ form
-the line spanned by $(-\sin\theta,\cos\theta)$, whose unit vectors are
-$\pm(-\sin\theta,\cos\theta)$. The sign $+$ gives the rotation, the sign
-$-$ gives $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&
--\cos\theta\end{psmallmatrix}$, the reflection in the line at angle
-$\theta/2$; their determinants are $1$ and $-1$.
+$R\tp=R$ by inspection, and $R\tp R=I$, so $R^2=R\tp R=I$. For any
+$\psi$, the addition formulas give
+\[
+  R\begin{pmatrix}\cos\psi\\\sin\psi\end{pmatrix}=
+  \begin{pmatrix}\cos\theta\cos\psi+\sin\theta\sin\psi\\
+  \sin\theta\cos\psi-\cos\theta\sin\psi\end{pmatrix}=
+  \begin{pmatrix}\cos(\theta-\psi)\\\sin(\theta-\psi)\end{pmatrix}.
+\]
+For $\psi=\frac\theta2$ this is $(\cos\frac\theta2,\sin\frac\theta2)$:
+eigenvalue $1$. For $\psi=\frac\theta2+\frac\pi2$, $(\cos\psi,\sin\psi)=
+(-\sin\frac\theta2,\cos\frac\theta2)$ and $\theta-\psi=\frac\theta2-
+\frac\pi2$, so the image is $(\sin\frac\theta2,-\cos\frac\theta2)=
+-(-\sin\frac\theta2,\cos\frac\theta2)$: eigenvalue $-1$. So $R$ fixes the
+line at angle $\frac\theta2$ and reverses the orthogonal line.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:nilpotent}

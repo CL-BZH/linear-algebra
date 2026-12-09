@@ -192,7 +192,8 @@ panel is drawn at scale $1.5$, the right one at scale $0.75$.}
 
 \begin{definition}[Operator norm, Frobenius norm]
 \label{svd:def:norms}
-The \emph{operator norm} of $T$ is $\norm T=\max\{\norm{Tv}:\norm v=1\}$.
+The \emph{operator norm} of $T$ is $\norm T=\max\{\norm{Tv}:\norm v=1\}$
+if $V\ne\{0\}$, and $\norm T=0$ if $V=\{0\}$.
 The \emph{Frobenius norm} of a matrix is
 $\norm A_F=\bigl(\sum_{i,j}\abs{A_{ij}}^2\bigr)^{1/2}=\sqrt{\tr(A^*A)}$.
 \end{definition}
@@ -201,7 +202,8 @@ That the maximum exists is part of the next theorem.
 
 \begin{theorem}[Norms and singular values]
 \label{svd:thm:norms}
-$\norm{Tv}\le\sigma_1\norm v$ for all $v$, with equality for $v=e_1$; so
+Let $V\ne\{0\}$. Then $\norm{Tv}\le\sigma_1\norm v$ for all $v$, with equality
+for $v=e_1$; so
 the maximum defining $\norm T$ exists and $\norm T=\sigma_1$. For a matrix,
 $\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
 \end{theorem}
@@ -210,14 +212,45 @@ $\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
 By the SVD and Parseval in $W$,
 $\norm{Tv}^2=\sum_{k\le r}\sigma_k^2\abs{\inner v{e_k}}^2\le\sigma_1^2
 \sum_k\abs{\inner v{e_k}}^2=\sigma_1^2\norm v^2$, and $\norm{Te_1}=\sigma_1$.
-For the Frobenius norm, $\tr(A^*A)$ is the sum of the eigenvalues of
-$A^*A$ (\cref{jordan:prop:trace-eigen}), which are the $\sigma_k^2$.
+For the Frobenius norm, let $A\in\K^{m\times n}$, with standard bases
+$\epsilon_1,\dots,\epsilon_n$ of $\K^n$ and $\epsilon'_1,\dots,
+\epsilon'_m$ of $\K^m$. For any orthonormal basis $u_1,\dots,u_n$ of
+$\K^n$, Parseval in $\K^m$ and then in $\K^n$ gives
+\[
+  \sum_j\norm{Au_j}^2=\sum_j\sum_i\abs{\inner{Au_j}{\epsilon'_i}}^2
+  =\sum_i\sum_j\abs{\inner{u_j}{A^*\epsilon'_i}}^2=\sum_i
+  \norm{A^*\epsilon'_i}^2,
+\]
+which does not depend on the $u_j$. For $u_j=\epsilon_j$ the left side is
+the sum of the squared norms of the columns of $A$, that is $\norm A_F^2$;
+for $u_j=e_j$, the right singular vectors, it is $\sum_j\sigma_j^2$, since
+$\norm{Ae_j}=\sigma_j$ (Step~2 of the proof of \cref{svd:thm:svd}).
 \end{proof}
 
-For an invertible square matrix, $\norm{A^{-1}}=1/\sigma_n$
-(\cref{svd:exr:inverse-norm}), and the \emph{condition number}
-$\kappa(A)=\norm A\norm{A^{-1}}=\sigma_1/\sigma_n$ measures how much the
-relative error of a solution of $Ax=b$ can exceed that of $b$.
+\begin{proposition}[Inverse and condition number]
+\label{svd:prop:inverse-norm}
+Let $A\in\K^{n\times n}$ be invertible, $n\ge1$. Then
+$\norm{A^{-1}}=1/\sigma_n$. If $Ax=b\ne0$ and $A(x+\delta x)=b+\delta b$,
+then
+\[
+  \frac{\norm{\delta x}}{\norm x}\le\kappa(A)\frac{\norm{\delta b}}
+  {\norm b},\qquad\kappa(A)=\norm A\norm{A^{-1}}=\frac{\sigma_1}{\sigma_n}.
+\]
+\end{proposition}
+
+\begin{proof}
+$A$ is invertible, so $\rank A=n$ and all $\sigma_k>0$
+(\cref{svd:thm:svd}). From $Ae_k=\sigma_kf_k$, $A^{-1}f_k=\sigma_k^{-1}
+e_k$. For $w=\sum_kc_kf_k$, Parseval gives $\norm{A^{-1}w}^2=\sum_k
+\sigma_k^{-2}\abs{c_k}^2\le\sigma_n^{-2}\sum_k\abs{c_k}^2=\sigma_n^{-2}
+\norm w^2$, with equality for $w=f_n$; so $\norm{A^{-1}}=1/\sigma_n$. Then
+$\delta x=A^{-1}\delta b$, so $\norm{\delta x}\le\norm{A^{-1}}
+\norm{\delta b}$, and $\norm b=\norm{Ax}\le\norm A\norm x$, so
+$x\ne0$ and $\frac1{\norm x}\le\frac{\norm A}{\norm b}$. Multiply.
+\end{proof}
+
+The \emph{condition number} $\kappa(A)$ thus bounds how much the relative
+error of the solution of $Ax=b$ can exceed that of $b$.
 
 % =====================================================================
 \section{The pseudo-inverse}
@@ -381,7 +414,9 @@ the projected points are the rows of $XQQ\tp$
 quantity to minimise is $\frac1N\norm{X-XQQ\tp}_F^2$. By Eckart--Young it
 is at least $\frac1N\sum_{j>k}s_j^2$. For $L=\spn(v_1,\dots,v_k)$,
 $XQQ\tp=\sum_{j\le k}s_ju_jv_j\tp=X_k$, the truncated SVD, which attains
-the bound.
+the bound. (If $k\ge\rank X$, then $s_j=0$ for $j>k$, the bound is $0$,
+and $XQQ\tp=X$ since $QQ\tp v_j=v_j$ for $j\le k$ and $X=\sum_{j\le
+\rank X}s_ju_jv_j\tp$; so it is attained without Eckart--Young.)
 \end{proof}
 
 \begin{figure}[ht]
@@ -471,10 +506,10 @@ this fails.
 Show that $\abs{\det A}=\sigma_1\cdots\sigma_n$ for $A\in\K^{n\times n}$.
 \end{exercise}
 
-\begin{exercise}[Norm of the inverse]
+\begin{exercise}[Perfectly conditioned matrices]
 \label{svd:exr:inverse-norm}
-Let $A\in\K^{n\times n}$ be invertible. Show that $\sigma_n>0$ and
-$\norm{A^{-1}}=1/\sigma_n$.
+Let $A\in\K^{n\times n}$ be invertible, $n\ge1$. Show that $\kappa(A)\ge1$,
+and that $\kappa(A)=1$ if and only if $A=cW$ with $c>0$ and $W$ unitary.
 \end{exercise}
 
 \begin{exercise}[A pseudo-inverse]

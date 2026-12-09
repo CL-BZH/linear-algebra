@@ -50,8 +50,8 @@ The map $T^*\colon W\to V$ is the \emph{adjoint} of $T$.
 
 \begin{proposition}[Properties of the adjoint]
 \label{normal:prop:adjoint}
-Let $S,T\in\Lin(V,W)$, $a\in\K$, and $R\in\Lin(W,U)$ with $U$ another inner
-product space.
+Let $S,T\in\Lin(V,W)$, $a\in\K$, and $R\in\Lin(W,U)$ with $U$ another
+finite-dimensional inner product space.
 \begin{enumerate}
   \item $T^*$ is linear, $(S+T)^*=S^*+T^*$, $(aT)^*=\conj aT^*$,
         $(T^*)^*=T$, $\id^*=\id$ and $(RT)^*=T^*R^*$.
@@ -71,8 +71,9 @@ two vectors $x,y\in V$ with $\inner vx=\inner vy$ for every $v$ are equal.
 and $\inner v{T^*(cw)}=\conj c\inner{Tv}w=\inner v{cT^*w}$, so $T^*$ is
 linear. $\inner{(aT)v}w=a\inner v{T^*w}=\inner v{\conj aT^*w}$.
 $\inner{T^*w}v=\conj{\inner v{T^*w}}=\conj{\inner{Tv}w}=\inner w{Tv}$ shows
-$(T^*)^*=T$. $\inner{RTv}u=\inner{Tv}{R^*u}=\inner v{T^*R^*u}$. The others
-are similar.
+$(T^*)^*=T$. $\inner{RTv}u=\inner{Tv}{R^*u}=\inner v{T^*R^*u}$.
+$\inner{(S+T)v}w=\inner v{S^*w}+\inner v{T^*w}=\inner v{(S^*+T^*)w}$, and
+$\inner{\id v}w=\inner v{\id w}$.
 
 (ii) The coefficient of $e_j$ in $T^*f_k$ is $\inner{T^*f_k}{e_j}$
 (\cref{inner:prop:orthonormal}), which is $\conj{\inner{e_j}{T^*f_k}}=
@@ -86,7 +87,10 @@ $T^{**}=T$: $\Ker T=(\Img T^*)^\perp$; take complements
 
 For $\K=\R$ and the standard inner products, the adjoint of $x\mapsto Ax$
 is $y\mapsto A\tp y$. The adjoint is the transpose (dual map) of
-\cref{ch:duality} transported to $V$ and $W$ by the Riesz maps: this is why
+\cref{ch:duality} transported to $V$ and $W$ by the Riesz maps
+$\Phi_V(v)=\inner\cdot v$ and $\Phi_W$ (conjugate-linear over $\C$):
+$T\tp(\Phi_W(w))=\inner{T\cdot}w=\inner\cdot{T^*w}=\Phi_V(T^*w)$, that is
+$T\tp\circ\Phi_W=\Phi_V\circ T^*$; this is why
 $\Ker T^*$ and $\Ker T\tp$ are described by the same formula, with $\perp$
 in place of annihilators.
 
@@ -173,7 +177,9 @@ $\alpha\inner uv=\inner{Tu}v=\inner u{T^*v}=\inner u{\conj\beta v}=
 \begin{theorem}[Complex spectral theorem]
 \label{normal:thm:complex-spectral}
 Let $\K=\C$ and $T\in\Lin(V)$. Then $V$ has an orthonormal basis of
-eigenvectors of $T$ if and only if $T$ is normal.
+eigenvectors of $T$ if and only if $T$ is normal. Equivalently, a complex
+matrix $A$ is normal ($AA^*=A^*A$) if and only if $A=QDQ^*$ with $Q$
+unitary ($Q^*Q=I$) and $D$ diagonal.
 \end{theorem}
 
 \begin{proof}
@@ -201,6 +207,14 @@ conjugated), and $A_{jk}=0$ for $k<j$.
 \emph{Step 4: conclusion.} By \cref{normal:prop:normal} the two norms are
 equal, so $A_{jk}=0$ for $k>j$. Hence $A$ is diagonal, and
 $e_1,\dots,e_n$ are eigenvectors.
+
+\emph{Matrices.} The adjoint of $x\mapsto Ax$ on $\C^n$ with the standard
+inner product is $x\mapsto A^*x$, so the map is normal iff $AA^*=A^*A$.
+If it is, let $Q$ have the orthonormal eigenvectors as columns; then
+$Q^*Q=I$, so $Q^{-1}=Q^*$, and $Q^*AQ=D$ is diagonal
+(\cref{linear-maps:thm:change}), that is $A=QDQ^*$. Conversely, if
+$A=QDQ^*$ with $Q$ unitary and $D$ diagonal, then $A^*=Q\conj DQ^*$ and
+$AA^*=QD\conj DQ^*=Q\conj DDQ^*=A^*A$.
 \end{proof}
 
 Over $\R$ normal operators need not have eigenvalues (the rotation by
@@ -244,7 +258,8 @@ orthogonal ($Q\tp Q=I$) and $D$ diagonal.
 \emph{Only if.} In an orthonormal basis of eigenvectors the matrix $D$ of
 $T$ is diagonal, so $D\tp=D$ is the matrix of $T^*$: $T^*=T$.
 
-\emph{If}, by induction on $n=\dim V$; for $n=1$ any unit vector works.
+\emph{If}, by induction on $n=\dim V$; for $n=0$ the empty basis works,
+and for $n=1$ any unit vector works.
 By the lemma, $T$ has an eigenvalue $\lambda$ with a unit eigenvector
 $e_1$. Let $U=\spn(e_1)^\perp$, of dimension $n-1$. It is invariant: if
 $u\perp e_1$ then $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda\inner u{e_1}=0$.
@@ -300,17 +315,22 @@ eigenvalues $\lambda_1,\dots,\lambda_m$, then
 $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$, the eigenspaces
 are pairwise orthogonal, and $T=\sum_i\lambda_iP_i$ where $P_i$ is the
 orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
-$A=\sum_k\lambda_kq_kq_k^*$ for an orthonormal basis of eigenvectors
-$q_k$.
+$A=\sum_k\mu_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$,
+with $Aq_k=\mu_kq_k$.
 \end{corollary}
 
 \begin{proof}
-The orthonormal basis of eigenvectors, grouped by eigenvalue, gives the
-direct sum; distinct eigenspaces are orthogonal by
-\cref{normal:prop:normal}. Writing $v=\sum_k\inner v{q_k}q_k$ gives
-$Tv=\sum_k\lambda_k\inner v{q_k}q_k=\sum_k\lambda_kq_kq_k^*v$, and grouping
-the $k$ with the same eigenvalue gives $\sum_i\lambda_iP_iv$
-(\cref{inner:prop:projection}).
+Let $q_1,\dots,q_n$ be an orthonormal basis of eigenvectors, $Tq_k=\mu_k
+q_k$, and $U_i$ the span of the $q_k$ with $\mu_k=\lambda_i$. Then
+$U_i\subseteq\Eig(\lambda_i,T)$ and $V=U_1\oplus\dots\oplus U_m$. The sum of
+the eigenspaces is direct (\cref{eigen:thm:independent}), so $\sum_i\dim
+U_i=n\ge\sum_i\dim\Eig(\lambda_i,T)\ge\sum_i\dim U_i$, and $U_i=
+\Eig(\lambda_i,T)$ for each $i$: this gives the direct sum, and the $q_k$
+with $\mu_k=\lambda_i$ form an orthonormal basis of $\Eig(\lambda_i,T)$.
+Distinct eigenspaces are orthogonal by \cref{normal:prop:normal}. Writing
+$v=\sum_k\inner v{q_k}q_k$ gives $Tv=\sum_k\mu_k\inner v{q_k}q_k=
+\sum_k\mu_kq_kq_k^*v$, and grouping the $k$ with the same eigenvalue gives
+$\sum_i\lambda_iP_iv$ (\cref{inner:prop:projection}).
 \end{proof}
 
 % =====================================================================
@@ -449,7 +469,12 @@ exactly that. The orthogonal $2\times2$ real matrices are the rotations
 $\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
 \end{psmallmatrix}$ (determinant $1$) and the reflections
 $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
-\end{psmallmatrix}$ (determinant $-1$) (\cref{normal:exr:orthogonal}).
+\end{psmallmatrix}$ (determinant $-1$). Indeed the first column of an
+orthogonal $Q$ is a unit vector, $(\cos\theta,\sin\theta)$ for some
+$\theta$; the second is a unit vector orthogonal to it, and the vectors
+orthogonal to $(\cos\theta,\sin\theta)$ form the line spanned by
+$(-\sin\theta,\cos\theta)$, whose unit vectors are
+$\pm(-\sin\theta,\cos\theta)$.
 Over $\C$, by the complex spectral theorem, every unitary operator is
 diagonal in an orthonormal basis, with entries $e^{i\theta_k}$.
 
@@ -640,10 +665,14 @@ Find the polar decomposition of $T=\begin{psmallmatrix}0&-2\\1&0
 \end{psmallmatrix}$.
 \end{exercise}
 
-\begin{exercise}[Orthogonal $2\times2$ matrices]
+\begin{exercise}[Reflections of the plane]
 \label{normal:exr:orthogonal}
-Show that every orthogonal $Q\in\R^{2\times2}$ is a rotation or a
-reflection, as listed in \cref{normal:sec:isometries}.
+Let $R=\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
+\end{psmallmatrix}$, an orthogonal matrix of determinant $-1$
+(\cref{normal:sec:isometries}). Show that $R$ is symmetric, that $R^2=I$,
+and that $R$ has the eigenvalue $1$ on $(\cos\frac\theta2,\sin\frac
+\theta2)$ and $-1$ on $(-\sin\frac\theta2,\cos\frac\theta2)$: $R$ is the
+reflection in the line at angle $\frac\theta2$.
 \end{exercise}
 
 \begin{exercise}[Nilpotent self-adjoint operators]

@@ -49,9 +49,7 @@ uniqueness and $w=0$.
 In an inner product space over $\K$, the inner product is determined by the
 norm: $\inner uv=\frac14(\norm{u+v}^2-\norm{u-v}^2)$ if $\K=\R$, and $\inner
 uv=\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2$ if $\K=\C$. Every such norm
-satisfies $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$; the norm
-$\max(\abs{x_1},\abs{x_2})$ on $\R^2$ does not, so it comes from no inner
-product (\exr{inner:exr:parallelogram}).
+satisfies $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$.
 \end{essthm}
 
 \esssection{Orthonormal bases}
@@ -176,8 +174,9 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
 \begin{esspitfall}
 \begin{tight}
   \item Not every norm comes from an inner product: the norm
-        $\max(\abs{x_1},\abs{x_2})$ on $\R^2$ fails the parallelogram law
-        (\exr{inner:exr:parallelogram}).
+        $\max(\abs{x_1},\abs{x_2})$ on $\R^2$ fails the parallelogram law:
+        for $u=(1,0)$, $v=(0,1)$ the two sides are $1+1=2$ and $2+2=4$
+        (\bk{inner:prop:polarisation}).
   \item An inner product on a complex vector space is conjugate-linear in the
         second slot: $\inner u{av}=\conj a\inner uv$, not $a\inner uv$.
 \end{tight}
@@ -199,7 +198,7 @@ rows $(1,s_k)$ in $A$ and $b=(1,2,2,4)$, $A\tp A=\begin{psmallmatrix}4&6\\6&14
   \item \exr{inner:exr:cs}: $(\sum_ka_k)^2\le n\sum_ka_k^2$ and
         $(\int_0^1f)^2\le\int_0^1f^2$ from Cauchy--Schwarz, with the cases
         of equality (\stars{3}).
-  \item \exr{inner:exr:parallelogram}: $\max(\abs{x_1},\abs{x_2})$ fails the
+  \item \exr{inner:exr:parallelogram}: $\abs{x_1}+\abs{x_2}$ fails the
         parallelogram law (\stars{2}).
   \item \exr{inner:exr:qr}: a QR decomposition of a $3\times2$ matrix
         (\stars{3}).

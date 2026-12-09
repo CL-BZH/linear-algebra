@@ -21,17 +21,22 @@ are $0,0$, but $A\tp A=\diag(0,1)$ gives the singular values $1,0$.
 \solution{svd:exr:det}
 $\det(A^*A)=\det(A^*)\det A=\conj{\det A}\det A=\abs{\det A}^2$, since
 $\det A^*=\det\conj A\tp=\conj{\det A}$ (Leibniz's formula). On the other
-hand $\det(A^*A)$ is the product of the eigenvalues of $A^*A$
-(Proposition~\ref*{book-jordan:prop:trace-eigen}), which is
-$\sigma_1^2\cdots\sigma_n^2$. Take square roots.
+hand $A^*A$ is self-adjoint, so $A^*A=QDQ^*$ with $Q$ unitary and
+$D=\diag(\sigma_1^2,\dots,\sigma_n^2)$ (spectral theorems,
+Theorems~\ref*{book-normal:thm:complex-spectral}
+and~\ref*{book-normal:thm:real-spectral}; the diagonal entries are the
+eigenvalues of $A^*A$, which are the $\sigma_k^2$). As $Q^*Q=I$,
+$\abs{\det Q}^2=\det Q^*\det Q=1$, so $\det(A^*A)=\abs{\det Q}^2\det D=
+\sigma_1^2\cdots\sigma_n^2$. Take square roots.
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:inverse-norm}
-$A$ is invertible, so $\rank A=n$ and all $\sigma_k>0$
-(Theorem~\ref*{book-svd:thm:svd}). From $Ae_k=\sigma_kf_k$,
-$A^{-1}f_k=\sigma_k^{-1}e_k$. For $w=\sum_kc_kf_k$,
-$\norm{A^{-1}w}^2=\sum_k\sigma_k^{-2}\abs{c_k}^2\le\sigma_n^{-2}\norm w^2$,
-with equality for $w=f_n$. So $\norm{A^{-1}}=1/\sigma_n$.
+By Proposition~\ref*{book-svd:prop:inverse-norm}, $\kappa(A)=\sigma_1/
+\sigma_n\ge1$, with equality iff all singular values equal some $c>0$.
+If so, the SVD reads $A=U(cI)V^*=c\,UV^*$, and $W=UV^*$ is unitary:
+$W^*W=VU^*UV^*=I$. Conversely, if $A=cW$, then $A^*A=c^2W^*W=c^2I$, whose
+only eigenvalue is $c^2$; so all singular values are $c$ and
+$\kappa(A)=1$.
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:pinv}

@@ -36,7 +36,9 @@ Matrices with $A'=P\tp AP$ for an invertible $P$ are congruent
 
 \begin{essdef}[3]{Rank, radical, non-degenerate}{forms:def:nondegenerate}
 Let $\beta$ be a bilinear form on a finite-dimensional vector space $V$ over
-$\F$. The rank of $\beta$ is the rank of its matrix in any basis. Its radical
+$\F$. The rank of $\beta$ is the rank of its matrix in any basis (the same
+in all bases: congruent matrices have the same rank,
+\bk{forms:lem:congruent-rank}). Its radical
 is $\{u:\beta(u,v)=0\text{ for all }v\}$, the kernel of $\beta^\flat\colon
 V\to\dual V$, $u\mapsto\beta(u,\cdot)$. $\beta$ is non-degenerate if its
 matrix is invertible, iff $\beta^\flat$ is an isomorphism, iff the radical is
@@ -128,12 +130,22 @@ are positive; for $\begin{psmallmatrix}a&b\\b&c\end{psmallmatrix}$, iff $a>0$
 and $ac-b^2>0$ (\exr{forms:exr:sylvester-criterion}).
 \end{essthm}
 
-\begin{essthm}[1]{Hermitian forms}{forms:rem:hermitian}
-On a finite-dimensional complex vector space, a Hermitian form $h$ is linear
-in the first argument with $h(v,u)=\conj{h(u,v)}$; its matrix satisfies
-$A^*=A$, a change of basis gives $P\tp A\conj P$, and $h(v,v)$ is real. The
-diagonalisation and Sylvester's law carry over, so a Hermitian form has a
-signature.
+\begin{essdef}[1]{Hermitian form}{forms:def:hermitian}
+On a complex vector space $V$ of dimension $n$, a Hermitian form is a map
+$h\colon V\times V\to\C$, linear in the first argument, with
+$h(v,u)=\conj{h(u,v)}$. Its matrix in a basis $v_1,\dots,v_n$ has entries
+$A_{ij}=h(v_i,v_j)$.
+\end{essdef}
+
+\begin{essthm}[1]{Hermitian forms}{forms:prop:hermitian}
+Let $h$ be a Hermitian form on a complex vector space $V$ of dimension $n$,
+with matrix $A$ in a basis (\bk{forms:def:hermitian}). Then $h(v,v)$ is
+real, $A^*=A$, and a change of basis with matrix $P$ gives $P\tp A\conj P$.
+$V$ has a basis $w_1,\dots,w_n$ with $h(w_i,w_j)=0$ for $i\ne j$ and
+$h(w_i,w_i)\in\{1,-1,0\}$; in every basis with $h(w_i,w_j)=0$ for $i\ne j$,
+the numbers of $i$ with $h(w_i,w_i)>0$, $<0$, $=0$ are the numbers of
+positive, negative and zero eigenvalues of $A$. This triple is the
+signature of $h$.
 \end{essthm}
 
 \esssection{Alternating forms}

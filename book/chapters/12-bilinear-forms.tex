@@ -111,10 +111,21 @@ $\F^n$ with $P=\mat{\id;\mathcal B',\mathcal E}$ (as in the proof of
 \cref{linear-maps:prop:similar}(ii)), and by the change of basis above the
 form $\beta(x,y)=x\tp Ay$ has matrix $A$ in $\mathcal E$ and $A'$ in
 $\mathcal B'$. Conversely, the two matrices of one form are congruent, by
-the same formula. Congruent matrices have the same rank: multiplying by
-the invertible matrices $P\tp$ and $P$ does not change the rank
-(\cref{linear-maps:prop:row-preserve}, and the same for columns by
-transposing, \cref{linear-maps:thm:row-column}).
+the same formula.
+
+\begin{lemma}[Congruent matrices have the same rank]
+\label{forms:lem:congruent-rank}
+If $A'=P\tp AP$ with $P$ invertible, then $\rank A'=\rank A$.
+\end{lemma}
+
+\begin{proof}
+$P\tp$ is invertible, with inverse $(P^{-1})\tp$, so $\rank(P\tp A)=
+\rank A$ (\cref{linear-maps:prop:row-preserve}). For the right factor,
+$\rank(BP)=\rank\bigl((BP)\tp\bigr)=\rank(P\tp B\tp)=\rank(B\tp)=\rank B$
+for $B=P\tp A$, using \cref{linear-maps:thm:row-column} for the first
+and last equalities and \cref{linear-maps:prop:row-preserve} again for the
+middle one.
+\end{proof}
 
 \begin{pitfall}
 An operator has matrices related by \emph{similarity}, $P^{-1}AP$; a
@@ -129,9 +140,12 @@ is the rank and, over $\R$, the signs (\cref{forms:thm:sylvester}).
 \label{forms:def:nondegenerate}
 For $\beta\in\Bil(V)$ let $\beta^\flat\colon V\to\dual V$,
 $\beta^\flat(u)=\beta(u,\cdot)$. The \emph{rank} of $\beta$ is the rank of
-its matrix in any basis (the same in all bases, by the remark above). The
+its matrix in any basis (the same in all bases, by
+\cref{forms:lem:congruent-rank}). The
 \emph{radical} of $\beta$ is $\Ker\beta^\flat=\{u:\beta(u,v)=0\text{ for
-all }v\}$. $\beta$ is \emph{non-degenerate} if its matrix is invertible.
+all }v\}$. $\beta$ is \emph{non-degenerate} if its matrix in some basis
+is invertible, that is if its rank is $\dim V$ (then its matrix in every
+basis is invertible).
 \end{definition}
 
 \begin{proposition}[Non-degeneracy]
@@ -351,20 +365,70 @@ coordinates.}
 \label{forms:fig:conics}
 \end{figure}
 
-\begin{remark}[Hermitian forms]
-\label{forms:rem:hermitian}
-Over $\C$, the analogue of a symmetric form that includes inner products
-is a \emph{Hermitian form}: linear in the first argument, with
-$h(v,u)=\conj{h(u,v)}$. Its matrix satisfies $A^*=A$, a change of basis
-gives $P\tp A\conj P$, and $h(v,v)$ is real. The proofs of
-\cref{forms:thm:diagonalise,forms:thm:sylvester} carry over, using the
-complex polarisation identity $4h(u,v)=\sum_{k=0}^3i^kh(u+i^kv,u+i^kv)$
-(proved as \cref{inner:prop:polarisation}) in place of the real one, and
-$\abs{x_i}^2$ in place of $x_i^2$. So a Hermitian form has a signature.
-It is given by the signs of the eigenvalues of its matrix: if $A=QDQ^*$
-with $Q$ unitary (complex spectral theorem), then $P=\conj Q$ gives
-$P\tp A\conj P=Q^*AQ=D$.
-\end{remark}
+\begin{definition}[Hermitian form]
+\label{forms:def:hermitian}
+Let $V$ be a complex vector space of dimension $n$. A \emph{Hermitian
+form} on $V$ is a map $h\colon V\times V\to\C$, linear in the first
+argument, with $h(v,u)=\conj{h(u,v)}$ for all $u,v$. Its matrix in a
+basis $v_1,\dots,v_n$ is $A$ with $A_{ij}=h(v_i,v_j)$.
+\end{definition}
+
+Inner products over $\C$ are the Hermitian forms with $h(v,v)>0$ for
+$v\ne0$.
+
+\begin{proposition}[Hermitian forms]
+\label{forms:prop:hermitian}
+Let $h$ be a Hermitian form on $V$, with matrix $A$ in a basis
+$\mathcal B$.
+\begin{enumerate}
+  \item $h(u,cv)=\conj c\,h(u,v)$, $h(v,v)\in\R$, $A^*=A$, and $h(u,v)=
+        x\tp A\conj y$ for $x=\coord u{\mathcal B}$, $y=\coord v
+        {\mathcal B}$. In the basis $\mathcal B'$, with change-of-basis
+        matrix $P$, the matrix is $P\tp A\conj P$.
+  \item $V$ has a basis $w_1,\dots,w_n$ with $h(w_i,w_j)=0$ for $i\ne j$
+        and $h(w_i,w_i)\in\{1,-1,0\}$.
+  \item In every basis $w_1,\dots,w_n$ with $h(w_i,w_j)=0$ for $i\ne j$,
+        the numbers $p$, $m$, $z$ of $i$ with $h(w_i,w_i)>0$, $<0$, $=0$
+        are the numbers of positive, negative and zero eigenvalues of $A$,
+        with multiplicity. So $(p,m,z)$, the \emph{signature} of $h$, does
+        not depend on the basis.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $h(u,cv)=\conj{h(cv,u)}=\conj{c\,h(v,u)}=\conj c\,h(u,v)$, and
+likewise $h(u,v+v')=h(u,v)+h(u,v')$. $h(v,v)=\conj{h(v,v)}$ is real, and
+$A_{ji}=h(v_j,v_i)=\conj{A_{ij}}$. Expanding $u=\sum_ix_iv_i$ and
+$v=\sum_jy_jv_j$ gives $h(u,v)=\sum_{i,j}x_i\conj{y_j}A_{ij}=x\tp A\conj y$.
+With $x=Px'$, $y=Py'$ (\cref{linear-maps:def:change}), $h(u,v)=
+x'^{\mathsf T}(P\tp A\conj P)\conj{y'}$, and the entry $(i,j)$ of this
+matrix is $h$ of the $i$-th and $j$-th vectors of $\mathcal B'$ (take
+$x'$, $y'$ standard basis vectors).
+
+(ii) As $A^*=A$, the map $x\mapsto Ax$ on $\C^n$ with the standard inner
+product is self-adjoint, hence normal, so $A=QDQ^*$ with $Q$ unitary and
+$D=\diag(\lambda_1,\dots,\lambda_n)$ (\cref{normal:thm:complex-spectral});
+the $\lambda_k$ are the eigenvalues of $A$, with multiplicity, and are
+real (\cref{normal:prop:self-adjoint}). Let $\mathcal B'$ be the basis with
+change-of-basis matrix $P=\conj Q$ (invertible, with inverse $Q\tp$). By
+(i) its matrix is $P\tp A\conj P=Q^*AQ=D$: its vectors $u_k$ satisfy
+$h(u_i,u_j)=0$ for $i\ne j$ and $h(u_k,u_k)=\lambda_k$. Put
+$w_k=\abs{\lambda_k}^{-1/2}u_k$ if $\lambda_k\ne0$ and $w_k=u_k$
+otherwise; then $h(w_k,w_k)=\abs{\lambda_k}^{-1}\lambda_k=\pm1$, or $0$.
+
+(iii) We follow the proof of \cref{forms:thm:sylvester}, with
+$\abs{x_i}^2$ in place of $x_i^2$. Order the $w_i$ so that
+$h(w_i,w_i)>0$ for $i\le p$ and $\le0$ for $i>p$. On $\spn(w_1,\dots,w_p)$,
+$h(\sum_{i\le p}x_iw_i,\sum_{i\le p}x_iw_i)=\sum_{i\le p}\abs{x_i}^2
+h(w_i,w_i)$, which is $>0$ unless all $x_i=0$; on $N=\spn(w_{p+1},\dots,
+w_n)$ the same computation gives a value $\le0$. If $h(u,u)>0$ for all
+non-zero $u$ in a subspace $U$, then $U\cap N=\{0\}$ and $\dim U\le n-
+\dim N=p$ (\cref{dimension:thm:sum}). So $p$ is the largest dimension of
+such a subspace, which does not depend on the basis. Applied to $-h$, the
+same holds for $m$, and $z=n-p-m$. The basis $u_1,\dots,u_n$ of (ii) has
+$h(u_k,u_k)=\lambda_k$, so $p$, $m$, $z$ count the positive, negative and
+zero eigenvalues.
+\end{proof}
 
 % =====================================================================
 \section{Alternating forms and symplectic bases}
@@ -383,7 +447,8 @@ $J=\begin{psmallmatrix}0&I_m\\-I_m&0\end{psmallmatrix}$.
 \end{theorem}
 
 \begin{proof}
-By induction on $n$. If $n=0$, there is nothing to prove; $n=1$ is
+By strong induction on $n$: we assume the theorem for all spaces of
+dimension less than $n$. If $n=0$, there is nothing to prove; $n=1$ is
 impossible, since an alternating form on a line is $0$
 ($\omega(av,bv)=ab\,\omega(v,v)=0$), which is degenerate.
 

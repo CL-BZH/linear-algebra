@@ -65,9 +65,12 @@ symmetric.
         y$.
   \item On $\R^n$, $\inner xy=\sum_kw_kx_ky_k$ with weights $w_k>0$.
   \item On $C[a,b]$ (continuous $\K$-valued functions),
-        $\inner fg=\int_a^bf\,\conj g$. Positive definiteness: if
-        $\int_a^b\abs f^2=0$ with $\abs f^2$ continuous and non-negative,
-        then $f=0$ (\emph{Real Analysis}, Chapter~8).
+        $\inner fg=\int_a^bf\,\conj g$. Positive definiteness: let
+        $\int_a^b\abs f^2=0$ and suppose $\abs{f(s_0)}^2=c>0$; by
+        continuity $\abs f^2\ge\frac c2$ on an interval $J\subseteq[a,b]$
+        of length $\ell>0$, and as $\abs f^2\ge0$, $\int_a^b\abs f^2\ge
+        \frac c2\ell>0$ (monotonicity and additivity of the integral,
+        \emph{Real Analysis}, Theorem~8.10), a contradiction; so $f=0$.
   \item On $\K^{m\times n}$, the \emph{Frobenius inner product}
         $\inner AB=\tr(B^*A)=\sum_{i,j}A_{ij}\conj{B_{ij}}$, which is the
         standard inner product of the matrices viewed as lists of $mn$
@@ -171,15 +174,9 @@ $u=a^{-1}v$ with $a^{-1}\ge0$.)
 \end{proof}
 
 So $\norm\cdot$ is a norm in the sense of analysis, and
-$d(u,v)=\norm{u-v}$ is a metric (\emph{Topology}, Chapter on normed
-spaces). The \emph{parallelogram law}
-$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$ follows by expanding
-both squares. A norm that violates it does not come from an inner product
-(\cref{inner:exr:parallelogram}); conversely, a norm satisfying it does
-(the Jordan--von Neumann theorem, not proved here). Over $\R$,
-Cauchy--Schwarz allows one
-to define the angle $\theta\in[0,\pi]$ between non-zero vectors by
-$\cos\theta=\inner uv/(\norm u\norm v)$.
+$d(u,v)=\norm{u-v}$ is a metric (\emph{Topology}, Section~1.3). Over
+$\R$, Cauchy--Schwarz allows one to define the angle $\theta\in[0,\pi]$
+between non-zero vectors by $\cos\theta=\inner uv/(\norm u\norm v)$.
 
 \begin{proposition}[Polarisation identities]
 \label{inner:prop:polarisation}
@@ -189,7 +186,9 @@ For all $u,v\in V$,
   \K=\R,\qquad\inner uv=\tfrac14\sum_{k=0}^3i^k\norm{u+i^kv}^2\ \text{if }
   \K=\C.
 \]
-So the inner product is determined by the norm.
+So the inner product is determined by the norm. Moreover the
+\emph{parallelogram law} holds:
+$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$.
 \end{proposition}
 
 \begin{proof}
@@ -200,8 +199,19 @@ $\norm{u+v}^2-\norm{u-v}^2=4\inner uv$. Over $\C$ with $c=i^k$, multiply by
 $i^k$ and sum over $k=0,1,2,3$: $\sum_ki^k=0$ kills the terms with
 $\norm u^2$ and $\norm v^2$ (note $\abs{i^k}^2=1$); $\sum_ki^k\conj{i^k}=4$;
 and $\sum_ki^ki^k=\sum_k(-1)^k=0$ kills the $\inner vu$ terms. So the sum
-is $4\inner uv$.
+is $4\inner uv$. For the parallelogram law, add the expansions for $c=1$
+and $c=-1$: the terms with $\inner uv$ and $\inner vu$ cancel.
 \end{proof}
+
+So a norm that violates the parallelogram law does not come from an inner
+product. For instance, for $\norm x_\infty=\max(\abs{x_1},\abs{x_2})$ on
+$\R^2$, $u=(1,0)$ and $v=(0,1)$ give $\norm{u+v}_\infty^2+
+\norm{u-v}_\infty^2=1+1=2$, while $2\norm u_\infty^2+2\norm v_\infty^2=4$
+(another example is \cref{inner:exr:parallelogram}). Conversely, a norm
+satisfying the parallelogram law comes from an inner product (the
+Jordan--von Neumann theorem, not proved here: P.~Jordan and J.~von
+Neumann, ``On inner products in linear, metric spaces'', \emph{Ann.\ of
+Math.}\ 36, 1935).
 
 % =====================================================================
 \section{Orthonormal bases}
@@ -297,10 +307,15 @@ every orthonormal list extends to one.
 \end{corollary}
 
 \begin{proof}
-Apply Gram--Schmidt to a basis. For the extension, extend the orthonormal
-list $e_1,\dots,e_m$ to a basis $e_1,\dots,e_m,v_{m+1},\dots,v_n$ and apply
-Gram--Schmidt: the first $m$ vectors are unchanged, since
-$f_k=e_k-\sum_{j<k}\inner{e_k}{e_j}e_j=e_k$ for $k\le m$.
+Apply Gram--Schmidt to a basis: it gives an orthonormal list of length
+$n=\dim V$, which is independent (\cref{inner:prop:orthonormal}(i)),
+hence a basis (\cref{dimension:prop:right-length}). For the extension, the
+orthonormal list $e_1,\dots,e_m$ is
+independent, so it extends to a basis $e_1,\dots,e_m,v_{m+1},\dots,v_n$
+(\cref{dimension:prop:shrink-extend}(ii)); apply Gram--Schmidt: the first $m$
+vectors
+are unchanged, since $f_k=e_k-\sum_{j<k}\inner{e_k}{e_j}e_j=e_k$ for
+$k\le m$.
 \end{proof}
 
 \begin{theorem}[QR decomposition]
@@ -432,8 +447,11 @@ columns are an orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$.
 \end{proposition}
 
 \begin{proof}
-The formula of \cref{inner:thm:complement} is linear in $v$ and shows the
-other claims: $P_Uu=u$ for $u\in U$, $P_Uw=0$ for $w\in U^\perp$, and
+The decomposition $v=u+w$ is unique, so $P_Uv$ does not depend on the
+orthonormal basis used in the formula of \cref{inner:thm:complement},
+which is linear in $v$. It shows the other claims: $P_Uu=u$ for $u\in U$,
+so $\Img P_U=U$; $P_Uv=0$ iff $v=w\in U^\perp$, so $\Ker P_U=U^\perp$;
+and
 $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2\ge\norm{P_Uv}^2$ by Pythagoras.
 For the matrix: $\inner v{q_k}q_k=q_k(q_k^*v)$, so
 $P_Uv=\sum_kq_kq_k^*v=QQ^*v$.
@@ -466,7 +484,8 @@ Parseval's identity of \cref{inner:prop:orthonormal}(ii).
 
 \begin{remark}[Complements and annihilators]
 \label{inner:rem:annihilator}
-The Riesz map $u\mapsto\inner\cdot u$ sends $U^\perp$ onto the annihilator
+If $V$ is finite-dimensional, the Riesz map $u\mapsto\inner\cdot u$
+sends $U^\perp$ onto the annihilator
 $\ann U$ (\cref{duality:def:annihilator}): a form $\inner\cdot w$
 vanishes on $U$ iff $w\in U^\perp$. So \cref{inner:thm:complement} is the
 inner product version of \cref{duality:thm:annihilator-dim}, and the four
@@ -581,9 +600,14 @@ Linear regression is least squares: with a design matrix $A$ whose rows
 are the feature vectors and targets $b$, the fitted weights solve
 $A\tp A\hat x=A\tp b$, and the predictions $A\hat x$ are the orthogonal
 projection of $b$ onto the span of the features. Numerically, one does not
-form $A\tp A$ (it squares the condition number); one uses the QR
+form $A\tp A$ (it squares the condition number, defined in
+\cref{svd:sec:norms}: the singular values of $A\tp A$ are the squares of
+those of $A$); one uses the QR
 decomposition, $A=QR$, which, for independent columns, turns the normal
-equations into the triangular system $R\hat x=Q^*b$: $A^*A=R^*Q^*QR=R^*R$
+equations into the triangular system $R\hat x=Q^*b$, solved from the last
+unknown
+up (back substitution; the diagonal entries of $R$ are non-zero):
+$A^*A=R^*Q^*QR=R^*R$
 and $A^*b=R^*Q^*b$, and $R^*$ is invertible. Ridge regression replaces $A\tp A$
 by
 $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
@@ -657,8 +681,8 @@ $f\in C[0,1]$ real. When is there equality?
 
 \begin{exercise}[A norm without inner product]
 \label{inner:exr:parallelogram}
-Show that the norm $\norm x_\infty=\max(\abs{x_1},\abs{x_2})$ on $\R^2$
-does not come from an inner product.
+Show that the norm $\norm x_1=\abs{x_1}+\abs{x_2}$ on $\R^2$ does not
+come from an inner product.
 \end{exercise}
 
 \begin{exercise}[A QR decomposition]

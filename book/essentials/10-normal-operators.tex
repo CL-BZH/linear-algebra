@@ -53,6 +53,8 @@ for distinct eigenvalues are orthogonal.
 \begin{essthm}[3]{Complex spectral theorem}{normal:thm:complex-spectral}
 Let $V$ be a finite-dimensional complex inner product space and $T\in\Lin(V)$.
 $V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is normal.
+Equivalently, a complex matrix $A$ satisfies $AA^*=A^*A$ iff $A=QDQ^*$
+with $Q$ unitary and $D$ diagonal.
 \end{essthm}
 
 \begin{essproof}[3]{Schur, then compare $\norm{Te_j}$ and $\norm{T^*e_j}$}{normal:thm:complex-spectral}
@@ -92,7 +94,8 @@ $\K$. If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
 eigenvalues $\lambda_1,\dots,\lambda_m$, then the eigenspaces are pairwise
 orthogonal, $V=\bigoplus_i\Eig(\lambda_i,T)$, and $T=\sum_i\lambda_iP_i$ with
 $P_i$ the orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
-$A=\sum_k\lambda_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$.
+$A=\sum_k\mu_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$,
+$Aq_k=\mu_kq_k$.
 \end{essthm}
 
 \begin{essmethod}[3]{diagonalise a symmetric matrix orthogonally}
@@ -189,7 +192,9 @@ have the same dimension.
         (x_2+3x_3,2x_1)$ is $(y_1,y_2)\mapsto(2y_2,y_1,3y_1)$, and
         $\Ker T^*=(\Img T)^\perp$ (\stars{3}).
   \item \exr{normal:exr:derivative}: differentiation on trigonometric
-        polynomials is skew-adjoint, normal, not self-adjoint (\stars{2}).
+        polynomials of degree at most $2$, with $\inner fg=\int_{-\pi}^\pi fg$,
+        is
+        skew-adjoint, normal, not self-adjoint (\stars{2}).
   \item \exr{normal:exr:diagonalise}: the matrix with $2$ on the diagonal and
         $1$ elsewhere has eigenvalue $4$ on $(1,1,1)$ and $1$ on the plane
         $x_1+x_2+x_3=0$, and an orthogonal diagonalisation (\stars{3}).
@@ -202,8 +207,10 @@ have the same dimension.
   \item \exr{normal:exr:polar}: $\begin{psmallmatrix}0&-2\\1&0
         \end{psmallmatrix}$ is the rotation by $\frac\pi2$ times $\diag(1,2)$
         (\stars{2}).
-  \item \exr{normal:exr:orthogonal}: the orthogonal $2\times2$ matrices are
-        the rotations and the reflections (\stars{3}).
+  \item \exr{normal:exr:orthogonal}: the orthogonal matrix
+        $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
+        \end{psmallmatrix}$ is the reflection in the line at angle
+        $\frac\theta2$ (\stars{2}).
   \item \exr{normal:exr:nilpotent}: a nilpotent self-adjoint operator on a
         finite-dimensional inner product space is $0$ (\stars{2}).
   \item \exr{normal:exr:gram}: a Gram matrix is positive semidefinite, and

@@ -82,8 +82,12 @@ and $5$: the singular values are not the eigenvalues.
         (\exr{svd:exr:normal}).
   \item The singular vectors of a linear map $T$ between finite-dimensional
         inner product spaces are not unique: a sign can be changed, or a basis
-        of an eigenspace of $T^*T$ rotated. The singular values, and the
-        pseudo-inverse, do not depend on this choice.
+        of an eigenspace of $T^*T$ rotated: for $T=\id$ on $\R^2$, every
+        orthonormal basis $e_1,e_2$ gives an SVD with $f_k=e_k$ and
+        $\sigma_1=\sigma_2=1$. The singular values, and the
+        pseudo-inverse, do not depend on this choice
+        (\bk{svd:def:singular-values},
+        \bk{svd:thm:pinv}).
 \end{tight}
 \end{esspitfall}
 
@@ -92,12 +96,23 @@ and $5$: the singular values are not the eigenvalues.
 \begin{essthm}[3]{Norms and singular values}{svd:thm:norms}
 Let $V$, $W$ be finite-dimensional inner product spaces over $\K$ and
 $T\in\Lin(V,W)$, with singular values $\sigma_1\ge\sigma_2\ge\cdots$. The
-operator norm is $\norm T=\max\{\norm{Tv}:\norm v=1\}$ and the Frobenius norm
+operator norm is $\norm T=\max\{\norm{Tv}:\norm v=1\}$ (and $0$ if
+$V=\{0\}$) and the Frobenius norm
 of a matrix is $\norm A_F=(\sum_{i,j}\abs{A_{ij}}^2)^{1/2}= \sqrt{\tr(A^*A)}$
-(\bk{svd:def:norms}). Then $\norm{Tv}\le\sigma_1\norm v$, with equality at the
+(\bk{svd:def:norms}). If $V\ne\{0\}$, $\norm{Tv}\le\sigma_1\norm v$, with
+equality at the
 first right singular vector $e_1$ (\bk{svd:thm:svd}), so $\norm T=\sigma_1$;
 and for a matrix $A$ with non-zero singular values $\sigma_1,\dots,\sigma_r$,
 $\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
+\end{essthm}
+
+\begin{essthm}[2]{Inverse and condition number}{svd:prop:inverse-norm}
+Let $A\in\K^{n\times n}$, $n\ge1$, be invertible, with singular values
+$\sigma_1\ge\dots\ge\sigma_n$. Then $\sigma_n>0$ and
+$\norm{A^{-1}}=1/\sigma_n$. If $Ax=b\ne0$ and $A(x+\delta x)=b+\delta b$,
+then $\frac{\norm{\delta x}}{\norm x}\le\kappa(A)\frac{\norm{\delta b}}
+{\norm b}$, with the condition number $\kappa(A)=\norm A\norm{A^{-1}}=
+\sigma_1/\sigma_n$.
 \end{essthm}
 
 \begin{essdef}[3]{Moore--Penrose pseudo-inverse}{svd:def:pinv}
@@ -137,7 +152,8 @@ rank at most $k$,
 \begin{essproof}[1]{Interlacing under a rank-$k$ perturbation}{svd:thm:eckart-young}
 The setting is that of \bk{svd:thm:eckart-young}. Write $\sigma_i(M)$ for the
 $i$-th singular value of a matrix $M$. \emph{Step 1.} If $\rank B\le k$ and
-$C=A-B$, then $\sigma_{i+k}(A)\le\sigma_i(C)$ (\bk{svd:lem:weyl}). \emph{Step
+$C=A-B$, then $\sigma_{i+k}(A)\le\sigma_i(C)$ for every $i\ge1$ with
+$i+k\le n$ (\bk{svd:lem:weyl}). \emph{Step
 2.} For $i=1$ this gives $\norm C=\sigma_1(C)\ge\sigma_{k+1}(A)$; summing the
 squares over $i$ gives the Frobenius bound.
 \end{essproof}
@@ -165,9 +181,9 @@ $\frac1N\sum_{j>k}s_j^2$.
   \item \exr{svd:exr:det}: for $A\in\K^{n\times n}$ with singular values
         $\sigma_1,\dots,\sigma_n$, $\abs{\det A}=\sigma_1\cdots\sigma_n$
         (\stars{3}).
-  \item \exr{svd:exr:inverse-norm}: for an invertible $A\in\K^{n\times n}$
-        with smallest singular value $\sigma_n$, the operator norm of the
-        inverse is $\norm{A^{-1}}=1/\sigma_n$ (\stars{3}).
+  \item \exr{svd:exr:inverse-norm}: for an invertible $A\in\K^{n\times n}$,
+        $\kappa(A)\ge1$, with equality if and only if $A$ is a positive
+        multiple of a unitary matrix (\stars{2}).
   \item \exr{svd:exr:pinv}: $A=\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}$
         has $\pinv A=\frac1{25}A$, and the minimal-norm least-squares
         solution of $Ax=(1,0)$ is $\frac1{25}(1,2)$ (\stars{3}).

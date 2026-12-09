@@ -36,13 +36,13 @@ order of pairwise contractions is NP-hard in general.
         (\bk{computation:prop:einsum}).
   \item Count the multiplications of each order of pairwise contractions:
         the product of an $m\times n$ and an $n\times p$ matrix costs $mnp$.
-  \item Choose the order with the smallest count, usually the one with the
-        smallest intermediate arrays; the result does not depend on the
-        order.
+  \item Choose the order with the smallest count; the result does not
+        depend on the order, by associativity.
 \end{steps}
-$(AB)x$ costs about $n^3$ multiplications and $A(Bx)$ about $2n^2$
-(\bk{computation:ex:order}); for $A\in\R^{m\times n}$, $B\in\R^{n\times p}$,
-$C\in\R^{p\times q}$, $(AB)C$ is cheaper than $A(BC)$ iff
+For real $n\times n$ matrices $A$, $B$ and $x\in\R^n$, $(AB)x$ costs about
+$n^3$ multiplications and $A(Bx)$ costs $2n^2$ (\bk{computation:ex:order}).
+For $A\in\R^{m\times n}$, $B\in\R^{n\times p}$, $C\in\R^{p\times q}$, $(AB)C$
+costs $mp(n+q)$ and $A(BC)$ costs $nq(m+p)$, so $(AB)C$ is cheaper iff
 $\frac1q+\frac1n<\frac1p+\frac1m$ (\exr{computation:exr:cost}).
 \end{essmethod}
 

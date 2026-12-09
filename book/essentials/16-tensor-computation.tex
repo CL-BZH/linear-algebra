@@ -2,7 +2,8 @@
 \esschapter{ch:computation}{Tensors in Coordinates}{In the standard bases
 a tensor is an array of numbers with $k$ indices, its modes. Every
 \texttt{einsum} expression is a tensor product followed by diagonal
-extractions, sums over repeated indices and a permutation, and the order of
+extractions, sums over the indices absent from the output and a
+permutation, and the order of
 the contractions decides the cost. Unfoldings turn a tensor into matrices
 and mode products apply a matrix along one mode. The CP decomposition
 writes a tensor as a sum of pure tensors, its rank being the least number of
@@ -101,13 +102,16 @@ Let $T\in\R^{n_1\times\dots\times n_k}$, with mode-$j$ unfoldings $T_{(j)}$
 and mode products $\times_j$ (\bk{computation:def:unfolding}). For each mode
 $j$, let $T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD, with $U_j\in\R^{n_j\times
 n_j}$ and $V_j$ orthogonal and singular values
-$\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, and let $G=T\times_1
+$\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, completed by zeros up to index
+$n_j$, and let $G=T\times_1
 U_1\tp\cdots\times_kU_k\tp$. Then $T=G\times_1U_1\cdots\times_kU_k$ and $\norm
 G_F=\norm T_F$ (Frobenius norm: the square root of the sum of the squared
 entries); for each $j$, the rows of $G_{(j)}$ are pairwise orthogonal, row $i$
 having norm $\sigma^{(j)}_i$; and if $T$ has multilinear rank
 $(r_1,\dots,r_k)$, then $G$ vanishes outside its first $r_1\times\dots \times
-r_k$ block. Keeping $s_j\le r_j$ columns of each $U_j$ gives an approximation
+r_k$ block, which gives a Tucker decomposition with a core of that size
+(\bk{computation:def:tucker}). Keeping $s_j\le r_j$ columns of each $U_j$ gives
+an approximation
 that is not in general the best of multilinear rank $(s_1,\dots,s_k)$, but
 whose error in the Frobenius norm is at most $\sqrt k$ times the smallest
 possible.

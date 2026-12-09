@@ -153,28 +153,45 @@ Operators are tensors of type $(1,1)$: $\Lin(V)\cong\dual V\otimes V\cong
 V\otimes\dual V$ (\cref{tensor:thm:hom}), and the components $T^i{}_j$
 are the matrix entries. Bilinear forms are tensors of type $(0,2)$:
 $\Bil(V)\cong\dual V\otimes\dual V$ (\cref{tensor:thm:dual}), with
-components $\beta_{ij}=\beta(e_i,e_j)$. The determinant form of
-$\F^n$ is of type $(0,n)$. On a real space, an inner product is a
+components $\beta_{ij}=\beta(e_i,e_j)$. More generally the $q$-linear
+forms on $V$ are the tensors of type $(0,q)$
+(\cref{tensor:thm:several}(v)); the determinant form of $\F^n$ is of type
+$(0,n)$. On a real space, an inner product is a
 symmetric positive definite (in particular non-degenerate) tensor of type
 $(0,2)$, the \emph{metric tensor} $g_{ij}$; a complex inner product is
 conjugate-linear in one argument, so it is not an element of
 $\dual V\otimes\dual V$.
 \end{example}
 
-\begin{definition}[Contraction]
-\label{tensor-algebra:def:contraction}
-For $1\le a\le p$ and $1\le b\le q$, the \emph{contraction} $C^a_b\colon
-\Tens^p_qV\to\Tens^{p-1}_{q-1}V$ is the linear map that pairs the $a$-th
-vector factor with the $b$-th form factor:
+\begin{lemma}[Contraction]
+\label{tensor-algebra:lem:contraction}
+For $1\le a\le p$ and $1\le b\le q$ there is exactly one linear map
+$C^a_b\colon\Tens^p_qV\to\Tens^{p-1}_{q-1}V$ with
 \[
   C^a_b(v_1\otimes\dots\otimes v_p\otimes\varphi^1\otimes\dots\otimes
   \varphi^q)=\varphi^b(v_a)\,v_1\otimes\dots\widehat{v_a}\dots\otimes v_p
-  \otimes\varphi^1\otimes\dots\widehat{\varphi^b}\dots\otimes\varphi^q.
+  \otimes\varphi^1\otimes\dots\widehat{\varphi^b}\dots\otimes\varphi^q
 \]
-\end{definition}
+for all $v_i\in V$ and $\varphi^j\in\dual V$, where a hat marks a factor
+that is left out.
+\end{lemma}
 
-The right side is multilinear in the $p+q$ arguments, so $C^a_b$ exists
-by the universal property. In components it sums one upper index against
+\begin{proof}
+The right side is $(p+q)$-linear in $(v_1,\dots,v_p,\varphi^1,\dots,
+\varphi^q)$: in $v_a$ and $\varphi^b$ through the scalar $\varphi^b(v_a)$,
+which is linear in each, and in the other arguments through the
+multilinearity of $\otimes$. $\Tens^p_qV$ is a tensor product of $p+q$
+factors, so the universal property (\cref{tensor:thm:several}(i)) gives
+exactly one such linear map.
+\end{proof}
+
+\begin{definition}[Contraction]
+\label{tensor-algebra:def:contraction}
+The map $C^a_b$ of \cref{tensor-algebra:lem:contraction} is the
+\emph{contraction} that pairs the $a$-th vector factor with the $b$-th form
+factor.
+\end{definition}
+ In components it sums one upper index against
 one lower index: $(C^1_1t)^{i_2\dots}{}_{j_2\dots}=\sum_kt^{ki_2\dots}
 {}_{kj_2\dots}$. For an operator ($p=q=1$) the contraction is the trace
 (\cref{tensor:prop:trace}); for $T\otimes v$ with $T\in V\otimes\dual V$
@@ -225,8 +242,12 @@ $T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=0.95,>=Stealth]
-  \foreach \xs/\lab/\ba/\va/\fa/\en in {0/{basis $e_1,e_2$}/1/2/1/e_1,
-      7/{basis $e_1'=2e_1,\ e_2$}/2/1/2/e_1'} {
+  % data: v=(2,1), phi(x)=x_1; the first basis vector is \ba e_1, so the
+  % component of v along it is 2/\ba and phi of it is \ba
+  \foreach \xs/\lab/\ba/\en in {0/{basis $e_1,e_2$}/1/e_1,
+      7/{basis $e_1'=2e_1,\ e_2$}/2/e_1'} {
+    \pgfmathsetmacro{\va}{2/\ba}
+    \pgfmathsetmacro{\fa}{\ba}
     \begin{scope}[xshift=\xs cm]
       \foreach \c in {-1,1,2,3} {
         \draw[blue!40] (\c,-0.6) -- (\c,1.9);
@@ -240,7 +261,8 @@ $T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}.
       \draw[->,very thick,violet] (0,0) -- (2,1) node[above right] {$v$};
       \node at (1,-1.3) {\lab};
       \node[align=left,font=\small] at (1.2,2.6)
-        {$v=\va\,\en+1\,e_2$, $\ \varphi(\en)=\fa$};
+        {$v=\pgfmathprintnumber{\va}\,\en+1\,e_2$,
+         $\ \varphi(\en)=\pgfmathprintnumber{\fa}$};
     \end{scope}
   }
 \end{tikzpicture}
@@ -321,7 +343,7 @@ $\mathcal S^2=\mathcal S$.
 
 For $k=2$ and $V=\F^n$, under the matrix model $x\otimes y=xy\tp$,
 $P_{(2,1)}$ is the transpose, $\Sym^2V$ is the space of symmetric
-matrices, and $\mathcal S(A)=\frac12(A+A\tp)$.
+matrices, and, if $2\ne0$ in $\F$, $\mathcal S(A)=\frac12(A+A\tp)$.
 
 \begin{theorem}[Basis of the symmetric tensors]
 \label{tensor-algebra:thm:sym-basis}
@@ -415,14 +437,33 @@ $\SymP^kV$ is then the right object.
 \label{tensor-algebra:sec:polynomials}
 % =====================================================================
 
+\begin{definition}[Polynomials in several variables]
+\label{tensor-algebra:def:polynomials}
+A \emph{polynomial} in $x_1,\dots,x_n$ over $\F$ is a function
+$c\colon\N^n\to\F$ that vanishes outside a finite set, written
+$\sum_mc_mx^m$ with the \emph{monomials} $x^m=x_1^{m_1}\cdots x_n^{m_n}$;
+the $c_m$ are its \emph{coefficients}. It is \emph{homogeneous of degree
+$k$} if $c_m=0$ whenever $m_1+\dots+m_n\ne k$. Its value at $a\in\F^n$ is
+$\sum_mc_ma_1^{m_1}\cdots a_n^{m_n}$; the map $a\mapsto$ (value at $a$) is
+the associated \emph{polynomial function} on $\F^n$.
+\end{definition}
+
+As for one variable (\cref{eigen:def:polynomial}), polynomials are
+coefficient lists: sums and scalar multiples are taken coefficientwise,
+and the monomials form a basis; those of degree $k$ form a basis of the
+homogeneous polynomials of degree $k$.
+
 A symmetric $k$-linear form $\beta$ on $V$ defines the function
 $p_\beta(v)=\beta(v,\dots,v)$. In the basis
 $(e_i)$, with $v=\sum x_ie_i$,
 \[
   p_\beta(v)=\sum_{i_1,\dots,i_k}\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots
-  x_{i_k},
+  x_{i_k}.
 \]
-a homogeneous polynomial of degree $k$ in the coordinates.
+Collecting the lists $(i_1,\dots,i_k)$ that give the same monomial, the
+right side is the value at $(x_1,\dots,x_n)$ of a homogeneous polynomial
+of degree $k$ in the sense of \cref{tensor-algebra:def:polynomials}; we
+also write $p_\beta$ for this polynomial (its coefficient list).
 
 \begin{lemma}[Polynomials in several variables]
 \label{tensor-algebra:lem:several}
@@ -460,8 +501,11 @@ p_\beta$ is linear.
 values $\beta(e_{i_1},\dots,e_{i_k})$ on sorted lists (the other values
 are equal to these), and these values can be chosen freely: given them,
 define the values on all lists by sorting, and extend to a $k$-linear form
-(\cref{tensor:thm:several}(iii)), which is symmetric because its values on
-basis lists are. So the forms
+(\cref{tensor:thm:several}(iii)). It is symmetric: for $\sigma\in
+\perm_k$, the form $(v_1,\dots,v_k)\mapsto\beta(v_{\sigma(1)},\dots,
+v_{\sigma(k)})$ is $k$-linear and agrees with $\beta$ on lists of basis
+vectors (a rearranged basis list sorts to the same list), so it equals
+$\beta$ by \cref{tensor:thm:several}(iii). So the forms
 $\beta_\alpha$, equal to $1$ on the rearrangements of one sorted list
 $\alpha$ and $0$ on the others, form a basis. The monomials
 $x^\alpha=x_{i_1}\cdots x_{i_k}$ ($\alpha$ sorted) form a basis of the

@@ -55,9 +55,10 @@ positive definite one. The determinant form of $\F^n$ has type $(0,n)$.
 \begin{essdef}[3]{Contraction}{tensor-algebra:def:contraction}
 Let $V$ be a finite-dimensional vector space over $\F$ and $\Tens^p_qV$ the
 space of tensors of type $(p,q)$ on $V$. For $1\le a\le p$ and $1\le b\le q$,
-the contraction $C^a_b\colon\Tens^p_qV \to\Tens^{p-1}_{q-1}V$ is the linear
-map that pairs the $a$-th vector with the $b$-th form: on pure tensors it
-multiplies by $\varphi^b(v_a)$ and removes $v_a$ and $\varphi^b$. On
+the contraction $C^a_b\colon\Tens^p_qV \to\Tens^{p-1}_{q-1}V$ is the unique
+linear map that pairs the $a$-th vector with the $b$-th form: on pure tensors
+it multiplies by $\varphi^b(v_a)$ and removes $v_a$ and $\varphi^b$; it
+exists by the universal property (\bk{tensor-algebra:lem:contraction}). On
 $\Tens^1_1V\cong\Lin(V)$, it is the trace (\bk{tensor:prop:trace}).
 \end{essdef}
 
@@ -72,7 +73,8 @@ $t\in\Tens^p_qV$ of type $(p,q)$ transform as
   Q^{i_p}{}_{k_p}\,P^{l_1}{}_{j_1}\cdots P^{l_q}{}_{j_q}\,
   t^{k_1\dots k_p}{}_{l_1\dots l_q}.
 \]
-For an operator this is $P^{-1}AP$, for a bilinear form $P\tp AP$
+For an operator with matrix $A=(t^i{}_j)$ this is $P^{-1}AP$, for a
+bilinear form with matrix $A=(t_{ij})$ it is $P\tp AP$
 (\exr{tensor-algebra:exr:law}).
 \end{essthm}
 
@@ -134,7 +136,8 @@ $\SymP^kV$ onto the space $\Sym^kV$ of symmetric tensors
 For a symmetric $k$-linear form $\beta$ on $\F^n$, let
 $p_\beta(v)=\beta(v,\dots,v)$. If $k!\ne0$ in $\F$, $\beta\mapsto p_\beta$ is
 a linear isomorphism from the symmetric $k$-linear forms on $\F^n$ onto the
-homogeneous polynomials of degree $k$ in $x_1,\dots,x_n$; if $\F$ is infinite,
+homogeneous polynomials of degree $k$ in $x_1,\dots,x_n$, taken as
+coefficient lists (\bk{tensor-algebra:def:polynomials}); if $\F$ is infinite,
 onto the homogeneous polynomial functions of degree $k$. For $k=2$, this is
 the correspondence between symmetric bilinear and quadratic forms.
 \end{essthm}
@@ -153,8 +156,11 @@ expansion.
         $k=2$ and $2\ne0$ in $\F$,
         $\Tens^2V=\Sym^2V\oplus\{t:P_{(2,1)}t=-t\}$; but for $n=2$ the
         symmetric tensors and the tensors with $P_\sigma t=\sgn(\sigma)t$ for
-        all $\sigma$ do not span $\Tens^3V$
-        (\exr{tensor-algebra:exr:two-three}).
+        all $\sigma$ do not span $\Tens^3V$: if $2\ne0$, the coefficient
+        $t_{ijk}$ of such an alternating $t$ changes sign under every
+        exchange of two indices, and every list in $\{1,2\}^3$ repeats an
+        index, so $t=0$; and $\dim\Sym^3V=4<8=\dim\Tens^3V$
+        (\bk{tensor-algebra:thm:sym-basis}; \exr{tensor-algebra:exr:two-three}).
 \end{tight}
 \end{esspitfall}
 

@@ -142,8 +142,8 @@ tensors.
 
 \begin{theorem}[Existence]
 \label{tensor:thm:exists}
-A tensor product of $V$ and $W$ exists, and it is spanned by the pure
-tensors.
+A tensor product of $V$ and $W$ exists, and every tensor product
+$(X,\tau)$ of $V$ and $W$ is spanned by its pure tensors $\tau(v,w)$.
 \end{theorem}
 
 \begin{proof}
@@ -176,6 +176,11 @@ because $\beta$ is bilinear; so it vanishes on $R$, and by
 U$ with $\tilde\beta(\tau(v,w))=\beta(v,w)$. The elements $\tau(v,w)$ span
 $X$ (the $\delta_{(v,w)}$ span $F$), so a linear map on $X$ is determined
 by its values on them, which gives uniqueness.
+
+\emph{Step 4: any tensor product.} If $(X',\tau')$ is another tensor
+product, the isomorphism $\phi\colon X\to X'$ of \cref{tensor:thm:unique}
+satisfies $\phi(\tau(v,w))=\tau'(v,w)$; it maps the spanning set of the
+$\tau(v,w)$ onto the $\tau'(v,w)$, which therefore span $X'$.
 \end{proof}
 
 \begin{keyidea}
@@ -237,8 +242,14 @@ isomorphism.
     }
   }
   \draw (0,0) grid[step=1] (4,-3);
-  \foreach \i/\v in {0/1,1/2,2/3} \node at (-0.7,-\i-0.5) {$\v$};
-  \foreach \j/\v in {0/1,1/0,2/2,3/1} \node at (\j+0.5,0.6) {$\v$};
+  \foreach \i in {0,1,2} {
+    \pgfmathsetmacro{\v}{\xs[\i]}
+    \node at (-0.7,-\i-0.5) {$\pgfmathprintnumber{\v}$};
+  }
+  \foreach \j in {0,1,2,3} {
+    \pgfmathsetmacro{\v}{\ys[\j]}
+    \node at (\j+0.5,0.6) {$\pgfmathprintnumber{\v}$};
+  }
   \node at (-0.7,0.6) {$x\backslash y$};
   \node at (2,-3.8) {$x\otimes y=xy\tp$, rank $1$};
   \begin{scope}[xshift=8cm]
@@ -309,8 +320,10 @@ computing it is hard.
 \begin{theorem}[$\dual V\otimes W\cong\Lin(V,W)$]
 \label{tensor:thm:hom}
 The linear map $\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with
-$\Phi(\varphi\otimes w)(v)=\varphi(v)\,w$ is an isomorphism. In bases,
-$\Phi$ sends $\sum_{i,j}c_{ij}\varphi_i\otimes w_j$ to the map whose matrix
+$\Phi(\varphi\otimes w)(v)=\varphi(v)\,w$ is an isomorphism. If
+$v_1,\dots,v_m$ is a basis of $V$ with dual basis $\varphi_1,\dots,
+\varphi_m$ and $w_1,\dots,w_n$ is a basis of $W$, $\Phi$ sends
+$\sum_{i,j}c_{ij}\varphi_i\otimes w_j$ to the map whose matrix
 is $(c_{ij})\tp$; the linear maps of rank one are exactly the images of
 the non-zero pure tensors.
 \end{theorem}
@@ -322,10 +335,12 @@ is $E_{ji}$. So $\Phi$ maps a basis to a basis, and is an isomorphism; the
 matrix of $\Phi(\sum c_{ij}\varphi_i\otimes w_j)$ is $\sum c_{ij}E_{ji}$.
 A non-zero pure tensor $\varphi\otimes w$ has $\varphi\ne0$ and $w\ne0$
 (if $\varphi=0$ or $w=0$, then $\varphi\otimes w=0$ by bilinearity), so it
-gives $v\mapsto\varphi(v)w$, of rank $1$; conversely a rank-one map has image
-$\spn(w)$, so it is
-$v\mapsto\varphi(v)w$ for the linear form $\varphi$ of its coordinate along
-$w$.
+gives $v\mapsto\varphi(v)w$, of rank $1$. Conversely, let $T$ have rank
+one, with image $\spn(w)$, $w\ne0$. Let $c\colon\spn(w)\to\F$ be the
+coordinate map in the basis $(w)$, which is linear, and
+$\varphi=c\circ T\in\dual V$, linear as a composite of linear maps. Then
+$Tv=c(Tv)\,w=\varphi(v)w$, so $T=\Phi(\varphi\otimes w)$, with
+$\varphi\otimes w\ne0$ since $T\ne0$.
 \end{proof}
 
 In physics notation $\Phi(\varphi\otimes w)=|w\rangle\langle\varphi|$; in
@@ -381,7 +396,10 @@ $(S\otimes T)(S'\otimes T')=SS'\otimes TT'$, and $\id\otimes\id=\id$.
 \begin{proof}
 $(v,w)\mapsto Sv\otimes Tw$ is bilinear; apply the universal property. Both
 sides of the composition rule are linear and agree on pure tensors:
-$(S\otimes T)(S'v\otimes T'w)=SS'v\otimes TT'w$.
+$(S\otimes T)(S'v\otimes T'w)=SS'v\otimes TT'w$; pure tensors span
+(\cref{tensor:thm:exists}), so the two sides are equal. Likewise
+$(\id\otimes\id)(v\otimes w)=v\otimes w=\id(v\otimes w)$, so
+$\id\otimes\id=\id$.
 \end{proof}
 
 \begin{definition}[Kronecker product]
@@ -514,8 +532,19 @@ $X=V_1\otimes\dots\otimes V_k$ and $\tau(v_1,\dots,v_k)=v_1\otimes\dots
         S_1S'_1\otimes\dots\otimes S_kS'_k$. In the bases of (ii), ordered
         lexicographically, its matrix is the Kronecker product
         $A_1\otimes\dots\otimes A_k$ of the matrices of the $S_j$
-        (computed from the left); so the product and transpose rules of
-        \cref{tensor:prop:kronecker} hold factor by factor.
+        (computed from the left): the entry in row $(i_1,\dots,i_k)$ and
+        column $(l_1,\dots,l_k)$ is $\prod_j(A_j)_{i_jl_j}$. So
+        $(A_1\otimes\dots\otimes A_k)(B_1\otimes\dots\otimes B_k)=
+        A_1B_1\otimes\dots\otimes A_kB_k$ when the products are defined,
+        and $(A_1\otimes\dots\otimes A_k)\tp=A_1\tp\otimes\dots\otimes
+        A_k\tp$.
+  \item The linear map $\dual{V_1}\otimes\dots\otimes\dual{V_k}\to
+        \dual{(V_1\otimes\dots\otimes V_k)}$ induced by
+        $(\varphi^1,\dots,\varphi^k)\mapsto\bigl(v_1\otimes\dots\otimes
+        v_k\mapsto\prod_j\varphi^j(v_j)\bigr)$ is an isomorphism, and so is
+        $\theta\mapsto\bigl((v_1,\dots,v_k)\mapsto\theta(v_1\otimes\dots
+        \otimes v_k)\bigr)$ from $\dual{(V_1\otimes\dots\otimes V_k)}$ onto
+        the space of $k$-linear forms on $V_1\times\dots\times V_k$.
 \end{enumerate}
 \end{theorem}
 
@@ -551,16 +580,37 @@ $k$-linear; apply the universal property. Both sides of the composition
 rule are linear and agree on pure tensors, which span. The coefficient of
 $w^{(1)}_{i_1}\otimes\dots\otimes w^{(k)}_{i_k}$ in the image of
 $v^{(1)}_{l_1}\otimes\dots\otimes v^{(k)}_{l_k}$ is
-$\prod_j(A_j)_{i_jl_j}$, and by \cref{tensor:prop:kronecker} applied
-$k-1$ times this is the entry of $(\cdots(A_1\otimes A_2)\otimes\dots)
-\otimes A_k$ in lexicographic order.
-\end{proof}
+$\prod_j(A_j)_{i_jl_j}$. We show by induction on $k$ that this is the
+entry of $K_k=(\cdots(A_1\otimes A_2)\otimes\dots)\otimes A_k$ in row
+$(i_1,\dots,i_k)$ and column $(l_1,\dots,l_k)$, in lexicographic order.
+For $k=1$ there is nothing to prove. If it holds for $K_{k-1}$, then by
+\cref{tensor:prop:kronecker} the entry of $K_k=K_{k-1}\otimes A_k$ in row
+$(I',i_k)$ and column $(L',l_k)$, with $I'=(i_1,\dots,i_{k-1})$ and
+$L'=(l_1,\dots,l_{k-1})$, is $(K_{k-1})_{I'L'}(A_k)_{i_kl_k}=\prod_{j\le
+k}(A_j)_{i_jl_j}$; and the lexicographic order on the pairs $(I',i_k)$,
+with $I'$ in lexicographic order, is the lexicographic order on the
+$k$-tuples. The product rule is the composition rule in matrices
+(\cref{linear-maps:thm:composite}). For the transpose, the entry of
+$K_k\tp$ in row $I$, column $L$ is $\prod_j(A_j)_{l_ji_j}=\prod_j
+(A_j\tp)_{i_jl_j}$, the entry of $A_1\tp\otimes\dots\otimes A_k\tp$.
 
-With $U=\F$ in the universal property, the $k$-linear forms on
-$V_1\times\dots\times V_k$ correspond to the linear forms on
-$V_1\otimes\dots\otimes V_k$; by (ii) and the forms $\theta_L$ of its
-proof, these are $\dual{V_1}\otimes\dots\otimes\dual{V_k}$, as in
-\cref{tensor:thm:dual}.
+(v) For fixed $\varphi^1,\dots,\varphi^k$, the map $(v_1,\dots,v_k)
+\mapsto\prod_j\varphi^j(v_j)$ is $k$-linear, so it induces a linear form
+$\theta_{\varphi}$ on $V_1\otimes\dots\otimes V_k$ by (i). The map
+$(\varphi^1,\dots,\varphi^k)\mapsto\theta_\varphi$ is $k$-linear (for
+instance $\theta$ for $\varphi^1+\psi^1$ and the sum of the two $\theta$'s
+agree on pure tensors, which span), so it induces the linear map of the
+statement. It sends the basis $\varphi^{(1)}_{l_1}\otimes\dots\otimes
+\varphi^{(k)}_{l_k}$ of $\dual{V_1}\otimes\dots\otimes\dual{V_k}$ (by (ii)
+applied to the dual bases) to the form $\theta_L$ of the proof of (ii).
+The $\theta_L$ satisfy $\theta_L(v^{(1)}_{i_1}\otimes\dots\otimes
+v^{(k)}_{i_k})=\delta_{IL}$, so they are the dual basis of the basis of
+(ii): the map sends a basis to a basis and is an isomorphism. The second
+map is linear. It is injective: if $\theta$ vanishes on all pure tensors,
+which span, then $\theta=0$. It is surjective: a $k$-linear form $\beta$
+is $\beta=\tilde\beta\circ\tau$ for a linear form $\tilde\beta$, by the
+universal property with $U=\F$.
+\end{proof}
 
 \begin{proposition}[Associativity and commutativity]
 \label{tensor:prop:associative}
@@ -580,9 +630,12 @@ W\to(U\otimes V)\otimes W$; likewise $U\otimes V\otimes W\to U\otimes
 (V\otimes W)$. Each sends the basis $u_i\otimes v_j\otimes w_k$
 (\cref{tensor:thm:several}) to the basis $(u_i\otimes v_j)\otimes w_k$,
 resp.\ $u_i\otimes(v_j\otimes w_k)$ (\cref{tensor:thm:basis} applied
-twice), so it is an isomorphism; its inverse sends $(u\otimes v)\otimes
-w\mapsto u\otimes v\otimes w$, as both are linear and agree on the basis
-and then, by multilinearity, on these tensors.
+twice), so it is an isomorphism. Its inverse $\psi$ sends $(u\otimes
+v)\otimes w$ to $u\otimes v\otimes w$ for all $u,v,w$: the maps
+$(u,v,w)\mapsto\psi((u\otimes v)\otimes w)$ and $(u,v,w)\mapsto u\otimes
+v\otimes w$ are trilinear and agree on lists of basis vectors, so they are
+equal (\cref{tensor:thm:several}(iii)). Likewise for $U\otimes(V\otimes
+W)$.
 
 \emph{Step 2: the other maps.} $(v,w)\mapsto w\otimes v$ is bilinear and
 sends the basis $v_j\otimes w_k$ to the basis $w_k\otimes v_j$;

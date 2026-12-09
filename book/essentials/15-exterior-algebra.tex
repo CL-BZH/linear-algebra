@@ -44,9 +44,12 @@ $\tilde\delta_J(e_I)=\delta_{IJ}$, which gives independence.
 Let $V$ be a finite-dimensional vector space over $\F$ and $k,l\ge0$. There is
 a unique bilinear map $\Ext^kV\times\Ext^lV\to\Ext^{k+l}V$ with
 $(v_1\wedge\dots\wedge v_k)\wedge(w_1\wedge\dots\wedge w_l)=v_1\wedge\dots
-\wedge v_k\wedge w_1\wedge\dots\wedge w_l$. It is associative, and
+\wedge v_k\wedge w_1\wedge\dots\wedge w_l$; for $k=0$ or $l=0$ it is
+multiplication by the scalar. It is associative, and
 $\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$ for $\alpha\in\Ext^kV$,
-$\beta\in\Ext^lV$.
+$\beta\in\Ext^lV$. With it, the exterior algebra $\Ext(V)=
+\bigoplus_{k=0}^n\Ext^kV$ is an associative algebra with unit $1\in
+\Ext^0V$, of dimension $2^n$, $n=\dim V$.
 \end{essthm}
 
 \begin{essex}[3]{Wedges in $\R^2$ and $\R^3$}{exterior:ex:wedge}
@@ -82,8 +85,9 @@ normalisation that differs between authors.
   \item Not every element of an exterior power $\Ext^kV$ is a wedge of vectors
         (decomposable): $\omega=e_1\wedge e_2+e_3\wedge e_4\in\Ext^2\R^4$ has
         $\omega\wedge\omega=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0$, while a
-        decomposable $\omega$ has $\omega\wedge\omega=0$
-        (\exr{exterior:exr:decomposable}).
+        decomposable $\omega=v_1\wedge v_2$ has $\omega\wedge\omega=
+        v_1\wedge v_2\wedge v_1\wedge v_2=0$, a repeated factor
+        (\bk{exterior:lem:alternating}; \exr{exterior:exr:decomposable}).
 \end{tight}
 \end{esspitfall}
 
@@ -97,8 +101,8 @@ normalisation that differs between authors.
   \item The coefficient of $e_{i_1}\wedge\dots\wedge e_{i_k}$,
         $i_1<\dots<i_k$, is the $k\times k$ minor on the rows
         $i_1,\dots,i_k$ of the $n\times k$ matrix whose columns are the
-        coordinates of $v_1,\dots,v_k$ (the formula after
-        \bk{exterior:thm:basis}; \bk{exterior:ex:wedge}).
+        coordinates of $v_1,\dots,v_k$ (\bk{exterior:cor:coordinates};
+        \bk{exterior:ex:wedge}).
   \item Read the answer: the wedge is $0$ iff the list $v_1,\dots,v_k$ is
         dependent (\bk{exterior:prop:subspaces}); for $k=n$ the only
         coefficient is the determinant of that matrix.
@@ -134,19 +138,20 @@ $\det(AB)=\sum_{\abs I=k}\det A_{\cdot,I}\det B_{I,\cdot}$
 (\bk{exterior:cor:cauchy-binet}).
 \end{essthm}
 
-\begin{essthm}[1]{Alternating forms}{exterior:rem:forms}
+\begin{essthm}[2]{Exterior powers of the dual}{exterior:prop:dual}
 For a finite-dimensional vector space $V$ over $\F$ and $k\ge1$,
 $\dual{(\Ext^kV)}$ is the space of alternating $k$-linear forms on $V$, and
 the pairing $\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge
-v_k}=\det(\varphi^i(v_j))$ identifies it with $\Ext^k\dual V$
-(\exr{exterior:exr:dual}). Smooth fields of such forms are the differential
-forms.
+v_k}=\det(\varphi^i(v_j))$ identifies it with $\Ext^k\dual V$; the bases
+$\varepsilon^I$ and $e_J$ are dual. Smooth fields of such forms are the
+differential forms (\bk{exterior:rem:forms}).
 \end{essthm}
 
 \esssection{Inner products, orientation and the Hodge star}
 
 \begin{essthm}[3]{Inner product on $\Ext^kV$}{exterior:prop:inner}
-If $V$ is a finite-dimensional real inner product space and $k\ge1$, there is
+If $V$ is a finite-dimensional real inner product space and $k\ge1$ (for
+$k=0$, $\inner ab=ab$ on $\Ext^0V=\R$), there is
 a unique inner product on $\Ext^kV$ with $\inner{v_1\wedge\dots\wedge
 v_k}{w_1\wedge\dots\wedge w_k}= \det(\inner{v_i}{w_j})_{i,j}$. The basis
 $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, built from an
@@ -160,10 +165,11 @@ $v_i$.
 Let $V$ be a real inner product space of finite dimension $n$ and $0\le k\le
 n$. An orientation of $V$ is a choice of one of the two unit vectors
 $\mathrm{vol}$ of the line $\Ext^nV$; an orthonormal basis $e_1,\dots,e_n$ is
-positive if $e_1\wedge\dots\wedge e_n=\mathrm{vol}$
-(\bk{exterior:def:volume}). There is a unique linear
+positive if $e_1\wedge\dots\wedge e_n=\mathrm{vol}$, and such bases exist
+(\bk{exterior:def:volume}). Fix an orientation. There is a unique linear
 $\star\colon\Ext^kV\to\Ext^{n-k}V$ with $\alpha\wedge\star\beta=\inner\alpha
-\beta\,\mathrm{vol}$. For a positive orthonormal basis, $I=\{i_1<\dots<i_k\}$
+\beta\,\mathrm{vol}$ for all $\alpha,\beta\in\Ext^kV$. For a positive
+orthonormal basis, $I=\{i_1<\dots<i_k\}$
 and $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $\star e_I=\sgn(I,I^c)e_{I^c}$,
 where $I^c$ is the complement of $I$ in increasing order and $\sgn(I,I^c)$ the
 sign of the permutation $(i_1,\dots,i_k,I^c)$; and $\star\star=(-1)^{k(n-k)}$
@@ -199,8 +205,9 @@ in that basis.
         product (\stars{3}).
   \item \exr{exterior:exr:cauchy-binet}: for a $2\times3$ matrix $A$ and
         $B=A\tp$, both sides of Cauchy--Binet equal $6$ (\stars{2}).
-  \item \exr{exterior:exr:dual}: for a finite-dimensional vector space $V$,
-        $\Ext^k\dual V$ is dual to $\Ext^kV$ through $\det(\varphi^i(v_j))$
+  \item \exr{exterior:exr:dual}: in $\R^3$,
+        $\pair{\varepsilon^1\wedge\varepsilon^2+\varepsilon^2\wedge
+        \varepsilon^3}{u\wedge w}=7$ for $u=(1,2,0)$, $w=(0,1,3)$
         (\stars{1}).
   \item \exr{exterior:exr:star-star}: on $\Ext^kV$, for an oriented real inner
         product space $V$ of dimension $n$, $\star\star=(-1)^{k(n-k)}$, which

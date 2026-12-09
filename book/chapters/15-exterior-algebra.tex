@@ -35,9 +35,25 @@ Throughout, $V$ is a vector space over $\F$ of dimension $n$, with basis
 $e_1,\dots,e_n$, and $k\ge0$.
 
 A $k$-linear map $\alpha\colon V^k\to U$ is \emph{alternating} if it
-vanishes whenever two of its arguments are equal. The four properties of
-\cref{determinants:lem:alternating} hold for such maps, with the same
-proof, which uses only multilinearity and this vanishing.
+vanishes whenever two of its arguments are equal.
+
+\begin{lemma}[Alternating maps with values in a space]
+\label{exterior:lem:alternating}
+The four properties of \cref{determinants:lem:alternating} hold for an
+alternating $k$-linear map $\alpha\colon V^k\to U$, with values in any
+vector space $U$.
+\end{lemma}
+
+\begin{proof}
+For every $\lambda\in\dual U$, $\lambda\circ\alpha$ is an alternating
+$k$-linear form on $V$, so it has the four properties. Each property is
+an equality $x=y$ between two vectors of $U$ built from values of
+$\alpha$ (for instance $x=\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})$ and
+$y=\sgn\sigma\,\alpha(v_1,\dots,v_k)$), and we know $\lambda(x)=\lambda(y)$,
+that is $\lambda(x-y)=0$, for every $\lambda\in\dual U$. Since the map
+$\iota\colon U\to\bidual U$ is injective (\cref{duality:thm:double-dual}),
+a vector on which every linear form vanishes is $0$; so $x=y$.
+\end{proof}
 
 % =====================================================================
 \section{Exterior powers}
@@ -91,7 +107,7 @@ word for word.
 
 Elements of $\Ext^kV$ are \emph{$k$-vectors}; those of the form
 $v_1\wedge\dots\wedge v_k$ are \emph{decomposable}. By
-\cref{determinants:lem:alternating}, applied to the alternating map
+\cref{exterior:lem:alternating}, applied to the alternating map
 $\wedge$:
 \begin{itemize}
   \item exchanging two factors changes the sign, and
@@ -131,20 +147,32 @@ $\sum_Ic_Ie_I=0$ gives $c_J=0$.
 $k>n$.
 \end{proof}
 
-The proof also gives the coordinates of a decomposable vector: if the
-columns of $M\in\Fmn nk$ are the coordinates of $v_1,\dots,v_k$, then
+\begin{corollary}[Coordinates of a decomposable vector]
+\label{exterior:cor:coordinates}
+Let $1\le k\le n$. If the columns of $M\in\Fmn nk$ are the coordinates of
+$v_1,\dots,v_k$, then
 \[
   v_1\wedge\dots\wedge v_k=\sum_{\abs I=k}\det M_{I}\,e_I,
 \]
 where $M_I$ is the $k\times k$ submatrix of the rows in $I$. For $k=n$ this
 is $\det M\,e_1\wedge\dots\wedge e_n$.
+\end{corollary}
+
+\begin{proof}
+Write $v_1\wedge\dots\wedge v_k=\sum_Ic_Ie_I$ in the basis of
+\cref{exterior:thm:basis}. The forms $\tilde\delta_J$ of its proof satisfy
+$\tilde\delta_J(e_I)=\delta_{IJ}$, so $c_J=\tilde\delta_J(v_1\wedge\dots
+\wedge v_k)=\delta_J(v_1,\dots,v_k)$, the determinant of the matrix whose
+entry $(r,s)$ is the $j_r$-th coordinate of $v_s$, that is $\det M_J$.
+\end{proof}
 
 \begin{remark}[Alternating tensors]
 \label{exterior:rem:alternating-tensors}
 If $k!\ne0$ in $\F$, $\Ext^kV$ can also be realised inside $\Tens^kV$, as
 the alternating tensors $\{t:P_\sigma t=\sgn(\sigma)t\}$ (compare
 \cref{tensor-algebra:sec:symmetric}), the image of the antisymmetriser
-$\frac1{k!}\sum_\sigma\sgn(\sigma)P_\sigma$. Some texts (Johnston, Greub
+$\frac1{k!}\sum_\sigma\sgn(\sigma)P_\sigma$; we do not prove this (Greub,
+\emph{Multilinear Algebra}, Section~5.3). Some texts (Johnston, Greub
 in part) work with this model, in which
 $v_1\wedge v_2=\frac12(v_1\otimes v_2-v_2\otimes v_1)$ up to a
 normalisation that differs between authors. The quotient definition used
@@ -173,20 +201,34 @@ For $k=0$ or $l=0$ the product is multiplication by the scalar.
 If $k=0$ or $l=0$, the product is defined as multiplication by the scalar,
 which is bilinear. Let $k,l\ge1$.
 
-\emph{Existence.} Fix $w_1,\dots,w_l$. The map $(v_1,\dots,v_k)\mapsto
-v_1\wedge\dots\wedge w_l$ is $k$-linear and alternating, so it induces a
-linear map $L_w\colon\Ext^kV\to\Ext^{k+l}V$. For fixed $\alpha$,
-$(w_1,\dots,w_l)\mapsto L_w(\alpha)$ is $l$-linear and alternating (check
-on decomposable $\alpha$, then by linearity), so it induces a linear map
-on $\Ext^lV$. This defines $\alpha\wedge\beta$, bilinear, with the given
-values; uniqueness holds because decomposable vectors span.
+\emph{Existence.} Fix $w=(w_1,\dots,w_l)$. The map $(v_1,\dots,v_k)
+\mapsto v_1\wedge\dots\wedge v_k\wedge w_1\wedge\dots\wedge w_l$ is
+$k$-linear and alternating, so it induces a linear map
+$L_w\colon\Ext^kV\to\Ext^{k+l}V$. For fixed $\alpha$, the map
+$w\mapsto L_w(\alpha)$ is $l$-linear and alternating: for decomposable
+$\alpha=v_1\wedge\dots\wedge v_k$, $L_w(\alpha)=v_1\wedge\dots\wedge
+w_l$ is so; a general $\alpha$ is a combination $\sum_ic_i\alpha_i$ of
+decomposable vectors, and $L_w(\alpha)=\sum_ic_iL_w(\alpha_i)$ is a
+combination of $l$-linear alternating maps of $w$. So it induces a linear
+map $R_\alpha\colon\Ext^lV\to\Ext^{k+l}V$ with $R_\alpha(w_1\wedge\dots
+\wedge w_l)=L_w(\alpha)$, and we put $\alpha\wedge\beta=R_\alpha(\beta)$.
+This is linear in $\beta$. It is linear in $\alpha$: $R_{\alpha+\alpha'}$
+and $R_\alpha+R_{\alpha'}$ agree on decomposable vectors, since $L_w$ is
+linear, and decomposable vectors span; likewise for $R_{c\alpha}$ and
+$cR_\alpha$. It has the given values, and it is unique because a bilinear
+map is determined by its values on pairs of decomposable vectors, which
+span.
 
 \emph{Associativity} holds on decomposable vectors (both sides are the
-wedge of all the factors), hence everywhere.
+wedge of all the factors); both sides are trilinear and decomposable
+vectors span, so it holds everywhere.
 
-\emph{Graded commutativity.} Moving each of the $l$ factors $w_j$ past the
-$k$ factors $v_i$ takes $kl$ exchanges of adjacent factors, each changing
-the sign.
+\emph{Graded commutativity.} For decomposable $\alpha$ and $\beta$, moving
+each of the $l$ factors $w_j$ past the $k$ factors $v_i$ takes $kl$
+exchanges of adjacent factors, each changing the sign
+(\cref{exterior:lem:alternating}). Both sides of $\beta\wedge\alpha=
+(-1)^{kl}\alpha\wedge\beta$ are bilinear in $(\alpha,\beta)$, and
+decomposable vectors span, so it holds everywhere.
 \end{proof}
 
 In particular $v\wedge v=0$ and $v\wedge w=-w\wedge v$ for vectors, while
@@ -297,7 +339,7 @@ $v_i$ being independent); apply (i).
 is the change-of-basis matrix of the common span, invertible. Extend
 $v_1,\dots,v_k$ to a basis of $V$. In it the coordinate matrix of
 $w_1,\dots,w_k$ is $M=\begin{psmallmatrix}C\\0\end{psmallmatrix}$, so by
-the formula after \cref{exterior:thm:basis},
+\cref{exterior:cor:coordinates},
 $w_1\wedge\dots\wedge w_k=\sum_I\det M_I\,v_I=\det C\,v_1\wedge\dots\wedge
 v_k$: every $I\ne\{1,\dots,k\}$ contains a zero row. And $\det C\ne0$.
 Conversely, if $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots
@@ -311,8 +353,8 @@ the same dimension $k$.
 So a $k$-dimensional subspace is determined by the line of $\Ext^kV$
 spanned by the wedge of any of its bases: this embeds the set of
 $k$-dimensional subspaces (the \emph{Grassmannian}) into the lines of
-$\Ext^kV$, and the coordinates $\det M_I$ are its \emph{Plücker
-coordinates}.
+$\Ext^kV$, and the coordinates $\det M_I$ of
+\cref{exterior:cor:coordinates} are its \emph{Plücker coordinates}.
 
 % =====================================================================
 \section{Induced maps and determinants}
@@ -335,8 +377,8 @@ $(v_1,\dots,v_k)\mapsto Tv_1\wedge\dots\wedge Tv_k$ is $k$-linear and
 alternating, which gives existence and uniqueness. The composition rule
 holds on decomposable vectors. For the matrix, $\Ext^kT(e_I)=
 Te_{i_1}\wedge\dots\wedge Te_{i_k}$, and the columns of $A$ in positions
-$I$ are the coordinates of these vectors; by the formula after
-\cref{exterior:thm:basis}, the coefficient of $f_J$ is $\det A_{J,I}$.
+$I$ are the coordinates of these vectors; by
+\cref{exterior:cor:coordinates}, the coefficient of $f_J$ is $\det A_{J,I}$.
 \end{proof}
 
 \begin{theorem}[The determinant as the top exterior power]
@@ -378,13 +420,45 @@ vectors of $\R^3$ this is Lagrange's identity
 $\norm u^2\norm v^2-(u\dotp v)^2=\norm{u\times v}^2$, for the cross product
 of \cref{exterior:def:cross} below.
 
+\begin{proposition}[Exterior powers of the dual]
+\label{exterior:prop:dual}
+Let $k\ge1$. The map $\theta\mapsto\theta\circ\wedge$ is an isomorphism
+from $\dual{(\Ext^kV)}$ onto the space of alternating $k$-linear forms on
+$V$. There is a unique bilinear pairing $\Ext^k\dual V\times\Ext^kV\to\F$
+with
+\[
+  \pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge v_k}=
+  \det\bigl(\varphi^i(v_j)\bigr),
+\]
+and it is non-degenerate: with $(\varepsilon^i)$ dual to $(e_i)$ and
+$\varepsilon^I=\varepsilon^{i_1}\wedge\dots\wedge\varepsilon^{i_k}$, the
+bases $(\varepsilon^I)$ and $(e_J)$ are dual to each other. So it
+identifies $\Ext^k\dual V$ with $\dual{(\Ext^kV)}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Forms.} $\theta\mapsto\theta\circ\wedge$ is linear; it is injective
+because decomposable vectors span, and surjective by the universal
+property with $U=\F$.
+
+\emph{The pairing.} For fixed $v_1,\dots,v_k$, the map $(\varphi^1,\dots,
+\varphi^k)\mapsto\det(\varphi^i(v_j))$ is $k$-linear and alternating (the
+$\varphi^i$ index the rows; \cref{determinants:cor:consequences}(ii)), so
+it induces a linear form on $\Ext^k\dual V$; the result is $k$-linear and
+alternating in the $v_j$ (the columns), so it induces a bilinear pairing,
+by the argument of the existence proof of \cref{exterior:prop:wedge}. It
+is unique because decomposable vectors span.
+
+\emph{Dual bases.} $\pair{\varepsilon^I}{e_J}=\det(\varepsilon^{i_r}
+(e_{j_s}))_{r,s}$; if $I=J$ the matrix is the identity, and if $I\ne J$
+some $i_r\notin J$ and row $r$ is zero. So the bases are dual, and the
+map $\Ext^k\dual V\to\dual{(\Ext^kV)}$ given by the pairing sends a basis
+to a basis.
+\end{proof}
+
 \begin{remark}[Forms]
 \label{exterior:rem:forms}
-By the universal property, $\dual{(\Ext^kV)}$ is the space of alternating
-$k$-linear forms on $V$, and the pairing
-$\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge v_k}=
-\det\bigl(\varphi^i(v_j)\bigr)$ identifies it with $\Ext^k\dual V$
-(\cref{exterior:exr:dual}). Alternating forms that depend smoothly on a
+Alternating forms that depend smoothly on a
 point are the differential forms of \emph{Advanced Calculus for Machine
 Learning}, where $\wedge$ and the formulas of this chapter are used to
 integrate over surfaces.
@@ -406,7 +480,9 @@ There is a unique inner product on $\Ext^kV$ with
   \det\bigl(\inner{v_i}{w_j}\bigr)_{i,j}.
 \]
 The basis $(e_I)$ is orthonormal for it, and $\norm{v_1\wedge\dots\wedge
-v_k}^2=\det G$, where $G_{ij}=\inner{v_i}{v_j}$ is the Gram matrix.
+v_k}^2=\det G$, where $G_{ij}=\inner{v_i}{v_j}$ is the Gram matrix. For
+$k=0$, $\Ext^0V=\R$ carries the inner product $\inner ab=ab$ (the
+determinant of the empty matrix being $1$).
 \end{proposition}
 
 \begin{proof}
@@ -431,7 +507,9 @@ $v_1\wedge\dots\wedge v_k=f_1\wedge\dots\wedge f_k=\norm{f_1}\cdots
 u_k}^2=\det I_k=1$ by \cref{exterior:prop:inner}. So
 $\norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\cdots\norm{f_k}$, ``base times
 heights'': the $k$-dimensional volume of the parallelepiped spanned by the
-$v_i$, for any $k\le n$. For a dependent list both sides are $0$.
+$v_i$, for any $k\le n$. For a dependent list, Gram--Schmidt does not
+apply, but $v_1\wedge\dots\wedge v_k=0$ (\cref{exterior:lem:alternating}):
+the parallelepiped is flat and its $k$-dimensional volume is $0$.
 
 The line $\Ext^nV$ has exactly two unit vectors, $\pm w/\norm w$ for any
 $w\ne0$ in it; by \cref{exterior:prop:inner}, $e_1\wedge\dots\wedge e_n$
@@ -444,6 +522,10 @@ the line $\Ext^nV$, the \emph{volume element} $\mathrm{vol}$; an
 orthonormal basis is \emph{positive} if $e_1\wedge\dots\wedge e_n=
 \mathrm{vol}$.
 \end{definition}
+
+Positive orthonormal bases exist (for $n\ge1$): for any orthonormal basis,
+$e_1\wedge\dots\wedge e_n=\pm\mathrm{vol}$, and if it is $-\mathrm{vol}$,
+the orthonormal basis $-e_1,e_2,\dots,e_n$ gives $\mathrm{vol}$.
 
 \begin{theorem}[Hodge star]
 \label{exterior:thm:hodge}
@@ -575,12 +657,11 @@ Check Cauchy--Binet for $A=\begin{psmallmatrix}1&2&0\\0&1&1
 \end{psmallmatrix}$ and $B=A\tp$.
 \end{exercise}
 
-\begin{exercise}[The dual of an exterior power]
+\begin{exercise}[A pairing in $\R^3$]
 \label{exterior:exr:dual}
-Show that $\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge
-v_k}=\det(\varphi^i(v_j))$ defines a non-degenerate pairing of
-$\Ext^k\dual V$ with $\Ext^kV$, and find the basis of $\Ext^k\dual V$
-dual to $(e_I)$.
+In $\R^3$, with the pairing of \cref{exterior:prop:dual}, compute
+$\pair{\varepsilon^1\wedge\varepsilon^2+\varepsilon^2\wedge\varepsilon^3}
+{u\wedge w}$ for $u=(1,2,0)$ and $w=(0,1,3)$.
 \end{exercise}
 
 \begin{exercise}[The star twice]

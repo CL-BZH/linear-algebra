@@ -214,7 +214,8 @@ test.
 (iii) Associativity and neutrality of $\id$ hold for all maps. For the
 first distributive law, $((S_1+S_2)T)u=S_1Tu+S_2Tu$. For the second,
 $S(T_1+T_2)u=S(T_1u+T_2u)=ST_1u+ST_2u$, which uses the linearity of $S$.
-The last identities are checked in the same way.
+Finally $((aS)T)u=a\,S(Tu)=(a(ST))u$, and $(S(aT))u=S(a\,Tu)=a\,S(Tu)$ by
+the linearity of $S$.
 \end{proof}
 
 Composition of operators is not commutative. On $\R^2$, let $P$ be the
@@ -256,8 +257,10 @@ Conversely, if $\Ker T=\{0\}$ and $Tu=Tv$, then $T(u-v)=0$, so $u-v=0$.
 \leavevmode
 \begin{enumerate}
   \item For $D\colon\Poly(\R)\to\Poly(\R)$, $\Ker D$ is the constant
-        polynomials, and $\Img D=\Poly(\R)$ (every polynomial is the
-        derivative of a polynomial).
+        polynomials (if $p=a_0+a_1t+\dots+a_mt^m$ has $p'=a_1+2a_2t+\dots+
+        ma_mt^{m-1}$ equal to the zero function, then $ka_k=0$ for $k\ge1$
+        by \cref{dimension:lem:roots}, so $p=a_0$), and $\Img D=\Poly(\R)$
+        (every polynomial is the derivative of a polynomial).
   \item For $T_A\colon\F^n\to\F^m$, $\Ker T_A$ is the solution set of the
         homogeneous system $Ax=0$, and $\Img T_A$ is the span of the
         columns of $A$ (\cref{linear-maps:def:matrix-vector}).
@@ -453,7 +456,8 @@ $\mathcal B$, $\mathcal C$ of $U$, $V$, $W$. Then
   \mat{T;\mathcal A,\mathcal B}.
 \]
 Consequently matrix multiplication is associative,
-$(AB)C=A(BC)$, and distributes over addition.
+$(AB)C=A(BC)$, and distributes over addition, and $T_{AB}=T_AT_B$ and
+$T_{I_n}=\id$ for matrices $A\in\Fmn mn$, $B\in\Fmn np$.
 \end{theorem}
 
 \begin{proof}
@@ -469,7 +473,12 @@ $T$,
 \]
 which is the $k$-th column of $\mat S\mat T$.
 
-\emph{Step 2: associativity and distributivity.} Take
+\emph{Step 2: $T_{AB}=T_AT_B$.} In the standard bases the matrix of
+$T_AT_B$ is $AB$ by Step~1, which is also the matrix of $T_{AB}$; a map is
+determined by its matrix (\cref{linear-maps:thm:L-matrices}), so
+$T_{AB}=T_AT_B$. Likewise $T_{I_n}$ and $\id$ both have matrix $I_n$.
+
+\emph{Step 3: associativity and distributivity.} Take
 $A$, $B$, $C$ as the matrices of $T_A$, $T_B$, $T_C$ in the standard
 bases: $(AB)C$ and $A(BC)$ are both the matrix of $T_AT_BT_C$, by what we
 just proved and associativity of composition. For distributivity, compute
@@ -617,7 +626,10 @@ linear group} $\GL_n(\F)$.
 \label{linear-maps:prop:matrix-inverse}
 Let $A,B\in\Fmn nn$. If $AB=I_n$, then $BA=I_n$; the same holds with $A$
 and $B$ exchanged. The matrix $B$ with $AB=BA=I_n$ is unique; it is
-written $A^{-1}$.
+written $A^{-1}$. Moreover $A$ is invertible iff $T_A$ is, and then
+$T_{A^{-1}}=T_A^{-1}$; $(A^{-1})^{-1}=A$; and if $A,B\in\GL_n(\F)$, then
+$AB\in\GL_n(\F)$ with $(AB)^{-1}=B^{-1}A^{-1}$. By induction, a product of
+finitely many invertible matrices is invertible.
 \end{proposition}
 
 \begin{proof}
@@ -627,6 +639,16 @@ so $T_A$ is surjective, hence invertible by
 $T_B=T_A^{-1}T_AT_B=T_A^{-1}$. Then $T_BT_A=\id$, that is $BA=I_n$. If
 $BA=I_n$, exchange the roles. Uniqueness: $B$ is the matrix of $T_A^{-1}$,
 which is unique by \cref{linear-maps:lem:inverse-unique}.
+
+If $A$ is invertible, $T_AT_{A^{-1}}=T_{I_n}=\id$ and likewise in the
+other order (\cref{linear-maps:thm:composite}), so $T_A$ is invertible
+with inverse $T_{A^{-1}}$. Conversely, if $T_A$ is invertible, its inverse
+is linear (\cref{linear-maps:def:invertible}) and is $T_B$ for its
+matrix $B$ in the standard basis (\cref{linear-maps:thm:L-matrices}); then
+$T_{AB}=T_AT_B=\id=T_{I_n}$, so $AB=I_n$ and $A$ is invertible. The
+equalities $A^{-1}A=AA^{-1}=I_n$ say that $A$ is the inverse of $A^{-1}$.
+Finally $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I_n$ by
+associativity, and likewise in the other order.
 \end{proof}
 
 % =====================================================================
@@ -882,22 +904,6 @@ has a new pivot $1$ at position $(r+1,n)$, to the right of all earlier
 pivots, with zeros elsewhere in its column: it is in reduced form.
 \end{proof}
 
-\begin{corollary}[Invertible matrices are products of elementary ones]
-\label{linear-maps:cor:elementary-product}
-Every $A\in\GL_n(\F)$ is a product of elementary matrices.
-\end{corollary}
-
-\begin{proof}
-Let $E$ be a product of elementary matrices with $R=EA$ in reduced row
-echelon form (\cref{linear-maps:thm:gauss-jordan}). As a product of
-invertible matrices, $R$ is invertible, so $\rank R=n$ and $R$ has $n$
-pivots (\cref{linear-maps:thm:read-off} below, which does not use this
-corollary). Its pivot columns are then $e_1,\dots,e_n$ in this order, so
-$R=I_n$ and $A=E^{-1}$. If $E=E_1\cdots E_k$, then
-$A=E_k^{-1}\cdots E_1^{-1}$, a product of elementary matrices
-(\cref{linear-maps:lem:elementary}).
-\end{proof}
-
 \begin{theorem}[Bases of the kernel and of the image]
 \label{linear-maps:thm:read-off}
 Let $A\in\Fmn mn$ and let $R=EA$ be in reduced row echelon form, with $r$
@@ -950,6 +956,23 @@ non-pivot column is $q=2$, with $R_{12}=2$, $R_{22}=0$, so
 $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$. Check: $A(-2,1,0)=-2(1,2,1)+(2,4,2)=0$,
 and $\dim\Ker+\rank=1+2=3$.
 \end{example}
+
+\begin{corollary}[Invertible matrices are products of elementary ones]
+\label{linear-maps:cor:elementary-product}
+Every $A\in\GL_n(\F)$ is a product of elementary matrices.
+\end{corollary}
+
+\begin{proof}
+Let $E$ be a product of elementary matrices with $R=EA$ in reduced row
+echelon form (\cref{linear-maps:thm:gauss-jordan}). As a product of
+invertible matrices, $R$ is invertible
+(\cref{linear-maps:prop:matrix-inverse}), so $\rank R=n$ and $R$ has $n$
+pivots (\cref{linear-maps:thm:read-off}). Its pivot columns are then
+$e_1,\dots,e_n$ in this order, so
+$R=I_n$ and $A=E^{-1}$. If $E=E_1\cdots E_k$, then
+$A=E_k^{-1}\cdots E_1^{-1}$, a product of elementary matrices
+(\cref{linear-maps:lem:elementary}).
+\end{proof}
 
 \begin{mlthread}
 A fully connected layer of a neural network computes $x\mapsto Wx+b$,

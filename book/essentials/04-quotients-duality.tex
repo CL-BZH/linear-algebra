@@ -24,7 +24,8 @@ Let $U$ be a subspace of a vector space $V$ over $\F$. A translate of $U$ is a
 set $v+U=\{v+u:u\in U\}$; $v+U=w+U$ iff $v-w\in U$, and two translates are
 equal or disjoint (\bk{duality:lem:translates}). The quotient $V/U$ is the set
 of translates, with $(v+U)+(w+U)=(v+w)+U$ and $a(v+U)=av+U$, which do not
-depend on the representatives. It is a vector space with zero $U$, and the
+depend on the representatives (\bk{duality:lem:well-defined}). It is a vector
+space with zero $U$, and the
 quotient map $\pi(v)=v+U$ is linear, surjective, with kernel $U$
 (\bk{duality:prop:quotient}).
 \end{essdef}
@@ -32,7 +33,8 @@ quotient map $\pi(v)=v+U$ is linear, surjective, with kernel $U$
 \begin{essthm}[3]{Dimension of a quotient}{duality:prop:quotient-dim}
 If $V$ is a finite-dimensional vector space and $U$ is a subspace, then $\dim
 V/U=\dim V-\dim U$: apply rank--nullity to the quotient map $\pi\colon V\to
-V/U$.
+V/U$. When $V/U$ is finite-dimensional, its dimension is the codimension
+$\codim U$ of $U$ in $V$ (\bk{duality:def:codim}).
 \end{essthm}
 
 \begin{essthm}[3]{Universal property of the quotient}{duality:thm:universal}
@@ -81,14 +83,16 @@ every $\psi\in\dual V$ is $\sum_j\psi(v_j)\varphi_j$.
   \item A finite-dimensional vector space $V$ and its dual $\dual V$ have the
         same dimension, but no isomorphism between them is canonical: each
         depends on a choice, such as a basis or an inner product
-        (\bk{duality:rem:canonical}).
+        (\bk{duality:rem:canonical}). For instance $v_j\mapsto\varphi_j$
+        sends $(1,0)$ to $x_1$ for the first basis above and to $x_1-x_2$
+        for the second.
 \end{tight}
 \end{esspitfall}
 
 \begin{essdef}[2]{Annihilator}{duality:def:annihilator}
 The annihilator of a subset $U$ of a vector space $V$ is $\ann
 U=\{\varphi\in\dual V: \varphi(u)=0\text{ for all }u\in U\}$, a subspace of
-$\dual V$.
+$\dual V$, and $\ann U=\ann{(\spn U)}$ (\bk{duality:lem:annihilator}).
 \end{essdef}
 
 \begin{essthm}[3]{Dimension of the annihilator}{duality:thm:annihilator-dim}
@@ -144,8 +148,25 @@ injective, and $T$ is injective iff $T\tp$ is surjective
 For a vector space $V$, the map $\iota\colon V\to\bidual V$,
 $\iota(v)(\varphi)=\varphi(v)$, is linear and injective, and it is an
 isomorphism when $V$ is finite-dimensional. It involves no choice. In infinite
-dimension it is never surjective.
+dimension it is never surjective (a result quoted from Roman,
+\bk{duality:rem:canonical}).
 \end{essthm}
+
+\begin{essthm}[2]{The four fundamental subspaces}{duality:sec:four}
+Let $A\in\Fmn mn$ have rank $r$. The null space $\Ker A$ and the row space
+$\Img A\tp$ lie in $\F^n$, with dimensions $n-r$ and $r$; the column space
+$\Img A$ and the left null space $\Ker A\tp$ lie in $\F^m$, with dimensions
+$r$ and $m-r$. Identifying forms with columns by $\pair yx=y\tp x$, the row
+space is the annihilator of the null space, and the left null space that of
+the column space: $Ax=b$ has a solution iff $y\tp b=0$ for every $y$ with
+$A\tp y=0$ (\bk{duality:thm:transpose-kernel}).
+\end{essthm}
+
+\begin{esspitfall}
+Over a field other than $\R$, the row space need not be a complement of
+the null space: for $A=(1\ \ i)$ over $\C$, the vector $(1,i)\tp$ is in the
+row space and $A(1,i)\tp=1+i^2=0$ (\bk{duality:fig:four}).
+\end{esspitfall}
 
 \esssection{Exercises}
 

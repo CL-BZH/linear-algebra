@@ -75,8 +75,16 @@ The smallest field has two elements. Let $\F_2=\{0,1\}$, with the tables
 \]
 These are the rules for adding and multiplying integers and keeping only
 the remainder of the division by $2$ (``even plus odd is odd'', ``odd
-times odd is odd''). The axioms (F1)--(F5) can be checked case by case
-(\cref{vector-spaces:exr:f2}); for instance $-1=1$, since $1+1=0$. More
+times odd is odd''). The axioms (F1)--(F5) hold. (F2): both tables are
+symmetric. (F1): replacing an integer by its remainder changes it by an
+even number $2k$, which changes a sum $n+c$ by $2k$ and a product $nc$ by
+$2kc$, both even, so it does not change their remainders; hence $(a+b)+c$
+and $a+(b+c)$, computed in $\F_2$, are both the remainder of the integer
+$a+b+c$, and $(ab)c$ and $a(bc)$ are both the remainder of $abc$. (F3):
+$0+0=0$, $1+0=1$, $0\cdot1=0$, $1\cdot1=1$. (F4): $0+0=0$ and $1+1=0$, so
+$-0=0$ and $-1=1$; the only non-zero element is $1$, and $1\cdot1=1$, so
+$1^{-1}=1$. (F5): if $a=0$, both sides of $a(b+c)=ab+ac$ are $0$; if
+$a=1$, both are $b+c$. More
 generally, for a prime $p$ the remainders $\{0,1,\dots,p-1\}$ modulo $p$
 form a field $\F_p$ (\cref{vector-spaces:exr:fp}).
 \end{example}
@@ -622,7 +630,8 @@ $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
 $W=\spn((3,4))$. The vector $v=(3,2)$ decomposes uniquely as $v=u+w$, with
 $u=\tfrac23(3,1)=(2,\tfrac23)\in U$ and $w=\tfrac13(3,4)=(1,\tfrac43)\in
 W$: draw through $v$ the parallels to $W$ and to $U$. The complement of
-$U$ is not unique: any line through $0$ other than $U$ is one.}
+$U$ is not unique: any line through $0$ other than $U$ is one
+(\cref{vector-spaces:ex:direct}(ii)).}
 \label{vector-spaces:fig:direct-sum}
 \end{figure}
 
@@ -640,9 +649,15 @@ $U$ is not unique: any line through $0$ other than $U$ is one.}
         the sum is direct. It is all of $\R^2$: if $a_1b_2-a_2b_1$ were
         $0$, then $b=(b_1/a_1)a$ when $a_1\ne0$, and $b=(b_2/a_2)a$ when
         $a_1=0$ (then $a_2\ne0$ and $b_1=0$), so $W=U$; hence
-        $a_1b_2-a_2b_1\ne0$ and $U+W=\R^2$ by
-        \cref{vector-spaces:exr:r2}(b). So $U\oplus W=\R^2$
-        (\cref{vector-spaces:fig:direct-sum}).
+        $d=a_1b_2-a_2b_1\ne0$. For $v\in\R^2$,
+        \[
+          v=\frac{v_1b_2-v_2b_1}d\,a+\frac{a_1v_2-a_2v_1}d\,b,
+        \]
+        since the first entry of the right side is
+        $(v_1b_2a_1-v_2b_1a_1+a_1v_2b_1-a_2v_1b_1)/d=v_1d/d=v_1$, and the
+        second is $(v_1b_2a_2-v_2b_1a_2+a_1v_2b_2-a_2v_1b_2)/d=v_2d/d=v_2$.
+        So $U+W=\R^2$ (see also \cref{vector-spaces:exr:r2}), and
+        $U\oplus W=\R^2$ (\cref{vector-spaces:fig:direct-sum}).
   \item The three lines $U_1,U_2,U_3$ of the paragraph before
         \cref{vector-spaces:def:direct-sum} meet pairwise only at $0$,
         yet their sum is not direct, since $(1,1)$ has two
@@ -729,10 +744,11 @@ direct sums, including infinite families). \textbf{Loehr.} Chapter~1
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
-\begin{exercise}[The field with two elements]
+\begin{exercise}[Remainders modulo $2$ and $4$]
 \label{vector-spaces:exr:f2}
-(a) Check that $\F_2$ (\cref{vector-spaces:ex:fields}) satisfies the
-axioms (F1)--(F5). (b) Show that in every vector space $V$ over
+(a) On $\{0,1,2,3\}$, add and multiply integers and keep the remainder
+of the division by $4$. Show that $2$ has no inverse, so this is not a
+field. (b) Show that in every vector space $V$ over
 $\F_2$, $v+v=0$ for all $v\in V$. (c) List the elements of $\F_2^3$. How
 many are there?
 \hint{for (b), $v+v=1v+1v$.}

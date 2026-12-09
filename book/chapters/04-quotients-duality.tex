@@ -40,7 +40,10 @@ operations entry by entry:
 $(v_k)_k+(w_k)_k=(v_k+w_k)_k$ and $a(v_k)_k=(av_k)_k$.
 \end{definition}
 
-The axioms hold entry by entry. For $V_k=\F$ the product is $\F^m$.
+The product is a vector space, with zero $(0,\dots,0)$ and opposite
+$-(v_k)_k=(-v_k)_k$: each axiom for the product is that axiom in each
+$V_k$, entry by entry (for instance $(v_k)_k+(-v_k)_k=(v_k-v_k)_k=
+(0)_k$). For $V_k=\F$ the product is $\F^m$.
 
 \begin{proposition}[Dimension of a product]
 \label{duality:prop:product-dim}
@@ -210,8 +213,13 @@ Rank--nullity for $\pi$: $\dim V=\dim\Ker\pi+\dim\Img\pi=\dim U+\dim
 V/U$.
 \end{proof}
 
-The number $\dim V/U$ is the \emph{codimension} $\codim U$ of $U$ in $V$.
-It can be finite when $V$ and $U$ are infinite-dimensional: in
+\begin{definition}[Codimension]
+\label{duality:def:codim}
+If $V/U$ is finite-dimensional, its dimension is the \emph{codimension}
+$\codim U$ of $U$ in $V$.
+\end{definition}
+
+The codimension can be finite when $V$ and $U$ are infinite-dimensional: in
 $\Poly(\R)$, the polynomials vanishing at $0$ have codimension $1$
 (\cref{duality:exr:codim}).
 
@@ -376,9 +384,19 @@ For a subset $U\subseteq V$, the \emph{annihilator} of $U$ is
 $\ann U=\{\varphi\in\dual V:\varphi(u)=0\text{ for all }u\in U\}$.
 \end{definition}
 
-$\ann U$ is a subspace of $\dual V$ (the conditions $\varphi(u)=0$ are
-preserved by sums and multiples of forms), and $\ann U=\ann{(\spn U)}$,
-since a form vanishing on $U$ vanishes on its linear combinations.
+\begin{lemma}[The annihilator is a subspace]
+\label{duality:lem:annihilator}
+For $U\subseteq V$, $\ann U$ is a subspace of $\dual V$, and
+$\ann U=\ann{(\spn U)}$.
+\end{lemma}
+
+\begin{proof}
+The zero form vanishes on $U$. If $\varphi,\psi\in\ann U$ and $a\in\F$,
+then $(\varphi+\psi)(u)=0+0=0$ and $(a\varphi)(u)=a\cdot0=0$ for $u\in U$.
+Since $U\subseteq\spn U$, $\ann{(\spn U)}\subseteq\ann U$. Conversely, if
+$\varphi\in\ann U$, then $\varphi(\sum_ka_ku_k)=\sum_ka_k\varphi(u_k)=0$
+for $u_k\in U$, so $\varphi\in\ann{(\spn U)}$.
+\end{proof}
 
 \begin{theorem}[Dimension of the annihilator]
 \label{duality:thm:annihilator-dim}
@@ -448,8 +466,10 @@ invertible, $(T^{-1})\tp=(T\tp)^{-1}$.
 \end{proposition}
 
 \begin{proof}
-$(ST)\tp\psi=\psi\circ S\circ T=T\tp(\psi\circ S)=T\tp S\tp\psi$. The
-others are checked in the same way by evaluating; the last follows from
+$(ST)\tp\psi=\psi\circ S\circ T=T\tp(\psi\circ S)=T\tp S\tp\psi$.
+$(S+T)\tp\psi=\psi\circ(S+T)=\psi\circ S+\psi\circ T$ by the linearity of
+$\psi$; $(aT)\tp\psi=\psi\circ(aT)=a(\psi\circ T)$, again by linearity;
+and $\id\tp\psi=\psi\circ\id=\psi$. The last claim follows from
 $T\tp(T^{-1})\tp=(T^{-1}T)\tp=\id$ and the same in the other order.
 \end{proof}
 
@@ -519,7 +539,8 @@ linear and injective. If $V$ is finite-dimensional, it is an isomorphism.
 \begin{proof}
 \emph{Linear.} $\iota(v+w)(\varphi)=\varphi(v)+\varphi(w)$ and
 $\iota(av)(\varphi)=a\varphi(v)$; and $\iota(v)$ is a linear form on
-$\dual V$ since $(\varphi+\psi)(v)=\varphi(v)+\psi(v)$.
+$\dual V$ since $(\varphi+\psi)(v)=\varphi(v)+\psi(v)$ and
+$(c\varphi)(v)=c\,\varphi(v)$.
 
 \emph{Injective.} Let $v\ne0$. Extend $v$ to a basis (in infinite
 dimension, use \cref{dimension:thm:hamel}), and let $\varphi$ be the form

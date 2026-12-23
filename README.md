@@ -38,9 +38,8 @@ the series.
 
 **Prerequisites.** The language of sets and functions and the real numbers
 ([*Real Analysis*](https://github.com/CL-BZH/real-analysis), Appendix A
-and Chapter 1), and the complex numbers
-([*Complex Analysis*](https://github.com/CL-BZH/complex-analysis),
-Section 1.1). No earlier course in linear algebra is
+and Chapter 1); the complex numbers are defined in Section 1.1 of
+this book. No earlier course in linear algebra is
 assumed. [*Advanced Calculus for Machine
 Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) and
 [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis)

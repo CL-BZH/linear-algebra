@@ -355,7 +355,8 @@ For example, Step~4 for $\sigma=(2,3,1)$: here $\sigma(3)=1\ne3$, so
 $\rho=\tau_{13}\sigma$, with $\rho(1)=\tau_{13}(2)=2$,
 $\rho(2)=\tau_{13}(3)=1$, $\rho(3)=\tau_{13}(1)=3$; that is,
 $\rho=(2,1,3)=\tau_{12}$. Hence $\sigma=\tau_{13}\tau_{12}$, two
-transpositions, and $\sgn\sigma=(-1)^2=+1$ as found above. A permutation
+transpositions, and $\sgn\sigma=(-1)^2=+1$, in agreement with the two
+inversions of $\sigma$ (\cref{determinants:fig:inversions}). A permutation
 can be written as a product of transpositions in many ways (for instance
 $\tau_{12}=\tau_{12}\tau_{13}\tau_{13}$), but by Step~5 the number $r$ of
 factors is always even when $\sgn\sigma=1$ and always odd when
@@ -708,7 +709,8 @@ $\alpha(v_1,\dots,v_n)\ne0$ (\cref{determinants:thm:line}), and
   \det T=\frac{\alpha(Tv_1,\dots,Tv_n)}{\alpha(v_1,\dots,v_n)}.
 \end{equation}
 
-\begin{intuition}[First determinants, straight from the definition]
+\begin{example*}[First determinants, straight from the definition]
+\pagelabel{determinants:box:first-determinants}%
 Let $\alpha$ be a non-zero alternating $n$-form on $V$ and
 $v_1,\dots,v_n$ a basis of $V$.
 \begin{itemize}
@@ -727,7 +729,7 @@ $v_1,\dots,v_n$ a basis of $V$.
         $\alpha(v_1,0)=0$, so $\det T=0$: the image of $T$ is a line, a
         flat parallelogram.
 \end{itemize}
-\end{intuition}
+\end{example*}
 
 \begin{theorem}[Main properties]
 \label{determinants:thm:properties}
@@ -786,8 +788,8 @@ $S=T=\id$ on a space of dimension $n\ge2$: $\det(\id+\id)=\det(2\,\id)
 =2^n$ by (i), whereas $\det\id+\det\id=2$. The determinant is linear in
 each column of a matrix separately (\cref{determinants:thm:leibniz}), not
 in the matrix: for $A\in\Fmn nn$, $\det(cA)=c^n\det A$, because all $n$
-columns are multiplied by $c$. A second example, with the matrix
-determinant defined below: $\det\begin{psmallmatrix}1&0\\0&0
+columns are multiplied by $c$. A second example, with the determinant of
+a matrix (\cref{determinants:def:det-matrix}): $\det\begin{psmallmatrix}1&0\\0&0
 \end{psmallmatrix}+\det\begin{psmallmatrix}0&0\\0&1\end{psmallmatrix}
 =0+0$, but the sum of the two matrices is $I_2$, with $\det I_2=1$.
 \end{pitfall}
@@ -1090,8 +1092,9 @@ $(A\tp)_{ji}=A_{ij}$ for $j=1,\dots,n$:
 \]
 \end{proof}
 
-For the matrix $A$ displayed before the theorem, the expansion along the
-first column is
+For the matrix $A$ of \cref{determinants:ex:row-reduce}, whose cofactors
+$C_{21}=-6$ and $C_{31}=1$ were computed at the beginning of this
+section, the expansion along the first column is
 $\det A=A_{11}C_{11}+A_{21}C_{21}+A_{31}C_{31}=0\cdot C_{11}+1\cdot(-6)
 +2\cdot1=-4$, as in \cref{determinants:ex:row-reduce}. Choosing a row or
 column with many zeros saves work: the cofactor $C_{11}$ was not needed.
@@ -1277,6 +1280,7 @@ parallelepiped
 spanned by $w_1,\dots,w_n$ has volume $\abs{\det(w_1\cdots w_n)}$.
 \end{theorem}
 
+\pagelabel{determinants:par:volume-proof}%
 The proof belongs to measure theory: it is given in \emph{Measure Theory},
 Theorem~8.15 (for Borel sets and invertible $T$ also in \emph{Advanced
 Calculus for Machine Learning}, Theorem~16.41). Lebesgue measure is also

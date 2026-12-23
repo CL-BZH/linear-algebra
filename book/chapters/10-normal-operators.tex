@@ -455,8 +455,9 @@ $\lambda$ is an eigenvalue of $T$ (\cref{eigen:thm:minimal-roots}).
 \end{proof}
 
 Self-adjointness is used in Step~1 only, and it cannot be dropped: for
-the rotation $R$ above, $R^2+\id=0$ is not invertible, and
-$m_R=t^2+1$.
+the rotation $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ of
+$\R^2$, which is normal but not self-adjoint, $R^2+\id=0$ is not
+invertible, and $m_R=t^2+1$.
 
 \begin{theorem}[Real spectral theorem]
 \label{normal:thm:real-spectral}
@@ -654,10 +655,12 @@ if moreover $\inner{Tv}v>0$ for $v\ne0$. Same terms for matrices.
 Over $\C$ self-adjointness follows from $\inner{Tv}v\ge0$, which
 contains ``$\inner{Tv}v$ is real'' (\cref{normal:prop:self-adjoint}(ii));
 over $\R$ it is part of the definition and cannot be omitted (see the
-pitfall below). For a matrix $A\in\K^{n\times n}$ and the standard inner
+pitfall ``Two things `positive' does not mean'',
+p.~\pageref{normal:box:positive-not}). For a matrix $A\in\K^{n\times n}$ and the standard inner
 product, $\inner{Ax}x=x^*Ax$; so $A$ is positive iff $A^*=A$ and
 $x^*Ax\ge0$ for all $x\in\K^n$.
 
+\pagelabel{normal:par:bstarb}%
 For any $B\in\Lin(V,W)$, the operator $B^*B\in\Lin(V)$ is positive: it
 is self-adjoint, $(B^*B)^*=B^*(B^*)^*=B^*B$
 (\cref{normal:prop:adjoint}(i)), and
@@ -675,6 +678,7 @@ $x\tp Ax=x_1^2+4x_1x_2+x_2^2$ takes the value $1-4+1=-2$ at $x=(1,-1)$:
 not positive.
 
 \begin{pitfall}[Two things ``positive'' does not mean]
+\pagelabel{normal:box:positive-not}%
 \emph{Positive entries do not make a positive matrix}: all the entries
 of $\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ are positive, and
 the matrix is not positive. Conversely the positive definite matrix
@@ -725,7 +729,8 @@ So $R$ is positive.
 
 (c)$\Rightarrow$(d): take $B=R$; then $B^*B=R^*R=R^2=T$, as $R^*=R$.
 
-(d)$\Rightarrow$(a): shown before the theorem.
+(d)$\Rightarrow$(a): for every $B$, the operator $B^*B$ is positive
+(p.~\pageref{normal:par:bstarb}).
 
 \emph{Uniqueness.} Let $R$ be any positive operator with $R^2=T$, and
 let $e_1,\dots,e_n$ be the basis used above, $Te_k=\lambda_ke_k$. We
@@ -769,7 +774,8 @@ $\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$ and
 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Only $I$ is positive.
 \end{pitfall}
 
-\noindent\emph{Positive definite operators.} For a positive operator
+\noindent\pagelabel{normal:par:positive-definite}%
+\emph{Positive definite operators.} For a positive operator
 $T$, the following are equivalent: $T$ is positive definite; all the
 eigenvalues of $T$ are $>0$; $T$ is invertible. Indeed, take the
 orthonormal basis $(e_k)$ with $Te_k=\lambda_ke_k$, $\lambda_k\ge0$. For
@@ -833,12 +839,14 @@ entries. Then $A=B^*B$ with $B=L^*$, so $A$ is positive
 (\cref{normal:sec:positive}), and
 $x^*Ax=(L^*x)^*(L^*x)=\norm{L^*x}^2$. The matrix $L^*$ is upper
 triangular with the non-zero diagonal entries $\conj{L_{ii}}=L_{ii}$,
-hence invertible (remark after \cref{normal:lem:triangular}); so
+hence invertible, because its determinant is the product of its
+diagonal entries (\cref{determinants:cor:consequences}(i), (iii)); so
 $L^*x\ne0$ and $x^*Ax>0$ for $x\ne0$.
 
 \emph{Only if.} Let $A$ be positive definite. By
 \cref{normal:thm:positive}, $A=B^*B$ with $B=\sqrt A$, and $B$ is
-invertible (paragraph on positive definite operators above). The
+invertible (``Positive definite operators'',
+p.~\pageref{normal:par:positive-definite}). The
 columns of $B$ are therefore independent, and the QR decomposition
 (\cref{inner:thm:qr}) gives $B=QR$ with $Q^*Q=I$ and $R$ upper
 triangular with positive diagonal entries. Then
@@ -945,8 +953,8 @@ When $\dim W>\dim V$, an isometry $S\colon V\to W$ satisfies
 $S^*S=\id_V$, but $SS^*\ne\id_W$, since $S$ is not surjective. For
 $S\colon\R\to\R^2$, $S(x)=(x,0)$: $S^*(y_1,y_2)=y_1$, so $S^*S(x)=x$,
 while $SS^*(y_1,y_2)=(y_1,0)$. In general $SS^*$ is the orthogonal
-projection onto $\Img S$: this is the pitfall on $Q^*Q$ and $QQ^*$ of
-\cref{inner:sec:orthonormal}, for the matrix $Q$ of $S$.
+projection onto $\Img S$: this is the pitfall ``$Q^*Q=I_n$ does not give $QQ^*=I_m$''
+(p.~\pageref{inner:box:qstarq}), for the matrix $Q$ of $S$.
 \end{pitfall}
 
 The columns of a unitary matrix form an orthonormal basis of $\K^n$:
@@ -1087,7 +1095,9 @@ $T=SR'$ with $S$ unitary and $R'$ positive, then
 $T^*T=R'S^*SR'=R'^2$, so $R'=\sqrt{T^*T}$), but $S$ is not: in Step~3,
 $r\ge1$, and replacing $S_2$ by $-S_2$ gives another unitary $S$.
 
-\noindent\emph{A computation.} For the shear
+\begin{example*}[Polar decomposition of a shear]
+\pagelabel{normal:box:polar-shear}%
+For the shear
 $T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ of $\R^2$,
 \[
   T\tp T=\begin{pmatrix}1&0\\1&1\end{pmatrix}
@@ -1112,6 +1122,7 @@ and
 the rotation by the angle $\theta$ with $\cos\theta=\frac2{\sqrt5}$ and
 $\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
 \Cref{normal:fig:polar} shows the three maps.
+\end{example*}
 
 \input{figures/polar-data}
 \begin{figure}[!ht]

@@ -138,8 +138,12 @@ $\norm{u+v}^2=\inner uu+\inner vv=\norm u^2+\norm v^2$.
 \end{proof}
 
 The proof shows more: for all $u,v$,
-$\norm{u+v}^2=\norm u^2+\norm v^2+\inner uv+\conj{\inner uv}
-=\norm u^2+\norm v^2+2\Re\inner uv$. So over $\R$ the converse of
+\begin{equation}
+\label{inner:eq:norm-sum}
+  \norm{u+v}^2=\norm u^2+\norm v^2+\inner uv+\conj{\inner uv}
+  =\norm u^2+\norm v^2+2\Re\inner uv .
+\end{equation}
+So over $\R$ the converse of
 Pythagoras holds: if $\norm{u+v}^2=\norm u^2+\norm v^2$, then
 $2\inner uv=0$ and $u\perp v$. Over $\C$ the converse fails, because
 only the real part of $\inner uv$ is controlled: in $\C^1$, $u=1$ and
@@ -250,8 +254,7 @@ non-negative real multiple of the other.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the inequality.} As computed after
-\cref{inner:prop:pythagoras},
+\emph{Step 1: the inequality.} By \eqref{inner:eq:norm-sum},
 $\norm{u+v}^2=\norm u^2+2\Re\inner uv+\norm v^2$. For a complex number
 $z$, $\Re z\le\abs z$; with the Cauchy--Schwarz inequality,
 \[
@@ -529,7 +532,9 @@ orthogonal to $e_1$, and $e_2=f_2/\norm{f_2}=(0,1)$.}
 \label{inner:fig:gram-schmidt}
 \end{figure}
 
-\noindent\emph{A computation in $\R^3$.} Take the dot product and
+\begin{example*}[Gram--Schmidt in $\R^3$]
+\pagelabel{inner:box:gram-schmidt-r3}%
+Take the dot product and
 $v_1=(1,1,0)$, $v_2=(2,0,0)$, $v_3=(1,1,1)$.
 \begin{itemize}
   \item $f_1=v_1$, $\norm{f_1}=\sqrt2$, so $e_1=\frac1{\sqrt2}(1,1,0)$.
@@ -541,6 +546,7 @@ $v_1=(1,1,0)$, $v_2=(2,0,0)$, $v_3=(1,1,1)$.
         $f_3=v_3-\sqrt2\,e_1-0\,e_2=(1,1,1)-(1,1,0)=(0,0,1)$,
         $\norm{f_3}=1$ and $e_3=(0,0,1)$.
 \end{itemize}
+\end{example*}
 
 \begin{pitfall}[Order and independence matter]
 \emph{The result depends on the order of the list.} Starting from
@@ -598,8 +604,9 @@ $(j,k)$ of $Q^*Q$ is $q_j^*q_k=\inner{q_k}{q_j}=\delta_{jk}$, so
 $Q^*Q=I_n$.
 \end{proof}
 
-For the vectors $v_1,v_2,v_3$ of the computation in $\R^3$ above, taken
-as the columns of $A$, the inner products found there are the entries
+For the vectors $v_1,v_2,v_3$ of the example ``Gram--Schmidt in
+$\R^3$'' (p.~\pageref{inner:box:gram-schmidt-r3}), taken as the columns
+of $A$, the inner products found there are the entries
 of $R$:
 \[
   \underbrace{\begin{pmatrix}1&2&1\\1&0&1\\0&0&1\end{pmatrix}}_{A}
@@ -612,6 +619,7 @@ Check of the second column: $\sqrt2\,q_1+\sqrt2\,q_2=(1,1,0)+(1,-1,0)
 =(2,0,0)$.
 
 \begin{pitfall}[$Q^*Q=I_n$ does not give $QQ^*=I_m$]
+\pagelabel{inner:box:qstarq}%
 When $m>n$ the matrix $Q$ is not square, and the order of the product
 matters. For $Q=\begin{psmallmatrix}1\\0\end{psmallmatrix}$ ($m=2$,
 $n=1$): $Q^*Q=(1)=I_1$, but
@@ -730,6 +738,7 @@ For a subset $U\subseteq V$, $U^\perp=\{v\in V:\inner uv=0\text{ for all
 }u\in U\}$.
 \end{definition}
 
+\pagelabel{inner:par:perp-facts}%
 Four facts follow directly from the definition.
 \begin{itemize}
   \item \emph{$U^\perp$ is a subspace of $V$, for any subset $U$.} It
@@ -774,8 +783,9 @@ $w=v-u$. For each $j$,
   \inner w{e_j}=\inner v{e_j}-\sum_k\inner v{e_k}\inner{e_k}{e_j}
   =\inner v{e_j}-\inner v{e_j}=0.
 \]
-So $e_j\perp w$ for each $j$, and as $U=\spn(e_1,\dots,e_m)$, the fourth
-fact above gives $w\in U^\perp$. Hence $v=u+w\in U+U^\perp$, and
+So $e_j\perp w$ for each $j$, and as $U=\spn(e_1,\dots,e_m)$, the fact
+$\{e_1,\dots,e_m\}^\perp=(\spn(e_1,\dots,e_m))^\perp$ (the fourth of the
+four facts on p.~\pageref{inner:par:perp-facts}) gives $w\in U^\perp$. Hence $v=u+w\in U+U^\perp$, and
 $V=U+U^\perp$. The sum is direct because $U\cap U^\perp=\{0\}$
 (\cref{vector-spaces:prop:direct-criterion}(ii)); this is the uniqueness
 of the decomposition $v=u+w$.

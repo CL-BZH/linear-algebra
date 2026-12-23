@@ -60,10 +60,11 @@ when, for all $v,v'\in V$, $w,w'\in W$ and $a\in\F$,
 Two consequences are used all the time. First, a bilinear map vanishes as
 soon as one argument is $0$: writing $0=0\cdot0$ (the scalar $0$ times the
 vector $0$),
-\[
+\begin{equation}
+\label{tensor:eq:zero-argument}
   \beta(0,w)=\beta(0\cdot0,w)=0\,\beta(0,w)=0,\qquad
   \beta(v,0)=\beta(v,0\cdot0)=0\,\beta(v,0)=0.
-\]
+\end{equation}
 Second, a bilinear map expands a pair of linear combinations into a
 \emph{double} sum: using linearity in the first argument, then in the
 second,
@@ -249,8 +250,8 @@ $\tau(v,w)=v\otimes w$. Bilinearity of $\tau$ means
   (av)\otimes w=a(v\otimes w)=v\otimes(aw).
 \end{gather*}
 Vectors of the form $v\otimes w$ are \emph{pure} (or decomposable)
-tensors. By the first consequence of bilinearity above,
-$0\otimes w=0=v\otimes0$.
+tensors. By \eqref{tensor:eq:zero-argument} for the bilinear map
+$\tau$, $0\otimes w=0=v\otimes0$.
 
 \begin{pitfall}[Pitfall: $V\otimes W$ is not $V\times W$]
 The pair $(v,w)\in V\times W$ and the pure tensor $v\otimes w\in V\otimes
@@ -432,10 +433,11 @@ coefficients of a vector in a basis are unique.
 The proof also shows how to compute: expand both factors and multiply
 out, as for a product of two sums, but keeping the order of the factors.
 In $\F^2\otimes\F^2$,
-\[
+\begin{equation}
+\label{tensor:eq:expand-example}
   (e_1+2e_2)\otimes(3e_1-e_2)
   =3\,e_1\otimes e_1-e_1\otimes e_2+6\,e_2\otimes e_1-2\,e_2\otimes e_2 ,
-\]
+\end{equation}
 with coefficients $c_{ij}=a_ib_j$ for $a=(1,2)$ and $b=(3,-1)$:
 $c_{11}=1\cdot3$, $c_{12}=1\cdot(-1)$, $c_{21}=2\cdot3$,
 $c_{22}=2\cdot(-1)$.
@@ -459,7 +461,8 @@ $\Fmn mn$; hence $M$ is an isomorphism, and by linearity
 $M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=(c_{ij})$.
 \end{proof}
 
-In the computation above, $(e_1+2e_2)\otimes(3e_1-e_2)$ corresponds to
+In \eqref{tensor:eq:expand-example}, $(e_1+2e_2)\otimes(3e_1-e_2)$
+corresponds to
 the matrix
 $\begin{psmallmatrix}1\\2\end{psmallmatrix}
 \begin{psmallmatrix}3&-1\end{psmallmatrix}=
@@ -567,7 +570,7 @@ $(2,0,4,2)$ are not proportional, so its rank is exactly $2$, and the
 tensor $x\otimes y+e_1\otimes e_2$ has rank $2$.
 
 \begin{pitfall}[Pitfall: pure tensors do not form a subspace]
-\leavevmode
+\pagelabel{tensor:box:pure}\leavevmode
 \begin{itemize}
   \item \emph{Most tensors are not pure.} In $\F^2\otimes\F^2$,
         $e_1\otimes e_1+e_2\otimes e_2$ corresponds to $I_2$, of rank $2$

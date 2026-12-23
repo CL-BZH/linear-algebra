@@ -76,6 +76,14 @@
 \tcolorboxenvironment{definition}{bookthm=bookdef}
 \tcolorboxenvironment{axiom}{bookthm=bookdef}
 \tcolorboxenvironment{example}{bookthm=bookexample}
+% unnumbered worked example, with the look of `example': for examples
+% added without renumbering the results that follow.  Give it a title and
+% a \pagelabel, and cite it by title and page.
+\ifcsname example*\endcsname\else
+  \theoremstyle{definition}
+  \newtheorem*{example*}{Example}
+  \tcolorboxenvironment{example*}{bookthm=bookexample}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
@@ -104,6 +112,13 @@
     {\small(this chapter is not written yet)}\par\smallskip}}
 
 \newcommand{\hint}[1]{\par\noindent{\small\itshape Hint: #1}}
+
+% ---------- page anchors for unnumbered items ------------------------------
+% An unnumbered box, example or titled paragraph that later text cites is
+% given a title and \pagelabel{slug:box:name} (or slug:par:name); it is
+% then cited as "<title> (p.~\pageref{slug:box:name})", never by its
+% position.
+\newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
 
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter

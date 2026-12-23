@@ -194,6 +194,7 @@ Read backwards, part (i) of the lemma is the tool for \emph{adding} a
 vector to an independent list. We state this form, which is used several
 times below, and prove it directly.
 \begin{quote}
+\pagelabel{dimension:par:extension}%
 \emph{Extension principle.} If $v_1,\dots,v_m$ is linearly independent
 and $v\notin\spn(v_1,\dots,v_m)$, then $v_1,\dots,v_m,v$ is linearly
 independent.
@@ -278,7 +279,8 @@ $L$, so $\spn(L')\supseteq\spn(L)=V$. Hence
 $\spn(u_1,\dots,u_k,w_{k+1},\dots,w_n)=V$. This is $(S_k)$.
 \end{proof}
 
-\begin{intuition}[The proof at work]
+\begin{example*}[The replacement proof at work]
+\pagelabel{dimension:box:replacement-at-work}%
 In $V=\R^2$ take the independent list $u_1=(1,1)$, $u_2=(1,-1)$ and the
 spanning list $w_1=(1,0)$, $w_2=(0,1)$, $w_3=(2,1)$, so $m=2$, $n=3$
 (\cref{dimension:fig:replacement}).
@@ -296,7 +298,7 @@ list $(u_1,u_2,w_3)$ spans $\R^2$.
 Both $u$'s are in, one $w$ is left, and $m=2\le3=n$. In general the
 procedure goes on until every $u$ is in: by Step~2a there is always a
 $w$ to remove, so the $w$'s cannot run out before the $u$'s.
-\end{intuition}
+\end{example*}
 
 \begin{figure}[ht]
 \centering
@@ -331,7 +333,8 @@ $w$ to remove, so the $w$'s cannot run out before the $u$'s.
     {$w_1=\tfrac12u_1+\tfrac12u_2$ is removed};
   \node[anchor=west] at (5.0,0) {the spanning list};
 \end{tikzpicture}
-\caption{The replacement lemma on the example of the box above, with
+\caption{The replacement lemma on the example ``The replacement proof
+at work'', with
 $u_1=(1,1)$, $u_2=(1,-1)$ (red) independent and $w_1=(1,0)$, $w_2=(0,1)$,
 $w_3=(2,1)$ (blue) spanning $\R^2$. Each row is a list that spans $\R^2$:
 at step $k$ the vector $u_k$ enters, and one $w$ (dashed, crossed out)
@@ -362,8 +365,7 @@ $u_{k+1}\in U\setminus\spn(u_1,\dots,u_k)$.
 
 \emph{Step 2: the new list is independent.} The list $u_1,\dots,u_k$ is
 independent and $u_{k+1}\notin\spn(u_1,\dots,u_k)$; therefore, by the
-extension principle stated after \cref{dimension:lem:dependence}, the
-list $u_1,\dots,u_k,u_{k+1}$ is independent. (For the first choice: the
+extension principle (p.~\pageref{dimension:par:extension}), the list $u_1,\dots,u_k,u_{k+1}$ is independent. (For the first choice: the
 list $u_1$ is independent because $u_1\ne0$.)
 
 \emph{Step 3: the construction stops.} By the replacement lemma every
@@ -570,7 +572,8 @@ obtained contains $u_1,\dots,u_m$.
 Finally, a finite spanning list exists, and (i) gives a basis.
 \end{proof}
 
-\begin{intuition}[The two procedures on an example]
+\begin{example*}[Shrinking and extending to a basis]
+\pagelabel{dimension:box:shrink-extend}%
 In $\R^3$ let $v_1=(1,0,1)$, $v_2=(2,0,2)$, $v_3=(0,1,0)$,
 $v_4=(1,1,1)$, and $U=\spn(v_1,v_2,v_3,v_4)$.
 
@@ -590,7 +593,7 @@ $\spn(v_1,v_3)=U$, since its first entry $1$ differs from its third
 entry $0$, so $e_1$ is kept; $e_2=v_3$ is removed;
 $e_3=(0,0,1)=v_1-e_1$ is removed. The basis of $\R^3$ obtained is
 $v_1,v_3,e_1$.
-\end{intuition}
+\end{example*}
 
 % =====================================================================
 \section{Dimension}

@@ -99,8 +99,9 @@ topic continues in another book, a remark points there.
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
+| `example*` | unnumbered worked example with a title (a proof or a method run on numbers), added without renumbering the results that follow | orange left bar |
 | `remark` | side comments | unboxed |
-| `intuition` | what a definition or result says, in words | blue box "In words" |
+| `intuition` | what a definition or result says, in words (not a worked example: use `example*`) | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
 | `pitfall` | common mistakes; misprints in a textbook | red box |
 | `mlthread` | where the mathematics shows up in machine learning | teal box |
@@ -152,7 +153,27 @@ introduces a notion gives the translation once.
   span or a direct sum, a linear map acting on a grid, a quotient, a
   projection, Gram–Schmidt, the singular value decomposition, a
   determinant as a volume, a level set of a quadratic form. Figures are drawn with
-  TikZ or pgfplots in the source, and are labelled `slug:fig:...`.
+  TikZ or pgfplots in the source, and are labelled `slug:fig:...`. TikZ
+  libraries are loaded in `tex/packages.tex`, never in a chapter.
+- Every figure is cited in the text (`\cref`), and sits on the page of the
+  text that cites it. It is placed with `\begin{figure}[H]` (package
+  `float`) right after the paragraph, example or proof step that cites it,
+  and `\Needspace{<n>\baselineskip}` (package `needspace`) before that
+  text keeps the two together: a new page is started unless `<n>` lines
+  are left on the current one. Use the hard `\Needspace`, not
+  `\needspace` (with `\raggedbottom` the soft form can break a page that
+  still has room). `\Needspace` goes between paragraphs, before a
+  heading or before a box, never inside a box. A figure used inside a box
+  (an example) is set there as a `center` environment with
+  `\captionof{figure}{...}`. No other layout commands in the chapters (no
+  `\vskip`/`\penalty`, no `\newpage`). After a change that moves text,
+  check the pages again: figure and citing text on the same page, no page
+  more than about a third empty.
+- An unnumbered box, example or titled paragraph that later text cites
+  gets a title and `\pagelabel{slug:box:name}` (or `slug:par:name`); it is
+  cited as "*title* (p.~`\pageref{...}`)", never by its position ("the
+  box after Theorem ..."). A displayed formula that is cited gets an
+  equation number.
 
 ## Writing
 

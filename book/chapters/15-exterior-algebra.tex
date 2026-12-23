@@ -268,15 +268,16 @@ For $k=n$ the only subset is $I=\{1,\dots,n\}$ and $M_I=M$.
 For example, in $\R^3$ take $u=(2,0,1)$ and $v=(0,1,1)$, so that
 $M=\begin{psmallmatrix}2&0\\0&1\\1&1\end{psmallmatrix}$. The three
 $2\times2$ minors are
-\[
+\begin{equation}
+\label{exterior:eq:minors-example}
   \det M_{\{1,2\}}=\begin{vmatrix}2&0\\0&1\end{vmatrix}=2,\qquad
   \det M_{\{1,3\}}=\begin{vmatrix}2&0\\1&1\end{vmatrix}=2,\qquad
   \det M_{\{2,3\}}=\begin{vmatrix}0&1\\1&1\end{vmatrix}=-1,
-\]
+\end{equation}
 so $u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3-e_2\wedge e_3$. Expanding
 directly gives the same: $(2e_1+e_3)\wedge(e_2+e_3)=2\,e_1\wedge e_2+
 2\,e_1\wedge e_3+e_3\wedge e_2+e_3\wedge e_3=2\,e_1\wedge e_2+
-2\,e_1\wedge e_3-e_2\wedge e_3$. \Cref{exterior:fig:bivector} below
+2\,e_1\wedge e_3-e_2\wedge e_3$. \Cref{exterior:fig:bivector}
 shows this bivector.
 
 \begin{remark}[Alternating tensors]
@@ -417,8 +418,8 @@ whose coefficients are the $2\times2$ minors of the $3\times2$ matrix
 $(u\ v)$: the signed areas of the projections of the parallelogram onto
 the three coordinate planes (\cref{exterior:fig:bivector}). For
 $u=(2,0,1)$ and $v=(0,1,1)$ the three coefficients are
-$2\cdot1-0\cdot0=2$, $2\cdot1-1\cdot0=2$ and $0\cdot1-1\cdot1=-1$, as
-computed after \cref{exterior:cor:coordinates}.
+$2\cdot1-0\cdot0=2$, $2\cdot1-1\cdot0=2$ and $0\cdot1-1\cdot1=-1$, the
+minors \eqref{exterior:eq:minors-example}.
 \end{example}
 
 \begin{figure}[ht]
@@ -869,11 +870,12 @@ Since $(e_I)$ is orthonormal, the squared norm of a $k$-vector is the sum
 of the squares of its coordinates. For $u=(2,0,1)$ and $v=(0,1,1)$ in
 $\R^3$, with $u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3-e_2\wedge e_3$
 (\cref{exterior:fig:bivector}), both computations agree:
-\[
+\begin{equation}
+\label{exterior:eq:gram-example}
   \norm{u\wedge v}^2=2^2+2^2+(-1)^2=9,\qquad
   \det G=\begin{vmatrix}\inner uu&\inner uv\\\inner vu&\inner vv
   \end{vmatrix}=\begin{vmatrix}5&1\\1&2\end{vmatrix}=10-1=9 .
-\]
+\end{equation}
 So the parallelogram spanned by $u$ and $v$ has area $3$. For $k=2$ in
 general, $\norm{u\wedge v}^2=\norm u^2\norm v^2-\inner uv^2$, which is
 $\ge0$ by the Cauchy--Schwarz inequality and equals
@@ -987,8 +989,12 @@ and $\star(e_1\wedge e_2)=1$.
 
 In $\R^3$ with $\mathrm{vol}=e_1\wedge e_2\wedge e_3$:
 $\star e_1=e_2\wedge e_3$, $\star e_2=-e_1\wedge e_3=e_3\wedge e_1$,
-$\star e_3=e_1\wedge e_2$, and $\star(e_2\wedge e_3)=e_1$,
-$\star(e_3\wedge e_1)=e_2$, $\star(e_1\wedge e_2)=e_3$.
+$\star e_3=e_1\wedge e_2$, and
+\begin{equation}
+\label{exterior:eq:star-R3}
+  \star(e_2\wedge e_3)=e_1,\qquad\star(e_3\wedge e_1)=e_2,\qquad
+  \star(e_1\wedge e_2)=e_3 .
+\end{equation}
 
 \begin{definition}[Cross product]
 \label{exterior:def:cross}
@@ -998,17 +1004,21 @@ $u\times v=\star(u\wedge v)$.
 
 By \cref{exterior:ex:wedge}, $u\wedge v=(u_1v_2-u_2v_1)\,e_1\wedge e_2+
 (u_1v_3-u_3v_1)\,e_1\wedge e_3+(u_2v_3-u_3v_2)\,e_2\wedge e_3$ in a
-positive orthonormal basis. Applying $\star$ with the table above
-($\star(e_1\wedge e_2)=e_3$, $\star(e_1\wedge e_3)=-e_2$,
+positive orthonormal basis. Applying $\star$ with \eqref{exterior:eq:star-R3}
+($\star(e_1\wedge e_2)=e_3$,
+$\star(e_1\wedge e_3)=-\star(e_3\wedge e_1)=-e_2$,
 $\star(e_2\wedge e_3)=e_1$),
-\[
+\begin{equation}
+\label{exterior:eq:cross}
   u\times v=(u_2v_3-u_3v_2)\,e_1+(u_3v_1-u_1v_3)\,e_2+(u_1v_2-u_2v_1)\,
   e_3 ,
-\]
+\end{equation}
 the usual formula. For $u=(2,0,1)$ and $v=(0,1,1)$:
 $u\times v=(0\cdot1-1\cdot1,\ 1\cdot0-2\cdot1,\ 2\cdot1-0\cdot0)=
-(-1,-2,2)$, of norm $\sqrt{1+4+4}=3$, the area found above
-(\cref{exterior:fig:bivector}). The definition explains the properties
+(-1,-2,2)$, of norm $\sqrt{1+4+4}=3$, the area of the
+parallelogram spanned by $u$ and $v$ found in
+\eqref{exterior:eq:gram-example} (\cref{exterior:fig:bivector} shows
+this vector). The definition explains the properties
 of the cross product: $u\times v$ is bilinear and antisymmetric (as
 $\wedge$ is, and $\star$ is linear), $\norm{u\times v}=\norm{u\wedge v}$
 is the area of the parallelogram (as $\star$ preserves norms), and
@@ -1024,8 +1034,8 @@ of a bivector is an $(n-2)$-vector, not a vector: the cross product is a
 three-dimensional accident.
 
 \begin{pitfall}[Pitfall: the cross product is not associative]
-The wedge product is associative; the cross product is not. With the
-formula above, $e_1\times e_2=e_3$, $e_1\times e_3=-e_2$ and
+The wedge product is associative; the cross product is not. By
+\eqref{exterior:eq:cross}, $e_1\times e_2=e_3$, $e_1\times e_3=-e_2$ and
 $e_1\times e_1=0$, so
 \[
   (e_1\times e_1)\times e_2=0,\qquad e_1\times(e_1\times e_2)=e_1\times

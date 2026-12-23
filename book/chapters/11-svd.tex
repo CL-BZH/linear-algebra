@@ -162,7 +162,8 @@ the $s_k$ and $n-p$ zeros.
 \end{proof}
 
 So the singular values can be read off any such pair of orthonormal
-bases. The bases themselves are not unique: a pair $(e_k,f_k)$ can be
+bases.\pagelabel{svd:par:not-unique}
+\emph{The singular vectors are not unique}: a pair $(e_k,f_k)$ can be
 replaced by $(-e_k,-f_k)$, and when a singular value is repeated the
 corresponding $e_k$ can be chosen in many ways. The extreme case is
 $T=\id$ on $\R^2$: every orthonormal basis $e_1,e_2$ gives an SVD, with
@@ -428,7 +429,8 @@ In words: $T$ sends $e_k$ to $\sigma_kf_k$, and $\pinv T$ sends $f_k$
 back to $e_k/\sigma_k$ whenever $\sigma_k\ne0$, and to $0$ otherwise.
 
 The definition uses a choice of singular vectors, which is not unique
-(see the remark after \cref{svd:prop:converse}). The next theorem
+(``The singular vectors are not unique'',
+p.~\pageref{svd:par:not-unique}). The next theorem
 describes $\pinv T$ without any choice, so $\pinv T$ does not depend on
 the singular vectors chosen.
 
@@ -562,10 +564,11 @@ for $k<j\le r$ and to $0$ for the other $j$. Applying
 that $e_{k+1},\dots,e_r$ and $f_{k+1},\dots,f_r$ come first), the
 singular values of $A-A_k$ are $\sigma_{k+1},\dots,\sigma_r$ and zeros;
 therefore, by \cref{svd:thm:norms},
-\[
+\begin{equation}
+\label{svd:eq:truncation-error}
   \norm{A-A_k}=\sigma_{k+1},\qquad
   \norm{A-A_k}_F^2=\sum_{j>k}\sigma_j^2.
-\]
+\end{equation}
 The theorem of this section says that no matrix of rank at most $k$ is
 closer to $A$. Below, $\sigma_i(M)$ denotes the $i$-th singular value of
 a matrix $M$.
@@ -632,7 +635,7 @@ norms.
 \end{theorem}
 
 \begin{proof}
-The two equalities were proved at the beginning of the section. Let
+The two equalities are \eqref{svd:eq:truncation-error}. Let
 $B$ have rank at most $k$, and $C=A-B$.
 
 \emph{Operator norm.} By \cref{svd:thm:norms} and \cref{svd:lem:weyl}
@@ -771,8 +774,9 @@ $j>k$. With $X=\sum_js_ju_jv_j\tp$,
   XQQ\tp=\sum_js_ju_jv_j\tp QQ\tp=\sum_{j\le k}s_ju_jv_j\tp,\qquad
   X-XQQ\tp=\sum_{j>k}s_ju_jv_j\tp,
 \]
-and $\norm{X-XQQ\tp}_F^2=\sum_{j>k}s_j^2$, as computed at the beginning
-of \cref{svd:sec:eckart-young}.
+and $\norm{X-XQQ\tp}_F^2=\sum_{j>k}s_j^2$, by the computation that gave
+\eqref{svd:eq:truncation-error}, applied to $X$ and the truncation
+$XQQ\tp=\sum_{j\le k}s_ju_jv_j\tp$.
 \end{proof}
 
 The vectors $v_k$ are the \emph{principal directions}, and the numbers

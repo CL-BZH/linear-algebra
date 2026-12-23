@@ -980,18 +980,154 @@ Let $M$ be an $n\times n$ matrix with entries in $\F[t]$.
 \end{proposition}
 
 \begin{proof}
-The proofs of \cref{determinants:cor:consequences}(ii),(iii) and of
-\cref{determinants:prop:block} manipulate Leibniz's formula only: they
-reindex sums and products, use the signs of permutations
-(\cref{determinants:prop:sign}) and the commutativity of the product, all
-of which hold in $\F[t]$. So (i), (ii) and (iii) hold. For (iv), the proof
-of \cref{determinants:thm:cofactor} uses, besides Leibniz's formula
-(Step~1), that exchanging two columns changes the sign of the determinant
-(Step~2 of \cref{eigen:lem:det-poly}), and two rows as well (by (i)), that
-$\det$ is linear in each column (each term of Leibniz's formula contains
-exactly one entry of each column), and (i) for Step~4; all hold over
-$\F[t]$. (v) The Leibniz formula of \cref{eigen:def:det-poly} with constant
-entries is the formula of \cref{determinants:thm:leibniz}.
+Every argument below works with the formula of
+\cref{eigen:def:det-poly} and uses only two things: the rules of the
+product of $\F[t]$ listed after \cref{eigen:def:polynomial} (it is
+commutative and associative, and it distributes over sums), and facts
+about permutations. The arguments are those of \cref{ch:determinants},
+written again here so that this can be checked line by line.
+
+\emph{(i) The transpose.} The entries of $M\tp$ are
+$(M\tp)_{ij}=M_{ji}$, so by \cref{eigen:def:det-poly}
+\[
+  \det M\tp=\sum_{\sigma\in\perm_n}\sgn\sigma\prod_{j=1}^nM_{j\sigma(j)}.
+\]
+Fix $\sigma$, and in its product put $i=\sigma(j)$, that is
+$j=\sigma^{-1}(i)$. As $j$ runs over $\{1,\dots,n\}$, so does $i$; the
+product has the same $n$ factors in another order, and the product of
+$\F[t]$ is commutative, so
+$\prod_jM_{j\sigma(j)}=\prod_iM_{\sigma^{-1}(i)\,i}$. Moreover
+$\sgn\sigma=\sgn\sigma^{-1}$ (\cref{determinants:prop:sign}), and
+$\rho=\sigma^{-1}$ runs over $\perm_n$ exactly once when $\sigma$ does.
+Therefore
+\[
+  \det M\tp=\sum_{\sigma\in\perm_n}\sgn\sigma^{-1}
+  \prod_{i=1}^nM_{\sigma^{-1}(i)\,i}
+  =\sum_{\rho\in\perm_n}\sgn\rho\prod_{i=1}^nM_{\rho(i)i}=\det M.
+\]
+
+\emph{(ii) Triangular matrices.} Let $M$ be upper triangular:
+$M_{ij}=0$ for $i>j$. Let $\sigma\in\perm_n$ with $\sigma(j)\le j$ for
+every $j$. Then $\sigma(1)\le1$ gives $\sigma(1)=1$; next
+$\sigma(2)\le2$ and $\sigma(2)\ne\sigma(1)=1$ give $\sigma(2)=2$; and
+if $\sigma(i)=i$ for all $i<j$, then $\sigma(j)\le j$ and
+$\sigma(j)\notin\{1,\dots,j-1\}$ give $\sigma(j)=j$. So $\sigma=\id$.
+Hence every $\sigma\ne\id$ has an index $j$ with $\sigma(j)>j$; the
+factor $M_{\sigma(j)j}$ of its product is $0$, and the product is $0$.
+Only the term of $\sigma=\id$ remains in $\det M$, with $\sgn\id=1$:
+$\det M=M_{11}\cdots M_{nn}$. If $M$ is lower triangular, then $M\tp$ is
+upper triangular with the same diagonal entries; therefore, by (i),
+$\det M=\det M\tp=M_{11}\cdots M_{nn}$.
+
+\emph{(iii) Block triangular matrices.} First let $M=
+\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ with two diagonal
+blocks, $A$ of size $k$ and $D$ of size $l$, $k+l=n$; so $M_{ij}=0$ when
+$i>k$ and $j\le k$. The product $\prod_jM_{\sigma(j)j}$ of a permutation
+$\sigma$ can be non-zero only if $\sigma(j)\le k$ for every $j\le k$.
+Such a $\sigma$ maps $\{1,\dots,k\}$ into itself; being injective, it
+maps this finite set onto itself, and therefore maps
+$\{k+1,\dots,n\}$ onto itself. So $\sigma$ is given by a pair
+$(\rho,\pi)\in\perm_k\times\perm_l$, with $\sigma(j)=\rho(j)$ for
+$j\le k$ and $\sigma(k+j)=k+\pi(j)$ for $j\le l$, and each pair
+$(\rho,\pi)$ comes from exactly one such $\sigma$. We count the
+inversions of $\sigma$ (\cref{determinants:def:permutation}). A pair
+$i<j\le k$ is an inversion of $\sigma$ iff it is an inversion of $\rho$;
+a pair $k<i<j$ is an inversion of $\sigma$ iff $(i-k,j-k)$ is an
+inversion of $\pi$; a pair $i\le k<j$ is never an inversion, since
+$\sigma(i)\le k<\sigma(j)$. So $N(\sigma)=N(\rho)+N(\pi)$ and
+$\sgn\sigma=(-1)^{N(\rho)+N(\pi)}=\sgn\rho\,\sgn\pi$. The factors of
+the product are $M_{\sigma(j)j}=A_{\rho(j)j}$ for $j\le k$ and
+$M_{\sigma(k+j),k+j}=M_{k+\pi(j),k+j}=D_{\pi(j)j}$ for $j\le l$. Summing
+over all pairs, and using that the product of $\F[t]$ distributes over
+sums,
+\begin{align*}
+  \det M&=\sum_{\rho\in\perm_k}\sum_{\pi\in\perm_l}\sgn\rho\,\sgn\pi
+  \prod_{j\le k}A_{\rho(j)j}\prod_{j\le l}D_{\pi(j)j}\\
+  &=\Bigl(\sum_{\rho\in\perm_k}\sgn\rho\prod_{j\le k}A_{\rho(j)j}\Bigr)
+  \Bigl(\sum_{\pi\in\perm_l}\sgn\pi\prod_{j\le l}D_{\pi(j)j}\Bigr)
+  =\det A\det D.
+\end{align*}
+For $m$ diagonal blocks, argue by induction on $m$. The case $m=1$ is
+trivial. If the claim holds for $m-1$ blocks, write $M$ with the two
+diagonal blocks $A_1$ and $D$, where $D$ is block upper triangular with
+the diagonal blocks $A_2,\dots,A_m$; by the case of two blocks and the
+induction hypothesis,
+$\det M=\det A_1\det D=\det A_1\,\det A_2\cdots\det A_m$.
+
+\emph{(iv) Cofactor expansions.} Let $n\ge2$. As in
+\cref{determinants:sec:cofactors}, $M^{(ij)}$ is the matrix $M$ with row
+$i$ and column $j$ deleted, and $C_{ij}=(-1)^{i+j}\det M^{(ij)}\in\F[t]$.
+The claim is that $\det M=\sum_iM_{ij}C_{ij}$ for every column $j$, and
+$\det M=\sum_jM_{ij}C_{ij}$ for every row $i$.
+
+\emph{Step 1: three rules.} (a) \emph{$\det$ is linear in each column.}
+Let $X_1,\dots,X_r$ be matrices with entries in $\F[t]$ that have the
+same columns as $M$ except column $j$, and suppose that
+$M_{ij}=\sum_{s=1}^rp_s\,(X_s)_{ij}$ for all $i$, with
+$p_1,\dots,p_r\in\F[t]$. Each product $\prod_kM_{\sigma(k)k}$ contains
+exactly one entry of column $j$, namely $M_{\sigma(j)j}$, and its other
+factors are common to $M$ and to every $X_s$; so, by distributivity,
+\[
+  \prod_kM_{\sigma(k)k}
+  =\Bigl(\sum_sp_s\,(X_s)_{\sigma(j)j}\Bigr)\prod_{k\ne j}M_{\sigma(k)k}
+  =\sum_sp_s\prod_k(X_s)_{\sigma(k)k},
+\]
+and multiplying by $\sgn\sigma$ and summing over $\sigma$ gives
+$\det M=\sum_sp_s\det X_s$. (b) \emph{Exchanging two columns of $M$
+multiplies $\det M$ by $-1$}: this is Step~2 of the proof of
+\cref{eigen:lem:det-poly}, with $\rho$ the transposition of the two
+columns, of sign $-1$. (c) \emph{Exchanging two rows of $M$ multiplies
+$\det M$ by $-1$}: if $M'$ is $M$ with two rows exchanged, then
+$M'^{\mathsf T}$ is $M\tp$ with two columns exchanged, so by (i) and (b)
+$\det M'=\det M'^{\mathsf T}=-\det M\tp=-\det M$.
+
+\emph{Step 2: first column $e_1$.} If $M_{11}=1$ and $M_{i1}=0$ for
+$i\ge2$, then $M=\begin{psmallmatrix}1&*\\0&M^{(11)}\end{psmallmatrix}$
+is block upper triangular with the diagonal blocks $(1)$ and $M^{(11)}$;
+the determinant of the $1\times1$ matrix $(1)$ is $1$, so by (iii)
+$\det M=\det M^{(11)}$.
+
+\emph{Step 3: column $j$ equal to $e_i$.} Suppose $M_{ij}=1$ and
+$M_{kj}=0$ for $k\ne i$. Bring column $j$ to the first position by
+$j-1$ exchanges of adjacent columns, then row $i$ to the first position
+by $i-1$ exchanges of adjacent rows. An exchange of adjacent columns
+(or rows) does not change the order of the others; so the result $B$
+has first column $e_1$, and $B^{(11)}=M^{(ij)}$. By (b) and (c) each of
+the $(j-1)+(i-1)$ exchanges multiplies the determinant by $-1$;
+therefore, by Step~2,
+\[
+  \det M=(-1)^{i+j-2}\det B=(-1)^{i+j}\det B^{(11)}
+  =(-1)^{i+j}\det M^{(ij)}=C_{ij}.
+\]
+
+\emph{Step 4: expansion along column $j$.} For $i=1,\dots,n$ let
+$M_{[i]}$ be $M$ with column $j$ replaced by $e_i$. The entry $(k,j)$ of
+$M$ is $M_{kj}=\sum_iM_{ij}\,(M_{[i]})_{kj}$, because
+$(M_{[i]})_{kj}=\delta_{ki}$; so, by rule (a) with $X_i=M_{[i]}$ and
+$p_i=M_{ij}$, $\det M=\sum_iM_{ij}\det M_{[i]}$. The matrices $M_{[i]}$
+and $M$ differ only in column $j$, so $(M_{[i]})^{(ij)}=M^{(ij)}$;
+hence, by Step~3 applied to $M_{[i]}$, $\det M_{[i]}=(-1)^{i+j}\det
+M^{(ij)}=C_{ij}$, and $\det M=\sum_iM_{ij}C_{ij}$.
+
+\emph{Step 5: expansion along row $i$.} Write $C_{ij}(M)$ for the
+cofactors of $M$. Deleting row $j$ and column $i$ of $M\tp$ gives the
+transpose of $M^{(ij)}$; therefore, by (i),
+$C_{ji}(M\tp)=(-1)^{j+i}\det\bigl((M^{(ij)})\tp\bigr)
+=(-1)^{i+j}\det M^{(ij)}=C_{ij}(M)$. Expanding $\det M\tp$ along its
+column $i$ (Step~4), whose entries are $(M\tp)_{ji}=M_{ij}$,
+\[
+  \det M=\det M\tp=\sum_{j=1}^n(M\tp)_{ji}\,C_{ji}(M\tp)
+  =\sum_{j=1}^nM_{ij}\,C_{ij}(M).
+\]
+
+\emph{(v) Constant entries.} Let every entry of $M$ be a constant
+polynomial, $M_{ij}=A_{ij}\in\F$. Sums and products of constant
+polynomials are the constant polynomials of the sums and products in
+$\F$ (in the product formula of \cref{eigen:def:polynomial} only $c_0=
+a_0b_0$ is non-zero). Hence $\det M=\sum_\sigma\sgn\sigma\prod_j
+M_{\sigma(j)j}$ is the constant polynomial
+$\sum_\sigma\sgn\sigma\prod_jA_{\sigma(j)j}$, which is $\det A$ by
+Leibniz's formula (\cref{determinants:thm:leibniz}).
 \end{proof}
 
 \begin{definition}[Characteristic polynomial]

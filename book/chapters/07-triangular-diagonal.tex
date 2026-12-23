@@ -73,7 +73,6 @@ $\spn(v_1,\dots,v_k)$ is invariant.
 $\spn(v_1,\dots,v_k)$, hence so does $Tv_k$.
 \end{proof}
 
-\usetikzlibrary{matrix}
 \begin{figure}[ht]
 \centering
 \noindent
@@ -241,7 +240,8 @@ basis is upper triangular.
 $t-\lambda$ by \cref{eigen:cor:factor-C}.
 \end{proof}
 
-\begin{intuition}[The proof at work]
+\begin{example*}[The triangularisation proof at work]
+\pagelabel{triangular:box:triangularisation-at-work}%
 Let $A=\begin{psmallmatrix}3&1\\-1&1\end{psmallmatrix}$ on $\R^2$. By
 \eqref{eigen:eq:chi-two}, $\chi_A=t^2-4t+4=(t-2)^2$, and
 $A-2I=\begin{psmallmatrix}1&1\\-1&-1\end{psmallmatrix}$ has
@@ -264,7 +264,7 @@ $e_1$), this says $P^{-1}AP=\begin{psmallmatrix}2&1\\0&2
 \end{psmallmatrix}$; check:
 $AP=\begin{psmallmatrix}2&3\\-2&-1\end{psmallmatrix}
 =P\begin{psmallmatrix}2&1\\0&2\end{psmallmatrix}$.
-\end{intuition}
+\end{example*}
 
 \begin{pitfall}[The field matters, and the form is not unique]
 Over $\R$, the rotation $R=\begin{psmallmatrix}0&-1\\1&0
@@ -511,7 +511,8 @@ therefore, by Step~2, the component of $v$ in $\Eig(\lambda_i,T)$ is
 $\ell_i(T)v$.
 \end{proof}
 
-\begin{intuition}[The lemma on an example]
+\begin{example*}[Components along the eigenspaces]
+\pagelabel{triangular:box:components}%
 For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$,
 $p=(t-3)(t-1)$ annihilates $A$ (\cref{eigen:ex:minimal}(i)). With
 $\lambda_1=3$, $\lambda_2=1$:
@@ -528,7 +529,7 @@ $\ell_2(A)v=\frac12(1.2,-1.2)=(0.6,-0.6)$, on the line $\Eig(1,A)$; their
 sum is $v$. Then $A$ acts on each component by its eigenvalue:
 $Av=3\cdot(0.9,0.9)+1\cdot(0.6,-0.6)=(3.3,2.1)$
 (\cref{triangular:fig:components}).
-\end{intuition}
+\end{example*}
 
 \begin{figure}[ht]
 \centering
@@ -615,6 +616,7 @@ $\lambda_i$. So $m_T=p$.
 Criterion (e) is the one to use when a polynomial equation for $T$ is
 known. Its most convenient form:
 \begin{quote}
+\pagelabel{triangular:par:criterion-e}%
 \emph{If $q(T)=0$ for some $q=(t-\mu_1)\cdots(t-\mu_r)$ with distinct
 $\mu_1,\dots,\mu_r\in\F$, then $T$ is diagonalisable, and its
 eigenvalues are among the $\mu_k$.}
@@ -862,8 +864,9 @@ $V=E_1\oplus\dots\oplus E_m$. Each $E_i$ is invariant under $S$
 (\cref{triangular:lem:commute}), so the restriction $S|_{E_i}$ is an
 operator on $E_i$. Since $S$ is diagonalisable, $m_S$ is a product of
 distinct linear factors (\cref{triangular:thm:diagonalisable}(e)), and
-$m_S(S|_{E_i})=m_S(S)|_{E_i}=0$. By the convenient form of criterion (e)
-stated after \cref{triangular:thm:diagonalisable}, $S|_{E_i}$ is
+$m_S(S|_{E_i})=m_S(S)|_{E_i}=0$. By the convenient form of criterion (e) of
+\cref{triangular:thm:diagonalisable}
+(p.~\pageref{triangular:par:criterion-e}), $S|_{E_i}$ is
 diagonalisable: $E_i$ has a basis $\mathcal B_i$ of eigenvectors of $S$.
 The vectors of $\mathcal B_i$ lie in $E_i=\Eig(\lambda_i,T)$, so they
 are eigenvectors of $T$ as well. Concatenating

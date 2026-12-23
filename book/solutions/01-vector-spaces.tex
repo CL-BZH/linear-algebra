@@ -168,8 +168,13 @@ $(cA)_{ij}=-cA_{ji}=-(cA)_{ji}$.
 \[
   S_{ij}=\frac{A_{ij}+A_{ji}}2,\qquad K_{ij}=\frac{A_{ij}-A_{ji}}2.
 \]
-Then $S$ is symmetric, $K$ is antisymmetric and $S+K=A$, so the sum of the
-two subspaces is $\Fmn nn$. If $A$ is symmetric and antisymmetric, then
+Then $S$ is symmetric and $K$ is antisymmetric, because
+\[
+  S_{ji}=\frac{A_{ji}+A_{ij}}2=S_{ij},\qquad
+  K_{ji}=\frac{A_{ji}-A_{ij}}2=-\frac{A_{ij}-A_{ji}}2=-K_{ij},
+\]
+and $S_{ij}+K_{ij}=\frac{2A_{ij}}2=A_{ij}$, that is $S+K=A$. So the sum
+of the two subspaces is $\Fmn nn$. If $A$ is symmetric and antisymmetric, then
 $A_{ij}=A_{ji}=-A_{ij}$, so $2A_{ij}=0$ and $A_{ij}=0$: the intersection is
 $\{0\}$, and the sum is direct by
 Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(ii).
@@ -188,13 +193,23 @@ so all terms are $0$ by
 Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i); in
 particular $v=0$.
 
-Conversely, by induction on $m$, suppose the intersections are $\{0\}$,
-and let $0=u_1+\dots+u_m$ with $u_k\in U_k$. Then
-$u_m=-(u_1+\dots+u_{m-1})$ lies in $(U_1+\dots+U_{m-1})\cap U_m$, so
-$u_m=0$. Then $0=u_1+\dots+u_{m-1}$, and the hypothesis for $k\le m-1$
-says that $U_1+\dots+U_{m-1}$ is direct (by induction; for $m-1=1$ there
-is nothing to prove), so $u_1=\dots=u_{m-1}=0$. The sum is direct by
-Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i).
+Conversely, we prove by induction on $m\ge1$ the statement: \emph{if
+$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$, then the sum
+$U_1+\dots+U_m$ is direct.} For $m=1$ there is no condition and nothing
+to prove: a vector of $U_1$ has only one decomposition, itself. Let
+$m\ge2$, suppose the statement holds for $m-1$ subspaces (induction
+hypothesis), and suppose the $m-1$ intersections are $\{0\}$. Let
+$0=u_1+\dots+u_m$ with $u_k\in U_k$. Then
+$u_m=-(u_1+\dots+u_{m-1})$ lies in $U_m$ and in $U_1+\dots+U_{m-1}$,
+hence in $(U_1+\dots+U_{m-1})\cap U_m=\{0\}$ (the condition for $k=m$);
+so $u_m=0$ and $0=u_1+\dots+u_{m-1}$. The conditions for
+$k=2,\dots,m-1$ are the hypotheses of the statement for the $m-1$
+subspaces $U_1,\dots,U_{m-1}$; by the induction hypothesis the sum
+$U_1+\dots+U_{m-1}$ is direct, so $u_1=\dots=u_{m-1}=0$ by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i). All the
+$u_k$ are $0$; therefore, by
+Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i), the sum
+$U_1+\dots+U_m$ is direct.
 
 (b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$. They
 meet pairwise only at $0$: $(t,0)=(0,s)$ forces $t=s=0$; $(t,0)=(s,s)$

@@ -76,11 +76,18 @@ The smallest field has two elements. Let $\F_2=\{0,1\}$, with the tables
 These are the rules for adding and multiplying integers and keeping only
 the remainder of the division by $2$ (``even plus odd is odd'', ``odd
 times odd is odd''). The axioms (F1)--(F5) hold. (F2): both tables are
-symmetric. (F1): replacing an integer by its remainder changes it by an
-even number $2k$, which changes a sum $n+c$ by $2k$ and a product $nc$ by
-$2kc$, both even, so it does not change their remainders; hence $(a+b)+c$
-and $a+(b+c)$, computed in $\F_2$, are both the remainder of the integer
-$a+b+c$, and $(ab)c$ and $a(bc)$ are both the remainder of $abc$. (F3):
+symmetric. (F1): write $r(n)\in\{0,1\}$ for the remainder of an integer
+$n$ in the division by $2$, so that the sum and the product of $a,b$ in
+$\F_2$ are $r(a+b)$ and $r(ab)$ (integer operations inside $r$). An
+integer $n$ and its remainder differ by an even number: $n=r(n)+2k$ for
+some integer $k$. Hence, for every integer $c$,
+$n+c=(r(n)+c)+2k$ and $nc=r(n)c+2kc$ differ from $r(n)+c$ and $r(n)c$ by
+even numbers, so they have the same remainders:
+$r(r(n)+c)=r(n+c)$ and $r(r(n)c)=r(nc)$. With $n=a+b$, the sum
+$(a+b)+c$ computed in $\F_2$ is $r(r(a+b)+c)=r(a+b+c)$; in the same way
+$a+(b+c)$ computed in $\F_2$ is $r(a+r(b+c))=r(a+b+c)$. So the two are
+equal. With $n=ab$, the product $(ab)c$ computed in $\F_2$ is
+$r(r(ab)c)=r(abc)$, and $a(bc)$ is $r(a\,r(bc))=r(abc)$. (F3):
 $0+0=0$, $1+0=1$, $0\cdot1=0$, $1\cdot1=1$. (F4): $0+0=0$ and $1+1=0$, so
 $-0=0$ and $-1=1$; the only non-zero element is $1$, and $1\cdot1=1$, so
 $1^{-1}=1$. (F5): if $a=0$, both sides of $a(b+c)=ab+ac$ are $0$; if
@@ -214,9 +221,14 @@ $v+w'=0$, then
 \]
 using (V1) for $w+v=v+w=0$ and for $0+w'=w'+0=w'$.
 
-(ii) By distributivity (V5), $0v=(0+0)v=0v+0v$. Adding $-(0v)$ to both
-sides and using associativity gives $0=0v$. In the same way
-$a0=a(0+0)=a0+a0$, hence $a0=0$.
+(ii) By distributivity (V5), $0v=(0+0)v=0v+0v$. Let $w=-(0v)$ be the
+opposite of the vector $0v$, so that $0v+w=0$. Adding $w$ to both sides
+of $0v=0v+0v$ and using associativity (V1),
+\[
+  0=0v+w=(0v+0v)+w=0v+(0v+w)=0v+0=0v.
+\]
+In the same way, $a0=a(0+0)=a0+a0$ by (V2) and (V5); adding $w'=-(a0)$ to
+both sides, $0=a0+w'=(a0+a0)+w'=a0+(a0+w')=a0+0=a0$.
 
 (iii) By (V4), (V5) and (ii), $v+(-1)v=1v+(-1)v=(1+(-1))v=0v=0$, so
 $(-1)v$ is the vector $w$ of (V3), which is $-v$ by (i).
@@ -224,6 +236,40 @@ $(-1)v$ is the vector $w$ of (V3), which is $-v$ by (i).
 (iv) Suppose $av=0$ and $a\ne0$. Then, by (V4) and (ii),
 $v=1v=(a^{-1}a)v=a^{-1}(av)=a^{-1}0=0$.
 \end{proof}
+
+Two consequences of these rules are used all the time, without mention.
+
+\emph{Cancellation.} If $u+w=v+w$, then $u=v$: adding $-w$ to both sides,
+\begin{align*}
+  u=u+0=u+(w+(-w))&=(u+w)+(-w)\\
+  &=(v+w)+(-w)=v+(w+(-w))=v+0=v.
+\end{align*}
+
+\emph{Signs.} For $a\in\F$ and $v\in V$, $(-a)v=-(av)=a(-v)$. By (V5) and
+(ii), $av+(-a)v=(a+(-a))v=0v=0$ and $av+a(-v)=a(v+(-v))=a0=0$; so
+$(-a)v$ and $a(-v)$ are both the opposite of $av$, which is unique by
+(i). In particular $a(u-v)=au+a(-v)=au-av$ and
+$(a-b)v=av+(-b)v=av-bv$.
+
+\begin{pitfall}[The zero vector is not always a list of zeros]
+The symbol $0$ in (V2) names whatever element of $V$ is neutral for the
+addition of $V$. On the set $V=(0,\infty)$ of positive real numbers,
+define a new addition $u\boxplus v=uv$ (the usual product) and a new
+scalar multiplication $a\boxdot v=v^a$ for $a\in\R$. All of (V1)--(V5)
+hold:
+$u\boxplus(v\boxplus w)=uvw=(u\boxplus v)\boxplus w$ and
+$u\boxplus v=uv=vu=v\boxplus u$;
+$v\boxplus1=v\cdot1=v$, so the zero vector is the number $1$;
+$v\boxplus\frac1v=1$, so the opposite of $v$ is $\frac1v$;
+$a\boxdot(b\boxdot v)=(v^b)^a=v^{ab}=(ab)\boxdot v$ and
+$1\boxdot v=v^1=v$;
+$a\boxdot(u\boxplus v)=(uv)^a=u^av^a=(a\boxdot u)\boxplus(a\boxdot v)$
+and $(a+b)\boxdot v=v^{a+b}=v^av^b=(a\boxdot v)\boxplus(b\boxdot v)$. So
+$(0,\infty)$ is a real vector space whose zero vector is $1$; the number
+$0$ is not even an element of $V$. \Cref{vector-spaces:prop:rules} holds
+there as everywhere: (ii) reads $v^0=1$ and $1^a=1$, and (iii) reads
+$v^{-1}=\frac1v$.
+\end{pitfall}
 
 \begin{example}[Spaces of functions]
 \label{vector-spaces:ex:functions}
@@ -321,17 +367,32 @@ A subset $U$ of a vector space $V$ is a subspace of $V$ if and only if
 \begin{proof}
 \emph{Step 1: a subspace satisfies (i)--(iii).} Let $U$ be a subspace.
 Conditions (ii) and (iii) are part of the definition. For (i): $U$ is a
-vector space, so it has a zero vector $0_U$, and $0_U+0_U=0_U$ in $U$, hence
-in $V$. Adding $-0_U$ (computed in $V$) to both sides gives $0_U=0$, the
-zero of $V$. So $0\in U$.
+vector space, so it has a zero vector $0_U\in U$, neutral for the addition
+of $U$: $0_U+0_U=0_U$. The addition of $U$ is the addition of $V$, so
+this equality holds in $V$. Write $0$ for the zero vector of $V$ and
+$w=-0_U$ for the opposite of $0_U$ computed in $V$, so that $0_U+w=0$.
+Adding $w$ to both sides of $0_U=0_U+0_U$,
+\[
+  0=0_U+w=(0_U+0_U)+w=0_U+(0_U+w)=0_U+0=0_U .
+\]
+So $0=0_U\in U$.
 
 \emph{Step 2: (i)--(iii) imply that $U$ is a subspace.} By (ii) and (iii)
 the operations of $V$ map $U\times U$ and $\F\times U$ into $U$. The
 identities in (V1), (V4) and (V5) hold for all vectors of $V$, so in
 particular for those of $U$. (V2) holds in $U$ because $0\in U$ by (i). For
-(V3), let $u\in U$; then $-u=(-1)u$ by \cref{vector-spaces:prop:rules}, and
-$(-1)u\in U$ by (iii).
+(V3), let $u\in U$; then $-u=(-1)u$ by
+\cref{vector-spaces:prop:rules}(iii), and $(-1)u\in U$ by (iii) of the
+present statement. So the opposite of $u$ lies in $U$.
 \end{proof}
+
+Under (iii), condition (i) can be replaced by ``$U\ne\emptyset$'': if
+$u\in U$, then $0=0u\in U$ by (iii). Condition (i) is stated with $0$
+because checking $0\in U$ is the fastest way to see that a set is
+\emph{not} a subspace. A subspace is also closed under subtraction and
+under linear combinations: for $u,w\in U$ and $a,b\in\F$, $au\in U$ and
+$bw\in U$ by (iii), so $au+bw\in U$ by (ii); with $a=1$, $b=-1$ this is
+$u-w\in U$.
 
 \begin{example}[Subspaces]
 \label{vector-spaces:ex:subspaces}
@@ -401,6 +462,66 @@ $\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
 \label{vector-spaces:fig:subspaces}
 \end{figure}
 
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,gray] (-2.1,0) -- (2.3,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.6) -- (0,2.2) node[above] {$x_2$};
+  \draw[very thick,blue!70!black] (-2,0) -- (2,0);
+  \draw[very thick,blue!70!black] (0,-1.5) -- (0,2);
+  \node[blue!70!black] at (-1.5,0.3) {$A$};
+  \draw[dashed,gray] (1.2,0) -- (1.2,1.2) -- (0,1.2);
+  \fill[blue!70!black] (1.2,0) circle (1.6pt) node[below] {$(1,0)$};
+  \fill[blue!70!black] (0,1.2) circle (1.6pt) node[left] {$(0,1)$};
+  \fill[red!70!black] (1.2,1.2) circle (1.6pt)
+    node[above right] {$(1,1)\notin A$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[green!50!black,opacity=0.15] (-2,0) rectangle (2,2);
+  \draw[->,gray] (-2.1,0) -- (2.3,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.6) -- (0,2.2) node[above] {$x_2$};
+  \draw[very thick,green!50!black] (-2,0) -- (2,0);
+  \node[green!50!black] at (-1.4,1.5) {$H$};
+  \draw[->,very thick,green!50!black] (0,0) -- (0,1.2);
+  \node[green!50!black,right] at (0.05,1.2) {$(0,1)$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0,-1.2);
+  \node[red!70!black,right] at (0.05,-1.2) {$(-1)(0,1)\notin H$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+\end{tikzpicture}
+\caption{Two subsets of $\R^2$ that contain $0$ and are not subspaces.
+Left: the union $A$ of the two axes (blue) is closed under scalar
+multiplication, but the sum $(1,1)$ (red) of the points $(1,0)$ and
+$(0,1)$ of $A$ is not in $A$. Right: the upper half-plane $H$ (green,
+with its boundary line) is closed under addition, but the multiple
+$(-1)(0,1)=(0,-1)$ (red) of the vector $(0,1)$ of $H$ is not in $H$.}
+\label{vector-spaces:fig:not-subspaces}
+\end{figure}
+
+\begin{pitfall}[Each condition of the subspace test is needed]
+In $V=\R^2$, each of the following sets satisfies two of the three
+conditions of \cref{vector-spaces:prop:subspace-test} and fails the
+third (\cref{vector-spaces:fig:not-subspaces}).
+\begin{itemize}
+  \item The empty set satisfies (ii) and (iii), which ask nothing when
+        there is no element, and fails (i).
+  \item The union $A=\{x:x_1x_2=0\}$ of the two axes satisfies (i) and
+        (iii): $0\in A$, and if $x_1x_2=0$ then $(cx_1)(cx_2)=c^2x_1x_2=0$.
+        The set $A$ fails (ii): $(1,0)\in A$ and $(0,1)\in A$, but
+        $(1,0)+(0,1)=(1,1)\notin A$ since $1\cdot1\ne0$.
+  \item The upper half-plane $H=\{x:x_2\ge0\}$ satisfies (i) and (ii):
+        $0\in H$, and if $x_2\ge0$ and $y_2\ge0$ then $x_2+y_2\ge0$. The
+        set $H$ fails (iii): $(0,1)\in H$, but $(-1)(0,1)=(0,-1)\notin H$.
+\end{itemize}
+Whether a set is a subspace also depends on the field. The set $\R$ of
+real numbers is a subspace of $\C$ when $\C$ is regarded as a real vector
+space (\cref{vector-spaces:ex:restriction}): $0\in\R$, and sums and real
+multiples of real numbers are real. The same set $\R$ is not a subspace
+of the complex vector space $\C$: $1\in\R$ and $i\in\C$ is a scalar, but
+$i\cdot1=i\notin\R$, so (iii) fails.
+\end{pitfall}
+
+
 \begin{proposition}[Intersections of subspaces]
 \label{vector-spaces:prop:intersection}
 Let $(U_i)_{i\in I}$ be a non-empty family of subspaces of $V$. Then
@@ -416,7 +537,8 @@ $u+w\in U$ and $au\in U$.
 \end{proof}
 
 The union of two subspaces is in general not a subspace: the union of the
-two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$.
+two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$
+(\cref{vector-spaces:fig:not-subspaces}, left).
 \Cref{vector-spaces:exr:union} shows that a union $U_1\cup U_2$ is a
 subspace only when one of $U_1$, $U_2$ contains the other. The smallest
 subspace that contains both is their \emph{sum}
@@ -452,12 +574,23 @@ $\spn(S)$. The same holds for the span of a list.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: $\spn(S)$ is a subspace.} It contains $0$, the empty linear
-combination (or $0\cdot s$ for any $s\in S$). A sum of two linear
-combinations of elements of $S$ is a linear combination of the elements
-that occur in either of them, and $c(a_1s_1+\dots+a_ms_m)=(ca_1)s_1+\dots
-+(ca_m)s_m$. By \cref{vector-spaces:prop:subspace-test}, $\spn(S)$ is a
-subspace.
+\emph{Step 1: $\spn(S)$ is a subspace.} The set $\spn(S)$ contains $0$,
+the empty linear combination (or $0\cdot s$ for any $s\in S$). Let
+$x=a_1s_1+\dots+a_ms_m$ and $y=b_1t_1+\dots+b_nt_n$ be two elements of
+$\spn(S)$, with $s_1,\dots,s_m,t_1,\dots,t_n\in S$, and let $c\in\F$.
+Then
+\[
+  x+y=a_1s_1+\dots+a_ms_m+b_1t_1+\dots+b_nt_n
+\]
+is a linear combination of the list $s_1,\dots,s_m,t_1,\dots,t_n$ of
+elements of $S$, with coefficients $a_1,\dots,a_m,b_1,\dots,b_n$; and, by
+(V5) then (V4),
+\[
+  cx=c(a_1s_1)+\dots+c(a_ms_m)=(ca_1)s_1+\dots+(ca_m)s_m
+\]
+is a linear combination of $s_1,\dots,s_m$. So $x+y\in\spn(S)$ and
+$cx\in\spn(S)$; therefore, by \cref{vector-spaces:prop:subspace-test},
+$\spn(S)$ is a subspace.
 
 \emph{Step 2: $S\subseteq\spn(S)$.} Each $s\in S$ equals $1s$.
 
@@ -469,6 +602,20 @@ sum (closed under addition, applied $m-1$ times). So $\spn(S)\subseteq U$.
 The span of a list is the span of the set of its entries, so the same
 holds for lists.
 \end{proof}
+
+Step~3 is the form in which the proposition is used: \emph{to prove
+$\spn(v_1,\dots,v_m)\subseteq U$ for a subspace $U$, it is enough to
+check that $v_1,\dots,v_m\in U$.} In particular, for two lists,
+\[
+  v_1,\dots,v_m\in\spn(w_1,\dots,w_n)
+  \quad\Longrightarrow\quad
+  \spn(v_1,\dots,v_m)\subseteq\spn(w_1,\dots,w_n),
+\]
+and two lists have the same span as soon as each vector of one list is a
+linear combination of the other list. For instance, in $\R^2$,
+$\spn((1,1),(1,-1))=\spn(e_1,e_2)=\R^2$: the inclusion $\subseteq$ is
+clear, and $e_1=\tfrac12(1,1)+\tfrac12(1,-1)$,
+$e_2=\tfrac12(1,1)-\tfrac12(1,-1)$ give $\supseteq$.
 
 \begin{intuition}
 $\spn(S)$ is everything that can be reached from $S$ using the two
@@ -520,7 +667,9 @@ every point $(s,2s,t)$ of the plane is $su+tw$.}
         $a=1$, $a+2b=5$ and $2b=4$. The first and last equations give
         $a=1$, $b=2$, and then $a+2b=1+4=5$: so $v=u_1+2u_2$. For
         $v'=(1,5,3)$ the same equations give $a=1$, $b=\tfrac32$, and
-        $a+2b=4\ne5$: so $v'\notin\spn(u_1,u_2)$.
+        $a+2b=1+3=4\ne5$: so $v'\notin\spn(u_1,u_2)$. The three
+        equations in two unknowns have a solution only for special $v$:
+        $\spn(u_1,u_2)$ is a plane in $\R^3$, not all of $\R^3$.
   \item In $\Fmn22$ the four matrices $E_{11},E_{12},E_{21},E_{22}$, where
         $E_{ij}$ has $1$ in position $(i,j)$ and $0$ elsewhere, span
         $\Fmn22$:
@@ -568,10 +717,15 @@ contains $U_1\cup\dots\cup U_m$, so it contains its span
 subspace containing each $U_k$, so it contains the sum by Step~3.
 \end{proof}
 
-In the sum, a vector may have several decompositions $u_1+\dots+u_m$. In
-$\R^2$, with $U_1$ the $x_1$-axis, $U_2$ the $x_2$-axis and $U_3$ the
-diagonal $\{(t,t)\}$, we have $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$.
-The sums in which decompositions are unique are the important ones.
+The sum is not the union. In $\R^3$, let $U_1=\spn(e_1)$ and
+$U_2=\spn(e_2)$ be the first two coordinate axes. The union
+$U_1\cup U_2$ is only the two lines, and is not a subspace; the sum
+$U_1+U_2=\{(s,0,0)+(0,t,0):s,t\in\R\}=\{(s,t,0):s,t\in\R\}$ is the whole
+plane $x_3=0$ that contains the two lines.
+
+In the sum, a vector may have several decompositions $u_1+\dots+u_m$
+(two examples follow the definition). The sums in which decompositions
+are unique are the important ones.
 
 \begin{definition}[Direct sum]
 \label{vector-spaces:def:direct-sum}
@@ -580,6 +734,75 @@ written in only one way as $u_1+\dots+u_m$ with $u_k\in U_k$. We then write
 it $U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, the subspaces $U$ and $W$
 are called \emph{complements} of each other in $V$.
 \end{definition}
+
+% keep the figure and the two examples that use it on one page
+\par\vskip0pt plus 11cm\penalty-250\vskip0pt plus -11cm
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=1.35,>=Stealth]
+  \draw[very thick,blue!70!black] (-1.3,0) -- (2.3,0)
+    node[below] {$U_1$};
+  \draw[very thick,green!50!black] (0,-1.0) -- (0,2.3)
+    node[left] {$U_2$};
+  \draw[very thick,orange!80!black] (-1.0,-1.0) -- (2.1,2.1)
+    node[right] {$U_3$};
+  \draw[dashed,gray] (1.5,0) -- (1.5,1.5) -- (0,1.5);
+  \draw[->,very thick,blue!70!black] (0,0) -- (1.5,0);
+  \node[blue!70!black,below] at (1.1,0) {$(1,0)$};
+  \draw[->,very thick,green!50!black] (0,0) -- (0,1.5);
+  \node[green!50!black,left] at (0,1.1) {$(0,1)$};
+  \draw[->,very thick,red!70!black] (0,0) -- (1.5,1.5);
+  \node[red!70!black,right] at (1.55,1.4) {$(1,1)$};
+  \fill (0,0) circle (1.3pt);
+  \node at (0.16,-0.2) {$0$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.2,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.5cm,-0.32cm)}]
+  % half of W behind U
+  \filldraw[green!50!black,fill=green!15,opacity=0.85]
+    (0,-1.1,-1.6) -- (0,1.9,-1.6) -- (0,1.9,0) -- (0,-1.1,0) -- cycle;
+  \filldraw[blue!70!black,fill=blue!12,opacity=0.85]
+    (-1.5,-1.1,0) -- (1.7,-1.1,0) -- (1.7,1.9,0) -- (-1.5,1.9,0) -- cycle;
+  \filldraw[green!50!black,fill=green!15,opacity=0.85]
+    (0,-1.1,0) -- (0,1.9,0) -- (0,1.9,1.6) -- (0,-1.1,1.6) -- cycle;
+  \draw[very thick,red!70!black] (0,-1.1,0) -- (0,1.9,0);
+  \node[red!70!black,below right] at (0,-1.1,0) {$U\cap W$};
+  \node[blue!70!black] at (1.3,1.6,0) {$U$};
+  \node[green!50!black] at (0,1.1,0.8) {$W$};
+  \draw[->,gray] (1.7,0,0) -- (2.2,0,0) node[right] {$x_1$};
+  \draw[->,gray] (0,0,1.6) -- (0,0,2.9) node[below left] {$x_3$};
+  \draw[->,gray] (0,1.9,0) -- (0,2.4,0) node[above] {$x_2$};
+  \fill (0,0,0) circle (1.3pt);
+\end{tikzpicture}
+\caption{Two sums that are not direct. Left: in $\R^2$, the axes $U_1$
+(blue), $U_2$ (green) and the diagonal $U_3$ (orange); the vector
+$(1,1)$ (red) is $(1,0)+(0,1)+0$ and also $0+0+(1,1)$. Right: in $\R^3$,
+the planes $U=\{x_3=0\}$ (blue) and $W=\{x_1=0\}$ (green) meet along the
+$x_2$-axis $U\cap W$ (red); adding a vector of $U\cap W$ to the term in
+$U$ and subtracting it from the term in $W$ changes the decomposition of
+a vector of $U+W=\R^3$.}
+\label{vector-spaces:fig:non-direct}
+\end{figure}
+
+\noindent Here are two sums that are \emph{not} direct
+(\cref{vector-spaces:fig:non-direct}).
+\begin{itemize}
+  \item In $\R^2$, with $U_1$ the $x_1$-axis, $U_2$ the $x_2$-axis and
+        $U_3$ the diagonal $\{(t,t):t\in\R\}$, we have
+        $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$.
+  \item In $\R^3$, let $U=\{x:x_3=0\}$ and $W=\{x:x_1=0\}$, two planes
+        through $0$. Their sum is $\R^3$, because
+        $(x_1,x_2,x_3)=(x_1,x_2,0)+(0,0,x_3)$ with $(x_1,x_2,0)\in U$ and
+        $(0,0,x_3)\in W$. The two planes meet along the $x_2$-axis:
+        $U\cap W=\{(0,t,0):t\in\R\}$. Moving a vector of $U\cap W$ from
+        one term to the other gives a new decomposition: for every
+        $t\in\R$,
+        \[
+          (x_1,x_2,x_3)=\underbrace{(x_1,x_2-t,0)}_{\in U}
+          +\underbrace{(0,t,x_3)}_{\in W}.
+        \]
+        For instance $(1,1,1)=(1,1,0)+(0,0,1)=(1,0,0)+(0,1,1)$.
+\end{itemize}
 
 Uniqueness has to be checked only for the zero vector.
 
@@ -635,7 +858,7 @@ $W=\spn((3,4))$. The vector $v=(3,2)$ decomposes uniquely as $v=u+w$, with
 $u=\tfrac23(3,1)=(2,\tfrac23)\in U$ and $w=\tfrac13(3,4)=(1,\tfrac43)\in
 W$: draw through $v$ the parallels to $W$ and to $U$. The complement of
 $U$ is not unique: any line through $0$ other than $U$ is one
-(\cref{vector-spaces:ex:direct}(ii)).}
+(\cref{vector-spaces:ex:direct}(ii), where $a=(3,1)$ and $b=(3,4)$).}
 \label{vector-spaces:fig:direct-sum}
 \end{figure}
 
@@ -646,24 +869,50 @@ $U$ is not unique: any line through $0$ other than $U$ is one
   \item $\F^n=\spn(e_1)\oplus\dots\oplus\spn(e_n)$: the decomposition of
         $x$ is $x_1e_1+\dots+x_ne_n$, and it is unique because the $k$-th
         entry of $a_1e_1+\dots+a_ne_n$ is $a_k$.
-  \item In $\R^2$, let $U=\spn(a)$ and $W=\spn(b)$ be two distinct lines
-        through $0$. They meet only at $0$: if $v=sa=tb\ne0$, then
-        $s,t\ne0$ and $b=(s/t)a\in U$, so $W\subseteq U$, and
-        symmetrically $U\subseteq W$, so the lines would be equal. Hence
-        the sum is direct. It is all of $\R^2$: if $a_1b_2-a_2b_1$ were
-        $0$, then $b=(b_1/a_1)a$ when $a_1\ne0$, and $b=(b_2/a_2)a$ when
-        $a_1=0$ (then $a_2\ne0$ and $b_1=0$), so $W=U$; hence
-        $d=a_1b_2-a_2b_1\ne0$. For $v\in\R^2$,
+  \item In $\R^2$, let $a=(a_1,a_2)$ and $b=(b_1,b_2)$ be non-zero
+        vectors such that the lines $U=\spn(a)$ and $W=\spn(b)$ are
+        distinct. Then $\R^2=U\oplus W$
+        (\cref{vector-spaces:fig:direct-sum}).
+
+        \emph{Step 1: $b\notin U$.} Suppose $b\in U$, say $b=ca$ with
+        $c\in\R$. Then $c\ne0$ because $b\ne0$. Every multiple $tb=(tc)a$
+        of $b$ is in $U$, so $W\subseteq U$; and every multiple
+        $sa=(sc^{-1})b$ of $a$ is in $W$, so $U\subseteq W$. Then $U=W$,
+        which is excluded. So $b\notin U$.
+
+        \emph{Step 2: $U\cap W=\{0\}$.} Let $v\in U\cap W$, say $v=sa=tb$
+        with $s,t\in\R$. If $t\ne0$, then $b=(s/t)a\in U$, which
+        contradicts Step~1. So $t=0$ and $v=0b=0$. Therefore, by
+        \cref{vector-spaces:prop:direct-criterion}(ii), the sum $U+W$ is
+        direct.
+
+        \emph{Step 3: the number $d=a_1b_2-a_2b_1$ is not $0$.} Suppose
+        $d=0$, that is $a_1b_2=a_2b_1$. If $a_1\ne0$, then
+        $b_2=\frac{b_1}{a_1}a_2$, so
+        $b=(b_1,b_2)=\frac{b_1}{a_1}(a_1,a_2)\in U$. If $a_1=0$, then
+        $a_2\ne0$ because $a\ne0$, and $a_2b_1=a_1b_2=0$ gives $b_1=0$,
+        so $b=(0,b_2)=\frac{b_2}{a_2}(0,a_2)\in U$. Both cases contradict
+        Step~1; hence $d\ne0$.
+
+        \emph{Step 4: $U+W=\R^2$.} For $v=(v_1,v_2)\in\R^2$,
         \[
-          v=\frac{v_1b_2-v_2b_1}d\,a+\frac{a_1v_2-a_2v_1}d\,b,
+          v=\frac{v_1b_2-v_2b_1}d\,a+\frac{a_1v_2-a_2v_1}d\,b .
         \]
-        since the first entry of the right side is
-        $(v_1b_2a_1-v_2b_1a_1+a_1v_2b_1-a_2v_1b_1)/d=v_1d/d=v_1$, and the
-        second is $(v_1b_2a_2-v_2b_1a_2+a_1v_2b_2-a_2v_1b_2)/d=v_2d/d=v_2$.
-        So $U+W=\R^2$ (see also \cref{vector-spaces:exr:r2}), and
-        $U\oplus W=\R^2$ (\cref{vector-spaces:fig:direct-sum}).
-  \item The three lines $U_1,U_2,U_3$ of the paragraph before
-        \cref{vector-spaces:def:direct-sum} meet pairwise only at $0$,
+        The first entry of the right side is
+        $(v_1b_2a_1-v_2b_1a_1+a_1v_2b_1-a_2v_1b_1)/d
+        =v_1(a_1b_2-a_2b_1)/d=v_1$, and the second entry is
+        $(v_1b_2a_2-v_2b_1a_2+a_1v_2b_2-a_2v_1b_2)/d
+        =v_2(a_1b_2-a_2b_1)/d=v_2$. So every $v$ is in $U+W$ (the two
+        coefficients are found by solving $sa+tb=v$ for $s$ and $t$, as
+        in \cref{vector-spaces:exr:r2}).
+
+        With the numbers of \cref{vector-spaces:fig:direct-sum}:
+        $a=(3,1)$, $b=(3,4)$, $v=(3,2)$ give $d=3\cdot4-1\cdot3=9$, and
+        the coefficients $\frac{3\cdot4-2\cdot3}9=\frac23$ and
+        $\frac{3\cdot2-1\cdot3}9=\frac13$.
+  \item The three lines $U_1,U_2,U_3$ of
+        \cref{vector-spaces:fig:non-direct} (left) meet pairwise only at
+        $0$,
         yet their sum is not direct, since $(1,1)$ has two
         decompositions. For more than two subspaces, pairwise trivial
         intersections are \emph{not} enough
@@ -690,13 +939,22 @@ $V=U_e\oplus U_o$.
 \[
   f_e(t)=\frac{f(t)+f(-t)}2,\qquad f_o(t)=\frac{f(t)-f(-t)}2.
 \]
-Then $f_e$ is even, $f_o$ is odd, and $f_e+f_o=f$. For instance, for
-$f(t)=e^t$ this gives $f_e=\cosh$ and $f_o=\sinh$.
+Then $f_e$ is even and $f_o$ is odd:
+\[
+  f_e(-t)=\frac{f(-t)+f(t)}2=f_e(t),\qquad
+  f_o(-t)=\frac{f(-t)-f(t)}2=-\frac{f(t)-f(-t)}2=-f_o(t);
+\]
+and $f_e(t)+f_o(t)=\frac{f(t)+f(-t)+f(t)-f(-t)}2=\frac{2f(t)}2=f(t)$.
+For instance, for $f(t)=e^t$ this gives the hyperbolic cosine
+$f_e(t)=\frac{e^t+e^{-t}}2=\cosh t$ and the hyperbolic sine
+$f_o(t)=\frac{e^t-e^{-t}}2=\sinh t$
+(\cref{vector-spaces:fig:even-odd}).
 
 \emph{Step 2: the sum is direct.} If $f$ is even and odd, then
-$f(t)=f(-t)=-f(t)$, so $2f(t)=0$ and $f(t)=0$ for every $t$. Hence
-$U_e\cap U_o=\{0\}$, and the sum is direct by
-\cref{vector-spaces:prop:direct-criterion}.
+$f(t)=f(-t)$ because $f$ is even and $f(-t)=-f(t)$ because $f$ is odd; so
+$f(t)=-f(t)$, that is $2f(t)=0$, and $f(t)=0$ for every $t$. Hence
+$U_e\cap U_o=\{0\}$; therefore, by
+\cref{vector-spaces:prop:direct-criterion}(ii), the sum is direct.
 
 The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
 uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
@@ -704,6 +962,32 @@ statement is false: $-t=t$ and $-1=1$, so every function $\F_2\to\F_2$ is
 both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
 phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=6.2cm,axis lines=middle,
+    xmin=-2.3,xmax=2.6,ymin=-3.2,ymax=4.4,xlabel={$t$},
+    xtick={-2,-1,1,2},ytick={-3,-2,-1,1,2,3,4},
+    tick label style={font=\footnotesize},samples=80,domain=-2.2:2.2,
+    clip=false]
+  \addplot[very thick,red!70!black,domain=-2.2:1.45] {exp(x)};
+  \addplot[very thick,blue!70!black,domain=-2.05:2.05] {cosh(x)};
+  \addplot[very thick,green!50!black,domain=-1.85:2.05] {sinh(x)};
+  \node[red!70!black,left] at (axis cs:1.4,4.1) {$e^t$};
+  \node[blue!70!black,right] at (axis cs:2.05,3.9) {$\cosh t$};
+  \node[blue!70!black,left] at (axis cs:-2.05,3.9) {$\cosh t$};
+  \node[green!50!black,right] at (axis cs:2.05,3.3) {$\sinh t$};
+  \node[green!50!black,left] at (axis cs:-1.85,-3.05) {$\sinh t$};
+\end{axis}
+\end{tikzpicture}
+\caption{The decomposition of \cref{vector-spaces:ex:even-odd} for
+$f(t)=e^t$ (red): the even part $\cosh t$ (blue) has a graph symmetric
+about the vertical axis, the odd part $\sinh t$ (green) has a graph
+symmetric about the origin, and at each $t$ the heights add up:
+$\cosh t+\sinh t=e^t$.}
+\label{vector-spaces:fig:even-odd}
+\end{figure}
 
 \begin{mlthread}
 A data set with $n$ numerical features is a list of points of $\R^n$, and

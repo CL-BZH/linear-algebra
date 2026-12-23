@@ -68,8 +68,9 @@ The setting is that of \bk{jordan:cor:dunford}. \emph{Step 1.} With $P_i$ the
 projection onto $\GEig(\lambda_i,T)$ along the other generalised eigenspaces,
 a polynomial in $T$, $D=\sum_i\lambda_iP_i$ is $\lambda_i\id$ on
 $\GEig(\lambda_i,T)$, and $N=T-D$ is $T-\lambda_i\id$ there, nilpotent.
-\emph{Step 2.} $D'$ and $N'$ commute with $T$, hence with the polynomials $D$
-and $N$ in $T$. \emph{Step 3.} $D-D'=N'-N$ is diagonalisable (common basis of
+\emph{Step 2 (uniqueness).} Let $T=D'+N'$ with $D'$ diagonalisable, $N'$
+nilpotent and $D'N'=N'D'$. Then $D'$ and $N'$ commute with $T$, hence with
+the polynomials $D$ and $N$ in $T$. \emph{Step 3.} $D-D'=N'-N$ is diagonalisable (common basis of
 eigenvectors of $D$, $D'$) and nilpotent (binomial formula for commuting $N$,
 $N'$), hence $0$.
 \end{essproof}
@@ -205,9 +206,11 @@ $s\in\F$,
         matrices (take traces), but possible over $\F_2$ (\stars{2}).
   \item \exr{jordan:exr:transpose}: every complex matrix is similar to its
         transpose (\stars{2}).
-  \item \exr{jordan:exr:exp}: $e^{sA}$ for a nilpotent $2\times2$ matrix and
-        for the rotation generator, which gives the rotation by $s$
-        (\stars{3}).
+  \item \exr{jordan:exr:exp}: $e^{sA}=I+sA=\begin{psmallmatrix}1&s\\0&1
+        \end{psmallmatrix}$ for the nilpotent
+        $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$, and $e^{sA}$ is
+        the rotation by the angle $s$ for
+        $A=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ (\stars{3}).
   \item \exr{jordan:exr:single}: on a complex vector space of dimension $n$,
         if $\lambda$ is the only eigenvalue of the operator $T$, then
         $(T-\lambda\id)^n=0$ (\stars{2}).

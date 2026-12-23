@@ -36,9 +36,11 @@ the series.
   stars (0 to 3), without the full proofs. Every box can be read on its
   own; its corner gives the number and page of the result in the book.
 
-**Prerequisites.** The language of sets and functions and the complex
-numbers ([*Real Analysis*](https://github.com/CL-BZH/real-analysis),
-Appendix A and Chapter 1). No earlier course in linear algebra is
+**Prerequisites.** The language of sets and functions and the real numbers
+([*Real Analysis*](https://github.com/CL-BZH/real-analysis), Appendix A
+and Chapter 1), and the complex numbers
+([*Complex Analysis*](https://github.com/CL-BZH/complex-analysis),
+Section 1.1). No earlier course in linear algebra is
 assumed. [*Advanced Calculus for Machine
 Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) and
 [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis)

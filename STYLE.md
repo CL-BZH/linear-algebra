@@ -85,8 +85,9 @@ for the others.
 
 ## Cross-references to the other books of the series
 
-This book assumes only the language of sets and functions and the complex
-numbers (*Real Analysis*, Appendix A and Chapter 1). *Advanced Calculus
+This book assumes only the language of sets and functions and the real
+numbers (*Real Analysis*, Appendix A and Chapter 1), and the complex
+numbers (*Complex Analysis*, Section 1.1). *Advanced Calculus
 for Machine Learning* (duality, inner products, spectral theorem,
 multilinear algebra) and *Functional Analysis* (inner product spaces in
 infinite dimension) may cite its results by name and number. Where a

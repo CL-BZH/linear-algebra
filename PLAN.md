@@ -94,11 +94,24 @@ algebra (proved in Complex Analysis).
    steps (lemma on divisors of a split polynomial, now in Ch. 6). Review
    done (four Fable reviewers, Ch. 1--4, 5--8, 9--12, 13--16 with
    solutions; 212 findings), all findings fixed.
-3. Cross-book: done. Advanced Calculus for ML cites Ch. 1--4, 9, 13--15,
-   Thm 3.10, Def. 4.19, 10.1, Thms 10.6, 10.8, 10.16, 11.2, 11.10;
-   Functional Analysis cites Ch. 1--4, Thms 7.5, 10.6, 10.8, 10.13, 11.2.
-   Re-check these numbers after any change that renumbers Ch. 3, 4, 7,
-   10 or 11.
+3. Cross-book: done; re-checked after the reader's pass (no result of
+   this book was renumbered; several figures were, and no
+   other book cites a figure or an equation of this one). Results cited
+   by number from the other books:
+   - Advanced Calculus for ML: Ch. 1--4, 9, 13--15, Thm 3.10, Def. 4.21,
+     10.1, Thms 10.6, 10.8, 10.16, 11.2, 11.11;
+   - Functional Analysis: Ch. 1--4, Thms 7.5, 10.6, 10.8, 10.11, 10.13,
+     11.2;
+   - Complex Analysis: Cor. 3.12;
+   - Measure Theory: Def. 3.37, Cor. 3.44, Cor. 5.14;
+   - Differential Geometry: Ch. 4, 5, 8--10, 15, Thm 5.17, Def. 5.24,
+     Lemma 5.25, Section 8.5, Lemma 8.19, Thms 10.8, 11.2, Prop. 11.3,
+     Def. 15.2, Thm 15.4, Prop. 15.7;
+   - Probability: Ch. 9--11, Thms 3.10, 3.34, Cor. 8.5, Prop. 9.19,
+     Prop. 10.2, Thms 10.8, 10.11, 10.13, Def. 11.8, Thm 11.9.
+
+   Re-check these numbers after any change that renumbers Ch. 3--5, 7--11
+   or 15.
 
 ## Promises made in written chapters (to keep)
 

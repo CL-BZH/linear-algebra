@@ -46,13 +46,32 @@ its array of coordinates
 \]
 The number $k$ of indices is the \emph{order} of $T$, and index $j$ is its
 \emph{mode} $j$. A pure tensor $a^{(1)}\otimes\dots\otimes a^{(k)}$ has the
-entries $a^{(1)}_{i_1}\cdots a^{(k)}_{i_k}$, generalising the outer
-product of \cref{tensor:cor:matrix-model}.
+entries $a^{(1)}_{i_1}\cdots a^{(k)}_{i_k}$
+\eqref{tensor:eq:multi-expand}, generalising the outer product of
+\cref{tensor:cor:matrix-model}. A vector has order $1$, a matrix order
+$2$.
+
+Two tensors of $\R^{2\times2\times2}$ serve as running examples. The
+first, $N$, has the entries $N_{ijk}=i+2(j-1)+4(k-1)$, the numbers
+$1,\dots,8$; its two \emph{frontal slices} ($k$ fixed) are
+\[
+  N_{::1}=\begin{pmatrix}1&3\\2&4\end{pmatrix},\qquad
+  N_{::2}=\begin{pmatrix}5&7\\6&8\end{pmatrix}.
+\]
+The second is the pure tensor $a\otimes b\otimes c$ with $a=(1,2)$,
+$b=(1,1)$, $c=(0,3)$, with entries $a_ib_jc_k$: its slice $k=1$ is
+$c_1\,ab\tp=0$ and its slice $k=2$ is
+$c_2\,ab\tp=3\begin{psmallmatrix}1&1\\2&2\end{psmallmatrix}=
+\begin{psmallmatrix}3&3\\6&6\end{psmallmatrix}$. Every slice of a pure
+tensor is a multiple of one rank-one matrix.
 
 Fixing all indices but one gives a \emph{fibre}, a vector; fixing all but
 two gives a \emph{slice}, a matrix (\cref{computation:fig:array}). For
 order three, the mode-$1$ fibres $T_{:jk}$ are the columns, the mode-$2$
 fibres $T_{i:k}$ the rows, the mode-$3$ fibres $T_{ij:}$ the ``tubes''.
+For the tensor $N$ above, $N_{:21}=(3,4)$ is a column of the first
+slice, $N_{1:2}=(5,7)$ a row of the second slice, and $N_{12:}=(3,7)$ a
+tube.
 
 \begin{figure}[ht]
 \centering
@@ -130,7 +149,10 @@ batched product & $C_{bik}=\sum_jA_{bij}B_{bjk}$ & \texttt{bij,bjk->bik}\\
 appears twice in a product is summed over. In the tensor calculus of
 \cref{tensor-algebra:sec:components} the summed index appears once up and
 once down, $y^i=A^i{}_jx^j$, which records that it pairs a vector slot
-with a form slot (a contraction).
+with a form slot (a contraction). In an \texttt{einsum} string, the
+letters before \texttt{->} name the indices of each input, in order, and
+the letters after \texttt{->} name the indices of the output; every
+letter that does not appear in the output is summed.
 
 \begin{proposition}[What einsum computes]
 \label{computation:prop:einsum}
@@ -164,14 +186,40 @@ $\sum_lt_{\dots l\dots l\dots}$, which is the formula of the contraction
 in coordinates.
 \end{proof}
 
+For the matrix product \texttt{ij,jk->ik}, the four steps are as
+follows. The tensor product of $A$ and $B$ is the array of order four
+with entries $A_{ij}B_{j'k}$ (the letter \texttt{j} occurs twice, so it
+gives two indices $j$, $j'$). The diagonal extraction keeps the entries
+with $j=j'$, an array of order three with entries $A_{ij}B_{jk}$. The
+letter \texttt{j} is absent from the output, so it is summed:
+$\sum_jA_{ij}B_{jk}$. The remaining letters are already in the order
+\texttt{ik}. For the trace \texttt{ii->}: the input $A_{ii'}$, the
+diagonal $A_{ii}$, the sum $\sum_iA_{ii}$.
+
+\begin{pitfall}[Pitfall: a repeated letter is not always a contraction]
+A letter that occurs twice and is \emph{kept} in the output is only a
+diagonal extraction: \texttt{ii->i} returns the diagonal
+$(A_{11},\dots,A_{nn})$ of a matrix, and \texttt{ij,ij->ij} the
+entrywise product $A_{ij}B_{ij}$. These operations are linear
+(respectively bilinear) maps on arrays, but they depend on the basis:
+the trace of $P^{-1}AP$ is the trace of $A$, while the diagonal of
+$P^{-1}AP$ is not the diagonal of $A$. For
+$A=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ the diagonal is
+$(0,0)$; in the basis $e_1+e_2$, $e_1-e_2$ of eigenvectors the same
+operator has the matrix $\diag(1,-1)$, with diagonal $(1,-1)$. Only the
+sum, $0$ in both cases, has a meaning for the operator.
+\end{pitfall}
+
 \begin{example}[The order of contractions]
 \label{computation:ex:order}
 The expression $\sum_{j,k}A_{ij}B_{jk}x_k$ (\texttt{ij,jk,k->i}) with
 $n\times n$ matrices can be evaluated as $(AB)x$, costing about $n^3$
 multiplications for $AB$ and $n^2$ for the product with $x$, or as
 $A(Bx)$, costing $2n^2$. For $n=1000$ this is $10^9$ against $2\cdot10^6$
-operations. The result is the same, by associativity
-(\cref{linear-maps:thm:composite}). Choosing a good order of pairwise
+operations: for $AB$, each of the $n^2$ entries $\sum_jA_{ij}B_{jk}$
+takes $n$ multiplications, and a product of a matrix with a vector takes
+$n$ multiplications for each of its $n$ entries. The result is the same,
+by associativity (\cref{linear-maps:thm:composite}). Choosing a good order of pairwise
 contractions is a combinatorial optimisation problem, NP-hard in general
 (Lam, Sadayappan and Wenger, \emph{On optimizing a class of
 multi-dimensional loops with reduction for parallel execution}, Parallel
@@ -206,6 +254,38 @@ $T\times_jM$ is the tensor obtained by applying $M$ to every mode-$j$
 fibre: $(T\times_jM)_{(j)}=MT_{(j)}$.
 \end{definition}
 
+In the mode-$j$ unfolding, the row index is $i_j$ and the column index
+is the list of the other indices. For the tensor $N\in\R^{2\times2\times
+2}$ of \cref{computation:sec:arrays}, with $N_{ijk}=i+2(j-1)+4(k-1)$:
+\[
+  N_{(1)}=\begin{pmatrix}1&3&5&7\\2&4&6&8\end{pmatrix},\qquad
+  N_{(2)}=\begin{pmatrix}1&2&5&6\\3&4&7&8\end{pmatrix},\qquad
+  N_{(3)}=\begin{pmatrix}1&2&3&4\\5&6&7&8\end{pmatrix}.
+\]
+In $N_{(1)}$ the rows are $i=1,2$ and the columns are
+$(j,k)=(1,1),(2,1),(1,2),(2,2)$ ($j$ varies fastest): the two slices
+$N_{::1}$, $N_{::2}$ side by side. In $N_{(2)}$ the rows are $j=1,2$ and
+the columns are $(i,k)=(1,1),(2,1),(1,2),(2,2)$; in $N_{(3)}$ the rows
+are $k=1,2$ and the columns are $(i,j)=(1,1),(2,1),(1,2),(2,2)$. For
+instance the entry $N_{212}=2+0+4=6$ sits in row $2$, column $(1,2)$ of
+$N_{(1)}$; in row $1$, column $(2,2)$ of $N_{(2)}$; and in row $2$,
+column $(2,1)$ of $N_{(3)}$.
+
+For the mode product, take $M=\begin{psmallmatrix}1&1\end{psmallmatrix}
+\in\R^{1\times2}$, which sends a fibre $(x_1,x_2)$ to its sum. Then
+$N\times_1M\in\R^{1\times2\times2}$ has the unfolding
+$MN_{(1)}=\begin{psmallmatrix}3&7&11&15\end{psmallmatrix}$: each column
+of $N_{(1)}$ (each mode-$1$ fibre) is replaced by its sum.
+
+For a matrix $A$ ($k=2$), the mode-$1$ fibres are the columns and the
+mode-$2$ fibres are the rows, $A_{(1)}=A$ and $A_{(2)}=A\tp$, so
+\[
+  A\times_1M=MA,\qquad A\times_2M=AM\tp
+\]
+(from $(A\times_2M)_{(2)}=MA\tp$, that is, $(A\times_2M)\tp=MA\tp$).
+Mode products extend ``multiply on the left'' and ``multiply on the
+right by the transpose'' to any number of modes.
+
 The \emph{Frobenius norm} of $T$ is $\norm T_F=\bigl(\sum T_{i_1\dots
 i_k}^2\bigr)^{1/2}$; as $T_{(j)}$ has the same entries, rearranged,
 $\norm T_F=\norm{T_{(j)}}_F$ for every $j$.
@@ -225,20 +305,49 @@ Let $T\in\R^{n_1\times\dots\times n_k}$.
 \end{proposition}
 
 \begin{proof}
-(i) Column $(i_l)_{l\ne j}$ of $T_{(j)}$ is the fibre with these indices,
-and $M$ is applied to it. (ii) By (i), both sides have the entry
-$\sum_{i_i,i_j}M_{i'i_i}M'_{j'i_j}T_{\dots i_i\dots i_j\dots}$: the two
-finite sums are exchanged. (iii) In mode $j$, $M'(MT_{(j)})=(M'M)T_{(j)}$.
-(iv) Index the columns of $T_{(j)}$ by $c=(c_l)_{l\ne j}$. By (i), column
-$c'$ of $(T\times_iM)_{(j)}$ is $\sum_cT_{(j)}[\cdot,c]\,M_{c'_ic_i}
-\prod_{l\ne i,j}\delta_{c_lc'_l}$. The coefficient
-$M_{c'_ic_i}\prod_{l\ne i,j}\delta_{c_lc'_l}=(M\tp)_{c_ic'_i}
-\prod_{l\ne i,j}(I)_{c_lc'_l}$ is the entry $(c,c')$ of $K$: with the
-earliest index varying fastest, the column order of the unfolding is the
-lexicographic order of $(c_l)$ read from the last $l$ to the first, which
-is the order of the Kronecker product in decreasing $l$
-(\cref{tensor:thm:several}(iv)).
+(i) The column of $T_{(j)}$ of index $(i_l)_{l\ne j}$ is the mode-$j$
+fibre $x=(T_{i_1\dots i_j\dots i_k})_{i_j=1,\dots,n_j}$. The same column
+of $MT_{(j)}=(T\times_jM)_{(j)}$ is $Mx$, whose entry of index $i'$ is
+$\sum_{i_j}M_{i'i_j}x_{i_j}$.
+
+(ii) Write $a$, $b$ for the summed indices in positions $i$ and $j$, and
+$a'$, $b'$ for the new indices in these positions. By (i), used twice,
+the entry of $(T\times_iM)\times_jM'$ is
+$\sum_bM'_{b'b}\bigl(\sum_aM_{a'a}T_{\dots a\dots b\dots}\bigr)$, and the
+entry of $(T\times_jM')\times_iM$ is
+$\sum_aM_{a'a}\bigl(\sum_bM'_{b'b}T_{\dots a\dots b\dots}\bigr)$. Both
+are equal to the double sum $\sum_{a,b}M_{a'a}M'_{b'b}\,T_{\dots a\dots
+b\dots}$.
+
+(iii) By the definition, $\bigl((T\times_jM)\times_jM'\bigr)_{(j)}=
+M'(MT_{(j)})=(M'M)T_{(j)}=\bigl(T\times_j(M'M)\bigr)_{(j)}$, and a tensor
+is determined by its mode-$j$ unfolding, which contains all its entries.
+
+(iv) Index the columns of $T_{(j)}$ by the lists $c=(c_l)_{l\ne j}$, and
+write $T_{(j)}[\cdot,c]$ for the column of index $c$. By (i), the column
+of index $c'$ of $(T\times_iM)_{(j)}$ is the combination of the columns
+of $T_{(j)}$ whose indices $c$ agree with $c'$ except in position $i$,
+with the coefficients $M_{c'_ic_i}$:
+\[
+  (T\times_iM)_{(j)}[\cdot,c']=\sum_cT_{(j)}[\cdot,c]\;K_{c,c'},\qquad
+  K_{c,c'}=M_{c'_ic_i}\prod_{l\ne i,j}\delta_{c_lc'_l}
+  =(M\tp)_{c_ic'_i}\prod_{l\ne i,j}(I_{n_l})_{c_lc'_l} .
+\]
+This says $(T\times_iM)_{(j)}=T_{(j)}K$ for the matrix $K$ with these
+entries. By \cref{tensor:thm:several}(iv), a product of entries, one for
+each $l\ne j$, is the entry of a Kronecker product of the matrices
+$M\tp$ (for $l=i$) and $I_{n_l}$ (for $l\ne i$), provided the lists $c$
+are ordered lexicographically with the first Kronecker factor as the
+slowest index. In the unfolding the earliest index varies fastest, so
+the slowest index is the last $l$: the Kronecker product is taken over
+$l\ne j$ in decreasing order.
 \end{proof}
+
+Two instances of (iv). For a matrix $A$ and $i=1$, $j=2$: $K=M\tp$, and
+(iv) reads $(MA)\tp=A\tp M\tp$. For order three, $i=1$ and $j=3$: the
+columns of $T_{(3)}$ are indexed by $(i_1,i_2)$ with $i_1$ fastest, and
+$K=I_{n_2}\otimes M\tp$, which applies $M\tp$ on the right to each of
+the $n_2$ consecutive blocks of $n_1$ columns.
 
 Under the identification of $T$ with an element of
 $\R^{n_1}\otimes\dots\otimes\R^{n_k}$, (i) says that the mode-$j$ product
@@ -252,7 +361,13 @@ $r_j=\rank T_{(j)}$.
 \end{definition}
 
 For a matrix ($k=2$), $T_{(1)}=T$ and $T_{(2)}=T\tp$, so $r_1=r_2$ is the
-rank. For $k\ge3$ the $r_j$ can differ (\cref{computation:exr:unfold}).
+rank (\cref{linear-maps:thm:row-column}). For $k\ge3$ the $r_j$ can
+differ: $T=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ has
+multilinear rank $(2,2,1)$ (\cref{computation:exr:unfold}). The tensor
+$N$ above has multilinear rank $(2,2,2)$: in each of its three unfoldings
+the two rows are not proportional. In words, $r_j$ is the dimension of
+the span of the mode-$j$ fibres: the number of independent directions
+that $T$ uses in its $j$-th factor $\R^{n_j}$.
 
 % =====================================================================
 \section{The CP decomposition}
@@ -272,6 +387,17 @@ exists because pure tensors span (\cref{tensor:thm:several}), and for
 $k=2$ it is the rank of \cref{tensor:def:rank}. See
 \cref{computation:fig:cp}.
 \end{definition}
+
+In entries, a CP decomposition reads $T_{i_1\dots i_k}=\sum_{l=1}^r
+(a^{(1)}_l)_{i_1}\cdots(a^{(k)}_l)_{i_k}$. For a matrix it is
+$T=\sum_la^{(1)}_l(a^{(2)}_l)\tp$, the expansion into rank-one matrices
+of \cref{tensor:prop:rank}. For example,
+$D=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\in\R^{2\times2
+\times2}$ has the entries $D_{111}=D_{222}=1$ and $0$ elsewhere, with
+slices $D_{::1}=E_{11}$ and $D_{::2}=E_{22}$; it is written with two
+terms, so $\rank D\le2$, and \cref{computation:prop:bounds} below gives
+$\rank D\ge\rank D_{(1)}=\rank\begin{psmallmatrix}1&0&0&0\\0&0&0&1
+\end{psmallmatrix}=2$. So $\rank D=2$.
 
 \begin{figure}[ht]
 \centering
@@ -328,15 +454,52 @@ n_i$ for every $j$.
 \end{proposition}
 
 \begin{proof}
-The unfolding is linear in $T$, and the unfolding of a pure tensor
-$a^{(1)}\otimes\dots\otimes a^{(k)}$ is the rank-one matrix
-$a^{(j)}b\tp$, where $b$ lists the products of the entries of the other
-factors; so $T_{(j)}$ is a sum of $\rank T$ matrices of rank at most one,
-and has rank at most $\rank T$. For the upper bound, write
-$T=\sum_{(i_l)_{l\ne j}}\bigl(\bigotimes_{l<j}e_{i_l}\bigr)\otimes
-T_{i_1\dots:\dots i_k}\otimes\bigl(\bigotimes_{l>j}e_{i_l}\bigr)$, a sum
-over the mode-$j$ fibres of pure tensors.
+\emph{Lower bound.} The unfolding $T\mapsto T_{(j)}$ is linear (it
+rearranges the entries). For a pure tensor $P=a^{(1)}\otimes\dots\otimes
+a^{(k)}$, the entry of $P_{(j)}$ in row $i_j$ and column
+$(i_l)_{l\ne j}$ is
+\[
+  a^{(1)}_{i_1}\cdots a^{(k)}_{i_k}=a^{(j)}_{i_j}\cdot\prod_{l\ne j}
+  a^{(l)}_{i_l} ,
+\]
+so $P_{(j)}=a^{(j)}b\tp$, where $b\in\R^{N/n_j}$ is the vector with
+entries $\prod_{l\ne j}a^{(l)}_{i_l}$; this matrix has rank at most $1$.
+Let $r=\rank T$ and take a CP decomposition with $r$ terms. Then
+$T_{(j)}$ is a sum of $r$ matrices of rank at most one, whose columns
+lie in the span of $r$ vectors; therefore $\rank T_{(j)}\le r$.
+
+\emph{Upper bound.} Every entry of $T$ lies on exactly one mode-$j$
+fibre, so $T$ is the sum, over the lists $(i_l)_{l\ne j}$, of the
+tensors that keep one fibre of $T$ and are $0$ elsewhere. Such a tensor
+is pure: it is
+\[
+  e_{i_1}\otimes\dots\otimes e_{i_{j-1}}\otimes x\otimes e_{i_{j+1}}
+  \otimes\dots\otimes e_{i_k},\qquad x=T_{i_1\dots:\dots i_k}\in\R^{n_j}
+  \text{ the fibre.}
+\]
+There are $\prod_{i\ne j}n_i$ fibres; hence $T$ is a sum of
+$\prod_{i\ne j}n_i$ pure tensors.
 \end{proof}
+
+For a $2\times2\times2$ tensor the upper bound is $4$ (four fibres in
+each mode); in fact the largest rank in $\R^{2\times2\times2}$ is $3$
+(Kolda and Bader, \emph{Tensor decompositions and applications}, SIAM
+Rev.\ 2009, Section~3.1). For the tensor $N$ of
+\cref{computation:sec:arrays}, the mode-$3$ fibres give
+\[
+  N=e_1\otimes e_1\otimes(1,5)+e_2\otimes e_1\otimes(2,6)+e_1\otimes e_2
+  \otimes(3,7)+e_2\otimes e_2\otimes(4,8),
+\]
+and the bounds say $2\le\rank N\le4$.
+
+\begin{pitfall}[Pitfall: tensor rank is not the rank of an unfolding]
+For a matrix the two bounds of \cref{computation:prop:bounds} meet only
+because row rank equals column rank. For order three, the multilinear
+rank $(r_1,r_2,r_3)$ gives only $\rank T\ge\max_jr_j$, and the
+inequality can be strict: the tensor $W$ of
+\cref{computation:ex:border} below has multilinear rank $(2,2,2)$ and
+rank $3$. No unfolding computes the rank of a tensor.
+\end{pitfall}
 
 For matrices, rank is well behaved: it is the same over $\R$ and $\C$
 (row reduction of a real matrix uses only real operations, and a reduced
@@ -349,14 +512,20 @@ properties fail.
 \begin{example}[Border rank]
 \label{computation:ex:border}
 Let $a,b\in\R^2$ be independent and
-$W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$. For
-$\eps>0$, expanding by multilinearity,
+$W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$.
+Expanding $(a+\eps b)\otimes(a+\eps b)\otimes(a+\eps b)$ by
+multilinearity gives $8$ terms, one for each choice of $a$ or $\eps b$
+in each factor: $a^{\otimes3}$, the three terms of $\eps W$, three terms
+with $\eps^2$, and $\eps^3b^{\otimes3}$. So, for $\eps>0$,
 \[
   \frac1\eps\bigl((a+\eps b)^{\otimes3}-a^{\otimes3}\bigr)
   =W+\eps\,(a\otimes b\otimes b+b\otimes a\otimes b+b\otimes b\otimes a)
   +\eps^2\,b^{\otimes3},
 \]
-so $W$ is a limit of tensors of rank at most $2$. But $W$ has rank $3$
+and the left side, $\frac1\eps(a+\eps b)^{\otimes3}-\frac1\eps
+a^{\otimes3}$, is a sum of two pure tensors. As $\eps\to0$ the right
+side tends to $W$ (entry by entry): $W$ is a limit of tensors of rank at
+most $2$. But $W$ has rank $3$
 (de Silva and Lim, \emph{Tensor rank and the ill-posedness of the best
 low-rank approximation problem}, SIAM J.\ Matrix Anal.\ Appl.\ 2008): the
 set of tensors of rank at most $2$ is not closed, and $W$ has no best
@@ -364,6 +533,12 @@ approximation of rank $2$: the error can be made arbitrarily small but
 not $0$, while the terms of the approximating decompositions blow up (the
 factor $1/\eps$).
 \end{example}
+
+For matrices this cannot happen: by the Eckart--Young theorem
+(\cref{svd:thm:eckart-young}) a best approximation of rank at most $r$
+always exists, and its distance to a matrix of rank larger than $r$ is
+$\bigl(\sum_{i>r}\sigma_i^2\bigr)^{1/2}>0$; so a matrix of rank larger
+than $r$ is not a limit of matrices of rank at most $r$.
 
 Two more facts are only quoted. The rank depends on the field: the rank
 over $\C$ of a real tensor, defined with complex vectors $a^{(j)}_l$, can
@@ -374,7 +549,8 @@ whether a tensor has rank at most $r$ is NP-hard (Håstad, \emph{Tensor
 rank is NP-complete}, J.\ Algorithms 1990; Hillar and Lim, \emph{Most
 tensor problems are NP-hard}, J.\ ACM 2013). On the positive
 side, CP decompositions are often \emph{unique} (up to scaling and order
-of the terms), which matrices never are when $r\ge2$: by Kruskal's
+of the terms), which decompositions of a matrix never are when $r\ge2$
+(see the pitfall after \cref{tensor:prop:rank}): by Kruskal's
 theorem this holds when the factor matrices are ``generic enough''
 (Kolda and Bader, \emph{Tensor decompositions and applications}, SIAM
 Review 2009, Section~3.2). This uniqueness is what makes CP useful for
@@ -401,6 +577,68 @@ with a \emph{core} tensor $G\in\R^{r_1\times\dots\times r_k}$ and factor
 matrices $U_j\in\R^{n_j\times r_j}$.
 \end{definition}
 
+By \cref{computation:prop:mode}(i), used once for each mode, the entries
+are
+\[
+  T_{i_1\dots i_k}=\sum_{l_1=1}^{r_1}\cdots\sum_{l_k=1}^{r_k}
+  G_{l_1\dots l_k}\,(U_1)_{i_1l_1}\cdots(U_k)_{i_kl_k} ,
+\]
+that is, $T=\sum_{l_1,\dots,l_k}G_{l_1\dots l_k}\,u^{(1)}_{l_1}\otimes
+\dots\otimes u^{(k)}_{l_k}$ with $u^{(j)}_l$ the columns of $U_j$: the
+core holds the coordinates of $T$ in terms of the pure tensors built
+from the columns of the factor matrices
+(\cref{computation:fig:tucker}). For a matrix ($k=2$),
+$G\times_1U_1\times_2U_2=U_1GU_2\tp$, so the singular value
+decomposition $A=U\Sigma V\tp$ is a Tucker decomposition with a diagonal
+core. A CP decomposition with $r$ terms is a Tucker decomposition whose
+core is the ``diagonal'' tensor of $\R^{r\times\dots\times r}$ with
+$G_{l\dots l}=1$ and $0$ elsewhere. A Tucker decomposition stores
+$r_1\cdots r_k+\sum_jn_jr_j$ numbers instead of $n_1\cdots n_k$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,x={(0.43cm,0cm)},y={(0cm,0.43cm)},
+    z={(0.26cm,0.19cm)}]
+  \newcommand{\tkbox}[5]{% x0, size1, size2, size3, colour
+    \begin{scope}[shift={(#1,0,0)}]
+      \filldraw[fill=#5!12,draw=#5!60!black] (0,0,0) -- (#3,0,0)
+        -- (#3,-#2,0) -- (0,-#2,0) -- cycle;
+      \filldraw[fill=#5!22,draw=#5!60!black] (0,0,0) -- (#3,0,0)
+        -- (#3,0,#4) -- (0,0,#4) -- cycle;
+      \filldraw[fill=#5!30,draw=#5!60!black] (#3,0,0) -- (#3,-#2,0)
+        -- (#3,-#2,#4) -- (#3,0,#4) -- cycle;
+    \end{scope}}
+  \tkbox{0}{4}{5}{3}{blue}
+  \node[below] at (2.5,-4,0) {$T$};
+  \node at (8.2,-2,0) {$=$};
+  % U_1: 4 x 2, in front, left of the core
+  \filldraw[fill=red!25,draw=red!60!black] (10.4,0,0) rectangle
+    (12.4,-4,0);
+  \node[below] at (11.4,-4,0) {$U_1$};
+  % core G: 2 x 3 x 2
+  \tkbox{13.2}{2}{3}{2}{violet}
+  \node[below] at (14.7,-2,0) {$G$};
+  % U_2 transposed: 3 x 5, right of the core
+  \filldraw[fill=green!25,draw=green!50!black] (18.6,0,0) rectangle
+    (23.6,-3,0);
+  \node[below] at (21.1,-3,0) {$U_2\tp$};
+  % U_3: 3 x 2, in depth, above the core
+  \filldraw[fill=orange!30,draw=orange!70!black] (13.2,1.6,0)
+    -- (15.2,1.6,0) -- (15.2,1.6,3) -- (13.2,1.6,3) -- cycle;
+  \node[right] at (15.4,1.6,1.5) {$U_3$};
+\end{tikzpicture}
+\caption{A Tucker decomposition $T=G\times_1U_1\times_2U_2\times_3U_3$
+of $T\in\R^{4\times5\times3}$ (blue) with a core
+$G\in\R^{2\times3\times2}$ (violet), drawn with mode~$1$ vertical,
+mode~$2$ horizontal and mode~$3$ in depth. The factor $U_1\in\R^{4
+\times2}$ (red) acts on the vertical fibres of the core, $U_2\in\R^{5
+\times3}$ (green, drawn as its transpose, of size $3\times5$) on the
+horizontal fibres, and $U_3\in\R^{3\times2}$ (orange, drawn in depth) on
+the tubes. The decomposition stores $2\cdot3\cdot2+4\cdot2+5\cdot3+
+3\cdot2=41$ numbers instead of $4\cdot5\cdot3=60$.}
+\label{computation:fig:tucker}
+\end{figure}
+
 \begin{theorem}[Higher-order SVD]
 \label{computation:thm:hosvd}
 For each $j$ let $T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD, with
@@ -419,11 +657,19 @@ $i>\min(n_j,N/n_j)$; let $G=T\times_1U_1\tp\cdots\times_kU_k\tp$. Then:
 \end{theorem}
 
 \begin{proof}
-\emph{(i)} Mode products in different modes commute, and
-$(T\times_jU_j\tp)\times_jU_j=T\times_j(U_jU_j\tp)=T$. The Frobenius norm
-is the norm of the array, and applying an orthogonal matrix to every
-fibre of a mode preserves it (it preserves the norm of each column of the
-unfolding).
+\emph{(i)} In $G\times_1U_1\cdots\times_kU_k=(T\times_1U_1\tp\cdots
+\times_kU_k\tp)\times_1U_1\cdots\times_kU_k$, mode products in different
+modes commute (\cref{computation:prop:mode}(ii)), so the two products in
+each mode $j$ can be brought together, and by
+\cref{computation:prop:mode}(iii)
+\[
+  (T\times_jU_j\tp)\times_jU_j=T\times_j(U_jU_j\tp)=T\times_jI_{n_j}=T .
+\]
+Doing this for $j=1,\dots,k$ gives $G\times_1U_1\cdots\times_kU_k=T$.
+For the norm: if $Q$ is orthogonal, $\norm{T\times_jQ}_F=
+\norm{QT_{(j)}}_F=\norm{T_{(j)}}_F=\norm T_F$, because $Q$ preserves the
+norm of each column of $T_{(j)}$. Applying this with $Q=U_j\tp$ for
+$j=1,\dots,k$ gives $\norm G_F=\norm T_F$.
 
 \emph{(ii)} Fix $j$. By \cref{computation:prop:mode}(ii) the mode products
 can be taken with mode $j$ first; by (iv) of that proposition, applied to
@@ -432,16 +678,33 @@ factors (\cref{tensor:thm:several}(iv)), $G_{(j)}=U_j\tp T_{(j)}Z$, where
 $Z$ is the Kronecker product of the $U_l$, $l\ne j$, in decreasing order
 of $l$ (as $(U_l\tp)\tp=U_l$). By the transpose and product rules factor by
 factor, $Z\tp Z$ is the Kronecker product of the $U_l\tp U_l=I$, so $Z$ is
-orthogonal. Then $G_{(j)}=\Sigma_j(V_j\tp Z)$, and $V_j\tp Z$ is
-orthogonal, so it has orthonormal rows. So row $i$ of $G_{(j)}$ is
-$\sigma^{(j)}_i$ times a unit vector, and distinct rows are orthogonal.
+orthogonal. From $T_{(j)}=U_j\Sigma_jV_j\tp$ and $U_j\tp U_j=I$,
+\[
+  G_{(j)}=U_j\tp T_{(j)}Z=U_j\tp U_j\Sigma_jV_j\tp Z=\Sigma_j\,(V_j\tp
+  Z) .
+\]
+The matrix $V_j\tp Z$ is orthogonal, as a product of orthogonal
+matrices, so its rows $q_1,q_2,\dots$ are orthonormal. Row $i$ of
+$\Sigma_j(V_j\tp Z)$ is $\sigma^{(j)}_iq_i$; therefore row $i$ of
+$G_{(j)}$ has norm $\sigma^{(j)}_i$, and distinct rows are orthogonal.
 
 \emph{(iii)} If $\rank T_{(j)}=r_j$, then $\sigma^{(j)}_i=0$ for $i>r_j$,
 so the rows $i>r_j$ of $G_{(j)}$ vanish, that is $G_{i_1\dots i_k}=0$
 whenever $i_j>r_j$. Keeping the block $G'=G_{1:r_1,\dots,1:r_k}$ and the
 first $r_j$ columns $U_j'$ of each $U_j$, $T=G'\times_1U_1'\cdots
-\times_kU_k'$, since the discarded entries of $G$ are $0$.
+\times_kU_k'$, since the discarded entries of $G$ are $0$: in the entry
+formula $T_{i_1\dots i_k}=\sum_{l_1,\dots,l_k}G_{l_1\dots l_k}
+(U_1)_{i_1l_1}\cdots(U_k)_{i_kl_k}$, only the terms with $l_j\le r_j$
+for all $j$ are non-zero, and they involve only the first $r_j$ columns
+of each $U_j$.
 \end{proof}
+
+For a matrix $A=U\Sigma V\tp$ the theorem gives nothing new: $U_1=U$,
+$U_2=V$ (as $A_{(2)}=A\tp=V\Sigma\tp U\tp$), and
+$G=A\times_1U\tp\times_2V\tp=U\tp AV=\Sigma$; the rows of $\Sigma$ are
+orthogonal with norms $\sigma_i$, and so are its columns. For order
+three or more the core is in general \emph{not} diagonal: (ii) is what
+remains of diagonality.
 
 Truncating the HOSVD, keeping $s_j\le r_j$ columns of each $U_j$, gives
 the approximation $\hat T=\hat G\times_1\hat U_1\cdots\times_k\hat U_k$,
@@ -453,12 +716,20 @@ Vandewalle, \emph{A multilinear singular value decomposition}, SIAM J.\
 Matrix Anal.\ Appl.\ 2000). Unlike the matrix case, it is not in general
 the best approximation of multilinear rank $(s_1,\dots,s_k)$, but from
 this bound its error $\norm{T-\hat T}_F$ is at most $\sqrt k$ times the
-smallest possible: each $\sum_{i>s_j}(\sigma^{(j)}_i)^2$ is the squared
-error of the best rank-$s_j$ approximation of $T_{(j)}$ (Eckart--Young),
-hence at most the squared error of any approximation of multilinear rank
-$(s_1,\dots,s_k)$ (whose mode-$j$ unfolding has rank at most $s_j$);
-summing over the $k$ modes bounds the squared error by $k$ times the
-smallest one.
+smallest possible. Let $X$ be any tensor whose multilinear rank is at
+most $(s_1,\dots,s_k)$ in each mode. For each $j$, the matrix $X_{(j)}$
+has rank at most $s_j$, so by the Eckart--Young theorem
+(\cref{svd:thm:eckart-young}) applied to $T_{(j)}$,
+\[
+  \sum_{i>s_j}(\sigma^{(j)}_i)^2\le\norm{T_{(j)}-X_{(j)}}_F^2
+  =\norm{T-X}_F^2 .
+\]
+Summing over the $k$ modes and using the quoted bound,
+\[
+  \norm{T-\hat T}_F^2\le\sum_{j=1}^k\sum_{i>s_j}(\sigma^{(j)}_i)^2
+  \le k\,\norm{T-X}_F^2 ,\qquad\text{that is,}\qquad
+  \norm{T-\hat T}_F\le\sqrt k\,\norm{T-X}_F .
+\]
 
 \begin{mlthread}
 Deep-learning code is full of \texttt{einsum}: attention computes

@@ -3,10 +3,16 @@
 
 % ---------------------------------------------------------------------
 \solution{computation:exr:einsum}
-(a) $\tr(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$: \texttt{ij,jk,ki->}.
-(b) $\tr(A\tp B)=\sum_{i,j}A_{ij}B_{ij}$: \texttt{ij,ij->}.
+(a) $(ABC)_{il}=\sum_{j,k}A_{ij}B_{jk}C_{kl}$, and the trace sums the
+entries with $l=i$: $\tr(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$, that is
+\texttt{ij,jk,ki->}.
+(b) $(A\tp B)_{jj}=\sum_i(A\tp)_{ji}B_{ij}=\sum_iA_{ij}B_{ij}$, so
+$\tr(A\tp B)=\sum_{i,j}A_{ij}B_{ij}$: \texttt{ij,ij->}.
 (c) $(x_b\otimes x_b)_{ij}=x_{b,i}x_{b,j}$: \texttt{bi,bj->bij}.
-(d) $(T\times_2M)_{imk}=\sum_jM_{mj}T_{ijk}$: \texttt{ijk,mj->imk}.
+(d) By Proposition~\ref*{book-computation:prop:mode}(i),
+$(T\times_2M)_{imk}=\sum_jM_{mj}T_{ijk}$: \texttt{ijk,mj->imk}. In (a),
+(b) and (d) the repeated letters are summed; in (c) the letter
+\texttt{b} is repeated but kept in the output, so it is not summed.
 
 % ---------------------------------------------------------------------
 \solution{computation:exr:unfold}
@@ -20,7 +26,9 @@ unfolding are ordered with the earliest remaining index varying fastest
 \]
 (In $T_{(1)}$ the columns are $(j,k)=(1,1),(2,1),(1,2),(2,2)$, and row $i$
 holds $T_{ijk}$; in $T_{(2)}$ they are $(i,k)$ and in $T_{(3)}$ they are
-$(i,j)$, in the same order.) The ranks are $2$, $2$, $1$:
+$(i,j)$, in the same order.) In $T_{(1)}$ and $T_{(2)}$ the two rows
+are the independent vectors $e_1$ and $e_2$ of $\R^4$; in $T_{(3)}$ the
+second row is zero and the first is not. The ranks are $2$, $2$, $1$:
 the multilinear rank is $(2,2,1)$. The rank of $T$ is at most $2$ (it is
 written as a sum of two pure tensors) and at least $\rank T_{(1)}=2$
 (Proposition~\ref*{book-computation:prop:bounds}), so it is $2$.
@@ -37,8 +45,13 @@ divide by $\eps$.
 $W=a\otimes(a\otimes b+b\otimes a)+b\otimes(a\otimes a)$, so
 $W_{(1)}=a\,u\tp+b\,w\tp$, where $u$ and $w$ are the coordinate vectors of
 $a\otimes b+b\otimes a$ and $a\otimes a$ in $\R^2\otimes\R^2$. These are
-independent (expand in the basis $a\otimes a$, $a\otimes b$, $b\otimes a$,
-$b\otimes b$), so there is $z$ with $u\tp z=1$, $w\tp z=0$ and $z'$ with
+independent: in the basis $a\otimes a$, $a\otimes b$, $b\otimes a$,
+$b\otimes b$ of $\R^2\otimes\R^2$
+(Theorem~\ref*{book-tensor:thm:basis}), the first tensor has the
+coordinates $(0,1,1,0)$ and the second $(1,0,0,0)$, which are not
+proportional. Two independent vectors $u$, $w$ extend to a basis, and
+the dual basis gives linear forms taking prescribed values on them; so
+there is $z$ with $u\tp z=1$, $w\tp z=0$ and $z'$ with
 $u\tp z'=0$, $w\tp z'=1$; then $W_{(1)}z=a$ and $W_{(1)}z'=b$, and
 $\rank W_{(1)}=2$. $W$ is unchanged by permuting the three factors, so all
 three unfoldings have rank $2$, and $\rank W\ge2$ by
@@ -46,6 +59,8 @@ Proposition~\ref*{book-computation:prop:bounds}.
 
 % ---------------------------------------------------------------------
 \solution{computation:exr:cost}
+A product of an $m\times n$ matrix by an $n\times p$ matrix has $mp$
+entries, each a sum of $n$ products: $mnp$ multiplications.
 Computing $AB$ takes $mnp$ multiplications and then $(AB)C$ takes $mpq$:
 in all $mp(n+q)$. Computing $BC$ takes $npq$ and then $A(BC)$ takes
 $mnq$: in all $nq(m+p)$. So $(AB)C$ is cheaper iff $mp(n+q)<nq(m+p)$,

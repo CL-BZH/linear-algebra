@@ -48,6 +48,25 @@ a unique vector $T^*w\in V$ with
 The map $T^*\colon W\to V$ is the \emph{adjoint} of $T$.
 \end{definition}
 
+The form $v\mapsto\inner{Tv}w$ is linear because $T$ is linear and the
+inner product of $W$ is linear in its first slot. Note where each inner
+product lives: $\inner{Tv}w$ is computed in $W$, and $\inner v{T^*w}$ in
+$V$. In practice the adjoint is found by rewriting $\inner{Tv}w$ until
+$v$ stands alone in the first slot; whatever then stands in the second
+slot is $T^*w$, by the uniqueness in \cref{inner:thm:riesz}. The basic
+case is that of a matrix. Let $A\in\K^{m\times n}$ and
+$T\colon\K^n\to\K^m$, $Tx=Ax$, with the standard inner products
+$\inner xy=y^*x$. For $x\in\K^n$ and $y\in\K^m$,
+\[
+  \inner{Ax}y=y^*(Ax)=(A^*y)^*x=\inner x{A^*y},
+\]
+where $A^*=\conj A\tp$ is the conjugate transpose and
+$(A^*y)^*=y^*A$. Therefore
+\[
+  \text{the adjoint of }x\mapsto Ax\text{ is }y\mapsto A^*y
+  \quad(\text{over }\R:\ y\mapsto A\tp y).
+\]
+
 \begin{proposition}[Properties of the adjoint]
 \label{normal:prop:adjoint}
 Let $S,T\in\Lin(V,W)$, $a\in\K$, and $R\in\Lin(W,U)$ with $U$ another
@@ -65,34 +84,85 @@ finite-dimensional inner product space.
 
 \begin{proof}
 All the identities follow from the uniqueness in the Riesz representation:
-two vectors $x,y\in V$ with $\inner vx=\inner vy$ for every $v$ are equal.
+two vectors $x,y\in V$ with $\inner vx=\inner vy$ for every $v\in V$ are
+equal. In each line below, $v\in V$ is arbitrary, and the two ends of
+the line give the identity.
 
-(i) $\inner v{T^*(w+w')}=\inner{Tv}{w+w'}=\inner v{T^*w}+\inner v{T^*w'}$,
-and $\inner v{T^*(cw)}=\conj c\inner{Tv}w=\inner v{cT^*w}$, so $T^*$ is
-linear. $\inner{(aT)v}w=a\inner v{T^*w}=\inner v{\conj aT^*w}$.
-$\inner{T^*w}v=\conj{\inner v{T^*w}}=\conj{\inner{Tv}w}=\inner w{Tv}$ shows
-$(T^*)^*=T$. $\inner{RTv}u=\inner{Tv}{R^*u}=\inner v{T^*R^*u}$.
-$\inner{(S+T)v}w=\inner v{S^*w}+\inner v{T^*w}=\inner v{(S^*+T^*)w}$, and
-$\inner{\id v}w=\inner v{\id w}$.
+(i) \emph{$T^*$ is linear.} For $w,w'\in W$ and $c\in\K$,
+\begin{align*}
+  \inner v{T^*(w+w')}&=\inner{Tv}{w+w'}=\inner{Tv}w+\inner{Tv}{w'}\\
+    &=\inner v{T^*w}+\inner v{T^*w'}=\inner v{T^*w+T^*w'},\\
+  \inner v{T^*(cw)}&=\inner{Tv}{cw}=\conj c\inner{Tv}w
+    =\conj c\inner v{T^*w}=\inner v{cT^*w}.
+\end{align*}
+So $T^*(w+w')=T^*w+T^*w'$ and $T^*(cw)=cT^*w$.
 
-(ii) The coefficient of $e_j$ in $T^*f_k$ is $\inner{T^*f_k}{e_j}$
-(\cref{inner:prop:orthonormal}), which is $\conj{\inner{e_j}{T^*f_k}}=
-\conj{\inner{Te_j}{f_k}}=\conj{\mat T_{kj}}$.
+\emph{The algebraic rules.} For $w\in W$ and $u\in U$,
+\begin{align*}
+  \inner v{(S+T)^*w}&=\inner{(S+T)v}w=\inner{Sv}w+\inner{Tv}w
+    =\inner v{S^*w}+\inner v{T^*w}=\inner v{(S^*+T^*)w},\\
+  \inner v{(aT)^*w}&=\inner{aTv}w=a\inner{Tv}w=a\inner v{T^*w}
+    =\inner v{\conj aT^*w},\\
+  \inner v{\id^*w}&=\inner{\id v}w=\inner v{\id w}
+    \qquad(\text{here }W=V),\\
+  \inner v{(RT)^*u}&=\inner{R(Tv)}u=\inner{Tv}{R^*u}=\inner v{T^*R^*u}.
+\end{align*}
+For $(T^*)^*=T$ the roles of $V$ and $W$ are exchanged: $(T^*)^*$ maps
+$V$ to $W$, and for $w\in W$ and $v\in V$,
+\[
+  \inner w{(T^*)^*v}=\inner{T^*w}v=\conj{\inner v{T^*w}}
+  =\conj{\inner{Tv}w}=\inner w{Tv}.
+\]
 
-(iii) $T^*w=0$ iff $\inner v{T^*w}=0$ for all $v$, iff $\inner{Tv}w=0$ for
-all $v$, iff $w\in(\Img T)^\perp$. Applying this to $T^*$ and using
-$T^{**}=T$: $\Ker T=(\Img T^*)^\perp$; take complements
+(ii) Write $A=\mat T$: by the definition of the matrix of a linear map
+(\cref{linear-maps:def:matrix}), $Te_j=\sum_kA_{kj}f_k$, so
+$A_{kj}=\inner{Te_j}{f_k}$ by \cref{inner:prop:orthonormal}(ii). In the
+same way the entry $(j,k)$ of $\mat{T^*}$ is the coefficient of $e_j$ in
+$T^*f_k$, which is
+\[
+  \inner{T^*f_k}{e_j}=\conj{\inner{e_j}{T^*f_k}}
+  =\conj{\inner{Te_j}{f_k}}=\conj{A_{kj}}=(A^*)_{jk}.
+\]
+
+(iii) For $w\in W$: $T^*w=0$ iff $\inner v{T^*w}=0$ for all $v\in V$,
+iff $\inner{Tv}w=0$ for all $v\in V$, iff $w$ is orthogonal to every
+vector $Tv$ of $\Img T$, iff $w\in(\Img T)^\perp$. So
+$\Ker T^*=(\Img T)^\perp$. Applying this identity to the map $T^*$ in
+place of $T$, and using $(T^*)^*=T$, gives $\Ker T=(\Img T^*)^\perp$.
+Taking orthogonal complements,
+$(\Ker T)^\perp=\bigl((\Img T^*)^\perp\bigr)^\perp=\Img T^*$
 (\cref{inner:thm:complement}).
 \end{proof}
 
-For $\K=\R$ and the standard inner products, the adjoint of $x\mapsto Ax$
-is $y\mapsto A\tp y$. The adjoint is the transpose (dual map) of
-\cref{ch:duality} transported to $V$ and $W$ by the Riesz maps
-$\Phi_V(v)=\inner\cdot v$ and $\Phi_W$ (conjugate-linear over $\C$):
-$T\tp(\Phi_W(w))=\inner{T\cdot}w=\inner\cdot{T^*w}=\Phi_V(T^*w)$, that is
-$T\tp\circ\Phi_W=\Phi_V\circ T^*$; this is why
-$\Ker T^*$ and $\Ker T\tp$ are described by the same formula, with $\perp$
-in place of annihilators.
+A consequence of (iii) that is used several times: \emph{$T$ and $T^*$
+have the same rank.} Indeed, by (iii), \cref{inner:thm:complement} and
+the rank--nullity theorem (\cref{linear-maps:thm:rank-nullity}),
+$\dim\Img T^*=\dim(\Ker T)^\perp=\dim V-\dim\Ker T=\dim\Img T$.
+
+\begin{pitfall}[The conjugate transpose needs orthonormal bases]
+Part (ii) fails in a basis that is not orthonormal. On $\R^2$ with the
+dot product, let $T(x_1,x_2)=(x_1,0)$; its matrix in the standard basis
+is $\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$, which is symmetric,
+so $T^*=T$. In the basis $b_1=(1,0)$, $b_2=(1,1)$, which is not
+orthonormal, $Tb_1=b_1$ and $Tb_2=(1,0)=b_1$, so the matrix of $T=T^*$
+is $\begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$: the matrix of
+$T^*$ is not the transpose of the matrix of $T$.
+\end{pitfall}
+
+The adjoint is the transpose (dual map) of \cref{ch:duality},
+transported to $V$ and $W$ by the Riesz maps. Write
+$\Phi_V(v)=\inner\cdot v\in\dual V$ and
+$\Phi_W(w)=\inner\cdot w\in\dual W$ (\cref{inner:thm:riesz}; these maps
+are conjugate-linear over $\C$). The transpose $T\tp$ sends a form
+$\psi\in\dual W$ to $\psi\circ T\in\dual V$, so for $w\in W$ and
+$v\in V$,
+\[
+  \bigl(T\tp\Phi_W(w)\bigr)(v)=\Phi_W(w)(Tv)=\inner{Tv}w
+  =\inner v{T^*w}=\bigl(\Phi_V(T^*w)\bigr)(v),
+\]
+that is, $T\tp\circ\Phi_W=\Phi_V\circ T^*$. This is why $\Ker T^*$ and
+$\Ker T\tp$ are described by the same formula, with $\perp$ in place of
+annihilators (\cref{inner:rem:annihilator}).
 
 % =====================================================================
 \section{Self-adjoint and normal operators}
@@ -106,8 +176,24 @@ $TT^*=T^*T$. A matrix with $A^*=A$ is \emph{Hermitian} (over $\R$:
 \emph{symmetric}, $A\tp=A$).
 \end{definition}
 
-Self-adjoint operators are normal. The rotation $R$ of $\R^2$ by $\pi/2$
-is normal ($R^*=R\tp=-R$ commutes with $R$) but not self-adjoint.
+By \cref{normal:prop:adjoint}(ii), $T$ is self-adjoint (normal) if and
+only if its matrix $A$ in one, equivalently in every, orthonormal basis
+satisfies $A^*=A$ ($AA^*=A^*A$). Three examples on $\R^2$ with the dot
+product show how the two notions are related.
+\begin{itemize}
+  \item A self-adjoint operator is normal: if $T^*=T$, then
+        $TT^*=T^2=T^*T$. For instance
+        $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$.
+  \item The rotation by $\pi/2$,
+        $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$, is normal
+        but not self-adjoint:
+        $R^*=R\tp=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}=-R$, so
+        $RR^*=-R^2=R^*R$, and $R^*\ne R$.
+  \item The shear $N=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is
+        not normal:
+        $NN\tp=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$, while
+        $N\tp N=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$.
+\end{itemize}
 
 \begin{proposition}[Self-adjoint operators]
 \label{normal:prop:self-adjoint}
@@ -122,27 +208,68 @@ is normal ($R^*=R\tp=-R$ commutes with $R$) but not self-adjoint.
 \end{proposition}
 
 \begin{proof}
-(i) If $Tv=\lambda v$, $v\ne0$, then $\lambda\norm v^2=\inner{Tv}v=
-\inner v{Tv}=\conj\lambda\norm v^2$, so $\lambda=\conj\lambda$.
-
-(ii) For all $u,w$, expanding gives the identity
+(i) Let $T^*=T$ and $Tv=\lambda v$ with $v\ne0$. Then
 \[
-  4\inner{Tu}w=\sum_{k=0}^3i^k\inner{T(u+i^kw)}{u+i^kw}
+  \lambda\norm v^2=\inner{\lambda v}v=\inner{Tv}v=\inner v{T^*v}
+  =\inner v{Tv}=\inner v{\lambda v}=\conj\lambda\norm v^2.
 \]
-(expand each term as in the proof of \cref{inner:prop:polarisation}). If
-all the terms on the right
-vanish, $\inner{Tu}w=0$ for all $u,w$; with $w=Tu$, $Tu=0$. For the second
-statement, $\inner{Tv}v-\conj{\inner{Tv}v}=\inner{Tv}v-\inner{v}{Tv}=
-\inner{(T-T^*)v}v$; it vanishes for all $v$ iff $T-T^*=0$.
+As $\norm v^2\ne0$, $\lambda=\conj\lambda$: $\lambda$ is real.
 
-(iii) For self-adjoint $T$ and all $u,w$,
+(ii) \emph{Step 1: an expansion.} For $u,w\in V$ and $c\in\C$, by
+linearity of $T$ and of the first slot, and conjugate-linearity of the
+second slot,
 \[
-  \inner{T(u+w)}{u+w}-\inner{T(u-w)}{u-w}=2\inner{Tu}w+2\inner{Tw}u=
-  4\Re\inner{Tu}w,
+  \inner{T(u+cw)}{u+cw}=\inner{Tu}u+\conj c\inner{Tu}w+c\inner{Tw}u
+  +\abs c^2\inner{Tw}w.
 \]
-since $\inner{Tw}u=\inner w{Tu}=\conj{\inner{Tu}w}$.
-So $\Re\inner{Tu}w=0$; with $w=Tu$, $\norm{Tu}^2=0$.
+\emph{Step 2: a polarisation identity for $T$.} Take $c=i^k$ and
+multiply by $i^k$; as $i^k\conj{i^k}=1$, $i^ki^k=(-1)^k$ and
+$\abs{i^k}=1$,
+\[
+  i^k\inner{T(u+i^kw)}{u+i^kw}=i^k\bigl(\inner{Tu}u+\inner{Tw}w\bigr)
+  +\inner{Tu}w+(-1)^k\inner{Tw}u.
+\]
+Summing over $k=0,1,2,3$, with $\sum_ki^k=0$ and $\sum_k(-1)^k=0$ as in
+the proof of \cref{inner:prop:polarisation},
+\[
+  \sum_{k=0}^3i^k\inner{T(u+i^kw)}{u+i^kw}=4\inner{Tu}w.
+\]
+\emph{Step 3.} If $\inner{Tv}v=0$ for all $v$, every term on the left is
+$0$, so $\inner{Tu}w=0$ for all $u,w$. For $w=Tu$ this reads
+$\norm{Tu}^2=0$; hence $Tu=0$ for all $u$, that is $T=0$.
+
+\emph{Step 4: the second statement.} For every $v$,
+\[
+  \inner{Tv}v-\conj{\inner{Tv}v}=\inner{Tv}v-\inner v{Tv}
+  =\inner{Tv}v-\inner{T^*v}v=\inner{(T-T^*)v}v.
+\]
+So $\inner{Tv}v$ is real for every $v$ iff $\inner{(T-T^*)v}v=0$ for
+every $v$, iff $T-T^*=0$ (by Step~3 applied to $T-T^*$; the converse is
+clear).
+
+(iii) Let $T^*=T$. By the expansion of Step~1 with $c=1$ and $c=-1$
+(valid over $\R$ as well),
+\[
+  \inner{T(u+w)}{u+w}-\inner{T(u-w)}{u-w}=2\inner{Tu}w+2\inner{Tw}u.
+\]
+As $T$ is self-adjoint,
+$\inner{Tw}u=\inner w{Tu}=\conj{\inner{Tu}w}$, so the right side is
+$2\inner{Tu}w+2\conj{\inner{Tu}w}=4\Re\inner{Tu}w$. If
+$\inner{Tv}v=0$ for all $v$, the left side is $0$, so
+$\Re\inner{Tu}w=0$ for all $u,w$. For $w=Tu$ this reads
+$\norm{Tu}^2=0$; hence $T=0$.
 \end{proof}
+
+\begin{pitfall}[Over $\R$, $\inner{Tv}v=0$ for all $v$ does not give
+$T=0$]
+Part (ii) is special to $\C$. The rotation
+$R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ of $\R^2$ satisfies
+$\inner{Rx}x=(-x_2)x_1+x_1x_2=0$ for every $x$, because $Rx\perp x$, and
+$R\ne0$. This does not contradict (iii): $R$ is not self-adjoint. Over
+$\C$ the same matrix does not satisfy the hypothesis: for $x=(1,i)$,
+$Rx=(-i,1)$ and
+$\inner{Rx}x=(-i)\cdot1+1\cdot\conj i=-2i\ne0$.
+\end{pitfall}
 
 \begin{proposition}[Normal operators]
 \label{normal:prop:normal}
@@ -155,19 +282,48 @@ normal, then:
 \end{proposition}
 
 \begin{proof}
-We have $\norm{Tv}^2-\norm{T^*v}^2=\inner{(T^*T-TT^*)v}v$, and the
-operator $T^*T-TT^*$ is self-adjoint; by
-\cref{normal:prop:self-adjoint}(iii), it is $0$ iff the form vanishes.
+\emph{The criterion.} For every $v$, using $(T^*)^*=T$,
+\[
+  \norm{Tv}^2=\inner{Tv}{Tv}=\inner{T^*Tv}v,\qquad
+  \norm{T^*v}^2=\inner{T^*v}{T^*v}=\inner{TT^*v}v,
+\]
+so $\norm{Tv}^2-\norm{T^*v}^2=\inner{(T^*T-TT^*)v}v$. The operator
+$C=T^*T-TT^*$ is self-adjoint: by \cref{normal:prop:adjoint}(i),
+$C^*=T^*(T^*)^*-(T^*)^*T^*=T^*T-TT^*=C$. Therefore, by
+\cref{normal:prop:self-adjoint}(iii), $C=0$ iff $\inner{Cv}v=0$ for all
+$v$; that is, $T$ is normal iff $\norm{Tv}=\norm{T^*v}$ for all $v$.
 
-(i) The first claim follows from $\norm{Tv}=\norm{T^*v}$. And
-$T-\lambda\id$ is normal with adjoint $T^*-\conj\lambda\id$ (the two
-commute because $T$ and $T^*$ do), so $\Ker(T-\lambda\id)=
-\Ker(T^*-\conj\lambda\id)$.
+(i) $Tv=0$ iff $\norm{Tv}=0$, iff $\norm{T^*v}=0$, iff $T^*v=0$; so
+$\Ker T=\Ker T^*$. Next let $\lambda\in\K$. The operator
+$T-\lambda\id$ has the adjoint $T^*-\conj\lambda\id$
+(\cref{normal:prop:adjoint}(i)), and it is normal: both products
+\begin{align*}
+  (T-\lambda\id)(T^*-\conj\lambda\id)
+  &=TT^*-\conj\lambda T-\lambda T^*+\abs\lambda^2\id,\\
+  (T^*-\conj\lambda\id)(T-\lambda\id)
+  &=T^*T-\conj\lambda T-\lambda T^*+\abs\lambda^2\id
+\end{align*}
+are equal because $TT^*=T^*T$. Applying the first claim to
+$T-\lambda\id$:
+$\Ker(T-\lambda\id)=\Ker(T^*-\conj\lambda\id)$, that is, $Tv=\lambda v$
+iff $T^*v=\conj\lambda v$.
 
-(ii) If $Tu=\alpha u$ and $Tv=\beta v$ with $\alpha\ne\beta$, then by (i)
-$\alpha\inner uv=\inner{Tu}v=\inner u{T^*v}=\inner u{\conj\beta v}=
-\beta\inner uv$, so $\inner uv=0$.
+(ii) Let $Tu=\alpha u$ and $Tv=\beta v$ with $\alpha\ne\beta$. By (i),
+$T^*v=\conj\beta v$, so
+\[
+  \alpha\inner uv=\inner{Tu}v=\inner u{T^*v}=\inner u{\conj\beta v}
+  =\beta\inner uv.
+\]
+Hence $(\alpha-\beta)\inner uv=0$, and $\inner uv=0$ as
+$\alpha\ne\beta$.
 \end{proof}
+
+Part (ii) is special to normal operators. The matrix
+$\begin{psmallmatrix}1&1\\0&2\end{psmallmatrix}$ has the eigenvector
+$(1,0)$ for the eigenvalue $1$ and the eigenvector $(1,1)$ for the
+eigenvalue $2$ (indeed $(1+1,2)=2(1,1)$), and
+$\inner{(1,0)}{(1,1)}=1\ne0$: it is diagonalisable, but not in an
+orthonormal basis.
 
 % =====================================================================
 \section{The spectral theorems}
@@ -183,42 +339,81 @@ unitary ($Q^*Q=I$) and $D$ diagonal.
 \end{theorem}
 
 \begin{proof}
-\emph{Only if.} In an orthonormal basis of eigenvectors the matrix of $T$
-is diagonal, and that of $T^*$ is its conjugate transpose
-(\cref{normal:prop:adjoint}), also diagonal; diagonal matrices commute.
+\emph{Only if.} Suppose $V$ has an orthonormal basis of eigenvectors of
+$T$. In this basis the matrix $D$ of $T$ is diagonal, and the matrix of
+$T^*$ is the conjugate transpose $D^*$
+(\cref{normal:prop:adjoint}(ii)), which is diagonal too. Two diagonal
+matrices commute, so $DD^*=D^*D$; these are the matrices of $TT^*$ and
+$T^*T$, hence $TT^*=T^*T$.
 
-\emph{If.} By Schur's theorem (\cref{inner:thm:schur}), $T$ has an upper
-triangular matrix $A$ in an orthonormal basis $e_1,\dots,e_n$. We show
+\emph{If.} Let $T$ be normal. By Schur's theorem
+(\cref{inner:thm:schur}), $T$ has an upper-triangular matrix $A$ in
+some orthonormal basis $e_1,\dots,e_n$: $A_{ij}=0$ for $i>j$. We show
 that $A$ is diagonal, by showing that row $j$ of $A$ is $0$ off the
 diagonal, by induction on $j=1,\dots,n$.
 
 \emph{Step 1: induction hypothesis.} Rows $1,\dots,j-1$ of $A$ are zero
-off the diagonal (vacuous for $j=1$).
+off the diagonal (nothing is assumed for $j=1$).
 
-\emph{Step 2: $\norm{Te_j}^2=\abs{A_{jj}}^2$.} Column $j$ of $A$ gives
-$Te_j=A_{jj}e_j+\sum_{i<j}A_{ij}e_i=A_{jj}e_j$, since $A_{ij}=0$ for
-$i<j$ by Step~1.
+\emph{Step 2: $\norm{Te_j}^2=\abs{A_{jj}}^2$.} Column $j$ of $A$ holds
+the coordinates of $Te_j$, and $A_{ij}=0$ for $i>j$, so
+$Te_j=\sum_{i<j}A_{ij}e_i+A_{jj}e_j$. For $i<j$, the entry $A_{ij}$ is
+in row $i$, off the diagonal, so $A_{ij}=0$ by Step~1. Hence
+$Te_j=A_{jj}e_j$ and $\norm{Te_j}^2=\abs{A_{jj}}^2$.
 
-\emph{Step 3: $\norm{T^*e_j}^2=\sum_{k\ge j}\abs{A_{jk}}^2$.} The matrix of
-$T^*$ is the conjugate transpose $A^*$ (\cref{normal:prop:adjoint}), so
-$T^*e_j$ has coordinates $\conj{A_{jk}}$, $k=1,\dots,n$ (row $j$ of $A$,
-conjugated), and $A_{jk}=0$ for $k<j$.
+\emph{Step 3: $\norm{T^*e_j}^2=\sum_{k\ge j}\abs{A_{jk}}^2$.} The matrix
+of $T^*$ is the conjugate transpose $A^*$
+(\cref{normal:prop:adjoint}(ii)). Its column $j$ gives
+$T^*e_j=\sum_k(A^*)_{kj}e_k=\sum_k\conj{A_{jk}}e_k$ (row $j$ of $A$,
+conjugated). By \cref{inner:prop:orthonormal}(i),
+$\norm{T^*e_j}^2=\sum_k\abs{A_{jk}}^2$, and $A_{jk}=0$ for $k<j$ since
+$A$ is upper triangular.
 
-\emph{Step 4: conclusion.} By \cref{normal:prop:normal} the two norms are
-equal, so $A_{jk}=0$ for $k>j$. Hence $A$ is diagonal, and
-$e_1,\dots,e_n$ are eigenvectors.
+\emph{Step 4: conclusion.} By \cref{normal:prop:normal},
+$\norm{Te_j}=\norm{T^*e_j}$, so
+\[
+  \abs{A_{jj}}^2=\abs{A_{jj}}^2+\sum_{k>j}\abs{A_{jk}}^2,
+\]
+and $A_{jk}=0$ for all $k>j$. With $A_{jk}=0$ for $k<j$, row $j$ is zero
+off the diagonal, which completes the induction. So $A$ is diagonal:
+$Te_j=A_{jj}e_j$ for every $j$, and $e_1,\dots,e_n$ is an orthonormal
+basis of eigenvectors.
 
 \emph{Matrices.} The adjoint of $x\mapsto Ax$ on $\C^n$ with the standard
-inner product is $x\mapsto A^*x$, so the map is normal iff $AA^*=A^*A$.
-If it is, let $Q$ have the orthonormal eigenvectors as columns; then
-$Q^*Q=I$, so $Q^{-1}=Q^*$, and $Q^*AQ=D$ is diagonal
-(\cref{linear-maps:thm:change}), that is $A=QDQ^*$. Conversely, if
-$A=QDQ^*$ with $Q$ unitary and $D$ diagonal, then $A^*=Q\conj DQ^*$ and
-$AA^*=QD\conj DQ^*=Q\conj DDQ^*=A^*A$.
+inner product is $x\mapsto A^*x$ (\cref{normal:sec:adjoint}), so this
+operator is normal iff $AA^*=A^*A$. If it is, let $q_1,\dots,q_n$ be an
+orthonormal basis of eigenvectors, $Aq_k=\mu_kq_k$, let $Q$ be the
+matrix with columns $q_1,\dots,q_n$ and $D=\diag(\mu_1,\dots,\mu_n)$.
+Column $k$ of $AQ$ is $Aq_k=\mu_kq_k$, which is column $k$ of $QD$; so
+$AQ=QD$. The entry $(j,k)$ of $Q^*Q$ is
+$q_j^*q_k=\inner{q_k}{q_j}=\delta_{jk}$, so $Q^*Q=I$, and $Q$ is
+invertible with $Q^{-1}=Q^*$
+(\cref{linear-maps:prop:matrix-inverse}). Hence $A=QDQ^{-1}=QDQ^*$.
+Conversely, if $A=QDQ^*$ with $Q^*Q=I$ (hence also $QQ^*=I$) and $D$
+diagonal, then $A^*=(Q^*)^*D^*Q^*=QD^*Q^*$ and
+\[
+  AA^*=QDQ^*QD^*Q^*=QDD^*Q^*=QD^*DQ^*=QD^*Q^*QDQ^*=A^*A.
+\]
 \end{proof}
 
-Over $\R$ normal operators need not have eigenvalues (the rotation by
-$\pi/2$), but self-adjoint ones do.
+For instance, the rotation
+$R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ is normal. Over
+$\C$ its characteristic polynomial $t^2+1$ has the roots $\pm i$, and
+\[
+  R\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}i\\1\end{pmatrix}
+  =i\begin{pmatrix}1\\-i\end{pmatrix},\qquad
+  R\begin{pmatrix}1\\i\end{pmatrix}=\begin{pmatrix}-i\\1\end{pmatrix}
+  =-i\begin{pmatrix}1\\i\end{pmatrix}.
+\]
+The unit eigenvectors $q_1=\frac1{\sqrt2}(1,-i)$ and
+$q_2=\frac1{\sqrt2}(1,i)$ are orthogonal, as the theorem predicts:
+$\inner{q_1}{q_2}=\frac12\bigl(1\cdot\conj1+(-i)\conj i\bigr)
+=\frac12(1+i^2)=0$. So $R=QDQ^*$ with $Q$ of columns $q_1,q_2$ and
+$D=\diag(i,-i)$.
+
+Over $\R$ normal operators need not have eigenvalues: the same rotation
+$R$, on $\R^2$, has none, since $t^2+1$ has no real root. But
+self-adjoint operators do.
 
 \begin{lemma}[Real self-adjoint operators have eigenvalues]
 \label{normal:lem:real-eigenvalue}
@@ -228,23 +423,40 @@ and $m_T$ is a product of real linear factors.
 
 \begin{proof}
 \emph{Step 1: quadratic factors are invertible at $T$.} Let $b,c\in\R$
-with $b^2<4c$. For $v\ne0$,
+with $b^2<4c$, and let $v\ne0$. As $T^*=T$,
+$\inner{T^2v}v=\inner{Tv}{T^*v}=\inner{Tv}{Tv}=\norm{Tv}^2$; and by
+Cauchy--Schwarz,
+$b\inner{Tv}v\ge-\abs b\abs{\inner{Tv}v}\ge-\abs b\norm{Tv}\norm v$.
+Therefore
 \[
   \inner{(T^2+bT+c\id)v}v=\norm{Tv}^2+b\inner{Tv}v+c\norm v^2
-  \ge\norm{Tv}^2-\abs b\norm{Tv}\norm v+c\norm v^2,
+  \ge\norm{Tv}^2-\abs b\norm{Tv}\norm v+c\norm v^2.
 \]
-using $\inner{T^2v}v=\inner{Tv}{Tv}$ (self-adjointness) and
-Cauchy--Schwarz. The right side is
-$\bigl(\norm{Tv}-\frac{\abs b}2\norm v\bigr)^2+\bigl(c-\frac{b^2}4\bigr)
-\norm v^2>0$. So $T^2+bT+c\id$ is injective, hence invertible.
+Completing the square, the right side is
+\[
+  \Bigl(\norm{Tv}-\frac{\abs b}2\norm v\Bigr)^2
+  +\Bigl(c-\frac{b^2}4\Bigr)\norm v^2>0,
+\]
+because the first term is $\ge0$, $c-\frac{b^2}4>0$ and
+$\norm v\ne0$. So $(T^2+bT+c\id)v\ne0$ for every $v\ne0$: the operator
+$T^2+bT+c\id$ is injective, hence invertible
+(\cref{linear-maps:thm:operator-invertible}).
 
-\emph{Step 2.} Factor $m_T$ into real factors of degree $1$ and
-irreducible factors of degree $2$ (\cref{eigen:cor:factor-R}). If some
-factor $q=t^2+bt+c$ occurred, $m_T=qp$ with $q(T)$ invertible would give
-$p(T)=q(T)^{-1}m_T(T)=0$ with $\deg p<\deg m_T$, a contradiction. So
-$m_T$ is a product of linear factors, and since $\deg m_T\ge1$, $T$ has an
-eigenvalue (\cref{eigen:thm:minimal-roots}).
+\emph{Step 2: $m_T$ has no quadratic factor.} As $V\ne\{0\}$,
+$\deg m_T\ge1$, and $m_T$ is a product of real factors $t-\lambda$ and
+of real factors $t^2+bt+c$ with $b^2<4c$
+(\cref{eigen:cor:factor-R}). Suppose that a factor $q=t^2+bt+c$ occurs,
+and write $m_T=qp$ with $p$ a real polynomial, $p\ne0$ and
+$\deg p=\deg m_T-2$. Then $q(T)p(T)=m_T(T)=0$, and $q(T)$ is invertible
+by Step~1, so $p(T)=q(T)^{-1}q(T)p(T)=0$. This contradicts the
+minimality of the degree of $m_T$. So $m_T$ is a product of factors
+$t-\lambda$ with $\lambda\in\R$; there is at least one, and its root
+$\lambda$ is an eigenvalue of $T$ (\cref{eigen:thm:minimal-roots}).
 \end{proof}
+
+Self-adjointness is used in Step~1 only, and it cannot be dropped: for
+the rotation $R$ above, $R^2+\id=0$ is not invertible, and
+$m_R=t^2+1$.
 
 \begin{theorem}[Real spectral theorem]
 \label{normal:thm:real-spectral}
@@ -256,28 +468,126 @@ orthogonal ($Q\tp Q=I$) and $D$ diagonal.
 
 \begin{proof}
 \emph{Only if.} In an orthonormal basis of eigenvectors the matrix $D$ of
-$T$ is diagonal, so $D\tp=D$ is the matrix of $T^*$: $T^*=T$.
+$T$ is diagonal and real. The matrix of $T^*$ in this basis is the
+conjugate transpose $D^*=D\tp=D$ (\cref{normal:prop:adjoint}(ii)); so
+$T^*$ and $T$ have the same matrix, and $T^*=T$.
 
-\emph{If}, by induction on $n=\dim V$; for $n=0$ the empty basis works,
-and for $n=1$ any unit vector works.
-By the lemma, $T$ has an eigenvalue $\lambda$ with a unit eigenvector
-$e_1$. Let $U=\spn(e_1)^\perp$, of dimension $n-1$. It is invariant: if
-$u\perp e_1$ then $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda\inner u{e_1}=0$.
-The restriction $T|_U$ is self-adjoint on $U$ (the defining identity
-holds for vectors of $U$). By the induction hypothesis $U$ has an
-orthonormal basis $e_2,\dots,e_n$ of eigenvectors of $T|_U$; then
-$e_1,\dots,e_n$ is an orthonormal basis of $V$ of eigenvectors of $T$.
+\emph{If.} We prove by induction on $n\ge0$: every self-adjoint operator
+on a real inner product space of dimension $n$ has an orthonormal basis
+of eigenvectors. For $n=0$ the empty basis works. Let $n\ge1$, assume
+the statement in dimension $n-1$, and let $T$ be self-adjoint on $V$
+with $\dim V=n$.
 
-\emph{Matrices.} Apply this to $x\mapsto Ax$ on $\R^n$ with the dot
-product: $Q$ has the orthonormal eigenvectors as columns, so $Q\tp Q=I$,
-and $Q\tp AQ=D$ (\cref{linear-maps:thm:change}, with $Q^{-1}=Q\tp$), that
-is $A=QDQ\tp$. Conversely, if $A=QDQ\tp$ with $D$ diagonal, then
-$A\tp=(Q\tp)\tp D\tp Q\tp=QDQ\tp=A$.
+\emph{Step 1: a first eigenvector.} By
+\cref{normal:lem:real-eigenvalue}, $T$ has an eigenvalue $\lambda$; let
+$e_1$ be an eigenvector of norm $1$.
+
+\emph{Step 2: the complement is invariant.} Let $U=\spn(e_1)^\perp$, of
+dimension $n-1$ (\cref{inner:thm:complement}). If $u\in U$, then
+$\inner{Tu}{e_1}=\inner u{T^*e_1}=\inner u{Te_1}
+=\inner u{\lambda e_1}=\lambda\inner u{e_1}=0$, so $Tu\in U$.
+
+\emph{Step 3: the restriction is self-adjoint.} With the inner product
+of $V$ restricted to $U$, the subspace $U$ is an inner product space,
+and $T|_U\in\Lin(U)$ by Step~2. For $u,u'\in U$,
+$\inner{T|_Uu}{u'}=\inner{Tu}{u'}=\inner u{Tu'}=\inner u{T|_Uu'}$; by the
+uniqueness in \cref{normal:def:adjoint}, $(T|_U)^*=T|_U$.
+
+\emph{Step 4: conclusion.} By the induction hypothesis $U$ has an
+orthonormal basis $e_2,\dots,e_n$ of eigenvectors of $T|_U$, which are
+eigenvectors of $T$. Each of them is in $U$, hence orthogonal to $e_1$.
+So $e_1,\dots,e_n$ is an orthonormal list of $n$ eigenvectors of $T$,
+and an orthonormal list of length $n=\dim V$ is a basis
+(\cref{inner:prop:orthonormal}(i),
+\cref{dimension:prop:right-length}).
+
+\emph{Matrices.} The operator $x\mapsto Ax$ on $\R^n$ with the dot
+product has the adjoint $x\mapsto A\tp x$, so it is self-adjoint iff
+$A\tp=A$. If it is, let $Q$ have an orthonormal basis of eigenvectors
+$q_1,\dots,q_n$ as columns and $D=\diag(\mu_1,\dots,\mu_n)$ with
+$Aq_k=\mu_kq_k$. As in the proof of
+\cref{normal:thm:complex-spectral}, $AQ=QD$ and $Q\tp Q=I$, so
+$Q^{-1}=Q\tp$ and $A=QDQ\tp$. Conversely, if $A=QDQ\tp$ with $D$
+diagonal, then $A\tp=(Q\tp)\tp D\tp Q\tp=QDQ\tp=A$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{pitfall}[Which matrices the two theorems cover]
+\emph{Over $\R$, normal is not enough.} The rotation
+$\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ is normal, but it has
+no real eigenvalue, hence no basis of eigenvectors in $\R^2$.
+
+\emph{Over $\C$, symmetric is not the right notion.} The matrix
+$A=\begin{psmallmatrix}1&i\\i&-1\end{psmallmatrix}$ satisfies $A\tp=A$,
+but it is not Hermitian ($A^*=\begin{psmallmatrix}1&-i\\-i&-1
+\end{psmallmatrix}\ne A$) and not normal. In fact
+$A^2=\begin{psmallmatrix}1+i^2&i-i\\i-i&i^2+1\end{psmallmatrix}=0$ with
+$A\ne0$, so the only eigenvalue of $A$ is $0$ and $A$ is not
+diagonalisable at all: a diagonalisable matrix with the single
+eigenvalue $0$ is $P\,0\,P^{-1}=0$. The real spectral theorem is about
+\emph{real} symmetric matrices; its complex counterpart is about
+Hermitian (more generally normal) matrices.
+\end{pitfall}
+
+\begin{corollary}[Spectral decomposition]
+\label{normal:cor:decomposition}
+If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
+eigenvalues $\lambda_1,\dots,\lambda_m$, then
+$V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$, the eigenspaces
+are pairwise orthogonal, and $T=\sum_i\lambda_iP_i$ where $P_i$ is the
+orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
+$A=\sum_k\mu_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$,
+with $Aq_k=\mu_kq_k$.
+\end{corollary}
+
+\begin{proof}
+By the spectral theorem (\cref{normal:thm:complex-spectral} or
+\cref{normal:thm:real-spectral}) there is an orthonormal basis
+$q_1,\dots,q_n$ of eigenvectors, $Tq_k=\mu_kq_k$; each $\mu_k$ is one of
+$\lambda_1,\dots,\lambda_m$. Let $U_i$ be the span of the $q_k$ with
+$\mu_k=\lambda_i$.
+
+\emph{Step 1: $U_i=\Eig(\lambda_i,T)$.} Clearly
+$U_i\subseteq\Eig(\lambda_i,T)$, so
+$\dim U_i\le\dim\Eig(\lambda_i,T)$. Each $q_k$ lies in exactly one
+$U_i$, so $\sum_i\dim U_i=n$. The sum of the eigenspaces is direct
+(\cref{eigen:thm:independent}) and is a subspace of $V$, so
+$\sum_i\dim\Eig(\lambda_i,T)\le n$
+(\cref{dimension:cor:direct-bases}). Hence
+\[
+  n=\sum_i\dim U_i\le\sum_i\dim\Eig(\lambda_i,T)\le n,
+\]
+which forces $\dim U_i=\dim\Eig(\lambda_i,T)$ for each $i$, and then
+$U_i=\Eig(\lambda_i,T)$ (\cref{dimension:prop:subspace-dim}). In
+particular the direct sum of the eigenspaces has dimension $n$, so it is
+$V$, and the $q_k$ with $\mu_k=\lambda_i$ form an orthonormal basis of
+$\Eig(\lambda_i,T)$.
+
+\emph{Step 2: orthogonality.} Vectors of distinct eigenspaces are
+orthogonal by \cref{normal:prop:normal}(ii) (a self-adjoint operator is
+normal).
+
+\emph{Step 3: the formula.} For $v\in V$, write
+$v=\sum_k\inner v{q_k}q_k$ (\cref{inner:prop:orthonormal}(ii)). Then
+\[
+  Tv=\sum_k\mu_k\inner v{q_k}q_k
+  =\sum_{i=1}^m\lambda_i\sum_{k:\,\mu_k=\lambda_i}\inner v{q_k}q_k
+  =\sum_{i=1}^m\lambda_iP_iv,
+\]
+because the inner sum is $P_iv$ by Step~1 and
+\cref{inner:prop:projection}. In matrix form
+$\inner v{q_k}q_k=q_k(q_k^*v)=(q_kq_k^*)v$, which gives
+$A=\sum_k\mu_kq_kq_k^*$.
+\end{proof}
+
+Geometrically, a real symmetric matrix stretches the space along
+orthogonal axes, by its eigenvalues. \Cref{normal:fig:spectral} shows
+this for the matrix $\begin{psmallmatrix}3&1\\1&2\end{psmallmatrix}$,
+whose eigenvalues are the roots $\frac{5\pm\sqrt5}2$ of
+$(3-t)(2-t)-1=t^2-5t+5$.
+
+\begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{tikzpicture}[scale=0.85,>=Stealth]
   % A = (3 1; 1 2): eigenvalues (5 +- sqrt5)/2, eigenvectors (1, l-3)
   \pgfmathsetmacro{\la}{(5+sqrt(5))/2}
   \pgfmathsetmacro{\lb}{(5-sqrt(5))/2}
@@ -289,11 +599,11 @@ $A\tp=(Q\tp)\tp D\tp Q\tp=QDQ\tp=A$.
   \draw[thick,orange!80!black,domain=0:360,samples=120,smooth,variable=\s]
     plot ({3*cos(\s)+sin(\s)},{cos(\s)+2*sin(\s)});
   \draw[->,very thick,red!70!black] (0,0) -- ({1/\na},{(\la-3)/\na})
-    node[below right] {$q_1$};
+    node[pos=0.45,above left=-1pt] {$q_1$};
   \draw[->,very thick,red!70!black] (0,0) -- ({\la/\na},{\la*(\la-3)/\na})
     node[above right] {$\lambda_1q_1$};
   \draw[->,very thick,green!50!black] (0,0) -- ({1/\nb},{(\lb-3)/\nb})
-    node[below left] {$q_2$};
+    node[pos=0.55,left=1pt] {$q_2$};
   \draw[->,very thick,green!50!black] (0,0)
     -- ({\lb/\nb},{\lb*(\lb-3)/\nb}) node[below right] {$\lambda_2q_2$};
 \end{tikzpicture}
@@ -308,30 +618,26 @@ half-lengths $\lambda_1$ and $\lambda_2$.}
 \label{normal:fig:spectral}
 \end{figure}
 
-\begin{corollary}[Spectral decomposition]
-\label{normal:cor:decomposition}
-If $T$ is normal ($\K=\C$) or self-adjoint ($\K=\R$), with distinct
-eigenvalues $\lambda_1,\dots,\lambda_m$, then
-$V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$, the eigenspaces
-are pairwise orthogonal, and $T=\sum_i\lambda_iP_i$ where $P_i$ is the
-orthogonal projection onto $\Eig(\lambda_i,T)$. In matrix form,
-$A=\sum_k\mu_kq_kq_k^*$ for an orthonormal basis of eigenvectors $q_k$,
-with $Aq_k=\mu_kq_k$.
-\end{corollary}
-
-\begin{proof}
-Let $q_1,\dots,q_n$ be an orthonormal basis of eigenvectors, $Tq_k=\mu_k
-q_k$, and $U_i$ the span of the $q_k$ with $\mu_k=\lambda_i$. Then
-$U_i\subseteq\Eig(\lambda_i,T)$ and $V=U_1\oplus\dots\oplus U_m$. The sum of
-the eigenspaces is direct (\cref{eigen:thm:independent}), so $\sum_i\dim
-U_i=n\ge\sum_i\dim\Eig(\lambda_i,T)\ge\sum_i\dim U_i$, and $U_i=
-\Eig(\lambda_i,T)$ for each $i$: this gives the direct sum, and the $q_k$
-with $\mu_k=\lambda_i$ form an orthonormal basis of $\Eig(\lambda_i,T)$.
-Distinct eigenspaces are orthogonal by \cref{normal:prop:normal}. Writing
-$v=\sum_k\inner v{q_k}q_k$ gives $Tv=\sum_k\mu_k\inner v{q_k}q_k=
-\sum_k\mu_kq_kq_k^*v$, and grouping the $k$ with the same eigenvalue gives
-$\sum_i\lambda_iP_iv$ (\cref{inner:prop:projection}).
-\end{proof}
+For instance, $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ is real
+symmetric. Its characteristic polynomial is
+$(2-t)^2-1=(t-3)(t-1)$; $A(1,1)=(3,3)$ and $A(1,-1)=(1,-1)$. With the
+unit eigenvectors $q_1=\frac1{\sqrt2}(1,1)$ and
+$q_2=\frac1{\sqrt2}(1,-1)$, which are orthogonal,
+\begin{gather*}
+  A=Q\begin{pmatrix}3&0\\0&1\end{pmatrix}Q\tp\quad\text{with}\quad
+  Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\\
+  A=3q_1q_1\tp+1q_2q_2\tp
+  =\frac32\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  +\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\end{gather*}
+The decomposition $T=\sum_i\lambda_iP_i$ makes computing with $T$ easy.
+The projections satisfy $P_i^2=P_i$, $P_iP_j=0$ for $i\ne j$ (the
+eigenspaces are orthogonal, and $\Ker P_i=\Eig(\lambda_i,T)^\perp$) and
+$\sum_iP_i=\id$ (the case $T=\id$ of Step~3). Hence
+$T^2=\sum_{i,j}\lambda_i\lambda_jP_iP_j=\sum_i\lambda_i^2P_i$ and, by
+induction, $T^k=\sum_i\lambda_i^kP_i$: powers of $T$ are obtained by
+taking powers of the eigenvalues. \Cref{normal:thm:positive} uses the
+same idea for square roots.
 
 % =====================================================================
 \section{Positive operators}
@@ -345,11 +651,43 @@ self-adjoint and $\inner{Tv}v\ge0$ for all $v$; \emph{positive definite}
 if moreover $\inner{Tv}v>0$ for $v\ne0$. Same terms for matrices.
 \end{definition}
 
-Over $\C$ self-adjointness follows from $\inner{Tv}v\ge0$
-(\cref{normal:prop:self-adjoint}(ii)); over $\R$ it is part of the
-definition. For any $B\in\Lin(V,W)$, $B^*B$ is positive: it is
-self-adjoint, $(B^*B)^*=B^*B^{**}=B^*B$ (\cref{normal:prop:adjoint}), and
-$\inner{B^*Bv}v=\norm{Bv}^2\ge0$.
+Over $\C$ self-adjointness follows from $\inner{Tv}v\ge0$, which
+contains ``$\inner{Tv}v$ is real'' (\cref{normal:prop:self-adjoint}(ii));
+over $\R$ it is part of the definition and cannot be omitted (see the
+pitfall below). For a matrix $A\in\K^{n\times n}$ and the standard inner
+product, $\inner{Ax}x=x^*Ax$; so $A$ is positive iff $A^*=A$ and
+$x^*Ax\ge0$ for all $x\in\K^n$.
+
+For any $B\in\Lin(V,W)$, the operator $B^*B\in\Lin(V)$ is positive: it
+is self-adjoint, $(B^*B)^*=B^*(B^*)^*=B^*B$
+(\cref{normal:prop:adjoint}(i)), and
+$\inner{B^*Bv}v=\inner{Bv}{Bv}=\norm{Bv}^2\ge0$.
+
+Three real symmetric matrices show the cases. For
+$\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$,
+$x\tp Ax=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2>0$ for $x\ne0$:
+positive definite. For
+$\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$,
+$x\tp Ax=x_1^2+2x_1x_2+x_2^2=(x_1+x_2)^2\ge0$, with the value $0$ at
+$x=(1,-1)\ne0$: positive, not positive definite. For
+$\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$,
+$x\tp Ax=x_1^2+4x_1x_2+x_2^2$ takes the value $1-4+1=-2$ at $x=(1,-1)$:
+not positive.
+
+\begin{pitfall}[Two things ``positive'' does not mean]
+\emph{Positive entries do not make a positive matrix}: all the entries
+of $\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ are positive, and
+the matrix is not positive. Conversely the positive definite matrix
+$\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix}$ has negative entries
+($x\tp Ax=x_1^2+x_2^2+(x_1-x_2)^2$).
+
+\emph{Over $\R$, $\inner{Tv}v\ge0$ does not imply self-adjointness.} For
+$A=\begin{psmallmatrix}1&1\\-1&1\end{psmallmatrix}$,
+$x\tp Ax=x_1^2+x_1x_2-x_2x_1+x_2^2=x_1^2+x_2^2\ge0$, but $A\tp\ne A$:
+this matrix is not positive in the sense of
+\cref{normal:def:positive}, and the results below (real eigenvalues,
+square root) do not apply to it.
+\end{pitfall}
 
 \begin{theorem}[Characterisations of positive operators]
 \label{normal:thm:positive}
@@ -362,26 +700,86 @@ Moreover the positive $R$ in (c) is unique; it is written $\sqrt T$.
 \end{theorem}
 
 \begin{proof}
-(a)$\Rightarrow$(b): if $Tv=\lambda v$, $v\ne0$, then
-$\lambda\norm v^2=\inner{Tv}v\ge0$.
+(a)$\Rightarrow$(b): a positive operator is self-adjoint by definition.
+If $Tv=\lambda v$ with $v\ne0$, then
+$\lambda\norm v^2=\inner{\lambda v}v=\inner{Tv}v\ge0$, so $\lambda\ge0$.
 
-(b)$\Rightarrow$(c): take an orthonormal basis of eigenvectors
-$e_k$, $Te_k=\lambda_ke_k$ with $\lambda_k\ge0$ (spectral theorem), and
-define $Re_k=\sqrt{\lambda_k}e_k$. Its matrix is diagonal and real, so $R$
-is self-adjoint, $\inner{Rv}v=\sum_k\sqrt{\lambda_k}\abs{\inner v{e_k}}^2
-\ge0$, and $R^2e_k=\lambda_ke_k$.
+(b)$\Rightarrow$(c): by the spectral theorem
+(\cref{normal:thm:complex-spectral} over $\C$, as a self-adjoint
+operator is normal; \cref{normal:thm:real-spectral} over $\R$) there is
+an orthonormal basis $e_1,\dots,e_n$ of eigenvectors,
+$Te_k=\lambda_ke_k$, with $\lambda_k\ge0$ by (b). Let $R$ be the
+operator with $Re_k=\sqrt{\lambda_k}\,e_k$ for each $k$
+(\cref{linear-maps:thm:basis-values}). Then:
+\begin{itemize}
+  \item $R^2=T$, because $R^2e_k=\sqrt{\lambda_k}^{\,2}e_k
+        =\lambda_ke_k=Te_k$ for each vector of the basis;
+  \item $R$ is self-adjoint, because its matrix in the orthonormal
+        basis $(e_k)$ is diagonal with real entries, hence equal to its
+        conjugate transpose (\cref{normal:prop:adjoint}(ii));
+  \item $\inner{Rv}v\ge0$: for $v=\sum_ka_ke_k$,
+        $Rv=\sum_k\sqrt{\lambda_k}\,a_ke_k$ and
+        $\inner{Rv}v=\sum_k\sqrt{\lambda_k}\,\abs{a_k}^2\ge0$.
+\end{itemize}
+So $R$ is positive.
 
-(c)$\Rightarrow$(d): $B=R$, as $R^*=R$. (d)$\Rightarrow$(a): shown before
-the theorem.
+(c)$\Rightarrow$(d): take $B=R$; then $B^*B=R^*R=R^2=T$, as $R^*=R$.
 
-\emph{Uniqueness.} Let $R$ be positive with $R^2=T$, and let
-$Te_k=\lambda_ke_k$ as above. Decompose $e_k$ along an orthonormal basis of
-eigenvectors $f_j$ of $R$, $Rf_j=\mu_jf_j$ with $\mu_j\ge0$:
-$e_k=\sum_ja_jf_j$. Then $Te_k=R^2e_k=\sum_j\mu_j^2a_jf_j$ must equal
-$\lambda_ke_k=\sum_j\lambda_ka_jf_j$, so $a_j\ne0$ forces
-$\mu_j^2=\lambda_k$, that is $\mu_j=\sqrt{\lambda_k}$. Hence
-$Re_k=\sum_j\mu_ja_jf_j=\sqrt{\lambda_k}e_k$: $R$ is determined.
+(d)$\Rightarrow$(a): shown before the theorem.
+
+\emph{Uniqueness.} Let $R$ be any positive operator with $R^2=T$, and
+let $e_1,\dots,e_n$ be the basis used above, $Te_k=\lambda_ke_k$. We
+show that $Re_k=\sqrt{\lambda_k}\,e_k$ for each $k$; then $R$ is
+determined, since a linear map is determined by its values on a basis.
+As $R$ is positive, by (a)$\Rightarrow$(b) and the spectral theorem
+there is an orthonormal basis $f_1,\dots,f_n$ of eigenvectors of $R$,
+$Rf_j=\mu_jf_j$ with $\mu_j\ge0$. Fix $k$ and write
+$e_k=\sum_ja_jf_j$. Then
+\[
+  Te_k=R^2e_k=\sum_j\mu_j^2a_jf_j\qquad\text{and}\qquad
+  Te_k=\lambda_ke_k=\sum_j\lambda_ka_jf_j.
+\]
+Comparing the coefficients in the basis $(f_j)$:
+$\mu_j^2a_j=\lambda_ka_j$ for every $j$. So for each $j$ with
+$a_j\ne0$, $\mu_j^2=\lambda_k$, that is $\mu_j=\sqrt{\lambda_k}$ because
+$\mu_j\ge0$. Hence
+\[
+  Re_k=\sum_j\mu_ja_jf_j=\sum_{j:\,a_j\ne0}\sqrt{\lambda_k}\,a_jf_j
+  =\sqrt{\lambda_k}\,e_k.
+\]
 \end{proof}
+
+The proof gives the recipe: \emph{to compute $\sqrt T$, diagonalise $T$
+in an orthonormal basis and take the square roots of the eigenvalues}.
+With the spectral decomposition $T=\sum_i\lambda_iP_i$
+(\cref{normal:cor:decomposition}), $\sqrt T=\sum_i\sqrt{\lambda_i}\,P_i$.
+For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}
+=3q_1q_1\tp+1q_2q_2\tp$ (computed above),
+\[
+  \sqrt A=\sqrt3\,q_1q_1\tp+q_2q_2\tp
+  =\frac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1
+  \end{pmatrix}.
+\]
+
+\begin{pitfall}[Without positivity, square roots are not unique]
+The uniqueness is that of the \emph{positive} square root. The identity
+of $\R^2$ has infinitely many self-adjoint square roots: $I$, $-I$, and
+every reflection (\cref{normal:exr:orthogonal}), for instance
+$\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$ and
+$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Only $I$ is positive.
+\end{pitfall}
+
+\noindent\emph{Positive definite operators.} For a positive operator
+$T$, the following are equivalent: $T$ is positive definite; all the
+eigenvalues of $T$ are $>0$; $T$ is invertible. Indeed, take the
+orthonormal basis $(e_k)$ with $Te_k=\lambda_ke_k$, $\lambda_k\ge0$. For
+$v=\sum_ka_ke_k$, $\inner{Tv}v=\sum_k\lambda_k\abs{a_k}^2$. If every
+$\lambda_k>0$, this is $>0$ for $v\ne0$. If some $\lambda_k=0$, then
+$\inner{Te_k}{e_k}=0$ with $e_k\ne0$, and $T$ is not definite. And $T$
+is invertible iff $0$ is not an eigenvalue of $T$, that is, iff every
+$\lambda_k>0$. In that case $\sqrt T$ has the eigenvalues
+$\sqrt{\lambda_k}>0$, so $\sqrt T$ is positive definite and invertible
+too.
 
 \begin{lemma}[Products and inverses of triangular matrices]
 \label{normal:lem:triangular}
@@ -393,18 +791,34 @@ matrices.
 \end{lemma}
 
 \begin{proof}
-By \cref{triangular:prop:flag} (for $T_A$ and the standard basis), $A$ is
-upper triangular iff each $U_k=\spn(e_1,\dots,e_k)$ is invariant under
-$T_A$. Invariance passes to products, so $AB$ is upper triangular, and
-$(AB)_{ii}=\sum_jA_{ij}B_{ji}=A_{ii}B_{ii}$, because $A_{ij}=0$ for $j<i$
-and $B_{ji}=0$ for $j>i$. If $A$ is invertible, $T_A$ is injective, so it
-maps each $U_k$ injectively into itself, hence onto itself (equal
-finite dimensions); then $T_A^{-1}(U_k)=U_k$, and $A^{-1}$ is upper
-triangular. Its diagonal: $1=(AA^{-1})_{ii}=A_{ii}(A^{-1})_{ii}$, so
-$A_{ii}\ne0$ and $(A^{-1})_{ii}=1/A_{ii}$. For lower triangular matrices,
-apply this to the transposes, using $(AB)\tp=B\tp A\tp$ and
-$(A^{-1})\tp=(A\tp)^{-1}$.
+By \cref{triangular:prop:flag} (for the operator $T_A\colon x\mapsto Ax$
+and the standard basis $e_1,\dots,e_n$ of $\K^n$), $A$ is upper
+triangular iff each $U_k=\spn(e_1,\dots,e_k)$ is invariant under $T_A$.
+
+\emph{Products.} If $T_A(U_k)\subseteq U_k$ and
+$T_B(U_k)\subseteq U_k$, then
+$T_{AB}(U_k)=T_A(T_B(U_k))\subseteq T_A(U_k)\subseteq U_k$; so $AB$ is
+upper triangular. Its diagonal entries are
+$(AB)_{ii}=\sum_jA_{ij}B_{ji}=A_{ii}B_{ii}$, because $A_{ij}=0$ for
+$j<i$ and $B_{ji}=0$ for $j>i$.
+
+\emph{Inverses.} Let $A$ be invertible. Then $T_A$ is injective, so its
+restriction to $U_k$ is an injective operator on the finite-dimensional
+space $U_k$, hence surjective
+(\cref{linear-maps:thm:operator-invertible}): $T_A(U_k)=U_k$. Applying
+$T_A^{-1}$ gives $T_A^{-1}(U_k)=U_k$ for each $k$; therefore $A^{-1}$ is
+upper triangular. By the formula for the diagonal of a product,
+$1=(AA^{-1})_{ii}=A_{ii}(A^{-1})_{ii}$, so $A_{ii}\ne0$ and
+$(A^{-1})_{ii}=1/A_{ii}$.
+
+\emph{Lower triangular matrices.} $A$ is lower triangular iff $A\tp$ is
+upper triangular, with the same diagonal. Apply the above to the
+transposes, using $(AB)\tp=B\tp A\tp$ and $(A^{-1})\tp=(A\tp)^{-1}$.
 \end{proof}
+
+Conversely, a triangular matrix whose diagonal entries are all non-zero
+is invertible, because its determinant is the product of the diagonal
+entries (\cref{determinants:cor:consequences}(i), (iii)).
 
 \begin{theorem}[Cholesky factorisation]
 \label{normal:thm:cholesky}
@@ -414,20 +828,50 @@ then unique.
 \end{theorem}
 
 \begin{proof}
-\emph{If.} $A=LL^*$ is positive, and $x^*Ax=\norm{L^*x}^2>0$ for $x\ne0$
-because $L^*$ is triangular with non-zero diagonal, hence invertible.
+\emph{If.} Let $A=LL^*$ with $L$ lower triangular with positive diagonal
+entries. Then $A=B^*B$ with $B=L^*$, so $A$ is positive
+(\cref{normal:sec:positive}), and
+$x^*Ax=(L^*x)^*(L^*x)=\norm{L^*x}^2$. The matrix $L^*$ is upper
+triangular with the non-zero diagonal entries $\conj{L_{ii}}=L_{ii}$,
+hence invertible (remark after \cref{normal:lem:triangular}); so
+$L^*x\ne0$ and $x^*Ax>0$ for $x\ne0$.
 
-\emph{Only if.} By \cref{normal:thm:positive}, $A=B^*B$ with
-$B=\sqrt A$, which is invertible (its eigenvalues $\sqrt{\lambda_k}$ are
-positive because $A$ is definite). The QR decomposition $B=QR$
-(\cref{inner:thm:qr}) gives $A=R^*Q^*QR=R^*R$; take $L=R^*$.
+\emph{Only if.} Let $A$ be positive definite. By
+\cref{normal:thm:positive}, $A=B^*B$ with $B=\sqrt A$, and $B$ is
+invertible (paragraph on positive definite operators above). The
+columns of $B$ are therefore independent, and the QR decomposition
+(\cref{inner:thm:qr}) gives $B=QR$ with $Q^*Q=I$ and $R$ upper
+triangular with positive diagonal entries. Then
+\[
+  A=B^*B=(QR)^*(QR)=R^*Q^*QR=R^*R.
+\]
+Take $L=R^*$: it is lower triangular, with the diagonal entries
+$\conj{R_{ii}}=R_{ii}>0$, and $LL^*=R^*R=A$.
 
-\emph{Uniqueness.} If $LL^*=MM^*$, then $M^{-1}L=M^*(L^*)^{-1}$. The left
-side is lower triangular and the right side upper triangular
-(\cref{normal:lem:triangular}), so both are a diagonal matrix $D$, whose
-entries $(M^{-1}L)_{ii}=L_{ii}/M_{ii}$ are positive (same lemma); then
-$L=MD$ and $LL^*=MD^2M^*=MM^*$ gives $D^2=I$, so $D=I$.
+\emph{Uniqueness.} Let $LL^*=MM^*$ with $L$, $M$ lower triangular with
+positive diagonal entries; both are invertible. Multiplying on the left
+by $M^{-1}$ and on the right by $(L^*)^{-1}$,
+\[
+  M^{-1}L=M^*(L^*)^{-1}.
+\]
+By \cref{normal:lem:triangular}, the left side is lower triangular (a
+product of lower triangular matrices) and the right side is upper
+triangular. So both sides are equal to a diagonal matrix $D$, with
+$D_{ii}=(M^{-1}L)_{ii}=L_{ii}/M_{ii}>0$. From $M^{-1}L=D$, $L=MD$, and
+as $D^*=D$,
+\[
+  MM^*=LL^*=MDD^*M^*=MD^2M^*.
+\]
+Multiplying on the left by $M^{-1}$ and on the right by $(M^*)^{-1}$
+gives $D^2=I$; the diagonal entries of $D$ are positive with square $1$,
+so $D=I$ and $L=M$.
 \end{proof}
+
+In practice $L$ is not computed through $\sqrt A$: its entries are found
+one column after the other by identifying the entries of $LL^*$ with
+those of $A$ (\cref{normal:exr:cholesky}). Definiteness is needed: the
+positive matrix $\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ is not
+invertible, whereas every $LL^*$ with $L$ as in the theorem is.
 
 % =====================================================================
 \section{Isometries and unitary operators}
@@ -442,6 +886,14 @@ An isometry of $V$ onto itself is a \emph{unitary} operator (over $\R$:
 if $Q^*Q=I$.
 \end{definition}
 
+An isometry is injective: if $Sv=0$, then $\norm v=\norm{Sv}=0$. So an
+isometry $S\in\Lin(V)$ of a finite-dimensional space into itself is
+automatically onto (\cref{linear-maps:thm:operator-invertible}): on
+$V$, ``isometry'' and ``unitary operator'' mean the same. An isometry
+preserves distances, since
+$\norm{Su-Sv}=\norm{S(u-v)}=\norm{u-v}$; by (b) below, an isometry
+also preserves inner products, hence orthogonality and angles.
+
 \begin{proposition}[Characterisations of isometries]
 \label{normal:prop:isometry}
 For $S\in\Lin(V,W)$ the following are equivalent: (a) $S$ is an isometry;
@@ -453,30 +905,123 @@ unitary operator is normal, with all eigenvalues of modulus $1$.
 
 \begin{proof}
 (a)$\Rightarrow$(b): the polarisation identities
-(\cref{inner:prop:polarisation}) express inner products through norms,
-and $S$ preserves norms of $u+v$, $u-v$, $u+i^kv$.
-(b)$\Rightarrow$(c): $\inner u{S^*Sv}=\inner uv$ for all $u$.
-(c)$\Rightarrow$(d): $\inner{Se_j}{Se_k}=\inner{e_j}{S^*Se_k}=\delta_{jk}$
-for every orthonormal basis. (d)$\Rightarrow$(a): if $Se_1,\dots,Se_n$ is
-orthonormal, then $\norm{S\sum a_ke_k}^2=\sum\abs{a_k}^2=\norm{\sum a_k
-e_k}^2$ (\cref{inner:prop:orthonormal}). For an operator, $S^*S=\id$ is
-equivalent to $SS^*=\id$ (\cref{linear-maps:thm:operator-invertible}),
-so $S$ is normal, and $Sv=\lambda v$ gives $\abs\lambda\norm v=\norm v$.
+(\cref{inner:prop:polarisation}) express inner products through norms.
+Over $\R$, as $S$ is linear and preserves norms,
+\[
+  \inner{Su}{Sv}=\tfrac14\bigl(\norm{S(u+v)}^2-\norm{S(u-v)}^2\bigr)
+  =\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)=\inner uv.
+\]
+Over $\C$,
+$\inner{Su}{Sv}=\frac14\sum_{k=0}^3i^k\norm{S(u+i^kv)}^2
+=\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2=\inner uv$.
+
+(b)$\Rightarrow$(c): for all $u,v\in V$,
+$\inner u{S^*Sv}=\inner{Su}{Sv}=\inner uv$; as this holds for every $u$,
+$S^*Sv=v$.
+
+(c)$\Rightarrow$(d): for every orthonormal basis $e_1,\dots,e_n$ of
+$V$, $\inner{Se_j}{Se_k}=\inner{e_j}{S^*Se_k}=\inner{e_j}{e_k}
+=\delta_{jk}$. So (c) gives (d) for every orthonormal basis, in
+particular for some.
+
+(d)$\Rightarrow$(a): let $e_1,\dots,e_n$ be one orthonormal basis of
+$V$ such that $Se_1,\dots,Se_n$ is orthonormal, and $v=\sum_ka_ke_k$.
+By \cref{inner:prop:orthonormal}(i), applied to both lists,
+\[
+  \norm{Sv}^2=\Bigl\|\sum_ka_kSe_k\Bigr\|^2=\sum_k\abs{a_k}^2
+  =\Bigl\|\sum_ka_ke_k\Bigr\|^2=\norm v^2.
+\]
+
+\emph{Operators.} For $S\in\Lin(V)$, $S^*S=\id$ holds iff $S$ is
+invertible with $S^{-1}=S^*$, iff $SS^*=\id$
+(\cref{linear-maps:thm:operator-invertible}). Then
+$SS^*=\id=S^*S$, so $S$ is normal. If $Sv=\lambda v$ with $v\ne0$, then
+$\norm v=\norm{Sv}=\abs\lambda\norm v$, so $\abs\lambda=1$.
 \end{proof}
 
-The columns of a unitary matrix form an orthonormal basis: $Q^*Q=I$ says
-exactly that. The orthogonal $2\times2$ real matrices are the rotations
+\begin{pitfall}[$S^*S=\id$ and $SS^*=\id$ differ between different
+spaces]
+When $\dim W>\dim V$, an isometry $S\colon V\to W$ satisfies
+$S^*S=\id_V$, but $SS^*\ne\id_W$, since $S$ is not surjective. For
+$S\colon\R\to\R^2$, $S(x)=(x,0)$: $S^*(y_1,y_2)=y_1$, so $S^*S(x)=x$,
+while $SS^*(y_1,y_2)=(y_1,0)$. In general $SS^*$ is the orthogonal
+projection onto $\Img S$: this is the pitfall on $Q^*Q$ and $QQ^*$ of
+\cref{inner:sec:orthonormal}, for the matrix $Q$ of $S$.
+\end{pitfall}
+
+The columns of a unitary matrix form an orthonormal basis of $\K^n$:
+the entry $(j,k)$ of $Q^*Q$ is $q_j^*q_k=\inner{q_k}{q_j}$, so $Q^*Q=I$
+says exactly that the columns $q_1,\dots,q_n$ are orthonormal. By the
+proposition, $Q^*Q=I$ is equivalent to $QQ^*=I$, which says that the
+rows are orthonormal as well.
+
+The orthogonal $2\times2$ real matrices are the rotations
 $\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
-\end{psmallmatrix}$ (determinant $1$) and the reflections
+\end{psmallmatrix}$ (determinant $\cos^2\theta+\sin^2\theta=1$) and the
+reflections
 $\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
-\end{psmallmatrix}$ (determinant $-1$). Indeed the first column of an
-orthogonal $Q$ is a unit vector, $(\cos\theta,\sin\theta)$ for some
-$\theta$; the second is a unit vector orthogonal to it, and the vectors
-orthogonal to $(\cos\theta,\sin\theta)$ form the line spanned by
-$(-\sin\theta,\cos\theta)$, whose unit vectors are
-$\pm(-\sin\theta,\cos\theta)$.
+\end{psmallmatrix}$ (determinant $-\cos^2\theta-\sin^2\theta=-1$). To
+see this, let $Q$ be orthogonal. Its first column is a unit vector of
+$\R^2$, so it is $(\cos\theta,\sin\theta)$ for some $\theta$. Its second
+column is a unit vector orthogonal to the first. The vectors orthogonal
+to $(\cos\theta,\sin\theta)$ form a line
+(\cref{inner:thm:complement}), spanned by $(-\sin\theta,\cos\theta)$,
+and the unit vectors of this line are
+$\pm(-\sin\theta,\cos\theta)$. The sign $+$ gives the rotation by
+$\theta$, the sign $-$ the reflection in the line at angle
+$\frac\theta2$ (\cref{normal:exr:orthogonal};
+\cref{normal:fig:orthogonal}).
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=2.1,>=Stealth]
+  % rotation by 40 degrees
+  \draw[->,gray] (-0.9,0) -- (1.35,0);
+  \draw[->,gray] (0,-0.75) -- (0,1.35);
+  \draw[gray!60] (0,0) circle (1);
+  \draw[->,thick,gray!70!black] (0,0) -- (1,0) node[below right] {$e_1$};
+  \draw[->,thick,gray!70!black] (0,0) -- (0,1) node[above right] {$e_2$};
+  \draw[->,very thick,red!70!black] (0,0) -- (40:1)
+    node[right=2pt] {$Qe_1$};
+  \draw[->,very thick,green!50!black] (0,0) -- (130:1)
+    node[above left] {$Qe_2$};
+  \draw[->,blue!70!black] (0.45,0) arc (0:40:0.45);
+  \node[blue!70!black] at (20:0.6) {$\theta$};
+  \draw[->,blue!70!black] (0,0.45) arc (90:130:0.45);
+  \node[blue!70!black] at (110:0.6) {$\theta$};
+  \node at (0.2,-1.25) {rotation by $\theta$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=2.1,>=Stealth]
+  % reflection in the line at angle 20 degrees
+  \draw[->,gray] (-0.9,0) -- (1.35,0);
+  \draw[->,gray] (0,-0.75) -- (0,1.35);
+  \draw[gray!60] (0,0) circle (1);
+  \draw[thick,blue!70!black,dashed] (200:0.9) -- (20:1.45)
+    node[right] {$\ell$};
+  \draw[->,thick,gray!70!black] (0,0) -- (1,0) node[below right] {$e_1$};
+  \draw[->,thick,gray!70!black] (0,0) -- (0,1) node[above right] {$e_2$};
+  \draw[->,very thick,red!70!black] (0,0) -- (40:1)
+    node[above right] {$Qe_1$};
+  \draw[->,very thick,green!50!black] (0,0) -- (-50:1)
+    node[below right] {$Qe_2$};
+  \draw[blue!70!black] (0.55,0) arc (0:20:0.55);
+  \node[blue!70!black] at (9:0.72) {$\frac\theta2$};
+  \node at (0.2,-1.25) {reflection in $\ell$};
+\end{tikzpicture}
+\caption{The two kinds of orthogonal $2\times2$ matrices $Q$, for
+$\theta=40^\circ$. In both panels the standard basis $e_1,e_2$ is grey,
+$Qe_1=(\cos\theta,\sin\theta)$ is red and $Qe_2$ is green, and the unit
+circle is light grey. Left: $Qe_2=(-\sin\theta,\cos\theta)$, and $Q$
+turns both basis vectors by the angle $\theta$ (blue arcs). Right:
+$Qe_2=(\sin\theta,-\cos\theta)$, and $Q$ is the reflection in the dashed
+blue line $\ell$ at angle $\frac\theta2$: $Qe_1$ and $Qe_2$ are the
+mirror images of $e_1$ and $e_2$.}
+\label{normal:fig:orthogonal}
+\end{figure}
+
 Over $\C$, by the complex spectral theorem, every unitary operator is
-diagonal in an orthonormal basis, with entries $e^{i\theta_k}$.
+diagonal in an orthonormal basis; its diagonal entries are its
+eigenvalues, of modulus $1$, that is, of the form $e^{i\theta_k}$.
 
 % =====================================================================
 \section{The polar decomposition}
@@ -489,37 +1034,87 @@ For every $T\in\Lin(V)$ there is a unitary $S$ with $T=S\sqrt{T^*T}$.
 \end{theorem}
 
 \begin{proof}
-Let $R=\sqrt{T^*T}$ (\cref{normal:thm:positive}, as $T^*T$ is positive).
+Let $R=\sqrt{T^*T}$, the positive square root of the positive operator
+$T^*T$ (\cref{normal:thm:positive}); so $R^*=R$ and $R^2=T^*T$. The idea
+is that $S$ must send $Rv$ to $Tv$; this defines $S$ on $\Img R$, and
+$S$ is then completed on $(\Img R)^\perp$.
 
-\emph{Step 1: $\norm{Rv}=\norm{Tv}$.} $\norm{Rv}^2=\inner{R^2v}v=
-\inner{T^*Tv}v=\norm{Tv}^2$.
+\emph{Step 1: $\norm{Rv}=\norm{Tv}$ for all $v$.}
+$\norm{Rv}^2=\inner{Rv}{Rv}=\inner{R^*Rv}v=\inner{R^2v}v
+=\inner{T^*Tv}v=\inner{Tv}{Tv}=\norm{Tv}^2$.
 
 \emph{Step 2: $S$ on $\Img R$.} Define $S_1\colon\Img R\to\Img T$ by
-$S_1(Rv)=Tv$. It is well defined: if $Rv=Rv'$, then
-$\norm{T(v-v')}=\norm{R(v-v')}=0$. It is linear, surjective, and an
-isometry by Step~1; in particular injective, so $\dim\Img R=\dim\Img T$.
+$S_1(Rv)=Tv$.
+\begin{itemize}
+  \item $S_1$ is well defined: if $Rv=Rv'$, then by Step~1
+        $\norm{Tv-Tv'}=\norm{T(v-v')}=\norm{R(v-v')}=0$, so $Tv=Tv'$.
+  \item $S_1$ is linear: $S_1(aRv+Rv')=S_1(R(av+v'))=T(av+v')
+        =aS_1(Rv)+S_1(Rv')$.
+  \item $S_1$ is an isometry: $\norm{S_1(Rv)}=\norm{Tv}=\norm{Rv}$ by
+        Step~1; in particular $S_1$ is injective.
+  \item $S_1$ is surjective: every $Tv\in\Img T$ is $S_1(Rv)$.
+\end{itemize}
+So $S_1$ is an isomorphism of $\Img R$ onto $\Img T$, and
+$\dim\Img R=\dim\Img T$ (\cref{linear-maps:thm:iso-dim}).
 
-\emph{Step 3: $S$ on the complement.} $(\Img R)^\perp$ and $(\Img T)^\perp$
-then have the same dimension. Choose orthonormal bases of them and let
-$S_2$ map the first to the second; it is an isometry.
+\emph{Step 3: $S$ on the complement.} By \cref{inner:thm:complement},
+$\dim(\Img R)^\perp=\dim V-\dim\Img R=\dim V-\dim\Img T
+=\dim(\Img T)^\perp$; call this number $r$. Choose an orthonormal basis
+$g_1,\dots,g_r$ of $(\Img R)^\perp$ and an orthonormal basis
+$h_1,\dots,h_r$ of $(\Img T)^\perp$, and let
+$S_2\colon(\Img R)^\perp\to(\Img T)^\perp$ be the linear map with
+$S_2g_k=h_k$. It is an isometry by
+\cref{normal:prop:isometry}, (d)$\Rightarrow$(a).
 
-\emph{Step 4.} Define $S$ on $V=\Img R\oplus(\Img R)^\perp$ by
-$S(x+y)=S_1x+S_2y$. Then $\norm{S(x+y)}^2=\norm{S_1x}^2+\norm{S_2y}^2=
-\norm x^2+\norm y^2=\norm{x+y}^2$, by Pythagoras on both sides ($S_1x\in
-\Img T$, $S_2y\in(\Img T)^\perp$). So $S$ is unitary, and $SRv=S_1Rv=Tv$.
+\emph{Step 4: $S$.} Every vector of $V=\Img R\oplus(\Img R)^\perp$ is
+uniquely $x+y$ with $x\in\Img R$ and $y\in(\Img R)^\perp$; define
+$S(x+y)=S_1x+S_2y$, a linear map. As $x\perp y$, and
+$S_1x\in\Img T$ is orthogonal to $S_2y\in(\Img T)^\perp$, Pythagoras
+applies on both sides:
+\[
+  \norm{S(x+y)}^2=\norm{S_1x}^2+\norm{S_2y}^2=\norm x^2+\norm y^2
+  =\norm{x+y}^2.
+\]
+So $S$ is an isometry of $V$ into itself, that is, a unitary operator.
+Finally, for $v\in V$, $Rv\in\Img R$ (the case $y=0$), so
+$SRv=S_1(Rv)=Tv$: $T=SR$.
 \end{proof}
 
-\begin{intuition}
-This is the matrix version of $z=e^{i\theta}\abs z$ for complex numbers:
-$\sqrt{T^*T}$ plays the role of $\abs z$ (it stretches along orthogonal
-axes by non-negative factors), and $S$ the role of $e^{i\theta}$ (it moves
-without distorting). Diagonalising $\sqrt{T^*T}$ in this decomposition
-leads to the singular value decomposition of \cref{ch:svd}
-(\cref{normal:fig:polar}).
-\end{intuition}
+When $T$ is invertible, the decomposition is unique and is computed
+directly: by Step~1, $R$ is injective, hence invertible, and $T=SR$
+forces $S=TR^{-1}$. When $T$ is not invertible, $R$ is still unique (if
+$T=SR'$ with $S$ unitary and $R'$ positive, then
+$T^*T=R'S^*SR'=R'^2$, so $R'=\sqrt{T^*T}$), but $S$ is not: in Step~3,
+$r\ge1$, and replacing $S_2$ by $-S_2$ gives another unitary $S$.
+
+\noindent\emph{A computation.} For the shear
+$T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ of $\R^2$,
+\[
+  T\tp T=\begin{pmatrix}1&0\\1&1\end{pmatrix}
+  \begin{pmatrix}1&1\\0&1\end{pmatrix}
+  =\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+  R=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&3\end{pmatrix}.
+\]
+To check that this $R$ is $\sqrt{T\tp T}$: it is symmetric;
+$R^2=\frac15\begin{psmallmatrix}4+1&2+3\\2+3&1+9\end{psmallmatrix}
+=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$; and it is positive,
+since $x\tp Rx=\frac1{\sqrt5}(2x_1^2+2x_1x_2+3x_2^2)
+=\frac1{\sqrt5}\bigl(x_1^2+(x_1+x_2)^2+2x_2^2\bigr)\ge0$. By the
+uniqueness in \cref{normal:thm:positive}, $R=\sqrt{T\tp T}$. As
+$\det R=\frac15(6-1)=1$,
+$R^{-1}=\frac1{\sqrt5}\begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}$
+and
+\[
+  S=TR^{-1}=\frac1{\sqrt5}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+  \begin{pmatrix}3&-1\\-1&2\end{pmatrix}
+  =\frac1{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix},
+\]
+the rotation by the angle $\theta$ with $\cos\theta=\frac2{\sqrt5}$ and
+$\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
+\Cref{normal:fig:polar} shows the three maps.
 
 \input{figures/polar-data}
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=0.95]
   % panel 1: the unit circle, with the eigenvectors f1, f2 of R
@@ -566,7 +1161,7 @@ leads to the singular value decomposition of \cref{ch:svd}
       (\polarsigB*\polaruBx,\polarsigB*\polaruBy)
       node[above left,inner sep=1pt] {$\sigma_2Sf_2$};
     \fill (\polarTvx,\polarTvy) circle (1.6pt)
-      node[above left,inner sep=1pt] {$Tv=SRv$};
+      node[pin={[pin distance=9pt,inner sep=1pt]55:$Tv=SRv$}] {};
     \node at (0,-2.2) {$T(\text{circle})$};
   \end{scope}
 \end{tikzpicture}
@@ -582,6 +1177,15 @@ point $v=(0,1)$ goes to $Rv$, then to $SRv=Tv=(1,1)$. (Data computed by
 \texttt{tools/polar\_data.py}.)}
 \label{normal:fig:polar}
 \end{figure}
+
+\begin{intuition}
+This is the matrix version of $z=e^{i\theta}\abs z$ for complex numbers:
+$\sqrt{T^*T}$ plays the role of $\abs z$ (it stretches along orthogonal
+axes by non-negative factors), and $S$ the role of $e^{i\theta}$ (it moves
+without distorting). Diagonalising $\sqrt{T^*T}$ in this decomposition
+leads to the singular value decomposition of \cref{ch:svd}
+(\cref{normal:fig:polar}).
+\end{intuition}
 
 \begin{mlthread}
 Positive semidefinite matrices are everywhere in machine learning:

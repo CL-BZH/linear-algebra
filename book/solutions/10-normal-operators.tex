@@ -11,8 +11,10 @@ $T^*(y_1,y_2)=(2y_2,\,y_1,\,3y_1)$. Check on the definition:
 $Tx\cdot y=(x_2+3x_3)y_1+2x_1y_2=x\cdot(2y_2,y_1,3y_1)$.
 
 The columns $(0,2)$ and $(1,0)$ of $A$ span $\R^2$, so $\Img T=\R^2$ and
-$(\Img T)^\perp=\{0\}$. And $T^*y=0$ forces $y_1=y_2=0$, so
-$\Ker T^*=\{0\}$ as well.
+$(\Img T)^\perp=\{0\}$. And $T^*y=(2y_2,y_1,3y_1)=0$ forces $y_2=0$
+(first entry) and $y_1=0$ (second entry), so $\Ker T^*=\{0\}$ as well:
+the two subspaces are equal, as
+Proposition~\ref*{book-normal:prop:adjoint}(iii) says.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:derivative}
@@ -22,30 +24,56 @@ $2t$). For $f,g\in V$, integration by parts gives
   \inner{Df}g=\int_{-\pi}^\pi f'g=\bigl[fg\bigr]_{-\pi}^{\pi}-
   \int_{-\pi}^\pi fg'=-\inner f{Dg},
 \]
-since $f$ and $g$ are $2\pi$-periodic, so $f(\pi)g(\pi)=f(-\pi)g(-\pi)$. By
-uniqueness of the adjoint, $D^*=-D$. Then $DD^*=-D^2=D^*D$: $D$ is normal.
-It is not self-adjoint: $D=D^*=-D$ would give $D=0$, but $D\sin=\cos\ne0$.
+since $f$ and $g$ are $2\pi$-periodic, so $f(\pi)g(\pi)=f(-\pi)g(-\pi)$
+and the bracket is $0$. So $\inner{Df}g=\inner f{(-D)g}$ for all
+$f,g\in V$; by the uniqueness of the adjoint
+(Definition~\ref*{book-normal:def:adjoint}), $D^*=-D$. Then
+$DD^*=D(-D)=-D^2$ and $D^*D=(-D)D=-D^2$: $D$ is normal. It is not
+self-adjoint: $D^*=D$ would give $D=-D$, that is $D=0$, but
+$D\sin=\cos\ne0$.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:diagonalise}
-$A=J+I$ where $J$ is the all-ones matrix. $J(1,1,1)=3(1,1,1)$ and $Jx=0$
-when $x_1+x_2+x_3=0$. So $A$ has the eigenvalue $4$ on $\spn((1,1,1))$ and
-$1$ on the plane $x_1+x_2+x_3=0$. An orthonormal basis of the plane:
-$\frac1{\sqrt2}(1,-1,0)$ and, by Gram--Schmidt applied to $(1,0,-1)$,
-$\frac1{\sqrt6}(1,1,-2)$. So
+$A=J+I$ where $J$ is the all-ones matrix: every entry of $Jx$ is
+$x_1+x_2+x_3$. So $J(1,1,1)=3(1,1,1)$, and $Jx=0$ when
+$x_1+x_2+x_3=0$. Hence $A(1,1,1)=(3+1)(1,1,1)$, and $Ax=0+x=x$ on the
+plane $P=\{x:x_1+x_2+x_3=0\}$: $A$ has the eigenvalue $4$ on
+$\spn((1,1,1))$ and the eigenvalue $1$ on $P$, and as
+$\dim\spn((1,1,1))+\dim P=3$ there are no other eigenvalues. The two
+eigenspaces are orthogonal, as the spectral theorem predicts
+($P=\{(1,1,1)\}^\perp$). It remains to choose an orthonormal basis in
+each. In the line: $q_1=\frac1{\sqrt3}(1,1,1)$. In $P$: start from the
+basis $(1,-1,0)$, $(1,0,-1)$ of $P$ and apply Gram--Schmidt
+(Theorem~\ref*{book-inner:thm:gram-schmidt}):
+$q_2=\frac1{\sqrt2}(1,-1,0)$; then
+$\inner{(1,0,-1)}{q_2}=\frac1{\sqrt2}$ and
+$f=(1,0,-1)-\frac1{\sqrt2}q_2=(1,0,-1)-(\frac12,-\frac12,0)
+=(\frac12,\frac12,-1)$, of norm $\sqrt{3/2}$, so
+$q_3=\frac1{\sqrt6}(1,1,-2)$. So
 \[
   Q=\begin{pmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&-1/\sqrt2&
   1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\end{pmatrix},\qquad D=\diag(4,1,1).
 \]
-Check: $A(1,-1,0)=(2-1,1-2,1-1)=(1,-1,0)$.
+Checks: $A(1,-1,0)=(2-1,1-2,1-1)=(1,-1,0)$ and
+$A(1,1,-2)=(2+1-2,1+2-2,1+1-4)=(1,1,-2)$; the columns of $Q$ are
+pairwise orthogonal, for instance $1\cdot1+1\cdot1+1\cdot(-2)=0$ for the
+first and the third.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:sqrt}
-The eigenvalues are $9$, with eigenvector $(1,1)$, and $1$, with
-eigenvector $(1,-1)$. The square root has eigenvalues $3$ and $1$ on the
-same vectors: $R=3P_1+1P_2$ with $P_1=\frac12\begin{psmallmatrix}1&1\\1&1
-\end{psmallmatrix}$ and $P_2=\frac12\begin{psmallmatrix}1&-1\\-1&1
-\end{psmallmatrix}$, so $R=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$.
+Call the matrix $A$. Then $A(1,1)=(9,9)$ and $A(1,-1)=(1,-1)$: the
+eigenvalues are $9$, with eigenvector $(1,1)$, and $1$, with
+eigenvector $(1,-1)$. With the unit eigenvectors
+$q_1=\frac1{\sqrt2}(1,1)$ and $q_2=\frac1{\sqrt2}(1,-1)$, the
+projections onto the two eigenspaces are
+$P_1=q_1q_1\tp=\frac12\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$
+and $P_2=q_2q_2\tp=\frac12\begin{psmallmatrix}1&-1\\-1&1
+\end{psmallmatrix}$, and $A=9P_1+1P_2$
+(Corollary~\ref*{book-normal:cor:decomposition}). The square root has
+the eigenvalues $\sqrt9=3$ and $\sqrt1=1$ on the same vectors
+(proof of Theorem~\ref*{book-normal:thm:positive}):
+$R=3P_1+1P_2=\frac12\begin{psmallmatrix}3+1&3-1\\3-1&3+1
+\end{psmallmatrix}=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$.
 Check: $R^2=\begin{psmallmatrix}4+1&2+2\\2+2&1+4\end{psmallmatrix}$, and
 $R$ is positive (eigenvalues $3$, $1$). By uniqueness it is the square
 root.
@@ -53,18 +81,29 @@ root.
 % ---------------------------------------------------------------------
 \solution{normal:exr:cholesky}
 Write $L=\begin{psmallmatrix}a&0\\b&c\end{psmallmatrix}$, $a,c>0$. Then
-$LL\tp=\begin{psmallmatrix}a^2&ab\\ab&b^2+c^2\end{psmallmatrix}$, so
-$a^2=4$, $a=2$; $ab=2$, $b=1$; $b^2+c^2=3$, $c=\sqrt2$:
-$L=\begin{psmallmatrix}2&0\\1&\sqrt2\end{psmallmatrix}$.
+$LL\tp=\begin{psmallmatrix}a&0\\b&c\end{psmallmatrix}
+\begin{psmallmatrix}a&b\\0&c\end{psmallmatrix}
+=\begin{psmallmatrix}a^2&ab\\ab&b^2+c^2\end{psmallmatrix}$. Identify
+with $\begin{psmallmatrix}4&2\\2&3\end{psmallmatrix}$, first column
+first: $a^2=4$, so $a=2$ (as $a>0$); $ab=2$, so $b=1$; $b^2+c^2=3$, so
+$c^2=2$ and $c=\sqrt2$ (as $c>0$):
+$L=\begin{psmallmatrix}2&0\\1&\sqrt2\end{psmallmatrix}$. That a
+solution exists shows that the matrix is positive definite
+(Theorem~\ref*{book-normal:thm:cholesky}).
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:polar}
 $T^*T=T\tp T=\begin{psmallmatrix}0&1\\-2&0\end{psmallmatrix}
 \begin{psmallmatrix}0&-2\\1&0\end{psmallmatrix}=\begin{psmallmatrix}1&0\\
-0&4\end{psmallmatrix}$, so $\sqrt{T^*T}=\diag(1,2)$, which is invertible,
-and $S=T\diag(1,\frac12)=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$,
-the rotation by $\pi/2$. Check: $S\diag(1,2)=\begin{psmallmatrix}0&-2\\1&0
-\end{psmallmatrix}=T$, and $S\tp S=I$.
+0&4\end{psmallmatrix}$, so $R=\sqrt{T^*T}=\diag(1,2)$ (diagonal with
+entries $\ge0$, hence positive, and its square is $\diag(1,4)$). $R$ is
+invertible, so $T=SR$ forces
+$S=TR^{-1}=T\diag(1,\frac12)=\begin{psmallmatrix}0&-1\\1&0
+\end{psmallmatrix}$, the rotation by $\pi/2$. Check:
+$S\diag(1,2)=\begin{psmallmatrix}0&-2\\1&0\end{psmallmatrix}=T$, and
+$S\tp S=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}
+\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}=I$. So $T$ stretches
+the second axis by $2$, then turns by a quarter turn.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:orthogonal}
@@ -85,9 +124,16 @@ line at angle $\frac\theta2$ and reverses the orthogonal line.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:nilpotent}
-By the spectral theorem (real or complex), $T$ has an orthonormal basis
-of eigenvectors $e_k$, $Te_k=\lambda_ke_k$. Then $0=T^ke_k=\lambda_k^ke_k$,
-so every $\lambda_k=0$, and $T=0$ on a basis.
+A self-adjoint operator is normal, so by the spectral theorem
+(Theorem~\ref*{book-normal:thm:complex-spectral} over $\C$,
+Theorem~\ref*{book-normal:thm:real-spectral} over $\R$), $T$ has an
+orthonormal basis of eigenvectors $e_1,\dots,e_n$,
+$Te_j=\lambda_je_j$. Applying $T$ repeatedly, $T^ke_j=\lambda_j^ke_j$;
+so $0=T^ke_j=\lambda_j^ke_j$, and $\lambda_j^k=0$, hence $\lambda_j=0$,
+for every $j$. Then $Te_j=0$ for every vector of the basis, so $T=0$.
+(Compare with the non-zero nilpotent matrix
+$\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$, which is not
+symmetric.)
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:gram}
@@ -99,5 +145,9 @@ G_{jk}$. For $x\in\K^m$,
   =\Bigl\langle\sum_kx_kv_k,\sum_jx_jv_j\Bigr\rangle
   =\Bigl\|\sum_kx_kv_k\Bigr\|^2\ge0.
 \]
-It is $0$ for some $x\ne0$ iff $\sum_kx_kv_k=0$ for some non-zero $x$,
-that is, iff the $v_k$ are dependent.
+The second equality uses $G_{jk}=\inner{v_k}{v_j}$ and
+$x_k\conj{x_j}\inner{v_k}{v_j}=\inner{x_kv_k}{x_jv_j}$. So $G$ is
+Hermitian with $x^*Gx\ge0$ for all $x$: it is positive semidefinite
+(Definition~\ref*{book-normal:def:positive}). It is positive definite
+iff $x^*Gx>0$ for every $x\ne0$, iff $\sum_kx_kv_k\ne0$ for every
+non-zero $x\in\K^m$, that is, iff the $v_k$ are linearly independent.

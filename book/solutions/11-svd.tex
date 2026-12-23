@@ -12,8 +12,11 @@ eigenvectors $e_k$, $Te_k=\lambda_ke_k$. (Over $\R$ a normal operator need
 not have one: the rotation by $\pi/2$ has no eigenvalue, but singular
 values $1,1$.) Then $T^*e_k=\conj{\lambda_k}e_k$
 (Proposition~\ref*{book-normal:prop:normal}), so
-$T^*Te_k=\abs{\lambda_k}^2e_k$: the eigenvalues of $T^*T$ are the
-$\abs{\lambda_k}^2$, and the singular values are the $\abs{\lambda_k}$.
+$T^*Te_k=T^*(\lambda_ke_k)=\lambda_k\conj{\lambda_k}e_k
+=\abs{\lambda_k}^2e_k$. So $(e_k)$ is an orthonormal basis of
+eigenvectors of $T^*T$: the eigenvalues of $T^*T$, with multiplicity,
+are the $\abs{\lambda_k}^2$, and the singular values are their square
+roots $\abs{\lambda_k}$ (in decreasing order).
 For $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ the eigenvalues
 are $0,0$, but $A\tp A=\diag(0,1)$ gives the singular values $1,0$.
 
@@ -27,28 +30,45 @@ Theorems~\ref*{book-normal:thm:complex-spectral}
 and~\ref*{book-normal:thm:real-spectral}; the diagonal entries are the
 eigenvalues of $A^*A$, which are the $\sigma_k^2$). As $Q^*Q=I$,
 $\abs{\det Q}^2=\det Q^*\det Q=1$, so $\det(A^*A)=\abs{\det Q}^2\det D=
-\sigma_1^2\cdots\sigma_n^2$. Take square roots.
+\sigma_1^2\cdots\sigma_n^2$ (using $\det(QDQ^*)=\det Q\det D\det Q^*$
+and $\det D=\sigma_1^2\cdots\sigma_n^2$, the product of the diagonal).
+Comparing the two values of $\det(A^*A)$:
+$\abs{\det A}^2=(\sigma_1\cdots\sigma_n)^2$; take square roots, both
+numbers being $\ge0$.
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:inverse-norm}
-By Proposition~\ref*{book-svd:prop:inverse-norm}, $\kappa(A)=\sigma_1/
-\sigma_n\ge1$, with equality iff all singular values equal some $c>0$.
-If so, the SVD reads $A=U(cI)V^*=c\,UV^*$, and $W=UV^*$ is unitary:
-$W^*W=VU^*UV^*=I$. Conversely, if $A=cW$, then $A^*A=c^2W^*W=c^2I$, whose
-only eigenvalue is $c^2$; so all singular values are $c$ and
-$\kappa(A)=1$.
+By Proposition~\ref*{book-svd:prop:inverse-norm},
+$\kappa(A)=\sigma_1/\sigma_n$, and $\sigma_1\ge\sigma_n>0$; so
+$\kappa(A)\ge1$, with equality iff $\sigma_1=\sigma_n$, that is, iff
+all the singular values $\sigma_1\ge\dots\ge\sigma_n$ are equal to one
+number $c>0$. If so, in the SVD $A=U\Sigma V^*$
+(Theorem~\ref*{book-svd:thm:svd}) the matrix $\Sigma$ is $cI$, so
+$A=U(cI)V^*=c\,UV^*$, and $W=UV^*$ is unitary:
+$W^*W=VU^*UV^*=VV^*=I$. Conversely, if $A=cW$ with $c>0$ and $W$
+unitary, then $A^*A=c^2W^*W=c^2I$, whose only eigenvalue is $c^2$; so
+all the singular values are $c$, and $\kappa(A)=c/c=1$.
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:pinv}
-$A\tp A=\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}$ has eigenvalues
-$25$ and $0$, with unit eigenvectors $e_1=\frac1{\sqrt5}(1,2)$ and
+$A\tp A=\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}
+\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}
+=\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}$. As
+$A\tp A(1,2)=(25,50)=25(1,2)$ and $A\tp A(2,-1)=(0,0)$, its eigenvalues
+are $25$ and $0$, with unit eigenvectors $e_1=\frac1{\sqrt5}(1,2)$ and
 $e_2=\frac1{\sqrt5}(2,-1)$. So $\sigma_1=5$, $\sigma_2=0$, $r=1$, and
 $f_1=Ae_1/5=\frac{(5,10)}{5\sqrt5}=\frac1{\sqrt5}(1,2)$; complete with
 $f_2=\frac1{\sqrt5}(2,-1)$. The SVD is $A=U\Sigma V\tp$ with
 $U=V=\frac1{\sqrt5}\begin{psmallmatrix}1&2\\2&-1\end{psmallmatrix}$ and
 $\Sigma=\diag(5,0)$. Then
+By Definition~\ref*{book-svd:def:pinv}, $\pinv A$ sends $f_1$ to
+$e_1/\sigma_1$ and $f_2$ to $0$; the matrix with this property is
+$\frac1{\sigma_1}e_1f_1\tp$ (it sends $y$ to
+$\frac1{\sigma_1}\inner y{f_1}e_1$). So
 \[
-  \pinv A=\frac1{\sigma_1}e_1f_1\tp=\frac15\cdot\frac15
+  \pinv A=\frac1{\sigma_1}e_1f_1\tp=\frac15\cdot\frac1{\sqrt5}
+  \begin{pmatrix}1\\2\end{pmatrix}\cdot\frac1{\sqrt5}
+  \begin{pmatrix}1&2\end{pmatrix}=\frac1{25}
   \begin{pmatrix}1&2\\2&4\end{pmatrix}=\frac1{25}A.
 \]
 The minimal-norm least-squares solution of $Ax=(1,0)$ is
@@ -76,11 +96,14 @@ From Example~\ref*{book-svd:ex:svd},
   \end{pmatrix}\cdot\frac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
   =\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix}.
 \]
-The errors are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
-$\norm{A-A_1}_F=\sigma_2=\sqrt5$ (only one singular value remains, by the
-discussion before Theorem~\ref*{book-svd:thm:eckart-young}), and by
-Eckart--Young no matrix of rank one does better. Check:
-$A-A_1=\begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$, and
+The singular values of $A-A_1$ are $\sigma_2=\sqrt5$ and $0$
+(beginning of Section~\ref*{book-svd:sec:eckart-young}), so the errors
+are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
+$\norm{A-A_1}_F=\sqrt{\sigma_2^2}=\sqrt5$; by Eckart--Young
+(Theorem~\ref*{book-svd:thm:eckart-young}) no matrix of rank at most
+one does better. Check:
+$A-A_1=\begin{psmallmatrix}3-1.5&0-1.5\\4-4.5&5-4.5\end{psmallmatrix}
+=\begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$, and
 $1.5^2+1.5^2+0.5^2+0.5^2=5$.
 
 % ---------------------------------------------------------------------
@@ -88,7 +111,11 @@ $1.5^2+1.5^2+0.5^2+0.5^2=5$.
 By Theorem~\ref*{book-svd:thm:svd}, $T^*f_k=\sigma_ke_k$ for $k\le r$ and
 $T^*f_k=0$ for $k>r$, where $(f_k)$ and $(e_k)$ are orthonormal bases of
 $W$ and $V$. This is a form as in
-Proposition~\ref*{book-svd:prop:converse} for $T^*$, with the roles of
-the two bases exchanged, so the non-zero singular values of $T^*$ are
-$\sigma_1,\dots,\sigma_r$. (The eigenvalues of $TT^*$ are those
-of $T^*T$ plus extra zeros when $m>n$.)
+Proposition~\ref*{book-svd:prop:converse} for the map
+$T^*\in\Lin(W,V)$, with the roles of the two bases exchanged and
+$s_k=\sigma_k$, $p=r$. So the singular values of $T^*$ are
+$\sigma_1,\dots,\sigma_r$, completed by $m-r$ zeros: the non-zero ones
+are those of $T$. (The singular values of $T^*$ are the square roots of
+the eigenvalues of $(T^*)^*T^*=TT^*$; so $TT^*$ and $T^*T$ have the
+same non-zero eigenvalues, with the same multiplicities, and differ
+only by $\abs{m-n}$ zeros.)

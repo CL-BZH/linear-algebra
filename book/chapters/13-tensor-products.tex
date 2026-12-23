@@ -81,8 +81,39 @@ so are $\beta+\beta'$ and $a\beta$, because sums and scalar multiples of
 linear maps are linear. Hence $\Multi(V_1,\dots,V_k;U)$ is a subspace of
 the space of all maps $V_1\times\dots\times V_k\to U$.
 
-\begin{figure}[ht]
-\noindent
+\begin{example}[Bilinear maps]
+\label{tensor:ex:bilinear}
+\leavevmode
+\begin{enumerate}
+  \item Matrix product $\Fmn mn\times\F^n\to\F^m$, $(A,x)\mapsto Ax$; and
+        $\Fmn mn\times\Fmn np\to\Fmn mp$.
+  \item Evaluation $\dual V\times V\to\F$, $(\varphi,v)\mapsto\varphi(v)$.
+  \item The \emph{outer product} $\F^m\times\F^n\to\Fmn mn$,
+        $(x,y)\mapsto xy\tp$, whose $(i,j)$ entry is $x_iy_j$.
+  \item Product of polynomials $\Poly_a(\F)\times\Poly_b(\F)\to
+        \Poly_{a+b}(\F)$.
+  \item Bilinear forms (\cref{ch:forms}) are bilinear maps to $\F$; the
+        determinant is an $n$-linear map $(\F^n)^n\to\F$.
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[Pitfall: bilinear is not linear]
+The product $V\times W$ is itself a vector space, with
+$(v,w)+(v',w')=(v+v',w+w')$ and $a(v,w)=(av,aw)$, so it makes sense to ask
+whether a bilinear map $\beta\colon V\times W\to U$ is linear on
+$V\times W$. It is not, unless it is zero. If $\beta$ is both bilinear and
+linear, then for all $(v,w)$
+\[
+  \beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0+0=0 ,
+\]
+the second equality by linearity and the third because a bilinear map
+vanishes when one argument is $0$. The two notions already differ on
+scalars: a linear map satisfies $\beta(2v,2w)=2\,\beta(v,w)$, a bilinear
+map $\beta(2v,2w)=2\cdot2\,\beta(v,w)=4\,\beta(v,w)$. For the
+multiplication $\mu\colon\R\times\R\to\R$, $\mu(x,y)=xy$, this reads
+$\mu(2,2)=4\ne2=2\mu(1,1)$; and $\mu\bigl((1,0)+(0,1)\bigr)=\mu(1,1)=1$
+while $\mu(1,0)+\mu(0,1)=0$ (\cref{tensor:fig:bilinear}).
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.8,>=Stealth]
   \begin{scope}
     \clip (-2.5,-2.5) rectangle (2.5,2.5);
@@ -133,7 +164,8 @@ the space of all maps $V_1\times\dots\times V_k\to U$.
   \node[fill=white,inner sep=1pt,font=\footnotesize] at (0,-1.6) {$0$};
   \node at (0,-3.2) {bilinear: $\mu(x,y)=xy$};
 \end{tikzpicture}
-\caption{Level sets of two maps $\R\times\R\to\R$, each marked with its
+\captionof{figure}{Level sets of two maps $\R\times\R\to\R$, each marked with
+its
 value (blue for positive values, red for negative, black and thick for the
 value $0$). Left: the linear form $\ell(x,y)=x+y$; its level sets are
 parallel, evenly spaced lines, and its zero set is a subspace. Right: the
@@ -142,40 +174,7 @@ are hyperbolas, and its zero set is the union of the two axes
 $\{(x,0)\}\cup\{(0,y)\}$, which is not a subspace: $(1,0)+(0,1)=(1,1)$
 leaves it.}
 \label{tensor:fig:bilinear}
-\end{figure}
-
-\begin{example}[Bilinear maps]
-\label{tensor:ex:bilinear}
-\leavevmode
-\begin{enumerate}
-  \item Matrix product $\Fmn mn\times\F^n\to\F^m$, $(A,x)\mapsto Ax$; and
-        $\Fmn mn\times\Fmn np\to\Fmn mp$.
-  \item Evaluation $\dual V\times V\to\F$, $(\varphi,v)\mapsto\varphi(v)$.
-  \item The \emph{outer product} $\F^m\times\F^n\to\Fmn mn$,
-        $(x,y)\mapsto xy\tp$, whose $(i,j)$ entry is $x_iy_j$.
-  \item Product of polynomials $\Poly_a(\F)\times\Poly_b(\F)\to
-        \Poly_{a+b}(\F)$.
-  \item Bilinear forms (\cref{ch:forms}) are bilinear maps to $\F$; the
-        determinant is an $n$-linear map $(\F^n)^n\to\F$.
-\end{enumerate}
-\end{example}
-
-\begin{pitfall}[Pitfall: bilinear is not linear]
-The product $V\times W$ is itself a vector space, with
-$(v,w)+(v',w')=(v+v',w+w')$ and $a(v,w)=(av,aw)$, so it makes sense to ask
-whether a bilinear map $\beta\colon V\times W\to U$ is linear on
-$V\times W$. It is not, unless it is zero. If $\beta$ is both bilinear and
-linear, then for all $(v,w)$
-\[
-  \beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0+0=0 ,
-\]
-the second equality by linearity and the third because a bilinear map
-vanishes when one argument is $0$. The two notions already differ on
-scalars: a linear map satisfies $\beta(2v,2w)=2\,\beta(v,w)$, a bilinear
-map $\beta(2v,2w)=2\cdot2\,\beta(v,w)=4\,\beta(v,w)$. For the
-multiplication $\mu\colon\R\times\R\to\R$, $\mu(x,y)=xy$, this reads
-$\mu(2,2)=4\ne2=2\mu(1,1)$; and $\mu\bigl((1,0)+(0,1)\bigr)=\mu(1,1)=1$
-while $\mu(1,0)+\mu(0,1)=0$ (\cref{tensor:fig:bilinear}).
+\end{figurehere}
 \end{pitfall}
 
 So bilinear maps are not linear maps on $V\times W$. The tensor product
@@ -196,7 +195,10 @@ one linear map $\tilde\beta\colon X\to U$ with $\tilde\beta\circ\tau=
 \beta$.
 \end{definition}
 
-\begin{figure}[ht]
+\Needspace{15\baselineskip}
+The diagram of \cref{tensor:fig:universal} shows the three maps of the
+definition.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \node (VW) at (0,0) {$V\times W$};
@@ -270,6 +272,7 @@ W$ obey different rules.
         sum of several pure tensors, and $\dim(V\otimes W)=\dim V\cdot\dim
         W$ (\cref{tensor:thm:basis}). For $V=W=\F^3$: $6$ against $9$.
 \end{itemize}
+
 \end{pitfall}
 
 \begin{theorem}[Existence]
@@ -315,6 +318,34 @@ three other families of generators: $\tau(v,w+w')-\tau(v,w)-\tau(v,w')$,
 $\tau(av,w)-a\tau(v,w)$ and $\tau(v,aw)-a\tau(v,w)$ are the images under
 $\pi$ of generators of $R$, hence $0$.
 
+\Needspace{20\baselineskip}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (VW) at (0,0) {$V\times W$};
+  \node (F) at (4.6,0) {$F$};
+  \node (X) at (9.2,0) {$X=F/R$};
+  \node (U) at (4.6,-2.4) {$U$};
+  \draw[->,thick] (VW) -- (F)
+    node[midway,below] {$(v,w)\mapsto\delta_{(v,w)}$};
+  \draw[->,thick] (F) -- (X) node[midway,below] {$\pi$};
+  \draw[->,thick] (VW) to[bend left=22]
+    node[above] {$\tau$ (bilinear)} (X);
+  \draw[->,thick] (VW) -- (U) node[midway,below left] {$\beta$ (bilinear)};
+  \draw[->,thick] (F) -- (U) node[midway,left] {$B$};
+  \draw[->,thick,dashed,red!70!black] (X) -- (U)
+    node[midway,below right] {$\tilde\beta$ (linear)};
+\end{tikzpicture}
+\caption{The construction in the proof of \cref{tensor:thm:exists}. The
+map $(v,w)\mapsto\delta_{(v,w)}$ into the free space $F$ is only a map of
+sets; followed by the quotient map $\pi\colon F\to F/R$ it becomes the
+bilinear map $\tau$. A bilinear map $\beta$ first gives the linear map $B$
+on $F$, with $B(\delta_{(v,w)})=\beta(v,w)$; since $B$ vanishes on $R$, it
+passes to the quotient as the linear map $\tilde\beta$ (dashed), with
+$\tilde\beta\circ\pi=B$ and $\tilde\beta\circ\tau=\beta$.}
+\label{tensor:fig:construction}
+\end{figure}
+
 \emph{Step 3: the universal property.} Let $\beta\colon V\times W\to U$ be
 bilinear (\cref{tensor:fig:construction}). Define $B\colon F\to U$ by
 $B(f)=\sum_{(v,w)}f(v,w)\,\beta(v,w)$, a finite sum because $f$ vanishes
@@ -347,33 +378,6 @@ product, the isomorphism $\phi\colon X\to X'$ of \cref{tensor:thm:unique}
 satisfies $\phi(\tau(v,w))=\tau'(v,w)$; it maps the spanning set of the
 $\tau(v,w)$ onto the $\tau'(v,w)$, which therefore span $X'$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth]
-  \node (VW) at (0,0) {$V\times W$};
-  \node (F) at (4.6,0) {$F$};
-  \node (X) at (9.2,0) {$X=F/R$};
-  \node (U) at (4.6,-2.4) {$U$};
-  \draw[->,thick] (VW) -- (F)
-    node[midway,below] {$(v,w)\mapsto\delta_{(v,w)}$};
-  \draw[->,thick] (F) -- (X) node[midway,below] {$\pi$};
-  \draw[->,thick] (VW) to[bend left=22]
-    node[above] {$\tau$ (bilinear)} (X);
-  \draw[->,thick] (VW) -- (U) node[midway,below left] {$\beta$ (bilinear)};
-  \draw[->,thick] (F) -- (U) node[midway,left] {$B$};
-  \draw[->,thick,dashed,red!70!black] (X) -- (U)
-    node[midway,below right] {$\tilde\beta$ (linear)};
-\end{tikzpicture}
-\caption{The construction in the proof of \cref{tensor:thm:exists}. The
-map $(v,w)\mapsto\delta_{(v,w)}$ into the free space $F$ is only a map of
-sets; followed by the quotient map $\pi\colon F\to F/R$ it becomes the
-bilinear map $\tau$. A bilinear map $\beta$ first gives the linear map $B$
-on $F$, with $B(\delta_{(v,w)})=\beta(v,w)$; since $B$ vanishes on $R$, it
-passes to the quotient as the linear map $\tilde\beta$ (dashed), with
-$\tilde\beta\circ\pi=B$ and $\tilde\beta\circ\tau=\beta$.}
-\label{tensor:fig:construction}
-\end{figure}
 
 The space $F$ is enormous (for $V=W=\R$ it has one basis vector for each
 point of the plane), and so is $R$; only the quotient is small:
@@ -461,6 +465,7 @@ $\Fmn mn$; hence $M$ is an isomorphism, and by linearity
 $M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=(c_{ij})$.
 \end{proof}
 
+\Needspace{19\baselineskip}
 In \eqref{tensor:eq:expand-example}, $(e_1+2e_2)\otimes(3e_1-e_2)$
 corresponds to
 the matrix
@@ -469,7 +474,7 @@ $\begin{psmallmatrix}1\\2\end{psmallmatrix}
 \begin{psmallmatrix}3&-1\\6&-2\end{psmallmatrix}$, whose entries are the
 four coefficients $c_{ij}$. \Cref{tensor:fig:outer} shows a larger case.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.55]
   % x = (1,2,3), y = (1,0,2,1): entries x_i y_j
@@ -688,11 +693,13 @@ $\varphi\otimes w=2\,\varphi_1\otimes e_1+\varphi_1\otimes e_2
 +4\,\varphi_2\otimes e_1+2\,\varphi_2\otimes e_2$, with
 $(c_{ij})=\begin{psmallmatrix}2&1\\4&2\end{psmallmatrix}$ and
 $(c_{ij})\tp=\begin{psmallmatrix}2&4\\1&2\end{psmallmatrix}$.
+
+\Needspace{21\baselineskip}
 \Cref{tensor:fig:rank-one} shows what this map does: the form $\varphi$
 \emph{measures} $x$, and the result is the multiple $\varphi(x)\,w$ of
 the fixed vector $w$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.9,>=Stealth]
   \begin{scope}
@@ -962,20 +969,9 @@ replaced by that entry times $B$:
 \]
 For instance the entry in row $(2,1)$ (the third row) and column $(1,2)$
 (the second column) is $A_{21}B_{12}=3\cdot1=3$
-(\cref{tensor:fig:kronecker}). The diagonal entries are
-$A_{11}B_{11}=0$, $A_{11}B_{22}=0$, $A_{22}B_{11}=0$, $A_{22}B_{22}=0$,
-so the trace is $0$, in agreement with $\tr A\cdot\tr B=5\cdot0$.
+(\cref{tensor:fig:kronecker}).
 
-In the other order,
-\[
-  B\otimes A=\begin{pmatrix}0\cdot A&1\cdot A\\1\cdot A&0\cdot A
-  \end{pmatrix}=\begin{pmatrix}0&0&1&2\\0&0&3&4\\1&2&0&0\\3&4&0&0
-  \end{pmatrix}\ne A\otimes B .
-\]
-\end{example}
-
-\begin{figure}[ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.85]
   % entries of A (x) B for A = (1 2; 3 4), B = (0 1; 1 0)
   \foreach \bi/\bk/\sh in {0/0/12,0/1/26,1/0/40,1/1/54}
@@ -1000,7 +996,7 @@ In the other order,
   \draw (8,-0.4) -- (8,-3.6) (6.4,-2) -- (9.6,-2);
   \node at (5.2,-2) {$=$};
 \end{tikzpicture}
-\caption{The Kronecker product $A\otimes B$ of
+\captionof{figure}{The Kronecker product $A\otimes B$ of
 \cref{tensor:ex:kronecker}. Rows are indexed by the pairs $(i,j)$ and
 columns by the pairs $(k,l)$, in lexicographic order; the entry is
 $A_{ik}B_{jl}$. The four $2\times2$ blocks, shaded darker as the entry
@@ -1008,7 +1004,18 @@ $A_{ik}=1,2,3,4$ of $A$ grows, are the multiples $A_{ik}B$ shown on the
 right. The cell framed in red is row $(2,1)$, column $(1,2)$:
 $A_{21}B_{12}=3\cdot1=3$.}
 \label{tensor:fig:kronecker}
-\end{figure}
+\end{figurehere}
+The diagonal entries are
+$A_{11}B_{11}=0$, $A_{11}B_{22}=0$, $A_{22}B_{11}=0$, $A_{22}B_{22}=0$,
+so the trace is $0$, in agreement with $\tr A\cdot\tr B=5\cdot0$.
+
+In the other order,
+\[
+  B\otimes A=\begin{pmatrix}0\cdot A&1\cdot A\\1\cdot A&0\cdot A
+  \end{pmatrix}=\begin{pmatrix}0&0&1&2\\0&0&3&4\\1&2&0&0\\3&4&0&0
+  \end{pmatrix}\ne A\otimes B .
+\]
+\end{example}
 
 \begin{pitfall}[Pitfall: the Kronecker product depends on the order]
 As \cref{tensor:ex:kronecker} shows, $A\otimes B\ne B\otimes A$ in
@@ -1238,7 +1245,8 @@ the coefficient of index $L$, which is therefore $0$.
 $\beta(v_1,\dots,v_k)=\sum_{i_1,\dots,i_k}a_{1i_1}\cdots a_{ki_k}\,
 \beta\bigl(v^{(1)}_{i_1},\dots,v^{(k)}_{i_k}\bigr)$, which involves
 $\beta$ only through its values on lists of basis vectors. Free: for
-given values $c_I$, indexed by the lists $I=(i_1,\dots,i_k)$, the map $(v_1,\dots,v_k)\mapsto\sum_Ic_I\prod_j
+given values $c_I$, indexed by the lists $I=(i_1,\dots,i_k)$, the map
+$(v_1,\dots,v_k)\mapsto\sum_Ic_I\prod_j
 \varphi^{(j)}_{i_j}(v_j)$ is $k$-linear and takes the value $c_I$ on the
 list of index $I$.
 

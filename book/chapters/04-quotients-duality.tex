@@ -138,7 +138,8 @@ translate.
 \end{definition}
 
 In $\R^2$, with $U$ a line through $0$, the translate $v+U$ is the line
-through $v$ parallel to $U$ (\cref{duality:fig:quotient}). A translate
+through $v$ parallel to $U$ (\cref{duality:fig:quotient} on
+p.~\pageref{duality:fig:quotient}). A translate
 $v+U$ contains $0$ only if $0=v+u$ for some $u\in U$, that is $v=-u\in
 U$; so, by the next lemma, the only translate of $U$ that is a subspace
 is $U$ itself. One translate has many names: the lemma says exactly when
@@ -240,7 +241,8 @@ operations, so $\pi$ is linear; it is surjective by definition of $V/U$.
 Finally $\Ker\pi=\{v:v+U=0+U\}=U$ by \cref{duality:lem:translates}.
 \end{proof}
 
-\begin{figure}[ht]
+\Needspace{22\baselineskip}
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   \begin{scope}
@@ -346,7 +348,9 @@ $\tilde T\circ\pi=T$, namely $\tilde T(v+U)=Tv$. Its image is $\Img T$ and
 its kernel is $(\Ker T)/U=\{v+U:v\in\Ker T\}$.
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{14\baselineskip}
+The diagram of \cref{duality:fig:universal} shows the three maps.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \node (V) at (0,2) {$V$};
@@ -495,6 +499,7 @@ $\pair\varphi v=\varphi(v)$.
 \end{enumerate}
 \end{example}
 
+\Needspace{22\baselineskip}
 A non-zero linear form $\varphi$ on $\R^2$ is pictured by its \emph{level
 lines} $\{\varphi=c\}$: parallel lines, equally spaced, the line
 $\{\varphi=0\}=\Ker\varphi$ passing through $0$
@@ -502,7 +507,7 @@ $\{\varphi=0\}=\Ker\varphi$ passing through $0$
 level lines, and $\pair\varphi v$ counts how many level lines the arrow
 $v$ crosses.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.0,>=Stealth]
   % phi(x) = x1 + 2 x2 ; level lines x1 + 2 x2 = c
@@ -595,10 +600,7 @@ $P^{-1}=\begin{psmallmatrix}1&-1\\0&1\end{psmallmatrix}$, so
 $\varphi_1(x)=x_1-x_2$ and $\varphi_2(x)=x_2$. Geometrically,
 $\varphi_1$ must vanish on $v_2$: its kernel is the line $\spn(v_2)$,
 which changed (\cref{duality:fig:dual-basis}).
-\end{pitfall}
-
-\begin{figure}[ht]
-\noindent
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   \begin{scope}
     \clip (-1.7,-1.3) rectangle (3.3,2.6);
@@ -643,7 +645,7 @@ which changed (\cref{duality:fig:dual-basis}).
   \fill (0,0) circle (1.2pt);
   \node at (0.9,-1.7) {$\varphi_1(x)=x_1-x_2$};
 \end{tikzpicture}
-\caption{The first form $\varphi_1$ of the dual basis, drawn by its
+\captionof{figure}{The first form $\varphi_1$ of the dual basis, drawn by its
 level lines $\varphi_1=c$ (blue, labelled by $c$; the kernel $c=0$ is
 red), for two bases of $\R^2$ with the same first vector $v_1=(1,0)$
 (green). Left: $v_2=(0,1)$ (violet), and $\varphi_1(x)=x_1$; the kernel
@@ -652,7 +654,9 @@ $v_2=(1,1)$ (violet), and $\varphi_1(x)=x_1-x_2$. In both panels $v_1$
 ends on the level line $1$ and $v_2$ lies on the kernel, as
 $\varphi_1(v_1)=1$ and $\varphi_1(v_2)=0$ require.}
 \label{duality:fig:dual-basis}
-\end{figure}
+\end{figurehere}
+
+\end{pitfall}
 
 % =====================================================================
 \section{Annihilators}
@@ -768,10 +772,11 @@ $(c\psi)(Tv)=c\psi(Tv)$, so $T\tp(\psi_1+\psi_2)=T\tp\psi_1+T\tp\psi_2$
 and $T\tp(c\psi)=cT\tp\psi$.
 \end{proof}
 
+\Needspace{13\baselineskip}
 Note that $T\tp$ goes in the opposite direction: forms on $W$ are pulled
 back to forms on $V$ (\cref{duality:fig:transpose}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \node (V) at (0,1.8) {$V$};
@@ -979,35 +984,14 @@ row space is the annihilator of the null space: $y\in\Img A\tp$ iff
 $y\tp x=0$ for every $x$ with $Ax=0$. Likewise the left null space is the
 annihilator of the column space: $Ax=b$ has a solution iff $y\tp b=0$ for
 every $y$ with $A\tp y=0$ (the ``if'' direction is
-\cref{duality:cor:cut-out} applied to $U=\Img A$). Over $\R$, $y\tp x$ is the
-dot product, the
-annihilators become orthogonal complements (\cref{ch:inner}), and one gets
+\cref{duality:cor:cut-out} applied to $U=\Img A$).
+
+\Needspace{22\baselineskip}
+Over $\R$, $y\tp x$ is the dot product, the annihilators become
+orthogonal complements (\cref{ch:inner}), and one gets
 Strang's picture (\cref{duality:fig:four}).
 
-For instance, take the matrix
-$A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$ of
-\cref{linear-maps:ex:rref}, with $m=n=3$ and $r=2$.
-\begin{itemize}
-  \item \emph{Null space}: $\Ker A=\spn\bigl((-2,1,0)\bigr)$, of
-        dimension $n-r=1$ (\cref{linear-maps:ex:rref}).
-  \item \emph{Row space}: the rows $(1,2,1)$ and $(2,4,3)$ are not
-        multiples of each other and the rank is $2$, so they form a
-        basis of $\Img A\tp$. Both vanish on the null space:
-        $1\cdot(-2)+2\cdot1+1\cdot0=0$ and
-        $2\cdot(-2)+4\cdot1+3\cdot0=0$.
-  \item \emph{Column space}: $\Img A$ has the basis $(1,2,1)$, $(1,3,2)$
-        (columns $1$ and $3$).
-  \item \emph{Left null space}: $A\tp y=0$ reads $y_1+2y_2+y_3=0$ (twice,
-        from columns $1$ and $2$ of $A$) and $y_1+3y_2+2y_3=0$.
-        Subtracting, $y_2+y_3=0$, so $y_2=-y_3$ and
-        $y_1=-2y_2-y_3=y_3$: $\Ker A\tp=\spn\bigl((1,-1,1)\bigr)$, of
-        dimension $m-r=1$. This vector vanishes on the column space:
-        $1-2+1=0$ and $1-3+2=0$.
-\end{itemize}
-So $Ax=b$ has a solution if and only if $b_1-b_2+b_3=0$: one equation
-describes the column space, a plane in $\R^3$.
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9,>=Stealth]
   \draw[thick,fill=blue!10] (-4.9,0.2) rectangle (-1.2,2.2);
@@ -1043,6 +1027,29 @@ annihilator of the other (under $y\tp x$), and likewise on the right. The
 dimensions on each side add up to $n$ and to $m$.}
 \label{duality:fig:four}
 \end{figure}
+
+For instance, take the matrix
+$A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$ of
+\cref{linear-maps:ex:rref}, with $m=n=3$ and $r=2$.
+\begin{itemize}
+  \item \emph{Null space}: $\Ker A=\spn\bigl((-2,1,0)\bigr)$, of
+        dimension $n-r=1$ (\cref{linear-maps:ex:rref}).
+  \item \emph{Row space}: the rows $(1,2,1)$ and $(2,4,3)$ are not
+        multiples of each other and the rank is $2$, so they form a
+        basis of $\Img A\tp$. Both vanish on the null space:
+        $1\cdot(-2)+2\cdot1+1\cdot0=0$ and
+        $2\cdot(-2)+4\cdot1+3\cdot0=0$.
+  \item \emph{Column space}: $\Img A$ has the basis $(1,2,1)$, $(1,3,2)$
+        (columns $1$ and $3$).
+  \item \emph{Left null space}: $A\tp y=0$ reads $y_1+2y_2+y_3=0$ (twice,
+        from columns $1$ and $2$ of $A$) and $y_1+3y_2+2y_3=0$.
+        Subtracting, $y_2+y_3=0$, so $y_2=-y_3$ and
+        $y_1=-2y_2-y_3=y_3$: $\Ker A\tp=\spn\bigl((1,-1,1)\bigr)$, of
+        dimension $m-r=1$. This vector vanishes on the column space:
+        $1-2+1=0$ and $1-3+2=0$.
+\end{itemize}
+So $Ax=b$ has a solution if and only if $b_1-b_2+b_3=0$: one equation
+describes the column space, a plane in $\R^3$.
 
 \begin{mlthread}
 The derivative of a function $f\colon\R^n\to\R$ at a point is a linear

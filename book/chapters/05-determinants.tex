@@ -63,6 +63,7 @@ with angles $a,b$. Then
   D(u,w)=\norm u\norm w(\cos a\sin b-\sin a\cos b)
   =\norm u\norm w\sin(b-a).
 \]
+\Needspace{24\baselineskip}
 The angle $b-a$ is the angle by which one turns counterclockwise to go
 from the direction of $u$ to the direction of $w$. If $0<b-a<\pi$ (less
 than half a turn: $w$ lies to the left of $u$), then $\sin(b-a)>0$ and
@@ -71,39 +72,7 @@ $D(u,w)<0$. Finally $D(u,w)=0$ exactly when $u=0$, or $w=0$, or
 $\sin(b-a)=0$, that is, exactly when $u$ and $w$ are collinear
 (\cref{determinants:fig:area}).
 
-The function $D$ has three properties:
-\begin{itemize}
-  \item it is linear in $u$ for fixed $w$, and linear in $w$ for fixed
-        $u$; for example
-        $D(u+u',w)=(u_1+u_1')w_2-(u_2+u_2')w_1=D(u,w)+D(u',w)$ and
-        $D(cu,w)=cu_1w_2-cu_2w_1=cD(u,w)$;
-  \item $D(u,u)=u_1u_2-u_2u_1=0$: a flat parallelogram has no area;
-  \item $D(e_1,e_2)=1\cdot1-0\cdot0=1$: the unit square has area $1$.
-\end{itemize}
-Linearity in $w$ explains why a shear does not change the area:
-$D(u,w+cu)=D(u,w)+cD(u,u)=D(u,w)$.
-
-\emph{These three properties determine $D$.} Let $D'\colon\R^2\times\R^2
-\to\R$ be any function with the first two properties. First, exchanging
-the arguments changes the sign of $D'$: expanding by linearity in each
-argument,
-\[
-  0=D'(u+w,u+w)=D'(u,u)+D'(u,w)+D'(w,u)+D'(w,w)=D'(u,w)+D'(w,u).
-\]
-Next, write $u=u_1e_1+u_2e_2$ and $w=w_1e_1+w_2e_2$ and expand again:
-\begin{align*}
-  D'(u,w)&=u_1w_1D'(e_1,e_1)+u_1w_2D'(e_1,e_2)+u_2w_1D'(e_2,e_1)
-           +u_2w_2D'(e_2,e_2)\\
-  &=u_1w_2D'(e_1,e_2)-u_2w_1D'(e_1,e_2)
-   =(u_1w_2-u_2w_1)\,D'(e_1,e_2),
-\end{align*}
-because $D'(e_1,e_1)=D'(e_2,e_2)=0$ and $D'(e_2,e_1)=-D'(e_1,e_2)$. So
-$D'=D'(e_1,e_2)\cdot D$: the functions with the first two properties are
-the multiples of $D$, and the third property selects $D$ itself. The rest
-of the chapter carries out the same computation in every dimension
-(\cref{determinants:thm:line}).
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.0,>=Stealth]
   \begin{scope}
@@ -141,6 +110,38 @@ $D(u,w+u)=3\cdot3-1\cdot4=5$. Exchanging $u$ and $w$ gives $D(w,u)=-5$.}
 \label{determinants:fig:area}
 \end{figure}
 
+The function $D$ has three properties:
+\begin{itemize}
+  \item it is linear in $u$ for fixed $w$, and linear in $w$ for fixed
+        $u$; for example
+        $D(u+u',w)=(u_1+u_1')w_2-(u_2+u_2')w_1=D(u,w)+D(u',w)$ and
+        $D(cu,w)=cu_1w_2-cu_2w_1=cD(u,w)$;
+  \item $D(u,u)=u_1u_2-u_2u_1=0$: a flat parallelogram has no area;
+  \item $D(e_1,e_2)=1\cdot1-0\cdot0=1$: the unit square has area $1$.
+\end{itemize}
+Linearity in $w$ explains why a shear does not change the area:
+$D(u,w+cu)=D(u,w)+cD(u,u)=D(u,w)$.
+
+\emph{These three properties determine $D$.} Let $D'\colon\R^2\times\R^2
+\to\R$ be any function with the first two properties. First, exchanging
+the arguments changes the sign of $D'$: expanding by linearity in each
+argument,
+\[
+  0=D'(u+w,u+w)=D'(u,u)+D'(u,w)+D'(w,u)+D'(w,w)=D'(u,w)+D'(w,u).
+\]
+Next, write $u=u_1e_1+u_2e_2$ and $w=w_1e_1+w_2e_2$ and expand again:
+\begin{align*}
+  D'(u,w)&=u_1w_1D'(e_1,e_1)+u_1w_2D'(e_1,e_2)+u_2w_1D'(e_2,e_1)
+           +u_2w_2D'(e_2,e_2)\\
+  &=u_1w_2D'(e_1,e_2)-u_2w_1D'(e_1,e_2)
+   =(u_1w_2-u_2w_1)\,D'(e_1,e_2),
+\end{align*}
+because $D'(e_1,e_1)=D'(e_2,e_2)=0$ and $D'(e_2,e_1)=-D'(e_1,e_2)$. So
+$D'=D'(e_1,e_2)\cdot D$: the functions with the first two properties are
+the multiples of $D$, and the third property selects $D$ itself. The rest
+of the chapter carries out the same computation in every dimension
+(\cref{determinants:thm:line}).
+
 % =====================================================================
 \section{Permutations}
 \label{determinants:sec:permutations}
@@ -162,6 +163,7 @@ $\sigma\rho=\sigma\circ\rho$, and under inverses. Choosing
 $\sigma(1),\dots,\sigma(n)$ successively, with $n,n-1,\dots,1$ choices,
 gives $n!$ permutations.
 
+\Needspace{22\baselineskip}
 For example $\sigma=(2,3,1)\in\perm_3$ is the bijection with
 $\sigma(1)=2$, $\sigma(2)=3$, $\sigma(3)=1$. An inversion is a pair of
 \emph{positions}: the pair $(1,2)$ is not an inversion
@@ -171,7 +173,7 @@ $N(\sigma)=2$ and $\sgn\sigma=(-1)^2=+1$. In the picture where position
 $i$ is joined to the value $\sigma(i)$ by a straight segment, the
 inversions are the crossings (\cref{determinants:fig:inversions}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=0.95,
   dot/.style={circle,fill=black,inner sep=1.3pt},
@@ -1268,7 +1270,7 @@ $\{t_1w_1+\dots+t_nw_n:0\le t_k\le1\}$; it is the image of the unit cube
 $[0,1]^n$ under the linear map $T$ with $Te_k=w_k$, whose matrix has
 columns $w_1,\dots,w_n$. The next theorem says that $\abs{\det T}$ is
 the factor by which $T$ multiplies the volume, not only of the unit cube
-but of every set that has a volume (\cref{determinants:fig:volume}).
+but of every set that has a volume.
 
 \begin{theorem}[Volume of a parallelepiped]
 \label{determinants:thm:volume}
@@ -1280,23 +1282,10 @@ parallelepiped
 spanned by $w_1,\dots,w_n$ has volume $\abs{\det(w_1\cdots w_n)}$.
 \end{theorem}
 
-\pagelabel{determinants:par:volume-proof}%
-The proof belongs to measure theory: it is given in \emph{Measure Theory},
-Theorem~8.15 (for Borel sets and invertible $T$ also in \emph{Advanced
-Calculus for Machine Learning}, Theorem~16.41). Lebesgue measure is also
-translation invariant: $\lambda(E+x)=\lambda(E)$ (\emph{Measure Theory},
-Lemma~3.15). The idea of the proof is visible here: both sides are
-multiplicative in $T$ (\cref{determinants:thm:properties}), so it suffices
-to check them on elementary matrices, by which every invertible matrix is
-a product (\cref{linear-maps:cor:elementary-product}); if $T$ is not
-invertible, $T(E)$ lies in a proper subspace, of measure $0$, and both
-sides are $0$. Scaling one coordinate
-multiplies volumes by $\abs c$, an exchange of coordinates preserves them,
-and a shear preserves them by Cavalieri's principle, as in
-\cref{determinants:fig:area}. For $n=2$ it is the computation of
-\cref{determinants:sec:area}.
-
-\begin{figure}[ht]
+\Needspace{19\baselineskip}
+\Cref{determinants:fig:volume} shows the theorem for two operators on
+$\R^2$ and a set that is not a parallelogram, the letter F.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=0.8]
   \newcommand{\Fshape}{(0.15,0.1) -- (0.15,0.9) -- (0.75,0.9) --
@@ -1355,6 +1344,22 @@ are again doubled, but the F is mirrored; turning from $Re_1$ (red) to
 $Re_2$ (green) is now clockwise.}
 \label{determinants:fig:volume}
 \end{figure}
+
+\pagelabel{determinants:par:volume-proof}%
+The proof belongs to measure theory: it is given in \emph{Measure Theory},
+Theorem~8.15 (for Borel sets and invertible $T$ also in \emph{Advanced
+Calculus for Machine Learning}, Theorem~16.41). Lebesgue measure is also
+translation invariant: $\lambda(E+x)=\lambda(E)$ (\emph{Measure Theory},
+Lemma~3.15). The idea of the proof is visible here: both sides are
+multiplicative in $T$ (\cref{determinants:thm:properties}), so it suffices
+to check them on elementary matrices, by which every invertible matrix is
+a product (\cref{linear-maps:cor:elementary-product}); if $T$ is not
+invertible, $T(E)$ lies in a proper subspace, of measure $0$, and both
+sides are $0$. Scaling one coordinate
+multiplies volumes by $\abs c$, an exchange of coordinates preserves them,
+and a shear preserves them by Cavalieri's principle, as in
+\cref{determinants:fig:area}. For $n=2$ it is the computation of
+\cref{determinants:sec:area}.
 
 \begin{definition}[Orientation]
 \label{determinants:def:orientation}

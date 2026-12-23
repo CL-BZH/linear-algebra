@@ -131,12 +131,13 @@ multiplied by a scalar, entry by entry:
   a\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
   =\begin{pmatrix}ax_1\\\vdots\\ax_n\end{pmatrix}.
 \]
+\Needspace{22\baselineskip}
 In $\R^2$ an element $x=(x_1,x_2)$ is drawn as the arrow from the origin to
 the point $(x_1,x_2)$. The sum $x+y$ is then the diagonal of the
 parallelogram built on $x$ and $y$, and $ax$ is the arrow $x$ stretched by
 the factor $a$, reversed when $a<0$ (\cref{vector-spaces:fig:addition}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1,>=Stealth]
   \draw[->,gray] (-0.5,0) -- (4.6,0) node[right] {$x_1$};
@@ -403,6 +404,38 @@ $u-w\in U$.
         fixed $a\ne0$, is a subspace: $0=0a$, $sa+ta=(s+t)a$ and
         $c(ta)=(ct)a$. A line that misses the origin is not a subspace,
         since it fails (i) (\cref{vector-spaces:fig:subspaces}).
+\begin{figurehere}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % left: R^2 with a line through 0 and a line missing 0
+  \draw[->,gray] (-2.4,0) -- (2.6,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.6) -- (0,2.2) node[above] {$x_2$};
+  \draw[very thick,blue!70!black] (-2.2,-1.1) -- (2.4,1.2)
+    node[right] {$L$};
+  \draw[very thick,red!70!black,dashed] (-2.2,-0.1) -- (2.0,2.0)
+    node[right] {$L'$};
+  \draw[->,thick] (0,0) -- (1.6,0.8) node[below right] {$a$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+  % right: R^3 with a plane and a line through 0
+  \begin{scope}[xshift=6.5cm,y={(0cm,1cm)},x={(1cm,0cm)},
+      z={(-0.45cm,-0.35cm)}]
+    \draw[->,gray] (0,0,0) -- (2.6,0,0) node[right] {$x_1$};
+    \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
+    \draw[->,gray] (0,0,0) -- (0,0,3.0) node[below left] {$x_3$};
+    \filldraw[blue!70!black,fill=blue!15,opacity=0.8]
+      (-1.5,0.6,-1.5) -- (1.5,0.6,-1.5) -- (1.5,-0.6,1.5)
+      -- (-1.5,-0.6,1.5) -- cycle;
+    \node[blue!70!black] at (1.9,0.75,-1.5) {$P$};
+    \draw[very thick,green!50!black] (-0.6,-1.2,-0.3) -- (0.9,1.8,0.45)
+      node[above] {$\ell$};
+    \fill (0,0,0) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Left: in $\R^2$ the line $L$ through $0$ spanned by
+$a$ is a subspace; the parallel line $L'$ is not ($0\notin L'$). Right:
+in $\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
+\label{vector-spaces:fig:subspaces}
+\end{figurehere}
+
   \item Let $a_1,\dots,a_n\in\F$. The set
         $U=\{x\in\F^n: a_1x_1+\dots+a_nx_n=0\}$ is a subspace of $\F^n$:
         it contains $0$, and if $x,y\in U$ and $c\in\F$, then
@@ -429,40 +462,10 @@ $u-w\in U$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
-  % left: R^2 with a line through 0 and a line missing 0
-  \draw[->,gray] (-2.4,0) -- (2.6,0) node[right] {$x_1$};
-  \draw[->,gray] (0,-1.6) -- (0,2.2) node[above] {$x_2$};
-  \draw[very thick,blue!70!black] (-2.2,-1.1) -- (2.4,1.2)
-    node[right] {$L$};
-  \draw[very thick,red!70!black,dashed] (-2.2,-0.1) -- (2.0,2.0)
-    node[right] {$L'$};
-  \draw[->,thick] (0,0) -- (1.6,0.8) node[below right] {$a$};
-  \fill (0,0) circle (1.3pt) node[below left] {$0$};
-  % right: R^3 with a plane and a line through 0
-  \begin{scope}[xshift=6.5cm,y={(0cm,1cm)},x={(1cm,0cm)},
-      z={(-0.45cm,-0.35cm)}]
-    \draw[->,gray] (0,0,0) -- (2.6,0,0) node[right] {$x_1$};
-    \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
-    \draw[->,gray] (0,0,0) -- (0,0,3.0) node[below left] {$x_3$};
-    \filldraw[blue!70!black,fill=blue!15,opacity=0.8]
-      (-1.5,0.6,-1.5) -- (1.5,0.6,-1.5) -- (1.5,-0.6,1.5)
-      -- (-1.5,-0.6,1.5) -- cycle;
-    \node[blue!70!black] at (1.9,0.75,-1.5) {$P$};
-    \draw[very thick,green!50!black] (-0.6,-1.2,-0.3) -- (0.9,1.8,0.45)
-      node[above] {$\ell$};
-    \fill (0,0,0) circle (1.3pt);
-  \end{scope}
-\end{tikzpicture}
-\caption{Left: in $\R^2$ the line $L$ through $0$ spanned by $a$ is a
-subspace; the parallel line $L'$ is not, since $0\notin L'$. Right: in
-$\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
-\label{vector-spaces:fig:subspaces}
-\end{figure}
-
-\begin{figure}[ht]
+\Needspace{17\baselineskip}
+Containing $0$ is not enough: \cref{vector-spaces:fig:not-subspaces}
+shows two subsets of $\R^2$ that contain $0$ and are not subspaces.
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   \draw[->,gray] (-2.1,0) -- (2.3,0) node[right] {$x_1$};
@@ -621,11 +624,15 @@ $e_2=\tfrac12(1,1)-\tfrac12(1,-1)$ give $\supseteq$.
 $\spn(S)$ is everything that can be reached from $S$ using the two
 operations of a vector space. In $\R^3$ the span of one non-zero vector is
 the line through $0$ that carries it; the span of two vectors that are not
-on one line is the plane through $0$ that contains them
-(\cref{vector-spaces:fig:span}).
+on one line is the plane through $0$ that contains them.
 \end{intuition}
 
-\begin{figure}[ht]
+\Needspace{20\baselineskip}
+For example, in $\R^3$ the span of $u=(1,2,0)$ and $w=(0,0,1)$ is the set
+of all $su+tw=(s,2s,t)$ with $s,t\in\R$, which is the plane of equation
+$x_2=2x_1$ (\cref{vector-spaces:fig:span}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.45cm,-0.35cm)}]
@@ -735,9 +742,8 @@ it $U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, the subspaces $U$ and $W$
 are called \emph{complements} of each other in $V$.
 \end{definition}
 
-% keep the figure and the two examples that use it on one page
-\par\vskip0pt plus 11cm\penalty-250\vskip0pt plus -11cm
-\begin{figure}[ht]
+\Needspace{21\baselineskip}
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=1.35,>=Stealth]
   \draw[very thick,blue!70!black] (-1.3,0) -- (2.3,0)
@@ -832,8 +838,19 @@ $U\cap W=\{0\}$ and $0=u+w$ with $u\in U$, $w\in W$. Then $u=-w$ lies in
 $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
 \end{proof}
 
-\begin{figure}[ht]
-\centering
+\begin{example}[Direct sums]
+\label{vector-spaces:ex:direct}
+\leavevmode
+\begin{enumerate}
+  \item $\F^n=\spn(e_1)\oplus\dots\oplus\spn(e_n)$: the decomposition of
+        $x$ is $x_1e_1+\dots+x_ne_n$, and it is unique because the $k$-th
+        entry of $a_1e_1+\dots+a_ne_n$ is $a_k$.
+  \item In $\R^2$, let $a=(a_1,a_2)$ and $b=(b_1,b_2)$ be non-zero
+        vectors such that the lines $U=\spn(a)$ and $W=\spn(b)$ are
+        distinct. Then $\R^2=U\oplus W$
+        (\cref{vector-spaces:fig:direct-sum}).
+
+\begin{figurehere}
 \begin{tikzpicture}[scale=1.1,>=Stealth]
   \draw[->,gray] (-2.6,0) -- (3.6,0);
   \draw[->,gray] (0,-1.6) -- (0,2.6);
@@ -853,26 +870,14 @@ $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
   \draw[->,thick,green!50!black] (0,0) -- (w) node[left] {$w$};
   \fill (0,0) circle (1.3pt) node[below left] {$0$};
 \end{tikzpicture}
-\caption{$\R^2=U\oplus W$ for the lines $U=\spn((3,1))$ and
+\captionof{figure}{$\R^2=U\oplus W$ for the lines $U=\spn((3,1))$ and
 $W=\spn((3,4))$. The vector $v=(3,2)$ decomposes uniquely as $v=u+w$, with
 $u=\tfrac23(3,1)=(2,\tfrac23)\in U$ and $w=\tfrac13(3,4)=(1,\tfrac43)\in
 W$: draw through $v$ the parallels to $W$ and to $U$. The complement of
 $U$ is not unique: any line through $0$ other than $U$ is one
 (\cref{vector-spaces:ex:direct}(ii), where $a=(3,1)$ and $b=(3,4)$).}
 \label{vector-spaces:fig:direct-sum}
-\end{figure}
-
-\begin{example}[Direct sums]
-\label{vector-spaces:ex:direct}
-\leavevmode
-\begin{enumerate}
-  \item $\F^n=\spn(e_1)\oplus\dots\oplus\spn(e_n)$: the decomposition of
-        $x$ is $x_1e_1+\dots+x_ne_n$, and it is unique because the $k$-th
-        entry of $a_1e_1+\dots+a_ne_n$ is $a_k$.
-  \item In $\R^2$, let $a=(a_1,a_2)$ and $b=(b_1,b_2)$ be non-zero
-        vectors such that the lines $U=\spn(a)$ and $W=\spn(b)$ are
-        distinct. Then $\R^2=U\oplus W$
-        (\cref{vector-spaces:fig:direct-sum}).
+\end{figurehere}
 
         \emph{Step 1: $b\notin U$.} Suppose $b\in U$, say $b=ca$ with
         $c\in\R$. Then $c\ne0$ because $b\ne0$. Every multiple $tb=(tc)a$
@@ -950,21 +955,7 @@ $f_e(t)=\frac{e^t+e^{-t}}2=\cosh t$ and the hyperbolic sine
 $f_o(t)=\frac{e^t-e^{-t}}2=\sinh t$
 (\cref{vector-spaces:fig:even-odd}).
 
-\emph{Step 2: the sum is direct.} If $f$ is even and odd, then
-$f(t)=f(-t)$ because $f$ is even and $f(-t)=-f(t)$ because $f$ is odd; so
-$f(t)=-f(t)$, that is $2f(t)=0$, and $f(t)=0$ for every $t$. Hence
-$U_e\cap U_o=\{0\}$; therefore, by
-\cref{vector-spaces:prop:direct-criterion}(ii), the sum is direct.
-
-The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
-uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
-statement is false: $-t=t$ and $-1=1$, so every function $\F_2\to\F_2$ is
-both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
-phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
-\end{example}
-
-\begin{figure}[ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}
 \begin{axis}[width=9.5cm,height=6.2cm,axis lines=middle,
     xmin=-2.3,xmax=2.6,ymin=-3.2,ymax=4.4,xlabel={$t$},
@@ -981,13 +972,26 @@ phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
   \node[green!50!black,left] at (axis cs:-1.85,-3.05) {$\sinh t$};
 \end{axis}
 \end{tikzpicture}
-\caption{The decomposition of \cref{vector-spaces:ex:even-odd} for
+\captionof{figure}{The decomposition of \cref{vector-spaces:ex:even-odd} for
 $f(t)=e^t$ (red): the even part $\cosh t$ (blue) has a graph symmetric
 about the vertical axis, the odd part $\sinh t$ (green) has a graph
 symmetric about the origin, and at each $t$ the heights add up:
 $\cosh t+\sinh t=e^t$.}
 \label{vector-spaces:fig:even-odd}
-\end{figure}
+\end{figurehere}
+
+\emph{Step 2: the sum is direct.} If $f$ is even and odd, then
+$f(t)=f(-t)$ because $f$ is even and $f(-t)=-f(t)$ because $f$ is odd; so
+$f(t)=-f(t)$, that is $2f(t)=0$, and $f(t)=0$ for every $t$. Hence
+$U_e\cap U_o=\{0\}$; therefore, by
+\cref{vector-spaces:prop:direct-criterion}(ii), the sum is direct.
+
+The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
+uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
+statement is false: $-t=t$ and $-1=1$, so every function $\F_2\to\F_2$ is
+both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
+phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
+\end{example}
 
 \begin{mlthread}
 A data set with $n$ numerical features is a list of points of $\R^n$, and

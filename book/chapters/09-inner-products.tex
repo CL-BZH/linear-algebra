@@ -165,12 +165,13 @@ $c=\inner uv/\norm v^2$. For this $c$, the vector $w=u-cv$ satisfies
 $w\perp v$ and $u=cv+w$.
 \end{proof}
 
+\Needspace{18\baselineskip}
 The vector $cv=\frac{\inner uv}{\norm v^2}v$ is the \emph{orthogonal
 projection of $u$ on the line $\K v$}
 (\cref{inner:fig:projection}); \cref{inner:sec:complements} extends the
 construction from a line to any finite-dimensional subspace.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2,>=Stealth]
   % v = (4,1), u = (2,2): c = <u,v>/|v|^2 = 10/17, cv = (40/17, 10/17)
@@ -404,6 +405,7 @@ each $j$: the coordinates are the inner products. With
 $a_k=\inner v{e_k}$, the norm formula is (i).
 \end{proof}
 
+\Needspace{26\baselineskip}
 For instance, $e_1=\frac1{\sqrt2}(1,1)$, $e_2=\frac1{\sqrt2}(1,-1)$ is an
 orthonormal basis of $\R^2$ for the dot product:
 $\inner{e_1}{e_1}=\frac12(1+1)=1$, $\inner{e_2}{e_2}=\frac12(1+1)=1$ and
@@ -414,7 +416,7 @@ $2\sqrt2\,e_1+\sqrt2\,e_2=(2,2)+(1,-1)=(3,1)$, while
 $\norm v^2=9+1=10=(2\sqrt2)^2+(\sqrt2)^2$
 (\cref{inner:fig:coordinates}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth]
   % e1 = (1,1)/sqrt2, e2 = (1,-1)/sqrt2, v = (3,1)
@@ -503,13 +505,15 @@ and $v_j\in\spn(e_1,\dots,e_{k-1})$ for $j<k$ by the induction
 hypothesis; so $\spn(v_1,\dots,v_k)\subseteq\spn(e_1,\dots,e_k)$.
 \end{proof}
 
+\Needspace{20\baselineskip}
 In words: at step $k$, subtract from $v_k$ its components along the
 vectors $e_1,\dots,e_{k-1}$ already built, then rescale the remainder
 $f_k$ to length $1$. (\Cref{inner:prop:projection} will identify the
 subtracted sum as the orthogonal projection of $v_k$ onto
-$\spn(v_1,\dots,v_{k-1})$.)
+$\spn(v_1,\dots,v_{k-1})$.) \Cref{inner:fig:gram-schmidt} shows the
+procedure for two vectors of $\R^2$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3,>=Stealth]
   % v1 = (3,0), v2 = (2,2); e1 = (1,0); f2 = v2 - 2 e1 = (0,2); e2=(0,1)
@@ -785,7 +789,8 @@ $w=v-u$. For each $j$,
 \]
 So $e_j\perp w$ for each $j$, and as $U=\spn(e_1,\dots,e_m)$, the fact
 $\{e_1,\dots,e_m\}^\perp=(\spn(e_1,\dots,e_m))^\perp$ (the fourth of the
-four facts on p.~\pageref{inner:par:perp-facts}) gives $w\in U^\perp$. Hence $v=u+w\in U+U^\perp$, and
+four facts on p.~\pageref{inner:par:perp-facts}) gives $w\in U^\perp$. Hence
+$v=u+w\in U+U^\perp$, and
 $V=U+U^\perp$. The sum is direct because $U\cap U^\perp=\{0\}$
 (\cref{vector-spaces:prop:direct-criterion}(ii)); this is the uniqueness
 of the decomposition $v=u+w$.
@@ -828,7 +833,10 @@ $P_U\colon V\to V$ sends $v$ to $u$, where $v=u+w$ ($u\in U$, $w\in
 U^\perp$) is the unique decomposition of \cref{inner:thm:complement}.
 \end{definition}
 
-\begin{figure}[ht]
+\Needspace{21\baselineskip}
+\Cref{inner:fig:decomposition} shows the decomposition $v=u+w$ and the
+projection $P_Uv=u$ for a plane $U$ of $\R^3$.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.55cm,-0.45cm)}]
@@ -1011,7 +1019,10 @@ Solutions always exist. The solution is unique iff the columns of $A$ are
 independent, and then $x=(A^*A)^{-1}A^*b$.
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{18\baselineskip}
+\Cref{inner:fig:least-squares} shows the geometry behind the theorem:
+$A\hat x$ is the orthogonal projection of $b$ onto $\Img A$.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.55cm,-0.45cm)}]
@@ -1092,16 +1103,9 @@ $(A\tp A)^{-1}=\frac1{20}\begin{psmallmatrix}14&-6\\-6&4
   =\frac1{20}\begin{pmatrix}18\\18
   \end{pmatrix}=\begin{pmatrix}0.9\\0.9\end{pmatrix}.
 \]
-The line is $y=0.9+0.9s$ (\cref{inner:fig:line}). Its values at
-$s=0,1,2,3$ are $A\hat x=(0.9,1.8,2.7,3.6)$, so the residuals are
-$b-A\hat x=(0.1,0.2,-0.7,0.4)$. The normal equations
-$A\tp(b-A\hat x)=0$ say that the residuals are orthogonal to the two
-columns of $A$: to $(1,1,1,1)$, and indeed $0.1+0.2-0.7+0.4=0$; and to
-$(0,1,2,3)$, and indeed $0.2-1.4+1.2=0$.
-\end{example}
+The line is $y=0.9+0.9s$ (\cref{inner:fig:line}).
 
-\begin{figure}[!ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[x=1.7cm,y=0.8cm,>=Stealth]
   \draw[->,gray] (-0.4,0) -- (3.7,0) node[right] {$s$};
   \draw[->,gray] (0,-0.3) -- (0,4.6) node[above] {$y$};
@@ -1123,16 +1127,25 @@ $(0,1,2,3)$, and indeed $0.2-1.4+1.2=0$.
   \node[red!70!black,right] at (2.03,2.3) {\small$-0.7$};
   \node[red!70!black,left] at (2.97,3.95) {\small$0.4$};
 \end{tikzpicture}
-\caption{The least-squares line of \cref{inner:ex:line}. The data points
+\captionof{figure}{The least-squares line of \cref{inner:ex:line}. The data
+points
 $(s_k,y_k)$ are black, the fitted line $y=0.9+0.9s$ and the fitted
 values $A\hat x$ are blue, and each residual $y_k-(0.9+0.9s_k)$ is a red
 vertical segment, labelled with its value. Least squares minimises the
 sum of the squares of the four red lengths,
 $0.1^2+0.2^2+0.7^2+0.4^2=0.7$.}
 \label{inner:fig:line}
-\end{figure}
+\end{figurehere}
+Its values at
+$s=0,1,2,3$ are $A\hat x=(0.9,1.8,2.7,3.6)$, so the residuals are
+$b-A\hat x=(0.1,0.2,-0.7,0.4)$. The normal equations
+$A\tp(b-A\hat x)=0$ say that the residuals are orthogonal to the two
+columns of $A$: to $(1,1,1,1)$, and indeed $0.1+0.2-0.7+0.4=0$; and to
+$(0,1,2,3)$, and indeed $0.2-1.4+1.2=0$.
+\end{example}
 
-Two remarks on \cref{inner:thm:least-squares}. When the columns of $A$ are dependent, the
+Two remarks on \cref{inner:thm:least-squares}. When the columns of $A$ are
+dependent, the
 minimiser $x$ is not unique, but the closest point $Ax=P_Ub$ is the same
 for all minimisers: it is the vector $x$ of coefficients that is
 ambiguous, not the approximation of $b$. When the columns are

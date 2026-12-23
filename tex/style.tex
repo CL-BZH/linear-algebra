@@ -120,6 +120,14 @@
 % position.
 \newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
 
+% ---------- a figure inside a box or a proof --------------------------------
+% A float cannot sit inside a box.  figurehere sets a figure at the place
+% where it is written, glued to the paragraph before it (the one that
+% cites the figure); inside, use \captionof{figure}{...} and \label.
+\newenvironment{figurehere}
+  {\par\nopagebreak\medskip\noindent\begin{minipage}{\linewidth}\centering}
+  {\end{minipage}\par\medskip}
+
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter
 \newcommand{\book@listnewline}{\if@inlabel\leavevmode\fi}

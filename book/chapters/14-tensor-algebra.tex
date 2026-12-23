@@ -133,7 +133,8 @@ An (associative, unital) \emph{algebra} over $\F$ is a vector space $A$
 with a bilinear associative product and a unit $1_A$ (an element with
 $1_Aa=a1_A=a$ for all $a\in A$). A linear map $F\colon A\to B$ between
 algebras is an \emph{algebra homomorphism} if it respects products and
-units: $F(aa')=F(a)F(a')$ for all $a,a'\in A$, and $F(1_A)=1_B$. The \emph{tensor algebra} of $V$ is the space
+units: $F(aa')=F(a)F(a')$ for all $a,a'\in A$, and $F(1_A)=1_B$. The
+\emph{tensor algebra} of $V$ is the space
 $\Tens(V)=\bigoplus_{k\ge0}\Tens^kV$ of sequences $(t_k)_{k\ge0}$, with
 $t_k\in\Tens^kV$ and only finitely many $t_k\ne0$ (operations termwise;
 we identify $t\in\Tens^kV$ with the sequence that has $t$ in position $k$
@@ -178,7 +179,10 @@ algebra homomorphism $F\colon\Tens(V)\to A$ with $F(v)=f(v)$ for $v\in V=
 \Tens^1V$, namely $F(v_1\otimes\dots\otimes v_k)=f(v_1)\cdots f(v_k)$.
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{15\baselineskip}
+The diagram of \cref{tensor-algebra:fig:universal} shows the maps of the
+theorem.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \node (V) at (0,0) {$V$};
@@ -466,7 +470,7 @@ $(0,1)$ are the formulas for $v$ and $\varphi$.
 If the basis vectors are made twice as long, the components of a vector
 are halved (they vary \emph{contrary} to the basis: contravariant, upper
 index), while the components of a linear form are doubled (they vary
-\emph{with} the basis: covariant, lower index) (\cref{tensor-algebra:fig:co}).
+\emph{with} the basis: covariant, lower index).
 For a bilinear form ($p=0$, $q=2$) the law is $\beta'=P\tp\beta P$, the
 congruence of \cref{forms:prop:matrix}; for an operator ($p=q=1$) it is
 $T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}
@@ -474,19 +478,8 @@ $T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}
 $P$ for each lower index.
 \end{intuition}
 
-In \cref{tensor-algebra:fig:co}, $e_1'=2e_1$ and $e_2'=e_2$, so
-$P=\diag(2,1)$ and $Q=\diag(\frac12,1)$. For $v=(2,1)$ the law gives
-$v'=Qv=(\frac12\cdot2,1)=(1,1)$, and indeed $v=1\,e_1'+1\,e_2$. For
-$\varphi(x)=x_1$, with components $(\varphi_1,\varphi_2)=(1,0)$, the law
-gives $\varphi'=(1\cdot2,0\cdot1)=(2,0)$, and indeed
-$\varphi(e_1')=\varphi(2e_1)=2$. The number $\varphi(v)$ is the same in
-both bases: $1\cdot2+0\cdot1=2=2\cdot1+0\cdot1$. This is general:
-$\sum_j\varphi'_jv'^{\,j}=\sum_{j,k,l}P^l{}_jQ^j{}_k\,\varphi_lv^k=
-\sum_{k,l}(PQ)^l{}_k\,\varphi_lv^k=\sum_k\varphi_kv^k$; the $P$ of the
-lower index cancels the $P^{-1}$ of the upper index, which is why
-contractions do not depend on the basis.
-
-\begin{figure}[ht]
+\Needspace{19\baselineskip}
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   % data: v=(2,1), phi(x)=x_1; the first basis vector is \ba e_1, so the
@@ -522,6 +515,18 @@ while the component $\varphi(e_1')$ of the form is doubled to $2$
 (covariant). The pairing $\varphi(v)=2$ does not change.}
 \label{tensor-algebra:fig:co}
 \end{figure}
+
+In \cref{tensor-algebra:fig:co}, $e_1'=2e_1$ and $e_2'=e_2$, so
+$P=\diag(2,1)$ and $Q=\diag(\frac12,1)$. For $v=(2,1)$ the law gives
+$v'=Qv=(\frac12\cdot2,1)=(1,1)$, and indeed $v=1\,e_1'+1\,e_2$. For
+$\varphi(x)=x_1$, with components $(\varphi_1,\varphi_2)=(1,0)$, the law
+gives $\varphi'=(1\cdot2,0\cdot1)=(2,0)$, and indeed
+$\varphi(e_1')=\varphi(2e_1)=2$. The number $\varphi(v)$ is the same in
+both bases: $1\cdot2+0\cdot1=2=2\cdot1+0\cdot1$. This is general:
+$\sum_j\varphi'_jv'^{\,j}=\sum_{j,k,l}P^l{}_jQ^j{}_k\,\varphi_lv^k=
+\sum_{k,l}(PQ)^l{}_k\,\varphi_lv^k=\sum_k\varphi_kv^k$; the $P$ of the
+lower index cancels the $P^{-1}$ of the upper index, which is why
+contractions do not depend on the basis.
 
 When $V$ is a real inner product space, with inner product $g$, the
 Riesz isomorphism $v\mapsto g(v,\cdot)$ identifies $V$ with $\dual V$,
@@ -667,9 +672,11 @@ $\Sym^2V$ is the space of symmetric matrices, and, if $2\ne0$ in $\F$,
 $\mathcal S(A)=\frac12(A+A\tp)$, the symmetric part of $A$; for instance
 $\mathcal S\begin{psmallmatrix}1&4\\2&3\end{psmallmatrix}=
 \begin{psmallmatrix}1&3\\3&3\end{psmallmatrix}$.
+
+\Needspace{23\baselineskip}
 \Cref{tensor-algebra:fig:symmetriser} shows $\mathcal S$ as a projection.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25,>=Stealth]
   \draw[->,gray] (-1.3,0) -- (3.3,0) node[right,black]
@@ -1000,7 +1007,8 @@ basis of the homogeneous polynomials of degree $k$ as coefficient lists.
 
 \emph{Step 3: the map on bases.} In the formula for $p_\beta$, the
 contribution of the list $(i_1,\dots,i_k)$ is the term
-$\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots x_{i_k}$. For $\beta=\beta_\alpha$ this is $x^\alpha$ if the list
+$\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots x_{i_k}$. For $\beta=\beta_\alpha$
+this is $x^\alpha$ if the list
 is a rearrangement of $\alpha$ (the product $x_{i_1}\cdots x_{i_k}$ does
 not depend on the order) and $0$ otherwise. Hence
 \[

@@ -184,10 +184,7 @@ along the coordinate axes, followed by another rotation: $A=U\Sigma V^*$.
 The unit sphere of $V$ is mapped onto an ellipsoid (flattened in the
 directions of the kernel) whose semi-axes are $\sigma_kf_k$
 (\cref{svd:fig:svd}).
-\end{intuition}
-
-\begin{figure}[!ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.5,>=Stealth]
   % A = (3 0; 4 5); e1=(1,1)/sqrt2, e2=(1,-1)/sqrt2;
   % sigma1 f1 = (3,9)/sqrt2, sigma2 f2 = (3,-1)/sqrt2
@@ -214,7 +211,7 @@ directions of the kernel) whose semi-axes are $\sigma_kf_k$
   \end{scope}
   \node at (9.5,-5.6) {image ellipse};
 \end{tikzpicture}
-\caption{The SVD of $A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$
+\captionof{figure}{The SVD of $A=\begin{psmallmatrix}3&0\\4&5\end{psmallmatrix}$
 (\cref{svd:ex:svd}). The orthonormal vectors $e_1,e_2$ (left) are sent to
 the orthogonal semi-axes $\sigma_1f_1=\frac1{\sqrt2}(3,9)$ and
 $\sigma_2f_2=\frac1{\sqrt2}(3,-1)$ of the image ellipse (right, drawn as
@@ -223,7 +220,9 @@ $\sigma_1=3\sqrt5\approx6.71$ and $\sigma_2=\sqrt5\approx2.24$. The axes
 of $A$'s image are orthogonal although $A$ is not symmetric. The left
 panel is drawn at scale $1.5$, the right one at scale $0.75$.}
 \label{svd:fig:svd}
-\end{figure}
+\end{figurehere}
+
+\end{intuition}
 
 \begin{example}[A $2\times2$ SVD]
 \label{svd:ex:svd}
@@ -507,12 +506,13 @@ for the eigenvalue $2$, and $f_1=Ae_1/\sigma_1=1$. So
   =\begin{pmatrix}1/2\\1/2\end{pmatrix},\qquad
   \pinv Ab=\Bigl(\frac b2,\frac b2\Bigr).
 \]
+\Needspace{23\baselineskip}
 The solutions of $x_1+x_2=b$ form a line parallel to
 $\Ker A=\spn((1,-1))$, and $\pinv Ab$ is the point of that line closest
 to $0$: the one in $(\Ker A)^\perp=\spn((1,1))$
 (\cref{svd:fig:pinv}, for $b=2$).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25,>=Stealth]
   \draw[->,gray] (-1.6,0) -- (4.3,0) node[right] {$x_1$};
@@ -700,7 +700,10 @@ left singular vectors $u_1,u_2,\dots$ (the columns of $U$).
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[!ht]
+\Needspace{20\baselineskip}
+\Cref{svd:fig:pca} shows the two principal directions of a cloud of
+$40$ points of $\R^2$.
+\begin{figure}[H]
 \centering
 \input{figures/pca-data}
 \begin{tikzpicture}[scale=0.85,>=Stealth]

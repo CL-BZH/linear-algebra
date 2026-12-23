@@ -75,44 +75,6 @@ let $x\in\F^n$. Then
 \]
 \end{definition}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[scale=0.85,>=Stealth]
-  \newcommand{\gridpic}{%
-    \foreach \k in {-2,...,2} {
-      \draw[gray!50] (\k,-2) -- (\k,2);
-      \draw[gray!50] (-2,\k) -- (2,\k);
-    }
-    \fill[blue!20] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
-    \draw[->,very thick,red!70!black] (0,0) -- (1,0);
-    \draw[->,very thick,green!50!black] (0,0) -- (0,1);
-  }
-  \begin{scope}
-    \gridpic
-    \node[red!70!black,below] at (1,0) {$e_1$};
-    \node[green!50!black,left] at (0,1) {$e_2$};
-    \node at (0,-2.6) {$\R^2$};
-  \end{scope}
-  \draw[->,thick] (2.6,0) -- (3.6,0) node[midway,above] {$R_{\pi/6}$};
-  \begin{scope}[xshift=6.2cm,cm={0.8660,0.5,-0.5,0.8660,(0,0)}]
-    \gridpic
-  \end{scope}
-  \node at (6.2,-2.6) {rotation};
-  \draw[->,thick] (8.8,0) -- (9.8,0) node[midway,above] {shear};
-  \begin{scope}[xshift=12.4cm,cm={1,0,1,1,(0,0)}]
-    \gridpic
-  \end{scope}
-  \node at (12.4,-2.6) {$(x_1,x_2)\mapsto(x_1+x_2,x_2)$};
-\end{tikzpicture}
-\caption{A linear map of $\R^2$ sends the square grid to a grid of
-parallelograms, and is determined by the images of $e_1$ (red) and $e_2$
-(green), which are the columns of its matrix
-(\cref{linear-maps:ex:linear}(iii)). Middle: the rotation by $\pi/6$,
-whose columns are $(\cos\frac\pi6,\sin\frac\pi6)\approx(0.87,0.5)$ and
-$(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$.}
-\label{linear-maps:fig:grid}
-\end{figure}
-
 \begin{example}[Linear maps]
 \label{linear-maps:ex:linear}
 \leavevmode
@@ -146,6 +108,43 @@ $(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$.}
         $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ is $T_A$ for
         $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
         (\cref{linear-maps:fig:grid}).
+
+\begin{figurehere}
+\begin{tikzpicture}[scale=0.76,>=Stealth]
+  \newcommand{\gridpic}{%
+    \foreach \k in {-2,...,2} {
+      \draw[gray!50] (\k,-2) -- (\k,2);
+      \draw[gray!50] (-2,\k) -- (2,\k);
+    }
+    \fill[blue!20] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+    \draw[->,very thick,red!70!black] (0,0) -- (1,0);
+    \draw[->,very thick,green!50!black] (0,0) -- (0,1);
+  }
+  \begin{scope}
+    \gridpic
+    \node[red!70!black,below] at (1,0) {$e_1$};
+    \node[green!50!black,left] at (0,1) {$e_2$};
+    \node at (0,-2.6) {$\R^2$};
+  \end{scope}
+  \draw[->,thick] (2.6,0) -- (3.6,0) node[midway,above] {$R_{\pi/6}$};
+  \begin{scope}[xshift=6.2cm,cm={0.8660,0.5,-0.5,0.8660,(0,0)}]
+    \gridpic
+  \end{scope}
+  \node at (6.2,-2.6) {rotation};
+  \draw[->,thick] (8.8,0) -- (9.8,0) node[midway,above] {shear};
+  \begin{scope}[xshift=12.4cm,cm={1,0,1,1,(0,0)}]
+    \gridpic
+  \end{scope}
+  \node at (12.4,-2.6) {$(x_1,x_2)\mapsto(x_1+x_2,x_2)$};
+\end{tikzpicture}
+\captionof{figure}{A linear map of $\R^2$ sends the square grid to a grid of
+parallelograms, and is determined by the images of $e_1$ (red) and $e_2$
+(green), which are the columns of its matrix
+(\cref{linear-maps:ex:linear}(iii)). Middle: the rotation by $\pi/6$,
+whose columns are $(\cos\frac\pi6,\sin\frac\pi6)\approx(0.87,0.5)$ and
+$(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$.}
+\label{linear-maps:fig:grid}
+\end{figurehere}
   \item Differentiation $D\colon\Poly(\R)\to\Poly(\R)$, $p\mapsto p'$, is
         linear, because $(p+q)'=p'+q'$ and $(cp)'=cp'$; so is integration
         $p\mapsto\int_0^1p$ from $\Poly(\R)$ to $\R$, a linear form,
@@ -403,7 +402,10 @@ For $T\in\Lin(V,W)$ with finite-dimensional image, $\rank T=\dim\Img T$;
 for finite-dimensional kernel, $\nullity T=\dim\Ker T$.
 \end{definition}
 
-\begin{figure}[ht]
+\Needspace{21\baselineskip}
+\Cref{linear-maps:fig:rank-nullity} shows the kernel and the image of a
+map of $\R^2$ of rank $1$ and nullity $1$.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   % T(x1,x2) = (x1+x2)/2 * (1,1); kernel x1+x2=0; level lines x1+x2=c
@@ -972,6 +974,7 @@ $\mat{T;\mathcal B',\mathcal C'}=\mat{\id_W;\mathcal C,\mathcal C'}
 $\mat{\id_W;\mathcal C,\mathcal C'}=Q^{-1}$.
 \end{proof}
 
+\Needspace{24\baselineskip}
 The formula can be read on coordinates
 (\cref{linear-maps:fig:change-diagram}). Write
 $M=\mat{T;\mathcal B,\mathcal C}$ and
@@ -982,7 +985,7 @@ apply $M$, which gives $M(Px')$; or apply $M'$ first and convert, which
 gives $Q(M'x')$. Both are $\coord{Tv}{\mathcal C}$, so $MP=QM'$, that is
 $M'=Q^{-1}MP$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,
     box/.style={draw=blue!70!black,fill=blue!6,rounded corners=2pt,
@@ -1078,10 +1081,7 @@ so $P\cdot\frac12P=I_2$), and
 In the new basis $T$ simply stretches the first axis by $3$
 (\cref{linear-maps:fig:better-basis}): finding such bases is the subject
 of Part~II.
-\end{example}
-
-\begin{figure}[ht]
-\noindent
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.92,>=Stealth]
   \draw[->,gray] (-0.6,0) -- (4.5,0) node[below] {$x_1$};
   \draw[->,gray] (0,-1.4) -- (0,3.5) node[left] {$x_2$};
@@ -1112,7 +1112,7 @@ of Part~II.
   \node[blue!70!black,right] at (1.1,-1.1) {$b_2=Tb_2$};
   \fill (0,0) circle (1.2pt);
 \end{tikzpicture}
-\caption{The operator $T$ of \cref{linear-maps:ex:change}, with matrix
+\captionof{figure}{The operator $T$ of \cref{linear-maps:ex:change}, with matrix
 $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ in the standard basis,
 drawn twice. Left: the square built on $e_1$, $e_2$ (blue) is sent to a
 slanted parallelogram (orange), built on $Te_1=(2,1)$ and $Te_2=(1,2)$.
@@ -1120,7 +1120,9 @@ Right: the square built on $b_1=(1,1)$, $b_2=(1,-1)$ (blue) is sent to
 the rectangle (orange) built on $Tb_1=3b_1$ and $Tb_2=b_2$: in the basis
 $b_1,b_2$ the operator only stretches the direction of $b_1$ by $3$.}
 \label{linear-maps:fig:better-basis}
-\end{figure}
+\end{figurehere}
+
+\end{example}
 
 % =====================================================================
 \section{Rank of a matrix and row reduction}

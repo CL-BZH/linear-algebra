@@ -65,6 +65,7 @@ $c_2\,ab\tp=3\begin{psmallmatrix}1&1\\2&2\end{psmallmatrix}=
 \begin{psmallmatrix}3&3\\6&6\end{psmallmatrix}$. Every slice of a pure
 tensor is a multiple of one rank-one matrix.
 
+\Needspace{21\baselineskip}
 Fixing all indices but one gives a \emph{fibre}, a vector; fixing all but
 two gives a \emph{slice}, a matrix (\cref{computation:fig:array}). For
 order three, the mode-$1$ fibres $T_{:jk}$ are the columns, the mode-$2$
@@ -73,7 +74,7 @@ For the tensor $N$ above, $N_{:21}=(3,4)$ is a column of the first
 slice, $N_{1:2}=(5,7)$ a row of the second slice, and $N_{12:}=(3,7)$ a
 tube.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.6,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(0.55cm,0.4cm)}]
@@ -219,7 +220,8 @@ $A(Bx)$, costing $2n^2$. For $n=1000$ this is $10^9$ against $2\cdot10^6$
 operations: for $AB$, each of the $n^2$ entries $\sum_jA_{ij}B_{jk}$
 takes $n$ multiplications, and a product of a matrix with a vector takes
 $n$ multiplications for each of its $n$ entries. The result is the same,
-by associativity (\cref{linear-maps:thm:composite}). Choosing a good order of pairwise
+by associativity (\cref{linear-maps:thm:composite}). Choosing a good order of
+pairwise
 contractions is a combinatorial optimisation problem, NP-hard in general
 (Lam, Sadayappan and Wenger, \emph{On optimizing a class of
 multi-dimensional loops with reduction for parallel execution}, Parallel
@@ -364,7 +366,8 @@ For a matrix ($k=2$), $T_{(1)}=T$ and $T_{(2)}=T\tp$, so $r_1=r_2$ is the
 rank (\cref{linear-maps:thm:row-column}). For $k\ge3$ the $r_j$ can
 differ: $T=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ has
 multilinear rank $(2,2,1)$ (\cref{computation:exr:unfold}). The tensor
-$N$ of \cref{computation:sec:arrays} has multilinear rank $(2,2,2)$: in each of its three unfoldings
+$N$ of \cref{computation:sec:arrays} has multilinear rank $(2,2,2)$: in each of
+its three unfoldings
 the two rows are not proportional. In words, $r_j$ is the dimension of
 the span of the mode-$j$ fibres: the number of independent directions
 that $T$ uses in its $j$-th factor $\R^{n_j}$.
@@ -384,22 +387,13 @@ $T$ with $r$ terms is
 with vectors $a^{(j)}_l\in\R^{n_j}$. The \emph{rank} of $T$ is the
 smallest $r$ for which $T$ has a CP decomposition with $r$ terms; it
 exists because pure tensors span (\cref{tensor:thm:several}), and for
-$k=2$ it is the rank of \cref{tensor:def:rank}. See
-\cref{computation:fig:cp}.
+$k=2$ it is the rank of \cref{tensor:def:rank}.
 \end{definition}
 
-In entries, a CP decomposition reads $T_{i_1\dots i_k}=\sum_{l=1}^r
-(a^{(1)}_l)_{i_1}\cdots(a^{(k)}_l)_{i_k}$. For a matrix it is
-$T=\sum_la^{(1)}_l(a^{(2)}_l)\tp$, the expansion into rank-one matrices
-of \cref{tensor:prop:rank}. For example,
-$D=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\in\R^{2\times2
-\times2}$ has the entries $D_{111}=D_{222}=1$ and $0$ elsewhere, with
-slices $D_{::1}=E_{11}$ and $D_{::2}=E_{22}$; it is written with two
-terms, so $\rank D\le2$, and \cref{computation:prop:bounds} below gives
-$\rank D\ge\rank D_{(1)}=\rank\begin{psmallmatrix}1&0&0&0\\0&0&0&1
-\end{psmallmatrix}=2$. So $\rank D=2$.
-
-\begin{figure}[ht]
+\Needspace{16\baselineskip}
+\Cref{computation:fig:cp} shows a CP decomposition of a tensor of order
+three.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,x={(0.43cm,0cm)},y={(0cm,0.43cm)},
     z={(0.26cm,0.19cm)}]
@@ -446,6 +440,17 @@ are drawn along the three edges of the box that meet at the corner
 $(1,1,1)$. The rank of $T$ is the least number of terms.}
 \label{computation:fig:cp}
 \end{figure}
+
+In entries, a CP decomposition reads $T_{i_1\dots i_k}=\sum_{l=1}^r
+(a^{(1)}_l)_{i_1}\cdots(a^{(k)}_l)_{i_k}$. For a matrix it is
+$T=\sum_la^{(1)}_l(a^{(2)}_l)\tp$, the expansion into rank-one matrices
+of \cref{tensor:prop:rank}. For example,
+$D=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\in\R^{2\times2
+\times2}$ has the entries $D_{111}=D_{222}=1$ and $0$ elsewhere, with
+slices $D_{::1}=E_{11}$ and $D_{::2}=E_{22}$; it is written with two
+terms, so $\rank D\le2$, and \cref{computation:prop:bounds} below gives
+$\rank D\ge\rank D_{(1)}=\rank\begin{psmallmatrix}1&0&0&0\\0&0&0&1
+\end{psmallmatrix}=2$. So $\rank D=2$.
 
 \begin{proposition}[Rank bounds]
 \label{computation:prop:bounds}
@@ -584,19 +589,14 @@ are
   T_{i_1\dots i_k}=\sum_{l_1=1}^{r_1}\cdots\sum_{l_k=1}^{r_k}
   G_{l_1\dots l_k}\,(U_1)_{i_1l_1}\cdots(U_k)_{i_kl_k} ,
 \]
+\Needspace{21\baselineskip}
 that is, $T=\sum_{l_1,\dots,l_k}G_{l_1\dots l_k}\,u^{(1)}_{l_1}\otimes
 \dots\otimes u^{(k)}_{l_k}$ with $u^{(j)}_l$ the columns of $U_j$: the
 core holds the coordinates of $T$ in terms of the pure tensors built
 from the columns of the factor matrices
-(\cref{computation:fig:tucker}). For a matrix ($k=2$),
-$G\times_1U_1\times_2U_2=U_1GU_2\tp$, so the singular value
-decomposition $A=U\Sigma V\tp$ is a Tucker decomposition with a diagonal
-core. A CP decomposition with $r$ terms is a Tucker decomposition whose
-core is the ``diagonal'' tensor of $\R^{r\times\dots\times r}$ with
-$G_{l\dots l}=1$ and $0$ elsewhere. A Tucker decomposition stores
-$r_1\cdots r_k+\sum_jn_jr_j$ numbers instead of $n_1\cdots n_k$.
+(\cref{computation:fig:tucker}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,x={(0.43cm,0cm)},y={(0cm,0.43cm)},
     z={(0.26cm,0.19cm)}]
@@ -639,6 +639,14 @@ the tubes. The decomposition stores $2\cdot3\cdot2+4\cdot2+5\cdot3+
 3\cdot2=41$ numbers instead of $4\cdot5\cdot3=60$.}
 \label{computation:fig:tucker}
 \end{figure}
+
+For a matrix ($k=2$),
+$G\times_1U_1\times_2U_2=U_1GU_2\tp$, so the singular value
+decomposition $A=U\Sigma V\tp$ is a Tucker decomposition with a diagonal
+core. A CP decomposition with $r$ terms is a Tucker decomposition whose
+core is the ``diagonal'' tensor of $\R^{r\times\dots\times r}$ with
+$G_{l\dots l}=1$ and $0$ elsewhere. A Tucker decomposition stores
+$r_1\cdots r_k+\sum_jn_jr_j$ numbers instead of $n_1\cdots n_k$.
 
 \begin{theorem}[Higher-order SVD]
 \label{computation:thm:hosvd}

@@ -164,8 +164,10 @@ introduces a notion gives the translation once.
   `\needspace` (with `\raggedbottom` the soft form can break a page that
   still has room). `\Needspace` goes between paragraphs, before a
   heading or before a box, never inside a box. A figure used inside a box
-  (an example) is set there as a `center` environment with
-  `\captionof{figure}{...}`. No other layout commands in the chapters (no
+  (an example, a pitfall) is set there, right after the paragraph that
+  cites it, with `\begin{figurehere} ... \captionof{figure}{...}
+  \label{...} \end{figurehere}` (defined in `tex/style.tex`: a minipage
+  glued to the paragraph before it). No other layout commands in the chapters (no
   `\vskip`/`\penalty`, no `\newpage`). After a change that moves text,
   check the pages again: figure and citing text on the same page, no page
   more than about a third empty.

@@ -81,16 +81,8 @@ j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
   \item In $\R^3$, take $v_1=(2,0,1)$, $v_2=(0,1,1)$, $v_3=(2,1,2)$. Then
         $v_1+v_2-v_3=0$, so the list is dependent: $v_3$ lies in the plane
         spanned by $v_1$ and $v_2$ (\cref{dimension:fig:dependent}).
-        Replacing $v_3$ by $v_3'=(1,1,0)$ gives an independent list: if
-        $a_1v_1+a_2v_2+a_3v_3'=0$, the three entries give $2a_1+a_3=0$,
-        $a_2+a_3=0$ and $a_1+a_2=0$. The third gives $a_2=-a_1$, the
-        second then $a_3=a_1$, and the first becomes $3a_1=0$; so
-        $a_1=0$, and then $a_2=a_3=0$.
-\end{enumerate}
-\end{example}
 
-\begin{figure}[ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[scale=1.2,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.5cm,-0.4cm)}]
   % plane spanned by v1=(2,0,1), v2=(0,1,1): points s v1 + t v2,
@@ -112,12 +104,20 @@ j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
     node[right] {$v_3'$};
   \fill (0,0,0) circle (1.2pt);
 \end{tikzpicture}
-\caption{The vectors $v_1=(2,0,1)$, $v_2=(0,1,1)$, $v_3=v_1+v_2=(2,1,2)$ of
+\captionof{figure}{The vectors $v_1=(2,0,1)$, $v_2=(0,1,1)$,
+$v_3=v_1+v_2=(2,1,2)$ of
 \cref{dimension:ex:independent}(iv) lie in one plane through $0$: the list
 is dependent. The vector $v_3'=(1,1,0)$ is off the plane, and
 $v_1,v_2,v_3'$ is independent.}
 \label{dimension:fig:dependent}
-\end{figure}
+\end{figurehere}
+        Replacing $v_3$ by $v_3'=(1,1,0)$ gives an independent list: if
+        $a_1v_1+a_2v_2+a_3v_3'=0$, the three entries give $2a_1+a_3=0$,
+        $a_2+a_3=0$ and $a_1+a_2=0$. The third gives $a_2=-a_1$, the
+        second then $a_3=a_1$, and the first becomes $3a_1=0$; so
+        $a_1=0$, and then $a_2=a_3=0$.
+\end{enumerate}
+\end{example}
 
 Three remarks follow at once from \cref{dimension:def:independent}, and
 are used without mention.
@@ -282,8 +282,7 @@ $\spn(u_1,\dots,u_k,w_{k+1},\dots,w_n)=V$. This is $(S_k)$.
 \begin{example*}[The replacement proof at work]
 \pagelabel{dimension:box:replacement-at-work}%
 In $V=\R^2$ take the independent list $u_1=(1,1)$, $u_2=(1,-1)$ and the
-spanning list $w_1=(1,0)$, $w_2=(0,1)$, $w_3=(2,1)$, so $m=2$, $n=3$
-(\cref{dimension:fig:replacement}).
+spanning list $w_1=(1,0)$, $w_2=(0,1)$, $w_3=(2,1)$, so $m=2$, $n=3$.
 
 \emph{$k=1$.} Insert $u_1$ in front: $L'=(u_1,w_1,w_2,w_3)$. Reading from
 the left, $w_1=(1,0)$ is not a multiple of $u_1$, but
@@ -298,10 +297,8 @@ list $(u_1,u_2,w_3)$ spans $\R^2$.
 Both $u$'s are in, one $w$ is left, and $m=2\le3=n$. In general the
 procedure goes on until every $u$ is in: by Step~2a there is always a
 $w$ to remove, so the $w$'s cannot run out before the $u$'s.
-\end{example*}
-
-\begin{figure}[ht]
-\centering
+\Cref{dimension:fig:replacement} shows the three lists.
+\begin{figurehere}
 \begin{tikzpicture}[>=Stealth,
     u/.style={draw=red!70!black,fill=red!10,minimum width=8.5mm,
       minimum height=6.5mm,inner sep=1pt},
@@ -333,15 +330,16 @@ $w$ to remove, so the $w$'s cannot run out before the $u$'s.
     {$w_1=\tfrac12u_1+\tfrac12u_2$ is removed};
   \node[anchor=west] at (5.0,0) {the spanning list};
 \end{tikzpicture}
-\caption{The replacement lemma on the example ``The replacement proof
-at work'', with
+\captionof{figure}{The replacement lemma on this example, with
 $u_1=(1,1)$, $u_2=(1,-1)$ (red) independent and $w_1=(1,0)$, $w_2=(0,1)$,
 $w_3=(2,1)$ (blue) spanning $\R^2$. Each row is a list that spans $\R^2$:
 at step $k$ the vector $u_k$ enters, and one $w$ (dashed, crossed out)
 that lies in the span of the vectors to its left leaves. Every row keeps
 three vectors.}
 \label{dimension:fig:replacement}
-\end{figure}
+\end{figurehere}
+
+\end{example*}
 
 \begin{keyidea}
 In a space spanned by $n$ vectors, every independent list has at most
@@ -365,7 +363,8 @@ $u_{k+1}\in U\setminus\spn(u_1,\dots,u_k)$.
 
 \emph{Step 2: the new list is independent.} The list $u_1,\dots,u_k$ is
 independent and $u_{k+1}\notin\spn(u_1,\dots,u_k)$; therefore, by the
-extension principle (p.~\pageref{dimension:par:extension}), the list $u_1,\dots,u_k,u_{k+1}$ is independent. (For the first choice: the
+extension principle (p.~\pageref{dimension:par:extension}), the list
+$u_1,\dots,u_k,u_{k+1}$ is independent. (For the first choice: the
 list $u_1$ is independent because $u_1\ne0$.)
 
 \emph{Step 3: the construction stops.} By the replacement lemma every
@@ -432,18 +431,8 @@ column} of $v$.
         $a=\frac{x_1+x_2}2$, $b=\frac{x_1-x_2}2$. For $x=(3,1)$ the
         coordinates are $a=\frac{3+1}2=2$ and $b=\frac{3-1}2=1$:
         $(3,1)=2(1,1)+1(1,-1)$ (\cref{dimension:fig:coordinates}).
-  \item The matrices $E_{ij}$ ($1\le i\le m$, $1\le j\le n$) of
-        \cref{vector-spaces:ex:spans} form a basis of $\Fmn mn$, in any
-        order: they span, and $\sum_{i,j}a_{ij}E_{ij}$ is the matrix with
-        entries $a_{ij}$, which is $0$ only if every $a_{ij}$ is $0$.
-  \item The monomials $1,t,\dots,t^m$ form a basis of $\Poly_m(\F)$ when
-        $\F$ has at least $m+1$ elements; independence is
-        \cref{dimension:lem:roots} below.
-\end{enumerate}
-\end{example}
 
-\begin{figure}[ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.9,>=Stealth]
   % grid of the basis b1=(1,1), b2=(1,-1)
   \begin{scope}
@@ -463,13 +452,22 @@ column} of $v$.
   \fill[violet] (3,1) circle (2pt) node[right] {$x=(3,1)$};
   \fill (0,0) circle (1.2pt) node[left] {$0$};
 \end{tikzpicture}
-\caption{Coordinates in the basis $b_1=(1,1)$, $b_2=(1,-1)$ of $\R^2$
+\captionof{figure}{Coordinates in the basis $b_1=(1,1)$, $b_2=(1,-1)$ of $\R^2$
 (\cref{dimension:ex:bases}(ii)). The grid lines are the points with an
 integer coordinate. The point $x=(3,1)$ is reached by going $2$ steps
 along $b_1$ and $1$ step along $b_2$: $\coord x{(b_1,b_2)}=(2,1)$, while
 its coordinates in the standard basis are $(3,1)$.}
 \label{dimension:fig:coordinates}
-\end{figure}
+\end{figurehere}
+  \item The matrices $E_{ij}$ ($1\le i\le m$, $1\le j\le n$) of
+        \cref{vector-spaces:ex:spans} form a basis of $\Fmn mn$, in any
+        order: they span, and $\sum_{i,j}a_{ij}E_{ij}$ is the matrix with
+        entries $a_{ij}$, which is $0$ only if every $a_{ij}$ is $0$.
+  \item The monomials $1,t,\dots,t^m$ form a basis of $\Poly_m(\F)$ when
+        $\F$ has at least $m+1$ elements; independence is
+        \cref{dimension:lem:roots} below.
+\end{enumerate}
+\end{example}
 
 \begin{lemma}[A non-zero polynomial $a_0+\dots+a_mt^m$ has at most $m$
 roots]
@@ -779,7 +777,11 @@ Let $U$ and $W$ be finite-dimensional subspaces of $V$. Then
 In particular $U+W$ is direct if and only if $\dim(U+W)=\dim U+\dim W$.
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{21\baselineskip}
+For two distinct planes through $0$ in $\R^3$ the formula reads
+$3=2+2-1$ (\cref{dimension:fig:sum}); the proof follows the picture: a
+basis of $U\cap W$ is extended to a basis of $U$ and to a basis of $W$.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.5cm,-0.4cm)}]

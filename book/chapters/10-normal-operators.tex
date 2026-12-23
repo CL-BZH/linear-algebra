@@ -580,13 +580,14 @@ $\inner v{q_k}q_k=q_k(q_k^*v)=(q_kq_k^*)v$, which gives
 $A=\sum_k\mu_kq_kq_k^*$.
 \end{proof}
 
+\Needspace{23\baselineskip}
 Geometrically, a real symmetric matrix stretches the space along
 orthogonal axes, by its eigenvalues. \Cref{normal:fig:spectral} shows
 this for the matrix $\begin{psmallmatrix}3&1\\1&2\end{psmallmatrix}$,
 whose eigenvalues are the roots $\frac{5\pm\sqrt5}2$ of
 $(3-t)(2-t)-1=t^2-5t+5$.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.85,>=Stealth]
   % A = (3 1; 1 2): eigenvalues (5 +- sqrt5)/2, eigenvectors (1, l-3)
@@ -656,7 +657,8 @@ Over $\C$ self-adjointness follows from $\inner{Tv}v\ge0$, which
 contains ``$\inner{Tv}v$ is real'' (\cref{normal:prop:self-adjoint}(ii));
 over $\R$ it is part of the definition and cannot be omitted (see the
 pitfall ``Two things `positive' does not mean'',
-p.~\pageref{normal:box:positive-not}). For a matrix $A\in\K^{n\times n}$ and the standard inner
+p.~\pageref{normal:box:positive-not}). For a matrix $A\in\K^{n\times n}$ and
+the standard inner
 product, $\inner{Ax}x=x^*Ax$; so $A$ is positive iff $A^*=A$ and
 $x^*Ax\ge0$ for all $x\in\K^n$.
 
@@ -953,7 +955,8 @@ When $\dim W>\dim V$, an isometry $S\colon V\to W$ satisfies
 $S^*S=\id_V$, but $SS^*\ne\id_W$, since $S$ is not surjective. For
 $S\colon\R\to\R^2$, $S(x)=(x,0)$: $S^*(y_1,y_2)=y_1$, so $S^*S(x)=x$,
 while $SS^*(y_1,y_2)=(y_1,0)$. In general $SS^*$ is the orthogonal
-projection onto $\Img S$: this is the pitfall ``$Q^*Q=I_n$ does not give $QQ^*=I_m$''
+projection onto $\Img S$: this is the pitfall ``$Q^*Q=I_n$ does not give
+$QQ^*=I_m$''
 (p.~\pageref{inner:box:qstarq}), for the matrix $Q$ of $S$.
 \end{pitfall}
 
@@ -975,12 +978,15 @@ column is a unit vector orthogonal to the first. The vectors orthogonal
 to $(\cos\theta,\sin\theta)$ form a line
 (\cref{inner:thm:complement}), spanned by $(-\sin\theta,\cos\theta)$,
 and the unit vectors of this line are
-$\pm(-\sin\theta,\cos\theta)$. The sign $+$ gives the rotation by
+$\pm(-\sin\theta,\cos\theta)$.
+
+\Needspace{22\baselineskip}
+The sign $+$ gives the rotation by
 $\theta$, the sign $-$ the reflection in the line at angle
 $\frac\theta2$ (\cref{normal:exr:orthogonal};
 \cref{normal:fig:orthogonal}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=2.1,>=Stealth]
   % rotation by 40 degrees
@@ -1122,11 +1128,8 @@ and
 the rotation by the angle $\theta$ with $\cos\theta=\frac2{\sqrt5}$ and
 $\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
 \Cref{normal:fig:polar} shows the three maps.
-\end{example*}
-
 \input{figures/polar-data}
-\begin{figure}[!ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[>=Stealth,scale=0.95]
   % panel 1: the unit circle, with the eigenvectors f1, f2 of R
   \begin{scope}
@@ -1176,7 +1179,7 @@ $\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
     \node at (0,-2.2) {$T(\text{circle})$};
   \end{scope}
 \end{tikzpicture}
-\caption{The polar decomposition of the shear
+\captionof{figure}{The polar decomposition of the shear
 $T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ on $\R^2$, $T=SR$ with
 $R=\sqrt{T^*T}$ and $S$ unitary. The orthonormal eigenvectors $f_1$, $f_2$
 of $R$ (left) are stretched by its eigenvalues
@@ -1187,7 +1190,9 @@ distorting it onto the image of the circle under $T$ (right). The marked
 point $v=(0,1)$ goes to $Rv$, then to $SRv=Tv=(1,1)$. (Data computed by
 \texttt{tools/polar\_data.py}.)}
 \label{normal:fig:polar}
-\end{figure}
+\end{figurehere}
+
+\end{example*}
 
 \begin{intuition}
 This is the matrix version of $z=e^{i\theta}\abs z$ for complex numbers:

@@ -452,11 +452,7 @@ $v+v_2e_1=cv$, the second coordinates give $v_2=cv_2$, so $c=1$, and
 then $v_2e_1=0$, contradicting $v_2\ne0$. So no complement of $U$ is
 invariant, and no basis makes the matrix of $S$ block diagonal with two
 $1\times1$ blocks (\cref{eigen:fig:invariant-lines}, left).
-\end{pitfall}
-
-\begin{figure}[ht]
-\centering
-\noindent
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.95,>=Stealth]
   \draw[->,gray] (-2.6,0) -- (3.3,0) node[below] {$x_1$};
   \draw[->,gray] (0,-1.5) -- (0,2.6) node[left] {$x_2$};
@@ -492,7 +488,7 @@ $1\times1$ blocks (\cref{eigen:fig:invariant-lines}, left).
   \node at (0.25,0.85) {\small $\frac\pi2$};
   \node at (0.1,-2.1) {\small rotation $R$: no invariant line};
 \end{tikzpicture}
-\caption{Left: the shear $S(x_1,x_2)=(x_1+x_2,x_2)$. The line
+\captionof{figure}{Left: the shear $S(x_1,x_2)=(x_1+x_2,x_2)$. The line
 $U=\spn(e_1)$ (red) is invariant. For $v=(0.75,1.5)$ (blue),
 $Sv=v+v_2e_1=(2.25,1.5)$ (orange): the line $\spn(v)$ (dashed blue) is
 sent to a different line $S(\spn(v))$ (dashed orange), and the same
@@ -501,7 +497,9 @@ $\frac\pi2$ sends $v=(1.6,0.8)$ (blue) to $Rv=(-0.8,1.6)$ (orange), and
 every line through $0$ to the perpendicular line: no line is invariant
 (\cref{eigen:ex:plane}(ii)).}
 \label{eigen:fig:invariant-lines}
-\end{figure}
+\end{figurehere}
+
+\end{pitfall}
 
 The simplest invariant subspaces are lines.
 
@@ -555,27 +553,8 @@ eigenvector for $\lambda$.
         $x_1=-x_2$. $T$ stretches by $3$ along one diagonal and
         leaves the other fixed, and every other direction is turned
         (\cref{eigen:fig:eigen}).
-  \item A rotation of $\R^2$ by $\theta\in(0,\pi)$ turns every non-zero
-        vector by the angle $\theta$, so no $Tv$ is a real multiple of
-        $v$: it has no eigenvalue
-        (\cref{eigen:fig:invariant-lines}, right, for
-        $\theta=\frac\pi2$). Over $\C$ the same matrix has the
-        eigenvalues $e^{\pm i\theta}$ (\cref{eigen:exr:rotation}).
-  \item The projection $P(x_1,x_2)=(x_1,0)$ has the eigenvalues $1$
-        ($Pe_1=e_1$; the eigenspace is the $x_1$-axis) and $0$
-        ($Pe_2=0=0\cdot e_2$; the eigenspace is the $x_2$-axis, which is
-        $\Ker P$).
-  \item On $\Poly(\R)$, the eigenvectors of differentiation
-        $D\colon p\mapsto p'$ are the non-zero constants, with eigenvalue
-        $0$. If $p$ is a non-zero constant, $p'=0=0\cdot p$. If
-        $\deg p\ge1$, then $\deg p'=\deg p-1$, whereas $\lambda p$ has
-        degree $\deg p$ for $\lambda\ne0$ and is $0$ for $\lambda=0$; in
-        both cases $p'\ne\lambda p$.
-\end{enumerate}
-\end{example}
 
-\begin{figure}[ht]
-\centering
+\begin{figurehere}
 \begin{tikzpicture}[scale=0.85,>=Stealth]
   \draw[->,gray] (-3.4,0) -- (3.6,0) node[right] {$x_1$};
   \draw[->,gray] (0,-3.2) -- (0,3.4) node[above] {$x_2$};
@@ -595,7 +574,7 @@ eigenvector for $\lambda$.
   \node[violet] at (1.3,0.22) {$e_1$};
   \draw[->,thick,violet] (0,0) -- (2,1) node[right] {$Te_1$};
 \end{tikzpicture}
-\caption{The operator $T(x)=Ax$, $A=\begin{psmallmatrix}2&1\\1&2
+\captionof{figure}{The operator $T(x)=Ax$, $A=\begin{psmallmatrix}2&1\\1&2
 \end{psmallmatrix}$, maps the unit circle (blue) to an ellipse (orange,
 drawn as the image of $(\cos s,\sin s)$). On the eigenvector
 $v_1=\frac1{\sqrt2}(1,1)$ it stretches by $3$; on
@@ -603,7 +582,25 @@ $v_2=\frac1{\sqrt2}(1,-1)$ it acts as the identity; the axes of the
 ellipse are the eigenvector directions. Other vectors are turned: $e_1$
 is sent to $(2,1)$.}
 \label{eigen:fig:eigen}
-\end{figure}
+\end{figurehere}
+  \item A rotation of $\R^2$ by $\theta\in(0,\pi)$ turns every non-zero
+        vector by the angle $\theta$, so no $Tv$ is a real multiple of
+        $v$: it has no eigenvalue
+        (\cref{eigen:fig:invariant-lines}, right, for
+        $\theta=\frac\pi2$). Over $\C$ the same matrix has the
+        eigenvalues $e^{\pm i\theta}$ (\cref{eigen:exr:rotation}).
+  \item The projection $P(x_1,x_2)=(x_1,0)$ has the eigenvalues $1$
+        ($Pe_1=e_1$; the eigenspace is the $x_1$-axis) and $0$
+        ($Pe_2=0=0\cdot e_2$; the eigenspace is the $x_2$-axis, which is
+        $\Ker P$).
+  \item On $\Poly(\R)$, the eigenvectors of differentiation
+        $D\colon p\mapsto p'$ are the non-zero constants, with eigenvalue
+        $0$. If $p$ is a non-zero constant, $p'=0=0\cdot p$. If
+        $\deg p\ge1$, then $\deg p'=\deg p-1$, whereas $\lambda p$ has
+        degree $\deg p$ for $\lambda\ne0$ and is $0$ for $\lambda=0$; in
+        both cases $p'\ne\lambda p$.
+\end{enumerate}
+\end{example}
 
 \begin{theorem}[Eigenvectors for distinct eigenvalues]
 \label{eigen:thm:independent}

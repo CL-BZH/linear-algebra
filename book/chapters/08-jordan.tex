@@ -538,7 +538,11 @@ from its last vector), the matrix of $N$ is
 \]
 \end{example*}
 
-\begin{figure}[ht]
+\Needspace{20\baselineskip}
+A basis of Jordan chains can be drawn as columns of dots, one column for
+each chain (\cref{jordan:fig:chains}). Counting the dots row by row
+gives the next proposition.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.0,>=Stealth]
   \foreach \x/\h in {0/4,1.6/2,3.2/2,4.8/1} {
@@ -648,15 +652,17 @@ $\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$.
 \end{theorem}
 
 A matrix of this form is a \emph{Jordan matrix}; a basis in which the
-matrix of $T$ is a Jordan matrix is a \emph{Jordan basis}.
-\Cref{jordan:fig:jordan-matrix} shows the $6\times6$ Jordan matrix with
-the blocks $J_3(5)$, $J_1(5)$ and $J_2(7)$. A Jordan matrix is upper
-triangular, with the eigenvalues on the
+matrix of $T$ is a Jordan matrix is a \emph{Jordan basis}. A Jordan
+matrix is upper triangular, with the eigenvalues on the
 diagonal; just above the diagonal there is a $1$ inside each block and a
 $0$ between two blocks; all other entries are $0$. A diagonal matrix is
 a Jordan matrix whose blocks all have size $1$.
 
-\begin{figure}[ht]
+\Needspace{20\baselineskip}
+\Cref{jordan:fig:jordan-matrix} shows the $6\times6$ Jordan matrix with
+the blocks $J_3(5)$, $J_1(5)$ and $J_2(7)$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.72,>=Stealth]
   \fill[blue!15] (0,6) rectangle (3,3);
@@ -689,10 +695,9 @@ a Jordan matrix whose blocks all have size $1$.
     node[midway,above=5pt] {\small $\GEig(7,T)$};
 \end{tikzpicture}
 \caption{The Jordan matrix $J_3(5)\oplus J_1(5)\oplus J_2(7)$. The two
-blocks for the eigenvalue $5$ are blue, the block for $7$ is orange; the
-eigenvalues are on the diagonal, the ones (red) are just above the
-diagonal inside the blocks of size at least $2$, and all other entries
-are $0$ (grey). The first four basis vectors span $\GEig(5,T)$, of
+blocks for the eigenvalue $5$ are blue, the block for $7$ is orange;
+the ones just above the diagonal inside a block are red, and the zeros
+are grey. The first four basis vectors span $\GEig(5,T)$, of
 dimension $4$, and the last two span $\GEig(7,T)$ (braces). There are
 two blocks for $5$, so
 $\dim\Eig(5,T)=2$; the largest has size $3$, so
@@ -812,8 +817,8 @@ all the numbers $\dim\Ker(T-\lambda\id)^k$.
 
 \begin{example}[A Jordan form]
 \label{jordan:ex:jordan}
-Let $A=\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$
-(\cref{eigen:ex:three}), with $\chi_A=(t-2)^2(t-3)=m_A$.
+$A=\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$
+(\cref{eigen:ex:three}) has $\chi_A=m_A=(t-2)^2(t-3)$.
 
 \emph{The blocks for $\lambda=2$.} From
 $A-2I=\begin{psmallmatrix}0&0&0\\1&0&0\\0&0&1\end{psmallmatrix}$ and
@@ -842,8 +847,8 @@ $\begin{psmallmatrix}2&1&0\\0&2&0\\0&0&3\end{psmallmatrix}$.
 \emph{The method in general.} For each eigenvalue $\lambda$, compute
 $d_k=\dim\Ker(A-\lambda I)^k$ for $k=1,2,\dots$ until $d_k$ stops
 growing; the number of blocks of size at least $k$ is $d_k-d_{k-1}$. For
-a Jordan basis, start from vectors of the largest kernel that are not in
-the previous one, and take their chains.
+a Jordan basis, take vectors of the largest kernel that are not in the
+previous one, and their chains.
 \end{example}
 
 \begin{remark}[When $m_T$ does not split]
@@ -949,8 +954,8 @@ determinant $1$ but no real eigenvalue: the statement needs $\chi_T$ to
 split (over $\C$ its eigenvalues are $\pm i$, with sum $0$ and product
 $1$).
 
-The trace reappears in \cref{ch:tensor} as the natural pairing
-$\dual V\otimes V\to\F$, independent of any matrix.
+The trace reappears in \cref{ch:tensor} as the pairing
+$\dual V\otimes V\to\F$, defined without a matrix.
 
 % =====================================================================
 \section{The exponential of a matrix}

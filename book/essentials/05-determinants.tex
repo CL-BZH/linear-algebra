@@ -15,8 +15,9 @@ A permutation of $\{1,\dots,n\}$ is a bijection of this set; they form
 $\perm_n$. An inversion of $\sigma$ is a pair $i<j$ with $\sigma(i)>\sigma(j)$,
 and $\sgn\sigma=(-1)^{N(\sigma)}$, $N(\sigma)$ the number of inversions. The
 sign is multiplicative, $\sgn(\sigma\rho)=\sgn\sigma\sgn\rho$; every
-transposition has sign $-1$, and $\sgn\sigma^{-1}=\sgn\sigma$
-(\bk{determinants:prop:sign}).
+transposition has sign $-1$, and $\sgn\sigma^{-1}=\sgn\sigma$. Every
+permutation is a product of transpositions, and a product of $r$
+transpositions has sign $(-1)^r$ (\bk{determinants:prop:sign}).
 \end{essdef}
 
 \begin{essdef}[3]{Alternating multilinear forms}{determinants:def:alternating}
@@ -43,7 +44,8 @@ form $\alpha$ with $\alpha(v_1,\dots,v_n)=c$: writing $w_j=\sum_ia_{ij}v_i$,
   a_{\sigma(1)1}\cdots a_{\sigma(n)n}.
 \]
 So these forms make up a space of dimension $1$, and a non-zero one does
-not vanish on any basis.
+not vanish on any basis: for $\alpha\ne0$, $\alpha(w_1,\dots,w_n)\ne0$ iff
+$w_1,\dots,w_n$ is a basis of $V$.
 \end{essthm}
 
 \begin{essproof}[2]{Expand by multilinearity}{determinants:thm:line}
@@ -103,7 +105,9 @@ $\det A\ne0$; similar matrices have the same determinant; $\det A\tp=\det A$,
 so $\det$ is also $n$-linear and alternating in the rows; a triangular
 matrix has determinant $A_{11}\cdots A_{nn}$. Exchanging two rows changes
 the sign, multiplying a row by $c$ multiplies the determinant by $c$, and
-adding to a row a multiple of another does not change it. For square
+adding to a row a multiple of another does not change it. Also
+$\det A\ne0$ iff the columns (or the rows) of $A$ are linearly
+independent. For square
 diagonal blocks, $\det\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}=
 \det A\det D$ (\bk{determinants:prop:block}).
 \end{essthm}
@@ -162,7 +166,8 @@ each row $i\ge2$: what remains is $V(x_2,\dots,x_n)$.
 \begin{tight}
   \item $\det(cA)=c^n\det A$ for $A\in\Fmn nn$, not $c\det A$: the
         determinant is linear in each column, not in the matrix
-        (\bk{determinants:thm:properties}).
+        (\bk{determinants:thm:properties}). Likewise $\det(A+B)\ne\det A+
+        \det B$ in general: $\det(I_n+I_n)=2^n$, not $2$.
   \item Antisymmetric (exchanging two arguments changes the sign) implies
         alternating only when $2\ne0$: on $\F_2^2$, $\alpha(x,y)=x_1y_1$ is
         antisymmetric but $\alpha(e_1,e_1)=1$ (\exr{determinants:exr:char2}).

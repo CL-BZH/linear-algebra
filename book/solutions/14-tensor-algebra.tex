@@ -6,13 +6,24 @@
 $\Sym^2\R^3$: $e_1e_1$, $e_1e_2$, $e_1e_3$, $e_2e_2$, $e_2e_3$, $e_3e_3$,
 one for each multiset of size $2$ from $\{1,2,3\}$: $6=\binom42$.
 $\Sym^3\R^2$: $e_1e_1e_1$, $e_1e_1e_2$, $e_1e_2e_2$, $e_2e_2e_2$:
-$4=\binom43$.
+$4=\binom43$. As tensors, for instance, $e_1e_1=e_1\otimes e_1$,
+$e_1e_2=\frac12(e_1\otimes e_2+e_2\otimes e_1)$ and
+$e_1e_1e_2=\frac13(e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+
+e_2\otimes e_1\otimes e_1)$. The formula of
+Theorem~\ref*{book-tensor-algebra:thm:sym-basis} gives
+$\binom{n+k-1}k=\binom{3+2-1}2=\binom42=6$ for $n=3$, $k=2$, and
+$\binom{2+3-1}3=\binom43=4$ for $n=2$, $k=3$.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:two-three}
-(a) Let $P=P_{(2,1)}$, so $P^2=\id$. Every $t$ is
-$\frac12(t+Pt)+\frac12(t-Pt)$, with the first term in $\Sym^2V$ and the
-second in $A$. If $t$ is in both, $t=Pt=-t$, so $2t=0$ and $t=0$.
+(a) Let $P=P_{(2,1)}$, so $P^2=P_{(2,1)(2,1)}=P_{\id}=\id$
+(Proposition~\ref*{book-tensor-algebra:prop:action}). For $k=2$ the only
+permutations are $\id$ and $(2,1)$, so $t$ is symmetric iff $Pt=t$. Every
+$t$ is $t=\frac12(t+Pt)+\frac12(t-Pt)$. The first term is in $\Sym^2V$:
+$P(t+Pt)=Pt+P^2t=Pt+t$. The second is in $A$:
+$P(t-Pt)=Pt-P^2t=Pt-t=-(t-Pt)$. So $\Tens^2V=\Sym^2V+A$. If $t$ is in
+both subspaces, $t=Pt=-t$, so $2t=0$ and $t=0$ (as $2\ne0$): the sum is
+direct.
 
 (b) Let $t=\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$ satisfy
 $P_\sigma t=\sgn(\sigma)t$ for all $\sigma$. With $n=2$, every index
@@ -30,10 +41,15 @@ $4<8=\dim\Tens^3V$: the two subspaces do not span.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:law}
-For $p=0$, $q=2$: $\beta'_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}=(P\tp\beta
-P)_{ij}$, so $\beta'=P\tp\beta P$, the congruence of
-Proposition~\ref*{book-forms:prop:matrix}. For $p=q=1$:
-$T'^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=(QTP)^i{}_j$, so $T'=P^{-1}TP$,
+For $p=0$, $q=2$ there are two lower indices, each with a factor $P$:
+$\beta'_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}$. Since $P^k{}_i$ is the
+entry $(k,i)$ of $P$, that is, the entry $(i,k)$ of $P\tp$, this is
+$\sum_{k,l}(P\tp)_{ik}\,\beta_{kl}\,P_{lj}=(P\tp\beta P)_{ij}$, so
+$\beta'=P\tp\beta P$, the congruence of
+Proposition~\ref*{book-forms:prop:matrix}. For $p=q=1$ there is one upper
+index, with a factor $Q=P^{-1}$, and one lower index, with a factor $P$:
+$T'^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=\sum_{k,l}Q_{ik}\,T_{kl}\,
+P_{lj}=(QTP)^i{}_j$, so $T'=P^{-1}TP$,
 the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
 
 % ---------------------------------------------------------------------
@@ -41,8 +57,10 @@ the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
 Write $x_j=\sum_ix_{j,i}e_i$. By multilinearity,
 $x_1\otimes\dots\otimes x_d=\sum_{i_1,\dots,i_d}x_{1,i_1}\cdots x_{d,i_d}\,
 e_{i_1}\otimes\dots\otimes e_{i_d}$, and likewise for the $y_j$. As the
-basis is orthonormal, the inner product is the sum of the products of
-coefficients:
+basis is orthonormal, the inner product of two tensors is the sum, over
+the lists $(i_1,\dots,i_d)$, of the products of their coefficients; the
+sum over lists of a product of $d$ factors, the $j$-th depending only on
+$i_j$, is the product of the $d$ sums:
 \[
   \sum_{i_1,\dots,i_d}\prod_jx_{j,i_j}y_{j,i_j}=\prod_j\Bigl(\sum_i
   x_{j,i}y_{j,i}\Bigr)=\prod_j(x_j\tp y_j).

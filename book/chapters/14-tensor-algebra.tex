@@ -53,7 +53,11 @@ $I=(i_1,\dots,i_k)\in\{1,\dots,n\}^k$, so $\dim\Tens^kV=n^k$; and it has
 the universal property for $k$-linear maps: every $k$-linear
 $\beta\colon V^k\to U$ satisfies $\beta(v_1,\dots,v_k)=
 \tilde\beta(v_1\otimes\dots\otimes v_k)$ for a unique linear
-$\tilde\beta$.
+$\tilde\beta$. For $n=2$: $\Tens^2V$ has the $2^2=4$ basis tensors
+$e_1\otimes e_1$, $e_1\otimes e_2$, $e_2\otimes e_1$, $e_2\otimes e_2$,
+and $\Tens^3V$ has $2^3=8$ basis tensors, for instance
+$e_{(1,2,1)}=e_1\otimes e_2\otimes e_1$. The order of the factors
+matters: $e_1\otimes e_2\ne e_2\otimes e_1$.
 
 \begin{lemma}[The product of tensors]
 \label{tensor-algebra:lem:product}
@@ -69,23 +73,67 @@ unit.
 \end{lemma}
 
 \begin{proof}
-For $k,l\ge1$, define the bilinear map on pairs of basis tensors by
-$(e_I,e_J)\mapsto e_{IJ}$, where $IJ$ is the concatenated list; a bilinear
-map can be prescribed freely on pairs of basis vectors
-(\cref{tensor:thm:several}(iii), with $k=2$). Expanding the $v_i$ and
-$w_j$ in the basis by multilinearity gives the displayed formula on pure
-tensors; it determines the map, since pure tensors span. Associativity
-holds on basis tensors, because concatenation of lists is associative,
-hence everywhere, both sides being trilinear. The scalar cases are
-immediate.
+\emph{Step 1: definition, for $k,l\ge1$.} For lists $I=(i_1,\dots,i_k)$
+and $J=(j_1,\dots,j_l)$ let $IJ=(i_1,\dots,i_k,j_1,\dots,j_l)$ be the
+concatenated list. A bilinear map can be prescribed freely on pairs of
+basis vectors (\cref{tensor:thm:several}(iii), applied to the two spaces
+$\Tens^kV$ and $\Tens^lV$ with their bases $(e_I)$ and $(e_J)$). So there
+is exactly one bilinear map $\mu\colon\Tens^kV\times\Tens^lV\to
+\Tens^{k+l}V$ with $\mu(e_I,e_J)=e_{IJ}$ for all $I$, $J$. We write
+$s\otimes t=\mu(s,t)$.
+
+\emph{Step 2: the formula on pure tensors.} Write $v_r=\sum_ia_{ri}e_i$
+and $w_s=\sum_jb_{sj}e_j$. By \eqref{tensor:eq:multi-expand},
+$v_1\otimes\dots\otimes v_k=\sum_Ia_{1i_1}\cdots a_{ki_k}\,e_I$ and
+$w_1\otimes\dots\otimes w_l=\sum_Jb_{1j_1}\cdots b_{lj_l}\,e_J$. As $\mu$
+is bilinear,
+\[
+  \mu(v_1\otimes\dots\otimes v_k,\;w_1\otimes\dots\otimes w_l)
+  =\sum_{I,J}a_{1i_1}\cdots a_{ki_k}\,b_{1j_1}\cdots b_{lj_l}\;e_{IJ} .
+\]
+By \eqref{tensor:eq:multi-expand} again, now for the $k+l$ vectors
+$v_1,\dots,v_k,w_1,\dots,w_l$, the right side is the expansion of
+$v_1\otimes\dots\otimes v_k\otimes w_1\otimes\dots\otimes w_l$.
+
+\emph{Step 3: uniqueness.} The basis tensors $e_I$ and $e_J$ are pure
+tensors, so a bilinear map that satisfies the displayed formula sends
+$(e_I,e_J)$ to $e_{IJ}$; by Step~1 there is only one such map.
+
+\emph{Step 4: associativity, for orders $j,k,l\ge1$.} On basis tensors,
+\[
+  (e_I\otimes e_J)\otimes e_K=e_{(IJ)K}=e_{I(JK)}=e_I\otimes(e_J\otimes
+  e_K),
+\]
+because concatenation of lists is associative. The two maps
+$(r,s,t)\mapsto(r\otimes s)\otimes t$ and $(r,s,t)\mapsto r\otimes
+(s\otimes t)$ from $\Tens^jV\times\Tens^kV\times\Tens^lV$ to
+$\Tens^{j+k+l}V$ are trilinear and agree on triples of basis vectors;
+therefore, by \cref{tensor:thm:several}(iii), they are equal.
+
+\emph{Step 5: scalars.} For $a\in\Tens^0V=\F$ and $t\in\Tens^lV$ put
+$a\otimes t=t\otimes a=at$. This is bilinear, and $1\otimes t=t\otimes
+1=t$. Associativity with a scalar factor is the bilinearity of Step~1:
+$(a\otimes s)\otimes t=(as)\otimes t=a\,(s\otimes t)=a\otimes(s\otimes
+t)$, and in the same way $(s\otimes a)\otimes t=(as)\otimes t=
+s\otimes(at)=s\otimes(a\otimes t)$ and $(s\otimes t)\otimes a=
+a\,(s\otimes t)=s\otimes(at)=s\otimes(t\otimes a)$.
 \end{proof}
+
+In practice one multiplies out and juxtaposes, keeping the order: for
+$n=2$,
+\[
+  (e_1+2e_2)\otimes(e_1\otimes e_2-e_2\otimes e_2)
+  =e_1\otimes e_1\otimes e_2-e_1\otimes e_2\otimes e_2
+  +2\,e_2\otimes e_1\otimes e_2-2\,e_2\otimes e_2\otimes e_2 .
+\]
 
 \begin{definition}[Algebra; tensor algebra]
 \label{tensor-algebra:def:algebra}
 An (associative, unital) \emph{algebra} over $\F$ is a vector space $A$
-with a bilinear associative product and a unit $1_A$. A linear map
-between algebras is an \emph{algebra homomorphism} if it respects products
-and units. The \emph{tensor algebra} of $V$ is the space
+with a bilinear associative product and a unit $1_A$ (an element with
+$1_Aa=a1_A=a$ for all $a\in A$). A linear map $F\colon A\to B$ between
+algebras is an \emph{algebra homomorphism} if it respects products and
+units: $F(aa')=F(a)F(a')$ for all $a,a'\in A$, and $F(1_A)=1_B$. The \emph{tensor algebra} of $V$ is the space
 $\Tens(V)=\bigoplus_{k\ge0}\Tens^kV$ of sequences $(t_k)_{k\ge0}$, with
 $t_k\in\Tens^kV$ and only finitely many $t_k\ne0$ (operations termwise;
 we identify $t\in\Tens^kV$ with the sequence that has $t$ in position $k$
@@ -93,13 +141,35 @@ and $0$ elsewhere), with the product $(s\otimes t)_m=\sum_{k+l=m}s_k
 \otimes t_l$.
 \end{definition}
 
-By \cref{tensor-algebra:lem:product}, this product is bilinear and
-associative (expand both sides; each term is associative), and
-$1\in\Tens^0V$ is a unit: $\Tens(V)$ is an algebra.
+So an element of $\Tens(V)$ is a finite sum of tensors of different
+orders, and two such sums are multiplied term by term. For $n=2$, with
+$s=3+e_1$ (orders $0$ and $1$) and $t=e_2-e_1\otimes e_2$ (orders $1$ and
+$2$),
+\[
+  s\otimes t=3e_2-3\,e_1\otimes e_2+e_1\otimes e_2-e_1\otimes e_1\otimes
+  e_2=3e_2-2\,e_1\otimes e_2-e_1\otimes e_1\otimes e_2 ,
+\]
+with components of orders $1$, $2$ and $3$.
+
+This product makes $\Tens(V)$ an algebra. It is bilinear, because each
+$(s,t)\mapsto s_k\otimes t_l$ is bilinear
+(\cref{tensor-algebra:lem:product}). It is associative: for
+$r,s,t\in\Tens(V)$ and $m\ge0$,
+\[
+  \bigl((r\otimes s)\otimes t\bigr)_m
+  =\sum_{i+l=m}\Bigl(\sum_{j+k=i}r_j\otimes s_k\Bigr)\otimes t_l
+  =\sum_{j+k+l=m}(r_j\otimes s_k)\otimes t_l ,
+\]
+and in the same way $\bigl(r\otimes(s\otimes t)\bigr)_m=\sum_{j+k+l=m}
+r_j\otimes(s_k\otimes t_l)$; the two sums are equal term by term, by
+\cref{tensor-algebra:lem:product}. And $1\in\Tens^0V$ is a unit:
+$(1\otimes t)_m=1\otimes t_m=t_m=(t\otimes1)_m$.
 
 $\Lin(V)$ with composition and $\F[t]$ with multiplication are algebras.
-$\Tens(V)$ is infinite-dimensional (if $V\ne\{0\}$) and not commutative:
-$e_1\otimes e_2\ne e_2\otimes e_1$ for $n\ge2$.
+$\Tens(V)$ is infinite-dimensional (if $V\ne\{0\}$: it contains the
+spaces $\Tens^kV$, of dimension $n^k$, for all $k$) and not commutative:
+$e_1\otimes e_2\ne e_2\otimes e_1$ for $n\ge2$, two different basis
+tensors of $\Tens^2V$.
 
 \begin{theorem}[Universal property of the tensor algebra]
 \label{tensor-algebra:thm:universal}
@@ -108,16 +178,78 @@ algebra homomorphism $F\colon\Tens(V)\to A$ with $F(v)=f(v)$ for $v\in V=
 \Tens^1V$, namely $F(v_1\otimes\dots\otimes v_k)=f(v_1)\cdots f(v_k)$.
 \end{theorem}
 
-\begin{proof}
-\emph{Existence.} For each $k\ge1$, $(v_1,\dots,v_k)\mapsto f(v_1)\cdots
-f(v_k)$ is $k$-linear (the product of $A$ is bilinear), so it defines a
-linear $F_k\colon\Tens^kV\to A$; put $F_0(a)=a1_A$, and let $F$ be the sum
-of the $F_k$ on the direct sum. It respects products on pure tensors, by
-associativity in $A$, hence everywhere by bilinearity.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,0) {$V$};
+  \node (T) at (4.5,0) {$\Tens(V)$};
+  \node (A) at (4.5,-2.3) {$A$};
+  \draw[->,thick] (V) -- (T) node[midway,above]
+    {$v\mapsto v\in\Tens^1V$ (linear)};
+  \draw[->,thick] (V) -- (A) node[midway,below left] {$f$ (linear)};
+  \draw[->,thick,dashed,red!70!black] (T) -- (A)
+    node[midway,right] {$F$ (algebra homomorphism, unique)};
+\end{tikzpicture}
+\caption{The universal property of the tensor algebra
+(\cref{tensor-algebra:thm:universal}): every linear map $f$ from $V$ to
+an algebra $A$ extends in exactly one way to an algebra homomorphism $F$
+(dashed) on $\Tens(V)$, with $F(v_1\otimes\dots\otimes v_k)=f(v_1)\cdots
+f(v_k)$.}
+\label{tensor-algebra:fig:universal}
+\end{figure}
 
-\emph{Uniqueness.} An algebra homomorphism with $F(v)=f(v)$ must satisfy
-$F(v_1\otimes\dots\otimes v_k)=F(v_1)\cdots F(v_k)$, and pure tensors span.
+\begin{proof}
+\emph{Existence, Step 1: the map.} For each $k\ge1$, the map
+$(v_1,\dots,v_k)\mapsto f(v_1)\cdots f(v_k)$ from $V^k$ to $A$ is
+$k$-linear, because $f$ is linear and the product of $A$ is bilinear.
+Therefore, by the universal property of $\Tens^kV$, there is a linear map
+$F_k\colon\Tens^kV\to A$ with $F_k(v_1\otimes\dots\otimes v_k)=
+f(v_1)\cdots f(v_k)$. Put $F_0(a)=a1_A$ for $a\in\F=\Tens^0V$, and
+$F(t)=\sum_kF_k(t_k)$ for $t=(t_k)\in\Tens(V)$ (a finite sum). Then $F$
+is linear, $F(v)=F_1(v)=f(v)$ for $v\in V$, and $F(1)=1_A$.
+
+\emph{Existence, Step 2: $F$ respects products.} Let $s=v_1\otimes\dots
+\otimes v_k$ and $t=w_1\otimes\dots\otimes w_l$ be pure tensors with
+$k,l\ge1$. By \cref{tensor-algebra:lem:product} and associativity in $A$,
+\[
+  F(s\otimes t)=F_{k+l}(v_1\otimes\dots\otimes v_k\otimes w_1\otimes\dots
+  \otimes w_l)=f(v_1)\cdots f(v_k)\,f(w_1)\cdots f(w_l)=F(s)\,F(t) .
+\]
+The maps $(s,t)\mapsto F(s\otimes t)$ and $(s,t)\mapsto F(s)F(t)$ are
+bilinear on $\Tens^kV\times\Tens^lV$ and agree on pairs of pure tensors,
+which span the two spaces; hence they agree on $\Tens^kV\times\Tens^lV$.
+If $k=0$, then $F(a\otimes t)=F(at)=aF(t)=(a1_A)F(t)=F(a)F(t)$, and
+likewise for $l=0$. Finally, for arbitrary $s=(s_k)$ and $t=(t_l)$ in
+$\Tens(V)$,
+\[
+  F(s\otimes t)=\sum_{k,l}F(s_k\otimes t_l)=\sum_{k,l}F(s_k)F(t_l)
+  =\Bigl(\sum_kF(s_k)\Bigr)\Bigl(\sum_lF(t_l)\Bigr)=F(s)\,F(t) .
+\]
+
+\emph{Uniqueness.} Let $G\colon\Tens(V)\to A$ be an algebra homomorphism
+with $G(v)=f(v)$ for $v\in V$. In $\Tens(V)$, the pure tensor
+$v_1\otimes\dots\otimes v_k$ is the product of the elements
+$v_1,\dots,v_k$ of $\Tens^1V$; hence
+$G(v_1\otimes\dots\otimes v_k)=G(v_1)\cdots G(v_k)=f(v_1)\cdots f(v_k)=
+F(v_1\otimes\dots\otimes v_k)$. Also $G(a)=aG(1)=a1_A=F(a)$ for
+$a\in\Tens^0V$. The pure tensors span each $\Tens^kV$, and every element
+of $\Tens(V)$ is a finite sum of elements of the $\Tens^kV$; therefore
+$G=F$.
 \end{proof}
+
+\begin{intuition}
+$\Tens(V)$ is the algebra of ``words'' in the vectors of $V$, with no
+relation between them other than multilinearity: a product
+$v_1\otimes\dots\otimes v_k$ remembers the order of its letters. This is
+why it maps to \emph{every} algebra. Take $V=\F^2$, $A=\Fmn22$ and
+$f(e_1)=E_{12}$, $f(e_2)=E_{21}$. Then
+$F(e_1\otimes e_2)=E_{12}E_{21}=E_{11}$ and
+$F(e_2\otimes e_1)=E_{21}E_{12}=E_{22}$: two different values, which is
+possible only because $e_1\otimes e_2\ne e_2\otimes e_1$. A commutative
+algebra, such as the polynomials in two variables $x_1$, $x_2$, has no
+homomorphism to $\Fmn22$ with $x_1\mapsto E_{12}$ and $x_2\mapsto E_{21}$:
+the images of $x_1x_2=x_2x_1$ would have to be equal.
+\end{intuition}
 
 For example, $\F[t]$ is the tensor algebra of the one-dimensional space
 $\F t$: $\Tens^k(\F t)$ has the basis $t^{\otimes k}$, and
@@ -146,12 +278,29 @@ Its \emph{components} in the basis $(e_i)$ are the coefficients in
 \]
 \end{definition}
 
+The tensors $e_{i_1}\otimes\dots\otimes e_{i_p}\otimes\varepsilon^{j_1}
+\otimes\dots\otimes\varepsilon^{j_q}$ form a basis of $\Tens^p_qV$
+(\cref{tensor:thm:several}(ii), with the basis $(e_i)$ in the $p$ factors
+$V$ and the basis $(\varepsilon^j)$ in the $q$ factors $\dual V$), so the
+components exist and are unique, and $\dim\Tens^p_qV=n^{p+q}$. The
+convention for indices is: basis vectors $e_i$ carry a lower index and
+basis forms $\varepsilon^j$ an upper index; components carry their
+indices at the opposite height, so that every sum runs over one upper
+and one lower index. A vector is $v=\sum_iv^ie_i$ (the $v^i$ are its
+coordinates, not powers), a form is $\varphi=\sum_j\varphi_j
+\varepsilon^j$ with $\varphi_j=\varphi(e_j)$, and
+$\varphi(v)=\sum_i\varphi_iv^i$.
+
 \begin{example}[Familiar tensors]
 \label{tensor-algebra:ex:types}
 Vectors are tensors of type $(1,0)$, linear forms of type $(0,1)$.
 Operators are tensors of type $(1,1)$: $\Lin(V)\cong\dual V\otimes V\cong
-V\otimes\dual V$ (\cref{tensor:thm:hom}), and the components $T^i{}_j$
-are the matrix entries. Bilinear forms are tensors of type $(0,2)$:
+V\otimes\dual V$ (\cref{tensor:thm:hom,tensor:prop:associative}), the
+tensor $v\otimes\varphi$ being the operator $x\mapsto\varphi(x)\,v$.
+The tensor $T=\sum_{i,j}T^i{}_j\,e_i\otimes\varepsilon^j$ is then the
+operator with $Te_j=\sum_{i,l}T^i{}_l\,\varepsilon^l(e_j)\,e_i=
+\sum_iT^i{}_j\,e_i$: the component $T^i{}_j$ is the entry in row $i$
+and column $j$ of the matrix of $T$. Bilinear forms are tensors of type $(0,2)$:
 $\Bil(V)\cong\dual V\otimes\dual V$ (\cref{tensor:thm:dual}), with
 components $\beta_{ij}=\beta(e_i,e_j)$. More generally the $q$-linear
 forms on $V$ are the tensors of type $(0,q)$
@@ -191,13 +340,58 @@ The map $C^a_b$ of \cref{tensor-algebra:lem:contraction} is the
 \emph{contraction} that pairs the $a$-th vector factor with the $b$-th form
 factor.
 \end{definition}
- In components it sums one upper index against
-one lower index: $(C^1_1t)^{i_2\dots}{}_{j_2\dots}=\sum_kt^{ki_2\dots}
-{}_{kj_2\dots}$. For an operator ($p=q=1$) the contraction is the trace
-(\cref{tensor:prop:trace}); for $T\otimes v$ with $T\in V\otimes\dual V$
-an operator and $v$ a vector, after reordering the factors to
-$V\otimes V\otimes\dual V$ the contraction $C^2_1$ gives $Tv$; in
-components, $(Tv)^i=\sum_jT^i{}_jv^j$.
+
+In components, a contraction sums one upper index against one lower
+index. Take $C^1_1$: on a basis tensor,
+\[
+  C^1_1\bigl(e_{i_1}\otimes e_{i_2}\otimes\dots\otimes e_{i_p}\otimes
+  \varepsilon^{j_1}\otimes\varepsilon^{j_2}\otimes\dots\otimes
+  \varepsilon^{j_q}\bigr)
+  =\varepsilon^{j_1}(e_{i_1})\;e_{i_2}\otimes\dots\otimes e_{i_p}\otimes
+  \varepsilon^{j_2}\otimes\dots\otimes\varepsilon^{j_q},
+\]
+and $\varepsilon^{j_1}(e_{i_1})$ is $1$ if $i_1=j_1$ and $0$ otherwise.
+So, by linearity, only the components of $t$ with $i_1=j_1$ contribute:
+\[
+  (C^1_1t)^{i_2\dots i_p}{}_{j_2\dots j_q}=\sum_{k=1}^nt^{\,ki_2\dots i_p}
+  {}_{kj_2\dots j_q} .
+\]
+Three examples:
+\begin{itemize}
+  \item \emph{The trace.} For an operator
+        $T=\sum T^i{}_j\,e_i\otimes\varepsilon^j$ ($p=q=1$),
+        $C^1_1T=\sum_{i,j}T^i{}_j\,\varepsilon^j(e_i)=\sum_kT^k{}_k=\tr
+        T$, as in \cref{tensor:prop:trace}. For the matrix
+        $\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$: $1+4=5$.
+  \item \emph{Applying an operator to a vector.} For an operator $T$ and
+        a vector $v=\sum_kv^ke_k$, the tensor
+        $\sum_{i,j,k}T^i{}_jv^k\,e_i\otimes e_k\otimes\varepsilon^j$ of
+        type $(2,1)$ (it is $T\otimes v$ with the factors reordered to
+        $V\otimes V\otimes\dual V$) has the contraction
+        \[
+          C^2_1\Bigl(\sum_{i,j,k}T^i{}_jv^k\,e_i\otimes e_k\otimes
+          \varepsilon^j\Bigr)=\sum_{i,j,k}T^i{}_jv^k\,\varepsilon^j(e_k)
+          \,e_i=\sum_i\Bigl(\sum_jT^i{}_jv^j\Bigr)e_i=Tv .
+        \]
+        For the matrix above and $v=(1,1)$: $Tv=(1+2,3+4)=(3,7)$.
+  \item \emph{The pair matters.} For $t=e_1\otimes e_2\otimes
+        \varepsilon^1$ of type $(2,1)$: $C^1_1t=\varepsilon^1(e_1)\,e_2=
+        e_2$, but $C^2_1t=\varepsilon^1(e_2)\,e_1=0$.
+\end{itemize}
+
+\begin{pitfall}[Pitfall: only an upper index can be contracted with a
+lower one]
+A contraction pairs a vector factor with a form factor, through the
+evaluation $\varphi(v)$, which needs no basis. There is no such map for
+two factors of the same kind. For a bilinear form $\beta$, with
+components $\beta_{ij}=\beta(e_i,e_j)$, the sum $\sum_i\beta_{ii}$
+depends on the basis: for the dot product on $\R^2$, it is $1+1=2$ in
+the standard basis, but in the basis $e_1'=2e_1$, $e_2'=e_2$ it is
+$\beta(2e_1,2e_1)+\beta(e_2,e_2)=4+1=5$. The trace of an operator makes
+sense; the ``trace'' of a bilinear form does not, unless an inner
+product is used to turn one of the two form factors into a vector
+factor.
+\end{pitfall}
 
 \begin{theorem}[Transformation law]
 \label{tensor-algebra:thm:transformation}
@@ -210,23 +404,62 @@ $t\in\Tens^p_qV$ transform as
   Q^{i_p}{}_{k_p}\,P^{l_1}{}_{j_1}\cdots P^{l_q}{}_{j_q}\,
   t^{k_1\dots k_p}{}_{l_1\dots l_q},
 \]
-the sum running over all $k$'s and $l$'s.
+the sum running over all $k$'s and $l$'s. In particular, for a vector
+$v=\sum v^ie_i$ and a linear form $\varphi=\sum\varphi_j\varepsilon^j$,
+\[
+  v'^{\,i}=\sum_kQ^i{}_k\,v^k,\qquad\varphi'_j=\sum_lP^l{}_j\,\varphi_l :
+\]
+the coordinate column of $v$ is multiplied by $P^{-1}$, and the
+coordinate row of $\varphi$ is multiplied on the right by $P$.
 \end{theorem}
+
+Here $P^i{}_j$ is the entry of $P$ in row $i$ and column $j$: column $j$
+of $P$ holds the coordinates of the new basis vector $e_j'$ in the old
+basis.
 
 \begin{proof}
 \emph{Step 1: dual bases.} The forms $\sum_iQ^j{}_i\varepsilon^i$ take on
 $e_k'$ the value $\sum_iQ^j{}_iP^i{}_k=(QP)^j{}_k=\delta^j_k$, so they are
 the dual basis of $(e_k')$.
 
-\emph{Step 2: inverting.} From $QP=I$ and $PQ=I$: $e_k=\sum_jQ^j{}_ke_j'$
-and $\varepsilon^l=\sum_jP^l{}_j\varepsilon'^j$.
+\emph{Step 2: the old bases in terms of the new ones.} Using $PQ=I$,
+\begin{align*}
+  \sum_jQ^j{}_k\,e_j'&=\sum_jQ^j{}_k\sum_iP^i{}_j\,e_i
+    =\sum_i(PQ)^i{}_k\,e_i=e_k,\\
+  \sum_jP^l{}_j\,\varepsilon'^j&=\sum_jP^l{}_j\sum_iQ^j{}_i\,
+    \varepsilon^i=\sum_i(PQ)^l{}_i\,\varepsilon^i=\varepsilon^l .
+\end{align*}
+So $e_k=\sum_iQ^i{}_k\,e_i'$ and $\varepsilon^l=\sum_jP^l{}_j\,
+\varepsilon'^j$.
 
-\emph{Step 3: substituting.} Replace each $e_{k_r}$ and each
-$\varepsilon^{l_s}$ in the expansion of $t$ by these expressions, and
-expand by multilinearity. The coefficient of
-$e'_{i_1}\otimes\dots\otimes\varepsilon'^{j_q}$ is the formula of the
-statement; by uniqueness of components in a basis it is
-$t'^{\,i_1\dots}{}_{j_1\dots}$.
+\emph{Step 3: substituting, for $p=q=1$.} Replace $e_k$ and
+$\varepsilon^l$ in the expansion of $t$ and expand by bilinearity:
+\[
+  t=\sum_{k,l}t^k{}_l\,e_k\otimes\varepsilon^l
+  =\sum_{k,l}t^k{}_l\Bigl(\sum_iQ^i{}_k\,e_i'\Bigr)\otimes
+   \Bigl(\sum_jP^l{}_j\,\varepsilon'^j\Bigr)
+  =\sum_{i,j}\Bigl(\sum_{k,l}Q^i{}_k\,P^l{}_j\,t^k{}_l\Bigr)
+   e_i'\otimes\varepsilon'^j .
+\]
+By uniqueness of the components in the basis $(e_i'\otimes
+\varepsilon'^j)$, the bracket is $t'^{\,i}{}_j$.
+
+\emph{Step 4: substituting, in general.} In the same way, replace each
+of the $p$ factors $e_{k_r}$ by $\sum_{i_r}Q^{i_r}{}_{k_r}e'_{i_r}$ and
+each of the $q$ factors $\varepsilon^{l_s}$ by
+$\sum_{j_s}P^{l_s}{}_{j_s}\varepsilon'^{j_s}$ in the expansion of $t$,
+and expand by multilinearity \eqref{tensor:eq:multi-expand}: each vector
+factor contributes one entry of $Q$ and each form factor one entry of
+$P$. The coefficient of $e'_{i_1}\otimes\dots\otimes e'_{i_p}\otimes
+\varepsilon'^{j_1}\otimes\dots\otimes\varepsilon'^{j_q}$ is
+\[
+  \sum_{k_1,\dots,k_p,\,l_1,\dots,l_q}Q^{i_1}{}_{k_1}\cdots
+  Q^{i_p}{}_{k_p}\,P^{l_1}{}_{j_1}\cdots P^{l_q}{}_{j_q}\,
+  t^{k_1\dots k_p}{}_{l_1\dots l_q} ,
+\]
+and by uniqueness of components in a basis this coefficient is
+$t'^{\,i_1\dots i_p}{}_{j_1\dots j_q}$. The cases $(p,q)=(1,0)$ and
+$(0,1)$ are the formulas for $v$ and $\varphi$.
 \end{proof}
 
 \begin{intuition}
@@ -236,8 +469,22 @@ index), while the components of a linear form are doubled (they vary
 \emph{with} the basis: covariant, lower index) (\cref{tensor-algebra:fig:co}).
 For a bilinear form ($p=0$, $q=2$) the law is $\beta'=P\tp\beta P$, the
 congruence of \cref{forms:prop:matrix}; for an operator ($p=q=1$) it is
-$T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}.
+$T'=P^{-1}TP$, the similarity of \cref{linear-maps:thm:change}
+(\cref{tensor-algebra:exr:law}). One $P^{-1}$ for each upper index, one
+$P$ for each lower index.
 \end{intuition}
+
+In \cref{tensor-algebra:fig:co}, $e_1'=2e_1$ and $e_2'=e_2$, so
+$P=\diag(2,1)$ and $Q=\diag(\frac12,1)$. For $v=(2,1)$ the law gives
+$v'=Qv=(\frac12\cdot2,1)=(1,1)$, and indeed $v=1\,e_1'+1\,e_2$. For
+$\varphi(x)=x_1$, with components $(\varphi_1,\varphi_2)=(1,0)$, the law
+gives $\varphi'=(1\cdot2,0\cdot1)=(2,0)$, and indeed
+$\varphi(e_1')=\varphi(2e_1)=2$. The number $\varphi(v)$ is the same in
+both bases: $1\cdot2+0\cdot1=2=2\cdot1+0\cdot1$. This is general:
+$\sum_j\varphi'_jv'^{\,j}=\sum_{j,k,l}P^l{}_jQ^j{}_k\,\varphi_lv^k=
+\sum_{k,l}(PQ)^l{}_k\,\varphi_lv^k=\sum_k\varphi_kv^k$; the $P$ of the
+lower index cancels the $P^{-1}$ of the upper index, which is why
+contractions do not depend on the basis.
 
 \begin{figure}[ht]
 \centering
@@ -276,13 +523,15 @@ while the component $\varphi(e_1')$ of the form is doubled to $2$
 \label{tensor-algebra:fig:co}
 \end{figure}
 
-When $V$ is a real inner product space, with inner product $g$, the Riesz
-isomorphism $v\mapsto g(v,\cdot)$ identifies $V$ with $\dual V$, and tensors of
-all
-types with the same total order are identified (``raising and lowering
-indices''); in an orthonormal basis the components do not change. This is why
-the distinction is invisible in elementary
-Euclidean geometry and in most of machine learning.
+When $V$ is a real inner product space, with inner product $g$, the
+Riesz isomorphism $v\mapsto g(v,\cdot)$ identifies $V$ with $\dual V$,
+and tensors of all types with the same total order $p+q$ are identified
+(``raising and lowering indices''). The form $g(v,\cdot)$ has the
+components $v_i=g(v,e_i)=\sum_jg_{ij}v^j$, with $g_{ij}=g(e_i,e_j)$. In
+an orthonormal basis $g_{ij}=\delta_{ij}$, so $v_i=v^i$: the components
+do not change. This is why the distinction between upper and lower
+indices is invisible in elementary Euclidean geometry and in most of
+machine learning, as long as only orthonormal bases are used.
 
 % =====================================================================
 \section{Symmetric tensors}
@@ -301,13 +550,54 @@ and $P_\sigma P_\rho=P_{\sigma\rho}$, $P_{\id}=\id$.
 \end{proposition}
 
 \begin{proof}
-The right side is $k$-linear in $(v_1,\dots,v_k)$, so $P_\sigma$ exists
-and is unique. In $P_\sigma(w_1\otimes\dots\otimes w_k)$, the factor in
-position $\sigma(i)$ is $w_i$: the factor in position $i$ is moved to
-position $\sigma(i)$. Applying $P_\rho$ first moves the factor from
-position $i$ to $\rho(i)$, then $P_\sigma$ moves it to $\sigma(\rho(i))$;
-so $P_\sigma P_\rho=P_{\sigma\rho}$ on pure tensors, hence everywhere.
+\emph{Existence and uniqueness.} The right side is $k$-linear in
+$(v_1,\dots,v_k)$: each $v_i$ appears in exactly one factor (the factor
+in position $\sigma(i)$), and $\otimes$ is $k$-linear. Therefore, by the
+universal property of $\Tens^kV$, there is exactly one linear map
+$P_\sigma$ with the stated values on pure tensors.
+
+\emph{What $P_\sigma$ does.} In $P_\sigma(v_1\otimes\dots\otimes v_k)$,
+the factor in position $j$ is $v_{\sigma^{-1}(j)}$; taking $j=\sigma(i)$,
+the factor in position $\sigma(i)$ is $v_i$. So $P_\sigma$ \emph{moves
+the factor in position $i$ to position $\sigma(i)$}.
+
+\emph{Composition.} Write $P_\rho(v_1\otimes\dots\otimes v_k)=w_1\otimes
+\dots\otimes w_k$ with $w_j=v_{\rho^{-1}(j)}$. Then
+\[
+  P_\sigma P_\rho(v_1\otimes\dots\otimes v_k)
+  =w_{\sigma^{-1}(1)}\otimes\dots\otimes w_{\sigma^{-1}(k)},
+  \qquad w_{\sigma^{-1}(j)}=v_{\rho^{-1}(\sigma^{-1}(j))}
+  =v_{(\sigma\rho)^{-1}(j)} ,
+\]
+which is the factor in position $j$ of $P_{\sigma\rho}(v_1\otimes\dots
+\otimes v_k)$. So $P_\sigma P_\rho$ and $P_{\sigma\rho}$ agree on pure
+tensors, which span; hence $P_\sigma P_\rho=P_{\sigma\rho}$. For
+$\sigma=\id$ the formula gives $P_{\id}(v_1\otimes\dots\otimes v_k)=
+v_1\otimes\dots\otimes v_k$, so $P_{\id}=\id$.
 \end{proof}
+
+For $k=2$ and the exchange $\sigma=(2,1)$: $P_{(2,1)}(v_1\otimes v_2)=
+v_2\otimes v_1$. For $k=3$ and the cyclic permutation with $\sigma(1)=2$,
+$\sigma(2)=3$, $\sigma(3)=1$: the first factor goes to position $2$, the
+second to position $3$, the third to position $1$, so
+\[
+  P_\sigma(v_1\otimes v_2\otimes v_3)=v_3\otimes v_1\otimes v_2 ,
+\]
+in agreement with the formula: $\sigma^{-1}(1)=3$, $\sigma^{-1}(2)=1$,
+$\sigma^{-1}(3)=2$. Each $P_\sigma$ is invertible, with inverse
+$P_{\sigma^{-1}}$ (as $P_\sigma P_{\sigma^{-1}}=P_{\id}=\id$), and it
+permutes the basis tensors $e_I$ among themselves.
+
+\begin{pitfall}[Pitfall: why $\sigma^{-1}$]
+The formula with $\sigma$ in place of $\sigma^{-1}$,
+$P'_\sigma(v_1\otimes\dots\otimes v_k)=v_{\sigma(1)}\otimes\dots\otimes
+v_{\sigma(k)}$, also defines a linear map, namely
+$P'_\sigma=P_{\sigma^{-1}}$. But then the composition rule is reversed:
+$P'_\sigma P'_\rho=P_{\sigma^{-1}}P_{\rho^{-1}}=P_{(\rho\sigma)^{-1}}=
+P'_{\rho\sigma}$. Both conventions are in use; the symmetric tensors,
+and the symmetriser, are the same for both, because $\sigma\mapsto
+\sigma^{-1}$ is a bijection of $\perm_k$.
+\end{pitfall}
 
 \begin{definition}[Symmetric tensor, symmetriser]
 \label{tensor-algebra:def:symmetric}
@@ -321,8 +611,21 @@ $\Sym^kV$. If $k!\ne0$ in $\F$ (for instance $\F=\R$ or $\C$), the
 \]
 \end{definition}
 
+The condition $P_\sigma t=t$ says $t\in\Ker(P_\sigma-\id)$; so
 $\Sym^kV=\bigcap_\sigma\Ker(P_\sigma-\id)$ is a subspace of $\Tens^kV$,
-as an intersection of kernels.
+as an intersection of kernels of linear maps.
+
+For $k=2$, the tensor $e_1\otimes e_2+e_2\otimes e_1$ is symmetric (the
+exchange swaps its two terms), while $e_1\otimes e_2$ is not. The
+symmetriser averages over all orders of the factors:
+\begin{gather*}
+  \mathcal S(e_1\otimes e_2)=\tfrac12(e_1\otimes e_2+e_2\otimes e_1),\\
+  \mathcal S(e_1\otimes e_1\otimes e_2)=\tfrac13(e_1\otimes e_1\otimes
+  e_2+e_1\otimes e_2\otimes e_1+e_2\otimes e_1\otimes e_1) .
+\end{gather*}
+In the second formula, the $3!=6$ permutations produce only three
+different tensors, each of them twice (exchanging the two factors $e_1$
+changes nothing), whence the coefficient $\frac26=\frac13$.
 
 \begin{proposition}[The symmetriser is a projection]
 \label{tensor-algebra:prop:symmetriser}
@@ -331,19 +634,74 @@ If $k!\ne0$ in $\F$, then $\mathcal S^2=\mathcal S$, $\Img\mathcal S=
 \end{proposition}
 
 \begin{proof}
-For $\rho\in\perm_k$, $P_\rho\mathcal S=\frac1{k!}\sum_\sigma
-P_{\rho\sigma}=\mathcal S$, because $\sigma\mapsto\rho\sigma$ is a
-bijection of $\perm_k$; in the same way $\mathcal SP_\rho=\frac1{k!}
-\sum_\sigma P_{\sigma\rho}=\mathcal S$. So $\Img\mathcal S\subseteq
-\Sym^kV$. If $t$ is
-symmetric, $\mathcal St=\frac1{k!}\sum_\sigma t=t$. Hence $\mathcal S$ is
-the identity on $\Sym^kV$, $\Img\mathcal S=\Sym^kV$, and
+\emph{Step 1: $P_\rho\mathcal S=\mathcal S=\mathcal SP_\rho$ for every
+$\rho\in\perm_k$.} By \cref{tensor-algebra:prop:action},
+\[
+  P_\rho\mathcal S=\frac1{k!}\sum_{\sigma\in\perm_k}P_\rho P_\sigma
+  =\frac1{k!}\sum_{\sigma\in\perm_k}P_{\rho\sigma}
+  =\frac1{k!}\sum_{\sigma'\in\perm_k}P_{\sigma'}=\mathcal S ,
+\]
+because $\sigma\mapsto\sigma'=\rho\sigma$ is a bijection of $\perm_k$
+(with inverse $\sigma'\mapsto\rho^{-1}\sigma'$), so the same terms are
+added in another order. In the same way $\mathcal SP_\rho=\frac1{k!}
+\sum_\sigma P_{\sigma\rho}=\mathcal S$.
+
+\emph{Step 2: $\Img\mathcal S\subseteq\Sym^kV$.} For every $t$ and every
+$\rho$, Step~1 gives $P_\rho(\mathcal St)=\mathcal St$; thus
+$\mathcal St$ is symmetric.
+
+\emph{Step 3: $\mathcal S$ is the identity on $\Sym^kV$.} If $t$ is
+symmetric, then $\mathcal St=\frac1{k!}\sum_\sigma P_\sigma t=\frac1{k!}
+\sum_\sigma t=\frac1{k!}\,k!\,t=t$.
+
+\emph{Step 4: conclusion.} By Step~3, every symmetric $t$ is
+$t=\mathcal St\in\Img\mathcal S$; with Step~2, $\Img\mathcal S=\Sym^kV$.
+For every $t$, the tensor $\mathcal St$ is symmetric (Step~2), so
+$\mathcal S(\mathcal St)=\mathcal St$ (Step~3); hence
 $\mathcal S^2=\mathcal S$.
 \end{proof}
 
 For $k=2$ and $V=\F^n$, under the matrix model $x\otimes y=xy\tp$,
-$P_{(2,1)}$ is the transpose, $\Sym^2V$ is the space of symmetric
-matrices, and, if $2\ne0$ in $\F$, $\mathcal S(A)=\frac12(A+A\tp)$.
+$P_{(2,1)}$ sends $xy\tp$ to $yx\tp=(xy\tp)\tp$: it is the transpose. So
+$\Sym^2V$ is the space of symmetric matrices, and, if $2\ne0$ in $\F$,
+$\mathcal S(A)=\frac12(A+A\tp)$, the symmetric part of $A$; for instance
+$\mathcal S\begin{psmallmatrix}1&4\\2&3\end{psmallmatrix}=
+\begin{psmallmatrix}1&3\\3&3\end{psmallmatrix}$.
+\Cref{tensor-algebra:fig:symmetriser} shows $\mathcal S$ as a projection.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+  \draw[->,gray] (-1.3,0) -- (3.3,0) node[right,black]
+    {$a$ (coefficient of $e_1\otimes e_2$)};
+  \draw[->,gray] (0,-1.3) -- (0,3.1) node[above,black]
+    {$b$ (coefficient of $e_2\otimes e_1$)};
+  \draw[blue!70!black,thick] (-1.1,-1.1) -- (2.7,2.7)
+    node[above right] {symmetric: $b=a$};
+  \draw[red!70!black,thick] (-1.2,1.2) -- (1.3,-1.3)
+    node[right] {changes sign: $b=-a$};
+  \draw[dashed,gray] (2.4,0.6) -- (0.6,2.4);
+  \draw[->,very thick,violet] (0,0) -- (2.4,0.6) node[right] {$t$};
+  \draw[->,very thick,violet!55] (0,0) -- (0.6,2.4)
+    node[above,violet] {$P_{(2,1)}t$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (1.5,1.5);
+  \node[blue!70!black,fill=white,inner sep=1pt] at (1.95,1.42)
+    {$\mathcal St$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0.9,-0.9);
+  \node[red!70!black,right] at (0.62,-0.36) {$t-\mathcal St$};
+\end{tikzpicture}
+\caption{The symmetriser for $k=2$ over $\R$, in the plane of the tensors
+$a\,e_1\otimes e_2+b\,e_2\otimes e_1$. The exchange $P_{(2,1)}$ swaps the
+two coordinates: it is the reflection in the blue line $b=a$ of symmetric
+tensors. For $t=2.4\,e_1\otimes e_2+0.6\,e_2\otimes e_1$ (violet),
+$P_{(2,1)}t=0.6\,e_1\otimes e_2+2.4\,e_2\otimes e_1$ (light violet), and
+$\mathcal St=\frac12(t+P_{(2,1)}t)=1.5\,(e_1\otimes e_2+e_2\otimes e_1)$
+(blue arrow) is the midpoint of the dashed segment. The difference
+$t-\mathcal St=0.9\,(e_1\otimes e_2-e_2\otimes e_1)$ (red arrow) lies on
+the red line of the tensors that change sign under the exchange
+(\cref{ch:exterior}).}
+\label{tensor-algebra:fig:symmetriser}
+\end{figure}
 
 \begin{theorem}[Basis of the symmetric tensors]
 \label{tensor-algebra:thm:sym-basis}
@@ -356,33 +714,75 @@ e_{i_k})$. These tensors form a basis of $\Sym^kV$, and
 \end{theorem}
 
 \begin{proof}
-\emph{Spanning.} $\Sym^kV=\Img\mathcal S$ is spanned by the
-$\mathcal S(e_{i_1}\otimes\dots\otimes e_{i_k})$ for all lists, and
-permuting the list does not change the image ($\mathcal SP_\sigma=
-\mathcal S$, shown in the previous proof); so the sorted lists suffice.
+\emph{Spanning.} The basis tensors $e_I$, for all lists
+$I=(i_1,\dots,i_k)$, span $\Tens^kV$; so their images
+$\mathcal S(e_I)$ span $\Img\mathcal S=\Sym^kV$
+(\cref{tensor-algebra:prop:symmetriser}). If $J$ is a rearrangement of
+$I$, then $e_J=P_\sigma e_I$ for some $\sigma$, and $\mathcal S(e_J)=
+\mathcal SP_\sigma e_I=\mathcal S(e_I)$, because $\mathcal SP_\sigma=
+\mathcal S$ (Step~1 of the proof of
+\cref{tensor-algebra:prop:symmetriser}). Every list is a rearrangement
+of a sorted one; hence the $\mathcal S(e_I)$ with $I$ sorted span
+$\Sym^kV$.
 
-\emph{Independence.} $\mathcal S(e_{i_1}\otimes\dots\otimes e_{i_k})$ is
-a combination of the basis tensors $e_{j_1}\otimes\dots\otimes e_{j_k}$
-whose list $(j_1,\dots,j_k)$ is a rearrangement of $(i_1,\dots,i_k)$, each
-with coefficient $c/k!$, where $c$ is the number of $\sigma$ that produce
-that rearrangement. This number is $m_1!\cdots m_n!$, with $m_i$ the
-multiplicity of $i$ in the list; it divides $k!$, so it is non-zero in
-$\F$ (as $k!=c\cdot(k!/c)\ne0$). Different multisets involve disjoint
-sets of basis tensors. So in a linear relation among the
-$e_{i_1}\cdots e_{i_k}$, looking at one basis tensor of each multiset
-shows that every coefficient is $0$.
+\emph{The coefficients of $\mathcal S(e_I)$.} Fix a sorted list $I$, in
+which the index $i$ appears $m_i$ times ($m_1+\dots+m_n=k$). Each
+$P_\sigma e_I$ is a basis tensor $e_J$ with $J$ a rearrangement of $I$.
+For a given rearrangement $J$, let $c_J$ be the number of
+$\sigma\in\perm_k$ with $P_\sigma e_I=e_J$. Choose one such $\sigma_0$.
+Then $P_\sigma e_I=e_J$ iff $P_{\sigma_0^{-1}\sigma}e_I=e_I$, that is,
+iff $\sigma_0^{-1}\sigma$ moves every factor of $e_I$ to a position
+that carries the same index; there are $m_1!\cdots m_n!$ such
+permutations (permute freely the $m_i$ positions carrying the index $i$,
+for each $i$). So $c_J=c:=m_1!\cdots m_n!$ for every rearrangement $J$,
+and
+\[
+  \mathcal S(e_I)=\frac{c}{k!}\sum_{J\text{ rearrangement of }I}e_J .
+\]
+The $k!$ permutations are distributed among the $N$ rearrangements, $c$
+for each, so $k!=cN$; as $k!\ne0$ in $\F$, also $c\ne0$ in $\F$, and
+$c/k!=1/N$. (Above, for $I=(1,1,2)$: $c=2!\,1!=2$, $N=3$.)
 
-\emph{Counting.} Multisets of size $k$ from $n$ elements correspond to
-placing $k$ stars and $n-1$ bars in a row (the bars separate the counts of
-$1,2,\dots,n$): there are $\binom{n+k-1}k$ of them.
+\emph{Independence.} Two different sorted lists $I\ne I'$ have no common
+rearrangement, so $\mathcal S(e_I)$ and $\mathcal S(e_{I'})$ involve
+disjoint sets of basis tensors. Suppose $\sum_Ia_I\,\mathcal S(e_I)=0$,
+the sum over sorted lists. The coefficient of the basis tensor $e_I$
+itself, for a sorted $I$, in this sum is $a_I\,c/k!$, with $c/k!\ne0$;
+since the $e_J$ are linearly independent, $a_I=0$.
+
+\emph{Counting.} A sorted list is determined by the multiplicities
+$(m_1,\dots,m_n)$, with $m_i\ge0$ and $m_1+\dots+m_n=k$. Such a tuple
+corresponds to a row of $k$ stars and $n-1$ bars: $m_1$ stars, a bar,
+$m_2$ stars, a bar, and so on. A row is determined by the positions of
+the $k$ stars among the $n+k-1$ places: there are $\binom{n+k-1}k$ rows.
 \end{proof}
+
+For $n=2$ and $k=3$, the sorted lists $(1,1,1)$, $(1,1,2)$, $(1,2,2)$,
+$(2,2,2)$ correspond to the rows
+$\star\star\star|$, $\star\star|\star$, $\star|\star\star$,
+$|\star\star\star$: there are $\binom43=4$ of them, against
+$\dim\Tens^3V=8$. For $k=2$ and any $n$, $\binom{n+1}2=\frac{n(n+1)}2$
+is the dimension of the symmetric $n\times n$ matrices, with the basis
+$e_ie_i=E_{ii}$ and $e_ie_j=\frac12(E_{ij}+E_{ji})$ for $i<j$.
 
 \begin{definition}[Symmetric power]
 \label{tensor-algebra:def:sym-power}
 The \emph{symmetric power} $\SymP^kV$ is the quotient of $\Tens^kV$ by the
-subspace spanned by all $t-P_\sigma t$. The image of
-$v_1\otimes\dots\otimes v_k$ is written $v_1\cdots v_k$.
+subspace $R$ spanned by all $t-P_\sigma t$, for $t\in\Tens^kV$ and
+$\sigma\in\perm_k$. The image of $v_1\otimes\dots\otimes v_k$ in the
+quotient is written $v_1\cdots v_k$.
 \end{definition}
+
+\begin{intuition}
+There are two ways to make the order of the factors irrelevant.
+$\Sym^kV$ is a \emph{subspace} of $\Tens^kV$: keep only the tensors that
+no permutation changes. $\SymP^kV$ is a \emph{quotient} of $\Tens^kV$:
+keep all tensors, but declare $t$ and $P_\sigma t$ equal, so that
+$v_1v_2=v_2v_1$, as for a product of numbers or of polynomials. The
+quotient has the universal property and makes sense over every field;
+\cref{tensor-algebra:prop:sym-power} shows that the two spaces are
+isomorphic when $k!\ne0$.
+\end{intuition}
 
 A $k$-linear map $\beta\colon V^k\to U$ is \emph{symmetric} if
 $\beta(v_{\sigma(1)},\dots,v_{\sigma(k)})=\beta(v_1,\dots,v_k)$ for all
@@ -404,33 +804,81 @@ $\sigma\in\perm_k$ and all $v_i$.
 \end{proposition}
 
 \begin{proof}
-(i) The map is the composite of $\otimes$, which is $k$-linear, with the
-linear quotient map; it is symmetric because $v_{\sigma(1)}\otimes\dots
-\otimes v_{\sigma(k)}-v_1\otimes\dots\otimes v_k$ is of the form
-$P_{\sigma'}t-t$ (with $\sigma'=\sigma^{-1}$, \cref{tensor-algebra:prop:action})
-and lies in $R$. For symmetric $\beta$, let $\tilde\beta$ be the linear map
-on $\Tens^kV$ with $\tilde\beta(v_1\otimes\dots\otimes v_k)=
-\beta(v_1,\dots,v_k)$. Then $\tilde\beta P_\sigma=\tilde\beta$ on pure
-tensors, hence everywhere, so $\tilde\beta$ vanishes on every
-$t-P_\sigma t$, hence on $R$, and factors through the quotient
-(\cref{duality:thm:universal}). Uniqueness: the $v_1\cdots v_k$ span.
+(i) Let $\pi\colon\Tens^kV\to\SymP^kV=\Tens^kV/R$ be the quotient map,
+so that $v_1\cdots v_k=\pi(v_1\otimes\dots\otimes v_k)$. The map
+$(v_1,\dots,v_k)\mapsto v_1\cdots v_k$ is $k$-linear, as the composite
+of the $k$-linear map $\otimes$ with the linear map $\pi$. It is
+symmetric: with $t=v_1\otimes\dots\otimes v_k$,
+\cref{tensor-algebra:prop:action} for the permutation $\sigma^{-1}$
+gives $P_{\sigma^{-1}}t=v_{\sigma(1)}\otimes\dots\otimes v_{\sigma(k)}$,
+so
+\[
+  v_1\cdots v_k-v_{\sigma(1)}\cdots v_{\sigma(k)}
+  =\pi\bigl(t-P_{\sigma^{-1}}t\bigr)=0 ,
+\]
+because $t-P_{\sigma^{-1}}t\in R=\Ker\pi$.
 
-(ii) $\mathcal S(t-P_\sigma t)=\mathcal St-\mathcal SP_\sigma t=0$, since
-$\mathcal SP_\sigma=\mathcal S$ (proof of
-\cref{tensor-algebra:prop:symmetriser}); so $R\subseteq\Ker\mathcal S$.
-Conversely, if $\mathcal St=0$, then
-$t=t-\mathcal St=\frac1{k!}\sum_\sigma(t-P_\sigma t)\in R$. By the first
-isomorphism theorem (\cref{duality:thm:first-iso}), $\mathcal S$
-induces an isomorphism $\Tens^kV/R=\SymP^kV\to\Img\mathcal S=\Sym^kV$.
+Now let $\beta$ be symmetric and $k$-linear, and let $\tilde\beta$ be the
+linear map on $\Tens^kV$ with $\tilde\beta(v_1\otimes\dots\otimes v_k)=
+\beta(v_1,\dots,v_k)$. For every $\sigma$ and every pure tensor,
+\[
+  \tilde\beta\bigl(P_\sigma(v_1\otimes\dots\otimes v_k)\bigr)
+  =\beta(v_{\sigma^{-1}(1)},\dots,v_{\sigma^{-1}(k)})
+  =\beta(v_1,\dots,v_k)=\tilde\beta(v_1\otimes\dots\otimes v_k),
+\]
+by the symmetry of $\beta$. So the linear maps $\tilde\beta P_\sigma$
+and $\tilde\beta$ agree on pure tensors, which span; hence
+$\tilde\beta P_\sigma=\tilde\beta$, and $\tilde\beta(t-P_\sigma t)=0$
+for all $t$ and $\sigma$. Thus $\tilde\beta$ vanishes on $R$; therefore,
+by \cref{duality:thm:universal}, there is a linear map
+$\hat\beta\colon\SymP^kV\to U$ with $\hat\beta\circ\pi=\tilde\beta$,
+that is, $\hat\beta(v_1\cdots v_k)=\beta(v_1,\dots,v_k)$. The map
+$\hat\beta$ is unique, because the elements $v_1\cdots v_k$, images
+under the surjective map $\pi$ of the pure tensors, span $\SymP^kV$.
+
+(ii) \emph{$R\subseteq\Ker\mathcal S$.} For every generator,
+$\mathcal S(t-P_\sigma t)=\mathcal St-\mathcal SP_\sigma t=0$, since
+$\mathcal SP_\sigma=\mathcal S$ (Step~1 of the proof of
+\cref{tensor-algebra:prop:symmetriser}); a linear map that vanishes on
+the generators of $R$ vanishes on $R$.
+
+\emph{$\Ker\mathcal S\subseteq R$.} If $\mathcal St=0$, then
+\[
+  t=t-\mathcal St=\frac1{k!}\sum_\sigma t-\frac1{k!}\sum_\sigma P_\sigma t
+  =\frac1{k!}\sum_\sigma(t-P_\sigma t)\in R .
+\]
+
+\emph{The isomorphism.} By the first isomorphism theorem
+(\cref{duality:thm:first-iso}), $\mathcal S$ induces an isomorphism
+$\Tens^kV/\Ker\mathcal S\to\Img\mathcal S$, $t+\Ker\mathcal S\mapsto
+\mathcal St$. Here $\Ker\mathcal S=R$ and $\Img\mathcal S=\Sym^kV$
+(\cref{tensor-algebra:prop:symmetriser}); so this is an isomorphism
+$\SymP^kV\to\Sym^kV$, and it sends $v_1\cdots v_k=v_1\otimes\dots
+\otimes v_k+R$ to $\mathcal S(v_1\otimes\dots\otimes v_k)$.
 \end{proof}
 
 So the notation $e_{i_1}\cdots e_{i_k}$ of
-\cref{tensor-algebra:thm:sym-basis} is consistent. In characteristic
-$p\le k$ the symmetriser is not defined, and the natural map
-$\Sym^kV\hookrightarrow\Tens^kV\to\SymP^kV$ need not be an isomorphism:
-if $2=0$ in $\F$ and $n\ge2$, the symmetric tensor
-$e_1\otimes e_2+e_2\otimes e_1$ maps to $2\,e_1e_2=0$. The quotient
-$\SymP^kV$ is then the right object.
+\cref{tensor-algebra:thm:sym-basis} is consistent: the isomorphism sends
+the product $e_{i_1}\cdots e_{i_k}\in\SymP^kV$ to the symmetric tensor
+with the same name.
+
+\begin{pitfall}[Pitfall: small characteristic]
+If $k!=0$ in $\F$, the symmetriser is not defined, and the natural map
+$\Sym^kV\hookrightarrow\Tens^kV\to\SymP^kV$ (inclusion, then quotient
+map) need not be an isomorphism. If $2=0$ in $\F$ and $n\ge2$, the
+symmetric tensor $e_1\otimes e_2+e_2\otimes e_1$ maps to
+$e_1e_2+e_2e_1=2\,e_1e_2=0$: the map is not injective. The quotient
+$\SymP^kV$ is then the right object (it keeps the universal property of
+\cref{tensor-algebra:prop:sym-power}(i), proved without any hypothesis on
+$\F$).
+\end{pitfall}
+
+For $k=2$ and $2\ne0$, every tensor is the sum of a symmetric tensor and
+of one that changes sign under the exchange
+(\cref{tensor-algebra:fig:symmetriser,tensor-algebra:exr:two-three}).
+For $k\ge3$ this is no longer true: the symmetric tensors and the
+tensors with $P_\sigma t=\sgn(\sigma)\,t$ for all $\sigma$ together span
+only part of $\Tens^kV$ (\cref{tensor-algebra:exr:two-three}(b)).
 
 % =====================================================================
 \section{Symmetric forms and polynomials}
@@ -440,8 +888,9 @@ $\SymP^kV$ is then the right object.
 \begin{definition}[Polynomials in several variables]
 \label{tensor-algebra:def:polynomials}
 A \emph{polynomial} in $x_1,\dots,x_n$ over $\F$ is a function
-$c\colon\N^n\to\F$ that vanishes outside a finite set, written
-$\sum_mc_mx^m$ with the \emph{monomials} $x^m=x_1^{m_1}\cdots x_n^{m_n}$;
+$c\colon\{0,1,2,\dots\}^n\to\F$ that vanishes outside a finite set,
+written $\sum_mc_mx^m$ with the \emph{monomials}
+$x^m=x_1^{m_1}\cdots x_n^{m_n}$ for $m=(m_1,\dots,m_n)$;
 the $c_m$ are its \emph{coefficients}. It is \emph{homogeneous of degree
 $k$} if $c_m=0$ whenever $m_1+\dots+m_n\ne k$. Its value at $a\in\F^n$ is
 $\sum_mc_ma_1^{m_1}\cdots a_n^{m_n}$; the map $a\mapsto$ (value at $a$) is
@@ -460,10 +909,20 @@ $(e_i)$, with $v=\sum x_ie_i$,
   p_\beta(v)=\sum_{i_1,\dots,i_k}\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots
   x_{i_k}.
 \]
-Collecting the lists $(i_1,\dots,i_k)$ that give the same monomial, the
-right side is the value at $(x_1,\dots,x_n)$ of a homogeneous polynomial
-of degree $k$ in the sense of \cref{tensor-algebra:def:polynomials}; we
-also write $p_\beta$ for this polynomial (its coefficient list).
+(expand each of the $k$ arguments $v=\sum_ix_ie_i$ by multilinearity, as
+in \eqref{tensor:eq:multi-expand}). Collecting the lists
+$(i_1,\dots,i_k)$ that give the same monomial, the right side is the
+value at $(x_1,\dots,x_n)$ of a homogeneous polynomial of degree $k$ in
+the sense of \cref{tensor-algebra:def:polynomials}; we also write
+$p_\beta$ for this polynomial (its coefficient list). For $k=2$ and
+$n=2$, with $\beta_{ij}=\beta(e_i,e_j)$ and $\beta_{12}=\beta_{21}$,
+\[
+  p_\beta(v)=\beta_{11}x_1x_1+\beta_{12}x_1x_2+\beta_{21}x_2x_1+
+  \beta_{22}x_2x_2=\beta_{11}x_1^2+2\beta_{12}\,x_1x_2+\beta_{22}x_2^2 :
+\]
+the two lists $(1,2)$ and $(2,1)$ give the same monomial $x_1x_2$, whose
+coefficient is therefore $2\beta_{12}$. This is the quadratic form of
+\cref{ch:forms}.
 
 \begin{lemma}[Polynomials in several variables]
 \label{tensor-algebra:lem:several}
@@ -480,8 +939,19 @@ $p=\sum_kq_k(x_1,\dots,x_{n-1})\,x_n^k$, collecting the monomials by the
 power of $x_n$. For each fixed $a\in\F^{n-1}$, the one-variable polynomial
 $x_n\mapsto p(a,x_n)=\sum_kq_k(a)x_n^k$ vanishes on $\F$, so $q_k(a)=0$
 for all $k$. Thus each $q_k$ vanishes on $\F^{n-1}$, and by the induction
-hypothesis its coefficients are $0$; these are the coefficients of $p$.
+hypothesis its coefficients are $0$; these are the coefficients of $p$
+(the coefficient of $x_1^{m_1}\cdots x_{n-1}^{m_{n-1}}$ in $q_k$ is the
+coefficient of $x_1^{m_1}\cdots x_{n-1}^{m_{n-1}}x_n^k$ in $p$).
 \end{proof}
+
+\begin{pitfall}[Pitfall: polynomials and polynomial functions]
+Over a finite field a non-zero polynomial can vanish at every point. For
+$\F=\F_2=\{0,1\}$, the polynomial $x^2+x$ has the coefficients
+$(0,1,1)$, not all zero, but its values are $0^2+0=0$ and $1^2+1=2=0$.
+This is why \cref{tensor-algebra:def:polynomials} defines a polynomial
+as a list of coefficients and not as a function, and why
+\cref{tensor-algebra:lem:several} assumes $\F$ infinite.
+\end{pitfall}
 
 \begin{theorem}[Polarisation]
 \label{tensor-algebra:thm:polarisation}
@@ -493,38 +963,82 @@ with homogeneous polynomial functions of degree $k$ on $\F^n$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 0: linearity.} $p_{\beta+\gamma}(v)=(\beta+\gamma)(v,\dots,v)
-=p_\beta(v)+p_\gamma(v)$, and likewise for scalars, so $\beta\mapsto
-p_\beta$ is linear.
+\emph{Step 0: linearity.} The coefficient of a monomial in $p_\beta$ is
+a sum of values $\beta(e_{i_1},\dots,e_{i_k})$, and each value is linear
+in $\beta$; so $\beta\mapsto p_\beta$ is linear.
 
-\emph{Step 1: bases.} A symmetric $k$-linear form is determined by its
-values $\beta(e_{i_1},\dots,e_{i_k})$ on sorted lists (the other values
-are equal to these), and these values can be chosen freely: given them,
-define the values on all lists by sorting, and extend to a $k$-linear form
-(\cref{tensor:thm:several}(iii)). It is symmetric: for $\sigma\in
-\perm_k$, the form $(v_1,\dots,v_k)\mapsto\beta(v_{\sigma(1)},\dots,
-v_{\sigma(k)})$ is $k$-linear and agrees with $\beta$ on lists of basis
-vectors (a rearranged basis list sorts to the same list), so it equals
-$\beta$ by \cref{tensor:thm:several}(iii). So the forms
-$\beta_\alpha$, equal to $1$ on the rearrangements of one sorted list
-$\alpha$ and $0$ on the others, form a basis. The monomials
-$x^\alpha=x_{i_1}\cdots x_{i_k}$ ($\alpha$ sorted) form a basis of the
-homogeneous polynomials of degree $k$ as coefficient lists; over an
-infinite field, also as functions, since distinct coefficient lists give
-distinct functions (\cref{tensor-algebra:lem:several}).
+\emph{Step 1: a basis of the symmetric forms.} For a sorted list
+$\alpha=(i_1\le\dots\le i_k)$, let $\beta_\alpha$ be the $k$-linear form
+on $\F^n$ whose value on a list of basis vectors
+$(e_{j_1},\dots,e_{j_k})$ is $1$ if $(j_1,\dots,j_k)$ is a rearrangement
+of $\alpha$ and $0$ otherwise; such a form exists and is unique
+(\cref{tensor:thm:several}(iii)).
 
-\emph{Step 2: the map on bases.} $p_{\beta_\alpha}=N_\alpha x^\alpha$,
-where $N_\alpha$ is the number of lists $(i_1,\dots,i_k)$ that are
-rearrangements of $\alpha$. $N_\alpha=k!/(m_1!\cdots m_n!)$, where $m_i$
-is the multiplicity of $i$ in $\alpha$, divides $k!$ and is therefore
-non-zero in $\F$. So the map sends a basis to non-zero multiples of a
-basis, and is an isomorphism.
+The form $\beta_\alpha$ is symmetric. For $\sigma\in\perm_k$, the form
+$(v_1,\dots,v_k)\mapsto\beta_\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})$
+is $k$-linear, and it agrees with $\beta_\alpha$ on lists of basis
+vectors, because $(j_{\sigma(1)},\dots,j_{\sigma(k)})$ is a rearrangement
+of $\alpha$ exactly when $(j_1,\dots,j_k)$ is. Therefore, by
+\cref{tensor:thm:several}(iii), the two forms are equal.
+
+The $\beta_\alpha$ span the symmetric forms. If $\beta$ is symmetric,
+its value on a list of basis vectors is its value on the sorted list:
+$\beta(e_{j_1},\dots,e_{j_k})=\beta(e_\alpha)$, where $\alpha$ is
+$(j_1,\dots,j_k)$ sorted and $\beta(e_\alpha)$ stands for
+$\beta(e_{i_1},\dots,e_{i_k})$. So $\beta$ and
+$\sum_\alpha\beta(e_\alpha)\,\beta_\alpha$ agree on all lists of basis
+vectors; hence $\beta=\sum_\alpha\beta(e_\alpha)\,\beta_\alpha$.
+
+The $\beta_\alpha$ are linearly independent: evaluating
+$\sum_\alpha a_\alpha\beta_\alpha=0$ on the sorted list $e_{\alpha'}$
+gives $a_{\alpha'}=0$.
+
+\emph{Step 2: a basis of the polynomials.} The monomials of degree $k$
+are the $x^\alpha=x_{i_1}\cdots x_{i_k}$ for $\alpha$ sorted; they form a
+basis of the homogeneous polynomials of degree $k$ as coefficient lists.
+
+\emph{Step 3: the map on bases.} In the formula for $p_\beta$, the
+contribution of the list $(i_1,\dots,i_k)$ is the term
+$\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots x_{i_k}$. For $\beta=\beta_\alpha$ this is $x^\alpha$ if the list
+is a rearrangement of $\alpha$ (the product $x_{i_1}\cdots x_{i_k}$ does
+not depend on the order) and $0$ otherwise. Hence
+\[
+  p_{\beta_\alpha}=N_\alpha\,x^\alpha ,
+\]
+where $N_\alpha$ is the number of rearrangements of $\alpha$. As in the
+proof of \cref{tensor-algebra:thm:sym-basis}, $k!=m_1!\cdots m_n!\,
+N_\alpha$ with $m_i$ the multiplicity of $i$ in $\alpha$; since
+$k!\ne0$ in $\F$, also $N_\alpha\ne0$ in $\F$. So the linear map
+$\beta\mapsto p_\beta$ sends the basis $(\beta_\alpha)$ to the non-zero
+multiples $(N_\alpha x^\alpha)$ of the basis $(x^\alpha)$, which again
+form a basis; therefore the map is an isomorphism.
+
+\emph{Step 4: functions.} If $\F$ is infinite, the linear map sending a
+homogeneous polynomial of degree $k$ to its polynomial function is
+surjective by definition, and injective by
+\cref{tensor-algebra:lem:several} (a polynomial whose function is zero
+has all its coefficients zero). Composing with it gives the last claim.
 \end{proof}
+
+In coordinates, the inverse map sends
+$p=\sum_\alpha c_\alpha x^\alpha$ to the symmetric form with
+$\beta(e_\alpha)=c_\alpha/N_\alpha$: \emph{divide each coefficient by
+the number of rearrangements of its monomial}.
 
 For $k=2$ this is \cref{forms:prop:polarisation}. For $k=3$ and $n=2$,
 $x_1^2x_2$ corresponds to the symmetric trilinear form with
 $\beta(e_1,e_1,e_2)=\beta(e_1,e_2,e_1)=\beta(e_2,e_1,e_1)=\frac13$ and
-$0$ on the other basis lists, since $N_{(1,1,2)}=3$.
+$0$ on the other basis lists, since $N_{(1,1,2)}=3!/(2!\,1!)=3$. Check:
+$\beta(v,v,v)=\frac13(x_1x_1x_2+x_1x_2x_1+x_2x_1x_1)=x_1^2x_2$.
+
+\begin{pitfall}[Pitfall: the hypothesis $k!\ne0$]
+Let $2=0$ in $\F$ and $k=2$, $n=2$. By the computation above,
+$p_\beta=\beta_{11}x_1^2+2\beta_{12}x_1x_2+\beta_{22}x_2^2=
+\beta_{11}x_1^2+\beta_{22}x_2^2$. So the non-zero symmetric form
+$\beta(x,y)=x_1y_2+x_2y_1$ has $p_\beta=0$ (the map $\beta\mapsto
+p_\beta$ is not injective), and the polynomial $x_1x_2$ is not $p_\beta$
+for any symmetric $\beta$ (the map is not surjective).
+\end{pitfall}
 
 \begin{example}[Higher derivatives]
 \label{tensor-algebra:ex:derivatives}

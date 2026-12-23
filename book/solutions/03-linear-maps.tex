@@ -64,7 +64,8 @@ is $I_3$, which suffices for square matrices
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:interpolation}
-$E$ is linear, because each evaluation $p\mapsto p(r_k)$ is. If $Ep=0$,
+$E$ is linear, because each evaluation $p\mapsto p(r_k)$ is
+(Example~\ref*{book-linear-maps:ex:linear}(v)). If $Ep=0$,
 then $p$ has degree at most $m$ and vanishes at the $m+1$ distinct points
 $r_0,\dots,r_m$, so all its coefficients are $0$
 (Lemma~\ref*{book-dimension:lem:roots}): $E$ is injective. Since
@@ -75,11 +76,26 @@ injectivity says that it is unique.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:rank-product}
-$\Img ST=S(\Img T)\subseteq\Img S$, so $\rank ST\le\rank S$. Let
-$S'\colon\Img T\to W$ be the restriction of $S$; its image is
-$S(\Img T)=\Img ST$. By rank--nullity for $S'$,
-$\rank ST=\dim\Img T-\dim\Ker S'\le\rank T$. If $S$ is injective, so is
-$S'$, $\dim\Ker S'=0$ and $\rank ST=\rank T$.
+The images $\Img T$, $\Img S$ and $\Img ST$ are finite-dimensional, by
+rank--nullity (Theorem~\ref*{book-linear-maps:thm:rank-nullity}), because
+the domains $U$ and $V$ are.
+
+\emph{$\rank ST\le\rank S$.} Every vector $S(Tu)$ of $\Img ST$ is the
+image under $S$ of the vector $Tu\in V$, so $\Img ST\subseteq\Img S$, and
+$\rank ST\le\rank S$
+(Proposition~\ref*{book-dimension:prop:subspace-dim}).
+
+\emph{$\rank ST\le\rank T$.} Let $S'\colon\Img T\to W$, $S'v=Sv$, be the
+restriction of $S$ to the subspace $\Img T$ of $V$; it is linear. Its
+image is $\{S(Tu):u\in U\}=\Img ST$. By rank--nullity for $S'$, whose
+domain $\Img T$ is finite-dimensional,
+\[
+  \rank T=\dim\Img T=\dim\Ker S'+\dim\Img S'=\dim\Ker S'+\rank ST
+  \ \ge\ \rank ST .
+\]
+
+\emph{Equality.} If $S$ is injective, so is its restriction $S'$; then
+$\Ker S'=\{0\}$, and the displayed formula gives $\rank ST=\rank T$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:one-sided}
@@ -114,13 +130,14 @@ $u_1,\dots,u_k,v_1,\dots,v_r$ of $V$.
 $T(\sum a_iu_i+\sum b_jv_j)=\sum b_jv_j$, which is $0$ iff all $b_j=0$
 (the $v_j$ are independent), iff the vector is in $U$. So $\Ker T=U$.
 
-\emph{Image $U$.} Define $T$ by $Tu_i=u_i$ and $Tv_j=0$. Then $\Img T$ is
-spanned by the images of the basis, that is by $u_1,\dots,u_k$, so
-$\Img T=U$.
+\emph{Image $U$.} Define $T$ by $Tu_i=u_i$ and $Tv_j=0$. Then
+$T(\sum a_iu_i+\sum b_jv_j)=\sum a_iu_i$, so $\Img T$ is the set of all
+combinations of $u_1,\dots,u_k$, that is $\Img T=U$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:similar}
-(a) $T_P$ is surjective, so $\Img(T_AT_P)=\Img T_A$, and $AP$
+(a) Let $A'=P^{-1}AP$ with $P$ invertible. $T_P$ is surjective, so
+$\Img(T_AT_P)=\{A(Px):x\in\F^n\}=\{Ay:y\in\F^n\}=\Img T_A$, and $AP$
 has the rank of $A$. $T_{P^{-1}}$ is injective, so
 $\rank P^{-1}(AP)=\rank AP$ by
 Exercise~\ref*{book-linear-maps:exr:rank-product}. Hence

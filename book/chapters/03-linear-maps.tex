@@ -48,9 +48,19 @@ $\Lin(V)=\Lin(V,V)$; a linear map from $V$ to itself is an
 \emph{operator} on $V$. A linear map $V\to\F$ is a \emph{linear form}.
 \end{definition}
 
-A linear map sends $0$ to $0$, since $T0=T(0\cdot0)=0\cdot T0=0$, and it
-preserves linear combinations: by induction on $m$,
-$T(a_1v_1+\dots+a_mv_m)=a_1Tv_1+\dots+a_mTv_m$.
+A linear map sends $0$ to $0$: the zero vector of $V$ is $0\cdot0$
+(the scalar $0$ times the vector $0$), so $T0=T(0\cdot0)=0\cdot T0=0$ by
+\cref{vector-spaces:prop:rules}(ii). A linear map also sends $-v$ to
+$-Tv$ and $u-v$ to $Tu-Tv$, since $T(-v)=T((-1)v)=(-1)Tv=-Tv$. And it
+preserves linear combinations:
+\[
+  T(a_1v_1+\dots+a_mv_m)=a_1Tv_1+\dots+a_mTv_m .
+\]
+This is proved by induction on $m$. For $m=1$ it is $T(a_1v_1)=a_1Tv_1$.
+If the formula holds for $m-1$ vectors, then
+$T\bigl((a_1v_1+\dots+a_{m-1}v_{m-1})+a_mv_m\bigr)
+=T(a_1v_1+\dots+a_{m-1}v_{m-1})+T(a_mv_m)
+=a_1Tv_1+\dots+a_{m-1}Tv_{m-1}+a_mTv_m$.
 
 To give examples with matrices, we need the product of a matrix and a
 column.
@@ -65,43 +75,7 @@ let $x\in\F^n$. Then
 \]
 \end{definition}
 
-\begin{example}[Linear maps]
-\label{linear-maps:ex:linear}
-\leavevmode
-\begin{enumerate}
-  \item The zero map $0\colon V\to W$ and the identity $\id_V\colon V\to
-        V$ are linear.
-  \item For $A\in\Fmn mn$, the map $T_A\colon\F^n\to\F^m$, $x\mapsto Ax$,
-        is linear: $A(x+y)=\sum_j(x_j+y_j)A_{\cdot j}=Ax+Ay$, and
-        $A(cx)=cAx$ in the same way. Note that $T_Ae_j=A_{\cdot j}$: the
-        columns of $A$ are the images of the standard basis vectors.
-  \item The rotation $R_\theta$ of $\R^2$ by the angle $\theta$ is linear:
-        it is $T_A$ for
-        $A=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
-        \cos\theta\end{psmallmatrix}$. Indeed, in polar form
-        $x=(\rho\cos\alpha,\rho\sin\alpha)$ and
-        $R_\theta x=(\rho\cos(\alpha+\theta),\rho\sin(\alpha+\theta))$,
-        and the addition formulas give
-        $R_\theta x=(x_1\cos\theta-x_2\sin\theta,\,
-        x_1\sin\theta+x_2\cos\theta)=Ax$. The shear
-        $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ is $T_A$ for
-        $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
-        (\cref{linear-maps:fig:grid}).
-  \item Differentiation $D\colon\Poly(\R)\to\Poly(\R)$, $p\mapsto p'$, is
-        linear, and so is integration $p\mapsto\int_0^1p$ from $\Poly(\R)$
-        to $\R$, a linear form.
-  \item Evaluation at a point $r\in\F$, $p\mapsto p(r)$, is a linear form
-        on $\Poly(\F)$.
-  \item On $\F^\infty$ the \emph{backward shift}
-        $L(x_1,x_2,x_3,\dots)=(x_2,x_3,\dots)$ and the \emph{forward
-        shift} $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ are operators.
-  \item The map $x\mapsto x+(1,0)$ on $\R^2$ is not linear: it does not
-        send $0$ to $0$. Nor is $(x_1,x_2)\mapsto x_1x_2$: doubling $x$
-        multiplies $x_1x_2$ by $4$.
-\end{enumerate}
-\end{example}
-
-\begin{figure}[ht]
+\begin{figure}[t]
 \centering
 \begin{tikzpicture}[scale=0.85,>=Stealth]
   \newcommand{\gridpic}{%
@@ -139,6 +113,58 @@ $(-0.5,0.87)$. Right: the shear, whose columns are $(1,0)$ and $(1,1)$.}
 \label{linear-maps:fig:grid}
 \end{figure}
 
+\begin{example}[Linear maps]
+\label{linear-maps:ex:linear}
+\leavevmode
+\begin{enumerate}
+  \item The zero map $0\colon V\to W$ and the identity $\id_V\colon V\to
+        V$ are linear.
+  \item For $A\in\Fmn mn$, the map $T_A\colon\F^n\to\F^m$, $x\mapsto Ax$,
+        is linear:
+        $A(x+y)=\sum_j(x_j+y_j)A_{\cdot j}
+        =\sum_jx_jA_{\cdot j}+\sum_jy_jA_{\cdot j}=Ax+Ay$, and
+        $A(cx)=\sum_j(cx_j)A_{\cdot j}=c\sum_jx_jA_{\cdot j}=c\,Ax$. Note
+        that $T_Ae_j=A_{\cdot j}$, because $e_j$ has the entry $1$ in
+        position $j$ and $0$ elsewhere: the columns of $A$ are the images
+        of the standard basis vectors.
+  \item The rotation $R_\theta$ of $\R^2$ by the angle $\theta$ is linear:
+        it is $T_A$ for
+        $A=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
+        \cos\theta\end{psmallmatrix}$. Indeed, in polar form
+        $x=(\rho\cos\alpha,\rho\sin\alpha)$ and
+        $R_\theta x=(\rho\cos(\alpha+\theta),\rho\sin(\alpha+\theta))$,
+        and the addition formulas give
+        \begin{align*}
+          \rho\cos(\alpha+\theta)
+          &=\rho\cos\alpha\cos\theta-\rho\sin\alpha\sin\theta
+           =x_1\cos\theta-x_2\sin\theta,\\
+          \rho\sin(\alpha+\theta)
+          &=\rho\cos\alpha\sin\theta+\rho\sin\alpha\cos\theta
+           =x_1\sin\theta+x_2\cos\theta,
+        \end{align*}
+        which are the two entries of $Ax$. The shear
+        $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ is $T_A$ for
+        $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
+        (\cref{linear-maps:fig:grid}).
+  \item Differentiation $D\colon\Poly(\R)\to\Poly(\R)$, $p\mapsto p'$, is
+        linear, because $(p+q)'=p'+q'$ and $(cp)'=cp'$; so is integration
+        $p\mapsto\int_0^1p$ from $\Poly(\R)$ to $\R$, a linear form,
+        because $\int_0^1(p+q)=\int_0^1p+\int_0^1q$ and
+        $\int_0^1cp=c\int_0^1p$ (\emph{Real Analysis}, Chapters~7 and~8).
+  \item Evaluation at a point $r\in\F$, $p\mapsto p(r)$, is a linear form
+        on $\Poly(\F)$: $(p+q)(r)=p(r)+q(r)$ and $(cp)(r)=c\,p(r)$, by the
+        definition of the pointwise operations.
+  \item On $\F^\infty$ the \emph{backward shift}
+        $L(x_1,x_2,x_3,\dots)=(x_2,x_3,\dots)$ and the \emph{forward
+        shift} $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ are operators.
+  \item The map $x\mapsto x+(1,0)$ on $\R^2$ is not linear: it does not
+        send $0$ to $0$. Nor is $q\colon(x_1,x_2)\mapsto x_1x_2$,
+        although $q(0)=0$: doubling $x$ multiplies $x_1x_2$ by $4$, for
+        instance $q(2,2)=4$ while $2\,q(1,1)=2$. Sending $0$ to $0$ is
+        necessary for linearity, not sufficient.
+\end{enumerate}
+\end{example}
+
 The figure illustrates the following fact: a linear map is determined by
 the images of a basis, and these images can be chosen freely.
 
@@ -154,7 +180,9 @@ $k=1,\dots,n$, namely
 
 \begin{proof}
 \emph{Step 1: uniqueness.} If $T$ is linear with $Tv_k=w_k$, then
-$T(\sum a_kv_k)=\sum a_kTv_k=\sum a_kw_k$, so $T$ is given by the formula.
+$T(\sum a_kv_k)=\sum a_kTv_k=\sum a_kw_k$, so $T$ is given by the formula
+on every linear combination of $v_1,\dots,v_n$, that is, on every vector
+of $V$ (the list spans $V$).
 
 \emph{Step 2: the formula defines a map.} Every $v\in V$ has unique
 coordinates $a_1,\dots,a_n$ in the basis
@@ -165,8 +193,28 @@ gives $Tv_k=w_k$.
 \emph{Step 3: linearity.} If $u=\sum a_kv_k$ and $v=\sum b_kv_k$, then
 $u+v=\sum(a_k+b_k)v_k$ and $cu=\sum(ca_k)v_k$ are the expansions of $u+v$
 and $cu$, so
-$T(u+v)=\sum(a_k+b_k)w_k=Tu+Tv$ and $T(cu)=\sum ca_kw_k=c\,Tu$.
+$T(u+v)=\sum(a_k+b_k)w_k=\sum a_kw_k+\sum b_kw_k=Tu+Tv$ and
+$T(cu)=\sum ca_kw_k=c\sum a_kw_k=c\,Tu$.
 \end{proof}
+
+The uniqueness part is used constantly in the following form: \emph{two
+linear maps $S,T\colon V\to W$ that agree on a basis of $V$ (or only on
+a list that spans $V$) are equal.} If $Sv_k=Tv_k$ for all $k$ and
+$v=\sum_ka_kv_k$, then $Sv=\sum_ka_kSv_k=\sum_ka_kTv_k=Tv$.
+
+\begin{pitfall}[Both halves of ``basis'' are used]
+\emph{Spanning gives uniqueness.} If $v_1,\dots,v_n$ is independent but
+does not span $V$, a linear map with $Tv_k=w_k$ still exists, but it is
+not unique. In $\R^2$ with the single vector $v_1=e_1$ and $w_1=0$, both
+the zero map and the map $(x_1,x_2)\mapsto x_2$ send $e_1$ to $0$.
+
+\emph{Independence gives existence.} If $v_1,\dots,v_n$ spans $V$ but is
+dependent, the values cannot be chosen freely: a linear map preserves
+every linear relation. In $\R^2$ take $v_1=(1,0)$, $v_2=(0,1)$,
+$v_3=(1,1)$, so $v_3=v_1+v_2$. A linear $T\colon\R^2\to\R$ has
+$Tv_3=Tv_1+Tv_2$; so no linear map has $Tv_1=1$, $Tv_2=1$, $Tv_3=0$,
+because $0\ne1+1$.
+\end{pitfall}
 
 \begin{proposition}[Values on a basis of any space]
 \label{linear-maps:prop:basis-values-any}
@@ -177,12 +225,29 @@ $T(\sum_ba_bb)=\sum_ba_bf(b)$ (finite sums).
 \end{proposition}
 
 \begin{proof}
-The three steps of the proof of \cref{linear-maps:thm:basis-values} apply
-word for word, with the unique finite coordinates $(a_b)_{b\in B}$ of
-\cref{dimension:prop:hamel-coordinates} in place of $a_1,\dots,a_n$: a
-linear $T$ with $Tb=f(b)$ must be given by the formula; the formula is well
-defined and gives $Tb=f(b)$; and the coordinates of $u+v$ and $cu$ are
-$a_b+a'_b$ and $ca_b$, which gives linearity.
+The proof follows the three steps of the proof of
+\cref{linear-maps:thm:basis-values}, with the coordinates
+$(a_b)_{b\in B}$ of \cref{dimension:prop:hamel-coordinates} (a family of
+scalars, only finitely many of them non-zero, uniquely determined by the
+vector) in place of $a_1,\dots,a_n$. All the sums below have finitely
+many non-zero terms.
+
+\emph{Step 1: uniqueness.} If $T$ is linear with $Tb=f(b)$ for every
+$b\in B$, then $T(\sum_ba_bb)=\sum_ba_bTb=\sum_ba_bf(b)$, because a
+linear map preserves (finite) linear combinations. Every vector of $V$
+is such a combination, so $T$ is given by the formula.
+
+\emph{Step 2: the formula defines a map.} Every $v\in V$ has unique
+coordinates $(a_b)_{b\in B}$, so $Tv=\sum_ba_bf(b)$ is well defined. An
+element $b_0$ of $B$ has the coordinates $a_{b_0}=1$ and $a_b=0$ for
+$b\ne b_0$, so $Tb_0=f(b_0)$.
+
+\emph{Step 3: linearity.} Let $u=\sum_ba_bb$ and $v=\sum_ba'_bb$, and
+$c\in\F$. Then $u+v=\sum_b(a_b+a'_b)b$ and $cu=\sum_b(ca_b)b$, and only
+finitely many of these coefficients are non-zero; by uniqueness these are
+the coordinates of $u+v$ and $cu$. Hence
+$T(u+v)=\sum_b(a_b+a'_b)f(b)=\sum_ba_bf(b)+\sum_ba'_bf(b)=Tu+Tv$ and
+$T(cu)=\sum_bca_bf(b)=c\sum_ba_bf(b)=c\,Tu$.
 \end{proof}
 
 \begin{proposition}[Operations on linear maps]
@@ -206,8 +271,12 @@ $a_b+a'_b$ and $ca_b$, which gives linearity.
 for the same reason as in \cref{vector-spaces:ex:functions} (each axiom
 holds pointwise in $W$). The zero map is linear, and if $S$, $T$ are
 linear, then $(S+T)(u+v)=Su+Sv+Tu+Tv=(S+T)u+(S+T)v$ and
-$(S+T)(cv)=cSv+cTv=c(S+T)v$; similarly for $aT$. Apply the subspace
-test.
+$(S+T)(cv)=cSv+cTv=c(S+T)v$, so $S+T$ is linear; and
+$(aT)(u+v)=a(Tu+Tv)=aTu+aTv=(aT)u+(aT)v$ and
+$(aT)(cv)=a(c\,Tv)=(ac)Tv=(ca)Tv=c\,(aT)v$, so $aT$ is linear (the last
+computation uses the commutativity of $\F$). Therefore, by the subspace
+test (\cref{vector-spaces:prop:subspace-test}), $\Lin(V,W)$ is a
+subspace of the space of all maps $V\to W$.
 
 (ii) $ST(u+v)=S(Tu+Tv)=STu+STv$ and $ST(cu)=S(cTu)=cSTu$.
 
@@ -244,13 +313,26 @@ subspace of $W$, and $T$ is injective if and only if $\Ker T=\{0\}$.
 \end{proposition}
 
 \begin{proof}
-\emph{Subspaces.} $T0=0$, so $0\in\Ker T$ and $0\in\Img T$. If
-$Tu=Tv=0$, then $T(u+v)=0$ and $T(cu)=0$. If $w=Tu$ and $w'=Tv$, then
-$w+w'=T(u+v)$ and $cw=T(cu)$.
+We use the subspace test (\cref{vector-spaces:prop:subspace-test}).
 
-\emph{Injectivity.} If $T$ is injective and $Tv=0=T0$, then $v=0$.
-Conversely, if $\Ker T=\{0\}$ and $Tu=Tv$, then $T(u-v)=0$, so $u-v=0$.
+\emph{The kernel.} $T0=0$, so $0\in\Ker T$. If $u,v\in\Ker T$ and
+$c\in\F$, then $T(u+v)=Tu+Tv=0+0=0$ and $T(cu)=c\,Tu=c\,0=0$, so
+$u+v\in\Ker T$ and $cu\in\Ker T$.
+
+\emph{The image.} $0=T0\in\Img T$. If $w=Tu$ and $w'=Tv$ are in
+$\Img T$ and $c\in\F$, then $w+w'=Tu+Tv=T(u+v)$ and $cw=c\,Tu=T(cu)$
+are in $\Img T$.
+
+\emph{Injectivity.} Suppose $T$ is injective, and let $v\in\Ker T$. Then
+$Tv=0=T0$, so $v=0$; hence $\Ker T=\{0\}$. Conversely, suppose
+$\Ker T=\{0\}$ and $Tu=Tv$. Then $T(u-v)=Tu-Tv=0$, so $u-v\in\Ker T$,
+that is $u-v=0$ and $u=v$; hence $T$ is injective.
 \end{proof}
+
+The last statement is special to linear maps: to test injectivity it is
+enough to look at the solutions of the single equation $Tv=0$. For a map
+that is not linear this fails: $f\colon\R\to\R$, $f(x)=x^2$, takes the
+value $0$ only at $0$ and is not injective, since $f(1)=f(-1)$.
 
 \begin{example}[Kernels and images]
 \label{linear-maps:ex:kernel}
@@ -259,15 +341,19 @@ Conversely, if $\Ker T=\{0\}$ and $Tu=Tv$, then $T(u-v)=0$, so $u-v=0$.
   \item For $D\colon\Poly(\R)\to\Poly(\R)$, $\Ker D$ is the constant
         polynomials (if $p=a_0+a_1t+\dots+a_mt^m$ has $p'=a_1+2a_2t+\dots+
         ma_mt^{m-1}$ equal to the zero function, then $ka_k=0$ for $k\ge1$
-        by \cref{dimension:lem:roots}, so $p=a_0$), and $\Img D=\Poly(\R)$
-        (every polynomial is the derivative of a polynomial).
+        by \cref{dimension:lem:roots}, so $p=a_0$), and $\Img D=\Poly(\R)$:
+        the polynomial $a_0+a_1t+\dots+a_mt^m$ is the derivative of
+        $a_0t+\frac{a_1}2t^2+\dots+\frac{a_m}{m+1}t^{m+1}$. So $D$ is
+        surjective and not injective.
   \item For $T_A\colon\F^n\to\F^m$, $\Ker T_A$ is the solution set of the
         homogeneous system $Ax=0$, and $\Img T_A$ is the span of the
         columns of $A$ (\cref{linear-maps:def:matrix-vector}).
   \item The backward shift $L$ on $\F^\infty$ is surjective but not
-        injective ($\Ker L=\spn(e_1)$); the forward shift $R$ is injective
-        but not surjective ($\Img R$ is the set of sequences starting with
-        $0$).
+        injective: $(y_1,y_2,\dots)=L(0,y_1,y_2,\dots)$, and
+        $Lx=(x_2,x_3,\dots)=0$ if and only if $x=(x_1,0,0,\dots)$, so
+        $\Ker L=\spn(e_1)$. The forward shift $R$ is injective but not
+        surjective: $Rx=(0,x_1,x_2,\dots)=0$ forces $x=0$, and $\Img R$
+        is the set of sequences starting with $0$.
 \end{enumerate}
 \end{example}
 
@@ -281,15 +367,21 @@ finite-dimensional and
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: bases.} $\Ker T$ is a subspace of $V$, so it has a basis
+\emph{Step 1: bases.} $\Ker T$ is a subspace of the finite-dimensional
+space $V$, so $\Ker T$ is finite-dimensional
+(\cref{dimension:prop:subspace-fd}) and has a basis
 $u_1,\dots,u_k$; extend it to a basis $u_1,\dots,u_k,v_1,\dots,v_r$ of $V$
 (\cref{dimension:prop:shrink-extend}). Then $\dim\Ker T=k$ and
 $\dim V=k+r$. We show that $Tv_1,\dots,Tv_r$ is a basis of $\Img T$; this
 gives $\dim\Img T=r$ and the formula.
 
-\emph{Step 2: spanning.} Let $w=Tv$ with
-$v=\sum_ia_iu_i+\sum_jb_jv_j$. Since $Tu_i=0$,
-$w=\sum_jb_jTv_j$.
+\emph{Step 2: spanning.} Let $w\in\Img T$, say $w=Tv$, and write
+$v=\sum_ia_iu_i+\sum_jb_jv_j$ in the basis of $V$. Since $Tu_i=0$,
+\[
+  w=Tv=\sum_ia_iTu_i+\sum_jb_jTv_j=\sum_jb_jTv_j .
+\]
+So $Tv_1,\dots,Tv_r$ spans $\Img T$; in particular $\Img T$ is
+finite-dimensional.
 
 \emph{Step 3: independence.} If $\sum_jc_jTv_j=0$, then
 $T(\sum_jc_jv_j)=0$, so $\sum_jc_jv_j\in\Ker T$ and
@@ -297,6 +389,13 @@ $\sum_jc_jv_j=\sum_id_iu_i$ for some $d_i$. Then
 $\sum_jc_jv_j-\sum_id_iu_i=0$ is a relation in a basis of $V$, so all
 $c_j$ (and $d_i$) are $0$.
 \end{proof}
+
+The hypothesis is on the domain $V$ only: $W$ may be infinite-dimensional.
+The proof also shows where the image comes from: \emph{$T$ maps a
+complement of $\Ker T$ isomorphically onto $\Img T$}. With
+$V'=\spn(v_1,\dots,v_r)$ we have $V=\Ker T\oplus V'$
+(\cref{dimension:prop:complement}), and $T$ sends the basis
+$v_1,\dots,v_r$ of $V'$ to the basis $Tv_1,\dots,Tv_r$ of $\Img T$.
 
 \begin{definition}[Rank, nullity]
 \label{linear-maps:def:rank}
@@ -351,12 +450,34 @@ the kernel and one survives in the image: $2=1+1$
 \begin{intuition}
 A linear map squeezes its domain in the directions of the kernel and keeps
 the others: the dimension of the domain splits into what is lost
-($\dim\Ker T$) and what is kept ($\dim\Img T$). Each fibre $T^{-1}(w)$, for
-$w\in\Img T$, is a translate $v+\Ker T$ of the kernel, for any $v$ with
-$Tv=w$: $Tv'=w$ if and only if $T(v'-v)=0$, that is $v'\in v+\Ker T$
-(\cref{linear-maps:fig:rank-nullity}); these translates are the subject
-of \cref{ch:duality}.
+($\dim\Ker T$) and what is kept ($\dim\Img T$).
 \end{intuition}
+
+The kernel also describes all the solutions of an equation $Tv=w$, as
+soon as one solution is known.
+
+\begin{quote}
+\emph{Solutions of a linear equation.} Let $T\in\Lin(V,W)$, $w\in W$,
+and suppose $v_0\in V$ satisfies $Tv_0=w$. Then the set of solutions of
+$Tv=w$ is
+\[
+  \{v\in V:Tv=w\}=\{v_0+u:\ u\in\Ker T\},
+\]
+written $v_0+\Ker T$. In particular the solution is unique if and only
+if $\Ker T=\{0\}$.
+\end{quote}
+If $u\in\Ker T$, then $T(v_0+u)=Tv_0+Tu=w+0=w$. Conversely, if $Tv=w$,
+then $T(v-v_0)=Tv-Tv_0=w-w=0$, so $u=v-v_0\in\Ker T$ and $v=v_0+u$. If
+$\Ker T=\{0\}$ the set is $\{v_0\}$; if $\Ker T$ contains some $u\ne0$,
+then $v_0$ and $v_0+u$ are two different solutions.
+
+For $T=T_A$ this is the rule ``general solution of $Ax=b$ = one
+particular solution + general solution of the homogeneous system
+$Ax=0$''. In \cref{linear-maps:fig:rank-nullity} the solutions of
+$Tv=(1,1)$ form the line $x_1+x_2=2$, which is the kernel $x_1+x_2=0$
+translated by the particular solution $v=(1.5,0.5)$. When $w\notin\Img T$
+there is no $v_0$, and the set of solutions is empty. The sets
+$v_0+\Ker T$ are studied for their own sake in \cref{ch:duality}.
 
 \begin{corollary}[Consequences of rank--nullity]
 \label{linear-maps:cor:rank-nullity}
@@ -372,13 +493,32 @@ Let $V$, $W$ be finite-dimensional and $T\in\Lin(V,W)$.
 \end{corollary}
 
 \begin{proof}
-(i) $\dim\Ker T=\dim V-\dim\Img T\ge\dim V-\dim W>0$.
+Throughout, $\dim V=\dim\Ker T+\dim\Img T$
+(\cref{linear-maps:thm:rank-nullity}), and $\dim\Img T\le\dim W$ because
+$\Img T$ is a subspace of $W$ (\cref{dimension:prop:subspace-dim}).
+
+(i) $\dim\Ker T=\dim V-\dim\Img T\ge\dim V-\dim W>0$, so
+$\Ker T\ne\{0\}$; therefore, by
+\cref{linear-maps:prop:kernel-subspace}, $T$ is not injective.
+
 (ii) $\dim\Img T=\dim V-\dim\Ker T\le\dim V<\dim W$, so $\Img T\ne W$.
-(iii) The system is $Ax=0$ with $A\in\Fmn mn$; apply (i) to $T_A\colon\F^n
-\to\F^m$.
-(iv) $T$ is injective iff $\dim\Ker T=0$, iff $\dim\Img T=\dim V=\dim W$,
-iff $\Img T=W$ (\cref{dimension:prop:subspace-dim}).
+
+(iii) The system is $Ax=0$ with $A\in\Fmn mn$, and its solution set is
+$\Ker T_A$ for $T_A\colon\F^n\to\F^m$. Since $\dim\F^n=n>m=\dim\F^m$,
+(i) gives $\Ker T_A\ne\{0\}$.
+
+(iv) Let $\dim V=\dim W$. Then $T$ is injective if and only if
+$\dim\Ker T=0$ (\cref{linear-maps:prop:kernel-subspace}), if and only
+if $\dim\Img T=\dim V$ (rank--nullity), that is $\dim\Img T=\dim W$, if
+and only if $\Img T=W$ (\cref{dimension:prop:subspace-dim}: a subspace
+of $W$ of dimension $\dim W$ is $W$).
 \end{proof}
+
+Parts (i) and (ii) say that a linear map cannot squeeze a space
+injectively into a smaller one, nor cover a larger one. Part (iv) needs
+finite dimension: on $\Poly(\R)$ differentiation is surjective and not
+injective, and on $\F^\infty$ the forward shift is injective and not
+surjective (\cref{linear-maps:ex:kernel}).
 
 % =====================================================================
 \section{Matrices}
@@ -411,10 +551,15 @@ $\mat{T;\mathcal B}$.
         $T_Ae_k=A_{\cdot k}$.
   \item Let $D\colon\Poly_3(\R)\to\Poly_2(\R)$, $p\mapsto p'$, with the
         bases $1,t,t^2,t^3$ and $1,t,t^2$. Since $D1=0$, $Dt=1$,
-        $Dt^2=2t$, $Dt^3=3t^2$,
+        $Dt^2=2t$, $Dt^3=3t^2$, the four columns are the coordinates of
+        these images in $1,t,t^2$; for instance
+        $Dt^2=0\cdot1+2\cdot t+0\cdot t^2$ gives the third column
+        $(0,2,0)$:
         \[
           \mat{D}=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}.
         \]
+        The matrix has as many columns as the basis of the domain has
+        vectors ($4$) and as many rows as the basis of the target ($3$).
   \item The matrix of the identity of $V$, with the same basis on both
         sides, is the identity matrix $I_n$, with $1$ on the diagonal and
         $0$ elsewhere.
@@ -428,11 +573,26 @@ $\coord{Tv}{\mathcal C}=\mat{T}\,\coord v{\mathcal B}$ for every $v\in V$.
 \end{proposition}
 
 \begin{proof}
-If $v=\sum_kx_kv_k$, then
-$Tv=\sum_kx_kTv_k=\sum_kx_k\sum_j\mat T_{jk}w_j
-=\sum_j\bigl(\sum_k\mat T_{jk}x_k\bigr)w_j$, and the coefficient of $w_j$
-is the $j$-th entry of $\mat T\,x$.
+Let $x=\coord v{\mathcal B}$, that is $v=\sum_kx_kv_k$. Then
+\[
+  Tv=\sum_{k=1}^nx_kTv_k=\sum_{k=1}^nx_k\sum_{j=1}^m\mat T_{jk}w_j
+  =\sum_{j=1}^m\Bigl(\sum_{k=1}^n\mat T_{jk}x_k\Bigr)w_j .
+\]
+So the $j$-th coordinate of $Tv$ in $\mathcal C$ is
+$\sum_k\mat T_{jk}x_k$, which is the $j$-th entry of $\mat T\,x$
+(\cref{linear-maps:def:matrix-vector}).
 \end{proof}
+
+For instance, with $D$ and the bases of \cref{linear-maps:ex:matrix}(ii),
+the polynomial $p=5-t+4t^3$ has $\coord p{}=(5,-1,0,4)$, and
+\[
+  \mat D\,\coord p{}=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}
+  \begin{pmatrix}5\\-1\\0\\4\end{pmatrix}
+  =\begin{pmatrix}-1\\0\\12\end{pmatrix},
+\]
+the coordinates of $-1+12t^2=p'$. The proposition says that, once bases
+are chosen, applying $T$ \emph{is} multiplying the coordinate column by
+$\mat T$.
 
 We now define the product of matrices so that it corresponds to
 composition.
@@ -444,7 +604,9 @@ For $A\in\Fmn mn$ and $B\in\Fmn np$, the product $AB\in\Fmn mp$ is
   (AB)_{ik}=\sum_{j=1}^nA_{ij}B_{jk}.
 \]
 Equivalently, the $k$-th column of $AB$ is $A$ times the $k$-th column of
-$B$.
+$B$: $(AB)_{ik}=\sum_jA_{ij}(B_{\cdot k})_j=(A\,B_{\cdot k})_i$ by
+\cref{linear-maps:def:matrix-vector}. The product is defined only when
+the number of columns of $A$ equals the number of rows of $B$.
 \end{definition}
 
 \begin{theorem}[The matrix of a composite]
@@ -473,15 +635,22 @@ $T$,
 \]
 which is the $k$-th column of $\mat S\mat T$.
 
-\emph{Step 2: $T_{AB}=T_AT_B$.} In the standard bases the matrix of
-$T_AT_B$ is $AB$ by Step~1, which is also the matrix of $T_{AB}$; a map is
-determined by its matrix (\cref{linear-maps:thm:L-matrices}), so
-$T_{AB}=T_AT_B$. Likewise $T_{I_n}$ and $\id$ both have matrix $I_n$.
+\emph{Step 2: $T_{AB}=T_AT_B$.} In the standard bases the matrices of
+$T_A$ and $T_B$ are $A$ and $B$ (\cref{linear-maps:ex:matrix}(i)), so the
+matrix of $T_AT_B$ is $AB$ by Step~1; and $AB$ is also the matrix of
+$T_{AB}$. Two linear maps with the same matrix are equal: their values
+on each basis vector $e_k$ have the same coordinates (the $k$-th
+column), so the two maps agree on a basis, and
+\cref{linear-maps:thm:basis-values} applies. Hence $T_{AB}=T_AT_B$, that
+is $(AB)x=A(Bx)$ for every column $x$. Likewise $T_{I_n}$ and $\id$ both
+have the matrix $I_n$, so $T_{I_n}=\id$, that is $I_nx=x$.
 
-\emph{Step 3: associativity and distributivity.} Take
-$A$, $B$, $C$ as the matrices of $T_A$, $T_B$, $T_C$ in the standard
-bases: $(AB)C$ and $A(BC)$ are both the matrix of $T_AT_BT_C$, by what we
-just proved and associativity of composition. For distributivity, compute
+\emph{Step 3: associativity and distributivity.} Let $A\in\Fmn mn$,
+$B\in\Fmn np$, $C\in\Fmn pq$. By Step~2,
+$T_{(AB)C}=T_{AB}T_C=(T_AT_B)T_C$ and $T_{A(BC)}=T_AT_{BC}=T_A(T_BT_C)$.
+Composition of maps is associative, so $T_{(AB)C}=T_{A(BC)}$; the two
+maps have the matrices $(AB)C$ and $A(BC)$ in the standard bases, hence
+$(AB)C=A(BC)$. For distributivity, compute
 entries: $(A(B+C))_{ik}=\sum_jA_{ij}(B_{jk}+C_{jk})=(AB)_{ik}+(AC)_{ik}$,
 and in the same way $((A+B)C)_{ik}=(AC)_{ik}+(BC)_{ik}$.
 \end{proof}
@@ -500,12 +669,22 @@ $\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}
 \begin{example}[A product]
 \label{linear-maps:ex:product}
 With $A=\begin{psmallmatrix}1&2\\0&1\\3&0\end{psmallmatrix}$ and
-$B=\begin{psmallmatrix}2&0&1\\1&1&0\end{psmallmatrix}$, the entry $(1,1)$
-of $AB$ is $A_{11}B_{11}+A_{12}B_{21}=1\cdot2+2\cdot1=4$; computing all
-nine entries in the same way,
+$B=\begin{psmallmatrix}2&0&1\\1&1&0\end{psmallmatrix}$, the entry $(i,k)$
+of $AB$ is ``row $i$ of $A$ times column $k$ of $B$'':
 \[
-  AB=\begin{pmatrix}4&2&1\\1&1&0\\6&0&3\end{pmatrix},\qquad
-  BA=\begin{pmatrix}5&4\\1&3\end{pmatrix}.
+  AB=\begin{pmatrix}
+    1\cdot2+2\cdot1&1\cdot0+2\cdot1&1\cdot1+2\cdot0\\
+    0\cdot2+1\cdot1&0\cdot0+1\cdot1&0\cdot1+1\cdot0\\
+    3\cdot2+0\cdot1&3\cdot0+0\cdot1&3\cdot1+0\cdot0
+  \end{pmatrix}
+  =\begin{pmatrix}4&2&1\\1&1&0\\6&0&3\end{pmatrix},
+\]
+\[
+  BA=\begin{pmatrix}
+    2\cdot1+0\cdot0+1\cdot3&2\cdot2+0\cdot1+1\cdot0\\
+    1\cdot1+1\cdot0+0\cdot3&1\cdot2+1\cdot1+0\cdot0
+  \end{pmatrix}
+  =\begin{pmatrix}5&4\\1&3\end{pmatrix}.
 \]
 The two products do not even have the same size.
 \end{example}
@@ -516,9 +695,17 @@ The \emph{transpose} of $A\in\Fmn mn$ is $A\tp\in\Fmn nm$,
 $(A\tp)_{ij}=A_{ji}$: its rows are the columns of $A$.
 \end{definition}
 
-For matrices $A\in\Fmn mn$ and $B\in\Fmn np$,
-$(AB)\tp=B\tp A\tp$: the $(i,k)$ entry of both sides is
-$\sum_jA_{kj}B_{ji}$. The transpose is the matrix of the dual map of
+For matrices $A\in\Fmn mn$ and $B\in\Fmn np$, $(AB)\tp=B\tp A\tp$ (the
+order is reversed): for $1\le i\le p$ and $1\le k\le m$,
+\[
+  \bigl((AB)\tp\bigr)_{ik}=(AB)_{ki}=\sum_{j=1}^nA_{kj}B_{ji},
+  \qquad
+  (B\tp A\tp)_{ik}=\sum_{j=1}^n(B\tp)_{ij}(A\tp)_{jk}
+  =\sum_{j=1}^nB_{ji}A_{kj}.
+\]
+Also $(A\tp){}\tp=A$, and, for two matrices $A,C$ of the same size,
+$(A+C)\tp=A\tp+C\tp$ and $(cA)\tp=cA\tp$, entry by entry. The transpose is the
+matrix of the dual map of
 \cref{ch:duality}.
 
 % =====================================================================
@@ -565,15 +752,41 @@ isomorphism $V\to\F^n$.
 \end{theorem}
 
 \begin{proof}
-If $T\colon V\to W$ is an isomorphism, $\Ker T=\{0\}$ and $\Img T=W$, so
-$\dim V=0+\dim W$ by rank--nullity. Conversely, let $v_1,\dots,v_n$ and
-$w_1,\dots,w_n$ be bases of $V$ and $W$. By
+\emph{Step 1: isomorphic spaces have the same dimension.} If
+$T\colon V\to W$ is an isomorphism, then $T$ is bijective
+(\cref{linear-maps:prop:bijective}), so $\Ker T=\{0\}$ and $\Img T=W$;
+therefore, by rank--nullity (\cref{linear-maps:thm:rank-nullity}),
+$\dim V=\dim\Ker T+\dim\Img T=0+\dim W$.
+
+\emph{Step 2: spaces of the same dimension are isomorphic.} Let
+$v_1,\dots,v_n$ and $w_1,\dots,w_n$ be bases of $V$ and $W$. By
 \cref{linear-maps:thm:basis-values} there are linear maps $T\colon V\to W$
-with $Tv_k=w_k$ and $S\colon W\to V$ with $Sw_k=v_k$. Then $ST$ and
-$\id_V$ agree on a basis, so $ST=\id_V$ by the uniqueness in
-\cref{linear-maps:thm:basis-values}; likewise $TS=\id_W$. The coordinate
-map is the case $W=\F^n$, $w_k=e_k$.
+with $Tv_k=w_k$ and $S\colon W\to V$ with $Sw_k=v_k$. Then
+$STv_k=Sw_k=v_k=\id_Vv_k$: the linear maps $ST$ and $\id_V$ agree on a
+basis, so $ST=\id_V$ by the uniqueness in
+\cref{linear-maps:thm:basis-values}; likewise $TSw_k=w_k$ gives
+$TS=\id_W$.
+
+\emph{Step 3: the coordinate map.} Take $W=\F^n$ and $w_k=e_k$ in
+Step~2. The isomorphism $T$ of Step~2 sends $v=\sum_ka_kv_k$ to
+$\sum_ka_ke_k=(a_1,\dots,a_n)=\coord v{\mathcal B}$: it is the coordinate
+map. In particular the coordinate map is linear:
+$\coord{u+v}{\mathcal B}=\coord u{\mathcal B}+\coord v{\mathcal B}$ and
+$\coord{cv}{\mathcal B}=c\,\coord v{\mathcal B}$.
 \end{proof}
+
+\begin{intuition}
+An isomorphism is a dictionary: it translates every linear statement
+about $V$ into a statement about $W$, and back. If $T\colon V\to W$ is
+an isomorphism, a list $v_1,\dots,v_m$ is independent (spans $V$, is a
+basis of $V$) if and only if $Tv_1,\dots,Tv_m$ is independent (spans
+$W$, is a basis of $W$): $\sum_ka_kTv_k=T(\sum_ka_kv_k)$ is $0$ exactly
+when $\sum_ka_kv_k$ is, and $w=\sum_ka_kTv_k$ exactly when
+$T^{-1}w=\sum_ka_kv_k$. Through the coordinate map, every computation in
+a space of dimension $n$ becomes a computation with columns in $\F^n$.
+The isomorphism is not unique, however: it depends on the bases chosen,
+and $\Poly_2(\R)$ is isomorphic to $\R^3$ without being equal to it.
+\end{intuition}
 
 \begin{theorem}[Linear maps are matrices]
 \label{linear-maps:thm:L-matrices}
@@ -583,9 +796,14 @@ $\Lin(V,W)\to\Fmn mn$. In particular $\dim\Lin(V,W)=mn$.
 \end{theorem}
 
 \begin{proof}
-It is linear: the $k$-th column of $\mat{S+T}$ is
+Write $\mathcal B=(v_1,\dots,v_n)$. The map $T\mapsto\mat T$ is linear:
+the $k$-th column of $\mat{S+T}$ is
 $\coord{Sv_k+Tv_k}{\mathcal C}=\coord{Sv_k}{\mathcal C}+\coord{Tv_k}
-{\mathcal C}$, since the coordinate map is linear; similarly for $aT$. It
+{\mathcal C}$, since the coordinate map is linear
+(\cref{linear-maps:thm:iso-dim}), so $\mat{S+T}=\mat S+\mat T$; and the
+$k$-th column of $\mat{aT}$ is
+$\coord{a\,Tv_k}{\mathcal C}=a\,\coord{Tv_k}{\mathcal C}$, so
+$\mat{aT}=a\,\mat T$. The map $T\mapsto\mat T$
 is bijective: a matrix $A$ prescribes, column by column, the coordinates
 of the images $Tv_k$, and by \cref{linear-maps:thm:basis-values} there is
 exactly one $T$ with these images. Then $\dim\Lin(V,W)=\dim\Fmn mn=mn$
@@ -603,12 +821,26 @@ $S\in\Lin(V)$ with $TS=\id$. In (d) and (e), $S=T^{-1}$.
 \end{theorem}
 
 \begin{proof}
-(b)$\iff$(c) is \cref{linear-maps:cor:rank-nullity}(iv), and together they
-are (a) by \cref{linear-maps:prop:bijective}. If $ST=\id$, then $Tv=0$
-implies $v=STv=0$, so (d) implies (b). If $TS=\id$, then every $v=T(Sv)$
-is in $\Img T$, so (e) implies (c). Conversely (a) gives (d) and (e) with
-$S=T^{-1}$. Finally, if $ST=\id$ and $T$ is invertible, then
-$S=STT^{-1}=T^{-1}$; similarly in (e).
+\emph{(b)$\iff$(c)} is \cref{linear-maps:cor:rank-nullity}(iv), applied
+with $W=V$.
+
+\emph{(a)$\iff$((b) and (c))} is \cref{linear-maps:prop:bijective}:
+invertible means bijective. With the previous point, (a), (b) and (c)
+are equivalent.
+
+\emph{(d)$\Rightarrow$(b).} If $ST=\id$ and $Tv=0$, then
+$v=S(Tv)=S0=0$; so $\Ker T=\{0\}$ and $T$ is injective.
+
+\emph{(e)$\Rightarrow$(c).} If $TS=\id$, then every $v\in V$ is
+$v=T(Sv)\in\Img T$; so $T$ is surjective.
+
+\emph{(a)$\Rightarrow$(d) and (e)}, with $S=T^{-1}$.
+
+\emph{$S=T^{-1}$.} If $ST=\id$, then $T$ is invertible by
+(d)$\Rightarrow$(b)$\Rightarrow$(a), and
+$S=S(TT^{-1})=(ST)T^{-1}=T^{-1}$. If $TS=\id$, then $T$ is invertible by
+(e)$\Rightarrow$(c)$\Rightarrow$(a), and
+$S=(T^{-1}T)S=T^{-1}(TS)=T^{-1}$.
 \end{proof}
 
 The theorem fails in infinite dimension: the shifts of
@@ -651,6 +883,22 @@ Finally $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I_n$ by
 associativity, and likewise in the other order.
 \end{proof}
 
+\begin{pitfall}[One-sided inverses need square matrices]
+For matrices that are not square, $AB=I$ does not give $BA=I$. With
+$A=\begin{psmallmatrix}1&0\end{psmallmatrix}\in\Fmn12$ and
+$B=\begin{psmallmatrix}1\\0\end{psmallmatrix}\in\Fmn21$,
+\[
+  AB=\begin{pmatrix}1\cdot1+0\cdot0\end{pmatrix}=I_1,\qquad
+  BA=\begin{pmatrix}1\cdot1&1\cdot0\\0\cdot1&0\cdot0\end{pmatrix}
+  =\begin{pmatrix}1&0\\0&0\end{pmatrix}\ne I_2 .
+\]
+In terms of maps: $T_A\colon\F^2\to\F$ is surjective and not injective,
+$T_B\colon\F\to\F^2$ is injective and not surjective
+(\cref{linear-maps:cor:rank-nullity}(i),(ii)); neither is invertible.
+The order in $(AB)^{-1}=B^{-1}A^{-1}$ is reversed, as for the transpose:
+to undo ``first $B$, then $A$'', undo $A$ first.
+\end{pitfall}
+
 % =====================================================================
 \section{Change of basis}
 \label{linear-maps:sec:change-basis}
@@ -667,10 +915,39 @@ $P=\mat{\id;\mathcal B',\mathcal B}$: its $k$-th column is the coordinate
 column, in $\mathcal B$, of the $k$-th vector of $\mathcal B'$.
 \end{definition}
 
-By \cref{linear-maps:prop:coordinates}, $\coord v{\mathcal B}=P\,\coord
-v{\mathcal B'}$: $P$ converts new coordinates into old ones. It is
-invertible, with inverse $\mat{\id;\mathcal B,\mathcal B'}$, by
-\cref{linear-maps:thm:composite} applied to $\id\circ\id=\id$.
+By \cref{linear-maps:prop:coordinates} applied to $T=\id$,
+$\coord v{\mathcal B}=P\,\coord v{\mathcal B'}$: the matrix $P$ converts
+new coordinates into old ones. The matrix $P$ is invertible, with
+inverse $\mat{\id;\mathcal B,\mathcal B'}$: by
+\cref{linear-maps:thm:composite} applied to $\id\circ\id=\id$,
+\[
+  \mat{\id;\mathcal B,\mathcal B'}\,\mat{\id;\mathcal B',\mathcal B}
+  =\mat{\id;\mathcal B',\mathcal B'}=I_n,
+\]
+and a one-sided inverse of a square matrix is the inverse
+(\cref{linear-maps:prop:matrix-inverse}).
+
+For instance, in $\R^2$ let $\mathcal B=(e_1,e_2)$ be the standard basis
+(the ``old'' one) and $\mathcal B'=(b_1,b_2)$ with $b_1=(1,1)$,
+$b_2=(1,-1)$ (the ``new'' one), as in \cref{dimension:fig:coordinates}.
+The columns of $P$ are $b_1$ and $b_2$ written in the standard basis:
+$P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$. The point with new
+coordinates $(2,1)$ is $2b_1+b_2$, and
+$P\begin{psmallmatrix}2\\1\end{psmallmatrix}
+=\begin{psmallmatrix}2+1\\2-1\end{psmallmatrix}
+=\begin{psmallmatrix}3\\1\end{psmallmatrix}$ gives its old coordinates
+$(3,1)$.
+
+\begin{pitfall}[Which way does $P$ go?]
+The matrix $P$ is \emph{built} from the new basis (its columns are the
+new basis vectors in old coordinates), but it \emph{acts} on coordinates
+in the other direction: it takes new coordinates to old ones. To get the
+new coordinates of a vector from the old ones, one needs $P^{-1}$:
+$\coord v{\mathcal B'}=P^{-1}\coord v{\mathcal B}$. Textbooks differ on
+which of $P$, $P^{-1}$ they call ``the change-of-basis matrix from
+$\mathcal B$ to $\mathcal B'$''; the formula
+$\coord v{\mathcal B}=P\,\coord v{\mathcal B'}$ settles any doubt.
+\end{pitfall}
 
 \begin{theorem}[Change of basis]
 \label{linear-maps:thm:change}
@@ -694,6 +971,45 @@ $\mat{T;\mathcal B',\mathcal C'}=\mat{\id_W;\mathcal C,\mathcal C'}
 \mat{T;\mathcal B,\mathcal C}\mat{\id_V;\mathcal B',\mathcal B}$, and
 $\mat{\id_W;\mathcal C,\mathcal C'}=Q^{-1}$.
 \end{proof}
+
+The formula can be read on coordinates
+(\cref{linear-maps:fig:change-diagram}). Write
+$M=\mat{T;\mathcal B,\mathcal C}$ and
+$M'=\mat{T;\mathcal B',\mathcal C'}$. Starting from the new coordinates
+$x'=\coord v{\mathcal B'}$ of a vector $v$, there are two ways to reach
+the old coordinates $\coord{Tv}{\mathcal C}$ of $Tv$: convert first and
+apply $M$, which gives $M(Px')$; or apply $M'$ first and convert, which
+gives $Q(M'x')$. Both are $\coord{Tv}{\mathcal C}$, so $MP=QM'$, that is
+$M'=Q^{-1}MP$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,
+    box/.style={draw=blue!70!black,fill=blue!6,rounded corners=2pt,
+      inner sep=5pt,align=center}]
+  \node[box] (a) at (0,2.6) {$\coord v{\mathcal B'}\in\F^n$\\[-1pt]
+    {\footnotesize new coordinates of $v$}};
+  \node[box] (b) at (8,2.6) {$\coord{Tv}{\mathcal C'}\in\F^m$\\[-1pt]
+    {\footnotesize new coordinates of $Tv$}};
+  \node[box] (c) at (0,0) {$\coord v{\mathcal B}\in\F^n$\\[-1pt]
+    {\footnotesize old coordinates of $v$}};
+  \node[box] (d) at (8,0) {$\coord{Tv}{\mathcal C}\in\F^m$\\[-1pt]
+    {\footnotesize old coordinates of $Tv$}};
+  \draw[->,thick,red!70!black] (a) -- (b)
+    node[midway,above] {$M'=\mat{T;\mathcal B',\mathcal C'}$};
+  \draw[->,thick] (c) -- (d)
+    node[midway,below] {$M=\mat{T;\mathcal B,\mathcal C}$};
+  \draw[->,thick,green!50!black] (a) -- (c) node[midway,left] {$P$};
+  \draw[->,thick,green!50!black] (b) -- (d) node[midway,right] {$Q$};
+\end{tikzpicture}
+\caption{Change of basis (\cref{linear-maps:thm:change}). Each arrow is
+the multiplication of a coordinate column by the matrix written next to
+the arrow. The vertical arrows (green) convert new coordinates into old
+ones. Going from the top left corner to the bottom right corner by
+either route gives the same column, so $MP=QM'$: the new matrix (red
+arrow) is $M'=Q^{-1}MP$.}
+\label{linear-maps:fig:change-diagram}
+\end{figure}
 
 \begin{definition}[Similar matrices]
 \label{linear-maps:def:similar}
@@ -738,20 +1054,73 @@ $\mat{T_A;\mathcal E}=A$.
 Let $T\colon\R^2\to\R^2$ have matrix
 $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ in the standard basis,
 and take $\mathcal B'=(b_1,b_2)$ with $b_1=(1,1)$ and $b_2=(1,-1)$. Then
-$Tb_1=(3,3)=3b_1$ and $Tb_2=(1,-1)=b_2$, so
+$Tb_1=Ab_1=(2+1,1+2)=(3,3)=3b_1+0b_2$ and
+$Tb_2=Ab_2=(2-1,1-2)=(1,-1)=0b_1+1b_2$, so the columns of the matrix of
+$T$ in $\mathcal B'$ are $(3,0)$ and $(0,1)$:
 $\mat{T;\mathcal B'}=\begin{psmallmatrix}3&0\\0&1\end{psmallmatrix}$. With
-the formula: $P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$,
+the formula: $P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ (columns
+$b_1$, $b_2$),
 $P^{-1}=\frac12\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ (check:
-$PP^{-1}=I_2$), and
+$P\cdot P=\begin{psmallmatrix}1+1&1-1\\1-1&1+1\end{psmallmatrix}=2I_2$,
+so $P\cdot\frac12P=I_2$), and
+\[
+  AP=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+  \begin{pmatrix}1&1\\1&-1\end{pmatrix}
+  =\begin{pmatrix}2+1&2-1\\1+2&1-2\end{pmatrix}
+  =\begin{pmatrix}3&1\\3&-1\end{pmatrix},
+\]
 \[
   P^{-1}AP=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
   \begin{pmatrix}3&1\\3&-1\end{pmatrix}
   =\tfrac12\begin{pmatrix}6&0\\0&2\end{pmatrix}
   =\begin{pmatrix}3&0\\0&1\end{pmatrix}.
 \]
-In the new basis $T$ simply stretches the first axis by $3$: finding such
-bases is the subject of Part~II.
+In the new basis $T$ simply stretches the first axis by $3$
+(\cref{linear-maps:fig:better-basis}): finding such bases is the subject
+of Part~II.
 \end{example}
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \draw[->,gray] (-0.6,0) -- (4.5,0) node[below] {$x_1$};
+  \draw[->,gray] (0,-1.4) -- (0,3.5) node[left] {$x_2$};
+  \fill[blue!25] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \filldraw[draw=orange!80!black,fill=orange!25,fill opacity=0.5]
+    (0,0) -- (2,1) -- (3,3) -- (1,2) -- cycle;
+  \draw[->,very thick,blue!70!black] (0,0) -- (1,0);
+  \node[blue!70!black,below] at (0.55,-0.02) {$e_1$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (0,1);
+  \node[blue!70!black,left] at (-0.02,0.6) {$e_2$};
+  \draw[->,very thick,orange!80!black] (0,0) -- (2,1);
+  \node[orange!80!black,below right] at (2,1) {$Te_1$};
+  \draw[->,very thick,orange!80!black] (0,0) -- (1,2);
+  \node[orange!80!black,above left] at (1,2) {$Te_2$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \draw[->,gray] (-0.6,0) -- (4.6,0) node[below] {$x_1$};
+  \draw[->,gray] (0,-1.4) -- (0,3.5) node[left] {$x_2$};
+  \filldraw[draw=orange!80!black,fill=orange!25,fill opacity=0.5]
+    (0,0) -- (3,3) -- (4,2) -- (1,-1) -- cycle;
+  \fill[blue!25,fill opacity=0.8] (0,0) -- (1,1) -- (2,0) -- (1,-1) -- cycle;
+  \draw[->,very thick,orange!80!black] (0,0) -- (3,3);
+  \node[orange!80!black,left] at (2.7,3.0) {$Tb_1=3b_1$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (1,1);
+  \node[blue!70!black,above left] at (0.75,0.7) {$b_1$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (1,-1);
+  \node[blue!70!black,right] at (1.1,-1.1) {$b_2=Tb_2$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}
+\caption{The operator $T$ of \cref{linear-maps:ex:change}, with matrix
+$\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ in the standard basis,
+drawn twice. Left: the square built on $e_1$, $e_2$ (blue) is sent to a
+slanted parallelogram (orange), built on $Te_1=(2,1)$ and $Te_2=(1,2)$.
+Right: the square built on $b_1=(1,1)$, $b_2=(1,-1)$ (blue) is sent to
+the rectangle (orange) built on $Tb_1=3b_1$ and $Tb_2=b_2$: in the basis
+$b_1,b_2$ the operator only stretches the direction of $b_1$ by $3$.}
+\label{linear-maps:fig:better-basis}
+\end{figure}
 
 % =====================================================================
 \section{Rank of a matrix and row reduction}
@@ -779,7 +1148,9 @@ $1$.
 $c_1,\dots,c_r\in\F^m$ be a basis of the span of the columns. Each column
 $A_{\cdot k}$ is a combination $\sum_{j=1}^rC_{jk}c_j$. With $B\in\Fmn mr$
 the matrix of columns $c_1,\dots,c_r$ and $C\in\Fmn rn$ the matrix of
-coefficients, this says $A=BC$ (\cref{linear-maps:def:product}).
+coefficients, this says $A=BC$: by \cref{linear-maps:def:product},
+$(BC)_{ik}=\sum_{j=1}^rB_{ij}C_{jk}=\sum_{j=1}^rC_{jk}(c_j)_i
+=(A_{\cdot k})_i=A_{ik}$.
 
 \emph{Step 2: row rank $\le$ column rank.} By the definition of the
 product, row $i$ of $A=BC$ is $\sum_{j=1}^rB_{ij}\,(\text{row $j$ of }C)$.
@@ -790,6 +1161,21 @@ rank of $A$ is at most $r$.
 (the column rank of $A$) is at most the column rank of $A\tp$ (the row
 rank of $A$). The two inequalities give equality.
 \end{proof}
+
+For instance, let
+$A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$. Its
+second column is twice the first, and the first and third columns
+$c_1=(1,2,1)$, $c_2=(1,3,2)$ are not multiples of each other: they form
+a basis of the span of the columns, and the column rank is $2$. The
+columns of $A$ are $c_1$, $2c_1$, $c_2$, so
+\[
+  A=BC=\begin{pmatrix}1&1\\2&3\\1&2\end{pmatrix}
+  \begin{pmatrix}1&2&0\\0&0&1\end{pmatrix},
+\]
+and the three rows of $A$ are $1\cdot(1,2,0)+1\cdot(0,0,1)$,
+$2\cdot(1,2,0)+3\cdot(0,0,1)$ and $1\cdot(1,2,0)+2\cdot(0,0,1)$:
+combinations of the two rows of $C$. The row rank is at most $2$, as
+Step~2 says.
 
 \begin{proposition}[Matrices of rank one]
 \label{linear-maps:prop:rank-one}
@@ -855,10 +1241,25 @@ satisfy the same linear relations. In particular $\rank EA=\rank A$.
 \end{proposition}
 
 \begin{proof}
-$EAx=0$ iff $Ax=0$, by multiplying by $E^{-1}$ or $E$. And
-$\sum_kx_kA_{\cdot k}=Ax$. Equal kernels give equal ranks, by
-rank--nullity.
+If $Ax=0$, then $EAx=E0=0$; if $EAx=0$, then
+$Ax=E^{-1}(EAx)=E^{-1}0=0$. So $\Ker T_{EA}=\Ker T_A$. By
+\cref{linear-maps:def:matrix-vector}, $\sum_kx_kA_{\cdot k}=Ax$ and
+$\sum_kx_k(EA)_{\cdot k}=EAx$, so the statement about relations is the
+equality of the kernels. Finally, by rank--nullity for
+$T_A,T_{EA}\colon\F^n\to\F^m$,
+$\rank EA=n-\dim\Ker T_{EA}=n-\dim\Ker T_A=\rank A$.
 \end{proof}
+
+\begin{pitfall}[Row operations change the column space]
+Row operations keep the \emph{relations} among the columns, hence the
+kernel and the rank; they do not keep the \emph{span} of the columns.
+For $A=\begin{psmallmatrix}1\\1\end{psmallmatrix}$, subtracting row~1
+from row~2 gives $EA=\begin{psmallmatrix}1\\0\end{psmallmatrix}$: the
+column space was the diagonal $\spn((1,1))$ and is now the axis
+$\spn(e_1)$. Both have dimension $1$. This is why, in
+\cref{linear-maps:thm:read-off} below, a basis of the image is made of
+columns of $A$, not of columns of the reduced matrix.
+\end{pitfall}
 
 \begin{definition}[Reduced row echelon form]
 \label{linear-maps:def:rref}
@@ -935,12 +1336,31 @@ $R_{\cdot q}=\sum_iR_{iq}e_i=\sum_iR_{iq}R_{\cdot p_i}$ is a relation among
 the columns of $R$, hence $A_{\cdot q}=\sum_iR_{iq}A_{\cdot p_i}$. So the
 pivot columns of $A$ span its column space $\Img T_A$.
 
-(ii) $\Ker T_A=\Ker T_R$, and $Rx=0$ reads, row by row,
-$x_{p_i}+\sum_{q\text{ non-pivot}}R_{iq}x_q=0$ for $i=1,\dots,r$. So a
-solution is determined by its free entries $x_q$ (non-pivot $q$), which
-can be chosen arbitrarily: $x=\sum_qx_q\,x^{(q)}$. The $x^{(q)}$ therefore
-span the kernel, and they are independent because $x^{(q)}$ is the only
-one with a non-zero entry in position $q$.
+(ii) By \cref{linear-maps:prop:row-preserve}, $\Ker T_A=\Ker T_R$. Row
+$i$ of $R$, for $i\le r$, has the entry $1$ in the pivot column $p_i$
+and $0$ in the other pivot columns; the rows below row $r$ are zero. So
+$Rx=0$ reads, row by row,
+\[
+  x_{p_i}+\sum_{q\text{ non-pivot}}R_{iq}x_q=0\qquad(i=1,\dots,r),
+\]
+that is $x_{p_i}=-\sum_qR_{iq}x_q$: the pivot entries of a solution are
+determined by its \emph{free} entries $x_q$ ($q$ non-pivot).
+
+\emph{Each $x^{(q)}$ is in the kernel.} Its free entries are $1$ in
+position $q$ and $0$ in the other non-pivot positions, and its pivot
+entries $-R_{iq}$ are the ones the equations prescribe.
+
+\emph{Spanning.} Let $x\in\Ker T_R$, and let
+$y=\sum_{q\text{ non-pivot}}x_q\,x^{(q)}$, a vector of the kernel. In a
+non-pivot position $q'$, only $x^{(q')}$ has a non-zero entry, equal to
+$1$, so $y_{q'}=x_{q'}$. The two solutions $x$ and $y$ have the same
+free entries, hence the same pivot entries; so $x=y$.
+
+\emph{Independence.} If $\sum_qc_q\,x^{(q)}=0$, the entry in a non-pivot
+position $q'$ is $c_{q'}=0$.
+
+There are $n-r$ non-pivot columns, so $\dim\Ker T_A=n-r$, in agreement
+with rank--nullity.
 \end{proof}
 
 \begin{example}[Computing kernel and image]
@@ -954,7 +1374,9 @@ are in columns $1$ and $3$, so $\rank A=2$, and $\Img T_A$ has basis
 $(1,2,1)$, $(1,3,2)$ (columns $1$ and $3$ of $A$, not of $R$). The
 non-pivot column is $q=2$, with $R_{12}=2$, $R_{22}=0$, so
 $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$. Check: $A(-2,1,0)=-2(1,2,1)+(2,4,2)=0$,
-and $\dim\Ker+\rank=1+2=3$.
+and $\dim\Ker+\rank=1+2=3$. The relation $-2A_{\cdot1}+A_{\cdot2}=0$
+found in the kernel says that the second column is twice the first, in
+$A$ as in $R$.
 \end{example}
 
 \begin{corollary}[Invertible matrices are products of elementary ones]
@@ -966,10 +1388,13 @@ Every $A\in\GL_n(\F)$ is a product of elementary matrices.
 Let $E$ be a product of elementary matrices with $R=EA$ in reduced row
 echelon form (\cref{linear-maps:thm:gauss-jordan}). As a product of
 invertible matrices, $R$ is invertible
-(\cref{linear-maps:prop:matrix-inverse}), so $\rank R=n$ and $R$ has $n$
-pivots (\cref{linear-maps:thm:read-off}). Its pivot columns are then
-$e_1,\dots,e_n$ in this order, so
-$R=I_n$ and $A=E^{-1}$. If $E=E_1\cdots E_k$, then
+(\cref{linear-maps:prop:matrix-inverse}), so $T_R$ is surjective,
+$\rank R=n$ and $R$ has $n$ pivots (\cref{linear-maps:thm:read-off}). An
+$n\times n$ matrix in reduced form with $n$ pivots has one pivot in each
+row and each column; the pivots move strictly to the right from one row
+to the next, so the pivot of row $i$ is in column $i$, and the $i$-th
+column is $e_i$. So $R=I_n$, that is $EA=I_n$, and $A=E^{-1}$. If $E=E_1\cdots
+E_k$, then
 $A=E_k^{-1}\cdots E_1^{-1}$, a product of elementary matrices
 (\cref{linear-maps:lem:elementary}).
 \end{proof}

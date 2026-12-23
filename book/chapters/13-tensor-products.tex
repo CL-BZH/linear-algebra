@@ -50,9 +50,98 @@ when the others are fixed. The set of $k$-linear maps is written
 $\Multi(V_1,\dots,V_k;U)$.
 \end{definition}
 
-Sums and scalar multiples of $k$-linear maps are $k$-linear, so
-$\Multi(V_1,\dots,V_k;U)$ is a subspace of the space of all maps
-$V_1\times\dots\times V_k\to U$.
+Written out for $k=2$: a map $\beta\colon V\times W\to U$ is bilinear
+when, for all $v,v'\in V$, $w,w'\in W$ and $a\in\F$,
+\begin{gather*}
+  \beta(v+v',w)=\beta(v,w)+\beta(v',w),\qquad
+  \beta(v,w+w')=\beta(v,w)+\beta(v,w'),\\
+  \beta(av,w)=a\,\beta(v,w)=\beta(v,aw).
+\end{gather*}
+Two consequences are used all the time. First, a bilinear map vanishes as
+soon as one argument is $0$: writing $0=0\cdot0$ (the scalar $0$ times the
+vector $0$),
+\[
+  \beta(0,w)=\beta(0\cdot0,w)=0\,\beta(0,w)=0,\qquad
+  \beta(v,0)=\beta(v,0\cdot0)=0\,\beta(v,0)=0.
+\]
+Second, a bilinear map expands a pair of linear combinations into a
+\emph{double} sum: using linearity in the first argument, then in the
+second,
+\begin{equation}
+\label{tensor:eq:double-sum}
+  \beta\Bigl(\sum_ia_iv_i,\sum_jb_jw_j\Bigr)
+  =\sum_ia_i\,\beta\Bigl(v_i,\sum_jb_jw_j\Bigr)
+  =\sum_i\sum_ja_ib_j\,\beta(v_i,w_j).
+\end{equation}
+
+Sums and scalar multiples of $k$-linear maps are $k$-linear: if $\beta$
+and $\beta'$ are linear in the $j$-th argument when the others are fixed,
+so are $\beta+\beta'$ and $a\beta$, because sums and scalar multiples of
+linear maps are linear. Hence $\Multi(V_1,\dots,V_k;U)$ is a subspace of
+the space of all maps $V_1\times\dots\times V_k\to U$.
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \begin{scope}
+    \clip (-2.5,-2.5) rectangle (2.5,2.5);
+    \foreach \c in {1,2}
+      \draw[blue!70!black,thick] (-3,{\c+3}) -- (3,{\c-3});
+    \foreach \c in {-1,-2}
+      \draw[red!70!black,thick] (-3,{\c+3}) -- (3,{\c-3});
+    \draw[very thick] (-3,3) -- (3,-3);
+  \end{scope}
+  \draw[->,gray] (-2.6,0) -- (2.8,0) node[right,black] {$x$};
+  \draw[->,gray] (0,-2.6) -- (0,2.8) node[above,black] {$y$};
+  \foreach \c/\x/\y in {2/0.5/1.5,1/-0.5/1.5}
+    \node[fill=white,inner sep=1pt,font=\footnotesize,text=blue!70!black]
+      at (\x,\y) {$\c$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize] at (1.5,-1.5) {$0$};
+  \foreach \c/\x/\y in {-1/0.5/-1.5,-2/-0.5/-1.5}
+    \node[fill=white,inner sep=1pt,font=\footnotesize,text=red!70!black]
+      at (\x,\y) {$\c$};
+  \node at (0,-3.2) {linear: $\ell(x,y)=x+y$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \begin{scope}
+    \clip (-2.5,-2.5) rectangle (2.5,2.5);
+    \foreach \c in {1,2} {
+      \draw[blue!70!black,thick,domain=0.3:2.6,samples=60]
+        plot (\x,{\c/\x});
+      \draw[blue!70!black,thick,domain=-2.6:-0.3,samples=60]
+        plot (\x,{\c/\x});
+      \draw[red!70!black,thick,domain=0.3:2.6,samples=60]
+        plot (\x,{-\c/\x});
+      \draw[red!70!black,thick,domain=-2.6:-0.3,samples=60]
+        plot (\x,{-\c/\x});
+    }
+  \end{scope}
+  \draw[very thick] (-2.5,0) -- (2.5,0);
+  \draw[very thick] (0,-2.5) -- (0,2.5);
+  \draw[->,gray] (2.5,0) -- (2.8,0) node[right,black] {$x$};
+  \draw[->,gray] (0,2.5) -- (0,2.8) node[above,black] {$y$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize,text=blue!70!black]
+    at (1,1) {$1$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize,text=blue!70!black]
+    at (1.414,1.414) {$2$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize,text=red!70!black]
+    at (1,-1) {$-1$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize,text=red!70!black]
+    at (1.414,-1.414) {$-2$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize] at (-1.6,0) {$0$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize] at (0,-1.6) {$0$};
+  \node at (0,-3.2) {bilinear: $\mu(x,y)=xy$};
+\end{tikzpicture}
+\caption{Level sets of two maps $\R\times\R\to\R$, each marked with its
+value (blue for positive values, red for negative, black and thick for the
+value $0$). Left: the linear form $\ell(x,y)=x+y$; its level sets are
+parallel, evenly spaced lines, and its zero set is a subspace. Right: the
+bilinear map $\mu(x,y)=xy$; its level sets for the values $\pm1$, $\pm2$
+are hyperbolas, and its zero set is the union of the two axes
+$\{(x,0)\}\cup\{(0,y)\}$, which is not a subspace: $(1,0)+(0,1)=(1,1)$
+leaves it.}
+\label{tensor:fig:bilinear}
+\end{figure}
 
 \begin{example}[Bilinear maps]
 \label{tensor:ex:bilinear}
@@ -70,10 +159,27 @@ $V_1\times\dots\times V_k\to U$.
 \end{enumerate}
 \end{example}
 
-A bilinear map that is also linear on $V\times W$ is zero:
-$\beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0$, since
-a bilinear map vanishes when one argument is $0$. So bilinear maps are
-not linear maps on $V\times W$; the tensor product repairs this.
+\begin{pitfall}[Pitfall: bilinear is not linear]
+The product $V\times W$ is itself a vector space, with
+$(v,w)+(v',w')=(v+v',w+w')$ and $a(v,w)=(av,aw)$, so it makes sense to ask
+whether a bilinear map $\beta\colon V\times W\to U$ is linear on
+$V\times W$. It is not, unless it is zero. If $\beta$ is both bilinear and
+linear, then for all $(v,w)$
+\[
+  \beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0+0=0 ,
+\]
+the second equality by linearity and the third because a bilinear map
+vanishes when one argument is $0$. The two notions already differ on
+scalars: a linear map satisfies $\beta(2v,2w)=2\,\beta(v,w)$, a bilinear
+map $\beta(2v,2w)=2\cdot2\,\beta(v,w)=4\,\beta(v,w)$. For the
+multiplication $\mu\colon\R\times\R\to\R$, $\mu(x,y)=xy$, this reads
+$\mu(2,2)=4\ne2=2\mu(1,1)$; and $\mu\bigl((1,0)+(0,1)\bigr)=\mu(1,1)=1$
+while $\mu(1,0)+\mu(0,1)=0$ (\cref{tensor:fig:bilinear}).
+\end{pitfall}
+
+So bilinear maps are not linear maps on $V\times W$. The tensor product
+repairs this: it is a \emph{different} vector space, built from $V$ and
+$W$, on which every bilinear map becomes linear.
 
 % =====================================================================
 \section{The universal property}
@@ -125,8 +231,13 @@ $\psi\colon X'\to X$ with $\psi\tau'=\tau$.
 \emph{Step 2: inverse.} $\psi\phi\colon X\to X$ is linear and
 $\psi\phi\tau=\psi\tau'=\tau$. The identity of $X$ also satisfies
 $\id\circ\tau=\tau$. By the uniqueness in the universal property of $X$
-(applied to the bilinear map $\tau$ itself), $\psi\phi=\id_X$. Likewise
-$\phi\psi=\id_{X'}$.
+(applied to the bilinear map $\tau$ itself, for which there is exactly one
+linear $\chi\colon X\to X$ with $\chi\tau=\tau$), $\psi\phi=\id_X$. In the
+same way, $\phi\psi\colon X'\to X'$ is linear and
+$\phi\psi\tau'=\phi\tau=\tau'=\id_{X'}\circ\tau'$; hence, by the
+uniqueness in the universal property of $X'$ (applied to the bilinear map
+$\tau'$), $\phi\psi=\id_{X'}$. Thus $\phi$ is bijective with inverse
+$\psi$, that is, an isomorphism.
 \end{proof}
 
 So, once existence is proved (\cref{tensor:thm:exists}), we may speak of
@@ -138,7 +249,27 @@ $\tau(v,w)=v\otimes w$. Bilinearity of $\tau$ means
   (av)\otimes w=a(v\otimes w)=v\otimes(aw).
 \end{gather*}
 Vectors of the form $v\otimes w$ are \emph{pure} (or decomposable)
-tensors.
+tensors. By the first consequence of bilinearity above,
+$0\otimes w=0=v\otimes0$.
+
+\begin{pitfall}[Pitfall: $V\otimes W$ is not $V\times W$]
+The pair $(v,w)\in V\times W$ and the pure tensor $v\otimes w\in V\otimes
+W$ obey different rules.
+\begin{itemize}
+  \item \emph{Scalars.} In $V\times W$, $(2v,w)\ne(v,2w)$ when $v\ne0$ or
+        $w\ne0$; in $V\otimes W$, $(2v)\otimes w=2(v\otimes w)=v\otimes
+        (2w)$. A scalar can be moved from one factor to the other.
+  \item \emph{Sums.} In $V\times W$, $(v,w)+(v',w)=(v+v',2w)$; in
+        $V\otimes W$, $v\otimes w+v'\otimes w=(v+v')\otimes w$. A sum
+        $v\otimes w+v'\otimes w'$ with different vectors in \emph{both}
+        factors cannot in general be simplified.
+  \item \emph{Size.} Every element of $V\times W$ is a pair, and $\dim(V
+        \times W)=\dim V+\dim W$. The pure tensors only \emph{span}
+        $V\otimes W$ (\cref{tensor:thm:exists}): a general tensor is a
+        sum of several pure tensors, and $\dim(V\otimes W)=\dim V\cdot\dim
+        W$ (\cref{tensor:thm:basis}). For $V=W=\F^3$: $6$ against $9$.
+\end{itemize}
+\end{pitfall}
 
 \begin{theorem}[Existence]
 \label{tensor:thm:exists}
@@ -151,9 +282,15 @@ $(X,\tau)$ of $V$ and $W$ is spanned by its pure tensors $\tau(v,w)$.
 $V\times W\to\F$ that vanish outside a finite set (a subspace of
 $\F^{V\times W}$). For $(v,w)\in V\times W$ let $\delta_{(v,w)}$ be the
 function equal to $1$ at $(v,w)$ and $0$ elsewhere. The $\delta_{(v,w)}$
-form a basis of $F$: every element of $F$ is a unique finite combination
-of them. (Here $\delta_{(2v,w)}$ and $2\delta_{(v,w)}$ are different: $F$
-knows nothing of the linear structure of $V$ and $W$.)
+form a basis of $F$. They span: a function $f\in F$ that vanishes outside
+the finite set $S$ is $f=\sum_{(v,w)\in S}f(v,w)\,\delta_{(v,w)}$ (both
+sides take the value $f(v,w)$ at each point $(v,w)$). They are linearly
+independent: if a finite combination $\sum_{(v,w)\in S}c_{(v,w)}
+\delta_{(v,w)}$ is the zero function, its value $c_{(v,w)}$ at the point
+$(v,w)$ is $0$. (Here $\delta_{(2v,w)}$ and $2\delta_{(v,w)}$ are
+different elements when $v\ne0$: the first is $1$ at the point $(2v,w)$,
+the second is $2$ at the point $(v,w)$. The space $F$ knows nothing of the
+linear structure of $V$ and $W$; Step~2 puts it back.)
 
 \emph{Step 2: the relations.} Let $R\subseteq F$ be the span of all
 elements
@@ -162,26 +299,86 @@ elements
   \delta_{(v,w+w')}-\delta_{(v,w)}-\delta_{(v,w')},\quad
   \delta_{(av,w)}-a\delta_{(v,w)},\quad\delta_{(v,aw)}-a\delta_{(v,w)},
 \]
-and put $X=F/R$, $\tau(v,w)=\delta_{(v,w)}+R$. Then $\tau$ is bilinear:
-each identity of bilinearity says that the corresponding element of $R$
-is $0$ in $X$.
+for $v,v'\in V$, $w,w'\in W$ and $a\in\F$. Put $X=F/R$, let $\pi\colon
+F\to X$, $\pi(f)=f+R$, be the quotient map, and put
+$\tau(v,w)=\pi(\delta_{(v,w)})=\delta_{(v,w)}+R$. Then $\tau$ is bilinear.
+For additivity in the first argument: $\pi$ is linear and vanishes on $R$,
+so
+\[
+  \tau(v+v',w)-\tau(v,w)-\tau(v',w)
+  =\pi\bigl(\delta_{(v+v',w)}-\delta_{(v,w)}-\delta_{(v',w)}\bigr)=0 ,
+\]
+because the element in brackets is one of the generators of $R$. The
+three other identities of bilinearity follow in the same way from the
+three other families of generators: $\tau(v,w+w')-\tau(v,w)-\tau(v,w')$,
+$\tau(av,w)-a\tau(v,w)$ and $\tau(v,aw)-a\tau(v,w)$ are the images under
+$\pi$ of generators of $R$, hence $0$.
 
 \emph{Step 3: the universal property.} Let $\beta\colon V\times W\to U$ be
-bilinear. Define $B\colon F\to U$ by
+bilinear (\cref{tensor:fig:construction}). Define $B\colon F\to U$ by
 $B(f)=\sum_{(v,w)}f(v,w)\,\beta(v,w)$, a finite sum because $f$ vanishes
 outside a finite set; $B$ is linear in $f$, and
-$B(\delta_{(v,w)})=\beta(v,w)$. It vanishes on the generators of $R$,
-because $\beta$ is bilinear; so it vanishes on $R$, and by
-\cref{duality:thm:universal} it induces a linear $\tilde\beta\colon X\to
-U$ with $\tilde\beta(\tau(v,w))=\beta(v,w)$. The elements $\tau(v,w)$ span
-$X$ (the $\delta_{(v,w)}$ span $F$), so a linear map on $X$ is determined
-by its values on them, which gives uniqueness.
+$B(\delta_{(v,w)})=\beta(v,w)$. The map $B$ vanishes on the generators of
+$R$, because $\beta$ is bilinear: for the first family,
+\[
+  B\bigl(\delta_{(v+v',w)}-\delta_{(v,w)}-\delta_{(v',w)}\bigr)
+  =\beta(v+v',w)-\beta(v,w)-\beta(v',w)=0 ,
+\]
+and likewise $B(\delta_{(v,w+w')}-\delta_{(v,w)}-\delta_{(v,w')})=
+\beta(v,w+w')-\beta(v,w)-\beta(v,w')=0$, $B(\delta_{(av,w)}-a
+\delta_{(v,w)})=\beta(av,w)-a\beta(v,w)=0$ and $B(\delta_{(v,aw)}-a
+\delta_{(v,w)})=\beta(v,aw)-a\beta(v,w)=0$. A linear map that vanishes on
+a set vanishes on its span, so $R\subseteq\Ker B$. Therefore, by
+\cref{duality:thm:universal}, there is a linear map $\tilde\beta\colon
+X\to U$ with $\tilde\beta\circ\pi=B$; in particular
+$\tilde\beta(\tau(v,w))=\tilde\beta(\pi(\delta_{(v,w)}))=B(\delta_{(v,w)})
+=\beta(v,w)$, that is, $\tilde\beta\circ\tau=\beta$.
+
+\emph{Uniqueness of $\tilde\beta$.} The $\delta_{(v,w)}$ span $F$ and
+$\pi$ is surjective, so the elements $\tau(v,w)=\pi(\delta_{(v,w)})$ span
+$X$. A linear map on $X$ is determined by its values on a spanning set;
+hence a linear map $\chi\colon X\to U$ with $\chi\circ\tau=\beta$, whose
+values $\chi(\tau(v,w))=\beta(v,w)$ are prescribed, is equal to
+$\tilde\beta$.
 
 \emph{Step 4: any tensor product.} If $(X',\tau')$ is another tensor
 product, the isomorphism $\phi\colon X\to X'$ of \cref{tensor:thm:unique}
 satisfies $\phi(\tau(v,w))=\tau'(v,w)$; it maps the spanning set of the
 $\tau(v,w)$ onto the $\tau'(v,w)$, which therefore span $X'$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (VW) at (0,0) {$V\times W$};
+  \node (F) at (4.6,0) {$F$};
+  \node (X) at (9.2,0) {$X=F/R$};
+  \node (U) at (4.6,-2.4) {$U$};
+  \draw[->,thick] (VW) -- (F)
+    node[midway,below] {$(v,w)\mapsto\delta_{(v,w)}$};
+  \draw[->,thick] (F) -- (X) node[midway,below] {$\pi$};
+  \draw[->,thick] (VW) to[bend left=22]
+    node[above] {$\tau$ (bilinear)} (X);
+  \draw[->,thick] (VW) -- (U) node[midway,below left] {$\beta$ (bilinear)};
+  \draw[->,thick] (F) -- (U) node[midway,left] {$B$};
+  \draw[->,thick,dashed,red!70!black] (X) -- (U)
+    node[midway,below right] {$\tilde\beta$ (linear)};
+\end{tikzpicture}
+\caption{The construction in the proof of \cref{tensor:thm:exists}. The
+map $(v,w)\mapsto\delta_{(v,w)}$ into the free space $F$ is only a map of
+sets; followed by the quotient map $\pi\colon F\to F/R$ it becomes the
+bilinear map $\tau$. A bilinear map $\beta$ first gives the linear map $B$
+on $F$, with $B(\delta_{(v,w)})=\beta(v,w)$; since $B$ vanishes on $R$, it
+passes to the quotient as the linear map $\tilde\beta$ (dashed), with
+$\tilde\beta\circ\pi=B$ and $\tilde\beta\circ\tau=\beta$.}
+\label{tensor:fig:construction}
+\end{figure}
+
+The space $F$ is enormous (for $V=W=\R$ it has one basis vector for each
+point of the plane), and so is $R$; only the quotient is small:
+$\R\otimes\R$ has dimension $1$ (\cref{tensor:thm:basis}). This is why the
+construction is used once, to know that a tensor product exists, and never
+again.
 
 \begin{keyidea}
 Work with the universal property, not with the construction. To define a
@@ -203,16 +400,45 @@ uniquely $t=\sum_{i,j}c_{ij}\,v_i\otimes w_j$.
 \end{theorem}
 
 \begin{proof}
-\emph{Spanning.} Pure tensors span (\cref{tensor:thm:exists}), and
-$v\otimes w=\bigl(\sum_ia_iv_i\bigr)\otimes\bigl(\sum_jb_jw_j\bigr)=
-\sum_{i,j}a_ib_j\,v_i\otimes w_j$ by bilinearity.
+\emph{Spanning.} Pure tensors span $V\otimes W$
+(\cref{tensor:thm:exists}), so it is enough to show that every pure
+tensor is a combination of the $v_i\otimes w_j$. Write $v=\sum_ia_iv_i$
+and $w=\sum_jb_jw_j$; the map $\otimes$ is bilinear, so by
+\eqref{tensor:eq:double-sum}
+\[
+  v\otimes w=\Bigl(\sum_ia_iv_i\Bigr)\otimes\Bigl(\sum_jb_jw_j\Bigr)=
+  \sum_{i,j}a_ib_j\,v_i\otimes w_j .
+\]
 
-\emph{Independence.} Let $\varphi_k$, $\psi_l$ be the dual bases. The map
-$(v,w)\mapsto\varphi_k(v)\psi_l(w)$ is bilinear, so it induces a linear
-form $\theta_{kl}$ on $V\otimes W$ with $\theta_{kl}(v_i\otimes w_j)=
-\delta_{ik}\delta_{jl}$. Applying $\theta_{kl}$ to a relation
-$\sum c_{ij}v_i\otimes w_j=0$ gives $c_{kl}=0$.
+\emph{Independence.} Let $\varphi_1,\dots,\varphi_m$ be the basis of
+$\dual V$ dual to $(v_i)$ and $\psi_1,\dots,\psi_n$ the basis of $\dual W$
+dual to $(w_j)$, so that $\varphi_k(v_i)=\delta_{ik}$ and
+$\psi_l(w_j)=\delta_{jl}$. Fix $k$ and $l$. The map
+$(v,w)\mapsto\varphi_k(v)\psi_l(w)$ from $V\times W$ to $\F$ is bilinear;
+therefore, by the universal property, there is a linear form
+$\theta_{kl}$ on $V\otimes W$ with $\theta_{kl}(v\otimes w)=
+\varphi_k(v)\psi_l(w)$, and in particular $\theta_{kl}(v_i\otimes w_j)=
+\delta_{ik}\delta_{jl}$. Now suppose $\sum_{i,j}c_{ij}\,v_i\otimes w_j=0$.
+Applying $\theta_{kl}$,
+\[
+  0=\theta_{kl}\Bigl(\sum_{i,j}c_{ij}\,v_i\otimes w_j\Bigr)
+  =\sum_{i,j}c_{ij}\,\delta_{ik}\delta_{jl}=c_{kl} .
+\]
+This holds for all $k$, $l$, so all the coefficients vanish. A spanning,
+linearly independent list is a basis; it has $mn$ elements, and the
+coefficients of a vector in a basis are unique.
 \end{proof}
+
+The proof also shows how to compute: expand both factors and multiply
+out, as for a product of two sums, but keeping the order of the factors.
+In $\F^2\otimes\F^2$,
+\[
+  (e_1+2e_2)\otimes(3e_1-e_2)
+  =3\,e_1\otimes e_1-e_1\otimes e_2+6\,e_2\otimes e_1-2\,e_2\otimes e_2 ,
+\]
+with coefficients $c_{ij}=a_ib_j$ for $a=(1,2)$ and $b=(3,-1)$:
+$c_{11}=1\cdot3$, $c_{12}=1\cdot(-1)$, $c_{21}=2\cdot3$,
+$c_{22}=2\cdot(-1)$.
 
 \begin{corollary}[The matrix model]
 \label{tensor:cor:matrix-model}
@@ -222,10 +448,23 @@ $E_{ij}$ and $t=\sum c_{ij}e_i\otimes e_j$ to the matrix $(c_{ij})$.
 \end{corollary}
 
 \begin{proof}
-The outer product is bilinear, so the map exists. It sends the basis
-$e_i\otimes e_j$ to the basis $E_{ij}$ of $\Fmn mn$, so it is an
-isomorphism.
+The outer product $(x,y)\mapsto xy\tp$ is bilinear
+(\cref{tensor:ex:bilinear}); therefore, by the universal property, there
+is a unique linear map $M\colon\F^m\otimes\F^n\to\Fmn mn$ with
+$M(x\otimes y)=xy\tp$. The matrix $e_ie_j\tp$ has entry $(e_i)_k(e_j)_l=
+\delta_{ik}\delta_{jl}$ in position $(k,l)$, so $M(e_i\otimes e_j)=
+e_ie_j\tp=E_{ij}$. Thus $M$ sends the basis $(e_i\otimes e_j)$ of
+$\F^m\otimes\F^n$ (\cref{tensor:thm:basis}) to the basis $(E_{ij})$ of
+$\Fmn mn$; hence $M$ is an isomorphism, and by linearity
+$M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=(c_{ij})$.
 \end{proof}
+
+In the computation above, $(e_1+2e_2)\otimes(3e_1-e_2)$ corresponds to
+the matrix
+$\begin{psmallmatrix}1\\2\end{psmallmatrix}
+\begin{psmallmatrix}3&-1\end{psmallmatrix}=
+\begin{psmallmatrix}3&-1\\6&-2\end{psmallmatrix}$, whose entries are the
+four coefficients $c_{ij}$. \Cref{tensor:fig:outer} shows a larger case.
 
 \begin{figure}[ht]
 \centering
@@ -299,18 +538,62 @@ has all its columns in $\spn(a)$, and conversely a matrix of rank at most
 $1$ is $0=0\cdot0\tp$ or $ab\tp$ (\cref{linear-maps:prop:rank-one}). The
 coefficient matrix of a sum is the sum of the coefficient matrices.
 
-\emph{Step 2: counting.} A matrix of rank $r$ is a sum of $r$
-matrices of rank one (for instance by the factorisation $C=BC'$ in the
-proof of \cref{linear-maps:thm:row-column}: $C=\sum_{k\le r}b_kc_k'$, with
-$b_k$ the columns of $B$ and $c_k'$ the rows of $C'$), and a sum of $s$
-matrices of rank at most one has rank at most $s$ (its columns lie in the
-span of $s$ vectors). So the smallest number of pure terms is $\rank C$.
+\emph{Step 2: $t$ is a sum of $r=\rank C$ pure tensors.} If $r=0$, then
+$C=0$ and $t=0$ is the empty sum. Otherwise, Step~1 of the proof of
+\cref{linear-maps:thm:row-column} gives a factorisation $C=BC'$ with
+$B\in\Fmn mr$ and $C'\in\Fmn rn$. Entry by entry,
+$c_{ij}=\sum_{k=1}^rB_{ik}C'_{kj}$, that is,
+\[
+  C=\sum_{k=1}^rb_k\,(c'_k)\tp,\qquad
+  b_k=\text{column $k$ of }B,\quad (c'_k)\tp=\text{row $k$ of }C' .
+\]
+By Step~1, $b_k(c'_k)\tp$ is the coefficient matrix of the pure tensor
+$\bigl(\sum_iB_{ik}v_i\bigr)\otimes\bigl(\sum_jC'_{kj}w_j\bigr)$; hence
+$t=\sum_{k=1}^r\bigl(\sum_iB_{ik}v_i\bigr)\otimes\bigl(\sum_jC'_{kj}w_j
+\bigr)$, a sum of $r$ pure tensors.
+
+\emph{Step 3: $t$ is not a sum of fewer pure tensors.} Suppose $t$ is a
+sum of $s$ pure tensors. By Step~1, $C=\sum_{k=1}^sa_kb_k\tp$ for some
+$a_k\in\F^m$, $b_k\in\F^n$. Column $j$ of $a_kb_k\tp$ is $(b_k)_ja_k$, so
+column $j$ of $C$ is $\sum_{k=1}^s(b_k)_ja_k\in\spn(a_1,\dots,a_s)$. The
+column space of $C$ lies in a space of dimension at most $s$; therefore
+$\rank C\le s$. Together with Step~2, the smallest number of pure tensors
+with sum $t$ is $\rank C$.
 \end{proof}
 
-Most tensors are not pure: in $\F^2\otimes\F^2$, $e_1\otimes e_1+e_2
-\otimes e_2$ corresponds to $I_2$, of rank $2$. For tensors of order three
-or more (\cref{ch:computation}) the rank is no longer a matrix rank, and
-computing it is hard.
+In \cref{tensor:fig:outer}, the right-hand matrix is $xy\tp+e_1e_2\tp$, a
+sum of two matrices of rank one; its first two rows $(1,1,2,1)$ and
+$(2,0,4,2)$ are not proportional, so its rank is exactly $2$, and the
+tensor $x\otimes y+e_1\otimes e_2$ has rank $2$.
+
+\begin{pitfall}[Pitfall: pure tensors do not form a subspace]
+\leavevmode
+\begin{itemize}
+  \item \emph{Most tensors are not pure.} In $\F^2\otimes\F^2$,
+        $e_1\otimes e_1+e_2\otimes e_2$ corresponds to $I_2$, of rank $2$
+        (\cref{tensor:exr:not-pure} proves this without matrices).
+  \item \emph{A sum of two pure tensors can be pure.} When the two terms
+        share a factor, $v\otimes w+v\otimes w'=v\otimes(w+w')$. In
+        matrices: $e_1e_1\tp+e_1e_2\tp=e_1(e_1+e_2)\tp=
+        \begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$ has rank $1$.
+  \item \emph{A pure tensor does not determine its factors}:
+        $v\otimes w=(cv)\otimes(c^{-1}w)$ for every $c\ne0$, and this is
+        the only freedom (\cref{tensor:exr:zero}).
+  \item \emph{A decomposition of minimal length is not unique.} If
+        $2\ne0$ in $\F$, then, expanding by bilinearity,
+        \[
+          \tfrac12(e_1+e_2)\otimes(e_1+e_2)+\tfrac12(e_1-e_2)\otimes
+          (e_1-e_2)=e_1\otimes e_1+e_2\otimes e_2 ,
+        \]
+        because the cross terms $\pm\tfrac12(e_1\otimes e_2+e_2\otimes
+        e_1)$ cancel and each square term appears twice with coefficient
+        $\tfrac12$. Only the \emph{number} of terms, the rank, is
+        determined by $t$.
+\end{itemize}
+\end{pitfall}
+
+For tensors of order three or more (\cref{ch:computation}) the rank is no
+longer a matrix rank, and computing it is hard.
 
 % =====================================================================
 \section{Linear maps, duals and bilinear forms}
@@ -329,23 +612,136 @@ the non-zero pure tensors.
 \end{theorem}
 
 \begin{proof}
-$(\varphi,w)\mapsto(v\mapsto\varphi(v)w)$ is bilinear, so $\Phi$ exists.
-$\Phi(\varphi_i\otimes w_j)$ sends $v_k$ to $\delta_{ik}w_j$: its matrix
-is $E_{ji}$. So $\Phi$ maps a basis to a basis, and is an isomorphism; the
-matrix of $\Phi(\sum c_{ij}\varphi_i\otimes w_j)$ is $\sum c_{ij}E_{ji}$.
-A non-zero pure tensor $\varphi\otimes w$ has $\varphi\ne0$ and $w\ne0$
-(if $\varphi=0$ or $w=0$, then $\varphi\otimes w=0$ by bilinearity), so it
-gives $v\mapsto\varphi(v)w$, of rank $1$. Conversely, let $T$ have rank
-one, with image $\spn(w)$, $w\ne0$. Let $c\colon\spn(w)\to\F$ be the
-coordinate map in the basis $(w)$, which is linear, and
-$\varphi=c\circ T\in\dual V$, linear as a composite of linear maps. Then
-$Tv=c(Tv)\,w=\varphi(v)w$, so $T=\Phi(\varphi\otimes w)$, with
-$\varphi\otimes w\ne0$ since $T\ne0$.
+\emph{Step 1: $\Phi$ exists.} For $\varphi\in\dual V$ and $w\in W$ let
+$L_{\varphi,w}\colon V\to W$, $L_{\varphi,w}(v)=\varphi(v)\,w$; this map
+is linear because $\varphi$ is. The map $(\varphi,w)\mapsto L_{\varphi,w}$
+from $\dual V\times W$ to $\Lin(V,W)$ is bilinear: for every $v\in V$,
+\begin{align*}
+  L_{\varphi+\varphi',w}(v)&=(\varphi(v)+\varphi'(v))\,w
+     =L_{\varphi,w}(v)+L_{\varphi',w}(v),\\
+  L_{\varphi,w+w'}(v)&=\varphi(v)\,(w+w')
+     =L_{\varphi,w}(v)+L_{\varphi,w'}(v),\\
+  L_{a\varphi,w}(v)&=a\varphi(v)\,w=a\,L_{\varphi,w}(v)
+     =\varphi(v)\,(aw)=L_{\varphi,aw}(v).
+\end{align*}
+Therefore, by the universal property, there is a unique linear map
+$\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with
+$\Phi(\varphi\otimes w)=L_{\varphi,w}$.
+
+\emph{Step 2: the matrix, and $\Phi$ is an isomorphism.} For the basis
+tensors, $\Phi(\varphi_i\otimes w_j)(v_k)=\varphi_i(v_k)\,w_j=
+\delta_{ik}w_j$. Column $k$ of the matrix of a map holds the coordinates
+of the image of $v_k$ in the basis $(w_1,\dots,w_n)$; here column $i$ is
+$e_j$ and the other columns are $0$. So the matrix of
+$\Phi(\varphi_i\otimes w_j)$ is $E_{ji}\in\Fmn nm$ (a single $1$, in row
+$j$ and column $i$). The $mn$ matrices $E_{ji}$ form a basis of
+$\Fmn nm$, and taking the matrix is an isomorphism $\Lin(V,W)\to\Fmn nm$
+(\cref{linear-maps:thm:L-matrices}). Thus $\Phi$ sends the basis
+$(\varphi_i\otimes w_j)$ of $\dual V\otimes W$ (\cref{tensor:thm:basis})
+to a basis of $\Lin(V,W)$; hence $\Phi$ is an isomorphism. By linearity,
+the matrix of $\Phi\bigl(\sum c_{ij}\varphi_i\otimes w_j\bigr)$ is
+$\sum_{i,j}c_{ij}E_{ji}$, whose entry in row $j$ and column $i$ is
+$c_{ij}$: this is the transpose of $(c_{ij})$.
+
+\emph{Step 3: a non-zero pure tensor gives a map of rank one.} Let
+$\varphi\otimes w\ne0$. Then $\varphi\ne0$ and $w\ne0$ (if $\varphi=0$ or
+$w=0$, then $\varphi\otimes w=0$). The image of $L_{\varphi,w}$ is
+contained in $\spn(w)$, of dimension $1$, and it is not $\{0\}$: choosing
+$v$ with $\varphi(v)\ne0$ gives $L_{\varphi,w}(v)=\varphi(v)w\ne0$.
+Therefore $\rank\Phi(\varphi\otimes w)=1$.
+
+\emph{Step 4: a map of rank one comes from a non-zero pure tensor.} Let
+$T\in\Lin(V,W)$ have rank one; its image is $\spn(w)$ for some $w\ne0$.
+Let $\gamma\colon\spn(w)\to\F$ be the coordinate map in the basis $(w)$,
+that is, $\gamma(aw)=a$; it is linear. Put $\varphi=\gamma\circ T\in\dual
+V$, linear as a composite of linear maps. Every vector $y\in\spn(w)$ is
+$y=\gamma(y)\,w$, so for all $v\in V$
+\[
+  Tv=\gamma(Tv)\,w=\varphi(v)\,w=L_{\varphi,w}(v) .
+\]
+Hence $T=\Phi(\varphi\otimes w)$, and $\varphi\otimes w\ne0$ because
+$T\ne0$ and $\Phi$ is linear.
 \end{proof}
 
 In physics notation $\Phi(\varphi\otimes w)=|w\rangle\langle\varphi|$; in
 matrix notation, for $V=\F^n$ and $W=\F^m$, $\varphi=a\tp$ (a row) and
-$w=b$, it is the rank-one matrix $ba\tp$.
+$w=b$, the map $\Phi(\varphi\otimes w)$ is $x\mapsto(a\tp x)\,b=
+(ba\tp)x$, with the rank-one matrix $ba\tp$.
+
+For instance, on $V=W=\R^2$ take $\varphi(x)=x_1+2x_2$, that is
+$a=(1,2)$, and $w=(2,1)$. Then
+\[
+  \Phi(\varphi\otimes w)(x)=(x_1+2x_2)\begin{pmatrix}2\\1\end{pmatrix}
+  =\begin{pmatrix}2x_1+4x_2\\x_1+2x_2\end{pmatrix}
+  =\begin{pmatrix}2&4\\1&2\end{pmatrix}x,
+\]
+and the matrix is indeed
+$\begin{psmallmatrix}2&4\\1&2\end{psmallmatrix}=
+\begin{psmallmatrix}2\\1\end{psmallmatrix}
+\begin{psmallmatrix}1&2\end{psmallmatrix}=wa\tp$.
+The theorem gives the same matrix: with the standard basis and its dual
+basis, $\varphi=\varphi_1+2\varphi_2$ and $w=2e_1+e_2$, so
+$\varphi\otimes w=2\,\varphi_1\otimes e_1+\varphi_1\otimes e_2
++4\,\varphi_2\otimes e_1+2\,\varphi_2\otimes e_2$, with
+$(c_{ij})=\begin{psmallmatrix}2&1\\4&2\end{psmallmatrix}$ and
+$(c_{ij})\tp=\begin{psmallmatrix}2&4\\1&2\end{psmallmatrix}$.
+\Cref{tensor:fig:rank-one} shows what this map does: the form $\varphi$
+\emph{measures} $x$, and the result is the multiple $\varphi(x)\,w$ of
+the fixed vector $w$.
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  \begin{scope}
+    \clip (-2.4,-2.4) rectangle (2.4,2.4);
+    \foreach \c/\col in {-2/red!85!black,-1/red!45,1/blue!40,2/blue!85!black}
+      \draw[thick,\col] (-3,{(\c+3)/2}) -- (3,{(\c-3)/2});
+    \draw[very thick] (-3,1.5) -- (3,-1.5);
+  \end{scope}
+  \draw[->,gray] (-2.4,0) -- (2.7,0) node[right,black] {$x_1$};
+  \draw[->,gray] (0,-2.4) -- (0,2.7) node[above,black] {$x_2$};
+  \foreach \c/\col in {-2/red!85!black,-1/red!45!black,0/black,%
+      1/blue!55,2/blue!85!black}
+    \node[left,font=\footnotesize,text=\col] at (-2.4,{(\c+2.4)/2})
+      {$\varphi=\c$};
+  \fill[violet] (2,0) circle (2pt) node[above right=-1pt] {$v$};
+  \fill[violet] (0,1) circle (2pt) node[above right=-1pt] {$v'$};
+\end{tikzpicture}\hfill
+\raisebox{2.3cm}{$\xrightarrow{\ \Phi(\varphi\otimes w)\ }$}\hfill
+\begin{tikzpicture}[scale=0.5,>=Stealth]
+  \draw[->,gray] (-4.8,0) -- (5.2,0) node[right,black] {$y_1$};
+  \draw[->,gray] (0,-3.2) -- (0,3.4) node[above,black] {$y_2$};
+  \draw[thick,gray] (-4.8,-2.4) -- (5.2,2.6);
+  \node[gray!50!black,font=\footnotesize] at (-3.4,-2.75) {$\spn(w)$};
+  \foreach \c/\col/\lab in {-2/red!85!black/-2w,-1/red!45/-w,%
+      1/blue!40/w}
+    \fill[\col] ({2*\c},{\c}) circle (3.2pt)
+      node[above left=-1pt,black,font=\footnotesize] {$\lab$};
+  \fill[blue!85!black] (4,2) circle (3.2pt)
+    node[below right=-1pt,black,font=\footnotesize] {$2w=Tv=Tv'$};
+  \fill (0,0) circle (3.2pt) node[above left=-1pt,font=\footnotesize] {$0$};
+\end{tikzpicture}
+\caption{The rank-one map $T=\Phi(\varphi\otimes w)$ on $\R^2$ for
+$\varphi(x)=x_1+2x_2$ and $w=(2,1)$. Left: the level lines
+$\varphi=-2,-1,0,1,2$ (red for negative values, blue for positive; the
+thick black line is $\Ker\varphi=\Ker T$). Right: $T$ sends the whole
+line $\{\varphi=c\}$ to the single point $cw$ of $\spn(w)$, drawn in the
+colour of that line. The points $v=(2,0)$ and $v'=(0,1)$ lie on the same
+level line $\varphi=2$, so $Tv=Tv'=2w=(4,2)$.}
+\label{tensor:fig:rank-one}
+\end{figure}
+
+\begin{pitfall}[Pitfall: where finite dimension is used]
+Step~1 of the proof uses no basis: $\Phi$ exists for all vector spaces
+$V$ and $W$. But every element of $\dual V\otimes W$ is a \emph{finite}
+sum $\sum_{r=1}^s\varphi_r\otimes w_r$ of pure tensors
+(\cref{tensor:thm:exists}), and $\Phi$ sends it to the map
+$v\mapsto\sum_{r=1}^s\varphi_r(v)\,w_r$, whose image lies in
+$\spn(w_1,\dots,w_s)$. So every map in the image of $\Phi$ has finite
+rank. If $V$ is infinite-dimensional, the identity of $V$ does not have
+finite rank; therefore $\id_V$ is not in the image of
+$\Phi\colon\dual V\otimes V\to\Lin(V)$, and $\Phi$ is not surjective.
+\end{pitfall}
 
 \begin{theorem}[Duals and bilinear forms]
 \label{tensor:thm:dual}
@@ -367,17 +763,39 @@ $\theta_{\varphi+\varphi',\psi}$ and $\theta_{\varphi,\psi}+
 equal. By the universal property it induces the linear map of the
 statement.
 
-\emph{Step 2: it is an isomorphism.} It sends the basis
-$\varphi_k\otimes\psi_l$ to the forms $\theta_{kl}$ of the proof of
-\cref{tensor:thm:basis}, which are the dual basis of $(v_i\otimes w_j)$.
+\emph{Step 2: it is an isomorphism.} Let $(v_i)$, $(w_j)$ be bases of
+$V$, $W$ with dual bases $(\varphi_k)$, $(\psi_l)$. The map of Step~1
+sends $\varphi_k\otimes\psi_l$ to $\theta_{\varphi_k,\psi_l}$, which is
+the form $\theta_{kl}$ of the proof of \cref{tensor:thm:basis}. Since
+$\theta_{kl}(v_i\otimes w_j)=\delta_{ik}\delta_{jl}$, the forms
+$\theta_{kl}$ are the basis of $\dual{(V\otimes W)}$ dual to the basis
+$(v_i\otimes w_j)$. So the map sends the basis $(\varphi_k\otimes\psi_l)$
+of $\dual V\otimes\dual W$ (\cref{tensor:thm:basis}) to a basis of
+$\dual{(V\otimes W)}$; hence it is an isomorphism.
 
-\emph{Step 3: the second map.} It is linear:
-$(\theta+\theta')(v\otimes w)=\theta(v\otimes w)+\theta'(v\otimes w)$,
-and likewise for scalars. It is bijective by the universal property (with
-$U=\F$): every bilinear form $\beta$ on $V\times W$ is
-$\beta(v,w)=\tilde\beta(v\otimes w)$ for exactly one linear form
-$\tilde\beta$ on $V\otimes W$.
+\emph{Step 3: the second map.} Write $\beta_\theta(v,w)=\theta(v\otimes
+w)$; this map is bilinear, as the composite of the bilinear map $\otimes$
+and the linear map $\theta$. The map $\theta\mapsto\beta_\theta$ is
+linear: $\beta_{\theta+\theta'}(v,w)=(\theta+\theta')(v\otimes w)=
+\theta(v\otimes w)+\theta'(v\otimes w)=\beta_\theta(v,w)+
+\beta_{\theta'}(v,w)$, and $\beta_{a\theta}(v,w)=a\,\theta(v\otimes w)=
+a\,\beta_\theta(v,w)$. The universal property with $U=\F$ says that for
+every bilinear form $\beta$ on $V\times W$ there is exactly one linear
+form $\tilde\beta$ on $V\otimes W$ with $\beta(v,w)=\tilde\beta(v\otimes
+w)$, that is, with $\beta_{\tilde\beta}=\beta$: ``there is one'' is
+surjectivity of $\theta\mapsto\beta_\theta$, and ``exactly one'' is
+injectivity.
 \end{proof}
+
+In coordinates the three spaces of \cref{tensor:thm:dual} are the same
+table of $mn$ numbers. A bilinear form $\beta$ on $V\times W$ has the
+matrix $\bigl(\beta(v_i,w_j)\bigr)$ (as in \cref{ch:forms}); the linear
+form $\tilde\beta$ on $V\otimes W$ takes the value $\beta(v_i,w_j)$ on
+the basis vector $v_i\otimes w_j$; and the corresponding element of
+$\dual V\otimes\dual W$ is $\sum_{i,j}\beta(v_i,w_j)\,\varphi_i\otimes
+\psi_j$ (\cref{tensor:exr:dims}). For the dot product on $\R^2$, with
+matrix $I_2$, this element is $\varphi_1\otimes\varphi_1+\varphi_2\otimes
+\varphi_2$.
 
 % =====================================================================
 \section{Tensor products of linear maps}
@@ -394,13 +812,49 @@ $(S\otimes T)(S'\otimes T')=SS'\otimes TT'$, and $\id\otimes\id=\id$.
 \end{proposition}
 
 \begin{proof}
-$(v,w)\mapsto Sv\otimes Tw$ is bilinear; apply the universal property. Both
-sides of the composition rule are linear and agree on pure tensors:
-$(S\otimes T)(S'v\otimes T'w)=SS'v\otimes TT'w$; pure tensors span
-(\cref{tensor:thm:exists}), so the two sides are equal. Likewise
-$(\id\otimes\id)(v\otimes w)=v\otimes w=\id(v\otimes w)$, so
-$\id\otimes\id=\id$.
+\emph{Existence and uniqueness.} The map $(v,w)\mapsto Sv\otimes Tw$
+from $V\times W$ to $V'\otimes W'$ is bilinear: for the first argument,
+$S(v+av_1)\otimes Tw=(Sv+aSv_1)\otimes Tw=Sv\otimes Tw+a\,Sv_1\otimes Tw$
+by linearity of $S$ and bilinearity of $\otimes$, and in the same way for
+the second argument with $T$. Therefore, by the universal property of
+$V\otimes W$, there is exactly one linear map $S\otimes T$ with
+$(S\otimes T)(v\otimes w)=Sv\otimes Tw$.
+
+\emph{Composition.} Both $(S\otimes T)(S'\otimes T')$ and $SS'\otimes TT'$
+are linear maps $V''\otimes W''\to V'\otimes W'$. On a pure tensor
+$v\otimes w$ of $V''\otimes W''$,
+\[
+  (S\otimes T)(S'\otimes T')(v\otimes w)
+  =(S\otimes T)(S'v\otimes T'w)=SS'v\otimes TT'w
+  =(SS'\otimes TT')(v\otimes w) .
+\]
+Pure tensors span $V''\otimes W''$ (\cref{tensor:thm:exists}), and two
+linear maps that agree on a spanning set are equal. Likewise
+$(\id_V\otimes\id_W)(v\otimes w)=v\otimes w=\id_{V\otimes W}(v\otimes w)$
+on pure tensors; hence $\id_V\otimes\id_W=\id_{V\otimes W}$.
 \end{proof}
+
+Two consequences. If $S$ and $T$ are isomorphisms, so is $S\otimes T$,
+with inverse $S^{-1}\otimes T^{-1}$: by the composition rule,
+$(S\otimes T)(S^{-1}\otimes T^{-1})=SS^{-1}\otimes TT^{-1}=\id\otimes\id=
+\id$, and in the other order as well. And $S\otimes T$ is bilinear in
+$(S,T)$: for instance $(S_1+S_2)\otimes T$ and $S_1\otimes T+S_2\otimes
+T$ both send $v\otimes w$ to $S_1v\otimes Tw+S_2v\otimes Tw$, so they are
+equal.
+
+\begin{pitfall}[Pitfall: most maps on $V\otimes W$ are not of the form
+$S\otimes T$]
+The maps $S\otimes T$ are to $\Lin(V\otimes W)$ what pure tensors are to
+$V\otimes W$: they span, but they are not everything. On
+$\F^2\otimes\F^2$, let $\sigma$ be the linear map with $\sigma(e_i\otimes
+e_j)=e_j\otimes e_i$ (the \emph{swap}). Suppose $\sigma=S\otimes T$. Then
+$Se_1\otimes Te_1=e_1\otimes e_1$ and $Se_1\otimes Te_2=e_2\otimes e_1$.
+Two equal non-zero pure tensors have proportional first factors
+(\cref{tensor:exr:zero}); so the first equation gives $Se_1=ce_1$ and the
+second $Se_1=c'e_2$, with $c,c'\ne0$. This contradicts the linear
+independence of $e_1$ and $e_2$. So the swap is not of the form $S\otimes
+T$.
+\end{pitfall}
 
 \begin{definition}[Kronecker product]
 \label{tensor:def:kronecker}
@@ -414,8 +868,11 @@ $A\otimes B\in\Fmn{pq}{mn}$ is the block matrix
 
 \begin{proposition}[Kronecker product as a matrix]
 \label{tensor:prop:kronecker}
-If $S$ and $T$ have matrices $A$ and $B$ in given bases, then the matrix of
-$S\otimes T$ in the bases $(v_i\otimes w_j)$, ordered
+Let $S\in\Lin(V,V')$ have the matrix $A\in\Fmn pm$ in bases $(v_k)_{k\le
+m}$ of $V$ and $(v'_i)_{i\le p}$ of $V'$, and let $T\in\Lin(W,W')$ have
+the matrix $B\in\Fmn qn$ in bases $(w_l)_{l\le n}$ of $W$ and
+$(w'_j)_{j\le q}$ of $W'$. Then the matrix of $S\otimes T$ in the bases
+$(v_k\otimes w_l)$ and $(v'_i\otimes w'_j)$, each ordered
 lexicographically ($v_1\otimes w_1,\dots,v_1\otimes w_n,v_2\otimes w_1,
 \dots$), is $A\otimes B$. Consequently, whenever the products are
 defined, $(A\otimes B)(C\otimes D)=AC\otimes BD$; for square $A$, $B$,
@@ -424,46 +881,201 @@ $\tr(A\otimes B)=\tr A\tr B$; and $(A\otimes B)\tp=A\tp\otimes B\tp$.
 \end{proposition}
 
 \begin{proof}
-$(S\otimes T)(v_k\otimes w_l)=Sv_k\otimes Tw_l=\sum_{i,j}A_{ik}B_{jl}\,
-v'_i\otimes w'_j$. So the entry in row $(i,j)$ and column $(k,l)$ is
-$A_{ik}B_{jl}$, which is the entry $(j,l)$ of the block $A_{ik}B$. The
-product rule is \cref{tensor:prop:maps} in matrices, and the inverse
-follows from it with $C=A^{-1}$, $D=B^{-1}$. The transpose has entry
-$A_{ki}B_{lj}=(A\tp)_{ik}(B\tp)_{jl}$ in row $(i,j)$, column $(k,l)$, the
-entry of $A\tp\otimes B\tp$. For the trace, the diagonal
-entries are $A_{ii}B_{jj}$, and $\sum_{i,j}A_{ii}B_{jj}=\tr A\tr B$.
+\emph{Step 1: the entries of $A\otimes B$.} In the lexicographic order,
+the pair $(i,j)$, with $1\le i\le p$ and $1\le j\le q$, comes in position
+$(i-1)q+j$: before it come the $(i-1)q$ pairs whose first index is
+smaller than $i$, then $(i,1),\dots,(i,j-1)$. Likewise the pair $(k,l)$,
+with $k\le m$ and $l\le n$, is in position $(k-1)n+l$. In the block matrix
+of \cref{tensor:def:kronecker}, the block $A_{ik}B$ occupies the rows
+$(i-1)q+1,\dots,iq$ and the columns $(k-1)n+1,\dots,kn$. So the entry of
+$A\otimes B$ in row $(i-1)q+j$ and column $(k-1)n+l$ is the entry $(j,l)$
+of the block $A_{ik}B$:
+\begin{equation}
+\label{tensor:eq:kron-entry}
+  (A\otimes B)_{(i,j),(k,l)}=A_{ik}B_{jl} .
+\end{equation}
+We index the rows and columns of a Kronecker product by such pairs from
+now on (\cref{tensor:fig:kronecker}).
+
+\emph{Step 2: the matrix of $S\otimes T$.} By definition of the matrices,
+$Sv_k=\sum_iA_{ik}v'_i$ and $Tw_l=\sum_jB_{jl}w'_j$. By bilinearity of
+$\otimes$ \eqref{tensor:eq:double-sum},
+\[
+  (S\otimes T)(v_k\otimes w_l)=Sv_k\otimes Tw_l=\sum_{i,j}A_{ik}B_{jl}\,
+  v'_i\otimes w'_j .
+\]
+The coordinates of the image of the basis vector of index $(k,l)$ form
+the column $(k,l)$ of the matrix; so the entry in row $(i,j)$ and column
+$(k,l)$ is $A_{ik}B_{jl}$. By \eqref{tensor:eq:kron-entry}, the matrix of
+$S\otimes T$ is $A\otimes B$.
+
+\emph{Step 3: the product rule.} Let $A\in\Fmn pm$, $C\in\Fmn mr$,
+$B\in\Fmn qn$ and $D\in\Fmn ns$, and let $T_A$, $T_B$, $T_C$, $T_D$ be
+the maps $x\mapsto Ax$, \dots\ between the spaces $\F^r$, $\F^m$, $\F^p$
+and $\F^s$, $\F^n$, $\F^q$; their matrices in the standard bases are
+$A$, $B$, $C$, $D$. By \cref{tensor:prop:maps},
+\[
+  (T_A\otimes T_B)(T_C\otimes T_D)=T_AT_C\otimes T_BT_D
+  =T_{AC}\otimes T_{BD} .
+\]
+The matrix of a composite is the product of the matrices
+(\cref{linear-maps:thm:composite}), and by Step~2 the matrices of
+$T_A\otimes T_B$, $T_C\otimes T_D$ and $T_{AC}\otimes T_{BD}$ in the
+bases $(e_i\otimes e_j)$ are $A\otimes B$, $C\otimes D$ and
+$AC\otimes BD$. Therefore $(A\otimes B)(C\otimes D)=AC\otimes BD$.
+
+\emph{Step 4: the inverse.} By the definition, $I_m\otimes I_n$ has the
+blocks $I_n$ on the diagonal and $0$ elsewhere: $I_m\otimes I_n=I_{mn}$.
+If $A\in\Fmn mm$ and $B\in\Fmn nn$ are invertible, Step~3 gives
+\[
+  (A\otimes B)(A^{-1}\otimes B^{-1})=AA^{-1}\otimes BB^{-1}
+  =I_m\otimes I_n=I_{mn},
+\]
+and in the same way $(A^{-1}\otimes B^{-1})(A\otimes B)=I_{mn}$. Hence
+$A\otimes B$ is invertible, with inverse $A^{-1}\otimes B^{-1}$.
+
+\emph{Step 5: transpose and trace.} By \eqref{tensor:eq:kron-entry}, the
+entry of $(A\otimes B)\tp$ in row $(k,l)$ and column $(i,j)$ is
+$A_{ik}B_{jl}=(A\tp)_{ki}(B\tp)_{lj}$, which is the entry of
+$A\tp\otimes B\tp$ in the same position. For square $A\in\Fmn mm$ and
+$B\in\Fmn nn$, the diagonal entries of $A\otimes B$ are those in row
+$(i,j)$ and column $(i,j)$, namely $A_{ii}B_{jj}$; hence
+\[
+  \tr(A\otimes B)=\sum_{i=1}^m\sum_{j=1}^nA_{ii}B_{jj}
+  =\Bigl(\sum_{i=1}^mA_{ii}\Bigr)\Bigl(\sum_{j=1}^nB_{jj}\Bigr)
+  =\tr A\,\tr B .
+\]
 \end{proof}
 
 \begin{example}[A Kronecker product]
 \label{tensor:ex:kronecker}
+Let $A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$ and
+$B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Each entry of $A$ is
+replaced by that entry times $B$:
 \[
-  \begin{pmatrix}1&2\\3&4\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&0
+  A\otimes B=\begin{pmatrix}1\cdot B&2\cdot B\\3\cdot B&4\cdot B
   \end{pmatrix}=\begin{pmatrix}0&1&0&2\\1&0&2&0\\0&3&0&4\\3&0&4&0
   \end{pmatrix}.
 \]
-Its trace is $0=\tr A\cdot\tr B=5\cdot0$.
+For instance the entry in row $(2,1)$ (the third row) and column $(1,2)$
+(the second column) is $A_{21}B_{12}=3\cdot1=3$
+(\cref{tensor:fig:kronecker}). The diagonal entries are
+$A_{11}B_{11}=0$, $A_{11}B_{22}=0$, $A_{22}B_{11}=0$, $A_{22}B_{22}=0$,
+so the trace is $0$, in agreement with $\tr A\cdot\tr B=5\cdot0$.
+
+In the other order,
+\[
+  B\otimes A=\begin{pmatrix}0\cdot A&1\cdot A\\1\cdot A&0\cdot A
+  \end{pmatrix}=\begin{pmatrix}0&0&1&2\\0&0&3&4\\1&2&0&0\\3&4&0&0
+  \end{pmatrix}\ne A\otimes B .
+\]
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % entries of A (x) B for A = (1 2; 3 4), B = (0 1; 1 0)
+  \foreach \bi/\bk/\sh in {0/0/12,0/1/26,1/0/40,1/1/54}
+    \fill[blue!\sh!white] ({2*\bk},{-2*\bi}) rectangle ++(2,-2);
+  \foreach \r/\c/\v in {0/0/0,0/1/1,0/2/0,0/3/2,1/0/1,1/1/0,1/2/2,1/3/0,%
+      2/0/0,2/1/3,2/2/0,2/3/4,3/0/3,3/1/0,3/2/4,3/3/0}
+    \node at (\c+0.5,-\r-0.5) {$\v$};
+  \draw[gray] (0,0) grid[step=1] (4,-4);
+  \draw[very thick] (0,0) rectangle (4,-4);
+  \draw[very thick] (2,0) -- (2,-4) (0,-2) -- (4,-2);
+  \foreach \r/\lab in {0/{(1,1)},1/{(1,2)},2/{(2,1)},3/{(2,2)}} {
+    \node[left,font=\footnotesize] at (-0.1,-\r-0.5) {$\lab$};
+    \node[above,font=\scriptsize] at (\r+0.5,0.05) {$\lab$};
+  }
+  \node[left,font=\footnotesize] at (-1.3,-2) {row $(i,j)$};
+  \node[above,font=\footnotesize] at (2,0.6) {column $(k,l)$};
+  \draw[red!75!black,very thick] (1,-2) rectangle (2,-3);
+  \foreach \bi/\bk/\lab in {0/0/{1\cdot B},0/1/{2\cdot B},1/0/{3\cdot B},%
+      1/1/{4\cdot B}}
+    \node[font=\footnotesize] at ({7.2+1.6*\bk},{-1.2-1.6*\bi}) {$\lab$};
+  \draw (6.4,-0.4) rectangle (9.6,-3.6);
+  \draw (8,-0.4) -- (8,-3.6) (6.4,-2) -- (9.6,-2);
+  \node at (5.2,-2) {$=$};
+\end{tikzpicture}
+\caption{The Kronecker product $A\otimes B$ of
+\cref{tensor:ex:kronecker}. Rows are indexed by the pairs $(i,j)$ and
+columns by the pairs $(k,l)$, in lexicographic order; the entry is
+$A_{ik}B_{jl}$. The four $2\times2$ blocks, shaded darker as the entry
+$A_{ik}=1,2,3,4$ of $A$ grows, are the multiples $A_{ik}B$ shown on the
+right. The cell framed in red is row $(2,1)$, column $(1,2)$:
+$A_{21}B_{12}=3\cdot1=3$.}
+\label{tensor:fig:kronecker}
+\end{figure}
+
+\begin{pitfall}[Pitfall: the Kronecker product depends on the order]
+As \cref{tensor:ex:kronecker} shows, $A\otimes B\ne B\otimes A$ in
+general, although the two matrices have the same entries
+$A_{ik}B_{jl}$: they are arranged differently, because $A\otimes B$
+orders the basis as $(v_k\otimes w_l)$ and $B\otimes A$ is the matrix of
+$T\otimes S$ in the basis $(w_l\otimes v_k)$. Also, the matrix of
+$S\otimes T$ depends on the order chosen for the basis: with the pairs
+$(k,l)$ sorted by $l$ first, the same map $S\otimes T$ has the matrix
+$B\otimes A$: its entry in row $(j,i)$ and column $(l,k)$ is
+$B_{jl}A_{ik}$. Always say which order is used.
+\end{pitfall}
 
 \begin{proposition}[Vectorisation]
 \label{tensor:prop:vec}
 For $X\in\Fmn mn$ let $\operatorname{vec}X\in\F^{mn}$ list the columns of
-$X$ one under the other. Then for $A\in\Fmn pm$, $B\in\Fmn nq$,
+$X$ one under the other; for instance
+$\operatorname{vec}\begin{psmallmatrix}1&3\\2&4\end{psmallmatrix}=
+(1,2,3,4)$. Then for $A\in\Fmn pm$, $B\in\Fmn nq$,
 \[
   \operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X.
+\]
+In particular, taking $B=I_n$, then $A=I_m$,
+\[
+  \operatorname{vec}(AX)=(I_n\otimes A)\operatorname{vec}X,\qquad
+  \operatorname{vec}(XB)=(B\tp\otimes I_m)\operatorname{vec}X .
 \]
 \end{proposition}
 
 \begin{proof}
-Column $l$ of $AXB$ is $AXb_l=\sum_kB_{kl}AX_{\cdot k}$, where $b_l$ is
-column $l$ of $B$. In block form, the block $l$ of $\operatorname{vec}(AXB)$
-is $\sum_k(B\tp)_{lk}A\cdot(\text{block $k$ of }\operatorname{vec}X)$,
-which is the block row $l$ of $B\tp\otimes A$ applied to
-$\operatorname{vec}X$.
+Write $x_1,\dots,x_n\in\F^m$ for the columns of $X$, so that
+$\operatorname{vec}X$ is the column made of the $n$ blocks
+$x_1,\dots,x_n$.
+
+\emph{Left side.} Column $l$ of $XB$ is
+$\sum_{k=1}^nB_{kl}x_k$ (the combination of the columns of $X$ with the
+coefficients of column $l$ of $B$). Multiplying on the left by $A$ acts
+on each column, so column $l$ of $AXB$ is $\sum_{k=1}^nB_{kl}\,Ax_k$;
+this is block $l$ of $\operatorname{vec}(AXB)$, for $l=1,\dots,q$.
+
+\emph{Right side.} By \cref{tensor:def:kronecker}, $B\tp\otimes A$ is
+the block matrix with the block $(B\tp)_{lk}A=B_{kl}A$ in block-row $l$
+and block-column $k$ ($l\le q$, $k\le n$). Multiplying by blocks, block
+$l$ of $(B\tp\otimes A)\operatorname{vec}X$ is
+$\sum_{k=1}^nB_{kl}A\,x_k$.
+
+The two sides have the same blocks; hence they are equal.
 \end{proof}
 
-This identity turns a linear matrix equation such as $AX+XB=C$ (the
-Sylvester equation) into an ordinary linear system
-$(I\otimes A+B\tp\otimes I)\operatorname{vec}X=\operatorname{vec}C$.
+This identity turns a linear matrix equation into an ordinary linear
+system. For the Sylvester equation $AX+XB=C$, the two special cases give
+$\operatorname{vec}(AX)+\operatorname{vec}(XB)=(I\otimes A+B\tp\otimes
+I)\operatorname{vec}X$, so the equation is
+$(I\otimes A+B\tp\otimes I)\operatorname{vec}X=\operatorname{vec}C$
+(\cref{tensor:exr:sylvester} solves one).
+
+\begin{pitfall}[Pitfall: columns first or rows first]
+The formula depends on the convention for $\operatorname{vec}$. If the
+\emph{rows} of $X$ are listed one after the other instead (write
+$\operatorname{vec}_{\mathrm r}X$; this is the default layout of arrays
+in NumPy and PyTorch), then
+$\operatorname{vec}_{\mathrm r}X=\operatorname{vec}(X\tp)$, and by
+\cref{tensor:prop:vec} applied to $(AXB)\tp=B\tp X\tp A\tp$,
+\[
+  \operatorname{vec}_{\mathrm r}(AXB)=\operatorname{vec}(B\tp X\tp A\tp)
+  =(A\otimes B\tp)\operatorname{vec}(X\tp)
+  =(A\otimes B\tp)\operatorname{vec}_{\mathrm r}X .
+\]
+The two factors are exchanged.
+\end{pitfall}
 
 % =====================================================================
 \section{The trace as a contraction}
@@ -483,17 +1095,42 @@ where $\Phi\colon\dual V\otimes V\to\Lin(V)$ is the isomorphism of
 \end{proposition}
 
 \begin{proof}
-Evaluation is bilinear, so $c$ exists. In a basis, $\Phi^{-1}(T)=
-\sum_{i,j}A_{ji}\varphi_i\otimes v_j$ where $A$ is the matrix of $T$
-(\cref{tensor:thm:hom}), and $c$ of it is $\sum_{i,j}A_{ji}\varphi_i(v_j)=
-\sum_iA_{ii}=\tr T$.
+Evaluation $(\varphi,v)\mapsto\varphi(v)$ is bilinear
+(\cref{tensor:ex:bilinear}); therefore, by the universal property, there
+is a unique linear map $c$ with $c(\varphi\otimes v)=\varphi(v)$. Let
+$(v_i)$ be a basis of $V$, $(\varphi_i)$ its dual basis, and $A$ the
+matrix of $T$ in the basis $(v_i)$. By \cref{tensor:thm:hom} (with
+$W=V$), the tensor $\sum_{i,j}t_{ij}\,\varphi_i\otimes v_j$ is sent by
+$\Phi$ to the map with matrix $(t_{ij})\tp$; this matrix is $A$ exactly
+when $t_{ij}=A_{ji}$. Hence
+\[
+  \Phi^{-1}(T)=\sum_{i,j}A_{ji}\,\varphi_i\otimes v_j,\qquad
+  c\bigl(\Phi^{-1}(T)\bigr)=\sum_{i,j}A_{ji}\,\varphi_i(v_j)
+  =\sum_{i,j}A_{ji}\,\delta_{ij}=\sum_iA_{ii}=\tr T .
+\]
 \end{proof}
 
-This explains why the trace does not depend on the basis: it is defined
-without one. In the same way, $\tr(ST)=\tr(TS)$ for rank-one maps
-$S=\Phi(\varphi\otimes v)$, $T=\Phi(\psi\otimes w)$ reads
-$\varphi(w)\psi(v)=\psi(v)\varphi(w)$, and the general case follows by
-linearity.
+For example, the operator on $\F^2$ with matrix
+$A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$ is the image under
+$\Phi$ of $\varphi_1\otimes e_1+3\,\varphi_1\otimes e_2+2\,\varphi_2
+\otimes e_1+4\,\varphi_2\otimes e_2$, and the contraction of this tensor
+is $1\cdot\varphi_1(e_1)+3\,\varphi_1(e_2)+2\,\varphi_2(e_1)+4\,
+\varphi_2(e_2)=1+0+0+4=5=\tr A$. For a rank-one map the formula is
+$\tr\Phi(\varphi\otimes v)=\varphi(v)$: in matrices,
+$\tr(ba\tp)=a\tp b$.
+
+This explains why the trace does not depend on the basis: the map
+$c\circ\Phi^{-1}$ is defined without one. In the same way,
+$\tr(ST)=\tr(TS)$ can be read off rank-one maps. For
+$S=\Phi(\varphi\otimes v)$ and $T=\Phi(\psi\otimes w)$ in $\Lin(V)$,
+\[
+  ST(x)=S\bigl(\psi(x)\,w\bigr)=\psi(x)\,\varphi(w)\,v,\qquad
+  TS(x)=T\bigl(\varphi(x)\,v\bigr)=\varphi(x)\,\psi(v)\,w ,
+\]
+so $ST=\varphi(w)\,\Phi(\psi\otimes v)$ and $TS=\psi(v)\,\Phi(\varphi
+\otimes w)$, with traces $\varphi(w)\psi(v)$ and $\psi(v)\varphi(w)$:
+the same number. The general case follows by linearity
+(\cref{tensor:exr:trace}).
 
 % =====================================================================
 \section{Several factors}
@@ -550,19 +1187,42 @@ $X=V_1\otimes\dots\otimes V_k$ and $\tau(v_1,\dots,v_k)=v_1\otimes\dots
 
 \begin{proof}
 (i) \emph{Uniqueness}: the proof of \cref{tensor:thm:unique} uses only the
-universal property, and applies word for word. \emph{Existence}: let $F$
+universal property (existence and uniqueness of the factorisation of
+$\tau'$ through $\tau$, of $\tau$ through $\tau'$, and of $\tau$ and
+$\tau'$ through themselves), never the number of arguments; with
+``$k$-linear'' in place of ``bilinear'' it gives a unique linear
+$\phi\colon X\to X'$ with $\phi\circ\tau=\tau'$, which is an isomorphism.
+\emph{Existence}: let $F$
 be the space of finitely supported functions on $V_1\times\dots\times
 V_k$, with basis $\delta_x$, and $R$ the span of the elements
 $\delta_{(\dots,v_j+v'_j,\dots)}-\delta_{(\dots,v_j,\dots)}
 -\delta_{(\dots,v'_j,\dots)}$ and $\delta_{(\dots,av_j,\dots)}
 -a\delta_{(\dots,v_j,\dots)}$ (relations in the $j$-th argument, the
 others fixed), for each $j$. With $X=F/R$ and $\tau(x)=\delta_x+R$, $\tau$
-is $k$-linear. For a $k$-linear $\beta$, $B(f)=\sum_xf(x)\beta(x)$ (a
-finite sum) is linear, vanishes on $R$, and induces $\tilde\beta$ on $X$
-(\cref{duality:thm:universal}); it is unique because the $\tau(x)$ span.
+is $k$-linear, because each identity of $k$-linearity for $\tau$ is the
+image under the quotient map $F\to F/R$ of a generator of $R$, as in
+Step~2 of the proof of \cref{tensor:thm:exists}. For a $k$-linear $\beta$,
+$B(f)=\sum_xf(x)\beta(x)$ (a finite sum) is linear with
+$B(\delta_x)=\beta(x)$; the map $B$ sends the generators of $R$ to
+$\beta(\dots,v_j+v'_j,\dots)-\beta(\dots,v_j,\dots)-\beta(\dots,v'_j,
+\dots)=0$ and $\beta(\dots,av_j,\dots)-a\beta(\dots,v_j,\dots)=0$, so $B$
+vanishes on $R$ and induces a linear $\tilde\beta$ on $X$ with
+$\tilde\beta(\tau(x))=B(\delta_x)=\beta(x)$
+(\cref{duality:thm:universal}). The map $\tilde\beta$ is unique because
+the $\tau(x)$, images of the spanning set $(\delta_x)$ of $F$ under the
+surjective quotient map, span $X$. The same holds in any tensor product
+$(X',\tau')$: the isomorphism $\phi$ sends the spanning set of the
+$\tau(x)$ onto the $\tau'(x)$.
 
-(ii) \emph{Spanning}: expand each $v_j=\sum_ia_{ji}v^{(j)}_i$ in a pure
-tensor by multilinearity. \emph{Independence}: let $\varphi^{(j)}_l$ be the
+(ii) \emph{Spanning}: by (i) it is enough to write a pure tensor as a
+combination of the given ones. With $v_j=\sum_ia_{ji}v^{(j)}_i$ for each
+$j$, linearity of $\tau$ in each argument in turn gives
+\begin{equation}
+\label{tensor:eq:multi-expand}
+  v_1\otimes\dots\otimes v_k=\sum_{i_1,\dots,i_k}a_{1i_1}\cdots a_{ki_k}\;
+  v^{(1)}_{i_1}\otimes\dots\otimes v^{(k)}_{i_k} .
+\end{equation}
+\emph{Independence}: let $\varphi^{(j)}_l$ be the
 dual bases. For a list $L=(l_1,\dots,l_k)$, the map
 $(v_1,\dots,v_k)\mapsto\prod_j\varphi^{(j)}_{l_j}(v_j)$ is $k$-linear, so
 it induces a linear form $\theta_L$ with $\theta_L(v^{(1)}_{i_1}\otimes
@@ -570,8 +1230,12 @@ it induces a linear form $\theta_L$ with $\theta_L(v^{(1)}_{i_1}\otimes
 Applying $\theta_L$ to a vanishing combination of the basis tensors gives
 the coefficient of index $L$, which is therefore $0$.
 
-(iii) Determined: expand by multilinearity, as in (ii). Free: for given
-values $c_I$, the map $(v_1,\dots,v_k)\mapsto\sum_Ic_I\prod_j
+(iii) Determined: for a $k$-linear $\beta$, the expansion that gave
+\eqref{tensor:eq:multi-expand} gives in the same way
+$\beta(v_1,\dots,v_k)=\sum_{i_1,\dots,i_k}a_{1i_1}\cdots a_{ki_k}\,
+\beta\bigl(v^{(1)}_{i_1},\dots,v^{(k)}_{i_k}\bigr)$, which involves
+$\beta$ only through its values on lists of basis vectors. Free: for
+given values $c_I$, indexed by the lists $I=(i_1,\dots,i_k)$, the map $(v_1,\dots,v_k)\mapsto\sum_Ic_I\prod_j
 \varphi^{(j)}_{i_j}(v_j)$ is $k$-linear and takes the value $c_I$ on the
 list of index $I$.
 
@@ -612,6 +1276,16 @@ is $\beta=\tilde\beta\circ\tau$ for a linear form $\tilde\beta$, by the
 universal property with $U=\F$.
 \end{proof}
 
+For example, $\F^2\otimes\F^2\otimes\F^2$ has dimension $2\cdot2\cdot2=8$,
+with the basis $e_i\otimes e_j\otimes e_k$ ($i,j,k\in\{1,2\}$); a tensor
+$t=\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$ is given by the
+$2\times2\times2$ array of its coordinates $t_{ijk}$, as a tensor of
+$\F^m\otimes\F^n$ is given by an $m\times n$ matrix
+(\cref{ch:computation} takes up this point of view). By
+\eqref{tensor:eq:multi-expand}, the pure tensor $a\otimes b\otimes c$ has
+the coordinates $t_{ijk}=a_ib_jc_k$: for $a=(1,2)$, $b=(1,1)$, $c=(0,3)$,
+$t_{211}=2\cdot1\cdot0=0$ and $t_{212}=2\cdot1\cdot3=6$.
+
 \begin{proposition}[Associativity and commutativity]
 \label{tensor:prop:associative}
 For finite-dimensional $U$, $V$, $W$ there are unique isomorphisms
@@ -647,6 +1321,22 @@ $(U\otimes V)\otimes W$, by bilinearity, because the $u\otimes v$ span
 $U\otimes V$; likewise for the other spaces. A linear map is determined
 by its values on a spanning set.
 \end{proof}
+
+\begin{pitfall}[Pitfall: $V\otimes W\cong W\otimes V$, but $v\otimes w\ne
+w\otimes v$]
+The isomorphism $V\otimes W\to W\otimes V$ relates two \emph{different}
+spaces. When $V=W$, both $v\otimes w$ and $w\otimes v$ lie in the same
+space $V\otimes V$, and they are different in general: $e_1\otimes e_2$
+and $e_2\otimes e_1$ are two distinct vectors of the basis $(e_i\otimes
+e_j)$ of $\F^2\otimes\F^2$; in the matrix model they are $E_{12}$ and
+$E_{21}$, and the swap $v\otimes w\mapsto w\otimes v$ is the transpose.
+More precisely, for non-zero $v$, $w$: $v\otimes w=w\otimes v$ if and only
+if $w$ is a multiple of $v$. If $v\otimes w=w\otimes v$, then
+$w=cv$ for some $c\ne0$, by \cref{tensor:exr:zero}; conversely, if
+$w=cv$, then $v\otimes cv=c\,(v\otimes v)=cv\otimes v$. The tensors fixed
+by the swap, and those that change sign, are the
+subject of \cref{ch:tensor-algebra}.
+\end{pitfall}
 
 \begin{mlthread}
 Outer products are everywhere in machine learning: the gradient of a

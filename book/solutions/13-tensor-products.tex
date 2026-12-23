@@ -19,29 +19,45 @@ $0$.
 
 \emph{Uniqueness.} Let $v\otimes w=v'\otimes w'\ne0$; then $v,w,v',w'$
 are all non-zero. If $v'$ were not a multiple of $v$, extend $v_1=v$,
-$v_2=v'$ to a basis of $V$ and choose a basis $(w_j)$ of $W$. Expanding
-$w$ and $w'$, $v\otimes w$ only involves the basis vectors $v_1\otimes
-w_j$ (and some of them with non-zero coefficient, as $w\ne0$), while
-$v'\otimes w'$ only involves the $v_2\otimes w_j$: they cannot be equal.
-So $v'=cv$ with $c\ne0$. Then $v\otimes w=v\otimes(cw')$, so
-$v\otimes(w-cw')=0$ with $v\ne0$, hence $w=cw'$, that is $w'=c^{-1}w$.
+$v_2=v'$ to a basis of $V$ and choose a basis $(w_j)$ of $W$. Writing
+$w=\sum_jb_jw_j$ and $w'=\sum_jb'_jw_j$,
+\[
+  v\otimes w=\sum_jb_j\,v_1\otimes w_j,\qquad
+  v'\otimes w'=\sum_jb'_j\,v_2\otimes w_j .
+\]
+These are the expansions of the two tensors in the basis $(v_i\otimes
+w_j)$ of $V\otimes W$ (Theorem~\ref*{book-tensor:thm:basis}), and
+coordinates in a basis are unique. The first has a non-zero coordinate
+$b_j$ on some $v_1\otimes w_j$ (as $w\ne0$), the second has coordinate
+$0$ there: the two tensors are different, a contradiction. So $v'$ is a
+multiple of $v$: $v'=cv$, with $c\ne0$ because $v'\ne0$. Then
+$v\otimes w=v'\otimes w'=(cv)\otimes w'=v\otimes(cw')$, so
+$v\otimes(w-cw')=0$ with $v\ne0$; by the first part $w-cw'=0$, that is
+$w'=c^{-1}w$.
 
 % ---------------------------------------------------------------------
 \solution{tensor:exr:eigen}
 By Schur's theorem (Theorem~\ref*{book-inner:thm:schur}), $A=PT_1P^{-1}$ and
 $B=RT_2R^{-1}$ with $T_1$, $T_2$ upper triangular, having the eigenvalues
 on the diagonal. By Proposition~\ref*{book-tensor:prop:kronecker},
+$(P\otimes R)(T_1\otimes T_2)(P^{-1}\otimes R^{-1})=PT_1P^{-1}\otimes
+RT_2R^{-1}=A\otimes B$ and $P^{-1}\otimes R^{-1}=(P\otimes R)^{-1}$, so
 $A\otimes B=(P\otimes R)(T_1\otimes T_2)(P\otimes R)^{-1}$. The entry of
 $T_1\otimes T_2$ in row $(i,j)$ and column $(k,l)$ is
 $(T_1)_{ik}(T_2)_{jl}$, which vanishes unless $i\le k$ and $j\le l$; such
 pairs satisfy $(i,j)\le(k,l)$ in the lexicographic order, so
 $T_1\otimes T_2$ is upper triangular, with diagonal entries
-$\lambda_i\mu_j$. Similar matrices have the same characteristic
-polynomial, so the eigenvalues of $A\otimes B$ are the $\lambda_i\mu_j$,
-and
+$(T_1)_{ii}(T_2)_{jj}=\lambda_i\mu_j$. Similar matrices have the same
+characteristic polynomial, and the eigenvalues of a triangular matrix,
+with multiplicity, are its diagonal entries; so the eigenvalues of
+$A\otimes B$ are the $mn$ products $\lambda_i\mu_j$. The determinant is
+the product of the eigenvalues: $\det A=\prod_i\lambda_i$,
+$\det B=\prod_j\mu_j$, and
 \[
-  \det(A\otimes B)=\prod_{i,j}\lambda_i\mu_j=\prod_i\lambda_i^n\prod_j
-  \mu_j^m=(\det A)^n(\det B)^m.
+  \det(A\otimes B)=\prod_{i=1}^m\prod_{j=1}^n\lambda_i\mu_j
+  =\prod_{i=1}^m\Bigl(\lambda_i^n\prod_{j=1}^n\mu_j\Bigr)
+  =\Bigl(\prod_{i=1}^m\lambda_i\Bigr)^n\Bigl(\prod_{j=1}^n\mu_j\Bigr)^m
+  =(\det A)^n(\det B)^m.
 \]
 
 % ---------------------------------------------------------------------
@@ -49,9 +65,13 @@ and
 By Proposition~\ref*{book-tensor:prop:vec} (with $B=I$ for $AX$ and $A=I$
 for $XA$), the equation is
 $(I\otimes A+A\tp\otimes I)\operatorname{vec}X=\operatorname{vec}C$. For
-$A=\diag(1,2)$, $I\otimes A=\diag(1,2,1,2)$ and $A\tp\otimes I=\diag(1,1,
-2,2)$, so the system matrix is $\diag(2,3,3,4)$, and
-$\operatorname{vec}C=(2,3,3,8)$. Hence $\operatorname{vec}X=(1,1,1,2)$,
+$A=\diag(1,2)$: $I\otimes A$ has the diagonal blocks $A$, $A$, so
+$I\otimes A=\diag(1,2,1,2)$; and $A\tp\otimes I$ has the diagonal blocks
+$1\cdot I$, $2\cdot I$, so $A\tp\otimes I=\diag(1,1,2,2)$. The system
+matrix is their sum $\diag(2,3,3,4)$, and stacking the columns $(2,3)$
+and $(3,8)$ of $C$ gives $\operatorname{vec}C=(2,3,3,8)$. Dividing
+coordinate by coordinate, $\operatorname{vec}X=(2/2,3/3,3/3,8/4)=
+(1,1,1,2)$,
 that is $X=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$. Check:
 $AX=\begin{psmallmatrix}1&1\\2&4\end{psmallmatrix}$,
 $XA=\begin{psmallmatrix}1&2\\1&4\end{psmallmatrix}$, and their sum is $C$.

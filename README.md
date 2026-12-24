@@ -45,10 +45,8 @@ Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) and
 [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis)
 build on this book.
 
-**Status: in progress.** The status column below says, for each chapter,
-whether it is *planned* (a plan of its contents is printed in its place),
-*drafted* (written, not yet checked) or *reviewed* (checked by the
-author). `PLAN.md` records the plan of the book and the state of the work.
+**Status.** All chapters are complete (*drafted* in the table below). The
+text may still be revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -92,7 +90,7 @@ book/figures/            figure data written by the scripts in tools/
 tex/                     packages and style shared by all documents
 tools/                   scripts that compute the data of figures
 STYLE.md                 conventions (environments, notation, writing)
-PLAN.md                  plan of the book and state of the work
+PLAN.md                  sources and design decisions
 ```
 
 Build with `make` in `book/` (`make solutions` for the solutions volume,

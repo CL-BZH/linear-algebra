@@ -67,13 +67,26 @@ column.
 
 \begin{definition}[Matrix times column]
 \label{linear-maps:def:matrix-vector}
-Let $A\in\Fmn mn$, with columns $A_{\cdot1},\dots,A_{\cdot n}\in\F^m$, and
-let $x\in\F^n$. Then
+Let $A\in\Fmn mn$ have the columns $A_{\cdot1},\dots,A_{\cdot n}$, and let
+$x$ be the column with the entries $x_1,\dots,x_n$. The product $Ax$ is the
+column
 \[
-  Ax=x_1A_{\cdot1}+\dots+x_nA_{\cdot n}\in\F^m,
+  Ax=x_1A_{\cdot1}+\dots+x_nA_{\cdot n}\in\Fmn m1,
   \qquad\text{that is}\qquad (Ax)_i=\sum_{j=1}^nA_{ij}x_j.
 \]
+For a vector $x\in\F^n$, we write $Ax$ also for the vector of $\F^m$ whose
+column is the product of $A$ and the column of $x$.
 \end{definition}
+
+For example, for $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ and
+$x=(3,1)$,
+\[
+  \begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix}
+  =3\begin{bmatrix}2\\1\end{bmatrix}+1\begin{bmatrix}1\\2\end{bmatrix}
+  =\begin{bmatrix}6+1\\3+2\end{bmatrix}
+  =\begin{bmatrix}7\\5\end{bmatrix},
+  \qquad\text{that is}\qquad A(3,1)=(7,5).
+\]
 
 \begin{example}[Linear maps]
 \label{linear-maps:ex:linear}
@@ -91,8 +104,8 @@ let $x\in\F^n$. Then
         of the standard basis vectors.
   \item The rotation $R_\theta$ of $\R^2$ by the angle $\theta$ is linear:
         it is $T_A$ for
-        $A=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
-        \cos\theta\end{psmallmatrix}$. Indeed, in polar form
+        $A=\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
+        \cos\theta\end{bsmallmatrix}$. Indeed, in polar form
         $x=(\rho\cos\alpha,\rho\sin\alpha)$ and
         $R_\theta x=(\rho\cos(\alpha+\theta),\rho\sin(\alpha+\theta))$,
         and the addition formulas give
@@ -106,7 +119,7 @@ let $x\in\F^n$. Then
         \end{align*}
         which are the two entries of $Ax$. The shear
         $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ is $T_A$ for
-        $A=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$
+        $A=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$
         (\cref{linear-maps:fig:grid}).
 
 \begin{figurehere}
@@ -555,10 +568,10 @@ $\mat{T;\mathcal B}$.
         bases $1,t,t^2,t^3$ and $1,t,t^2$. Since $D1=0$, $Dt=1$,
         $Dt^2=2t$, $Dt^3=3t^2$, the four columns are the coordinates of
         these images in $1,t,t^2$; for instance
-        $Dt^2=0\cdot1+2\cdot t+0\cdot t^2$ gives the third column
-        $(0,2,0)$:
+        $Dt^2=0\cdot1+2\cdot t+0\cdot t^2$ gives the third column,
+        with the entries $0,2,0$:
         \[
-          \mat{D}=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}.
+          \mat{D}=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}.
         \]
         The matrix has as many columns as the basis of the domain has
         vectors ($4$) and as many rows as the basis of the target ($3$).
@@ -586,11 +599,11 @@ $\sum_k\mat T_{jk}x_k$, which is the $j$-th entry of $\mat T\,x$
 \end{proof}
 
 For instance, with $D$ and the bases of \cref{linear-maps:ex:matrix}(ii),
-the polynomial $p=5-t+4t^3$ has $\coord p{}=(5,-1,0,4)$, and
+the polynomial $p=5-t+4t^3$ has the coordinates $5,-1,0,4$, and
 \[
-  \mat D\,\coord p{}=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}
-  \begin{pmatrix}5\\-1\\0\\4\end{pmatrix}
-  =\begin{pmatrix}-1\\0\\12\end{pmatrix},
+  \mat D\,\coord p{}=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}
+  \begin{bmatrix}5\\-1\\0\\4\end{bmatrix}
+  =\begin{bmatrix}-1\\0\\12\end{bmatrix},
 \]
 the coordinates of $-1+12t^2=p'$. The proposition says that, once bases
 are chosen, applying $T$ \emph{is} multiplying the coordinate column by
@@ -644,7 +657,7 @@ $T_{AB}$. Two linear maps with the same matrix are equal: their values
 on each basis vector $e_k$ have the same coordinates (the $k$-th
 column), so the two maps agree on a basis, and
 \cref{linear-maps:thm:basis-values} applies. Hence $T_{AB}=T_AT_B$, that
-is $(AB)x=A(Bx)$ for every column $x$. Likewise $T_{I_n}$ and $\id$ both
+is $(AB)x=A(Bx)$ for every $x\in\F^p$. Likewise $T_{I_n}$ and $\id$ both
 have the matrix $I_n$, so $T_{I_n}=\id$, that is $I_nx=x$.
 
 \emph{Step 3: associativity and distributivity.} Let $A\in\Fmn mn$,
@@ -660,33 +673,33 @@ and in the same way $((A+B)C)_{ik}=(AC)_{ik}+(BC)_{ik}$.
 \begin{pitfall}
 Matrix multiplication is not commutative: with $P$ and $R$ as at the end
 of \cref{linear-maps:sec:linear-maps},
-$\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}
-\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}
-=\begin{psmallmatrix}0&-1\\0&0\end{psmallmatrix}$, while
-$\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}
-\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}
-=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$.
+$\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}
+\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}
+=\begin{bsmallmatrix}0&-1\\0&0\end{bsmallmatrix}$, while
+$\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}
+\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}
+=\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}$.
 \end{pitfall}
 
 \begin{example}[A product]
 \label{linear-maps:ex:product}
-With $A=\begin{psmallmatrix}1&2\\0&1\\3&0\end{psmallmatrix}$ and
-$B=\begin{psmallmatrix}2&0&1\\1&1&0\end{psmallmatrix}$, the entry $(i,k)$
+With $A=\begin{bsmallmatrix}1&2\\0&1\\3&0\end{bsmallmatrix}$ and
+$B=\begin{bsmallmatrix}2&0&1\\1&1&0\end{bsmallmatrix}$, the entry $(i,k)$
 of $AB$ is ``row $i$ of $A$ times column $k$ of $B$'':
 \[
-  AB=\begin{pmatrix}
+  AB=\begin{bmatrix}
     1\cdot2+2\cdot1&1\cdot0+2\cdot1&1\cdot1+2\cdot0\\
     0\cdot2+1\cdot1&0\cdot0+1\cdot1&0\cdot1+1\cdot0\\
     3\cdot2+0\cdot1&3\cdot0+0\cdot1&3\cdot1+0\cdot0
-  \end{pmatrix}
-  =\begin{pmatrix}4&2&1\\1&1&0\\6&0&3\end{pmatrix},
+  \end{bmatrix}
+  =\begin{bmatrix}4&2&1\\1&1&0\\6&0&3\end{bmatrix},
 \]
 \[
-  BA=\begin{pmatrix}
+  BA=\begin{bmatrix}
     2\cdot1+0\cdot0+1\cdot3&2\cdot2+0\cdot1+1\cdot0\\
     1\cdot1+1\cdot0+0\cdot3&1\cdot2+1\cdot1+0\cdot0
-  \end{pmatrix}
-  =\begin{pmatrix}5&4\\1&3\end{pmatrix}.
+  \end{bmatrix}
+  =\begin{bmatrix}5&4\\1&3\end{bmatrix}.
 \]
 The two products do not even have the same size.
 \end{example}
@@ -750,7 +763,7 @@ Similarly $T(cSw)=cw$ gives $cSw=S(cw)$. So $S$ is linear.
 Two finite-dimensional spaces over $\F$ are isomorphic if and only if they
 have the same dimension. In particular, if $\mathcal B$ is a basis of $V$
 and $\dim V=n$, the coordinate map $v\mapsto\coord v{\mathcal B}$ is an
-isomorphism $V\to\F^n$.
+isomorphism from $V$ to the space $\Fmn n1$ of columns.
 \end{theorem}
 
 \begin{proof}
@@ -769,10 +782,12 @@ basis, so $ST=\id_V$ by the uniqueness in
 \cref{linear-maps:thm:basis-values}; likewise $TSw_k=w_k$ gives
 $TS=\id_W$.
 
-\emph{Step 3: the coordinate map.} Take $W=\F^n$ and $w_k=e_k$ in
-Step~2. The isomorphism $T$ of Step~2 sends $v=\sum_ka_kv_k$ to
-$\sum_ka_ke_k=(a_1,\dots,a_n)=\coord v{\mathcal B}$: it is the coordinate
-map. In particular the coordinate map is linear:
+\emph{Step 3: the coordinate map.} Take $W=\Fmn n1$ in Step~2, and for
+$w_k$ the column with the entry $1$ in row $k$ and $0$ elsewhere; these
+columns form a basis of $\Fmn n1$ (\cref{dimension:ex:bases}(iii) with one
+column). The isomorphism $T$ of Step~2 sends $v=\sum_ka_kv_k$ to $\sum_ka_kw_k$, the
+column with the entries $a_1,\dots,a_n$, that is, to
+$\coord v{\mathcal B}$: it is the coordinate map. In particular the coordinate map is linear:
 $\coord{u+v}{\mathcal B}=\coord u{\mathcal B}+\coord v{\mathcal B}$ and
 $\coord{cv}{\mathcal B}=c\,\coord v{\mathcal B}$.
 \end{proof}
@@ -785,7 +800,7 @@ basis of $V$) if and only if $Tv_1,\dots,Tv_m$ is independent (spans
 $W$, is a basis of $W$): $\sum_ka_kTv_k=T(\sum_ka_kv_k)$ is $0$ exactly
 when $\sum_ka_kv_k$ is, and $w=\sum_ka_kTv_k$ exactly when
 $T^{-1}w=\sum_ka_kv_k$. Through the coordinate map, every computation in
-a space of dimension $n$ becomes a computation with columns in $\F^n$.
+a space of dimension $n$ becomes a computation with columns of $n$ numbers.
 The isomorphism is not unique, however: it depends on the bases chosen,
 and $\Poly_2(\R)$ is isomorphic to $\R^3$ without being equal to it.
 \end{intuition}
@@ -887,12 +902,12 @@ associativity, and likewise in the other order.
 
 \begin{pitfall}[One-sided inverses need square matrices]
 For matrices that are not square, $AB=I$ does not give $BA=I$. With
-$A=\begin{psmallmatrix}1&0\end{psmallmatrix}\in\Fmn12$ and
-$B=\begin{psmallmatrix}1\\0\end{psmallmatrix}\in\Fmn21$,
+$A=\begin{bsmallmatrix}1&0\end{bsmallmatrix}\in\Fmn12$ and
+$B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}\in\Fmn21$,
 \[
-  AB=\begin{pmatrix}1\cdot1+0\cdot0\end{pmatrix}=I_1,\qquad
-  BA=\begin{pmatrix}1\cdot1&1\cdot0\\0\cdot1&0\cdot0\end{pmatrix}
-  =\begin{pmatrix}1&0\\0&0\end{pmatrix}\ne I_2 .
+  AB=\begin{bmatrix}1\cdot1+0\cdot0\end{bmatrix}=I_1,\qquad
+  BA=\begin{bmatrix}1\cdot1&1\cdot0\\0\cdot1&0\cdot0\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&0\end{bmatrix}\ne I_2 .
 \]
 In terms of maps: $T_A\colon\F^2\to\F$ is surjective and not injective,
 $T_B\colon\F\to\F^2$ is injective and not surjective
@@ -932,13 +947,13 @@ and a one-sided inverse of a square matrix is the inverse
 For instance, in $\R^2$ let $\mathcal B=(e_1,e_2)$ be the standard basis
 (the ``old'' one) and $\mathcal B'=(b_1,b_2)$ with $b_1=(1,1)$,
 $b_2=(1,-1)$ (the ``new'' one), as in \cref{dimension:fig:coordinates}.
-The columns of $P$ are $b_1$ and $b_2$ written in the standard basis:
-$P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$. The point with new
-coordinates $(2,1)$ is $2b_1+b_2$, and
-$P\begin{psmallmatrix}2\\1\end{psmallmatrix}
-=\begin{psmallmatrix}2+1\\2-1\end{psmallmatrix}
-=\begin{psmallmatrix}3\\1\end{psmallmatrix}$ gives its old coordinates
-$(3,1)$.
+The columns of $P$ are those of $b_1$ and $b_2$ in the standard basis:
+$P=\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}$. The vector with the new
+coordinates $2$ and $1$ is $2b_1+b_2$, and
+$P\begin{bsmallmatrix}2\\1\end{bsmallmatrix}
+=\begin{bsmallmatrix}2+1\\2-1\end{bsmallmatrix}
+=\begin{bsmallmatrix}3\\1\end{bsmallmatrix}$ gives its old coordinates
+$3$ and $1$: this vector is $(3,1)$.
 
 \begin{pitfall}[Which way does $P$ go?]
 The matrix $P$ is \emph{built} from the new basis (its columns are the
@@ -990,13 +1005,13 @@ $M'=Q^{-1}MP$.
 \begin{tikzpicture}[>=Stealth,
     box/.style={draw=blue!70!black,fill=blue!6,rounded corners=2pt,
       inner sep=5pt,align=center}]
-  \node[box] (a) at (0,2.6) {$\coord v{\mathcal B'}\in\F^n$\\[-1pt]
+  \node[box] (a) at (0,2.6) {$\coord v{\mathcal B'}\in\Fmn n1$\\[-1pt]
     {\footnotesize new coordinates of $v$}};
-  \node[box] (b) at (8,2.6) {$\coord{Tv}{\mathcal C'}\in\F^m$\\[-1pt]
+  \node[box] (b) at (8,2.6) {$\coord{Tv}{\mathcal C'}\in\Fmn m1$\\[-1pt]
     {\footnotesize new coordinates of $Tv$}};
-  \node[box] (c) at (0,0) {$\coord v{\mathcal B}\in\F^n$\\[-1pt]
+  \node[box] (c) at (0,0) {$\coord v{\mathcal B}\in\Fmn n1$\\[-1pt]
     {\footnotesize old coordinates of $v$}};
-  \node[box] (d) at (8,0) {$\coord{Tv}{\mathcal C}\in\F^m$\\[-1pt]
+  \node[box] (d) at (8,0) {$\coord{Tv}{\mathcal C}\in\Fmn m1$\\[-1pt]
     {\footnotesize old coordinates of $Tv$}};
   \draw[->,thick,red!70!black] (a) -- (b)
     node[midway,above] {$M'=\mat{T;\mathcal B',\mathcal C'}$};
@@ -1055,28 +1070,28 @@ $\mat{T_A;\mathcal E}=A$.
 \begin{example}[A better basis]
 \label{linear-maps:ex:change}
 Let $T\colon\R^2\to\R^2$ have matrix
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ in the standard basis,
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ in the standard basis,
 and take $\mathcal B'=(b_1,b_2)$ with $b_1=(1,1)$ and $b_2=(1,-1)$. Then
 $Tb_1=Ab_1=(2+1,1+2)=(3,3)=3b_1+0b_2$ and
 $Tb_2=Ab_2=(2-1,1-2)=(1,-1)=0b_1+1b_2$, so the columns of the matrix of
-$T$ in $\mathcal B'$ are $(3,0)$ and $(0,1)$:
-$\mat{T;\mathcal B'}=\begin{psmallmatrix}3&0\\0&1\end{psmallmatrix}$. With
-the formula: $P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ (columns
+$T$ in $\mathcal B'$ have the entries $3,0$ and $0,1$:
+$\mat{T;\mathcal B'}=\begin{bsmallmatrix}3&0\\0&1\end{bsmallmatrix}$. With
+the formula: $P=\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}$ (columns
 $b_1$, $b_2$),
-$P^{-1}=\frac12\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ (check:
-$P\cdot P=\begin{psmallmatrix}1+1&1-1\\1-1&1+1\end{psmallmatrix}=2I_2$,
+$P^{-1}=\frac12\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}$ (check:
+$P\cdot P=\begin{bsmallmatrix}1+1&1-1\\1-1&1+1\end{bsmallmatrix}=2I_2$,
 so $P\cdot\frac12P=I_2$), and
 \[
-  AP=\begin{pmatrix}2&1\\1&2\end{pmatrix}
-  \begin{pmatrix}1&1\\1&-1\end{pmatrix}
-  =\begin{pmatrix}2+1&2-1\\1+2&1-2\end{pmatrix}
-  =\begin{pmatrix}3&1\\3&-1\end{pmatrix},
+  AP=\begin{bmatrix}2&1\\1&2\end{bmatrix}
+  \begin{bmatrix}1&1\\1&-1\end{bmatrix}
+  =\begin{bmatrix}2+1&2-1\\1+2&1-2\end{bmatrix}
+  =\begin{bmatrix}3&1\\3&-1\end{bmatrix},
 \]
 \[
-  P^{-1}AP=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
-  \begin{pmatrix}3&1\\3&-1\end{pmatrix}
-  =\tfrac12\begin{pmatrix}6&0\\0&2\end{pmatrix}
-  =\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+  P^{-1}AP=\tfrac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}
+  \begin{bmatrix}3&1\\3&-1\end{bmatrix}
+  =\tfrac12\begin{bmatrix}6&0\\0&2\end{bmatrix}
+  =\begin{bmatrix}3&0\\0&1\end{bmatrix}.
 \]
 In the new basis $T$ simply stretches the first axis by $3$
 (\cref{linear-maps:fig:better-basis}): finding such bases is the subject
@@ -1113,7 +1128,7 @@ of Part~II.
   \fill (0,0) circle (1.2pt);
 \end{tikzpicture}
 \captionof{figure}{The operator $T$ of \cref{linear-maps:ex:change}, with matrix
-$\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ in the standard basis,
+$\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ in the standard basis,
 drawn twice. Left: the square built on $e_1$, $e_2$ (blue) is sent to a
 slanted parallelogram (orange), built on $Te_1=(2,1)$ and $Te_2=(1,2)$.
 Right: the square built on $b_1=(1,1)$, $b_2=(1,-1)$ (blue) is sent to
@@ -1165,14 +1180,14 @@ rank of $A$). The two inequalities give equality.
 \end{proof}
 
 For instance, let
-$A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$. Its
+$A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$. Its
 second column is twice the first, and the first and third columns
 $c_1=(1,2,1)$, $c_2=(1,3,2)$ are not multiples of each other: they form
 a basis of the span of the columns, and the column rank is $2$. The
 columns of $A$ are $c_1$, $2c_1$, $c_2$, so
 \[
-  A=BC=\begin{pmatrix}1&1\\2&3\\1&2\end{pmatrix}
-  \begin{pmatrix}1&2&0\\0&0&1\end{pmatrix},
+  A=BC=\begin{bmatrix}1&1\\2&3\\1&2\end{bmatrix}
+  \begin{bmatrix}1&2&0\\0&0&1\end{bmatrix},
 \]
 and the three rows of $A$ are $1\cdot(1,2,0)+1\cdot(0,0,1)$,
 $2\cdot(1,2,0)+3\cdot(0,0,1)$ and $1\cdot(1,2,0)+2\cdot(0,0,1)$:
@@ -1255,8 +1270,8 @@ $\rank EA=n-\dim\Ker T_{EA}=n-\dim\Ker T_A=\rank A$.
 \begin{pitfall}[Row operations change the column space]
 Row operations keep the \emph{relations} among the columns, hence the
 kernel and the rank; they do not keep the \emph{span} of the columns.
-For $A=\begin{psmallmatrix}1\\1\end{psmallmatrix}$, subtracting row~1
-from row~2 gives $EA=\begin{psmallmatrix}1\\0\end{psmallmatrix}$: the
+For $A=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$, subtracting row~1
+from row~2 gives $EA=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$: the
 column space was the diagonal $\spn((1,1))$ and is now the axis
 $\spn(e_1)$. Both have dimension $1$. This is why, in
 \cref{linear-maps:thm:read-off} below, a basis of the image is made of
@@ -1288,11 +1303,11 @@ not, exchange a non-zero entry into row $1$ (R1), divide row $1$ by it
 (R2), and subtract multiples of row $1$ from the others (R3); the result is
 $e_1$, which is in reduced form.
 
-\emph{Step 2: adding a column.} Let $n\ge2$ and write $A=(A'\mid a)$, with
+\emph{Step 2: adding a column.} Let $n\ge2$ and write $A=[A'\mid a]$, with
 $A'$ the first $n-1$ columns. By the induction hypothesis there is a
 product $E'$ of elementary matrices with $E'A'$ in reduced form; say its
 first $r$ rows are non-zero and the others zero. Then
-$E'A=(E'A'\mid b)$ with $b=E'a$.
+$E'A=[E'A'\mid b]$ with $b=E'a$.
 
 If $b_{r+1}=\dots=b_m=0$, the matrix $E'A$ is in reduced form: the last
 column has no pivot, and conditions (i)--(iii) hold for the first $n-1$
@@ -1367,11 +1382,11 @@ with rank--nullity.
 
 \begin{example}[Computing kernel and image]
 \label{linear-maps:ex:rref}
-Let $A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$.
+Let $A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$.
 Subtract $2\times$row~1 from row~2 and row~1 from row~3:
-$\begin{psmallmatrix}1&2&1\\0&0&1\\0&0&1\end{psmallmatrix}$. Subtract
+$\begin{bsmallmatrix}1&2&1\\0&0&1\\0&0&1\end{bsmallmatrix}$. Subtract
 row~2 from rows~1 and~3:
-$R=\begin{psmallmatrix}1&2&0\\0&0&1\\0&0&0\end{psmallmatrix}$. The pivots
+$R=\begin{bsmallmatrix}1&2&0\\0&0&1\\0&0&0\end{bsmallmatrix}$. The pivots
 are in columns $1$ and $3$, so $\rank A=2$, and $\Img T_A$ has basis
 $(1,2,1)$, $(1,3,2)$ (columns $1$ and $3$ of $A$, not of $R$). The
 non-pivot column is $q=2$, with $R_{12}=2$, $R_{22}=0$, so
@@ -1466,7 +1481,7 @@ real vector space; (f) the same map, on $\C$ as a complex vector space.
 \begin{exercise}[A row reduction]
 \label{linear-maps:exr:rref}
 Let
-$A=\begin{psmallmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{psmallmatrix}$.
+$A=\begin{bsmallmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{bsmallmatrix}$.
 Find a reduced row echelon form of $A$, its rank, a basis of $\Ker T_A$
 and a basis of $\Img T_A$.
 \end{exercise}
@@ -1514,6 +1529,6 @@ operator $T\in\Lin(V)$ with $\Ker T=U$, and one with $\Img T=U$.
 \begin{exercise}[Similar matrices]
 \label{linear-maps:exr:similar}
 (a) Show that similar matrices have the same rank. (b) Show that
-$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is not similar to
+$\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ is not similar to
 $I_2$, although both have rank $2$.
 \end{exercise}

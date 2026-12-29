@@ -38,8 +38,8 @@ and $T\in\Lin(V)$.
 A square matrix $A$ is \emph{upper triangular} if $A_{ij}=0$ for $i>j$:
 all entries below the diagonal are $0$. For $n=3$,
 \[
-  A=\begin{pmatrix}A_{11}&A_{12}&A_{13}\\0&A_{22}&A_{23}\\0&0&A_{33}
-  \end{pmatrix}.
+  A=\begin{bmatrix}A_{11}&A_{12}&A_{13}\\0&A_{22}&A_{23}\\0&0&A_{33}
+  \end{bmatrix}.
 \]
 \Needspace{19\baselineskip}
 Column $k$ of the matrix of $T$ in a basis $v_1,\dots,v_n$ holds the
@@ -164,13 +164,13 @@ $\chi_T$ are $\lambda_1,\dots,\lambda_n$, and they are the eigenvalues of
 $T$ (\cref{eigen:thm:characteristic}(iii)).
 \end{proof}
 
-For $A=\begin{psmallmatrix}1&2\\0&3\end{psmallmatrix}$, with diagonal
+For $A=\begin{bsmallmatrix}1&2\\0&3\end{bsmallmatrix}$, with diagonal
 entries $\lambda_1=1$, $\lambda_2=3$:
 \[
-  (A-I)(A-3I)=\begin{pmatrix}0&2\\0&2\end{pmatrix}
-  \begin{pmatrix}-2&2\\0&0\end{pmatrix}
-  =\begin{pmatrix}0\cdot(-2)+2\cdot0&0\cdot2+2\cdot0\\
-  0\cdot(-2)+2\cdot0&0\cdot2+2\cdot0\end{pmatrix}=0 .
+  (A-I)(A-3I)=\begin{bmatrix}0&2\\0&2\end{bmatrix}
+  \begin{bmatrix}-2&2\\0&0\end{bmatrix}
+  =\begin{bmatrix}0\cdot(-2)+2\cdot0&0\cdot2+2\cdot0\\
+  0\cdot(-2)+2\cdot0&0\cdot2+2\cdot0\end{bmatrix}=0 .
 \]
 Here $A-3I$ sends $\R^2$ into $U_1=\spn(e_1)$ (its second row is $0$),
 and $A-I$ kills $e_1$ (its first column is $0$). The eigenvalues are $1$
@@ -178,7 +178,7 @@ and $3$.
 
 \begin{pitfall}[Only for triangular matrices]
 The diagonal entries of a matrix that is not triangular are in general
-not its eigenvalues: $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ has
+not its eigenvalues: $\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ has
 diagonal entries $2,2$ and eigenvalues $3,1$
 (\cref{eigen:ex:plane}).
 \end{pitfall}
@@ -243,10 +243,10 @@ $t-\lambda$ by \cref{eigen:cor:factor-C}.
 
 \begin{example*}[The triangularisation proof at work]
 \pagelabel{triangular:box:triangularisation-at-work}%
-Let $A=\begin{psmallmatrix}3&1\\-1&1\end{psmallmatrix}$ on $\R^2$. By
+Let $A=\begin{bsmallmatrix}3&1\\-1&1\end{bsmallmatrix}$ on $\R^2$. By
 \eqref{eigen:eq:chi-two}, $\chi_A=t^2-4t+4=(t-2)^2$, and
-$A-2I=\begin{psmallmatrix}1&1\\-1&-1\end{psmallmatrix}$ has
-$(A-2I)^2=\begin{psmallmatrix}1-1&1-1\\-1+1&-1+1\end{psmallmatrix}=0$
+$A-2I=\begin{bsmallmatrix}1&1\\-1&-1\end{bsmallmatrix}$ has
+$(A-2I)^2=\begin{bsmallmatrix}1-1&1-1\\-1+1&-1+1\end{bsmallmatrix}=0$
 and $A-2I\ne0$; so $m_A=(t-2)^2$, with $m=2$ factors and
 $\lambda_1=\lambda_2=2$.
 
@@ -259,17 +259,17 @@ $Ae_1=(3,-1)=1\cdot u_1+2\cdot e_1$, where the coefficient of $e_1$ is
 $\lambda_2=2$ and the rest, $(A-2I)e_1=u_1$, lies in $U$.
 
 In the basis $u_1,e_1$ the matrix of $x\mapsto Ax$ is
-$\begin{psmallmatrix}2&1\\0&2\end{psmallmatrix}$. With
-$P=\begin{psmallmatrix}1&1\\-1&0\end{psmallmatrix}$ (columns $u_1$,
-$e_1$), this says $P^{-1}AP=\begin{psmallmatrix}2&1\\0&2
-\end{psmallmatrix}$; check:
-$AP=\begin{psmallmatrix}2&3\\-2&-1\end{psmallmatrix}
-=P\begin{psmallmatrix}2&1\\0&2\end{psmallmatrix}$.
+$\begin{bsmallmatrix}2&1\\0&2\end{bsmallmatrix}$. With
+$P=\begin{bsmallmatrix}1&1\\-1&0\end{bsmallmatrix}$ (columns $u_1$,
+$e_1$), this says $P^{-1}AP=\begin{bsmallmatrix}2&1\\0&2
+\end{bsmallmatrix}$; check:
+$AP=\begin{bsmallmatrix}2&3\\-2&-1\end{bsmallmatrix}
+=P\begin{bsmallmatrix}2&1\\0&2\end{bsmallmatrix}$.
 \end{example*}
 
 \begin{pitfall}[The field matters, and the form is not unique]
-Over $\R$, the rotation $R=\begin{psmallmatrix}0&-1\\1&0
-\end{psmallmatrix}$ has $m_R=t^2+1$ (\cref{eigen:ex:minimal}(iii)),
+Over $\R$, the rotation $R=\begin{bsmallmatrix}0&-1\\1&0
+\end{bsmallmatrix}$ has $m_R=t^2+1$ (\cref{eigen:ex:minimal}(iii)),
 which is not a product of factors $t-\lambda$ with $\lambda\in\R$: $R$
 has no upper-triangular matrix in any basis of $\R^2$. (Directly: the
 first vector of such a basis would be an eigenvector, and $R$ has none.)
@@ -313,8 +313,8 @@ The columns of $C_p$ are $C_pe_1,\dots,C_pe_k$, so the matrix has $1$
 just below the diagonal and the coefficients of $p$, with a minus sign,
 in the last column. For $k=3$:
 \[
-  C_p=\begin{pmatrix}0&0&-c_0\\1&0&-c_1\\0&1&-c_2\end{pmatrix},\qquad
-  tI-C_p=\begin{pmatrix}t&0&c_0\\-1&t&c_1\\0&-1&t+c_2\end{pmatrix}.
+  C_p=\begin{bmatrix}0&0&-c_0\\1&0&-c_1\\0&1&-c_2\end{bmatrix},\qquad
+  tI-C_p=\begin{bmatrix}t&0&c_0\\-1&t&c_1\\0&-1&t+c_2\end{bmatrix}.
 \]
 
 \begin{proof}
@@ -344,9 +344,9 @@ $(-1)^{1+1}$ and $(-1)^{1+k}$ of the two cofactors,
 \end{proof}
 
 For $k=3$ the two terms are visible in the matrix displayed above:
-$t\cdot\det\begin{psmallmatrix}t&c_1\\-1&t+c_2\end{psmallmatrix}
+$t\cdot\det\begin{bsmallmatrix}t&c_1\\-1&t+c_2\end{bsmallmatrix}
 =t(t^2+c_2t+c_1)$ and
-$(+1)\cdot c_0\cdot\det\begin{psmallmatrix}-1&t\\0&-1\end{psmallmatrix}
+$(+1)\cdot c_0\cdot\det\begin{bsmallmatrix}-1&t\\0&-1\end{bsmallmatrix}
 =c_0$.
 
 \begin{theorem}[Cayley--Hamilton]
@@ -383,8 +383,8 @@ by \cref{triangular:lem:companion}, and $\chi_T(T)v=p(T)v=0$. Otherwise
 extend this basis of $U$ to a basis of $V$. As $U$ is invariant, the
 matrix of $T$ in the extended basis has the block form
 \eqref{eigen:eq:block-triangular},
-$M=\begin{psmallmatrix}C_p&B\\0&D\end{psmallmatrix}$, and
-$tI-M=\begin{psmallmatrix}tI-C_p&-B\\0&tI-D\end{psmallmatrix}$ is block
+$M=\begin{bsmallmatrix}C_p&B\\0&D\end{bsmallmatrix}$, and
+$tI-M=\begin{bsmallmatrix}tI-C_p&-B\\0&tI-D\end{bsmallmatrix}$ is block
 upper triangular. By the block determinant formula over $\F[t]$
 (\cref{eigen:prop:det-poly-rules}(iii)) and
 \cref{triangular:lem:companion},
@@ -408,12 +408,12 @@ these polynomials $p$.
 
 \begin{example}[The $2\times2$ case]
 \label{triangular:ex:two}
-For $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$, Cayley--Hamilton
-says $A^2-(a+d)A+(ad-bc)I=0$. For $A=\begin{psmallmatrix}1&2\\3&4
-\end{psmallmatrix}$: $A^2=\begin{psmallmatrix}7&10\\15&22\end{psmallmatrix}$,
-$5A=\begin{psmallmatrix}5&10\\15&20\end{psmallmatrix}$ and
-$\det A=-2$, so $A^2-5A-2I=\begin{psmallmatrix}7-5-2&0\\0&22-20-2
-\end{psmallmatrix}=0$.
+For $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, Cayley--Hamilton
+says $A^2-(a+d)A+(ad-bc)I=0$. For $A=\begin{bsmallmatrix}1&2\\3&4
+\end{bsmallmatrix}$: $A^2=\begin{bsmallmatrix}7&10\\15&22\end{bsmallmatrix}$,
+$5A=\begin{bsmallmatrix}5&10\\15&20\end{bsmallmatrix}$ and
+$\det A=-2$, so $A^2-5A-2I=\begin{bsmallmatrix}7-5-2&0\\0&22-20-2
+\end{bsmallmatrix}=0$.
 
 A useful consequence: every power of an $n\times n$ matrix is a
 combination of $I,A,\dots,A^{n-1}$. Here $A^2=5A+2I$, so
@@ -514,15 +514,15 @@ $\ell_i(T)v$.
 
 \begin{example*}[Components along the eigenspaces]
 \pagelabel{triangular:box:components}%
-For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$,
+For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$,
 $p=(t-3)(t-1)$ annihilates $A$ (\cref{eigen:ex:minimal}(i)). With
 $\lambda_1=3$, $\lambda_2=1$:
 \begin{align*}
   \ell_1&=\frac{t-1}{3-1},&
-  \ell_1(A)&=\tfrac12(A-I)=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix};\\
+  \ell_1(A)&=\tfrac12(A-I)=\tfrac12\begin{bmatrix}1&1\\1&1\end{bmatrix};\\
   \ell_2&=\frac{t-3}{1-3},&
-  \ell_2(A)&=-\tfrac12(A-3I)=\tfrac12\begin{pmatrix}1&-1\\-1&1
-  \end{pmatrix}.
+  \ell_2(A)&=-\tfrac12(A-3I)=\tfrac12\begin{bmatrix}1&-1\\-1&1
+  \end{bmatrix}.
 \end{align*}
 As Step~1 predicts, $\ell_1(A)+\ell_2(A)=I$. For $v=(1.5,0.3)$:
 $\ell_1(A)v=\frac12(1.8,1.8)=(0.9,0.9)$, on the line $\Eig(3,A)$, and
@@ -552,7 +552,7 @@ $Av=3\cdot(0.9,0.9)+1\cdot(0.6,-0.6)=(3.3,2.1)$
     node[right=1pt] {$Av$};
 \end{tikzpicture}
 \captionof{figure}{The decomposition of \cref{triangular:lem:split} for
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ and $v=(1.5,0.3)$
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ and $v=(1.5,0.3)$
 (blue). The components $\ell_1(A)v=(0.9,0.9)$ (red) and
 $\ell_2(A)v=(0.6,-0.6)$ (green) lie on the eigenspaces (dashed lines),
 and the dotted parallelogram shows that their sum is $v$. The matrix $A$
@@ -683,8 +683,8 @@ linear factors and the two multiplicities are equal for every eigenvalue.
 $u_1,\dots,u_g$ of $\Eig(\lambda,T)$ to a basis of $V$. Since
 $Tu_j=\lambda u_j$, the first $g$ columns of the matrix of $T$ are
 $\lambda e_1,\dots,\lambda e_g$: the matrix is
-$M=\begin{psmallmatrix}\lambda I_g&B\\0&D\end{psmallmatrix}$. Then
-$tI-M=\begin{psmallmatrix}(t-\lambda)I_g&-B\\0&tI-D\end{psmallmatrix}$,
+$M=\begin{bsmallmatrix}\lambda I_g&B\\0&D\end{bsmallmatrix}$. Then
+$tI-M=\begin{bsmallmatrix}(t-\lambda)I_g&-B\\0&tI-D\end{bsmallmatrix}$,
 and by the block determinant over $\F[t]$
 (\cref{eigen:prop:det-poly-rules}(iii),(ii)),
 $\chi_T=(t-\lambda)^g\chi_D$. So $(t-\lambda)^g\mid\chi_T$, and $g$ is
@@ -712,16 +712,16 @@ eigenspaces add up to $n$, and (d) of
 \label{triangular:ex:diag}
 \leavevmode
 \begin{enumerate}
-  \item $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$: distinct
+  \item $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$: distinct
         eigenvalues $3$ and $1$, diagonalisable
         (\cref{triangular:cor:distinct}).
         With the eigenvectors $b_1=(1,1)$, $b_2=(1,-1)$ as columns,
-        $P=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$,
-        $P^{-1}=\frac12\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$,
+        $P=\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}$,
+        $P^{-1}=\frac12\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}$,
         and
-        $P^{-1}AP=\frac12\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}
-        \begin{psmallmatrix}3&1\\3&-1\end{psmallmatrix}
-        =\begin{psmallmatrix}3&0\\0&1\end{psmallmatrix}$
+        $P^{-1}AP=\frac12\begin{bsmallmatrix}1&1\\1&-1\end{bsmallmatrix}
+        \begin{bsmallmatrix}3&1\\3&-1\end{bsmallmatrix}
+        =\begin{bsmallmatrix}3&0\\0&1\end{bsmallmatrix}$
         (\cref{triangular:fig:diagonal}).
 \begin{figurehere}
 \begin{tikzpicture}[scale=0.72,>=Stealth]
@@ -753,7 +753,7 @@ eigenspaces add up to $n$, and (d) of
   \node[green!50!black,below=3pt] at (7.4,-1) {$Ab_2=b_2$};
 \end{tikzpicture}
 \captionof{figure}{The matrix
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ is
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ is
 diagonal in the basis of eigenvectors $b_1=(1,1)$, $b_2=(1,-1)$: the grid
 of $b_1,b_2$-coordinates (left) is mapped to the grid stretched by $3$
 along $b_1$ and unchanged along $b_2$ (right; drawn with the
@@ -763,7 +763,7 @@ and $\norm{b_2}$), and its area is multiplied by $\det A=3$.}
 \label{triangular:fig:diagonal}
 \end{figurehere}
 
-  \item $N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$: $m_N=t^2$ has a
+  \item $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$: $m_N=t^2$ has a
         repeated root, so (e) fails; eigenvalue $0$ with algebraic
         multiplicity $2$ ($\chi_N=t^2$) and geometric multiplicity
         $\dim\Ker N=1$. Not diagonalisable over any field. Directly: a
@@ -789,8 +789,8 @@ matrices: if $x=\sum_ia_iv_i$ with eigenvectors $v_i$,
 $Av_i=\lambda_iv_i$, then $A^kx=\sum_ia_i\lambda_i^kv_i$. The
 Fibonacci numbers $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$ satisfy
 \[
-  \begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}=A^k\begin{pmatrix}1\\0
-  \end{pmatrix},\qquad A=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+  \begin{bmatrix}F_{k+1}\\F_k\end{bmatrix}=A^k\begin{bmatrix}1\\0
+  \end{bmatrix},\qquad A=\begin{bmatrix}1&1\\1&0\end{bmatrix},
 \]
 by induction on $k$: for $k=0$ both sides are $(F_1,F_0)=(1,0)$, and
 $A(F_{k+1},F_k)=(F_{k+1}+F_k,F_{k+1})=(F_{k+2},F_{k+1})$. By
@@ -803,9 +803,9 @@ $(\varphi,1)-(\psi,1)=(\varphi-\psi,0)$, we have
 $(1,0)=\frac1{\varphi-\psi}\bigl((\varphi,1)-(\psi,1)\bigr)$, and
 applying $A^k$,
 \[
-  \begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}
-  =\frac1{\varphi-\psi}\Bigl(\varphi^k\begin{pmatrix}\varphi\\1
-  \end{pmatrix}-\psi^k\begin{pmatrix}\psi\\1\end{pmatrix}\Bigr).
+  \begin{bmatrix}F_{k+1}\\F_k\end{bmatrix}
+  =\frac1{\varphi-\psi}\Bigl(\varphi^k\begin{bmatrix}\varphi\\1
+  \end{bmatrix}-\psi^k\begin{bmatrix}\psi\\1\end{bmatrix}\Bigr).
 \]
 The second coordinate, with $\varphi-\psi=\sqrt5$, is
 \[
@@ -889,10 +889,10 @@ $e_1,e_2$; the proof finds it by diagonalising $S$ inside each
 eigenspace of $T$.
 
 \emph{Commuting is needed.} $S=\diag(1,2)$ and
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ are both
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ are both
 diagonalisable, but
-$SA=\begin{psmallmatrix}2&1\\2&4\end{psmallmatrix}\ne
-\begin{psmallmatrix}2&2\\1&4\end{psmallmatrix}=AS$; and they have no
+$SA=\begin{bsmallmatrix}2&1\\2&4\end{bsmallmatrix}\ne
+\begin{bsmallmatrix}2&2\\1&4\end{bsmallmatrix}=AS$; and they have no
 common eigenvector at all: the eigenvectors of $S$ are the multiples of
 $e_1$ and of $e_2$, and neither $Ae_1=(2,1)$ nor $Ae_2=(1,2)$ is a
 multiple of $e_1$ or $e_2$ respectively.
@@ -921,7 +921,7 @@ $v$. If $W$ is also invariant under $S$ and $ST=TS$, then for all $v$,
 
 In matrices: let $u_1,\dots,u_k$ be a basis of $W$, extended to a basis
 $u_1,\dots,u_k,v_1,\dots,v_l$ of $V$, so that the matrix of $T$ is
-$\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ as in
+$\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$ as in
 \eqref{eigen:eq:block-triangular}. The translates $v_1+W,\dots,v_l+W$
 form a basis of $V/W$ (the quotient map restricted to the complement
 $\spn(v_1,\dots,v_l)$ of $W$ is an isomorphism onto $V/W$,
@@ -984,10 +984,10 @@ the basis $v_1,\dots,v_n$ is upper triangular
 \end{proof}
 
 \begin{pitfall}[Without commuting, no common eigenvector]
-$N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ and its transpose
-$N\tp=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$ do not commute:
-$NN\tp=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$ and
-$N\tp N=\begin{psmallmatrix}0&0\\0&1\end{psmallmatrix}$. Over $\C$, the
+$N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ and its transpose
+$N\tp=\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}$ do not commute:
+$NN\tp=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ and
+$N\tp N=\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}$. Over $\C$, the
 eigenvectors of $N$ are the non-zero multiples of $e_1$
 ($Nx=(x_2,0)=\lambda x$ forces $x_2=0$), and those of $N\tp$ are the
 non-zero multiples of $e_2$. They have no common eigenvector, so no
@@ -1043,13 +1043,13 @@ via the cyclic decomposition). \textbf{Weintraub.} Chapter~4.
 
 \begin{exercise}[Diagonalising and powers]
 \label{triangular:exr:powers}
-Diagonalise $A=\begin{psmallmatrix}4&-2\\1&1\end{psmallmatrix}$
+Diagonalise $A=\begin{bsmallmatrix}4&-2\\1&1\end{bsmallmatrix}$
 (\cref{eigen:exr:two}) and compute $A^k$.
 \end{exercise}
 
 \begin{exercise}[A triangular form]
 \label{triangular:exr:triangularise}
-Let $A=\begin{psmallmatrix}1&1\\-1&3\end{psmallmatrix}$. Show that $A$ is
+Let $A=\begin{bsmallmatrix}1&1\\-1&3\end{bsmallmatrix}$. Show that $A$ is
 not diagonalisable, and find a basis in which its matrix is upper
 triangular.
 \end{exercise}
@@ -1064,15 +1064,15 @@ $P$ is the identity on $\Img P$, and that $P$ is diagonalisable.
 \label{triangular:exr:involution}
 Let $T^2=\id$. (a) If $2\ne0$ in $\F$, show that $T$ is diagonalisable
 with eigenvalues in $\{1,-1\}$. (b) Over $\F_2$, show that
-$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ squares to $I$ but is not
+$\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ squares to $I$ but is not
 diagonalisable.
 \end{exercise}
 
 \begin{exercise}[Multiplicities]
 \label{triangular:exr:multiplicities}
 Find the algebraic and geometric multiplicities of the eigenvalues of
-$\begin{psmallmatrix}2&1&0\\0&2&0\\0&0&2\end{psmallmatrix}$ and of
-$\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$, and decide
+$\begin{bsmallmatrix}2&1&0\\0&2&0\\0&0&2\end{bsmallmatrix}$ and of
+$\begin{bsmallmatrix}2&0&0\\1&2&0\\0&0&3\end{bsmallmatrix}$, and decide
 whether they are diagonalisable.
 \end{exercise}
 
@@ -1091,5 +1091,5 @@ $T|_U$ is diagonalisable.
 \begin{exercise}[Cayley--Hamilton for the inverse]
 \label{triangular:exr:ch-inverse}
 Use Cayley--Hamilton to express $A^{-1}$ as a polynomial in $A$ for
-$A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$, and check the result.
+$A=\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$, and check the result.
 \end{exercise}

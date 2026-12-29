@@ -17,7 +17,7 @@ $T^*Te_k=T^*(\lambda_ke_k)=\lambda_k\conj{\lambda_k}e_k
 eigenvectors of $T^*T$: the eigenvalues of $T^*T$, with multiplicity,
 are the $\abs{\lambda_k}^2$, and the singular values are their square
 roots $\abs{\lambda_k}$ (in decreasing order).
-For $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ the eigenvalues
+For $A=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ the eigenvalues
 are $0,0$, but $A\tp A=\diag(0,1)$ gives the singular values $1,0$.
 
 % ---------------------------------------------------------------------
@@ -51,15 +51,15 @@ all the singular values are $c$, and $\kappa(A)=c/c=1$.
 
 % ---------------------------------------------------------------------
 \solution{svd:exr:pinv}
-$A\tp A=\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}
-\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}
-=\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}$. As
+$A\tp A=\begin{bsmallmatrix}1&2\\2&4\end{bsmallmatrix}
+\begin{bsmallmatrix}1&2\\2&4\end{bsmallmatrix}
+=\begin{bsmallmatrix}5&10\\10&20\end{bsmallmatrix}$. As
 $A\tp A(1,2)=(25,50)=25(1,2)$ and $A\tp A(2,-1)=(0,0)$, its eigenvalues
 are $25$ and $0$, with unit eigenvectors $e_1=\frac1{\sqrt5}(1,2)$ and
 $e_2=\frac1{\sqrt5}(2,-1)$. So $\sigma_1=5$, $\sigma_2=0$, $r=1$, and
 $f_1=Ae_1/5=\frac{(5,10)}{5\sqrt5}=\frac1{\sqrt5}(1,2)$; complete with
 $f_2=\frac1{\sqrt5}(2,-1)$. The SVD is $A=U\Sigma V\tp$ with
-$U=V=\frac1{\sqrt5}\begin{psmallmatrix}1&2\\2&-1\end{psmallmatrix}$ and
+$U=V=\frac1{\sqrt5}\begin{bsmallmatrix}1&2\\2&-1\end{bsmallmatrix}$ and
 $\Sigma=\diag(5,0)$. Then
 By Definition~\ref*{book-svd:def:pinv}, $\pinv A$ sends $f_1$ to
 $e_1/\sigma_1$ and $f_2$ to $0$; the matrix with this property is
@@ -67,9 +67,9 @@ $\frac1{\sigma_1}e_1f_1\tp$ (it sends $y$ to
 $\frac1{\sigma_1}\inner y{f_1}e_1$). So
 \[
   \pinv A=\frac1{\sigma_1}e_1f_1\tp=\frac15\cdot\frac1{\sqrt5}
-  \begin{pmatrix}1\\2\end{pmatrix}\cdot\frac1{\sqrt5}
-  \begin{pmatrix}1&2\end{pmatrix}=\frac1{25}
-  \begin{pmatrix}1&2\\2&4\end{pmatrix}=\frac1{25}A.
+  \begin{bmatrix}1\\2\end{bmatrix}\cdot\frac1{\sqrt5}
+  \begin{bmatrix}1&2\end{bmatrix}=\frac1{25}
+  \begin{bmatrix}1&2\\2&4\end{bmatrix}=\frac1{25}A.
 \]
 The minimal-norm least-squares solution of $Ax=(1,0)$ is
 $\pinv A(1,0)=\frac1{25}(1,2)$ (Theorem~\ref*{book-svd:thm:pinv}). Check:
@@ -92,9 +92,9 @@ real diagonal.
 \solution{svd:exr:rank-one}
 From Example~\ref*{book-svd:ex:svd},
 \[
-  A_1=\sigma_1f_1e_1\tp=3\sqrt5\cdot\frac1{\sqrt{10}}\begin{pmatrix}1\\3
-  \end{pmatrix}\cdot\frac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
-  =\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix}.
+  A_1=\sigma_1f_1e_1\tp=3\sqrt5\cdot\frac1{\sqrt{10}}\begin{bmatrix}1\\3
+  \end{bmatrix}\cdot\frac1{\sqrt2}\begin{bmatrix}1&1\end{bmatrix}
+  =\frac32\begin{bmatrix}1&1\\3&3\end{bmatrix}.
 \]
 The singular values of $A-A_1$ are $\sigma_2=\sqrt5$ and $0$
 (beginning of Section~\ref*{book-svd:sec:eckart-young}), so the errors
@@ -102,8 +102,8 @@ are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
 $\norm{A-A_1}_F=\sqrt{\sigma_2^2}=\sqrt5$; by Eckart--Young
 (Theorem~\ref*{book-svd:thm:eckart-young}) no matrix of rank at most
 one does better. Check:
-$A-A_1=\begin{psmallmatrix}3-1.5&0-1.5\\4-4.5&5-4.5\end{psmallmatrix}
-=\begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$, and
+$A-A_1=\begin{bsmallmatrix}3-1.5&0-1.5\\4-4.5&5-4.5\end{bsmallmatrix}
+=\begin{bsmallmatrix}1.5&-1.5\\-0.5&0.5\end{bsmallmatrix}$, and
 $1.5^2+1.5^2+0.5^2+0.5^2=5$.
 
 % ---------------------------------------------------------------------

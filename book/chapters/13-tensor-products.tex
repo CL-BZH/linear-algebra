@@ -469,9 +469,9 @@ $M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=(c_{ij})$.
 In \eqref{tensor:eq:expand-example}, $(e_1+2e_2)\otimes(3e_1-e_2)$
 corresponds to
 the matrix
-$\begin{psmallmatrix}1\\2\end{psmallmatrix}
-\begin{psmallmatrix}3&-1\end{psmallmatrix}=
-\begin{psmallmatrix}3&-1\\6&-2\end{psmallmatrix}$, whose entries are the
+$\begin{bsmallmatrix}1\\2\end{bsmallmatrix}
+\begin{bsmallmatrix}3&-1\end{bsmallmatrix}=
+\begin{bsmallmatrix}3&-1\\6&-2\end{bsmallmatrix}$, whose entries are the
 four coefficients $c_{ij}$. \Cref{tensor:fig:outer} shows a larger case.
 
 \begin{figure}[H]
@@ -583,7 +583,7 @@ tensor $x\otimes y+e_1\otimes e_2$ has rank $2$.
   \item \emph{A sum of two pure tensors can be pure.} When the two terms
         share a factor, $v\otimes w+v\otimes w'=v\otimes(w+w')$. In
         matrices: $e_1e_1\tp+e_1e_2\tp=e_1(e_1+e_2)\tp=
-        \begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$ has rank $1$.
+        \begin{bsmallmatrix}1&1\\0&0\end{bsmallmatrix}$ has rank $1$.
   \item \emph{A pure tensor does not determine its factors}:
         $v\otimes w=(cv)\otimes(c^{-1}w)$ for every $c\ne0$, and this is
         the only freedom (\cref{tensor:exr:zero}).
@@ -679,20 +679,20 @@ $w=b$, the map $\Phi(\varphi\otimes w)$ is $x\mapsto(a\tp x)\,b=
 For instance, on $V=W=\R^2$ take $\varphi(x)=x_1+2x_2$, that is
 $a=(1,2)$, and $w=(2,1)$. Then
 \[
-  \Phi(\varphi\otimes w)(x)=(x_1+2x_2)\begin{pmatrix}2\\1\end{pmatrix}
-  =\begin{pmatrix}2x_1+4x_2\\x_1+2x_2\end{pmatrix}
-  =\begin{pmatrix}2&4\\1&2\end{pmatrix}x,
+  \Phi(\varphi\otimes w)(x)=(x_1+2x_2)\begin{bmatrix}2\\1\end{bmatrix}
+  =\begin{bmatrix}2x_1+4x_2\\x_1+2x_2\end{bmatrix}
+  =\begin{bmatrix}2&4\\1&2\end{bmatrix}x,
 \]
 and the matrix is indeed
-$\begin{psmallmatrix}2&4\\1&2\end{psmallmatrix}=
-\begin{psmallmatrix}2\\1\end{psmallmatrix}
-\begin{psmallmatrix}1&2\end{psmallmatrix}=wa\tp$.
+$\begin{bsmallmatrix}2&4\\1&2\end{bsmallmatrix}=
+\begin{bsmallmatrix}2\\1\end{bsmallmatrix}
+\begin{bsmallmatrix}1&2\end{bsmallmatrix}=wa\tp$.
 The theorem gives the same matrix: with the standard basis and its dual
 basis, $\varphi=\varphi_1+2\varphi_2$ and $w=2e_1+e_2$, so
 $\varphi\otimes w=2\,\varphi_1\otimes e_1+\varphi_1\otimes e_2
 +4\,\varphi_2\otimes e_1+2\,\varphi_2\otimes e_2$, with
-$(c_{ij})=\begin{psmallmatrix}2&1\\4&2\end{psmallmatrix}$ and
-$(c_{ij})\tp=\begin{psmallmatrix}2&4\\1&2\end{psmallmatrix}$.
+$(c_{ij})=\begin{bsmallmatrix}2&1\\4&2\end{bsmallmatrix}$ and
+$(c_{ij})\tp=\begin{bsmallmatrix}2&4\\1&2\end{bsmallmatrix}$.
 
 \Needspace{21\baselineskip}
 \Cref{tensor:fig:rank-one} shows what this map does: the form $\varphi$
@@ -871,8 +871,8 @@ T$.
 For $A\in\Fmn pm$ and $B\in\Fmn qn$, the \emph{Kronecker product}
 $A\otimes B\in\Fmn{pq}{mn}$ is the block matrix
 \[
-  A\otimes B=\begin{pmatrix}A_{11}B&\cdots&A_{1m}B\\\vdots&&\vdots\\
-  A_{p1}B&\cdots&A_{pm}B\end{pmatrix}.
+  A\otimes B=\begin{bmatrix}A_{11}B&\cdots&A_{1m}B\\\vdots&&\vdots\\
+  A_{p1}B&\cdots&A_{pm}B\end{bmatrix}.
 \]
 \end{definition}
 
@@ -959,13 +959,13 @@ $(i,j)$ and column $(i,j)$, namely $A_{ii}B_{jj}$; hence
 
 \begin{example}[A Kronecker product]
 \label{tensor:ex:kronecker}
-Let $A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$ and
-$B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Each entry of $A$ is
+Let $A=\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$ and
+$B=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$. Each entry of $A$ is
 replaced by that entry times $B$:
 \[
-  A\otimes B=\begin{pmatrix}1\cdot B&2\cdot B\\3\cdot B&4\cdot B
-  \end{pmatrix}=\begin{pmatrix}0&1&0&2\\1&0&2&0\\0&3&0&4\\3&0&4&0
-  \end{pmatrix}.
+  A\otimes B=\begin{bmatrix}1\cdot B&2\cdot B\\3\cdot B&4\cdot B
+  \end{bmatrix}=\begin{bmatrix}0&1&0&2\\1&0&2&0\\0&3&0&4\\3&0&4&0
+  \end{bmatrix}.
 \]
 For instance the entry in row $(2,1)$ (the third row) and column $(1,2)$
 (the second column) is $A_{21}B_{12}=3\cdot1=3$
@@ -1011,9 +1011,9 @@ so the trace is $0$, in agreement with $\tr A\cdot\tr B=5\cdot0$.
 
 In the other order,
 \[
-  B\otimes A=\begin{pmatrix}0\cdot A&1\cdot A\\1\cdot A&0\cdot A
-  \end{pmatrix}=\begin{pmatrix}0&0&1&2\\0&0&3&4\\1&2&0&0\\3&4&0&0
-  \end{pmatrix}\ne A\otimes B .
+  B\otimes A=\begin{bmatrix}0\cdot A&1\cdot A\\1\cdot A&0\cdot A
+  \end{bmatrix}=\begin{bmatrix}0&0&1&2\\0&0&3&4\\1&2&0&0\\3&4&0&0
+  \end{bmatrix}\ne A\otimes B .
 \]
 \end{example}
 
@@ -1033,7 +1033,7 @@ $B_{jl}A_{ik}$. Always say which order is used.
 \label{tensor:prop:vec}
 For $X\in\Fmn mn$ let $\operatorname{vec}X\in\F^{mn}$ list the columns of
 $X$ one under the other; for instance
-$\operatorname{vec}\begin{psmallmatrix}1&3\\2&4\end{psmallmatrix}=
+$\operatorname{vec}\begin{bsmallmatrix}1&3\\2&4\end{bsmallmatrix}=
 (1,2,3,4)$. Then for $A\in\Fmn pm$, $B\in\Fmn nq$,
 \[
   \operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X.
@@ -1121,7 +1121,7 @@ when $t_{ij}=A_{ji}$. Hence
 \end{proof}
 
 For example, the operator on $\F^2$ with matrix
-$A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$ is the image under
+$A=\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$ is the image under
 $\Phi$ of $\varphi_1\otimes e_1+3\,\varphi_1\otimes e_2+2\,\varphi_2
 \otimes e_1+4\,\varphi_2\otimes e_2$, and the contraction of this tensor
 is $1\cdot\varphi_1(e_1)+3\,\varphi_1(e_2)+2\,\varphi_2(e_1)+4\,
@@ -1421,7 +1421,7 @@ $\lambda_i\mu_j$, and deduce $\det(A\otimes B)=(\det A)^n(\det B)^m$.
 \begin{exercise}[Sylvester equation]
 \label{tensor:exr:sylvester}
 Solve $AX+XA=C$ for $A=\diag(1,2)$ and
-$C=\begin{psmallmatrix}2&3\\3&8\end{psmallmatrix}$, using
+$C=\begin{bsmallmatrix}2&3\\3&8\end{bsmallmatrix}$, using
 \cref{tensor:prop:vec}, and check the result.
 \end{exercise}
 

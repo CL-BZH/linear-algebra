@@ -140,8 +140,12 @@ topic continues in another book, a remark points there.
 Inner products are linear in the first slot and conjugate-linear in the
 second (Axler's convention; physics texts use the other one). The dual map
 is written $T^{\mathsf T}$ (Axler writes $T'$), so that its matrix is the
-transpose; $T^*$ is reserved for the adjoint. Vectors of $\mathbb F^n$ are
-columns. Where the textbooks use other symbols, the chapter that
+transpose; $T^*$ is reserved for the adjoint. Elements of $\mathbb F^n$ are
+tuples, with round brackets and commas; matrices, columns and rows included,
+have square brackets and no commas (`bmatrix`, `bsmallmatrix`). A vector is
+not a column: it has a column in a basis. In a product with a matrix, the
+letter of a vector of $\mathbb F^n$ stands for its column in the standard
+basis; never write a transposed tuple. Where the textbooks use other symbols, the chapter that
 introduces a notion gives the translation once.
 
 ## Proofs and figures

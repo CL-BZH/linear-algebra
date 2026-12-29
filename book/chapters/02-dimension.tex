@@ -76,7 +76,7 @@ j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
         $1u-cw=0$ (and $w=cu$ the relation $cu-1w=0$). In $\R^2$ this
         means that they lie on one line through $0$.
   \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is independent: the
-        combination $a_1e_1+\dots+a_ne_n$ is the column $(a_1,\dots,a_n)$,
+        combination $a_1e_1+\dots+a_ne_n$ is the vector $(a_1,\dots,a_n)$,
         which is $0$ only if every $a_k$ is $0$.
   \item In $\R^3$, take $v_1=(2,0,1)$, $v_2=(0,1,1)$, $v_3=(2,1,2)$. Then
         $v_1+v_2-v_3=0$, so the list is dependent: $v_3$ lies in the plane
@@ -413,10 +413,19 @@ the list is independent.
 \label{dimension:def:coordinates}
 Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$. The scalars $a_k$ of
 \cref{dimension:prop:unique-coordinates} are the \emph{coordinates} of $v$
-in $\mathcal B$, and the column
-$\coord v{\mathcal B}=(a_1,\dots,a_n)\in\F^n$ is the \emph{coordinate
-column} of $v$.
+in $\mathcal B$, and the $n\times1$ matrix
+\[
+  \coord v{\mathcal B}=\begin{bmatrix}a_1\\\vdots\\a_n\end{bmatrix}
+\]
+is the \emph{coordinate column} of $v$ in $\mathcal B$.
 \end{definition}
+
+A vector $v$ is not a column: it \emph{has} a column, once a basis is
+chosen, and in general another one in another basis. This holds in $\F^n$
+too. The column of $x\in\F^n$ of p.~\pageref{vector-spaces:par:columns},
+which has the same entries as $x$, is the coordinate column of $x$ in the
+standard basis, as the first of the following examples shows; the second
+example gives another column of the vector $(3,1)$.
 
 \begin{example}[Bases]
 \label{dimension:ex:bases}
@@ -425,7 +434,7 @@ column} of $v$.
   \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is a basis
         (\cref{dimension:ex:independent}(iii) and
         \cref{vector-spaces:ex:spans}). The coordinates of $x$ in it are
-        its entries: $\coord x{(e_1,\dots,e_n)}=x$.
+        its entries: $x=x_1e_1+\dots+x_ne_n$.
   \item The list $(1,1),(1,-1)$ is a basis of $\R^2$. Given $x=(x_1,x_2)$,
         the equations $a+b=x_1$ and $a-b=x_2$ have the unique solution
         $a=\frac{x_1+x_2}2$, $b=\frac{x_1-x_2}2$. For $x=(3,1)$ the
@@ -455,8 +464,9 @@ column} of $v$.
 \captionof{figure}{Coordinates in the basis $b_1=(1,1)$, $b_2=(1,-1)$ of $\R^2$
 (\cref{dimension:ex:bases}(ii)). The grid lines are the points with an
 integer coordinate. The point $x=(3,1)$ is reached by going $2$ steps
-along $b_1$ and $1$ step along $b_2$: $\coord x{(b_1,b_2)}=(2,1)$, while
-its coordinates in the standard basis are $(3,1)$.}
+along $b_1$ and $1$ step along $b_2$: its column in this basis is
+$\begin{bsmallmatrix}2\\1\end{bsmallmatrix}$, whereas its column in the
+standard basis is $\begin{bsmallmatrix}3\\1\end{bsmallmatrix}$.}
 \label{dimension:fig:coordinates}
 \end{figurehere}
   \item The matrices $E_{ij}$ ($1\le i\le m$, $1\le j\le n$) of

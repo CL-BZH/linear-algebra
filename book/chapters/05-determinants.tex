@@ -791,8 +791,8 @@ $S=T=\id$ on a space of dimension $n\ge2$: $\det(\id+\id)=\det(2\,\id)
 each column of a matrix separately (\cref{determinants:thm:leibniz}), not
 in the matrix: for $A\in\Fmn nn$, $\det(cA)=c^n\det A$, because all $n$
 columns are multiplied by $c$. A second example, with the determinant of
-a matrix (\cref{determinants:def:det-matrix}): $\det\begin{psmallmatrix}1&0\\0&0
-\end{psmallmatrix}+\det\begin{psmallmatrix}0&0\\0&1\end{psmallmatrix}
+a matrix (\cref{determinants:def:det-matrix}): $\det\begin{bsmallmatrix}1&0\\0&0
+\end{bsmallmatrix}+\det\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}
 =0+0$, but the sum of the two matrices is $I_2$, with $\det I_2=1$.
 \end{pitfall}
 
@@ -844,7 +844,7 @@ $\sum_\sigma\sgn\sigma\prod_jA_{\sigma(j)j}=\det A$.
 \end{proof}
 
 For $n=2$, $\perm_2=\{\id,(2,1)\}$ with signs $+1$ and $-1$, so that for
-$A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$,
+$A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$,
 \[
   \det A=A_{11}A_{22}-A_{21}A_{12}=ad-cb,
 \]
@@ -942,7 +942,7 @@ columns of $A\tp$, and $\det A\tp=\det A$ by (ii).
 
 \begin{proposition}[Block triangular matrices]
 \label{determinants:prop:block}
-Let $M=\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ with
+Let $M=\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$ with
 $A\in\Fmn kk$, $D\in\Fmn ll$, $B\in\Fmn kl$. Then $\det M=\det A\det D$.
 By induction, the determinant of a block upper triangular matrix with
 square diagonal blocks $A_1,\dots,A_m$ is $\det A_1\cdots\det A_m$.
@@ -984,13 +984,13 @@ $m$).
 
 \begin{pitfall}[No ``$\det A\det D-\det B\det C$'' for blocks]
 The formula $ad-bc$ does not extend to a matrix
-$\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$ of four square blocks
+$\begin{bsmallmatrix}A&B\\C&D\end{bsmallmatrix}$ of four square blocks
 when $C\ne0$. Take
 \[
-  A=D=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
-  B=C=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
-  M=\begin{pmatrix}A&B\\C&D\end{pmatrix}
-  =\begin{pmatrix}1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0\end{pmatrix}.
+  A=D=\begin{bmatrix}1&0\\0&0\end{bmatrix},\quad
+  B=C=\begin{bmatrix}0&0\\0&1\end{bmatrix},\qquad
+  M=\begin{bmatrix}A&B\\C&D\end{bmatrix}
+  =\begin{bmatrix}1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0\end{bmatrix}.
 \]
 Here $\det A=\det B=\det C=\det D=0$, so
 $\det A\det D-\det B\det C=0$. But $M$ is $I_4$ with rows $2$ and $4$
@@ -1000,15 +1000,15 @@ exchanged, so $\det M=-\det I_4=-1$
 
 \begin{example}[Determinant by row reduction]
 \label{determinants:ex:row-reduce}
-Let $A=\begin{psmallmatrix}0&2&1\\1&1&1\\2&4&5\end{psmallmatrix}$.
+Let $A=\begin{bsmallmatrix}0&2&1\\1&1&1\\2&4&5\end{bsmallmatrix}$.
 Exchange rows $1$ and $2$ (sign changes), then subtract $2\times$row~1
 from row~3, then subtract row~2 from row~3:
 \[
-  \begin{pmatrix}0&2&1\\1&1&1\\2&4&5\end{pmatrix}
+  \begin{bmatrix}0&2&1\\1&1&1\\2&4&5\end{bmatrix}
   \xrightarrow{\ -\ }
-  \begin{pmatrix}1&1&1\\0&2&1\\2&4&5\end{pmatrix}
-  \to\begin{pmatrix}1&1&1\\0&2&1\\0&2&3\end{pmatrix}
-  \to\begin{pmatrix}1&1&1\\0&2&1\\0&0&2\end{pmatrix}.
+  \begin{bmatrix}1&1&1\\0&2&1\\2&4&5\end{bmatrix}
+  \to\begin{bmatrix}1&1&1\\0&2&1\\0&2&3\end{bmatrix}
+  \to\begin{bmatrix}1&1&1\\0&2&1\\0&0&2\end{bmatrix}.
 \]
 The last matrix is triangular with determinant $1\cdot2\cdot2=4$, and
 one exchange was made, so $\det A=-4$. As a check, the cofactor expansion
@@ -1028,13 +1028,13 @@ $C_{ij}=(-1)^{i+j}\det A^{(ij)}$ the \emph{cofactor} of the entry
 $(i,j)$. The signs $(-1)^{i+j}$ form a checkerboard starting with $+$ in
 the top left corner. For example, for
 \[
-  A=\begin{pmatrix}0&2&1\\1&1&1\\2&4&5\end{pmatrix},\qquad
-  \bigl((-1)^{i+j}\bigr)=\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix},
+  A=\begin{bmatrix}0&2&1\\1&1&1\\2&4&5\end{bmatrix},\qquad
+  \bigl((-1)^{i+j}\bigr)=\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix},
 \]
 deleting row $2$ and column $1$ leaves
-$A^{(21)}=\begin{psmallmatrix}2&1\\4&5\end{psmallmatrix}$, so
+$A^{(21)}=\begin{bsmallmatrix}2&1\\4&5\end{bsmallmatrix}$, so
 $C_{21}=(-1)^{2+1}(2\cdot5-4\cdot1)=-6$; and
-$A^{(31)}=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$, so
+$A^{(31)}=\begin{bsmallmatrix}2&1\\1&1\end{bsmallmatrix}$, so
 $C_{31}=(-1)^{3+1}(2\cdot1-1\cdot1)=1$.
 
 \begin{theorem}[Cofactor expansion]
@@ -1049,7 +1049,7 @@ For every column $j$ and every row $i$,
 \begin{proof}
 \emph{Step 1: a block lemma.} If the first column of $B\in\Fmn nn$ is
 $e_1$, then $\det B=\det B^{(11)}$: such a $B$ has the block form
-$\begin{psmallmatrix}1&*\\0&B^{(11)}\end{psmallmatrix}$, where $*$ is the
+$\begin{bsmallmatrix}1&*\\0&B^{(11)}\end{bsmallmatrix}$, where $*$ is the
 rest of the first row; so, by \cref{determinants:prop:block} with $k=1$,
 $\det B=\det(1)\cdot\det B^{(11)}=\det B^{(11)}$.
 
@@ -1168,15 +1168,15 @@ $\sum_ib_iC_{ij}$ is the expansion of $\det A_j$ along column $j$, and
 $x_j=\det A_j/\det A$.
 \end{proof}
 
-For $n=2$ and $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$, the
+For $n=2$ and $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, the
 submatrices $A^{(ij)}$ are single entries, and the cofactors are
 $C_{11}=d$, $C_{12}=-c$, $C_{21}=-b$, $C_{22}=a$. The adjugate is the
 transpose of the matrix of cofactors, so
 \[
-  \operatorname{adj}A=\begin{pmatrix}C_{11}&C_{21}\\C_{12}&C_{22}
-  \end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad
-  \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}
-  \begin{pmatrix}d&-b\\-c&a\end{pmatrix}\quad(ad-bc\ne0).
+  \operatorname{adj}A=\begin{bmatrix}C_{11}&C_{21}\\C_{12}&C_{22}
+  \end{bmatrix}=\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad
+  \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}
+  \begin{bmatrix}d&-b\\-c&a\end{bmatrix}\quad(ad-bc\ne0).
 \]
 Cramer's rule is a formula, not an algorithm: for large $n$, elimination
 is far cheaper. The identity $A\operatorname{adj}A=\det A\cdot I_n$ holds
@@ -1195,7 +1195,7 @@ In particular $V(x_1,\dots,x_n)$ is invertible if and only if the $x_i$
 are distinct.
 \end{theorem}
 
-For $n=2$: $\det\begin{psmallmatrix}1&x_1\\1&x_2\end{psmallmatrix}
+For $n=2$: $\det\begin{bsmallmatrix}1&x_1\\1&x_2\end{bsmallmatrix}
 =x_2-x_1$. For $n=3$ the formula gives
 $(x_2-x_1)(x_3-x_1)(x_3-x_2)$; with $(x_1,x_2,x_3)=(1,2,4)$ this is
 $1\cdot3\cdot2=6$.
@@ -1210,10 +1210,10 @@ changed, column $k$ has not been changed yet, so the new entry $(i,k+1)$
 is $x_i^k-x_1x_i^{k-1}=x_i^{k-1}(x_i-x_1)$. These operations do not change
 the determinant (\cref{determinants:cor:consequences}(iv)). For $n=3$:
 \[
-  \begin{pmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\1&x_3&x_3^2\end{pmatrix}
+  \begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\1&x_3&x_3^2\end{bmatrix}
   \longrightarrow
-  \begin{pmatrix}1&0&0\\1&x_2-x_1&x_2(x_2-x_1)\\
-  1&x_3-x_1&x_3(x_3-x_1)\end{pmatrix}.
+  \begin{bmatrix}1&0&0\\1&x_2-x_1&x_2(x_2-x_1)\\
+  1&x_3-x_1&x_3(x_3-x_1)\end{bmatrix}.
 \]
 
 \emph{Step 2: expansion.} For $i=1$ the new entries
@@ -1426,8 +1426,8 @@ orientation, since the change-of-basis matrix from $(u,w)$ to
 $(e_1,e_2)$ has the columns $u$, $w$ and determinant $D(u,w)=5>0$, while
 $(w,u)$ has the other orientation ($D(w,u)=-5$). The rotation by the
 angle $\theta$, with matrix
-$\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
-\end{psmallmatrix}$, preserves orientation
+$\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+\end{bsmallmatrix}$, preserves orientation
 ($\det=\cos^2\theta+\sin^2\theta=1$); the reflection
 $(x_1,x_2)\mapsto(x_1,-x_2)$, with matrix $\diag(1,-1)$, reverses it
 ($\det=-1$).
@@ -1502,7 +1502,7 @@ and again by writing $\sigma$ as a product of transpositions.
 
 \begin{exercise}[A $3\times3$ determinant]
 \label{determinants:exr:three}
-Compute $\det\begin{psmallmatrix}2&1&3\\1&0&1\\4&1&2\end{psmallmatrix}$ by
+Compute $\det\begin{bsmallmatrix}2&1&3\\1&0&1\\4&1&2\end{bsmallmatrix}$ by
 cofactor expansion along the second row, and by row reduction.
 \end{exercise}
 
@@ -1535,7 +1535,7 @@ and of the triangle with vertices $(1,1)$, $(5,2)$, $(2,4)$.
 \begin{exercise}[Cramer and the adjugate]
 \label{determinants:exr:cramer}
 Solve $2x_1+x_2=5$, $x_1+3x_2=10$ by Cramer's rule, and compute the
-inverse of $\begin{psmallmatrix}2&1\\1&3\end{psmallmatrix}$ by the
+inverse of $\begin{bsmallmatrix}2&1\\1&3\end{bsmallmatrix}$ by the
 adjugate.
 \end{exercise}
 

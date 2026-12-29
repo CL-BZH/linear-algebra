@@ -230,17 +230,37 @@ $\R^3$.
 % =====================================================================
 
 Before the definition, the first example. For $n\in\N$, let $\F^n$ be the
-set of lists $x=(x_1,\dots,x_n)$ of $n$ elements of $\F$, written as
-columns when we compute with them. Two lists are added, and a list is
-multiplied by a scalar, entry by entry:
-\[
-  \begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
-  +\begin{pmatrix}y_1\\\vdots\\y_n\end{pmatrix}
-  =\begin{pmatrix}x_1+y_1\\\vdots\\x_n+y_n\end{pmatrix},
-  \qquad
-  a\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
-  =\begin{pmatrix}ax_1\\\vdots\\ax_n\end{pmatrix}.
-\]
+set of lists $x=(x_1,\dots,x_n)$ of $n$ elements of $\F$, also called
+\emph{$n$-tuples}. Two lists are added, and a list is multiplied by a
+scalar, entry by entry:
+\begin{align*}
+  (x_1,\dots,x_n)+(y_1,\dots,y_n)&=(x_1+y_1,\dots,x_n+y_n),\\
+  a\,(x_1,\dots,x_n)&=(ax_1,\dots,ax_n).
+\end{align*}
+The definition of a vector space keeps only the rules that these two
+operations obey.
+
+\begin{definition}[Vector space]
+\label{vector-spaces:def:vector-space}
+A \emph{vector space over $\F$} is a set $V$ with an \emph{addition}
+$V\times V\to V$, $(u,v)\mapsto u+v$, and a \emph{scalar multiplication}
+$\F\times V\to V$, $(a,v)\mapsto av$, such that, for all $u,v,w\in V$ and
+$a,b\in\F$:
+\begin{enumerate}[label=(V\arabic*)]
+  \item $u+(v+w)=(u+v)+w$ and $u+v=v+u$;
+  \item there is an element $0\in V$ with $v+0=v$ for every $v\in V$;
+  \item for every $v\in V$ there is $w\in V$ with $v+w=0$, for the element
+        $0$ of (V2);
+  \item $a(bv)=(ab)v$ and $1v=v$;
+  \item $a(u+v)=au+av$ and $(a+b)v=av+bv$.
+\end{enumerate}
+The elements of $V$ are called \emph{vectors}, and $0$ the \emph{zero
+vector} (it is unique by \cref{vector-spaces:prop:rules}(i), whose proof
+uses only (V1) and (V2)). A \emph{real} vector space is a vector space over
+$\R$, a
+\emph{complex} one over $\C$.
+\end{definition}
+
 \Needspace{22\baselineskip}
 In $\R^2$ an element $x=(x_1,x_2)$ is drawn as the arrow from the origin to
 the point $(x_1,x_2)$. The sum $x+y$ is then the diagonal of the
@@ -275,30 +295,6 @@ diagonal $x+y=(4,3)$ of the parallelogram built on $x$ and $y$. Right:
 scalar multiples of $x=(2,1)$; they all lie on one line through $0$.}
 \label{vector-spaces:fig:addition}
 \end{figure}
-
-The definition of a vector space keeps only the rules that these two
-operations obey.
-
-\begin{definition}[Vector space]
-\label{vector-spaces:def:vector-space}
-A \emph{vector space over $\F$} is a set $V$ with an \emph{addition}
-$V\times V\to V$, $(u,v)\mapsto u+v$, and a \emph{scalar multiplication}
-$\F\times V\to V$, $(a,v)\mapsto av$, such that, for all $u,v,w\in V$ and
-$a,b\in\F$:
-\begin{enumerate}[label=(V\arabic*)]
-  \item $u+(v+w)=(u+v)+w$ and $u+v=v+u$;
-  \item there is an element $0\in V$ with $v+0=v$ for every $v\in V$;
-  \item for every $v\in V$ there is $w\in V$ with $v+w=0$, for the element
-        $0$ of (V2);
-  \item $a(bv)=(ab)v$ and $1v=v$;
-  \item $a(u+v)=au+av$ and $(a+b)v=av+bv$.
-\end{enumerate}
-The elements of $V$ are called \emph{vectors}, and $0$ the \emph{zero
-vector} (it is unique by \cref{vector-spaces:prop:rules}(i), whose proof
-uses only (V1) and (V2)). A \emph{real} vector space is a vector space over
-$\R$, a
-\emph{complex} one over $\C$.
-\end{definition}
 
 \begin{intuition}
 A vector space is a set in which one can form \emph{linear combinations}
@@ -409,6 +405,26 @@ Many spaces are of this form.
         functions of a real variable.
 \end{itemize}
 \end{example}
+
+\paragraph{Tuples, columns and rows.}\label{vector-spaces:par:columns}
+A tuple is written with round brackets and commas, a matrix with square
+brackets and no commas. An $m\times1$ matrix is called a \emph{column}, a
+$1\times n$ matrix a \emph{row}. A tuple $x=(x_1,\dots,x_n)\in\F^n$ is not
+a matrix, but it has a column, the $n\times1$ matrix with the same
+entries:
+\[
+  x=(x_1,\dots,x_n)\in\F^n\quad\longmapsto\quad
+  \begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}\in\Fmn n1,
+  \qquad\text{for example}\qquad
+  (3,1)\longmapsto\begin{bmatrix}3\\1\end{bmatrix}.
+\]
+Each column comes from exactly one tuple, and the column of $x+y$ is the
+sum of the columns of $x$ and $y$, that of $ax$ is $a$ times the column of
+$x$. So nothing is lost if we go from one to the other. In computations
+with matrices the letter $x$ also stands for the column of $x$, and ``the
+matrix with the columns $(1,0)$ and $(1,1)$'' means the matrix whose
+columns are those of these two vectors,
+$\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$.
 
 \begin{example}[Polynomials]
 \label{vector-spaces:ex:polynomials}
@@ -789,7 +805,7 @@ every point $(s,2s,t)$ of the plane is $su+tw$.}
   \item In $\Fmn22$ the four matrices $E_{11},E_{12},E_{21},E_{22}$, where
         $E_{ij}$ has $1$ in position $(i,j)$ and $0$ elsewhere, span
         $\Fmn22$:
-        $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}
+        $\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}
         =aE_{11}+bE_{12}+cE_{21}+dE_{22}$. The same holds in $\Fmn mn$.
 \end{enumerate}
 \end{example}

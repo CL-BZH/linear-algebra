@@ -546,9 +546,11 @@ $\pair\varphi v=\varphi(v)$.
         linearity,
         $\varphi(x)=\varphi(\sum_kx_ke_k)=\sum_kx_k\varphi(e_k)$, and
         conversely each choice of $a_1,\dots,a_n$ defines a linear form
-        (\cref{linear-maps:thm:basis-values}). The forms on $\F^n$ are
-        the $1\times n$ matrices, that is the rows: $\varphi(x)=ax$ with
-        the row $a=(a_1\ \cdots\ a_n)$ and the column $x$.
+        (\cref{linear-maps:thm:basis-values}). The matrix of $\varphi$ in
+        the standard bases of $\F^n$ and $\F$ is the row
+        $a=\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$, and $\varphi(x)$
+        is the only entry of the product $ax$ of this row and the column
+        of $x$. In this way the forms on $\F^n$ correspond to the rows.
   \item On $\Poly(\R)$: evaluation $p\mapsto p(3)$, the derivative at a
         point $p\mapsto p'(0)$, the integral $p\mapsto\int_0^1p$.
   \item On $C[0,1]$, $f\mapsto\int_0^1f(t)g(t)\dd t$ for a fixed $g\in
@@ -652,8 +654,8 @@ $\R^2$ with $v_1=(1,0)$, $v_2=(0,1)$, $\varphi_1(x)=x_1$; with
 $v_1=(1,0)$, $v_2=(1,1)$, $\varphi_1(x)=x_1-x_2$, although $v_1$ has not
 changed. To see the second case, write $x=(x_1-x_2)(1,0)+x_2(1,1)$: the
 coordinates of $x$ are $x_1-x_2$ and $x_2$. Or use the rows of
-$P^{-1}$: $P=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$,
-$P^{-1}=\begin{psmallmatrix}1&-1\\0&1\end{psmallmatrix}$, so
+$P^{-1}$: $P=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$,
+$P^{-1}=\begin{bsmallmatrix}1&-1\\0&1\end{bsmallmatrix}$, so
 $\varphi_1(x)=x_1-x_2$ and $\varphi_2(x)=x_2$. Geometrically,
 $\varphi_1$ must vanish on $v_2$: its kernel is the line $\spn(v_2)$,
 which changed (\cref{duality:fig:dual-basis}).
@@ -856,13 +858,13 @@ $\dual V$, in the direction opposite to $T$.}
 \end{figure}
 
 For a matrix this is a familiar operation. Let
-$A=\begin{psmallmatrix}1&2\\0&1\\3&0\end{psmallmatrix}$ and
+$A=\begin{bsmallmatrix}1&2\\0&1\\3&0\end{bsmallmatrix}$ and
 $T=T_A\colon\F^2\to\F^3$, and let $\psi$ be the form on $\F^3$ given by
-the row $y\tp=(1\ \ 1\ \ 1)$, that is $\psi(z)=z_1+z_2+z_3$. Then
+the row $y\tp=\begin{bsmallmatrix}1&1&1\end{bsmallmatrix}$, that is $\psi(z)=z_1+z_2+z_3$. Then
 \[
   (T\tp\psi)(x)=\psi(Ax)=y\tp(Ax)=(y\tp A)x,\qquad
-  y\tp A=\begin{pmatrix}1+0+3&2+1+0\end{pmatrix}
-  =\begin{pmatrix}4&3\end{pmatrix}:
+  y\tp A=\begin{bmatrix}1+0+3&2+1+0\end{bmatrix}
+  =\begin{bmatrix}4&3\end{bmatrix}:
 \]
 $T\tp\psi$ is the form $x\mapsto4x_1+3x_2$ on $\F^2$. On rows, the
 transpose of $T_A$ is the multiplication by $A$ \emph{on the right},
@@ -1078,15 +1080,16 @@ sends the null space to $0$ and maps $\F^n$ onto the column space; $A\tp$
 sends the left null space to $0$ and maps $\F^m$ onto the row space. Over
 $\R$ the row space is a complement of the null space (\cref{ch:inner}), and
 $A$ maps it isomorphically onto the column space (top arrow); over other
-fields the row space may meet the null space, as for $A=(1\ \ i)$ over
-$\C$, where $A(1,i)\tp=0$. Each subspace of the left box is the
+fields the row space may meet the null space, as for
+$A=\begin{bsmallmatrix}1&i\end{bsmallmatrix}$ over $\C$, where
+$A(1,i)=1+i^2=0$. Each subspace of the left box is the
 annihilator of the other (under $y\tp x$), and likewise on the right. The
 dimensions on each side add up to $n$ and to $m$.}
 \label{duality:fig:four}
 \end{figure}
 
 For instance, take the matrix
-$A=\begin{psmallmatrix}1&2&1\\2&4&3\\1&2&2\end{psmallmatrix}$ of
+$A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$ of
 \cref{linear-maps:ex:rref}, with $m=n=3$ and $r=2$.
 \begin{itemize}
   \item \emph{Null space}: $\Ker A=\spn\bigl((-2,1,0)\bigr)$, of

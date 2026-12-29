@@ -165,14 +165,14 @@ For instance, take the dot product on $\R^2$. In the standard basis its
 matrix is $I$, since $e_i\dotp e_j=\delta_{ij}$. In the basis
 $b_1=(1,0)$, $b_2=(1,1)$ its matrix has the entries $b_i\dotp b_j$:
 \[
-  \begin{pmatrix}b_1\dotp b_1&b_1\dotp b_2\\b_2\dotp b_1&b_2\dotp b_2
-  \end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}=P\tp IP,\qquad
-  P=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+  \begin{bmatrix}b_1\dotp b_1&b_1\dotp b_2\\b_2\dotp b_1&b_2\dotp b_2
+  \end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}=P\tp IP,\qquad
+  P=\begin{bmatrix}1&1\\0&1\end{bmatrix},
 \]
 where the columns of $P$ are $b_1$ and $b_2$. The form is the same; its
 matrix depends on the basis. Check of the formula for $u=b_1+b_2=(2,1)$
 and $v=b_2=(1,1)$, of coordinates $x'=(1,1)$ and $y'=(0,1)$:
-$x'^{\mathsf T}\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}y'
+$x'^{\mathsf T}\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}y'
 =1+2=3=u\dotp v$.
 
 \begin{definition}[Congruence]
@@ -237,7 +237,7 @@ Here $\beta^\flat(u)$ is the map $v\mapsto\beta(u,v)$; it is a linear
 form on $V$ because $\beta$ is linear in its second argument, and
 $u\mapsto\beta^\flat(u)$ is linear because $\beta$ is linear in its
 first argument. For instance, on $\R^2$ the form $\beta(x,y)=x_1y_1$ has
-the matrix $\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$ in the
+the matrix $\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ in the
 standard basis; its rank is $1$, and its radical is the set of $x$ with
 $x_1y_1=0$ for all $y$, that is the line $\spn(e_2)$: $\beta$ is
 degenerate, and it ``does not see'' the direction $e_2$.
@@ -273,7 +273,7 @@ non-degenerate form gives in this way an isomorphism $V\cong\dual V$.
 Non-degeneracy says that no non-zero vector is $\beta$-orthogonal to
 \emph{all} vectors; it does not say that $\beta(v,v)\ne0$ for $v\ne0$.
 On $\R^2$, $\beta(x,y)=x_1y_2+x_2y_1$ has the invertible matrix
-$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, so it is
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, so it is
 non-degenerate; yet $\beta(e_1,e_1)=0$. Consequently the restriction of
 a non-degenerate form to a subspace can be degenerate: on the line
 $\spn(e_1)$ this $\beta$ is $0$. For an inner product this never
@@ -328,10 +328,10 @@ $S=A_s$.
 \end{proof}
 
 For instance $q(x)=x_1^2+4x_1x_2+x_2^2$ has symmetric matrix
-$\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$: the coefficient of the
+$\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$: the coefficient of the
 cross term is split equally between the two off-diagonal entries. The
-non-symmetric matrices $\begin{psmallmatrix}1&4\\0&1\end{psmallmatrix}$
-and $\begin{psmallmatrix}1&3\\1&1\end{psmallmatrix}$ give the same
+non-symmetric matrices $\begin{bsmallmatrix}1&4\\0&1\end{bsmallmatrix}$
+and $\begin{bsmallmatrix}1&3\\1&1\end{bsmallmatrix}$ give the same
 $q$: a quadratic form only sees the symmetric part $A_s$ of a matrix,
 and the antisymmetric part $\frac12(A-A\tp)$ contributes $0$. This is
 why quadratic forms are always studied through symmetric matrices. Over
@@ -409,16 +409,16 @@ $q(x)=(x_1+2x_2)^2-3x_2^2=y_1^2-3y_2^2$ with $y_1=x_1+2x_2$, $y_2=x_2$.
 To find the basis in which $y_1,y_2$ are the coordinates, solve for $x$:
 $x_2=y_2$ and $x_1=y_1-2y_2$, that is
 \[
-  x=y_1\begin{pmatrix}1\\0\end{pmatrix}
-  +y_2\begin{pmatrix}-2\\1\end{pmatrix}=Py,\qquad
-  P=\begin{pmatrix}1&-2\\0&1\end{pmatrix}.
+  x=y_1\begin{bmatrix}1\\0\end{bmatrix}
+  +y_2\begin{bmatrix}-2\\1\end{bmatrix}=Py,\qquad
+  P=\begin{bmatrix}1&-2\\0&1\end{bmatrix}.
 \]
 So $y$ is the coordinate column of $x$ in the basis $v_1=(1,0)$,
 $v_2=(-2,1)$, and in this basis the matrix of $q$ is $\diag(1,-3)$.
-Check, with $A=\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$:
+Check, with $A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$:
 $q(v_1)=1$, $q(v_2)=4-8+1=-3$, and $Av_2=(-2+2,-4+1)=(0,-3)$, so
 $\beta(v_1,v_2)=v_1\tp Av_2=0$; in matrix form,
-$P\tp AP=\begin{psmallmatrix}1&0\\0&-3\end{psmallmatrix}$.
+$P\tp AP=\begin{bsmallmatrix}1&0\\0&-3\end{bsmallmatrix}$.
 \end{example}
 
 The method in general: if some square $x_i^2$ has a non-zero
@@ -511,7 +511,7 @@ largest subspace on which $q$ is positive definite is then $\R^n$).
 For the form $q(x)=x_1^2+4x_1x_2+x_2^2$ of \cref{forms:ex:squares}, the
 two methods give different diagonal matrices and the same signature:
 completing squares gave $\diag(1,-3)$; the eigenvalues of
-$A=\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ are $3$ (on $(1,1)$)
+$A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$ are $3$ (on $(1,1)$)
 and $-1$ (on $(1,-1)$), giving $\diag(3,-1)$. Both have one positive
 and one negative entry: the signature is $(1,1,0)$. The entries
 $1,-3$ are \emph{not} eigenvalues of $A$; only their signs have a
@@ -676,7 +676,7 @@ that they count the positive, negative and zero eigenvalues of $A$.
 
 For instance, on $\C^2$ the form
 $h(z,w)=z_1\conj{w_2}+z_2\conj{w_1}$ is Hermitian, with matrix
-$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ in the standard basis.
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$ in the standard basis.
 The eigenvalues of this matrix are $1$ (on $(1,1)$) and $-1$ (on
 $(1,-1)$), so the signature of $h$ is $(1,1,0)$; indeed
 $h((1,1),(1,1))=2>0$ and $h((1,-1),(1,-1))=-2<0$.
@@ -694,7 +694,7 @@ it is clockwise, and $0$ when $x$ and $y$ are on one line; in
 particular $\omega(x,x)=0$.
 
 The matrix of $\omega$ in the
-standard basis is $\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$,
+standard basis is $\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}$,
 which is invertible: $\omega$ is non-degenerate. The theorem of this
 section says that every non-degenerate alternating form is a sum of
 copies of this one. For such a form every vector is isotropic, so
@@ -745,7 +745,7 @@ even, and $V$ has a basis $e_1,\dots,e_m,f_1,\dots,f_m$ with
   \omega(e_i,f_j)=\delta_{ij},\qquad\omega(e_i,e_j)=\omega(f_i,f_j)=0.
 \]
 In this basis the matrix of $\omega$ is
-$J=\begin{psmallmatrix}0&I_m\\-I_m&0\end{psmallmatrix}$.
+$J=\begin{bsmallmatrix}0&I_m\\-I_m&0\end{bsmallmatrix}$.
 \end{theorem}
 
 \begin{proof}
@@ -876,8 +876,8 @@ basis.
 
 \begin{exercise}[Positive definite $2\times2$ matrices]
 \label{forms:exr:sylvester-criterion}
-Show that the real symmetric matrix $\begin{psmallmatrix}a&b\\b&c
-\end{psmallmatrix}$ is positive definite iff $a>0$ and $ac-b^2>0$.
+Show that the real symmetric matrix $\begin{bsmallmatrix}a&b\\b&c
+\end{bsmallmatrix}$ is positive definite iff $a>0$ and $ac-b^2>0$.
 \end{exercise}
 
 \begin{exercise}[A critical point]

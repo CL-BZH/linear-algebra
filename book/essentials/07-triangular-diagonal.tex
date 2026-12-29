@@ -56,7 +56,7 @@ Let $V$ be a vector space over $\F$ of finite dimension $n\ge1$ and
 $T\in\Lin(V)$, with characteristic polynomial $\chi_T$ and minimal polynomial
 $m_T$. Then
 $\chi_T(T)=0$. So $m_T$ divides $\chi_T$ and $\deg m_T\le\dim V$. For
-$A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$: $A^2-(a+d)A+(ad-bc)I=0$.
+$A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$: $A^2-(a+d)A+(ad-bc)I=0$.
 \end{essthm}
 
 \begin{essproof}[2]{A cyclic subspace and a companion block}{triangular:thm:cayley-hamilton}
@@ -65,7 +65,7 @@ The setting is that of \bk{triangular:thm:cayley-hamilton}.
 dependent, and $T^kv=-\sum_{j<k}c_jT^jv$; with $p=t^k+\sum_jc_jt^j$,
 $p(T)v=0$, and $U=\spn(v,\dots,T^{k-1}v)$ is invariant. \emph{Step 2.} In a
 basis of $V$ extending $v,\dots,T^{k-1}v$, the matrix of $T$ is
-$\begin{psmallmatrix}C_p&B\\0&D\end{psmallmatrix}$, with $C_p$ the companion
+$\begin{bsmallmatrix}C_p&B\\0&D\end{bsmallmatrix}$, with $C_p$ the companion
 matrix of $p$, whose characteristic polynomial is $p$
 (\bk{triangular:lem:companion}). So $\chi_T=p\,\chi_D$ and
 $\chi_T(T)v=\chi_D(T)p(T)v=0$.
@@ -129,9 +129,9 @@ multiplicities are equal for every eigenvalue.
 \end{essthm}
 
 \begin{essex}[3]{Diagonalisable or not}{triangular:ex:diag}
-Over $\R$, $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ has the
+Over $\R$, $\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ has the
 distinct eigenvalues $3$ and $1$, so it is diagonalisable.
-$N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ has $m_N=t^2$, and its
+$N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ has $m_N=t^2$, and its
 eigenvalue $0$ has algebraic multiplicity $2$ and geometric multiplicity $1$;
 it is not diagonalisable over any field. The rotation by $\frac\pi2$ has
 $m=t^2+1$, so it is not diagonalisable over $\R$, but it is over $\C$. A
@@ -146,8 +146,8 @@ projection, $P^2=P$, is diagonalisable.
         columns and $D$ the diagonal of eigenvalues: $A=PDP^{-1}$.
         Otherwise $A$ is not diagonalisable.
   \item Then $A^k=PD^kP^{-1}$, with $D^k=\diag(\lambda_1^k,\dots,
-        \lambda_n^k)$. For Fibonacci, $A=\begin{psmallmatrix}1&1\\1&0
-        \end{psmallmatrix}$ has eigenvalues $\varphi,\psi=\frac{1\pm\sqrt5}2$,
+        \lambda_n^k)$. For Fibonacci, $A=\begin{bsmallmatrix}1&1\\1&0
+        \end{bsmallmatrix}$ has eigenvalues $\varphi,\psi=\frac{1\pm\sqrt5}2$,
         and $F_k=\frac{\varphi^k-\psi^k}{\sqrt5}$
         (\bk{triangular:ex:fibonacci}).
 \end{steps}
@@ -173,11 +173,11 @@ a common basis in which both matrices are upper triangular
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{triangular:exr:powers}: $A=\begin{psmallmatrix}4&-2\\1&1
-        \end{psmallmatrix}$ has $P^{-1}AP=\diag(2,3)$ with $P$ of columns
+  \item \exr{triangular:exr:powers}: $A=\begin{bsmallmatrix}4&-2\\1&1
+        \end{bsmallmatrix}$ has $P^{-1}AP=\diag(2,3)$ with $P$ of columns
         $(1,1),(2,1)$, which gives $A^k$ (\stars{3}).
   \item \exr{triangular:exr:triangularise}:
-        $\begin{psmallmatrix}1&1\\-1&3\end{psmallmatrix}$ has
+        $\begin{bsmallmatrix}1&1\\-1&3\end{bsmallmatrix}$ has
         $m=(t-2)^2$, so it is not diagonalisable, and it is triangular in
         the basis $(1,1),(0,1)$ (\stars{3}).
   \item \exr{triangular:exr:projection}: a projection $P\in\Lin(V)$, $P^2=P$,
@@ -186,7 +186,7 @@ a common basis in which both matrices are upper triangular
   \item \exr{triangular:exr:involution}: if $2\ne0$ in $\F$, an operator $T$
         on a finite-dimensional vector space over $\F$ with $T^2=\id$ is
         diagonalisable with eigenvalues in $\{1,-1\}$; over $\F_2$ this fails
-        for $\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ (\stars{2}).
+        for $\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ (\stars{2}).
   \item \exr{triangular:exr:multiplicities}: for two $3\times3$ matrices, an
         eigenvalue has geometric multiplicity smaller than its algebraic
         one ($2<3$, $1<2$), so neither is diagonalisable (\stars{3}).
@@ -196,7 +196,7 @@ a common basis in which both matrices are upper triangular
         diagonalisable operator to an invariant subspace is diagonalisable
         (\stars{2}).
   \item \exr{triangular:exr:ch-inverse}: for
-        $A=\begin{psmallmatrix}1&2\\3&4\end{psmallmatrix}$, Cayley--Hamilton
+        $A=\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$, Cayley--Hamilton
         gives $A^{-1}=\frac12(A-5I)$ (\stars{2}).
 \end{tight}
 \end{essexercises}

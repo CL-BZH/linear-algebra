@@ -142,10 +142,10 @@ $\dim\Img T^*=\dim(\Ker T)^\perp=\dim V-\dim\Ker T=\dim\Img T$.
 \begin{pitfall}[The conjugate transpose needs orthonormal bases]
 Part (ii) fails in a basis that is not orthonormal. On $\R^2$ with the
 dot product, let $T(x_1,x_2)=(x_1,0)$; its matrix in the standard basis
-is $\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$, which is symmetric,
+is $\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$, which is symmetric,
 so $T^*=T$. In the basis $b_1=(1,0)$, $b_2=(1,1)$, which is not
 orthonormal, $Tb_1=b_1$ and $Tb_2=(1,0)=b_1$, so the matrix of $T=T^*$
-is $\begin{psmallmatrix}1&1\\0&0\end{psmallmatrix}$: the matrix of
+is $\begin{bsmallmatrix}1&1\\0&0\end{bsmallmatrix}$: the matrix of
 $T^*$ is not the transpose of the matrix of $T$.
 \end{pitfall}
 
@@ -183,16 +183,16 @@ product show how the two notions are related.
 \begin{itemize}
   \item A self-adjoint operator is normal: if $T^*=T$, then
         $TT^*=T^2=T^*T$. For instance
-        $\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$.
+        $\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$.
   \item The rotation by $\pi/2$,
-        $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$, is normal
+        $R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$, is normal
         but not self-adjoint:
-        $R^*=R\tp=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}=-R$, so
+        $R^*=R\tp=\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}=-R$, so
         $RR^*=-R^2=R^*R$, and $R^*\ne R$.
-  \item The shear $N=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ is
+  \item The shear $N=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ is
         not normal:
-        $NN\tp=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$, while
-        $N\tp N=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$.
+        $NN\tp=\begin{bsmallmatrix}2&1\\1&1\end{bsmallmatrix}$, while
+        $N\tp N=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$.
 \end{itemize}
 
 \begin{proposition}[Self-adjoint operators]
@@ -263,7 +263,7 @@ $\norm{Tu}^2=0$; hence $T=0$.
 \begin{pitfall}[Over $\R$, $\inner{Tv}v=0$ for all $v$ does not give
 $T=0$]
 Part (ii) is special to $\C$. The rotation
-$R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ of $\R^2$ satisfies
+$R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ of $\R^2$ satisfies
 $\inner{Rx}x=(-x_2)x_1+x_1x_2=0$ for every $x$, because $Rx\perp x$, and
 $R\ne0$. This does not contradict (iii): $R$ is not self-adjoint. Over
 $\C$ the same matrix does not satisfy the hypothesis: for $x=(1,i)$,
@@ -319,7 +319,7 @@ $\alpha\ne\beta$.
 \end{proof}
 
 Part (ii) is special to normal operators. The matrix
-$\begin{psmallmatrix}1&1\\0&2\end{psmallmatrix}$ has the eigenvector
+$\begin{bsmallmatrix}1&1\\0&2\end{bsmallmatrix}$ has the eigenvector
 $(1,0)$ for the eigenvalue $1$ and the eigenvector $(1,1)$ for the
 eigenvalue $2$ (indeed $(1+1,2)=2(1,1)$), and
 $\inner{(1,0)}{(1,1)}=1\ne0$: it is diagonalisable, but not in an
@@ -397,13 +397,13 @@ diagonal, then $A^*=(Q^*)^*D^*Q^*=QD^*Q^*$ and
 \end{proof}
 
 For instance, the rotation
-$R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ is normal. Over
+$R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ is normal. Over
 $\C$ its characteristic polynomial $t^2+1$ has the roots $\pm i$, and
 \[
-  R\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}i\\1\end{pmatrix}
-  =i\begin{pmatrix}1\\-i\end{pmatrix},\qquad
-  R\begin{pmatrix}1\\i\end{pmatrix}=\begin{pmatrix}-i\\1\end{pmatrix}
-  =-i\begin{pmatrix}1\\i\end{pmatrix}.
+  R\begin{bmatrix}1\\-i\end{bmatrix}=\begin{bmatrix}i\\1\end{bmatrix}
+  =i\begin{bmatrix}1\\-i\end{bmatrix},\qquad
+  R\begin{bmatrix}1\\i\end{bmatrix}=\begin{bmatrix}-i\\1\end{bmatrix}
+  =-i\begin{bmatrix}1\\i\end{bmatrix}.
 \]
 The unit eigenvectors $q_1=\frac1{\sqrt2}(1,-i)$ and
 $q_2=\frac1{\sqrt2}(1,i)$ are orthogonal, as the theorem predicts:
@@ -455,7 +455,7 @@ $\lambda$ is an eigenvalue of $T$ (\cref{eigen:thm:minimal-roots}).
 \end{proof}
 
 Self-adjointness is used in Step~1 only, and it cannot be dropped: for
-the rotation $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ of
+the rotation $R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ of
 $\R^2$, which is normal but not self-adjoint, $R^2+\id=0$ is not
 invertible, and $m_R=t^2+1$.
 
@@ -514,14 +514,14 @@ diagonal, then $A\tp=(Q\tp)\tp D\tp Q\tp=QDQ\tp=A$.
 
 \begin{pitfall}[Which matrices the two theorems cover]
 \emph{Over $\R$, normal is not enough.} The rotation
-$\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ is normal, but it has
+$\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ is normal, but it has
 no real eigenvalue, hence no basis of eigenvectors in $\R^2$.
 
 \emph{Over $\C$, symmetric is not the right notion.} The matrix
-$A=\begin{psmallmatrix}1&i\\i&-1\end{psmallmatrix}$ satisfies $A\tp=A$,
-but it is not Hermitian ($A^*=\begin{psmallmatrix}1&-i\\-i&-1
-\end{psmallmatrix}\ne A$) and not normal. In fact
-$A^2=\begin{psmallmatrix}1+i^2&i-i\\i-i&i^2+1\end{psmallmatrix}=0$ with
+$A=\begin{bsmallmatrix}1&i\\i&-1\end{bsmallmatrix}$ satisfies $A\tp=A$,
+but it is not Hermitian ($A^*=\begin{bsmallmatrix}1&-i\\-i&-1
+\end{bsmallmatrix}\ne A$) and not normal. In fact
+$A^2=\begin{bsmallmatrix}1+i^2&i-i\\i-i&i^2+1\end{bsmallmatrix}=0$ with
 $A\ne0$, so the only eigenvalue of $A$ is $0$ and $A$ is not
 diagonalisable at all: a diagonalisable matrix with the single
 eigenvalue $0$ is $P\,0\,P^{-1}=0$. The real spectral theorem is about
@@ -583,7 +583,7 @@ $A=\sum_k\mu_kq_kq_k^*$.
 \Needspace{23\baselineskip}
 Geometrically, a real symmetric matrix stretches the space along
 orthogonal axes, by its eigenvalues. \Cref{normal:fig:spectral} shows
-this for the matrix $\begin{psmallmatrix}3&1\\1&2\end{psmallmatrix}$,
+this for the matrix $\begin{bsmallmatrix}3&1\\1&2\end{bsmallmatrix}$,
 whose eigenvalues are the roots $\frac{5\pm\sqrt5}2$ of
 $(3-t)(2-t)-1=t^2-5t+5$.
 
@@ -609,8 +609,8 @@ $(3-t)(2-t)-1=t^2-5t+5$.
   \draw[->,very thick,green!50!black] (0,0)
     -- ({\lb/\nb},{\lb*(\lb-3)/\nb}) node[below right] {$\lambda_2q_2$};
 \end{tikzpicture}
-\caption{The symmetric matrix $A=\begin{psmallmatrix}3&1\\1&2
-\end{psmallmatrix}$ maps the unit circle (blue) to an ellipse (orange,
+\caption{The symmetric matrix $A=\begin{bsmallmatrix}3&1\\1&2
+\end{bsmallmatrix}$ maps the unit circle (blue) to an ellipse (orange,
 the image of $(\cos s,\sin s)$). Its eigenvalues are
 $\lambda_{1,2}=\frac{5\pm\sqrt5}2\approx3.62,1.38$, with unit eigenvectors
 $q_1,q_2$ proportional to $(1,\lambda_{1,2}-3)$, computed in the source
@@ -620,17 +620,17 @@ half-lengths $\lambda_1$ and $\lambda_2$.}
 \label{normal:fig:spectral}
 \end{figure}
 
-For instance, $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ is real
+For instance, $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ is real
 symmetric. Its characteristic polynomial is
 $(2-t)^2-1=(t-3)(t-1)$; $A(1,1)=(3,3)$ and $A(1,-1)=(1,-1)$. With the
 unit eigenvectors $q_1=\frac1{\sqrt2}(1,1)$ and
 $q_2=\frac1{\sqrt2}(1,-1)$, which are orthogonal,
 \begin{gather*}
-  A=Q\begin{pmatrix}3&0\\0&1\end{pmatrix}Q\tp\quad\text{with}\quad
-  Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\\
+  A=Q\begin{bmatrix}3&0\\0&1\end{bmatrix}Q\tp\quad\text{with}\quad
+  Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\\
   A=3q_1q_1\tp+1q_2q_2\tp
-  =\frac32\begin{pmatrix}1&1\\1&1\end{pmatrix}
-  +\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+  =\frac32\begin{bmatrix}1&1\\1&1\end{bmatrix}
+  +\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.
 \end{gather*}
 The decomposition $T=\sum_i\lambda_iP_i$ makes computing with $T$ easy.
 The projections satisfy $P_i^2=P_i$, $P_iP_j=0$ for $i\ne j$ (the
@@ -669,26 +669,26 @@ is self-adjoint, $(B^*B)^*=B^*(B^*)^*=B^*B$
 $\inner{B^*Bv}v=\inner{Bv}{Bv}=\norm{Bv}^2\ge0$.
 
 Three real symmetric matrices show the cases. For
-$\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$,
+$\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$,
 $x\tp Ax=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2>0$ for $x\ne0$:
 positive definite. For
-$\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$,
+$\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$,
 $x\tp Ax=x_1^2+2x_1x_2+x_2^2=(x_1+x_2)^2\ge0$, with the value $0$ at
 $x=(1,-1)\ne0$: positive, not positive definite. For
-$\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$,
+$\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$,
 $x\tp Ax=x_1^2+4x_1x_2+x_2^2$ takes the value $1-4+1=-2$ at $x=(1,-1)$:
 not positive.
 
 \begin{pitfall}[Two things ``positive'' does not mean]
 \pagelabel{normal:box:positive-not}%
 \emph{Positive entries do not make a positive matrix}: all the entries
-of $\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ are positive, and
+of $\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$ are positive, and
 the matrix is not positive. Conversely the positive definite matrix
-$\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix}$ has negative entries
+$\begin{bsmallmatrix}2&-1\\-1&2\end{bsmallmatrix}$ has negative entries
 ($x\tp Ax=x_1^2+x_2^2+(x_1-x_2)^2$).
 
 \emph{Over $\R$, $\inner{Tv}v\ge0$ does not imply self-adjointness.} For
-$A=\begin{psmallmatrix}1&1\\-1&1\end{psmallmatrix}$,
+$A=\begin{bsmallmatrix}1&1\\-1&1\end{bsmallmatrix}$,
 $x\tp Ax=x_1^2+x_1x_2-x_2x_1+x_2^2=x_1^2+x_2^2\ge0$, but $A\tp\ne A$:
 this matrix is not positive in the sense of
 \cref{normal:def:positive}, and the results below (real eigenvalues,
@@ -760,20 +760,20 @@ The proof gives the recipe: \emph{to compute $\sqrt T$, diagonalise $T$
 in an orthonormal basis and take the square roots of the eigenvalues}.
 With the spectral decomposition $T=\sum_i\lambda_iP_i$
 (\cref{normal:cor:decomposition}), $\sqrt T=\sum_i\sqrt{\lambda_i}\,P_i$.
-For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}
+For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}
 =3q_1q_1\tp+1q_2q_2\tp$ (computed above),
 \[
   \sqrt A=\sqrt3\,q_1q_1\tp+q_2q_2\tp
-  =\frac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1
-  \end{pmatrix}.
+  =\frac12\begin{bmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1
+  \end{bmatrix}.
 \]
 
 \begin{pitfall}[Without positivity, square roots are not unique]
 The uniqueness is that of the \emph{positive} square root. The identity
 of $\R^2$ has infinitely many self-adjoint square roots: $I$, $-I$, and
 every reflection (\cref{normal:exr:orthogonal}), for instance
-$\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$ and
-$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. Only $I$ is positive.
+$\begin{bsmallmatrix}1&0\\0&-1\end{bsmallmatrix}$ and
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$. Only $I$ is positive.
 \end{pitfall}
 
 \noindent\pagelabel{normal:par:positive-definite}%
@@ -880,7 +880,7 @@ so $D=I$ and $L=M$.
 In practice $L$ is not computed through $\sqrt A$: its entries are found
 one column after the other by identifying the entries of $LL^*$ with
 those of $A$ (\cref{normal:exr:cholesky}). Definiteness is needed: the
-positive matrix $\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ is not
+positive matrix $\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$ is not
 invertible, whereas every $LL^*$ with $L$ as in the theorem is.
 
 % =====================================================================
@@ -967,11 +967,11 @@ proposition, $Q^*Q=I$ is equivalent to $QQ^*=I$, which says that the
 rows are orthonormal as well.
 
 The orthogonal $2\times2$ real matrices are the rotations
-$\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
-\end{psmallmatrix}$ (determinant $\cos^2\theta+\sin^2\theta=1$) and the
+$\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+\end{bsmallmatrix}$ (determinant $\cos^2\theta+\sin^2\theta=1$) and the
 reflections
-$\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
-\end{psmallmatrix}$ (determinant $-\cos^2\theta-\sin^2\theta=-1$). To
+$\begin{bsmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
+\end{bsmallmatrix}$ (determinant $-\cos^2\theta-\sin^2\theta=-1$). To
 see this, let $Q$ be orthogonal. Its first column is a unit vector of
 $\R^2$, so it is $(\cos\theta,\sin\theta)$ for some $\theta$. Its second
 column is a unit vector orthogonal to the first. The vectors orthogonal
@@ -1104,26 +1104,26 @@ $r\ge1$, and replacing $S_2$ by $-S_2$ gives another unitary $S$.
 \begin{example*}[Polar decomposition of a shear]
 \pagelabel{normal:box:polar-shear}%
 For the shear
-$T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ of $\R^2$,
+$T=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ of $\R^2$,
 \[
-  T\tp T=\begin{pmatrix}1&0\\1&1\end{pmatrix}
-  \begin{pmatrix}1&1\\0&1\end{pmatrix}
-  =\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
-  R=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&3\end{pmatrix}.
+  T\tp T=\begin{bmatrix}1&0\\1&1\end{bmatrix}
+  \begin{bmatrix}1&1\\0&1\end{bmatrix}
+  =\begin{bmatrix}1&1\\1&2\end{bmatrix},\qquad
+  R=\frac1{\sqrt5}\begin{bmatrix}2&1\\1&3\end{bmatrix}.
 \]
 To check that this $R$ is $\sqrt{T\tp T}$: it is symmetric;
-$R^2=\frac15\begin{psmallmatrix}4+1&2+3\\2+3&1+9\end{psmallmatrix}
-=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$; and it is positive,
+$R^2=\frac15\begin{bsmallmatrix}4+1&2+3\\2+3&1+9\end{bsmallmatrix}
+=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$; and it is positive,
 since $x\tp Rx=\frac1{\sqrt5}(2x_1^2+2x_1x_2+3x_2^2)
 =\frac1{\sqrt5}\bigl(x_1^2+(x_1+x_2)^2+2x_2^2\bigr)\ge0$. By the
 uniqueness in \cref{normal:thm:positive}, $R=\sqrt{T\tp T}$. As
 $\det R=\frac15(6-1)=1$,
-$R^{-1}=\frac1{\sqrt5}\begin{psmallmatrix}3&-1\\-1&2\end{psmallmatrix}$
+$R^{-1}=\frac1{\sqrt5}\begin{bsmallmatrix}3&-1\\-1&2\end{bsmallmatrix}$
 and
 \[
-  S=TR^{-1}=\frac1{\sqrt5}\begin{pmatrix}1&1\\0&1\end{pmatrix}
-  \begin{pmatrix}3&-1\\-1&2\end{pmatrix}
-  =\frac1{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix},
+  S=TR^{-1}=\frac1{\sqrt5}\begin{bmatrix}1&1\\0&1\end{bmatrix}
+  \begin{bmatrix}3&-1\\-1&2\end{bmatrix}
+  =\frac1{\sqrt5}\begin{bmatrix}2&1\\-1&2\end{bmatrix},
 \]
 the rotation by the angle $\theta$ with $\cos\theta=\frac2{\sqrt5}$ and
 $\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
@@ -1180,7 +1180,7 @@ $\sin\theta=-\frac1{\sqrt5}$, that is $\theta\approx-26.6^\circ$.
   \end{scope}
 \end{tikzpicture}
 \captionof{figure}{The polar decomposition of the shear
-$T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ on $\R^2$, $T=SR$ with
+$T=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ on $\R^2$, $T=SR$ with
 $R=\sqrt{T^*T}$ and $S$ unitary. The orthonormal eigenvectors $f_1$, $f_2$
 of $R$ (left) are stretched by its eigenvalues
 $\sigma_1=\frac{1+\sqrt5}2$, $\sigma_2=\frac{\sqrt5-1}2$, so $R$ maps the
@@ -1264,31 +1264,31 @@ $D^*=-D$, and that $D$ is normal but not self-adjoint.
 \begin{exercise}[Orthogonal diagonalisation]
 \label{normal:exr:diagonalise}
 Find an orthogonal $Q$ and a diagonal $D$ with $A=QDQ\tp$, for
-$A=\begin{psmallmatrix}2&1&1\\1&2&1\\1&1&2\end{psmallmatrix}$.
+$A=\begin{bsmallmatrix}2&1&1\\1&2&1\\1&1&2\end{bsmallmatrix}$.
 \end{exercise}
 
 \begin{exercise}[A square root]
 \label{normal:exr:sqrt}
-Find the positive square root of $\begin{psmallmatrix}5&4\\4&5
-\end{psmallmatrix}$.
+Find the positive square root of $\begin{bsmallmatrix}5&4\\4&5
+\end{bsmallmatrix}$.
 \end{exercise}
 
 \begin{exercise}[A Cholesky factor]
 \label{normal:exr:cholesky}
-Find the Cholesky factor of $\begin{psmallmatrix}4&2\\2&3
-\end{psmallmatrix}$.
+Find the Cholesky factor of $\begin{bsmallmatrix}4&2\\2&3
+\end{bsmallmatrix}$.
 \end{exercise}
 
 \begin{exercise}[A polar decomposition]
 \label{normal:exr:polar}
-Find the polar decomposition of $T=\begin{psmallmatrix}0&-2\\1&0
-\end{psmallmatrix}$.
+Find the polar decomposition of $T=\begin{bsmallmatrix}0&-2\\1&0
+\end{bsmallmatrix}$.
 \end{exercise}
 
 \begin{exercise}[Reflections of the plane]
 \label{normal:exr:orthogonal}
-Let $R=\begin{psmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
-\end{psmallmatrix}$, an orthogonal matrix of determinant $-1$
+Let $R=\begin{bsmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
+\end{bsmallmatrix}$, an orthogonal matrix of determinant $-1$
 (\cref{normal:sec:isometries}). Show that $R$ is symmetric, that $R^2=I$,
 and that $R$ has the eigenvalue $1$ on $(\cos\frac\theta2,\sin\frac
 \theta2)$ and $-1$ on $(-\sin\frac\theta2,\cos\frac\theta2)$: $R$ is the

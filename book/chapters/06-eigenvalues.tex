@@ -113,14 +113,14 @@ matrix $A$, $p(A)=\sum_ka_kA^k$ with $A^0=I$.
 
 For example, let $p=t^2-4t+3$. At the scalar $\lambda=2$,
 $p(2)=4-8+3=-1$. At the matrix
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$, with
-$A^2=\begin{psmallmatrix}2\cdot2+1\cdot1&2\cdot1+1\cdot2\\
-1\cdot2+2\cdot1&1\cdot1+2\cdot2\end{psmallmatrix}
-=\begin{psmallmatrix}5&4\\4&5\end{psmallmatrix}$,
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$, with
+$A^2=\begin{bsmallmatrix}2\cdot2+1\cdot1&2\cdot1+1\cdot2\\
+1\cdot2+2\cdot1&1\cdot1+2\cdot2\end{bsmallmatrix}
+=\begin{bsmallmatrix}5&4\\4&5\end{bsmallmatrix}$,
 \[
-  p(A)=A^2-4A+3I=\begin{pmatrix}5&4\\4&5\end{pmatrix}
-  -\begin{pmatrix}8&4\\4&8\end{pmatrix}+\begin{pmatrix}3&0\\0&3\end{pmatrix}
-  =\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+  p(A)=A^2-4A+3I=\begin{bmatrix}5&4\\4&5\end{bmatrix}
+  -\begin{bmatrix}8&4\\4&8\end{bmatrix}+\begin{bmatrix}3&0\\0&3\end{bmatrix}
+  =\begin{bmatrix}0&0\\0&0\end{bmatrix}.
 \]
 A polynomial can vanish at a matrix without being the zero polynomial;
 this is the starting point of \cref{eigen:sec:minimal}.
@@ -402,7 +402,7 @@ The subspaces $\{0\}$, $V$, $\Ker T$ and $\Img T$ are always invariant:
 $T0=0$; $T(V)\subseteq V$; if $u\in\Ker T$, then $Tu=0\in\Ker T$; and if
 $u\in\Img T$, then $Tu\in\Img T$ by definition of the image. Most
 subspaces are not invariant. For
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ acting on $\R^2$, the
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ acting on $\R^2$, the
 line $\spn(e_1)$ is not invariant, because $Ae_1=(2,1)\notin\spn(e_1)$,
 whereas the line $\spn((1,1))$ is invariant, because
 $A(1,1)=(3,3)=3\,(1,1)$.
@@ -413,7 +413,7 @@ combination of $u_1,\dots,u_k$ only; so the matrix of $T$ in this basis
 has the block form
 \begin{equation}
 \label{eigen:eq:block-triangular}
-  \mat T=\begin{pmatrix}A&B\\0&D\end{pmatrix},\qquad A=\mat{T|_U}
+  \mat T=\begin{bmatrix}A&B\\0&D\end{bmatrix},\qquad A=\mat{T|_U}
   \in\Fmn kk,
 \end{equation}
 with a block of zeros below $A$: the first $k$ columns have no component
@@ -427,7 +427,7 @@ of $V$ made of bases of $U_1,\dots,U_m$ in this order
 (\cref{dimension:cor:direct-bases}), the matrix of $T$ is block diagonal,
 with diagonal blocks the matrices $A_i$ of the $T|_{U_i}$:
 \[
-  \mat T=\begin{pmatrix}A_1&&0\\&\ddots&\\0&&A_m\end{pmatrix}.
+  \mat T=\begin{bmatrix}A_1&&0\\&\ddots&\\0&&A_m\end{bmatrix}.
 \]
 The reason is the one that gave \eqref{eigen:eq:block-triangular}:
 column $k$ holds the coordinates of $Tv_k$, where $v_k$ is the $k$-th
@@ -444,7 +444,7 @@ complement]
 In \eqref{eigen:eq:block-triangular} the block $B$ is $0$ exactly when
 $W=\spn(w_1,\dots,w_l)$ is invariant too. This cannot always be
 arranged. Let $S(x_1,x_2)=(x_1+x_2,x_2)$ on $\R^2$, the shear with matrix
-$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$. The line
+$\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$. The line
 $U=\spn(e_1)$ is invariant ($Se_1=e_1$). Any complement of $U$ is a line
 $\spn(v)$ with $v=(v_1,v_2)$, $v_2\ne0$, and
 $Sv=(v_1+v_2,v_2)=v+v_2e_1$ is not a multiple of $v$: if
@@ -540,16 +540,16 @@ eigenvector for $\lambda$.
 \label{eigen:ex:plane}
 \leavevmode
 \begin{enumerate}
-  \item Let $T(x)=Ax$ with $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$
+  \item Let $T(x)=Ax$ with $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$
         on $\R^2$ (\cref{linear-maps:ex:change}). Then
         $T(1,1)=(2+1,1+2)=3\,(1,1)$ and
         $T(1,-1)=(2-1,1-2)=1\cdot(1,-1)$: $3$ and $1$ are eigenvalues.
         There are no others, because an operator on $\R^2$ has at most
         $2$ eigenvalues (\cref{eigen:thm:independent} below). The
         eigenspaces are the two diagonals: $\Eig(3,T)$ is the kernel of
-        $A-3I=\begin{psmallmatrix}-1&1\\1&-1\end{psmallmatrix}$, the line
+        $A-3I=\begin{bsmallmatrix}-1&1\\1&-1\end{bsmallmatrix}$, the line
         $x_1=x_2$, and $\Eig(1,T)$ is the kernel of
-        $A-I=\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$, the line
+        $A-I=\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$, the line
         $x_1=-x_2$. $T$ stretches by $3$ along one diagonal and
         leaves the other fixed, and every other direction is turned
         (\cref{eigen:fig:eigen}).
@@ -574,8 +574,8 @@ eigenvector for $\lambda$.
   \node[violet] at (1.3,0.22) {$e_1$};
   \draw[->,thick,violet] (0,0) -- (2,1) node[right] {$Te_1$};
 \end{tikzpicture}
-\captionof{figure}{The operator $T(x)=Ax$, $A=\begin{psmallmatrix}2&1\\1&2
-\end{psmallmatrix}$, maps the unit circle (blue) to an ellipse (orange,
+\captionof{figure}{The operator $T(x)=Ax$, $A=\begin{bsmallmatrix}2&1\\1&2
+\end{bsmallmatrix}$, maps the unit circle (blue) to an ellipse (orange,
 drawn as the image of $(\cos s,\sin s)$). On the eigenvector
 $v_1=\frac1{\sqrt2}(1,1)$ it stretches by $3$; on
 $v_2=\frac1{\sqrt2}(1,-1)$ it acts as the identity; the axes of the
@@ -836,18 +836,18 @@ $q_j(T)v=0$.
 \label{eigen:ex:minimal}
 \leavevmode
 \begin{enumerate}
-  \item For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$:
-        $A-3I=\begin{psmallmatrix}-1&1\\1&-1\end{psmallmatrix}$ and
-        $A-I=\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$, whose product
-        is $\begin{psmallmatrix}-1+1&-1+1\\1-1&1-1\end{psmallmatrix}=0$.
+  \item For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$:
+        $A-3I=\begin{bsmallmatrix}-1&1\\1&-1\end{bsmallmatrix}$ and
+        $A-I=\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$, whose product
+        is $\begin{bsmallmatrix}-1+1&-1+1\\1-1&1-1\end{bsmallmatrix}=0$.
         No polynomial of degree $1$ annihilates $A$ ($A$ is not a multiple
         of $I$), so $m_A=(t-3)(t-1)=t^2-4t+3$, with roots $3$ and $1$, the
         eigenvalues found in \cref{eigen:ex:plane}.
-  \item For $N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$, $N^2=0$ and
+  \item For $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, $N^2=0$ and
         $N\ne0$, so $m_N=t^2$: the only eigenvalue is $0$, and the
         eigenspace $\Ker N=\spn(e_1)$ is a single line. There is no basis
         of eigenvectors.
-  \item For the rotation $R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$
+  \item For the rotation $R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$
         by $\pi/2$, $R^2=-I$, so $m_R=t^2+1$ (degree $1$ is impossible),
         which has no real root: no real eigenvalue, but the invariant
         plane of \cref{eigen:thm:real-invariant} is $\R^2$ itself.
@@ -866,9 +866,9 @@ $\id,\dots,T^d$ dependent, against the choice of $k$. So $p$ has the
 smallest degree, and $p=m_T$. Finding $k$ is row reduction in
 $\Lin(V)\cong\Fmn nn$.
 
-For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$: the list $I,A$ is
+For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$: the list $I,A$ is
 independent, because $A$ is not a multiple of $I$. Next,
-$A^2=\begin{psmallmatrix}5&4\\4&5\end{psmallmatrix}$; solving
+$A^2=\begin{bsmallmatrix}5&4\\4&5\end{bsmallmatrix}$; solving
 $A^2=xA+yI$ entry by entry gives $4=x$ (off the diagonal) and
 $5=2x+y$ (on the diagonal), so $x=4$, $y=-3$: $A^2=4A-3I$. Hence $k=2$
 and $m_A=t^2-4t+3$, as in \cref{eigen:ex:minimal}(i).
@@ -883,10 +883,10 @@ invertible, that is, iff $\det(\lambda\id-T)=0$
 (\cref{determinants:thm:properties}(iii)). We want to see
 $\lambda\mapsto\det(\lambda\id-T)$ as a polynomial in $\lambda$, whose
 roots are then the eigenvalues. For
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$, for instance,
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$, for instance,
 \[
-  \det(\lambda I-A)=\det\begin{pmatrix}\lambda-2&-1\\-1&\lambda-2
-  \end{pmatrix}=(\lambda-2)^2-1=\lambda^2-4\lambda+3
+  \det(\lambda I-A)=\det\begin{bmatrix}\lambda-2&-1\\-1&\lambda-2
+  \end{bmatrix}=(\lambda-2)^2-1=\lambda^2-4\lambda+3
   =(\lambda-1)(\lambda-3),
 \]
 which vanishes exactly at the eigenvalues $1$ and $3$ of
@@ -1017,7 +1017,7 @@ upper triangular with the same diagonal entries; therefore, by (i),
 $\det M=\det M\tp=M_{11}\cdots M_{nn}$.
 
 \emph{(iii) Block triangular matrices.} First let $M=
-\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ with two diagonal
+\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$ with two diagonal
 blocks, $A$ of size $k$ and $D$ of size $l$, $k+l=n$; so $M_{ij}=0$ when
 $i>k$ and $j\le k$. The product $\prod_jM_{\sigma(j)j}$ of a permutation
 $\sigma$ can be non-zero only if $\sigma(j)\le k$ for every $j\le k$.
@@ -1079,7 +1079,7 @@ $M'^{\mathsf T}$ is $M\tp$ with two columns exchanged, so by (i) and (b)
 $\det M'=\det M'^{\mathsf T}=-\det M\tp=-\det M$.
 
 \emph{Step 2: first column $e_1$.} If $M_{11}=1$ and $M_{i1}=0$ for
-$i\ge2$, then $M=\begin{psmallmatrix}1&*\\0&M^{(11)}\end{psmallmatrix}$
+$i\ge2$, then $M=\begin{bsmallmatrix}1&*\\0&M^{(11)}\end{bsmallmatrix}$
 is block upper triangular with the diagonal blocks $(1)$ and $M^{(11)}$;
 the determinant of the $1\times1$ matrix $(1)$ is $1$, so by (iii)
 $\det M=\det M^{(11)}$.
@@ -1136,11 +1136,11 @@ basis; this does not depend on the basis by
 \cref{eigen:thm:characteristic}(ii).
 \end{definition}
 
-For $n=2$ and $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$, the
+For $n=2$ and $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, the
 definition gives
 \begin{equation}
 \label{eigen:eq:chi-two}
-  \chi_A=\det\begin{pmatrix}t-a&-b\\-c&t-d\end{pmatrix}
+  \chi_A=\det\begin{bmatrix}t-a&-b\\-c&t-d\end{bmatrix}
   =(t-a)(t-d)-(-c)(-b)=t^2-(a+d)\,t+(ad-bc).
 \end{equation}
 
@@ -1208,7 +1208,7 @@ The sum $A_{11}+\dots+A_{nn}$ is the \emph{trace} of $A$, studied in
 \emph{Finding eigenvalues and eigenvectors of a matrix.} Compute
 $\chi_A$, find its roots in $\F$, and for each root $\lambda$ solve the
 linear system $(A-\lambda I)x=0$, whose non-zero solutions are the
-eigenvectors. For $A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$:
+eigenvectors. For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$:
 $\chi_A=t^2-4t+3=(t-1)(t-3)$; for $\lambda=3$ the system is
 $-x_1+x_2=0$, $x_1-x_2=0$, with solutions the multiples of $(1,1)$; for
 $\lambda=1$ it is $x_1+x_2=0$ (twice), with solutions the multiples of
@@ -1220,26 +1220,26 @@ delicate), but for small ones it is the standard method.
 $\chi_T$ and $m_T$ have the same roots, but the multiplicities can
 differ, and so can the degrees. For $A=I_2$: $\chi_A=(t-1)^2$ by
 \eqref{eigen:eq:chi-two}, while $m_A=t-1$ since $A-I=0$. For
-$A=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$ the two coincide:
+$A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ the two coincide:
 $\chi_A=t^2-4t+3=m_A$ (\cref{eigen:ex:minimal}(i)). Also, the roots must
 be taken in $\F$: for the rotation
-$R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$,
+$R=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$,
 $\chi_R=t^2+1=m_R$ has no root in $\R$, and $R$ has no real eigenvalue;
 $\chi_R$ still has degree $2$.
 \end{pitfall}
 
 \begin{example}[A $3\times3$ example]
 \label{eigen:ex:three}
-Let $A=\begin{psmallmatrix}2&0&0\\1&2&0\\0&0&3\end{psmallmatrix}$. Since
+Let $A=\begin{bsmallmatrix}2&0&0\\1&2&0\\0&0&3\end{bsmallmatrix}$. Since
 $tI-A$ is lower triangular with diagonal $t-2$, $t-2$, $t-3$,
 $\chi_A=(t-2)^2(t-3)$ (\cref{eigen:prop:det-poly-rules}(ii)). The
 eigenvalues are $2$ and $3$ (\cref{eigen:thm:characteristic}(iii)).
 
 \emph{An annihilating polynomial.} We have
 \[
-  A-2I=\begin{pmatrix}0&0&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
-  A-3I=\begin{pmatrix}-1&0&0\\1&-1&0\\0&0&0\end{pmatrix},\qquad
-  (A-2I)^2=\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}.
+  A-2I=\begin{bmatrix}0&0&0\\1&0&0\\0&0&1\end{bmatrix},\qquad
+  A-3I=\begin{bmatrix}-1&0&0\\1&-1&0\\0&0&0\end{bmatrix},\qquad
+  (A-2I)^2=\begin{bmatrix}0&0&0\\0&0&0\\0&0&1\end{bmatrix}.
 \]
 The product $(A-2I)^2(A-3I)$ has rows $1$ and $2$ equal to $0$, and its
 row $3$ is row $3$ of $A-3I$, which is $0$. So $(t-2)^2(t-3)$
@@ -1307,13 +1307,13 @@ and~8 (eigenvalues, characteristic polynomial).
 \begin{exercise}[Eigenvalues of a $2\times2$ matrix]
 \label{eigen:exr:two}
 Find the characteristic polynomial, the eigenvalues and an eigenvector for
-each eigenvalue of $A=\begin{psmallmatrix}4&-2\\1&1\end{psmallmatrix}$.
+each eigenvalue of $A=\begin{bsmallmatrix}4&-2\\1&1\end{bsmallmatrix}$.
 \end{exercise}
 
 \begin{exercise}[Rotations]
 \label{eigen:exr:rotation}
-Let $R_\theta=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
-\cos\theta\end{psmallmatrix}$ with $0<\theta<\pi$. Show that $R_\theta$
+Let $R_\theta=\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&
+\cos\theta\end{bsmallmatrix}$ with $0<\theta<\pi$. Show that $R_\theta$
 has no real eigenvalue, and find its eigenvalues and eigenvectors in
 $\C^2$.
 \end{exercise}
@@ -1353,7 +1353,7 @@ the same eigenvalues.
 \begin{exercise}[Companion matrix]
 \label{eigen:exr:companion}
 Let $a_0,a_1,a_2\in\F$ and
-$C=\begin{psmallmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{psmallmatrix}$.
+$C=\begin{bsmallmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{bsmallmatrix}$.
 Show that $\chi_C=t^3+a_2t^2+a_1t+a_0=m_C$. (So every monic polynomial is
 a characteristic polynomial.)
 \end{exercise}

@@ -450,7 +450,7 @@ $c_{22}=2\cdot(-1)$.
 \label{tensor:cor:matrix-model}
 The linear map $\F^m\otimes\F^n\to\Fmn mn$ induced by the outer product,
 $x\otimes y\mapsto xy\tp$, is an isomorphism; it sends $e_i\otimes e_j$ to
-$E_{ij}$ and $t=\sum c_{ij}e_i\otimes e_j$ to the matrix $(c_{ij})$.
+$E_{ij}$ and $t=\sum c_{ij}e_i\otimes e_j$ to the matrix $[c_{ij}]$.
 \end{corollary}
 
 \begin{proof}
@@ -462,7 +462,7 @@ $M(x\otimes y)=xy\tp$. The matrix $e_ie_j\tp$ has entry $(e_i)_k(e_j)_l=
 e_ie_j\tp=E_{ij}$. Thus $M$ sends the basis $(e_i\otimes e_j)$ of
 $\F^m\otimes\F^n$ (\cref{tensor:thm:basis}) to the basis $(E_{ij})$ of
 $\Fmn mn$; hence $M$ is an isomorphism, and by linearity
-$M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=(c_{ij})$.
+$M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=[c_{ij}]$.
 \end{proof}
 
 \Needspace{19\baselineskip}
@@ -534,7 +534,7 @@ Such an $r$ exists because the pure tensors span $V\otimes W$
 \begin{proposition}[Rank of a tensor of order two]
 \label{tensor:prop:rank}
 The rank of $t=\sum c_{ij}v_i\otimes w_j$ is the rank of the matrix
-$C=(c_{ij})$. In particular $t$ is pure iff $\rank C\le1$.
+$C=[c_{ij}]$. In particular $t$ is pure iff $\rank C\le1$.
 \end{proposition}
 
 \begin{proof}
@@ -570,8 +570,9 @@ with sum $t$ is $\rank C$.
 \end{proof}
 
 In \cref{tensor:fig:outer}, the right-hand matrix is $xy\tp+e_1e_2\tp$, a
-sum of two matrices of rank one; its first two rows $(1,1,2,1)$ and
-$(2,0,4,2)$ are not proportional, so its rank is exactly $2$, and the
+sum of two matrices of rank one; its first two rows
+$\begin{bmatrix}1&1&2&1\end{bmatrix}$ and
+$\begin{bmatrix}2&0&4&2\end{bmatrix}$ are not proportional, so its rank is exactly $2$, and the
 tensor $x\otimes y+e_1\otimes e_2$ has rank $2$.
 
 \begin{pitfall}[Pitfall: pure tensors do not form a subspace]
@@ -615,7 +616,7 @@ $\Phi(\varphi\otimes w)(v)=\varphi(v)\,w$ is an isomorphism. If
 $v_1,\dots,v_m$ is a basis of $V$ with dual basis $\varphi_1,\dots,
 \varphi_m$ and $w_1,\dots,w_n$ is a basis of $W$, $\Phi$ sends
 $\sum_{i,j}c_{ij}\varphi_i\otimes w_j$ to the map whose matrix
-is $(c_{ij})\tp$; the linear maps of rank one are exactly the images of
+is $[c_{ij}]\tp$; the linear maps of rank one are exactly the images of
 the non-zero pure tensors.
 \end{theorem}
 
@@ -649,7 +650,7 @@ $(\varphi_i\otimes w_j)$ of $\dual V\otimes W$ (\cref{tensor:thm:basis})
 to a basis of $\Lin(V,W)$; hence $\Phi$ is an isomorphism. By linearity,
 the matrix of $\Phi\bigl(\sum c_{ij}\varphi_i\otimes w_j\bigr)$ is
 $\sum_{i,j}c_{ij}E_{ji}$, whose entry in row $j$ and column $i$ is
-$c_{ij}$: this is the transpose of $(c_{ij})$.
+$c_{ij}$: this is the transpose of $[c_{ij}]$.
 
 \emph{Step 3: a non-zero pure tensor gives a map of rank one.} Let
 $\varphi\otimes w\ne0$. Then $\varphi\ne0$ and $w\ne0$ (if $\varphi=0$ or
@@ -691,8 +692,8 @@ The theorem gives the same matrix: with the standard basis and its dual
 basis, $\varphi=\varphi_1+2\varphi_2$ and $w=2e_1+e_2$, so
 $\varphi\otimes w=2\,\varphi_1\otimes e_1+\varphi_1\otimes e_2
 +4\,\varphi_2\otimes e_1+2\,\varphi_2\otimes e_2$, with
-$(c_{ij})=\begin{bsmallmatrix}2&1\\4&2\end{bsmallmatrix}$ and
-$(c_{ij})\tp=\begin{bsmallmatrix}2&4\\1&2\end{bsmallmatrix}$.
+$[c_{ij}]=\begin{bsmallmatrix}2&1\\4&2\end{bsmallmatrix}$ and
+$[c_{ij}]\tp=\begin{bsmallmatrix}2&4\\1&2\end{bsmallmatrix}$.
 
 \Needspace{21\baselineskip}
 \Cref{tensor:fig:rank-one} shows what this map does: the form $\varphi$
@@ -1111,7 +1112,7 @@ is a unique linear map $c$ with $c(\varphi\otimes v)=\varphi(v)$. Let
 $(v_i)$ be a basis of $V$, $(\varphi_i)$ its dual basis, and $A$ the
 matrix of $T$ in the basis $(v_i)$. By \cref{tensor:thm:hom} (with
 $W=V$), the tensor $\sum_{i,j}t_{ij}\,\varphi_i\otimes v_j$ is sent by
-$\Phi$ to the map with matrix $(t_{ij})\tp$; this matrix is $A$ exactly
+$\Phi$ to the map with matrix $[t_{ij}]\tp$; this matrix is $A$ exactly
 when $t_{ij}=A_{ji}$. Hence
 \[
   \Phi^{-1}(T)=\sum_{i,j}A_{ji}\,\varphi_i\otimes v_j,\qquad

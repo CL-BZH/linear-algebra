@@ -848,7 +848,7 @@ $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$,
 \[
   \det A=A_{11}A_{22}-A_{21}A_{12}=ad-cb,
 \]
-the function $D$ of \cref{determinants:sec:area} evaluated on the columns
+the function $D$ of \cref{determinants:sec:area} evaluated on the vectors
 $(a,c)$ and $(b,d)$. For $n=3$ the six permutations $\sigma$, written
 as lists $(\sigma(1),\sigma(2),\sigma(3))$, are $(1,2,3)$, $(2,3,1)$,
 $(3,1,2)$ with $0$, $2$, $2$ inversions (sign $+1$), and $(1,3,2)$,
@@ -1217,7 +1217,8 @@ the determinant (\cref{determinants:cor:consequences}(iv)). For $n=3$:
 \]
 
 \emph{Step 2: expansion.} For $i=1$ the new entries
-$x_1^{k-1}(x_1-x_1)$ are $0$, so the first row becomes $(1,0,\dots,0)$.
+$x_1^{k-1}(x_1-x_1)$ are $0$, so the first row becomes
+$\begin{bmatrix}1&0&\cdots&0\end{bmatrix}$.
 Expanding along the first row (\cref{determinants:thm:cofactor}), only
 the term of the entry $(1,1)$ remains, with cofactor
 $(-1)^{1+1}\det W$, where $W$ is the $(n-1)\times(n-1)$ matrix with
@@ -1225,7 +1226,7 @@ entries $x_i^{k-1}(x_i-x_1)$, for $i=2,\dots,n$ and $k=1,\dots,n-1$. So
 $\det V(x_1,\dots,x_n)=\det W$.
 
 \emph{Step 3: factoring the rows.} The row of $W$ with index $i$ is
-$(x_i-x_1)$ times the row $(1,x_i,\dots,x_i^{n-2})$, which is the row of
+$(x_i-x_1)$ times the row with the entries $1,x_i,\dots,x_i^{n-2}$, which is the row of
 $V(x_2,\dots,x_n)$ with the same index. Taking the factor $x_i-x_1$ out
 of each of the $n-1$ rows (linearity in each row,
 \cref{determinants:cor:consequences}(ii)) and then using the induction

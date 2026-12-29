@@ -907,17 +907,18 @@ the $q_k^*$).
 \end{proof}
 
 For instance, for the line $U=\spn((4,1))$ of
-\cref{inner:fig:projection}, $Q$ is the single column
-$q=\frac1{\sqrt{17}}(4,1)$ and
+\cref{inner:fig:projection}, $Q$ has a single column, that of
+$q=\frac1{\sqrt{17}}(4,1)$. For the vector $u=(2,2)$ of that figure,
 \[
   QQ^*=\frac1{17}\begin{bmatrix}4\\1\end{bmatrix}
   \begin{bmatrix}4&1\end{bmatrix}
   =\frac1{17}\begin{bmatrix}16&4\\4&1\end{bmatrix},\qquad
-  P_U\begin{bmatrix}2\\2\end{bmatrix}
-  =\frac1{17}\begin{bmatrix}32+8\\8+2\end{bmatrix}
-  =\begin{bmatrix}40/17\\10/17\end{bmatrix},
+  QQ^*u=\frac1{17}\begin{bmatrix}16&4\\4&1\end{bmatrix}
+  \begin{bmatrix}2\\2\end{bmatrix}
+  =\frac1{17}\begin{bmatrix}32+8\\8+2\end{bmatrix}.
 \]
-the vector $cv$ of that figure. The component of $v$ in $U^\perp$ needs
+Therefore $P_Uu=\bigl(\frac{40}{17},\frac{10}{17}\bigr)$, the vector $cv$ of
+that figure. The component of $v$ in $U^\perp$ needs
 no further computation: $P_{U^\perp}v=v-P_Uv$ when $V$ is
 finite-dimensional, because $v=w+u$ with $w\in U^\perp$ and
 $u\in U=(U^\perp)^\perp$ is the decomposition of $v$ for the subspace
@@ -1084,11 +1085,13 @@ another solution.
 Find the line $y=x_1+x_2s$ closest, in the sense of least squares, to the
 points $(s,y)=(0,1),(1,2),(2,2),(3,4)$. The equations
 $x_1+x_2s_k=y_k$ form $Ax=b$ with
+$b=(1,2,2,4)$ and
 \[
   A=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
-  b=\begin{bmatrix}1\\2\\2\\4\end{bmatrix},\quad
   A\tp A=\begin{bmatrix}4&6\\6&14\end{bmatrix},\quad
-  A\tp b=\begin{bmatrix}9\\18\end{bmatrix}.
+  A\tp b=\begin{bmatrix}1&1&1&1\\0&1&2&3\end{bmatrix}
+  \begin{bmatrix}1\\2\\2\\4\end{bmatrix}
+  =\begin{bmatrix}9\\18\end{bmatrix}.
 \]
 ($A\tp A$ has entries $\sum1=4$, $\sum s_k=6$, $\sum s_k^2=14$; $A\tp b$ has
 $\sum y_k=9$ and $\sum s_ky_k=0+2+4+12=18$.) The columns of $A$ are
@@ -1097,13 +1100,13 @@ $\det A\tp A=4\cdot14-6\cdot6=20$,
 $(A\tp A)^{-1}=\frac1{20}\begin{bsmallmatrix}14&-6\\-6&4
 \end{bsmallmatrix}$ and
 \[
-  \hat x=\frac1{20}\begin{bmatrix}14&-6\\-6&4\end{bmatrix}
+  (A\tp A)^{-1}A\tp b=\frac1{20}\begin{bmatrix}14&-6\\-6&4\end{bmatrix}
   \begin{bmatrix}9\\18\end{bmatrix}
   =\frac1{20}\begin{bmatrix}126-108\\-54+72\end{bmatrix}
   =\frac1{20}\begin{bmatrix}18\\18
-  \end{bmatrix}=\begin{bmatrix}0.9\\0.9\end{bmatrix}.
+  \end{bmatrix}=\begin{bmatrix}0.9\\0.9\end{bmatrix}:
 \]
-The line is $y=0.9+0.9s$ (\cref{inner:fig:line}).
+$\hat x=(0.9,0.9)$. The line is $y=0.9+0.9s$ (\cref{inner:fig:line}).
 
 \begin{figurehere}
 \begin{tikzpicture}[x=1.7cm,y=0.8cm,>=Stealth]

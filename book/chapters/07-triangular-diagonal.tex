@@ -250,8 +250,8 @@ $(A-2I)^2=\begin{bsmallmatrix}1-1&1-1\\-1+1&-1+1\end{bsmallmatrix}=0$
 and $A-2I\ne0$; so $m_A=(t-2)^2$, with $m=2$ factors and
 $\lambda_1=\lambda_2=2$.
 
-\emph{Step 1.} $U=\Img(A-2I)$ is spanned by the columns $(1,-1)$ and
-$(1,-1)$ of $A-2I$: $U=\spn(u_1)$ with $u_1=(1,-1)$, and
+\emph{Step 1.} $U=\Img(A-2I)$ is spanned by the columns of $A-2I$, both equal
+to that of $(1,-1)$: $U=\spn(u_1)$ with $u_1=(1,-1)$, and
 $Au_1=(3-1,-1-1)=(2,-2)=2u_1$.
 
 \emph{Step 2.} Extend by any vector outside $U$, say $v_1=e_1$. Then
@@ -789,8 +789,7 @@ matrices: if $x=\sum_ia_iv_i$ with eigenvectors $v_i$,
 $Av_i=\lambda_iv_i$, then $A^kx=\sum_ia_i\lambda_i^kv_i$. The
 Fibonacci numbers $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$ satisfy
 \[
-  \begin{bmatrix}F_{k+1}\\F_k\end{bmatrix}=A^k\begin{bmatrix}1\\0
-  \end{bmatrix},\qquad A=\begin{bmatrix}1&1\\1&0\end{bmatrix},
+  (F_{k+1},F_k)=A^k(1,0),\qquad A=\begin{bmatrix}1&1\\1&0\end{bmatrix},
 \]
 by induction on $k$: for $k=0$ both sides are $(F_1,F_0)=(1,0)$, and
 $A(F_{k+1},F_k)=(F_{k+1}+F_k,F_{k+1})=(F_{k+2},F_{k+1})$. By
@@ -803,9 +802,8 @@ $(\varphi,1)-(\psi,1)=(\varphi-\psi,0)$, we have
 $(1,0)=\frac1{\varphi-\psi}\bigl((\varphi,1)-(\psi,1)\bigr)$, and
 applying $A^k$,
 \[
-  \begin{bmatrix}F_{k+1}\\F_k\end{bmatrix}
-  =\frac1{\varphi-\psi}\Bigl(\varphi^k\begin{bmatrix}\varphi\\1
-  \end{bmatrix}-\psi^k\begin{bmatrix}\psi\\1\end{bmatrix}\Bigr).
+  (F_{k+1},F_k)
+  =\frac1{\varphi-\psi}\bigl(\varphi^k(\varphi,1)-\psi^k(\psi,1)\bigr).
 \]
 The second coordinate, with $\varphi-\psi=\sqrt5$, is
 \[

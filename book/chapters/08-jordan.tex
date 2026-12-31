@@ -130,7 +130,7 @@ $(t-2)^2=t^2-4t+4=(t-3)(t-1)+1$, so
   -(t-1)\cdot(t-3)+1\cdot(t-2)^2=1:\qquad a_1=-(t-1),\quad a_2=1 .
 \end{equation}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{jordan:lem:bezout}]
 If $m=1$, $q_1=1$ (an empty product) and $a_1=1$. Let $m\ge2$, and let
 $I$ be the set of all $a_1q_1+\dots+a_mq_m$ with $a_i\in\F[t]$. It
 contains non-zero elements (the $q_i$); the sum of two elements of $I$
@@ -466,7 +466,6 @@ its first vector) each basis vector is sent to the next one, and the
 matrix has its ones just \emph{below} the diagonal; it is the transpose
 of $J_m(0)$. Some books use that convention for Jordan blocks.
 
-
 \begin{theorem}[Structure of nilpotent operators]
 \label{jordan:thm:nilpotent}
 Let $N\in\Lin(V)$ be nilpotent. There are vectors $v_1,\dots,v_r$ such
@@ -730,26 +729,27 @@ the blocks $J_3(5)$, $J_1(5)$ and $J_2(7)$.
     \node[gray] at (\x,\y) {$0$};
   }
   \node[blue!60!black,left] at (0,4.5) {$J_3(5)$};
-  \node[blue!60!black,right] at (7.0,3.0) {$J_1(5)$};
-  \draw[blue!60!black,->] (7.0,3.0) -- (4.08,3.0);
-  \node[orange!80!black,right] at (6,1) {$J_2(7)$};
+  \node[blue!60!black,left] at (0,2.5) {$J_1(5)$};
+  \node[orange!80!black,left] at (0,1) {$J_2(7)$};
   \draw[decorate,decoration={brace,amplitude=5pt}] (0,6.25) -- (3.95,6.25)
     node[midway,above=5pt] {\small $\GEig(5,T)$};
   \draw[decorate,decoration={brace,amplitude=5pt}] (4.05,6.25) -- (6,6.25)
     node[midway,above=5pt] {\small $\GEig(7,T)$};
 \end{tikzpicture}
 \caption{The Jordan matrix $J_3(5)\oplus J_1(5)\oplus J_2(7)$. The two
-blocks for the eigenvalue $5$ are blue, the block for $7$ is orange;
+blocks for the eigenvalue $5$ are blue, the block for $7$ is orange, and
+the name of each block stands to the left of its rows;
 the ones just above the diagonal inside a block are red, and the zeros
-are grey. The first four basis vectors span $\GEig(5,T)$, of
-dimension $4$, and the last two span $\GEig(7,T)$ (braces). There are
+are grey. If this is the matrix of $T$ in some basis, the first four basis
+vectors span $\GEig(5,T)$, of dimension $4$, and the last two span
+$\GEig(7,T)$ (braces). There are
 two blocks for $5$, so
 $\dim\Eig(5,T)=2$; the largest has size $3$, so
 $m_T=(t-5)^3(t-7)^2$.}
 \label{jordan:fig:jordan-matrix}
 \end{figure}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{jordan:thm:jordan}]
 \emph{Existence.} Let $\lambda_1,\dots,\lambda_q$ be the distinct roots
 of $m_T$, and decompose $V=\bigoplus_i\GEig(\lambda_i,T)$
 (\cref{jordan:thm:decomposition}). Each $G_i=\GEig(\lambda_i,T)$ is
@@ -1257,10 +1257,11 @@ block would add the polynomial factors $s^j$ of
 without determinants; the Dunford decomposition is Exercise~9), 8C (Jordan form;
 Axler proves the nilpotent case by a different induction), 8D (trace).
 \textbf{Johnston.} 2.4 (the Jordan decomposition, with its computation through
-ranks of powers and the matrix exponential; the Dunford, or Jordan--Chevalley,
-decomposition is Exercise~2.4.15), 1.A (trace), 2.D (continuity and matrix
-functions). \textbf{Roman.} Chapter~7 (the structure of a linear operator:
-primary and cyclic decompositions, rational and Jordan canonical forms).
+the null spaces of powers, and matrix functions such as the exponential; the Dunford, or Jordan--Chevalley,
+decomposition is Exercise~2.4.15), 1.A (trace), 2.D (arguments by
+continuity, from diagonalisable matrices to all matrices). \textbf{Roman.}
+Chapter~7 (primary and cyclic decompositions, rational canonical form),
+Chapter~8 (Jordan canonical form).
 \textbf{Weintraub.} Chapter~5 (canonical forms, with an algorithm for Jordan
 bases).
 \end{sources}

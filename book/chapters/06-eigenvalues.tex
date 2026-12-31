@@ -539,7 +539,7 @@ $\spn(b_1)$ and $\spn(b_2)$; hence there is no such basis
     node[left=1pt] {$Rv$};
   \draw[->] (0.6,0.3) arc[start angle=26.565,end angle=116.565,
     radius=0.6708];
-  \node at (0.25,0.85) {\small $\frac\pi2$};
+  \node at (0.4,1.08) {\small $\frac\pi2$};
   \node at (0.1,-2.1) {\small rotation $R$: no invariant line};
 \end{tikzpicture}
 \captionof{figure}{Left: the shear $S(x_1,x_2)=(x_1+x_2,x_2)$. The line
@@ -616,7 +616,7 @@ eigenvector for $\lambda$.
         (\cref{eigen:fig:eigen}).
 
 \begin{figurehere}
-\begin{tikzpicture}[scale=0.85,>=Stealth]
+\begin{tikzpicture}[scale=1.05,>=Stealth]
   \draw[->,gray] (-3.4,0) -- (3.6,0) node[right] {$x_1$};
   \draw[->,gray] (0,-3.2) -- (0,3.4) node[above] {$x_2$};
   \draw[thick,blue!60!black] (0,0) circle (1);
@@ -628,21 +628,21 @@ eigenvector for $\lambda$.
   \draw[->,very thick,red!70!black] (0,0) -- (2.1213,2.1213)
     node[anchor=north west,inner sep=1pt] at (2.4,2.1) {$Tv_1=3v_1$};
   \draw[->,very thick,red!70!black] (0,0) -- (0.7071,0.7071);
-  \node[red!70!black] at (0.24,0.80) {$v_1$};
+  \node[red!70!black] at (0.62,1.13) {$v_1$};
   \draw[->,very thick,green!50!black] (0,0) -- (0.7071,-0.7071)
     node[right=4pt] {$v_2=Tv_2$};
   \draw[->,thick,violet] (0,0) -- (1,0);
-  \node[violet] at (1.3,0.22) {$e_1$};
+  \node[violet] at (0.68,-0.21) {$e_1$};
   \draw[->,thick,violet] (0,0) -- (2,1) node[right] {$Te_1$};
 \end{tikzpicture}
 \captionof{figure}{The operator $T(x)=Ax$, $A=\begin{bsmallmatrix}2&1\\1&2
 \end{bsmallmatrix}$, maps the unit circle (blue) to an ellipse (orange,
-drawn as the image of $(\cos s,\sin s)$). On the eigenvector
-$v_1=\frac1{\sqrt2}(1,1)$ it stretches by $3$; on
-$v_2=\frac1{\sqrt2}(1,-1)$ it acts as the identity; the axes of the
-ellipse are the eigenvector directions. A vector that is not on one of the
+drawn as the image of $(\cos s,\sin s)$). The operator sends the
+eigenvector $v_1=\frac1{\sqrt2}(1,1)$ (red) to $3v_1$ and leaves
+$v_2=\frac1{\sqrt2}(1,-1)$ (green) fixed; the axes of the ellipse lie on the
+two eigenspaces (dashed). A vector that is not on one of the
 two dashed lines is sent out of its line: $e_1$
-is sent to $(2,1)$.}
+is sent to $(2,1)$ (violet).}
 \label{eigen:fig:eigen}
 \end{figurehere}
   \item A rotation of $\R^2$ by $\theta\in(0,\pi)$ turns every non-zero
@@ -708,8 +708,9 @@ relation $\sum_{i\in I}1\cdot u_i=0$ with non-zero coefficients, against
 Step~1. So $I$ is empty.
 \end{proof}
 
-The eigenvalues must be distinct: $v$ and $2v$ are two eigenvectors for
-the same eigenvalue and are dependent. And the bound $n$ counts
+The eigenvalues must be distinct: if $v$ is an eigenvector for $\lambda$ and
+$c\ne0$, then $cv$ is one too, for the same eigenvalue, and the list $v,cv$ is
+dependent. And the bound $n$ counts
 eigenvalues, not eigenvectors: for $T=\id$ every non-zero vector is an
 eigenvector, for the single eigenvalue $1$.
 
@@ -1350,16 +1351,22 @@ $A$, and $m_A=(t-2)^2(t-3)=\chi_A$.
 \begin{mlthread}
 \emph{PageRank.} The ranks of the $n$ pages of the web are the coordinates of
 an eigenvector, for the eigenvalue $1$, of an $n\times n$ matrix $A$ with
-positive entries whose columns have sum $1$. For such a matrix every other
-complex eigenvalue has modulus less than $1$ (Perron's theorem, quoted). So,
-when $A$ is applied again and again to a vector with coordinates $\ge0$, not
-all $0$, only the component along this eigenvector survives: this is
-\emph{power iteration}.
+positive entries whose columns have sum $1$. For such a matrix $1$ is a root of
+$\chi_A$ of multiplicity $1$, and every other complex eigenvalue has modulus
+less than $1$ (Perron's theorem, quoted: C.~D.~Meyer, \emph{Matrix Analysis and
+Applied Linear Algebra}, SIAM, 2000, Section~8.2). So, when $A$ is applied again
+and again to a vector with coordinates $\ge0$, not all $0$, only the component
+along this eigenvector survives: this is \emph{power iteration}.
 
-\emph{Recurrent networks.} If $Av=\lambda v$, then $A^kv=\lambda^kv$. When the
-same weight matrix $A$ is applied at each of $k$ time steps, a gradient
-therefore grows or shrinks geometrically in the direction of an eigenvector
-with $\abs\lambda>1$ or $\abs\lambda<1$. This is the simplest
+\emph{Recurrent networks.} If the same weight matrix $A$ is applied at each of
+$k$ time steps, backpropagation multiplies the gradient $k$ times by $A\tp$. The
+matrix $A\tp$ has the same eigenvalues as $A$, because
+$\chi_{A\tp}=\det\bigl((tI-A)\tp\bigr)=\chi_A$
+(\cref{eigen:prop:det-poly-rules}(i)).
+
+If $A\tp v=\lambda v$, then $(A\tp)^kv=\lambda^kv$: along an eigenvector $v$ of
+$A\tp$ the gradient grows geometrically with $k$ if $\abs\lambda>1$, and shrinks
+geometrically if $\abs\lambda<1$. This is the simplest
 model of exploding and vanishing gradients; it ignores the activation
 functions.
 

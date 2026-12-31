@@ -11,27 +11,33 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-2.1 & Schur triangularisation, normal matrices, spectral decompositions &
-  Theorem~\bookref{inner:thm:schur},
-  Section~\bookref{normal:sec:spectral} \\
-2.2 & positive semidefinite matrices, square roots, Gershgorin discs &
-  Section~\bookref{normal:sec:positive}; Gershgorin is not in the book
-  (see the guide to Axler, 5D.22--5D.23) \\
+2.1 & Schur triangularisation, Cayley--Hamilton theorem, normal matrices,
+  spectral decompositions &
+  Theorems~\bookref{inner:thm:schur},
+  \bookref{triangular:thm:cayley-hamilton};
+  Sections~\bookref{normal:sec:normal}, \bookref{normal:sec:spectral} \\
+2.2 & positive semidefinite matrices, square roots, Gershgorin discs, polar
+  decomposition &
+  Sections~\bookref{normal:sec:positive}, \bookref{normal:sec:polar};
+  Gershgorin is not in the book (see the guide to Axler,
+  Exercises 5D.22--5D.23) \\
 2.3 & the singular value decomposition, operator norm &
-  Sections~\bookref{svd:sec:svd}, \bookref{svd:sec:norms},
-  \bookref{duality:sec:four} \\
+  Sections~\bookref{svd:sec:svd}, \bookref{svd:sec:norms} \\
 2.4 & the Jordan decomposition, matrix functions &
   Sections~\bookref{jordan:sec:jordan},
-  \bookref{jordan:sec:exponential} \\
+  \bookref{jordan:sec:exponential} (only the exponential) \\
 2.A & quadratic forms and conic sections &
   Sections~\bookref{forms:sec:quadratic}, \bookref{forms:sec:diagonal} \\
 2.B & Schur complements, Cholesky &
   Theorem~\bookref{normal:thm:cholesky}; Schur complements are not in
   the book \\
-2.C & applications of the SVD: pseudo-inverse, low-rank approximation &
-  Sections~\bookref{svd:sec:pseudo-inverse}--\bookref{svd:sec:pca} \\
-2.D & continuity and matrix analysis & not in the book, apart from the
-  exponential (Section~\bookref{jordan:sec:exponential}) \\
+2.C & applications of the SVD: pseudo-inverse, least squares, low-rank
+  approximation &
+  Sections~\bookref{inner:sec:least-squares},
+  \bookref{svd:sec:pseudo-inverse}, \bookref{svd:sec:eckart-young} \\
+2.D & continuity and matrix analysis & not in the book, apart from limits of
+  matrices of bounded rank
+  (Proposition~\bookref{computation:prop:closed}) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -43,34 +49,68 @@ Section & Topic & The book \\
 \paragraph{Matrices first.} Johnston states each decomposition for
 matrices ($A=UTU^*$, $A=UDU^*$, $A=U\Sigma V^*$, $A=PJP^{-1}$) and proves
 it by matrix manipulations. The book states it for operators on an inner
-product space and reads the matrix form in a suitable basis.
+product space (or, for the Jordan form, on a vector space) and reads the matrix
+form in a suitable basis.
 
-\paragraph{The Jordan decomposition.} Johnston computes the Jordan form
-from the ranks of the powers $(A-\lambda I)^k$ and proves existence in his
-Appendix~B.2. The book proves existence through generalised eigenspaces
-and Jordan chains (Theorems~\bookref{jordan:thm:decomposition},
-\bookref{jordan:thm:nilpotent}), and uniqueness through the same ranks
+\paragraph{The Jordan decomposition.} Johnston first computes the sizes of the
+blocks from the numbers
+\[
+  \gamma_k=\nullity\bigl((A-\lambda I)^k\bigr)
+\]
+(Definition~2.4.2, Theorem~2.4.2), which gives uniqueness. Existence comes in
+his Subsection~2.4.2: bases of the generalised eigenspaces fit together to a
+basis of $\C^n$ (Theorem~2.4.5), and each generalised eigenspace has a basis of
+Jordan chains, built from the top of the longest chains downwards. His
+Appendix~B.2 contains only the technical steps of these proofs
+(Theorems~B.2.1--B.2.3).
+
+The book proves existence first, also through generalised eigenspaces and Jordan
+chains (Theorems~\bookref{jordan:thm:decomposition},
+\bookref{jordan:thm:nilpotent}), and then counts the blocks with ranks of powers
 (Proposition~\bookref{jordan:prop:block-count}).
 
-\paragraph{Analysis.} Johnston's 2.D uses limits and continuity (density
-of diagonalisable matrices, continuity of eigenvalues). The book stays
-algebraic; these arguments belong to the \emph{Functional Analysis} and
-\emph{Real Analysis} volumes of the series.
+\paragraph{The characteristic polynomial.} Johnston's is
+$p_A(\lambda)=\det(A-\lambda I)$; the book's is $\det(tI-A)$, which is
+$(-1)^n$ times Johnston's.
+
+\paragraph{Analysis.} Johnston's 2.D uses limits and continuity: invertible
+matrices and diagonalisable matrices are dense in $\mathcal M_n(\C)$, so an
+equality between continuous functions has to be checked only on them. The book
+stays algebraic.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
 \begin{pitfall}[Complex symmetric matrices]
-A complex matrix with $A\tp=A$ need not be normal; Johnston's Table~2.1
-lists which spectral decompositions are real. Exercise~2.1.22 below, as
-printed, is true only for real matrices.
+A complex matrix with $A\tp=A$ need not be normal, so it need not have a
+spectral decomposition. Johnston's Table~2.1 lists which parts of the spectral
+decomposition are real.
+\end{pitfall}
+
+\begin{pitfall}[Exercises that need a correction]
+\begin{itemize}
+  \item Exercise~2.1.22(b), (c) holds for real matrices. For complex ones it is
+        false: $U=\begin{bsmallmatrix}0&i\\-i&0\end{bsmallmatrix}$ is
+        skew-symmetric and unitary, but its eigenvalues are $1$ and $-1$. See
+        its solution, p.~\pageref{jo2:par:skew}.
+  \item Exercise~2.3.24 holds for $m\ge n$. For $m<n$ it is false; see its
+        solution, p.~\pageref{jo2:par:qr-svd}.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[A best approximation of low rank is not unique]
+In the operator norm, the matrix given by the Eckart--Young--Mirsky theorem
+(Theorem~2.C.5) is \emph{a} closest matrix of rank at most $k$, not the only one
+in general (the margin note calls it ``the closest''); see the solution of Exercise~2.C.3,
+p.~\pageref{jo2:par:closest}.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+\Needspace{12\baselineskip}
 \subsection*{Section 2.1}
 
 \solvedbyjohnston{465}{2.1.1(a, c, e, g), 2.1.2(a, c, e, g), 2.1.3(a),
@@ -78,192 +118,504 @@ printed, is true only for real matrices.
 2.1.19, 2.1.20, 2.1.23, 2.1.26}
 
 \begin{joexercise}{2.1.1}{the other parts}
-Unitary, Hermitian, skew-Hermitian, normal? (b)
-$\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$; (d) $I_2$; (f)
-$\begin{bsmallmatrix}1&1+i\\1+i&1\end{bsmallmatrix}$; (h)
-$\begin{bsmallmatrix}i&1\\-1&2i\end{bsmallmatrix}$.
+Is the matrix unitary, Hermitian, skew-Hermitian, normal?
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&2\\3&4\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}1&0\\0&1\end{bmatrix}\qquad
+  \text{\textbf{(f)}}\ \begin{bmatrix}1&1+i\\1+i&1\end{bmatrix}\qquad
+  \text{\textbf{(h)}}\ \begin{bmatrix}i&1\\-1&2i\end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-(b) None: $AA\tp=\begin{bsmallmatrix}5&11\\11&25\end{bsmallmatrix}\ne
-\begin{bsmallmatrix}10&14\\14&20\end{bsmallmatrix}=A\tp A$. (d) Unitary,
-Hermitian, normal. (f) Normal only: $AA^*=A^*A=\begin{bsmallmatrix}3&2\\
-2&3\end{bsmallmatrix}$, but $A^*\ne\pm A$ and the columns do not have
-norm $1$. (h) Skew-Hermitian ($A^*=-A$), hence normal; not unitary (the
-columns have norm $\sqrt2$, $\sqrt5$).
+Unitary, Hermitian and skew-Hermitian matrices are normal. So a matrix that is
+not normal has none of the four properties.
+
+\jpart{b} None of them: the matrix is not normal, since
+\[
+  AA^*=\begin{bmatrix}5&11\\11&25\end{bmatrix}\ne
+  A^*A=\begin{bmatrix}10&14\\14&20\end{bmatrix}.
+\]
+
+\jpart{d} Unitary, Hermitian and normal; not skew-Hermitian, as $I\ne-I$.
+
+\jpart{f} Normal, and nothing else. We have
+$A^*=\begin{bmatrix}1&1-i\\1-i&1\end{bmatrix}$, which is neither $A$ nor $-A$,
+and
+\[
+  AA^*=\begin{bmatrix}3&2\\2&3\end{bmatrix}=A^*A.
+\]
+This is not $I$, so $A$ is not unitary.
+
+\jpart{h} Skew-Hermitian, hence normal. Indeed
+$A^*=\begin{bmatrix}-i&-1\\1&-2i\end{bmatrix}=-A$. The matrix is not Hermitian,
+since $A^*\ne A$, and not unitary, since its first column has norm $\sqrt2$.
 
 \begin{joexercise}{2.1.2}{the other parts}
-Normal? (b) $\begin{bsmallmatrix}1&1&1\\1&1&1\end{bsmallmatrix}$; (d)
-$\begin{bsmallmatrix}1&2&3\\3&1&2\\2&3&1\end{bsmallmatrix}$; (f)
-$\diag(2+3i,7i,18)$; (h)
-$\begin{bsmallmatrix}\sqrt2&\sqrt2&i\\1&1&1\\\sqrt2&i&1
-\end{bsmallmatrix}$.
+Is the matrix normal?
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&1&1\\1&1&1\end{bmatrix}\quad
+  \text{\textbf{(d)}}\ \begin{bmatrix}1&2&3\\3&1&2\\2&3&1\end{bmatrix}\quad
+  \text{\textbf{(f)}}\ \begin{bmatrix}2+3i&0&0\\0&7i&0\\0&0&18\end{bmatrix}
+  \quad
+  \text{\textbf{(h)}}\ \begin{bmatrix}\sqrt2&\sqrt2&i\\1&1&1\\\sqrt2&i&1
+  \end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-(b) No: normality is defined for square matrices only. (d) Yes: a
-circulant matrix (2.1.25). (f) Yes: diagonal. (h) No ($AA^*\ne A^*A$,
-checked by computer).
+\jpart{b} No: normal matrices are square by definition.
+
+\jpart{d} Yes. Both products are the same matrix:
+\[
+  AA^*=\begin{bmatrix}14&11&11\\11&14&11\\11&11&14\end{bmatrix}=A^*A.
+\]
+(Exercise~2.1.25 gives another reason: $A$ is a circulant matrix.)
+
+\jpart{f} Yes: diagonal matrices commute, and $A^*$ is diagonal like $A$.
+
+\jpart{h} No. The entry $(2,2)$ of $AA^*$ is the squared norm of row 2, which is
+$1+1+1=3$. The entry $(2,2)$ of $A^*A$ is the squared norm of column 2, which is
+$2+1+1=4$.
 
 \begin{joexercise}{2.1.3}{part (b)}
-A Schur triangularisation of $\begin{bsmallmatrix}7&-5\\-1&3
-\end{bsmallmatrix}$.
+Compute a Schur triangularisation of
+$A=\begin{bmatrix}7&-5\\-1&3\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-$\chi=\lambda^2-10\lambda+16$, eigenvalues $2$, $8$; $(1,1)$ is an
-eigenvector for $2$. With $U=\frac1{\sqrt2}\begin{bsmallmatrix}1&1\\1&-1
-\end{bsmallmatrix}$, $U^*AU=\begin{bsmallmatrix}2&4\\0&8\end{bsmallmatrix}$.
+\emph{Step 1: an eigenvector.} The characteristic polynomial is
+$\lambda^2-10\lambda+16=(\lambda-2)(\lambda-8)$. For $\lambda=2$, the equation
+$5x-5y=0$ gives the unit eigenvector $u_1=\frac1{\sqrt2}(1,1)$.
+
+\emph{Step 2: complete it to an orthonormal basis} with
+$u_2=\frac1{\sqrt2}(1,-1)$. Then
+\[
+  U=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad
+  T=U^*AU=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}
+  \begin{bmatrix}2&12\\2&-4\end{bmatrix}
+  =\begin{bmatrix}2&4\\0&8\end{bmatrix}.
+\]
+Hence $A=UTU^*$, with $T$ upper triangular.
 
 \begin{joexercise}{2.1.4}{the other parts}
-Spectral decompositions of (b) $\begin{bsmallmatrix}1&1\\-1&1
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}1&0&1\\0&1&0\\1&0&1
-\end{bsmallmatrix}$; (f) $\begin{bsmallmatrix}2i&0&0\\0&1+i&-1+i\\
-0&-1+i&1+i\end{bsmallmatrix}$.
+Find a spectral decomposition of these normal matrices.
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&1\\-1&1\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}1&0&1\\0&1&0\\1&0&1\end{bmatrix}\qquad
+  \text{\textbf{(f)}}\ \begin{bmatrix}2i&0&0\\0&1+i&-1+i\\0&-1+i&1+i
+  \end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-$A=UDU^*$ with the columns of $U$ orthonormal eigenvectors:
-\begin{itemize}
-  \item (b) $D=\diag(1-i,1+i)$, $U=\frac1{\sqrt2}\begin{bsmallmatrix}i&-i\\
-        1&1\end{bsmallmatrix}$;
-  \item (d) $D=\diag(0,1,2)$, eigenvectors $\frac1{\sqrt2}(-1,0,1)$,
-        $(0,1,0)$, $\frac1{\sqrt2}(1,0,1)$;
-  \item (f) $D=\diag(2,2i,2i)$, eigenvectors $\frac1{\sqrt2}(0,-1,1)$,
-        $(1,0,0)$, $\frac1{\sqrt2}(0,1,1)$.
-\end{itemize}
+In each case $A=UDU^*$, where the columns of $U$ are those of an orthonormal
+basis of eigenvectors, and $D$ contains the eigenvalues in the same order.
+
+\jpart{b} The characteristic polynomial is $\lambda^2-2\lambda+2$, with roots
+$1+i$ and $1-i$. The vectors $(1,i)$ and $(1,-i)$ are eigenvectors, since
+\[
+  A(1,i)=(1+i,\,-1+i)=(1+i)(1,i),\qquad
+  A(1,-i)=(1-i,\,-1-i)=(1-i)(1,-i).
+\]
+They are orthogonal: $\conj1\cdot1+\conj i\cdot(-i)=1+(-i)(-i)=0$. Their norm is
+$\sqrt2$, so
+\[
+  U=\frac1{\sqrt2}\begin{bmatrix}1&1\\i&-i\end{bmatrix},\qquad
+  D=\begin{bmatrix}1+i&0\\0&1-i\end{bmatrix}.
+\]
+
+\jpart{d} We see that $A(1,0,1)=2(1,0,1)$, $A(0,1,0)=(0,1,0)$ and
+$A(1,0,-1)=0$. These three vectors are orthogonal in pairs, so
+\[
+  U=\begin{bmatrix}1/\sqrt2&0&1/\sqrt2\\0&1&0\\1/\sqrt2&0&-1/\sqrt2
+  \end{bmatrix},\qquad D=\diag(2,1,0).
+\]
+
+\jpart{f} We see that $Ae_1=2i\,e_1$, and
+\begin{align*}
+  A(0,1,1)&=\bigl(0,\ (1+i)+(-1+i),\ (-1+i)+(1+i)\bigr)=2i(0,1,1),\\
+  A(0,1,-1)&=\bigl(0,\ (1+i)-(-1+i),\ (-1+i)-(1+i)\bigr)=2(0,1,-1).
+\end{align*}
+These three vectors are orthogonal in pairs, so
+\[
+  U=\begin{bmatrix}1&0&0\\0&1/\sqrt2&1/\sqrt2\\0&1/\sqrt2&-1/\sqrt2
+  \end{bmatrix},\qquad D=\diag(2i,2i,2).
+\]
 
 \begin{joexercise}{2.1.5}{the other parts}
-True or false? (a) In a Schur triangularisation $A=UTU^*$ the eigenvalues
-are the diagonal of $T$. (c) Products of normal matrices are normal. (e)
-A matrix similar to a normal one is normal. (g) $A^2=UT^2U^*$ is a Schur
-triangularisation of $A^2$. (i) If $A\in\mathcal M_3(\C)$ has eigenvalues
-$1,1,0$, then $A^3=2A^2-A$.
+True or false? All matrices are complex.
+\jpart{a} If $A=UTU^*$ is a Schur triangularisation, then the eigenvalues of $A$
+are the diagonal entries of $T$.
+\jpart{c} If $A$ and $B$ are normal, then so is $AB$.
+\jpart{e} If $A$ and $B$ are similar and $A$ is normal, then $B$ is normal.
+\jpart{g} If $A=UTU^*$ is a Schur triangularisation of $A$, then
+$A^2=UT^2U^*$ is a Schur triangularisation of $A^2$.
+\jpart{i} If $A\in\mathcal M_3(\C)$ has the eigenvalues $1,1,0$ (with
+multiplicity), then $A^3=2A^2-A$.
 \end{joexercise}
 \solutionhead
-(a) True. (c) False: $A=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$
-and $B=\diag(1,2)$ give $AB=\begin{bsmallmatrix}0&2\\1&0\end{bsmallmatrix}$,
-with $(AB)(AB)^*=\diag(4,1)\ne\diag(1,4)$. (e) False: $\diag(1,2)$ is
-similar to $\begin{bsmallmatrix}1&1\\0&2\end{bsmallmatrix}$, which is not
-normal. (g) True. (i) True: $\chi_A=\lambda(\lambda-1)^2=\lambda^3-
-2\lambda^2+\lambda$ and Cayley--Hamilton.
+\jpart{a} True: $A$ and $T$ are similar, so they have the same eigenvalues, and
+the eigenvalues of a triangular matrix are its diagonal entries.
+
+\jpart{c} False. $A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ and
+$B=\begin{bmatrix}1&0\\0&2\end{bmatrix}$ are Hermitian, so normal. But for
+$AB=\begin{bmatrix}0&2\\1&0\end{bmatrix}$
+\[
+  (AB)(AB)^*=\begin{bmatrix}4&0\\0&1\end{bmatrix}\ne
+  (AB)^*(AB)=\begin{bmatrix}1&0\\0&4\end{bmatrix}.
+\]
+
+\jpart{e} False. $B=\begin{bmatrix}1&1\\0&2\end{bmatrix}$ has the two distinct
+eigenvalues $1$ and $2$, so it is similar to the normal matrix $\diag(1,2)$. But
+$B$ is upper triangular and not diagonal, so it is not normal
+(Exercise~2.1.16).
+
+\jpart{g} True: $A^2=UTU^*UTU^*=UT^2U^*$, and the product $T^2$ of upper
+triangular matrices is upper triangular.
+
+\jpart{i} True. The characteristic polynomial is
+\[
+  p_A(\lambda)=(1-\lambda)^2(0-\lambda)=-\lambda^3+2\lambda^2-\lambda,
+\]
+and $p_A(A)=O$ (Theorem~2.1.3) says that $A^3=2A^2-A$.
 
 \begin{joexercise}{2.1.6}{}
-$A=ULU^*$ with $U$ unitary and $L$ lower triangular.
+Let $A\in\mathcal M_n(\C)$. Show that $A=ULU^*$ for some unitary $U$ and some
+lower triangular $L$.
 \end{joexercise}
 \solutionhead
-Triangularise $A^*=VTV^*$ and take adjoints: $A=VT^*V^*$.
+Take a Schur triangularisation $A^*=UTU^*$ of the matrix $A^*$, with $T$ upper
+triangular. Taking adjoints,
+\[
+  A=(UTU^*)^*=UT^*U^*,
+\]
+and $L=T^*$ is lower triangular.
 
 \begin{joexercise}{2.1.8}{}
-$A^{2718}$ for $A=\begin{bsmallmatrix}3&\sqrt2&-3\\\sqrt2&0&\sqrt2\\
--3&-\sqrt2&3\end{bsmallmatrix}$.
+Compute $A^{2718}$ for
+$A=\begin{bmatrix}3&\sqrt2&-3\\\sqrt2&0&\sqrt2\\-3&-\sqrt2&3\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-$\chi_A=\lambda^3-6\lambda^2$. $A$ is real symmetric, hence
-diagonalisable, so $m_A=\lambda(\lambda-6)$ and $A^2=6A$. By induction
-$A^k=6^{k-1}A$, and $A^{2718}=6^{2717}A$.
+(Mind the signs: the entries $(2,3)$ and $(3,2)$ are $\sqrt2$ and $-\sqrt2$, so
+$A$ is not symmetric.)
+
+\emph{Step 1: the characteristic polynomial.} It is
+$-\lambda^3+(\tr A)\lambda^2-c\lambda+\det A$, where $c$ is the sum of the three
+$2\times2$ principal minors. Here $\tr A=6$, $\det A=0$ (row 3 is $-1$ times
+row 1), and
+\[
+  c=\begin{vmatrix}3&\sqrt2\\\sqrt2&0\end{vmatrix}
+  +\begin{vmatrix}3&-3\\-3&3\end{vmatrix}
+  +\begin{vmatrix}0&\sqrt2\\-\sqrt2&3\end{vmatrix}=-2+0+2=0.
+\]
+So $p_A(\lambda)=-\lambda^3+6\lambda^2$.
+
+\emph{Step 2: powers of $A$.} Cayley--Hamilton gives $A^3=6A^2$. Therefore
+$A^k=6^{k-2}A^2$ for all $k\ge2$, by induction on $k$: if this holds for $k$,
+then $A^{k+1}=6^{k-2}A^3=6^{k-1}A^2$.
+
+\emph{Step 3: the answer.}
+\[
+  A^{2718}=6^{2716}A^2=6^{2716}
+  \begin{bmatrix}20&6\sqrt2&-16\\0&0&0\\-20&-6\sqrt2&16\end{bmatrix}.
+\]
 
 \begin{joexercise}{2.1.10}{}
-What is wrong with ``$p_A(A)=\det(A-AI)=\det O=0$''?
+What is wrong with this ``proof'' of the Cayley--Hamilton theorem:
+$p_A(A)=\det(A-AI)=\det(O)=0$?
 \end{joexercise}
 \solutionhead
-$p_A(A)$ is a matrix, $\sum_kc_kA^k$, while $\det(A-AI)$ is a number.
-The substitution $\lambda\mapsto A$ is made inside $\det(A-\lambda I)$,
-where $\lambda$ multiplies the entries of $I$; replacing it by a matrix
-does not compute $p_A(A)$.
+$p_A(A)$ is a \emph{matrix}. It is obtained by computing the polynomial
+$p_A(\lambda)=c_n\lambda^n+\dots+c_1\lambda+c_0$ first, and then by forming
+$c_nA^n+\dots+c_1A+c_0I$. The other members of the equality are \emph{numbers}.
+
+The mistake is in the first equality. In $\det(A-\lambda I)$ the variable
+$\lambda$ is a scalar, which multiplies the entries of $I$. Writing the matrix
+$A$ in its place, before computing the determinant, is another operation, which
+does not give $p_A(A)$.
 
 \begin{joexercise}{2.1.11}{}
-$A\in\mathcal M_n(\C)$ is nilpotent iff all its eigenvalues are $0$; then
-$A^n=O$.
+$A\in\mathcal M_n(\C)$ is nilpotent if $A^k=O$ for some positive integer $k$.
+\jpart{a} Show that $A$ is nilpotent if and only if all its eigenvalues are $0$.
+\jpart{b} Show that if $A$ is nilpotent, then $A^k=O$ for some $k\le n$.
 \end{joexercise}
 \solutionhead
-If $Av=\lambda v$ and $A^k=O$, then $\lambda^kv=0$. Conversely, a Schur
-triangularisation has $T$ strictly upper triangular, so $T^n=O$ and
-$A^n=UT^nU^*=O$.
+\emph{Step 1: a nilpotent matrix has only the eigenvalue $0$.} Let $A^k=O$ and
+$Av=\lambda v$ with $v\ne0$. Then $0=A^kv=\lambda^kv$, so $\lambda^k=0$ and
+$\lambda=0$.
 
-\begin{joexercise}{2.1.15--2.1.16}{}
-A matrix unitarily similar to a normal one is normal. An upper-triangular
-matrix is normal iff it is diagonal.
+\emph{Step 2: if all eigenvalues are $0$, then $A^n=O$.} The characteristic
+polynomial is then $p_A(\lambda)=(-1)^n\lambda^n$, and Cayley--Hamilton gives
+$(-1)^nA^n=O$.
+
+Steps 1 and 2 prove (a). For (b), if $A$ is nilpotent, then its eigenvalues are
+$0$ by Step~1, and $A^n=O$ by Step~2: we can take $k=n$.
+
+\begin{joexercise}{2.1.15}{}
+Let $B=UAU^*$ with $U$ unitary. Show that if $A$ is normal, then so is $B$.
 \end{joexercise}
 \solutionhead
-If $B=UAU^*$, then $BB^*=UAA^*U^*$ and $B^*B=UA^*AU^*$. For 2.1.16, see
-the proof of Theorem~\bookref{normal:thm:complex-spectral}: comparing the
-norms of row $j$ and column $j$ of a normal upper-triangular matrix,
-row by row, shows that it is diagonal.
+As $U^*U=I$ and $B^*=UA^*U^*$,
+\[
+  BB^*=UAU^*UA^*U^*=UAA^*U^*=UA^*AU^*=UA^*U^*UAU^*=B^*B.
+\]
+
+\begin{joexercise}{2.1.16}{}
+Let $T\in\mathcal M_n(\C)$ be upper triangular. Show that $T$ is diagonal if and
+only if it is normal.
+\end{joexercise}
+\solutionhead
+A diagonal matrix is normal, since diagonal matrices commute.
+
+Conversely, let $T=[t_{ij}]$ be upper triangular with $TT^*=T^*T$. The entry
+$(k,k)$ of $TT^*$ is the squared norm of row $k$, and the entry $(k,k)$ of
+$T^*T$ is the squared norm of column $k$. Hence, for every $k$,
+\begin{equation}
+  \sum_{j\ge k}\abs{t_{kj}}^2=\sum_{i\le k}\abs{t_{ik}}^2.
+  \label{jo2:eq:row-column}
+\end{equation}
+
+We show by induction on $k$ that the entries of row $k$ to the right of the
+diagonal are $0$. Suppose this is true for the rows $1,\dots,k-1$ (no
+hypothesis for $k=1$). Then $t_{ik}=0$ for $i<k$, so the right side of
+\eqref{jo2:eq:row-column} is $\abs{t_{kk}}^2$. This leaves
+\[
+  \sum_{j>k}\abs{t_{kj}}^2=0,
+\]
+that is, $t_{kj}=0$ for all $j>k$. Therefore $T$ is diagonal.
 
 \begin{joexercise}{2.1.18}{}
-If $A$ is Hermitian, $e^{iA}$ is unitary.
+Let $A\in\mathcal M_n(\C)$ be Hermitian. Show that $e^{iA}$ is unitary.
 \end{joexercise}
 \solutionhead
-$A=UDU^*$ with $D$ real diagonal, so $e^{iA}=Ue^{iD}U^*$ and
-$e^{iD}=\diag(e^{i\lambda_k})$ has unimodular entries.
+The spectral decomposition is $A=UDU^*$ with $U$ unitary and
+$D=\diag(\lambda_1,\dots,\lambda_n)$ real. So $iA=U(iD)U^*$ and
+$e^{iA}=Ue^{iD}U^*$, with
+\[
+  e^{iD}=\diag(e^{i\lambda_1},\dots,e^{i\lambda_n}).
+\]
+As $\lambda_k$ is real, $\abs{e^{i\lambda_k}}=1$; hence $e^{iD}$ is unitary.
+Thus $e^{iA}$ is a product of unitary matrices; therefore it is unitary.
 
 \begin{joexercise}{2.1.21}{}
-For $A$ skew-Hermitian: $I+A$ is invertible, the Cayley transform
-$U_A=(I+A)^{-1}(I-A)$ is unitary, and $\det U_A=1$ if $A$ is real.
+Let $A\in\mathcal M_n(\C)$ be skew-Hermitian ($A^*=-A$). Show that
+\jpart{a} $I+A$ is invertible;
+\jpart{b} $U_A=(I+A)^{-1}(I-A)$ is unitary (the Cayley transform of $A$);
+\jpart{c} if $A$ is real, then $\det U_A=1$.
 \end{joexercise}
 \solutionhead
-$A$ is normal with imaginary eigenvalues, so $-1$ is not one. With
-$A=UDU^*$, $U_A=U\diag\bigl(\frac{1-\lambda_k}{1+\lambda_k}\bigr)U^*$, and
-$\abs{1-\lambda}=\abs{1+\lambda}$ for imaginary $\lambda$. If $A$ is real,
-$\det(I-A)=\det(I-A)\tp=\det(I+A)$, so $\det U_A=1$.
+\jpart{a} The eigenvalues of $A$ are imaginary: if $Av=\lambda v$ with
+$\norm v=1$, then
+\[
+  \lambda=v^*Av=-(Av)^*v=-\conj\lambda.
+\]
+So $-1$ is not an eigenvalue of $A$, that is, $I+A$ is invertible. In the same
+way, $1$ is not an eigenvalue, so $I-A$ is invertible.
+
+\jpart{b} As $(I+A)^*=I-A$ and $(I-A)^*=I+A$,
+\[
+  U_A^*=(I-A)^*\bigl((I+A)^{-1}\bigr)^*=(I+A)(I-A)^{-1}.
+\]
+The matrices $I-A$ and $I+A$ commute; hence
+\[
+  U_AU_A^*=(I+A)^{-1}(I-A)(I+A)(I-A)^{-1}
+  =(I+A)^{-1}(I+A)(I-A)(I-A)^{-1}=I.
+\]
+
+\jpart{c} If $A$ is real, then $A\tp=-A$, so
+$\det(I-A)=\det\bigl((I-A)\tp\bigr)=\det(I+A)$. Hence
+$\det U_A=\det(I-A)/\det(I+A)=1$.
 
 \begin{joexercise}{2.1.22}{}
-A skew-symmetric unitary $U\in\mathcal M_n(\C)$: $n$ is even; the
-eigenvalues are $\pm i$ with multiplicity $n/2$; $U=VBV^*$ with $B$ block
-diagonal with blocks $Y=\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}$.
+Let $U\in\mathcal M_n(\C)$ be skew-symmetric ($U\tp=-U$) and unitary. Show that
+\jpart{a} $n$ is even;
+\jpart{b} the eigenvalues of $U$ are $i$ and $-i$, each with multiplicity $n/2$;
+\jpart{c} $U=VBV^*$, where $V$ is unitary and $B$ is block diagonal with $n/2$
+diagonal blocks $Y=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-(a) $\det U=\det U\tp=\det(-U)=(-1)^n\det U$ and $\det U\ne0$.
+\pagelabel{jo2:par:skew}\emph{Parts (b) and (c) need a correction.} They hold
+when $U$ is real. For complex $U$ they fail: the matrix
+$iY=\begin{bmatrix}0&i\\-i&0\end{bmatrix}$ is skew-symmetric and unitary, with
+eigenvalues $1$ and $-1$. We prove
+\begin{itemize}
+  \item for every such $U$: $U=VBV\tp$ with $V$ unitary;
+  \item if $U$ is real, then $V$ can be chosen real; so $V\tp=V^*$, and (c)
+        holds as printed.
+\end{itemize}
 
-(b), (c) As printed these hold for \emph{real} $U$ only:
-$U=e^{i\theta}Y$ is skew-symmetric and unitary, with eigenvalues
-$\pm ie^{i\theta}$. (For complex $U$ the correct statement is
-$U=VBV\tp$ with $V$ unitary.) For $U$ real:
+\jpart{a} $\det U=\det U\tp=\det(-U)=(-1)^n\det U$. As $\det U\ne0$,
+$(-1)^n=1$, that is, $n$ is even.
 
-\emph{Step 1.} $U^2=-UU\tp=-I$, so the eigenvalues satisfy
-$\lambda^2=-1$; they come in conjugate pairs, so $i$ and $-i$ have the
-same multiplicity, $n/2$.
+\jpart{c} For $x\in\C^n$ let $S(x)=U\conj x$, where $\conj x$ has the conjugate
+entries. Then $S(x+z)=S(x)+S(z)$ and $S(cx)=\conj c\,S(x)$. If $U$ is real, $S$
+maps real vectors to real vectors.
 
-\emph{Step 2.} Take a real unit $x$ and $y=Ux$. Then $\norm y=1$,
-$x\tp y=x\tp Ux=0$ (skew-symmetry), and $Uy=-x$. In the basis $y,x$ of
-$W=\spn(x,y)$, $U$ acts as $Y$. $W^\perp$ is invariant ($U$ is normal),
-and $U|_{W^\perp}$ is again real, skew-symmetric and orthogonal.
+\emph{Step 1: three rules for $S$.} As $U$ is unitary and
+$\norm{\conj x}=\norm x$,
+\begin{equation}
+  \norm{S(x)}=\norm x.\label{jo2:eq:S-norm}
+\end{equation}
+The number $x^*S(z)=\conj x\tp U\conj z$ is a $1\times1$ matrix, equal to its
+transpose $\conj z\tp U\tp\conj x=-\conj z\tp U\conj x$. So
+\begin{equation}
+  x^*S(z)=-z^*S(x),\qquad\text{in particular}\quad x^*S(x)=0.
+  \label{jo2:eq:S-skew}
+\end{equation}
+The conjugate matrix is $\conj U=(U^*)\tp=(U\tp)^*=-U^*$. Hence
+\begin{equation}
+  S(S(x))=U\,\conj U\,x=-UU^*x=-x.\label{jo2:eq:S-square}
+\end{equation}
 
-\emph{Step 3.} By induction we get an orthonormal basis, the columns of a
-real orthogonal $V$, with $U=VBV\tp=VBV^*$.
+\emph{Step 2: a pair of vectors.} Let $x$ be a unit vector and $y=S(x)$. By
+\eqref{jo2:eq:S-norm} and \eqref{jo2:eq:S-skew}, $\norm y=1$ and
+$x\cdot y=0$; by \eqref{jo2:eq:S-square}, $S(y)=-x$.
 
-\begin{joexercise}{2.1.24--2.1.25}{}
-An orthogonal projection of rank $r$ is $U\diag(I_r,O)U^*$. A circulant
-matrix is diagonalised by the Fourier matrix.
-\end{joexercise}
-\solutionhead
-$P$ is Hermitian with $P^2=P$, so its eigenvalues are $0$ and $1$, and the
-spectral decomposition, ordered, is $U\diag(I_r,O)U^*$ with $r$ the
-number of ones, the rank. For 2.1.25 let $\omega=e^{2\pi i/n}$ and
-$f_k=\frac1{\sqrt n}(1,\omega^k,\omega^{2k},\dots)$ (the columns of $F$).
-With $C_{jl}=c_{l-j}$ (indices mod $n$),
+\emph{Step 3: $S$ maps $W=\{x,y\}^\perp$ into $W$.} Let $w\in W$. By
+\eqref{jo2:eq:S-skew}, $x^*S(w)=-w^*S(x)=-w^*y=0$ and
+$y^*S(w)=-w^*S(y)=w^*x=0$.
+
+\emph{Step 4: an orthonormal basis of $\C^n$.} Take a pair $x_1,y_1$ as in
+Step~2, then a unit vector $x_2$ in $\{x_1,y_1\}^\perp$ and $y_2=S(x_2)$, which
+lies in $\{x_1,y_1\}^\perp$ by Step~3, and so on. After $n/2$ pairs we have an
+orthonormal basis, which we order as
 \[
-  (Cf_k)_j=\frac1{\sqrt n}\sum_lc_{l-j}\omega^{kl}=\frac{\omega^{kj}}
-  {\sqrt n}\sum_mc_m\omega^{km},
+  y_1,x_1,\ y_2,x_2,\ \dots,\ y_{n/2},x_{n/2}.
 \]
-so $f_k$ is an eigenvector for $\lambda_k=\sum_mc_m\omega^{km}$. $F$ is
-unitary (1.4.15), so $F^*CF=\diag(\lambda_k)$.
+Let $V$ be the unitary matrix whose columns are those of these vectors. If $U$ is
+real, we take the $x_k$ real; then the $y_k$ and $V$ are real.
 
-\begin{joexercise}{2.1.27--2.1.29}{}
-Commuting $A$, $B$ have a common unitary triangularisation; commuting
-normal ones a common unitary diagonalisation; commuting diagonalisable
-ones a common diagonalisation (and conversely in each case).
+\emph{Step 5: $V^*U\conj V=B$.} The entry $(j,l)$ of $V^*U\conj V$ is
+$v_j^*S(v_l)$, where $v_1,\dots,v_n$ is the basis. Since $S(y_k)=-x_k$ and
+$S(x_k)=y_k$, only the products of two vectors of the same pair can be non-zero,
+and these four products form the block
+\[
+  \begin{bmatrix}y_k^*S(y_k)&y_k^*S(x_k)\\x_k^*S(y_k)&x_k^*S(x_k)\end{bmatrix}
+  =\begin{bmatrix}0&1\\-1&0\end{bmatrix}=Y.
+\]
+Thus $V^*U\conj V=B$. As $V^{-1}=V^*$ and $\conj V^{-1}=V\tp$, we get
+$U=VBV\tp$. For real $V$ this is $U=VBV^*$.
+
+\jpart{b} Let $U$ be real. By (c), $U$ is similar to $B$, whose characteristic
+polynomial is $(\lambda^2+1)^{n/2}=(\lambda-i)^{n/2}(\lambda+i)^{n/2}$. So the
+eigenvalues are $i$ and $-i$, each with multiplicity $n/2$.
+
+\begin{joexercise}{2.1.24}{}
+Let $P\in\mathcal M_n(\C)$ be an orthogonal projection ($P=P^*=P^2$) of rank
+$r$. Show that $P=U\begin{bmatrix}I_r&O\\O&O\end{bmatrix}U^*$ for some unitary
+$U$.
 \end{joexercise}
 \solutionhead
-2.1.27: induct on $n$. By 2.1.26 there is a common unit eigenvector $v$;
-let $V=[v\mid V_2]$ be unitary. Then $V^*AV=\begin{bsmallmatrix}\lambda&*\\
-0&A_2\end{bsmallmatrix}$ and $V^*BV=\begin{bsmallmatrix}\mu&*\\0&B_2
-\end{bsmallmatrix}$, and comparing the lower-right blocks of the two
-products gives $A_2B_2=B_2A_2$. Triangularise $A_2$, $B_2$ together and
-assemble.
+$P$ is Hermitian, so $P=UDU^*$ with $U$ unitary and
+$D=\diag(\lambda_1,\dots,\lambda_n)$. From $P^2=P$ we get $D^2=D$, so
+$\lambda_k^2=\lambda_k$, that is, $\lambda_k\in\{0,1\}$. By reordering the
+columns of $U$ we can put the ones first. Their number is the rank of $D$, which
+is the rank $r$ of $P$. Hence $D=\begin{bmatrix}I_r&O\\O&O\end{bmatrix}$.
 
-2.1.28: the common triangular forms are normal (2.1.15), hence diagonal
-(2.1.16). Conversely diagonal matrices commute.
+\begin{joexercise}{2.1.25}{}
+Let $C\in\mathcal M_n(\C)$ be the circulant matrix with first row
+$c_0,c_1,\dots,c_{n-1}$, each row being the previous one moved by one place to
+the right, cyclically. Show that $F^*CF$ is diagonal, where $F$ is the Fourier
+matrix of Exercise~1.4.15.
+\end{joexercise}
+\solutionhead
+Number rows and columns from $0$ to $n-1$. The entry $(j,l)$ of $C$ is
+$c_{l-j}$, the index being taken modulo $n$. With $\omega=e^{2\pi i/n}$, column
+$k$ of $F$ is that of the vector
+\[
+  f_k=\frac1{\sqrt n}\bigl(1,\omega^k,\omega^{2k},\dots,\omega^{(n-1)k}\bigr).
+\]
 
-2.1.29: Theorem~\bookref{triangular:thm:simultaneous}.
+\emph{Step 1: $f_k$ is an eigenvector of $C$.} The entry number $j$ of $Cf_k$ is
+\[
+  \frac1{\sqrt n}\sum_{l=0}^{n-1}c_{l-j}\,\omega^{lk}
+  =\frac{\omega^{jk}}{\sqrt n}\sum_{l=0}^{n-1}c_{l-j}\,\omega^{(l-j)k}
+  =\frac{\omega^{jk}}{\sqrt n}\sum_{m=0}^{n-1}c_m\,\omega^{mk}.
+\]
+The last step uses that $l-j$ runs once over all residues modulo $n$, and that
+$\omega^{mk}$ depends only on $m$ modulo $n$, as $\omega^n=1$. So
+\[
+  Cf_k=\lambda_kf_k,\qquad \lambda_k=\sum_{m=0}^{n-1}c_m\omega^{mk}.
+\]
 
+\emph{Step 2.} Hence $CF=FD$ with $D=\diag(\lambda_0,\dots,\lambda_{n-1})$. As
+$F$ is unitary (Exercise~1.4.15), $F^*CF=D$.
+
+\begin{joexercise}{2.1.27}{}
+Let $A,B\in\mathcal M_n(\C)$ commute. Show that there is one unitary $U$ with
+$A=UT_1U^*$ and $B=UT_2U^*$, where $T_1$ and $T_2$ are upper triangular.
+\end{joexercise}
+\solutionhead
+Induction on $n$. For $n=1$ take $U=[\,1\,]$. Let $n\ge2$, and suppose that the
+result holds for matrices of size $n-1$.
+
+\emph{Step 1: a first column.} By Exercise~2.1.26 there is a vector $v\ne0$ that
+is an eigenvector of both, $Av=\lambda v$ and $Bv=\mu v$; we take $\norm v=1$.
+Complete $v$ to an orthonormal basis of $\C^n$, and let $V$ be the unitary matrix
+whose columns are those of this basis, $v$ first. Then
+\[
+  V^*AV=\begin{bmatrix}\lambda&a\\0&A_2\end{bmatrix},\qquad
+  V^*BV=\begin{bmatrix}\mu&b\\0&B_2\end{bmatrix},
+\]
+with rows $a,b$ of length $n-1$ and $A_2,B_2\in\mathcal M_{n-1}(\C)$.
+
+\emph{Step 2: $A_2$ and $B_2$ commute.} The lower right blocks of the products
+$V^*AV\cdot V^*BV=V^*ABV$ and $V^*BV\cdot V^*AV=V^*BAV$ are $A_2B_2$ and
+$B_2A_2$; and $AB=BA$.
+
+\emph{Step 3: conclusion.} By the induction hypothesis, $A_2=WR_1W^*$ and
+$B_2=WR_2W^*$ with $W$ unitary and $R_1,R_2$ upper triangular. Let
+$U=V\begin{bmatrix}1&0\\0&W\end{bmatrix}$, which is unitary. Then
+\[
+  U^*AU=\begin{bmatrix}1&0\\0&W^*\end{bmatrix}
+  \begin{bmatrix}\lambda&a\\0&A_2\end{bmatrix}
+  \begin{bmatrix}1&0\\0&W\end{bmatrix}
+  =\begin{bmatrix}\lambda&aW\\0&R_1\end{bmatrix},\qquad
+  U^*BU=\begin{bmatrix}\mu&bW\\0&R_2\end{bmatrix},
+\]
+which are both upper triangular.
+
+\begin{joexercise}{2.1.28}{}
+Let $A,B\in\mathcal M_n(\C)$ be normal. Show that $AB=BA$ if and only if there is
+one unitary $U$ with $A=UD_1U^*$ and $B=UD_2U^*$, where $D_1$ and $D_2$ are
+diagonal.
+\end{joexercise}
+\solutionhead
+\emph{If $AB=BA$}, take $U$, $T_1=U^*AU$ and $T_2=U^*BU$ as in Exercise~2.1.27.
+These matrices are normal (Exercise~2.1.15) and upper triangular; therefore they
+are diagonal (Exercise~2.1.16).
+
+\emph{Conversely}, diagonal matrices commute, so
+\[
+  AB=UD_1D_2U^*=UD_2D_1U^*=BA.
+\]
+
+\begin{joexercise}{2.1.29}{}
+Let $A,B\in\mathcal M_n(\C)$ be diagonalisable. Show that $AB=BA$ if and only if
+there is one invertible $P$ with $A=PD_1P^{-1}$ and $B=PD_2P^{-1}$, where $D_1$
+and $D_2$ are diagonal.
+\end{joexercise}
+\solutionhead
+(The book: Theorem~\bookref{triangular:thm:simultaneous}.) \emph{If $P$ exists},
+then $AB=PD_1D_2P^{-1}=PD_2D_1P^{-1}=BA$.
+
+\emph{Conversely, let $AB=BA$.} Let $\lambda_1,\dots,\lambda_m$ be the distinct
+eigenvalues of $A$ and $V_k=\Ker(A-\lambda_kI)$. As $A$ is diagonalisable,
+$\C^n=V_1\oplus\dots\oplus V_m$.
+
+\emph{Step 1: $B$ maps $V_k$ into itself.} For $v\in V_k$,
+$A(Bv)=B(Av)=\lambda_kBv$, so $Bv\in V_k$.
+
+\emph{Step 2: the restriction $B_k$ of $B$ to $V_k$ is diagonalisable.} Let
+$\mu_1,\dots,\mu_r$ be the distinct eigenvalues of $B$ and
+$q(x)=(x-\mu_1)\cdots(x-\mu_r)$. As $B$ is diagonalisable, $q(B)=O$: each
+eigenvector of $B$ is mapped to $0$ by one of the commuting factors. So
+$q(B_k)=0$, and $q$ has distinct roots; hence $B_k$ is diagonalisable
+(Corollary~\bookref{triangular:cor:annihilator}).
+
+\emph{Step 3: conclusion.} Choose in every $V_k$ a basis of eigenvectors of
+$B_k$. Together they form a basis of $\C^n$; each of its vectors is an
+eigenvector of $B$, and also of $A$, as it lies in some $V_k$. The matrix $P$ with
+the columns of these vectors diagonalises both matrices.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.2}
 
 \solvedbyjohnston{467}{2.2.1(a, c, e, g), 2.2.2(a, c, e), 2.2.3(a, c, e),
@@ -271,709 +623,1710 @@ assemble.
 2.2.14, 2.2.16, 2.2.19--2.2.25, 2.2.28}
 
 \begin{joexercise}{2.2.1}{the other parts}
-Positive semidefinite? definite? (b) $\begin{bsmallmatrix}4&-2i\\2i&1
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}0&0&1\\0&1&0\\1&0&0
-\end{bsmallmatrix}$; (f) $\begin{bsmallmatrix}1&1&1\\1&2&1\\1&1&2
-\end{bsmallmatrix}$; (h) $\begin{bsmallmatrix}1&1&1&0\\1&2&1&1\\
-1&1&2&i\\0&1&-i&2\end{bsmallmatrix}$.
+Is the matrix positive semidefinite? Positive definite?
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}4&-2i\\2i&1\end{bmatrix}\quad
+  \text{\textbf{(d)}}\ \begin{bmatrix}0&0&1\\0&1&0\\1&0&0\end{bmatrix}\quad
+  \text{\textbf{(f)}}\ \begin{bmatrix}1&1&1\\1&2&1\\1&1&2\end{bmatrix}\quad
+  \text{\textbf{(h)}}\ \begin{bmatrix}1&1&1&0\\1&2&1&1\\1&1&2&i\\0&1&-i&2
+  \end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-(b) Hermitian with trace $5$ and determinant $0$: eigenvalues $0$, $5$;
-semidefinite, not definite. (d) Eigenvalues $1,1,-1$: neither.
-(f) $x\tp Ax=(x_1+x_2+x_3)^2+x_2^2+x_3^2$, positive unless $x=0$: definite.
-(h) Expanding, $x^*Ax=\abs{x_1+x_2+x_3}^2+\abs{x_2+x_4}^2+
-\abs{x_3+ix_4}^2\ge0$, and it vanishes at $x=(-1-i,1,i,-1)$:
-semidefinite, not definite.
+All four matrices are Hermitian. We look at $v^*Av$.
+
+\jpart{b} Semidefinite, not definite. The trace is $5$ and the determinant is
+$4-(-2i)(2i)=4-4=0$. So the eigenvalues are $0$ and $5$.
+
+\jpart{d} Neither: for $v=(1,0,-1)$ we have $Av=(-1,0,1)$, so $v^*Av=-2<0$.
+
+\jpart{f} Positive definite. Expanding the squares shows that
+\[
+  v^*Av=\abs{v_1+v_2+v_3}^2+\abs{v_2}^2+\abs{v_3}^2\ge0.
+\]
+If this is $0$, then $v_2=v_3=0$, and then $v_1=0$.
+
+\jpart{h} Semidefinite, not definite. Here
+\[
+  v^*Av=\abs{v_1+v_2+v_3}^2+\abs{v_2+v_4}^2+\abs{v_3+iv_4}^2\ge0.
+\]
+(The last square is
+$\abs{v_3}^2+\abs{v_4}^2+i\conj{v_3}v_4-i\conj{v_4}v_3$, which gives the entries
+$i$ and $-i$.)
+
+The three terms vanish together for $v_4=-1$, $v_2=1$, $v_3=i$,
+$v_1=-1-i$. So $v^*Av=0$ for the vector $v=(-1-i,\,1,\,i,\,-1)\ne0$.
 
 \begin{joexercise}{2.2.2}{the other parts}
-Gershgorin row discs of (b) $\begin{bsmallmatrix}2&-2\\-i&3
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}0&0&1\\0&3&0\\2&0&0
-\end{bsmallmatrix}$; (f) $\begin{bsmallmatrix}-1&1&1&0\\0&1&1&i\\
-0&1&0&0\\1&0&-1&i\end{bsmallmatrix}$.
+Compute the Gershgorin (row) discs.
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}2&-2\\-i&3\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}0&0&1\\0&3&0\\2&0&0\end{bmatrix}\qquad
+  \text{\textbf{(f)}}\ \begin{bmatrix}-1&1&1&0\\0&1&1&i\\0&1&0&0\\1&0&-1&i
+  \end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-Disc $k$ has centre $a_{kk}$ and radius $\sum_{j\ne k}\abs{a_{kj}}$.
-(b) $D(2,2)$, $D(3,1)$. (d) $D(0,1)$, $D(3,0)=\{3\}$, $D(0,2)$.
-(f) $D(-1,2)$, $D(1,2)$, $D(0,1)$, $D(i,2)$.
+Row $k$ gives the closed disc with centre $a_{kk}$ and radius
+$\sum_{j\ne k}\abs{a_{kj}}$. We write $D(c,r)$ for the closed disc with centre
+$c$ and radius $r$.
+
+\jpart{b} $D(2,2)$ and $D(3,1)$, since $\abs{-2}=2$ and $\abs{-i}=1$.
+
+\jpart{d} $D(0,1)$, $D(3,0)$, which is the point $3$, and $D(0,2)$.
+
+\jpart{f} $D(-1,2)$, $D(1,2)$, $D(0,1)$ and $D(i,2)$, since the sums are
+$1+1$, $1+\abs i$, $1$ and $1+\abs{-1}$.
 
 \begin{joexercise}{2.2.3}{the other parts}
-Principal square roots of (b) $\begin{bsmallmatrix}2&3\\3&5
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}2&1&1\\1&2&1\\1&1&2
-\end{bsmallmatrix}$; (f) $\begin{bsmallmatrix}2&2&0&0\\2&2&0&0\\
-0&0&1&\sqrt3\\0&0&\sqrt3&4\end{bsmallmatrix}$.
+Compute the principal square root.
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}2&3\\3&5\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}\qquad
+  \text{\textbf{(f)}}\ \begin{bmatrix}2&2&0&0\\2&2&0&0\\0&0&1&\sqrt3\\
+  0&0&\sqrt3&4\end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-For a $2\times2$ positive semidefinite $M$, Cayley--Hamilton gives
+\emph{A formula for size 2.} Let $M\in\mathcal M_2$ be positive semidefinite,
+$M\ne O$, and let $P=\sqrt M$. Then $\det P=\sqrt{\det M}=d$. Let $s=\tr P$. By
+Cayley--Hamilton $P^2-sP+dI=O$, so $sP=M+dI$. Taking traces, $s^2=\tr M+2d$.
+Hence
+\begin{equation}
+  \sqrt M=\frac{M+dI}s,\qquad d=\sqrt{\det M},\qquad s=\sqrt{\tr M+2d}.
+  \label{jo2:eq:sqrt}
+\end{equation}
+
+\jpart{b} Here $\det M=1$ and $\tr M=7$, so $d=1$ and $s=3$:
 \[
-  \sqrt M=\frac{M+\sqrt{\det M}\,I}{\sqrt{\tr M+2\sqrt{\det M}}}
+  \sqrt M=\frac13\begin{bmatrix}3&3\\3&6\end{bmatrix}
+  =\begin{bmatrix}1&1\\1&2\end{bmatrix}.
 \]
-(square it).
-(b) $\frac13\begin{bsmallmatrix}3&3\\3&6\end{bsmallmatrix}=
-\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$. (d) The matrix is $I+J$
-($J$ all ones, $J^2=3J$); $(I+cJ)^2=I+J$ for $3c^2+2c=1$, $c=\frac13$:
-$\sqrt A=I+\frac13J$. (f) Blockwise: $\begin{bsmallmatrix}1&1\\1&1
-\end{bsmallmatrix}$ and $\frac1{\sqrt7}\begin{bsmallmatrix}2&\sqrt3\\
-\sqrt3&5\end{bsmallmatrix}$. (Each squared and checked.)
+
+\jpart{d} The matrix is $I+J$, where $J$ has all entries $1$ and $J^2=3J$. We
+look for a root $I+cJ$:
+\[
+  (I+cJ)^2=I+(2c+3c^2)J=I+J\quad\text{for}\quad 3c^2+2c-1=(3c-1)(c+1)=0.
+\]
+For $c=\frac13$ the matrix $I+\frac13J$ is Hermitian with eigenvalues $1$, $1$
+and $1+\frac13\cdot3=2$, so it is positive semidefinite. Hence it is the principal
+root:
+\[
+  \sqrt{I+J}=\frac13\begin{bmatrix}4&1&1\\1&4&1\\1&1&4\end{bmatrix}.
+\]
+
+\jpart{f} The root is block diagonal, with the roots of the two blocks. By
+\eqref{jo2:eq:sqrt}, the first block has $d=0$, $s=2$, and the second one has
+$d=\sqrt{4-3}=1$, $s=\sqrt7$. So the root is
+\[
+  \begin{bmatrix}1&1&0&0\\1&1&0&0\\0&0&2/\sqrt7&\sqrt3/\sqrt7\\
+  0&0&\sqrt3/\sqrt7&5/\sqrt7\end{bmatrix}.
+\]
 
 \begin{joexercise}{2.2.4}{the other parts}
-Polar decompositions $A=UP$ of (b) $\begin{bsmallmatrix}1&0\\3&2
-\end{bsmallmatrix}$; (c) $\diag(-1,1+i,2i)$.
+Compute a polar decomposition $A=UP$ of
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&0\\3&2\end{bmatrix}\qquad\qquad
+  \text{\textbf{(c)}}\ \begin{bmatrix}-1&0&0\\0&1+i&0\\0&0&2i\end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-(b) $A\tp A=\begin{bsmallmatrix}10&6\\6&4\end{bsmallmatrix}$, so by the
-formula of 2.2.3, $P=\sqrt2\begin{bsmallmatrix}2&1\\1&1\end{bsmallmatrix}$,
-and $U=AP^{-1}=\frac1{\sqrt2}\begin{bsmallmatrix}1&-1\\1&1
-\end{bsmallmatrix}$. (c) $P=\diag(1,\sqrt2,2)$ and
-$U=\diag(-1,\frac{1+i}{\sqrt2},i)$.
+$P=\sqrt{A^*A}$, and $U=AP^{-1}$ when $A$ is invertible.
+
+\jpart{b} $A^*A=\begin{bmatrix}10&6\\6&4\end{bmatrix}$ has determinant $4$ and
+trace $14$. In \eqref{jo2:eq:sqrt}, $d=2$ and $s=\sqrt{18}=3\sqrt2$, so
+\[
+  P=\frac1{3\sqrt2}\begin{bmatrix}12&6\\6&6\end{bmatrix}
+  =\sqrt2\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad
+  P^{-1}=\frac1{\sqrt2}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}.
+\]
+Hence
+\[
+  U=AP^{-1}=\frac1{\sqrt2}\begin{bmatrix}1&0\\3&2\end{bmatrix}
+  \begin{bmatrix}1&-1\\-1&2\end{bmatrix}
+  =\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}.
+\]
+
+\jpart{c} Every diagonal entry is a number of modulus $1$ times its modulus:
+\[
+  P=\begin{bmatrix}1&0&0\\0&\sqrt2&0\\0&0&2\end{bmatrix},\qquad
+  U=\begin{bmatrix}-1&0&0\\0&(1+i)/\sqrt2&0\\0&0&i\end{bmatrix}.
+\]
 
 \begin{joexercise}{2.2.5}{the other parts}
-True or false? (b) $O$ is positive semidefinite. (d) Sums of positive
-semidefinite matrices are. (f) If $A$ is, so is $A^2$. (h) $I$ is its own
-principal square root. (j) Polar decompositions are unique.
+True or false?
+\jpart{b} The zero matrix is positive semidefinite.
+\jpart{d} A sum of two positive semidefinite matrices is positive semidefinite.
+\jpart{f} If $A$ is positive semidefinite, then so is $A^2$.
+\jpart{h} The identity matrix is its own principal square root.
+\jpart{j} Every matrix $A\in\mathcal M_n$ has a unique polar decomposition.
 \end{joexercise}
 \solutionhead
-(b), (d), (f), (h) True. (j) False: $O=UO$ for every unitary $U$.
+\jpart{b} True: $v^*Ov=0\ge0$ for every $v$.
+
+\jpart{d} True: $v^*(A+B)v=v^*Av+v^*Bv\ge0$, and $A+B$ is self-adjoint.
+
+\jpart{f} True: $A^2$ is self-adjoint, and
+$v^*A^2v=(Av)^*(Av)=\norm{Av}^2\ge0$.
+
+\jpart{h} True: $I$ is positive semidefinite and $I^2=I$.
+
+\jpart{j} False for matrices that are not invertible: $O=UO$ for every unitary
+$U$. ($P=\sqrt{A^*A}$ is unique; $U$ is unique when $A$ is invertible.)
 
 \begin{joexercise}{2.2.6}{the other parts}
-For which real $x$ are (b) $\begin{bsmallmatrix}1&x\\x&9\end{bsmallmatrix}$
-and (d) $\begin{bsmallmatrix}1&x&0\\x&1&x\\0&x&1\end{bsmallmatrix}$
-positive semidefinite?
+For which $x\in\R$ is the matrix positive semidefinite?
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&x\\x&9\end{bmatrix}\qquad\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}1&x&0\\x&1&x\\0&x&1\end{bmatrix}
+\]
 \end{joexercise}
 \solutionhead
-(b) Trace $10>0$ and determinant $9-x^2\ge0$: $\abs x\le3$. (d) The
-matrix is $I+xG$, where $G$ (ones next to the diagonal) has eigenvalues
-$0,\pm\sqrt2$; the eigenvalues are $1$, $1\pm\sqrt2x$:
-$\abs x\le1/\sqrt2$.
+\jpart{b} By Theorem~2.2.7(a), if and only if the two diagonal entries and the
+determinant $9-x^2$ are non-negative, that is, $-3\le x\le3$.
 
-\begin{joexercise}{2.2.8--2.2.10}{}
-A positive definite matrix is invertible with positive definite inverse.
-For $A$ self-adjoint, $A+cI$ is positive definite for some $c$. The
-all-ones $J$ is positive semidefinite.
-\end{joexercise}
-\solutionhead
-The eigenvalues are positive, those of $A^{-1}$ are their inverses, and
-$A^{-1}$ is self-adjoint. Take $c>-\lambda_{\min}$. And
-$v^*Jv=\abs{\sum v_i}^2$.
+\jpart{d} The matrix is $I+xG$ with
+$G=\begin{bmatrix}0&1&0\\1&0&1\\0&1&0\end{bmatrix}$. The eigenvectors
+$(1,0,-1)$, $(1,\sqrt2,1)$, $(1,-\sqrt2,1)$ of $G$ belong to the eigenvalues
+$0$, $\sqrt2$, $-\sqrt2$. So the eigenvalues of $I+xG$ are
+\[
+  1,\qquad 1+\sqrt2\,x,\qquad 1-\sqrt2\,x.
+\]
+They are all non-negative if and only if $-\frac1{\sqrt2}\le x\le\frac1{\sqrt2}$.
 
-\begin{joexercise}{2.2.12, 2.2.15}{}
-Strictly diagonally dominant matrices are invertible. The eigenvalues of
-a row-stochastic matrix satisfy $\abs\lambda\le1$.
+\begin{joexercise}{2.2.8}{}
+Show that a positive definite matrix is invertible, and that its inverse is
+positive definite.
 \end{joexercise}
 \solutionhead
-Both from Gershgorin. If $\abs{a_{kk}}>\sum_{j\ne k}\abs{a_{kj}}$, no
-disc contains $0$. For a row-stochastic matrix, disc $k$ has centre
-$a_{kk}\ge0$ and radius $1-a_{kk}$, so it lies in the closed unit disc.
+Let $A$ be positive definite. If $Av=0$, then $v^*Av=0$, so $v=0$. Hence $A$ is
+invertible.
+
+The inverse is self-adjoint: $(A^{-1})^*=(A^*)^{-1}=A^{-1}$. Let $w\ne0$ and
+$v=A^{-1}w\ne0$. Then
+\[
+  w^*A^{-1}w=(Av)^*v=v^*A^*v=v^*Av>0.
+\]
+
+\begin{joexercise}{2.2.9}{}
+Let $A\in\mathcal M_n$ be self-adjoint. Show that $A+cI$ is positive definite for
+some $c\in\R$.
+\end{joexercise}
+\solutionhead
+The eigenvalues $\lambda_1,\dots,\lambda_n$ of $A$ are real. Those of the
+self-adjoint matrix $A+cI$ are $\lambda_1+c,\dots,\lambda_n+c$, as
+$(A+cI)v=(\lambda_k+c)v$ for $Av=\lambda_kv$. Take any $c$ larger than every
+$-\lambda_k$; then they are all positive, and $A+cI$ is positive definite
+(Theorem~2.2.2).
+
+\begin{joexercise}{2.2.10}{}
+Let $J\in\mathcal M_n$ have all entries $1$. Show that $J$ is positive
+semidefinite.
+\end{joexercise}
+\solutionhead
+$J$ is self-adjoint, and for every $v$
+\[
+  v^*Jv=\sum_{i,j}\conj{v_i}v_j=\conj{\Bigl(\sum_iv_i\Bigr)}\Bigl(\sum_jv_j\Bigr)
+  =\Bigl|\sum_iv_i\Bigr|^2\ge0.
+\]
+
+\begin{joexercise}{2.2.12}{}
+Show that every strictly diagonally dominant matrix is invertible, Hermitian or
+not.
+\end{joexercise}
+\solutionhead
+Strict diagonal dominance says that $\abs{a_{kk}}>r_k=\sum_{j\ne k}\abs{a_{kj}}$
+for every $k$. So the point $0$, whose distance to $a_{kk}$ is
+$\abs{a_{kk}}>r_k$, is in none of the discs $D(a_{kk},r_k)$. By the Gershgorin
+theorem (Theorem~2.2.8) every eigenvalue lies in one of the discs. Hence $0$ is
+not an eigenvalue; therefore the matrix is invertible.
+
+\begin{joexercise}{2.2.15}{}
+$A\in\mathcal M_n(\R)$ with non-negative entries is \emph{row stochastic} if the
+entries of each row add up to $1$. Show that $\abs\lambda\le1$ for each
+eigenvalue $\lambda$ of $A$.
+\end{joexercise}
+\solutionhead
+By the Gershgorin theorem, $\lambda$ lies in the disc of some row $k$. Its centre
+is $a_{kk}\ge0$ and its radius is $\sum_{j\ne k}a_{kj}=1-a_{kk}$. Hence
+\[
+  \abs\lambda\le\abs{\lambda-a_{kk}}+a_{kk}\le(1-a_{kk})+a_{kk}=1.
+\]
 
 \begin{joexercise}{2.2.17}{}
-If $A$ is self-adjoint with $p$ positive eigenvalues, the largest $r$
-with $P^*AP$ positive definite for some $P\in\mathcal M_{n,r}$ is $p$.
+Let $A\in\mathcal M_n$ be self-adjoint with $p$ positive eigenvalues (with
+multiplicity). Show that the largest integer $r$ for which $P^*AP$ is positive
+definite for some $P\in\mathcal M_{n,r}$ is $r=p$.
 \end{joexercise}
 \solutionhead
-With $P$ the $n\times p$ matrix of orthonormal eigenvectors for the
-positive eigenvalues, $P^*AP$ is diagonal with positive entries. If
-$P^*AP$ is positive definite with $P\in\mathcal M_{n,r}$, then $P$ is
-injective and $v^*Av>0$ on $W=\Img P\setminus\{0\}$, with $\dim W=r$. If
-$r>p$, $W$ meets the span of the eigenvectors for the eigenvalues $\le0$
-(dimensions $r+(n-p)>n$) in some $v\ne0$, where $v^*Av\le0$.
+Let $u_1,\dots,u_n$ be an orthonormal basis of eigenvectors of $A$, with
+eigenvalues $\lambda_1,\dots,\lambda_p>0$ and
+$\lambda_{p+1},\dots,\lambda_n\le0$.
+
+\emph{Step 1: $r=p$ is possible.} Let $P$ have the columns of $u_1,\dots,u_p$.
+Then $P^*AP=\diag(\lambda_1,\dots,\lambda_p)$, which is positive definite.
+
+\emph{Step 2: $r>p$ is impossible.} Suppose $P^*AP$ is positive definite with
+$P\in\mathcal M_{n,r}$ and $r>p$. For $x\ne0$ in $\F^r$,
+\begin{equation}
+  (Px)^*A(Px)=x^*(P^*AP)x>0.\label{jo2:eq:inertia}
+\end{equation}
+In particular $Px\ne0$; so the columns of $P$ are independent, and
+$W=\Img P$ has dimension $r$.
+
+Let $N=\spn\{u_{p+1},\dots,u_n\}$, of dimension $n-p$. As
+$\dim W+\dim N=r+n-p>n$, there is a vector $v\ne0$ in $W\cap N$. As $v\in W$,
+$v^*Av>0$ by \eqref{jo2:eq:inertia}. As $v\in N$, $v=\sum_{k>p}c_ku_k$ and
+\[
+  v^*Av=\sum_{k>p}\lambda_k\abs{c_k}^2\le0:
+\]
+a contradiction.
+
+(For $p=0$ the statement says that no $r\ge1$ is possible, which is Step~2.)
 
 \begin{joexercise}{2.2.18}{}
-$\tr\sqrt{B^*B}\ge\abs{\tr B}$.
+Let $B\in\mathcal M_n$. Show that $\tr\bigl(\sqrt{B^*B}\bigr)\ge\abs{\tr B}$.
 \end{joexercise}
 \solutionhead
-Write $B=UP$ (polar) with $P=\sqrt{B^*B}=\sum_ks_ke_ke_k^*$. Then
-$\tr B=\tr(UP)=\sum_ks_k\,e_k^*Ue_k$ and $\abs{e_k^*Ue_k}\le1$, so
-$\abs{\tr B}\le\sum s_k=\tr P$.
+Let $B=UP$ be a polar decomposition, with $U$ unitary and $P=\sqrt{B^*B}$. Let
+$e_1,\dots,e_n$ be an orthonormal basis of eigenvectors of $P$, with eigenvalues
+$s_1,\dots,s_n\ge0$. The trace of a matrix $M$ is $\sum_ke_k^*Me_k$ in every
+orthonormal basis, so
+\[
+  \tr B=\sum_{k=1}^ne_k^*UPe_k=\sum_{k=1}^ns_k\,e_k^*Ue_k.
+\]
+By the Cauchy--Schwarz inequality,
+$\abs{e_k^*Ue_k}\le\norm{e_k}\norm{Ue_k}=1$. Hence
+\[
+  \abs{\tr B}\le\sum_{k=1}^ns_k=\tr P=\tr\sqrt{B^*B}.
+\]
 
-\begin{joexercise}{2.2.26--2.2.27}{}
-For $A$, $B$ positive definite: the eigenvalues of $AB$ are real and
-positive, but $AB$ need not be positive definite;
-$\det(I+B)\ge1+\det B$ and $\det(A+B)\ge\det A+\det B$.
+\begin{joexercise}{2.2.26}{}
+Let $A,B\in\mathcal M_n$ be positive definite.
+\jpart{a} Show that all eigenvalues of $AB$ are real and positive.
+\jpart{b} Why does this not imply that $AB$ is positive definite?
 \end{joexercise}
 \solutionhead
-$\sqrt A^{-1}(AB)\sqrt A=\sqrt AB\sqrt A$ is positive definite, and similar
-to $AB$. But $AB$ need not be self-adjoint: $A=\diag(1,2)$,
-$B=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ give
-$AB=\begin{bsmallmatrix}2&1\\2&4\end{bsmallmatrix}$. With $\mu_k>0$ the
-eigenvalues of $B$, $\det(I+B)=\prod(1+\mu_k)$ expands into $1$, $\prod
-\mu_k$ and other positive terms. Finally
-$\det(A+B)=\det A\det(I+C)$ with $C=\sqrt A^{-1}B\sqrt A^{-1}$ positive
-definite, and $\det A\,(1+\det C)=\det A+\det B$.
+\jpart{a} The root $\sqrt A$ is positive definite, so invertible, and
+\[
+  \sqrt A^{\,-1}(AB)\sqrt A=\sqrt A\,B\sqrt A=C.
+\]
+So $AB$ and $C$ are similar; they have the same eigenvalues. The matrix $C$ is
+self-adjoint, and for $v\ne0$
+\[
+  v^*Cv=(\sqrt Av)^*B(\sqrt Av)>0,
+\]
+since $\sqrt Av\ne0$. Thus $C$ is positive definite, and its eigenvalues are
+positive.
 
+\jpart{b} Because $AB$ need not be self-adjoint, which is part of the definition
+of a positive definite matrix. For instance
+\[
+  \begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}2&1\\1&2\end{bmatrix}
+  =\begin{bmatrix}2&1\\2&4\end{bmatrix}.
+\]
+
+\begin{joexercise}{2.2.27}{}
+Let $A,B\in\mathcal M_n$ be positive definite. Show that
+\jpart{a} $\det(I+B)\ge1+\det B$;
+\jpart{b} $\det(A+B)\ge\det A+\det B$.
+\end{joexercise}
+\solutionhead
+\jpart{a} Let $\mu_1,\dots,\mu_n>0$ be the eigenvalues of $B$. Those of $I+B$ are
+$1+\mu_k$, so
+\[
+  \det(I+B)=(1+\mu_1)\cdots(1+\mu_n)=1+\dots+\mu_1\mu_2\cdots\mu_n.
+\]
+Expanding the product gives the term $1$, the term $\mu_1\cdots\mu_n=\det B$ and
+other terms, which are products of positive numbers. Hence
+$\det(I+B)\ge1+\det B$.
+
+\jpart{b} Let $C=\sqrt A^{\,-1}B\sqrt A^{\,-1}$. This matrix is self-adjoint, and
+$v^*Cv=(\sqrt A^{\,-1}v)^*B(\sqrt A^{\,-1}v)>0$ for $v\ne0$: it is positive
+definite. As $A+B=\sqrt A(I+C)\sqrt A$, (a) gives
+\[
+  \det(A+B)=\det A\,\det(I+C)\ge\det A\,(1+\det C)=\det A+\det B,
+\]
+because $\det A\det C=\det(\sqrt A)\det C\det(\sqrt A)=\det B$.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.3}
 
 \solvedbyjohnston{470}{2.3.1(a, c, e), 2.3.4(a, c, e, g, i), 2.3.5--2.3.7,
 2.3.10, 2.3.12, 2.3.13, 2.3.15--2.3.17, 2.3.19, 2.3.20, 2.3.25, 2.3.26}
 
-Below, the matrices of 2.3.1 are $(a)=\begin{bsmallmatrix}-1&3\\3&-1
-\end{bsmallmatrix}$, $(b)=\begin{bsmallmatrix}1&1&-1\\-1&1&1
-\end{bsmallmatrix}$, $(c)=\begin{bsmallmatrix}0&2\\1&1\\-2&0
-\end{bsmallmatrix}$, $(d)=\begin{bsmallmatrix}1&1&-1\\0&1&1\\1&0&1
-\end{bsmallmatrix}$, $(e)=\begin{bsmallmatrix}2&2&-2\\-4&-1&4\\-4&2&4
-\end{bsmallmatrix}$, $(f)=\begin{bsmallmatrix}1&1&1&1\\2&2&-2&-2\\
-3&-3&3&-3\end{bsmallmatrix}$. All computations were checked by computer.
+Exercises 2.3.1, 2.3.2, 2.3.3 and 2.3.18 use the six matrices
+\begin{gather*}
+  \text{\textbf{(a)}}\ \begin{bmatrix}-1&3\\3&-1\end{bmatrix}\qquad
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&1&-1\\-1&1&1\end{bmatrix}\qquad
+  \text{\textbf{(c)}}\ \begin{bmatrix}0&2\\1&1\\-2&0\end{bmatrix}\\
+  \text{\textbf{(d)}}\ \begin{bmatrix}1&1&-1\\0&1&1\\1&0&1\end{bmatrix}\qquad
+  \text{\textbf{(e)}}\ \begin{bmatrix}2&2&-2\\-4&-1&4\\-4&2&4\end{bmatrix}
+  \qquad
+  \text{\textbf{(f)}}\ \begin{bmatrix}1&1&1&1\\2&2&-2&-2\\3&-3&3&-3
+  \end{bmatrix}
+\end{gather*}
 
 \begin{joexercise}{2.3.1}{the other parts}
-Singular value decompositions $A=U\Sigma V^*$ of (b), (d), (f).
+Compute a singular value decomposition $A=U\Sigma V^*$ of (b), (d) and (f).
 \end{joexercise}
 \solutionhead
-(b) $AA\tp=\begin{bsmallmatrix}3&-1\\-1&3\end{bsmallmatrix}$ has
-eigenvalues $4$, $2$ with eigenvectors $u_1=\frac1{\sqrt2}(1,-1)$,
-$u_2=\frac1{\sqrt2}(1,1)$; $v_k=A\tp u_k/\sigma_k$ gives
-$v_1=\frac1{\sqrt2}(1,0,-1)$, $v_2=(0,1,0)$, completed by
-$v_3=\frac1{\sqrt2}(1,0,1)$. So $\Sigma=\begin{bsmallmatrix}2&0&0\\
-0&\sqrt2&0\end{bsmallmatrix}$.
+We find an orthonormal basis $v_1,\dots,v_n$ of eigenvectors of $A^*A$ (or
+$u_1,\dots,u_m$ of $AA^*$); the $\sigma_k$ are the square roots of the
+eigenvalues, and the vectors of the other family are given by
+\[
+  u_k=\frac1{\sigma_k}Av_k\qquad\text{or}\qquad v_k=\frac1{\sigma_k}A^*u_k
+  \qquad(\sigma_k\ne0).
+\]
 
-(d) $A\tp A=\begin{bsmallmatrix}2&1&0\\1&2&0\\0&0&3\end{bsmallmatrix}$:
-$v_1=\frac1{\sqrt2}(1,1,0)$, $v_2=(0,0,1)$ (eigenvalue $3$),
-$v_3=\frac1{\sqrt2}(1,-1,0)$ (eigenvalue $1$); $u_k=Av_k/\sigma_k$ gives
-$u_1=\frac1{\sqrt6}(2,1,1)$, $u_2=\frac1{\sqrt3}(-1,1,1)$,
-$u_3=\frac1{\sqrt2}(0,-1,1)$; $\Sigma=\diag(\sqrt3,\sqrt3,1)$.
+\jpart{b} \emph{Left side.} $AA^*=\begin{bmatrix}3&-1\\-1&3\end{bmatrix}$ has the
+eigenvalues $4$ and $2$, with the unit eigenvectors $u_1=\frac1{\sqrt2}(1,-1)$
+and $u_2=\frac1{\sqrt2}(1,1)$. So $\sigma_1=2$, $\sigma_2=\sqrt2$.
 
-(f) The rows are orthogonal, with norms $2,4,6$: $A=DQ$ with
-$D=\diag(2,4,6)$ and $Q$ with orthonormal rows
-$q_1=\frac12(1,1,1,1)$, $q_2=\frac12(1,1,-1,-1)$,
-$q_3=\frac12(1,-1,1,-1)$. Ordering, $U=[e_3\mid e_2\mid e_1]$,
-$\Sigma=\begin{bsmallmatrix}6&0&0&0\\0&4&0&0\\0&0&2&0\end{bsmallmatrix}$,
-$V=[q_3\mid q_2\mid q_1\mid q_4]$ with $q_4=\frac12(1,-1,-1,1)$.
+\emph{Right side.}
+\[
+  v_1=\frac12A^*u_1=\frac1{2\sqrt2}(2,0,-2)=\frac1{\sqrt2}(1,0,-1),\qquad
+  v_2=\frac1{\sqrt2}A^*u_2=\frac12(0,2,0)=(0,1,0).
+\]
+We complete with the unit vector $v_3=\frac1{\sqrt2}(1,0,1)$, orthogonal to both.
+Hence
+\[
+  U=\frac1{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix},\quad
+  \Sigma=\begin{bmatrix}2&0&0\\0&\sqrt2&0\end{bmatrix},\quad
+  V=\frac1{\sqrt2}\begin{bmatrix}1&0&1\\0&\sqrt2&0\\-1&0&1\end{bmatrix}.
+\]
+
+\jpart{d} \emph{Right side.}
+$A^*A=\begin{bmatrix}2&1&0\\1&2&0\\0&0&3\end{bmatrix}$ has the eigenvalues
+$3,3,1$, with the orthonormal eigenvectors
+\[
+  v_1=\frac1{\sqrt2}(1,1,0),\qquad v_2=(0,0,1),\qquad
+  v_3=\frac1{\sqrt2}(1,-1,0).
+\]
+So $\sigma_1=\sigma_2=\sqrt3$ and $\sigma_3=1$.
+
+\emph{Left side.} $Av_1=\frac1{\sqrt2}(2,1,1)$, $Av_2=(-1,1,1)$ and
+$Av_3=\frac1{\sqrt2}(0,-1,1)$, so
+\[
+  u_1=\frac1{\sqrt6}(2,1,1),\qquad u_2=\frac1{\sqrt3}(-1,1,1),\qquad
+  u_3=\frac1{\sqrt2}(0,-1,1).
+\]
+Hence
+\[
+  U=\frac1{\sqrt6}\begin{bmatrix}2&-\sqrt2&0\\1&\sqrt2&-\sqrt3\\
+  1&\sqrt2&\sqrt3\end{bmatrix},\quad
+  \Sigma=\begin{bmatrix}\sqrt3&0&0\\0&\sqrt3&0\\0&0&1\end{bmatrix},\quad
+  V=\frac1{\sqrt2}\begin{bmatrix}1&0&1\\1&0&-1\\0&\sqrt2&0\end{bmatrix}.
+\]
+
+\jpart{f} The vectors of the rows are orthogonal in pairs. They are $2q_1$,
+$4q_2$, $6q_3$ with the unit vectors
+\[
+  q_1=\tfrac12(1,1,1,1),\quad q_2=\tfrac12(1,1,-1,-1),\quad
+  q_3=\tfrac12(1,-1,1,-1).
+\]
+So $A=2e_1q_1^*+4e_2q_2^*+6e_3q_3^*$. In decreasing order, the singular values
+are $6,4,2$ with $u_1=e_3$, $u_2=e_2$, $u_3=e_1$ and $v_1=q_3$, $v_2=q_2$,
+$v_3=q_1$. We complete with $v_4=q_4=\frac12(1,-1,-1,1)$, orthogonal to the
+other three. Hence
+\[
+  U=\begin{bmatrix}0&0&1\\0&1&0\\1&0&0\end{bmatrix},\quad
+  \Sigma=\begin{bmatrix}6&0&0&0\\0&4&0&0\\0&0&2&0\end{bmatrix},\quad
+  V=\frac12\begin{bmatrix}1&1&1&1\\-1&1&1&-1\\1&-1&1&-1\\-1&-1&1&1
+  \end{bmatrix}.
+\]
 
 \begin{joexercise}{2.3.2, 2.3.18}{}
-Operator norms and trace norms of the matrices of 2.3.1.
+Compute the operator norm and the trace norm of each of the six matrices.
 \end{joexercise}
 \solutionhead
-The singular values are (a) $4,2$; (b) $2,\sqrt2$; (c) $\sqrt6,2$;
-(d) $\sqrt3,\sqrt3,1$; (e) $6\sqrt2,3,0$; (f) $6,4,2$. The operator norm is
-the largest: $4$, $2$, $\sqrt6$, $\sqrt3$, $6\sqrt2$, $6$. The trace norm is
-the sum: $6$, $2+\sqrt2$, $\sqrt6+2$, $2\sqrt3+1$, $6\sqrt2+3$, $12$.
+The operator norm is the largest singular value (Theorem~2.3.7), and the trace
+norm is the sum of the singular values (Exercise~2.3.17). For (b), (d), (f) they
+are in 2.3.1. For the others we need the eigenvalues of $A^*A$:
+\begin{itemize}
+  \item (a) $A$ is Hermitian, with eigenvalues $2$ and $-4$. So the singular
+        values are $4$ and $2$.
+  \item (c) $A^*A=\begin{bmatrix}5&1\\1&5\end{bmatrix}$ has the eigenvalues $6$
+        and $4$.
+  \item (e) The vectors of the columns are $a_1=(2,-4,-4)$, $a_2=(2,-1,2)$ and
+        $a_3=-a_1$, with $\norm{a_1}^2=36$, $\norm{a_2}^2=9$ and
+        $a_1\cdot a_2=0$. So
+        \[
+          A^*A=\begin{bmatrix}36&0&-36\\0&9&0\\-36&0&36\end{bmatrix},
+        \]
+        whose eigenvalues are $72$, $9$, $0$ (eigenvectors $(1,0,-1)$,
+        $(0,1,0)$, $(1,0,1)$).
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+matrix & singular values & operator norm & trace norm \\
+\midrule
+(a) & $4,\ 2$ & $4$ & $6$ \\
+(b) & $2,\ \sqrt2$ & $2$ & $2+\sqrt2$ \\
+(c) & $\sqrt6,\ 2$ & $\sqrt6$ & $\sqrt6+2$ \\
+(d) & $\sqrt3,\ \sqrt3,\ 1$ & $\sqrt3$ & $2\sqrt3+1$ \\
+(e) & $6\sqrt2,\ 3,\ 0$ & $6\sqrt2$ & $6\sqrt2+3$ \\
+(f) & $6,\ 4,\ 2$ & $6$ & $12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{joexercise}{2.3.3}{}
-Orthonormal bases of the four fundamental subspaces of the matrices of
-2.3.1.
+Compute orthonormal bases of the four fundamental subspaces of each of the six
+matrices.
 \end{joexercise}
 \solutionhead
-From an SVD, with $r=\rank A$,
+Let $A=U\Sigma V^*$ have rank $r$, and let $u_k$, $v_k$ be the vectors of the
+columns of $U$ and $V$. By Theorem~2.3.2, orthonormal bases are
 \begin{align*}
-  \Img A&=\spn(u_1,\dots,u_r),&\Ker A^*&=\spn(u_{r+1},\dots,u_m),\\
-  \Img A^*&=\spn(v_1,\dots,v_r),&\Ker A&=\spn(v_{r+1},\dots,v_n).
+  \Img A&:\ u_1,\dots,u_r,&\Ker A^*&:\ u_{r+1},\dots,u_m,\\
+  \Img A^*&:\ v_1,\dots,v_r,&\Ker A&:\ v_{r+1},\dots,v_n.
 \end{align*}
-\begin{itemize}
-  \item (a), (d): invertible; the ranges are the whole space (standard
-        basis) and the kernels are $\{0\}$.
-  \item (b): $\Img A=\R^2$, $\Ker A^*=\{0\}$; $\Img A^*$ has basis
-        $\frac1{\sqrt2}(1,0,-1)$, $(0,1,0)$; $\Ker A$ has basis
-        $\frac1{\sqrt2}(1,0,1)$.
-  \item (c): $\Img A$ has basis $\frac1{\sqrt5}(0,1,-2)$,
-        $\frac1{\sqrt{30}}(5,2,1)$; $\Ker A^*$ has basis
-        $\frac1{\sqrt6}(-1,2,1)$; $\Img A^*=\R^2$, $\Ker A=\{0\}$.
-  \item (e): $\Img A$ has basis $\frac13(1,-2,-2)$, $\frac13(2,-1,2)$;
-        $\Ker A^*$ has basis $\frac13(-2,-2,1)$; $\Img A^*$ has basis
-        $\frac1{\sqrt2}(-1,0,1)$, $(0,1,0)$; $\Ker A$ has basis
-        $\frac1{\sqrt2}(1,0,1)$.
-  \item (f): $\Img A=\R^3$, $\Ker A^*=\{0\}$; $\Img A^*$ has basis
-        $q_1,q_2,q_3$ and $\Ker A$ has basis $q_4$ (2.3.1(f)).
-\end{itemize}
+
+\par\noindent\textbf{(a), (d)}\enspace These matrices are invertible (no singular value
+is $0$). So $\Img A$ and $\Img A^*$ are the whole space, with the standard basis,
+and $\Ker A=\Ker A^*=\{0\}$, with the empty basis.
+
+\jpart{b} The rank is $2$. With the vectors of 2.3.1(b): $\Img A=\R^2$, with the
+standard basis; $\Ker A^*=\{0\}$; $\Img A^*$ has the basis
+$\frac1{\sqrt2}(1,0,-1),\ (0,1,0)$; $\Ker A$ has the basis
+$\frac1{\sqrt2}(1,0,1)$.
+
+\jpart{c} The unit eigenvectors of $A^*A$ are $v_1=\frac1{\sqrt2}(1,1)$ and
+$v_2=\frac1{\sqrt2}(1,-1)$, so
+\[
+  u_1=\frac1{\sqrt6}Av_1=\frac1{\sqrt3}(1,1,-1),\qquad
+  u_2=\frac12Av_2=\frac1{\sqrt2}(-1,0,-1).
+\]
+These two vectors are an orthonormal basis of $\Img A$. A unit vector orthogonal
+to both is $\frac1{\sqrt6}(1,-2,-1)$, a basis of $\Ker A^*$. Finally
+$\Img A^*=\R^2$, with the standard basis, and $\Ker A=\{0\}$.
+
+\jpart{e} With $v_1=\frac1{\sqrt2}(1,0,-1)$, $v_2=(0,1,0)$ and
+$v_3=\frac1{\sqrt2}(1,0,1)$,
+\[
+  u_1=\frac1{6\sqrt2}Av_1=\frac1{6\sqrt2}\cdot\sqrt2\,(2,-4,-4)
+  =\frac13(1,-2,-2),\qquad u_2=\frac13Av_2=\frac13(2,-1,2).
+\]
+So $\Img A$ has the basis $u_1,u_2$; $\Ker A^*$ has the basis
+$\frac13(-2,-2,1)$, orthogonal to both; $\Img A^*$ has the basis $v_1,v_2$;
+$\Ker A$ has the basis $v_3$.
+
+\jpart{f} With the vectors of 2.3.1(f): $\Img A=\R^3$, with the standard basis;
+$\Ker A^*=\{0\}$; $\Img A^*$ has the basis $q_1,q_2,q_3$; $\Ker A$ has the basis
+$q_4$.
 
 \begin{joexercise}{2.3.4}{the other parts}
-True or false? (b) If $\sigma$ is a singular value of $A$, $\sigma^2$ is
-one of $A^2$. (d) $\norm{A^*A}=\norm A^2$. (f) The singular values of a
-diagonal matrix are its diagonal entries. (h) $\norm U=1$ for $U$
-unitary.
+True or false?
+\jpart{b} If $\sigma$ is a singular value of $A\in\mathcal M_n(\C)$, then
+$\sigma^2$ is a singular value of $A^2$.
+\jpart{d} If $A\in\mathcal M_{m,n}(\C)$, then $\norm{A^*A}=\norm A^2$.
+\jpart{f} The singular values of a diagonal matrix are its diagonal entries.
+\jpart{h} If $U\in\mathcal M_n$ is unitary, then $\norm U=1$.
 \end{joexercise}
 \solutionhead
-(b) False: $A=E_{12}$ has singular values $1,0$, and $A^2=O$. (d) True
-(Johnston's Corollary 2.3.8). (f) False: they are the absolute values
-of the entries. (h) True.
+\jpart{b} False: $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has the singular values
+$1$ and $0$, but $A^2=O$ has only the singular value $0$.
 
-\begin{joexercise}{2.3.8--2.3.9, 2.3.11}{}
-$\abs\lambda\le\norm A$; $\norm A\le\norm A_F\le\sqrt{\rank A}\,\norm A$;
-$\norm{\begin{bsmallmatrix}a&-b\\b&a\end{bsmallmatrix}}=\sqrt{a^2+b^2}$.
+\jpart{d} True: this is Corollary~2.3.8.
+
+\jpart{f} False: singular values are not negative, so $\diag(-1,2)$ has the
+singular values $2$ and $1$. In general they are the absolute values of the
+diagonal entries.
+
+\jpart{h} True: $\norm{Uv}=\norm v$ for every $v$.
+
+\begin{joexercise}{2.3.8}{}
+Let $\lambda$ be an eigenvalue of $A\in\mathcal M_n$. Show that
+$\abs\lambda\le\norm A$.
 \end{joexercise}
 \solutionhead
-$\abs\lambda=\norm{Av}\le\norm A$ for a unit eigenvector $v$.
-$\norm A_F^2=\sum_{k\le r}\sigma_k^2$ lies between $\sigma_1^2$ and
-$r\sigma_1^2$. The matrix in 2.3.11 satisfies $A\tp A=(a^2+b^2)I$.
+Let $Av=\lambda v$ with $\norm v=1$. Then
+$\abs\lambda=\norm{\lambda v}=\norm{Av}\le\norm A$.
+
+\begin{joexercise}{2.3.9}{}
+Let $A\in\mathcal M_{m,n}$. Show that
+$\norm A\le\norm A_F\le\sqrt{\rank A}\,\norm A$.
+\end{joexercise}
+\solutionhead
+For $A=O$ the three numbers are $0$. Otherwise let $r=\rank A$ and let
+$\sigma_1\ge\dots\ge\sigma_r>0$ be the non-zero singular values. By
+Theorem~2.3.7, $\norm A=\sigma_1$ and
+$\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$. Hence
+\[
+  \sigma_1^2\le\sigma_1^2+\dots+\sigma_r^2\le r\sigma_1^2,
+\]
+and the claim follows by taking square roots.
+
+\begin{joexercise}{2.3.11}{}
+Let $a,b\in\R$ and $A=\begin{bmatrix}a&-b\\b&a\end{bmatrix}$. Show that
+$\norm A=\sqrt{a^2+b^2}$.
+\end{joexercise}
+\solutionhead
+$A^*A=(a^2+b^2)I$. So both singular values are $\sqrt{a^2+b^2}$, and
+$\norm A$ is the larger of them.
 
 \begin{joexercise}{2.3.14}{}
-$\begin{bsmallmatrix}O&A\\A^*&O\end{bsmallmatrix}$ has eigenvalues
-$\pm\sigma_1,\pm\sigma_2,\dots$ and $\abs{m-n}$ extra zeros.
+Let $A\in\mathcal M_{m,n}$ have the singular values
+$\sigma_1\ge\sigma_2\ge\dots\ge0$. Show that the block matrix
+$M=\begin{bmatrix}O&A\\A^*&O\end{bmatrix}$ has the eigenvalues
+$\pm\sigma_1,\pm\sigma_2,\dots$ and $\abs{m-n}$ more eigenvalues $0$.
 \end{joexercise}
 \solutionhead
-With an SVD, $Av_k=\sigma_ku_k$ and $A^*u_k=\sigma_kv_k$ for
-$k\le p=\min(m,n)$, so $(u_k,\pm v_k)$ is an eigenvector for
-$\pm\sigma_k$. If $m>n$, the $(u_k,0)$ for $k>n$ are eigenvectors for
-$0$ ($A^*u_k=0$); if $n>m$, so are the $(0,v_k)$, $k>m$. These $m+n$
-vectors are orthogonal, hence a basis.
+Let $A=U\Sigma V^*$, let $u_1,\dots,u_m$ and $v_1,\dots,v_n$ be the vectors of the
+columns of $U$ and $V$, and let $p=\min\{m,n\}$. Then $Av_k=\sigma_ku_k$ and
+$A^*u_k=\sigma_kv_k$ for $k\le p$. We write $(u,v)$ for the vector of $\F^{m+n}$
+with the entries of $u$, then those of $v$.
+
+\emph{Step 1: $2p$ eigenvectors.} For $k\le p$,
+\[
+  M(u_k,\pm v_k)=(\pm Av_k,\ A^*u_k)=(\pm\sigma_ku_k,\ \sigma_kv_k)
+  =\pm\sigma_k(u_k,\pm v_k).
+\]
+
+\emph{Step 2: $\abs{m-n}$ more.} If $m>n$, then $A^*u_k=0$ for $k>n$, so
+$M(u_k,0)=0$. If $n>m$, then $Av_k=0$ for $k>m$, so $M(0,v_k)=0$.
+
+\emph{Step 3: they are a basis.} These $2p+\abs{m-n}=m+n$ vectors are non-zero
+and orthogonal in pairs. For two vectors with different indices this follows from
+the orthonormality of the $u_k$ and of the $v_k$. For the same index,
+$(u_k,v_k)\cdot(u_k,-v_k)=\norm{u_k}^2-\norm{v_k}^2=0$. So they form a basis of
+$\F^{m+n}$ of eigenvectors, and their eigenvalues are all the eigenvalues of
+$M$, with multiplicity.
 
 \begin{joexercise}{2.3.21}{}
-Every square matrix is a linear combination of two unitary matrices.
+Let $A\in\mathcal M_n(\C)$ have the singular value decomposition
+$A=U\Sigma V^*$.
+\jpart{a} If $\norm A\le1$, show that $I-\Sigma^2$ is positive semidefinite.
+\jpart{b} If $\norm A\le1$, show that
+$W_\pm=U\bigl(\Sigma\pm i\sqrt{I-\Sigma^2}\bigr)V^*$ are unitary.
+\jpart{c} Show that every $A\in\mathcal M_n(\C)$ is a linear combination of two
+unitary matrices.
 \end{joexercise}
 \solutionhead
-(a) If $\norm A\le1$, $I-\Sigma^2$ is diagonal with entries
-$1-\sigma_k^2\ge0$. (b) $W_\pm=\Sigma\pm i\sqrt{I-\Sigma^2}$ is diagonal
-with entries $\sigma_k\pm i\sqrt{1-\sigma_k^2}$ of modulus $1$, so
-$UW_\pm V^*$ is unitary. (c) $UW_+V^*+UW_-V^*=2A$ when $\norm A\le1$;
-in general apply this to $A/\norm A$ (and $O=I+(-I)$).
+\jpart{a} $\Sigma=\diag(\sigma_1,\dots,\sigma_n)$ with
+$0\le\sigma_k\le\norm A\le1$. So $I-\Sigma^2$ is diagonal, with entries
+$1-\sigma_k^2\ge0$.
+
+\jpart{b} The matrix $\Sigma\pm i\sqrt{I-\Sigma^2}$ is diagonal, with the entries
+$\sigma_k\pm i\sqrt{1-\sigma_k^2}$. Their modulus is
+$\sqrt{\sigma_k^2+1-\sigma_k^2}=1$, so this matrix is unitary. Hence $W_+$ and
+$W_-$ are products of unitary matrices; therefore they are unitary.
+
+\jpart{c} If $\norm A\le1$, then
+$W_++W_-=U(2\Sigma)V^*=2A$, so $A=\frac12W_++\frac12W_-$.
+
+If $\norm A>1$, apply this to $A/\norm A$, whose norm is $1$, and multiply by
+$\norm A$:
+\[
+  A=\frac{\norm A}2W_++\frac{\norm A}2W_-,
+\]
+where $W_\pm$ are the unitary matrices of $A/\norm A$.
 
 \begin{joexercise}{2.3.22}{}
-If $\begin{bsmallmatrix}A&B\\B^*&C\end{bsmallmatrix}$ is positive
-semidefinite, then $\Img B\subseteq\Img A$.
+Let $M=\begin{bmatrix}A&B\\B^*&C\end{bmatrix}$ be positive semidefinite. Show
+that $\Img B\subseteq\Img A$.
 \end{joexercise}
 \solutionhead
-Let $Ax=0$. For $v=(x,ty)$ with $t$ real,
-$0\le v^*Mv=2t\Re(x^*By)+t^2y^*Cy$ for all $t$, so $\Re(x^*By)=0$, and
-with $iy$ in place of $y$, $x^*By=0$ for all $y$: $B^*x=0$. So
-$\Ker A\subseteq\Ker B^*$, and taking complements ($A$ is self-adjoint)
-$\Img B\subseteq\Img A$.
+\emph{Step 1: $\Ker A\subseteq\Ker B^*$.} Let $Ax=0$. For any $y$ and any real
+$t$, take the vector $(tx,y)$:
+\[
+  0\le(tx,y)^*M(tx,y)=t^2x^*Ax+2t\Re(x^*By)+y^*Cy=2t\Re(x^*By)+y^*Cy.
+\]
+A function $t\mapsto\alpha t+\beta$ that is $\ge0$ for all real $t$ has
+$\alpha=0$. So $\Re(x^*By)=0$ for all $y$. Take $y=B^*x$:
+\[
+  0=\Re(x^*BB^*x)=\norm{B^*x}^2,
+\]
+that is, $B^*x=0$.
+
+\emph{Step 2: complements.} By Step~1,
+$(\Ker B^*)^\perp\subseteq(\Ker A)^\perp$ (Exercise~1.B.11). By Theorem~1.B.7,
+$(\Ker B^*)^\perp=\Img B$ and $(\Ker A)^\perp=\Img A^*=\Img A$, as $A$ is
+self-adjoint. Hence $\Img B\subseteq\Img A$.
 
 \begin{joexercise}{2.3.23}{}
 Is the operator norm on $\mathcal M_{m,n}$ induced by an inner product?
 \end{joexercise}
 \solutionhead
-If $m,n\ge2$, no: $E_{11}$, $E_{22}$, $E_{11}\pm E_{22}$ all have norm
-$1$, against the parallelogram law (as in 1.D.17). If $m=1$ or $n=1$, the
-operator norm of a row or column is its Euclidean norm, induced by the
-Frobenius inner product.
+\emph{Not if $m,n\ge2$.} The matrices $E_{1,1}$, $E_{2,2}$,
+$E_{1,1}+E_{2,2}$ and $E_{1,1}-E_{2,2}$ all have the largest singular value $1$.
+So
+\[
+  \norm{E_{1,1}+E_{2,2}}^2+\norm{E_{1,1}-E_{2,2}}^2=2\ne4
+  =2\norm{E_{1,1}}^2+2\norm{E_{2,2}}^2,
+\]
+and the parallelogram law fails (Theorem~1.D.8).
+
+\emph{Yes if $m=1$ or $n=1$.} The rank is then at most $1$, so
+$\norm A=\norm A_F$ (Exercise~2.3.9), and the Frobenius norm is induced by the
+inner product $\tr(A^*B)$.
 
 \begin{joexercise}{2.3.24}{}
-For $A=UT$ (QR), $\sigma_1\cdots\sigma_p=t_{11}\cdots t_{pp}$,
-$p=\min(m,n)$.
+Let $A\in\mathcal M_{m,n}$ have the singular values $\sigma_1,\dots,\sigma_p$,
+$p=\min\{m,n\}$, and the QR decomposition $A=UT$. Show that
+\[
+  \sigma_1\sigma_2\cdots\sigma_p=t_{11}t_{22}\cdots t_{pp}.
+\]
 \end{joexercise}
 \solutionhead
-For $m\ge n$: $A^*A=T^*T=T_1^*T_1$, where $T_1$ is the upper
-$n\times n$ block of $T$, so
-$\prod\sigma_k^2=\det(A^*A)=\abs{\det T_1}^2=\prod t_{kk}^2$, and both
-products are non-negative. For $m<n$ the statement fails: $A=\begin{bmatrix}0&1\end{bmatrix}$ has
-the QR decomposition $U=\begin{bmatrix}1\end{bmatrix}$, $T=\begin{bmatrix}0&1\end{bmatrix}$, so $t_{11}=0$, while
-$\sigma_1=1$.
+\pagelabel{jo2:par:qr-svd}\emph{The statement holds for $m\ge n$ and fails for
+$m<n$.}
 
+\emph{Case $m\ge n$.} Then $p=n$. The rows of $T$ below row $n$ are $0$; let
+$T_1\in\mathcal M_n$ be the block of the first $n$ rows, which is upper
+triangular. As $U^*U=I$,
+\[
+  A^*A=T^*U^*UT=T^*T=T_1^*T_1.
+\]
+The eigenvalues of $A^*A$ are $\sigma_1^2,\dots,\sigma_n^2$; so
+\[
+  (\sigma_1\cdots\sigma_n)^2=\det(A^*A)=\abs{\det T_1}^2=(t_{11}\cdots t_{nn})^2.
+\]
+Both products are non-negative; hence they are equal.
+
+\emph{Counterexample for $m<n$.} Let $A=\begin{bmatrix}0&1\end{bmatrix}$. With
+$U=\begin{bmatrix}1\end{bmatrix}$ and $T=\begin{bmatrix}0&1\end{bmatrix}$,
+$A=UT$ is a QR decomposition, and $t_{11}=0$. But $\sigma_1=1$, as
+$AA^*=\begin{bmatrix}1\end{bmatrix}$.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.4}
 
 \solvedbyjohnston{472}{2.4.1(a, c, e, g), 2.4.3(a, c, e), 2.4.4(a, e),
 2.4.5(a, c, e, g), 2.4.8, 2.4.11, 2.4.14, 2.4.16, 2.4.17}
 
-Jordan forms and decompositions below were computed and checked
-($PJP^{-1}=A$) by computer.
-
 \begin{joexercise}{2.4.1--2.4.2}{}
-Jordan forms (the other parts) and Jordan decompositions $A=PJP^{-1}$ (all
-parts) of (a) $\begin{bsmallmatrix}3&-2\\2&-1\end{bsmallmatrix}$, (b)
-$\begin{bsmallmatrix}4&2\\-3&-1\end{bsmallmatrix}$, (c)
-$\begin{bsmallmatrix}0&-1\\4&4\end{bsmallmatrix}$, (d)
-$\begin{bsmallmatrix}-1&1\\-2&1\end{bsmallmatrix}$, (e)
-$\begin{bsmallmatrix}1&-1&2\\-1&-1&4\\-1&-2&5\end{bsmallmatrix}$, (f)
-$\begin{bsmallmatrix}3&0&0\\1&3&-1\\1&0&2\end{bsmallmatrix}$, (g)
-$\begin{bsmallmatrix}5&2&-2\\-1&2&1\\1&1&2\end{bsmallmatrix}$, (h)
-$\begin{bsmallmatrix}1&2&0\\-1&5&2\\1&-1&3\end{bsmallmatrix}$.
+Compute the Jordan canonical form (the parts that Johnston does not solve) and a
+Jordan decomposition $A=PJP^{-1}$ (all parts) of
+\begin{gather*}
+  \text{\textbf{(a)}}\ \begin{bmatrix}3&-2\\2&-1\end{bmatrix}\qquad
+  \text{\textbf{(b)}}\ \begin{bmatrix}4&2\\-3&-1\end{bmatrix}\qquad
+  \text{\textbf{(c)}}\ \begin{bmatrix}0&-1\\4&4\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}-1&1\\-2&1\end{bmatrix}\\
+  \text{\textbf{(e)}}\ \begin{bmatrix}1&-1&2\\-1&-1&4\\-1&-2&5\end{bmatrix}\
+  \text{\textbf{(f)}}\ \begin{bmatrix}3&0&0\\1&3&-1\\1&0&2\end{bmatrix}\
+  \text{\textbf{(g)}}\ \begin{bmatrix}5&2&-2\\-1&2&1\\1&1&2\end{bmatrix}\
+  \text{\textbf{(h)}}\ \begin{bmatrix}1&2&0\\-1&5&2\\1&-1&3\end{bmatrix}
+\end{gather*}
 \end{joexercise}
 \solutionhead
-\begin{itemize}
-  \item (a) $J=J_2(1)$, $P=\begin{bsmallmatrix}2&1\\2&0\end{bsmallmatrix}$.
-  \item (b) $J=\diag(1,2)$, $P=\begin{bsmallmatrix}-2&-1\\3&1
-        \end{bsmallmatrix}$.
-  \item (c) $J=J_2(2)$, $P=\begin{bsmallmatrix}-2&1\\4&0\end{bsmallmatrix}$.
-  \item (d) $J=\diag(-i,i)$, $P=\begin{bsmallmatrix}1+i&1-i\\2&2
-        \end{bsmallmatrix}$.
-  \item (e) $J=(1)\oplus J_2(2)$, $P=\begin{bsmallmatrix}0&-1&1\\2&-1&0\\
-        1&-1&0\end{bsmallmatrix}$.
-  \item (f) $J=\diag(2,3,3)$ (diagonalisable),
-        $P=\begin{bsmallmatrix}0&0&1\\1&1&0\\1&0&1\end{bsmallmatrix}$.
-  \item (g) $J=J_2(3)\oplus(3)$, $P=\begin{bsmallmatrix}2&1&-1\\-1&0&1\\
-        1&0&0\end{bsmallmatrix}$.
-  \item (h) $J=J_3(3)$, $P=\begin{bsmallmatrix}2&-2&1\\2&-1&0\\-1&1&0
-        \end{bsmallmatrix}$.
-\end{itemize}
-The block sizes can be read from ranks: for (g),
-$\rank(A-3I)=1$, so there are $3-1=2$ blocks for $3$.
+For an eigenvalue $\lambda$ let $N=A-\lambda I$. A Jordan chain of length $k$ is
+$N^{k-1}w,\dots,Nw,w$ with $N^kw=0$ and $N^{k-1}w\ne0$. The columns of $P$ are
+those of the vectors of the chains, each chain in this order.
+
+\jpart{a} $p_A(\lambda)=\lambda^2-2\lambda+1=(\lambda-1)^2$. Here
+$N=\begin{bmatrix}2&-2\\2&-2\end{bmatrix}\ne O$ and $N^2=O$: one block of
+size $2$. With $w=e_1$, $Nw=(2,2)$, so
+\[
+  J=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+  P=\begin{bmatrix}2&1\\2&0\end{bmatrix}.
+\]
+
+\jpart{b} $p_A(\lambda)=\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2)$: two distinct
+eigenvalues, so $A$ is diagonalisable. For $\lambda=1$, $3x+2y=0$ gives $(2,-3)$.
+For $\lambda=2$, $2x+2y=0$ gives $(1,-1)$. So
+\[
+  J=\begin{bmatrix}1&0\\0&2\end{bmatrix},\qquad
+  P=\begin{bmatrix}2&1\\-3&-1\end{bmatrix}.
+\]
+
+\jpart{c} $p_A(\lambda)=\lambda^2-4\lambda+4=(\lambda-2)^2$. Here
+$N=\begin{bmatrix}-2&-1\\4&2\end{bmatrix}\ne O$ and $N^2=O$: one block of
+size $2$. With $w=e_1$, $Nw=(-2,4)$, so
+\[
+  J=\begin{bmatrix}2&1\\0&2\end{bmatrix},\qquad
+  P=\begin{bmatrix}-2&1\\4&0\end{bmatrix}.
+\]
+
+\jpart{d} $p_A(\lambda)=\lambda^2+1$: the eigenvalues are $i$ and $-i$. The first
+row of $(A-\lambda I)v=0$ is $(-1-\lambda)x+y=0$, which gives
+$v=(1,1+\lambda)$. So
+\[
+  J=\begin{bmatrix}i&0\\0&-i\end{bmatrix},\qquad
+  P=\begin{bmatrix}1&1\\1+i&1-i\end{bmatrix}.
+\]
+
+\jpart{e} $p_A(\lambda)=-(\lambda-1)(\lambda-2)^2$. For $\lambda=1$ the kernel is
+spanned by $(0,2,1)$. For $\lambda=2$,
+\[
+  N=\begin{bmatrix}-1&-1&2\\-1&-3&4\\-1&-2&3\end{bmatrix},\qquad
+  N^2=\begin{bmatrix}0&0&0\\0&2&-2\\0&1&-1\end{bmatrix}.
+\]
+$N$ has rank $2$, so its kernel is a line, and there is one block for
+$\lambda=2$, of size $2$. The vector $w=e_1$ satisfies $N^2w=0$ and
+$Nw=(-1,-1,-1)\ne0$. So
+\[
+  J=\begin{bmatrix}1&0&0\\0&2&1\\0&0&2\end{bmatrix},\qquad
+  P=\begin{bmatrix}0&-1&1\\2&-1&0\\1&-1&0\end{bmatrix}.
+\]
+
+\jpart{f} $p_A(\lambda)=-(\lambda-2)(\lambda-3)^2$. For $\lambda=2$ the kernel is
+spanned by $(0,1,1)$. For $\lambda=3$, $N$ has the rows $(0,0,0)$, $(1,0,-1)$,
+$(1,0,-1)$. So its kernel is the plane $x=z$, with basis $(0,1,0)$, $(1,0,1)$.
+Hence $A$ is diagonalisable:
+\[
+  J=\begin{bmatrix}2&0&0\\0&3&0\\0&0&3\end{bmatrix},\qquad
+  P=\begin{bmatrix}0&0&1\\1&1&0\\1&0&1\end{bmatrix}.
+\]
+
+\jpart{g} $p_A(\lambda)=-(\lambda-3)^3$. Here
+\[
+  N=\begin{bmatrix}2&2&-2\\-1&-1&1\\1&1&-1\end{bmatrix}
+\]
+has rank $1$, and $N^2=O$. So there are $3-1=2$ blocks, of sizes $2$ and $1$.
+The vector $w=e_1$ gives the chain $Nw=(2,-1,1)$, $w$. The vector $(-1,1,0)$ is in
+$\Ker N$ and is not a multiple of $Nw$. So
+\[
+  J=\begin{bmatrix}3&1&0\\0&3&0\\0&0&3\end{bmatrix},\qquad
+  P=\begin{bmatrix}2&1&-1\\-1&0&1\\1&0&0\end{bmatrix}.
+\]
+
+\jpart{h} $p_A(\lambda)=-(\lambda-3)^3$. Here
+\[
+  N=\begin{bmatrix}-2&2&0\\-1&2&2\\1&-1&0\end{bmatrix},\qquad
+  N^2=\begin{bmatrix}2&0&4\\2&0&4\\-1&0&-2\end{bmatrix}\ne O,\qquad N^3=O.
+\]
+So there is one block, of size $3$. With $w=e_1$, $Nw=(-2,-1,1)$ and
+$N^2w=(2,2,-1)$. Hence
+\[
+  J=\begin{bmatrix}3&1&0\\0&3&1\\0&0&3\end{bmatrix},\qquad
+  P=\begin{bmatrix}2&-2&1\\2&-1&0\\-1&1&0\end{bmatrix}.
+\]
+
+(In each part, $P$ is invertible and $AP=PJ$ can be checked by hand.)
 
 \begin{joexercise}{2.4.3}{the other parts}
-Similar or not? (b) $\begin{bsmallmatrix}1&-2\\2&-3\end{bsmallmatrix}$ and
-$\begin{bsmallmatrix}0&1\\-1&-2\end{bsmallmatrix}$; (d)
-$\begin{bsmallmatrix}2&1&-1\\-2&-1&2\\-1&-1&2\end{bsmallmatrix}$ and
-$\begin{bsmallmatrix}2&1&3\\-1&0&-4\\0&0&1\end{bsmallmatrix}$; (f)
-$J_2(1)\oplus J_2(1)$ and $J_2(1)\oplus(1)\oplus(1)$.
+Are the two matrices similar?
+\begin{gather*}
+  \text{\textbf{(b)}}\ \begin{bmatrix}1&-2\\2&-3\end{bmatrix},\
+  \begin{bmatrix}0&1\\-1&-2\end{bmatrix}\qquad
+  \text{\textbf{(d)}}\ \begin{bmatrix}2&1&-1\\-2&-1&2\\-1&-1&2\end{bmatrix},\
+  \begin{bmatrix}2&1&3\\-1&0&-4\\0&0&1\end{bmatrix}\\
+  \text{\textbf{(f)}}\ \begin{bmatrix}1&1&0&0\\0&1&0&0\\0&0&1&1\\0&0&0&1
+  \end{bmatrix},\
+  \begin{bmatrix}1&1&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}
+\end{gather*}
 \end{joexercise}
 \solutionhead
-Similar iff same Jordan form (Corollary~\bookref{jordan:cor:similar}).
-(b) Both have $\chi=(\lambda+1)^2$ and are not $-I$: both $J_2(-1)$;
-similar. (d) Jordan forms $J_2(1)\oplus(1)$ and $J_3(1)$: not similar.
-(f) $\rank(A-I)$ is $2$ and $1$: not similar.
+Two matrices are similar if and only if they have the same Jordan blocks
+(Theorem~2.4.3).
+
+\jpart{b} Yes. Both have the characteristic polynomial
+$\lambda^2+2\lambda+1=(\lambda+1)^2$, and neither is $-I$, the only
+diagonalisable matrix with this polynomial. So both have the Jordan form
+$J_2(-1)$.
+
+\jpart{d} No. Both have the only eigenvalue $1$, with multiplicity $3$. Call them
+$A$ and $B$. All rows of
+\[
+  A-I=\begin{bmatrix}1&1&-1\\-2&-2&2\\-1&-1&1\end{bmatrix}
+\]
+are multiples of $(1,1,-1)$, so its rank is $1$, and $A$ has $3-1=2$ blocks.
+But
+\[
+  B-I=\begin{bmatrix}1&1&3\\-1&-1&-4\\0&0&0\end{bmatrix}
+\]
+has rank $2$, so $B$ has $3-2=1$ block.
+
+\jpart{f} No. For the eigenvalue $1$, the first matrix has $2$ blocks and the
+second one has $3$.
 
 \begin{joexercise}{2.4.4}{the other parts}
-(b) $e^A$, $A=\begin{bsmallmatrix}1&-1\\1&-1\end{bsmallmatrix}$; (c)
-$\sin A$ and (d) $\cos A$, $A=\frac13\begin{bsmallmatrix}2&-1\\4&-2
-\end{bsmallmatrix}$; (f) $\sqrt A$, $A=\begin{bsmallmatrix}1&-2&-1\\
-0&3&1\\0&-4&-1\end{bsmallmatrix}$.
+Compute
+\jpart{b} $e^A$ for $A=\begin{bmatrix}1&-1\\1&-1\end{bmatrix}$;
+\jpart{c} $\sin(A)$ and \textbf{(d)} $\cos(A)$, for
+$A=\frac13\begin{bmatrix}2&-1\\4&-2\end{bmatrix}$;
+\jpart{f} $\sqrt A$ for
+$A=\begin{bmatrix}1&-2&-1\\0&3&1\\0&-4&-1\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-In (b)--(d), $A^2=O$, so the power series stop: (b) $e^A=I+A=
-\begin{bsmallmatrix}2&-1\\1&0\end{bsmallmatrix}$; (c) $\sin A=A$; (d)
-$\cos A=I$. (f) $A=I+N$ with $N=A-I$ and $N^2=O$; the Taylor polynomial
-of $\sqrt{1+x}$ gives $\sqrt A=I+\frac12N=\begin{bsmallmatrix}1&-1&-1/2\\
-0&2&1/2\\0&-2&0\end{bsmallmatrix}$ (squared and checked).
+We use Definition~2.4.4,
+$f(A)=\sum_{j\ge0}\frac{f^{(j)}(a)}{j!}(A-aI)^j$, with a number $a$ for which
+$(A-aI)^2=O$. Then only two terms remain: $f(A)=f(a)I+f'(a)(A-aI)$.
+
+\jpart{b} $A^2=O$. With $a=0$, $e^0=1$ and derivative $1$,
+\[
+  e^A=I+A=\begin{bmatrix}2&-1\\1&0\end{bmatrix}.
+\]
+
+\jpart{c} $A^2=O$. With $a=0$, $\sin0=0$ and the derivative $\cos0=1$ give
+$\sin(A)=A$.
+
+\jpart{d} For the same $A$, $\cos0=1$ and the derivative $-\sin0=0$ give
+$\cos(A)=I$.
+
+\jpart{f} Let
+\[
+  N=A-I=\begin{bmatrix}0&-2&-1\\0&2&1\\0&-4&-2\end{bmatrix}.
+\]
+We find $N^2=O$. With $a=1$ and $f(x)=\sqrt x$, $f(1)=1$ and $f'(1)=\frac12$. So
+\[
+  \sqrt A=I+\frac12N=\begin{bmatrix}1&-1&-1/2\\0&2&1/2\\0&-2&0\end{bmatrix}.
+\]
+Check: $(I+\frac12N)^2=I+N+\frac14N^2=A$.
 
 \begin{joexercise}{2.4.5}{the other parts}
-True or false? (b) Every $A\in\mathcal M_n(\C)$ has a Jordan
-decomposition. (d) $A$, $B$ are similar iff $A=PJP^{-1}$, $B=QJQ^{-1}$ for
-one Jordan form $J$. (f) Some similar $A$, $B$ have $A$ diagonalisable and
-$B$ not.
+True or false?
+\jpart{b} Every $A\in\mathcal M_n(\C)$ has a Jordan decomposition.
+\jpart{d} $A,B\in\mathcal M_n(\C)$ are similar if and only if there is one Jordan
+canonical form $J$ with $A=PJP^{-1}$ and $B=QJQ^{-1}$.
+\jpart{f} There are similar matrices $A$, $B$ such that $A$ is diagonalisable and
+$B$ is not.
 \end{joexercise}
 \solutionhead
-(b) True. (d) True. (f) False: similarity preserves diagonalisability.
+\jpart{b} True: Theorem~2.4.1.
+
+\jpart{d} True. If both equalities hold, then $B=(QP^{-1})A(QP^{-1})^{-1}$.
+Conversely, if $B=SAS^{-1}$ and $A=PJP^{-1}$, then $B=(SP)J(SP)^{-1}$.
+
+\jpart{f} False. If $A=PDP^{-1}$ with $D$ diagonal and $B=SAS^{-1}$, then
+$B=(SP)D(SP)^{-1}$ is diagonalisable too.
 
 \begin{joexercise}{2.4.6}{}
-Possible Jordan forms of a $4\times4$ matrix with all eigenvalues $2$.
+All four eigenvalues of $A\in\mathcal M_4(\C)$ are $2$. What are its possible
+Jordan canonical forms, up to the order of the blocks?
 \end{joexercise}
 \solutionhead
-One for each partition of $4$: $J_4(2)$; $J_3(2)\oplus J_1(2)$;
-$J_2(2)\oplus J_2(2)$; $J_2(2)\oplus J_1(2)\oplus J_1(2)$; $2I_4$.
+The sizes of the blocks add up to $4$. There are five ways to write $4$ as such a
+sum:
+\[
+  4,\qquad 3+1,\qquad 2+2,\qquad 2+1+1,\qquad 1+1+1+1.
+\]
+So the possible forms have the blocks
+\begin{itemize}
+  \item $J_4(2)$;
+  \item $J_3(2)$, $J_1(2)$;
+  \item $J_2(2)$, $J_2(2)$;
+  \item $J_2(2)$, $J_1(2)$, $J_1(2)$;
+  \item four blocks $J_1(2)$, that is, $A=2I$.
+\end{itemize}
 
 \begin{joexercise}{2.4.7}{}
-Eigenvalues of $\sin A$, $A=\begin{bsmallmatrix}3&-1&-1\\0&4&0\\
--1&-1&3\end{bsmallmatrix}$.
+Compute the eigenvalues of $\sin(A)$ for
+$A=\begin{bmatrix}3&-1&-1\\0&4&0\\-1&-1&3\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-$A$ has eigenvalues $4,4,2$. In a Jordan (or Schur) form, $\sin A$ is
-triangular with diagonal $\sin\lambda_k$: the eigenvalues are $\sin4$
-(twice) and $\sin2$.
+\emph{Step 1: the eigenvalues of $A$.} Expanding along row 2,
+\[
+  \det(A-\lambda I)=(4-\lambda)\bigl((3-\lambda)^2-1\bigr)
+  =(4-\lambda)(2-\lambda)(4-\lambda).
+\]
+So they are $4,4,2$.
 
-\begin{joexercise}{2.4.9--2.4.10}{}
-$e^A$ is positive definite for $A$ Hermitian and unitary for $A$
-skew-Hermitian; $\det e^A=e^{\tr A}$.
+\emph{Step 2: the eigenvalues of $f(A)$ for $f=\sin$.} Let $A=PJP^{-1}$. By
+Theorems~2.4.6 and 2.4.7, $f(A)=Pf(J)P^{-1}$, where $f(J)$ is upper triangular
+with the diagonal entries $f(\lambda_k)$. So the eigenvalues of $f(A)$ are the
+numbers $f(\lambda_k)$.
+
+Hence the eigenvalues of $\sin(A)$ are $\sin4,\ \sin4,\ \sin2$.
+
+\begin{joexercise}{2.4.9}{}
+Let $A\in\mathcal M_n(\C)$. Show that $e^A$ is
+\jpart{a} positive definite if $A$ is Hermitian;
+\jpart{b} unitary if $A$ is skew-Hermitian.
 \end{joexercise}
 \solutionhead
-$A=UDU^*$ gives $e^A=Ue^DU^*$, with $e^D=\diag(e^{\lambda_k})$: positive
-entries when $\lambda_k$ is real, modulus $1$ when it is imaginary. For
-the determinant, $A=PTP^{-1}$ with $T$ triangular gives $e^A=Pe^TP^{-1}$,
-and $e^T$ is triangular with diagonal $e^{\lambda_k}$, so
-$\det e^A=\prod e^{\lambda_k}=e^{\tr A}$.
+In both cases $A$ is normal, so $A=UDU^*$ with $U$ unitary and
+$D=\diag(\lambda_1,\dots,\lambda_n)$. By Corollary~2.4.8,
+$e^A=U\diag(e^{\lambda_1},\dots,e^{\lambda_n})U^*$.
+
+\jpart{a} The $\lambda_k$ are real, so $e^{\lambda_k}>0$. Hence $e^A$ is Hermitian
+with positive eigenvalues; therefore it is positive definite.
+
+\jpart{b} The $\lambda_k$ are imaginary (Exercise~2.1.17), so
+$\abs{e^{\lambda_k}}=1$. Hence the diagonal matrix is unitary, and so is $e^A$.
+
+\begin{joexercise}{2.4.10}{}
+Show that $\det(e^A)=e^{\tr A}$ for all $A\in\mathcal M_n(\C)$.
+\end{joexercise}
+\solutionhead
+Let $\lambda_1,\dots,\lambda_n$ be the eigenvalues of $A$, with multiplicity. As
+in Step~2 of Exercise~2.4.7, the eigenvalues of $e^A$ are
+$e^{\lambda_1},\dots,e^{\lambda_n}$. The determinant is the product of the
+eigenvalues and the trace is their sum (Theorem~2.1.2), so
+\[
+  \det(e^A)=e^{\lambda_1}\cdots e^{\lambda_n}=e^{\lambda_1+\dots+\lambda_n}
+  =e^{\tr A}.
+\]
 
 \begin{joexercise}{2.4.12}{}
-If $AB=BA$, then $e^{A+B}=e^Ae^B$; not in general.
+Let $A,B\in\mathcal M_n(\C)$.
+\jpart{a} If $AB=BA$, show that $e^{A+B}=e^Ae^B$.
+\jpart{b} Give an example where $e^{A+B}\ne e^Ae^B$.
 \end{joexercise}
 \solutionhead
-(a) The series converge absolutely, so their product can be rearranged:
-$e^Ae^B=\sum_{j,k}\frac{A^jB^k}{j!k!}=\sum_n\frac1{n!}\sum_{j+k=n}
-\binom njA^jB^k=\sum_n\frac{(A+B)^n}{n!}$, the binomial formula holding
-because $A$ and $B$ commute (Proposition~\bookref{jordan:prop:exp-sum}).
-(b) $A=E_{12}$, $B=E_{21}$: $e^Ae^B=\begin{bsmallmatrix}2&1\\1&1
-\end{bsmallmatrix}$, of trace $3$, while $A+B$ has eigenvalues $\pm1$, so
-$\tr e^{A+B}=e+e^{-1}\ne3$.
+\jpart{a} (The book: Proposition~\bookref{jordan:prop:exp-sum}.) As $A$ and $B$
+commute, the binomial formula holds:
+\[
+  (A+B)^s=\sum_{j+k=s}\frac{s!}{j!\,k!}A^jB^k\qquad(s\ge0).
+\]
+Therefore
+\[
+  e^{A+B}=\sum_{s=0}^\infty\frac{(A+B)^s}{s!}
+  =\sum_{s=0}^\infty\ \sum_{j+k=s}\frac{A^jB^k}{j!\,k!}
+  =\Bigl(\sum_{j=0}^\infty\frac{A^j}{j!}\Bigr)
+   \Bigl(\sum_{k=0}^\infty\frac{B^k}{k!}\Bigr)=e^Ae^B.
+\]
+The third equality puts the terms $\frac{A^jB^k}{j!k!}$ in another order. This is
+allowed, because the sum of their norms is finite:
+\[
+  \sum_{j,k}\frac{\norm{A^jB^k}}{j!\,k!}\le
+  \sum_{j,k}\frac{\norm A^j\norm B^k}{j!\,k!}=e^{\norm A}e^{\norm B}.
+\]
 
-\begin{joexercise}{2.4.13, 2.4.15}{}
-$A$ is invertible iff $A=Ue^X$ with $U$ unitary and $X$ Hermitian. Every
-$A$ is $D+N$ with $D$ diagonalisable, $N$ nilpotent, $DN=ND$.
+\jpart{b} Let $A=E_{1,2}$ and $B=E_{2,1}$ in $\mathcal M_2$. As $A^2=B^2=O$,
+\[
+  e^Ae^B=(I+A)(I+B)=\begin{bmatrix}1&1\\0&1\end{bmatrix}
+  \begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix},
+\]
+of trace $3$. On the other hand
+$A+B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has the eigenvalues $1$ and $-1$, so
+$e^{A+B}$ has the trace $e+e^{-1}>2.7+0.36>3$. So the two matrices are different.
+
+\begin{joexercise}{2.4.13}{}
+Show that $A\in\mathcal M_n(\C)$ is invertible if and only if $A=Ue^X$ with $U$
+unitary and $X$ Hermitian.
 \end{joexercise}
 \solutionhead
-If $A$ is invertible, its polar decomposition $A=UP$ has $P$ positive
-definite, $P=VD V^*$ with $D>0$, and $X=V\log(D)V^*$ is Hermitian with
-$e^X=P$. Conversely $e^X$ and $U$ are invertible. For 2.4.15, write
-$A=PJP^{-1}$ and $J=D_J+N_J$ (diagonal and strictly upper parts). On each
-block $D_J$ is a scalar, so $D_JN_J=N_JD_J$; take $D=PD_JP^{-1}$ and
-$N=PN_JP^{-1}$. The book proves this, with uniqueness, as the Dunford
-decomposition (Corollary~\bookref{jordan:cor:dunford}).
+\emph{If $A$ is invertible}, take a polar decomposition $A=UP$. The matrix
+$P=\sqrt{A^*A}$ is positive semidefinite and invertible (as $P=U^*A$), so its
+eigenvalues $\mu_1,\dots,\mu_n$ are positive. Write
+$P=V\diag(\mu_1,\dots,\mu_n)V^*$ with $V$ unitary, and let
+\[
+  X=V\diag(\log\mu_1,\dots,\log\mu_n)V^*.
+\]
+$X$ is Hermitian, and $e^X=V\diag(\mu_1,\dots,\mu_n)V^*=P$. So $A=Ue^X$.
 
+\emph{Conversely}, $U$ is invertible, and $e^X$ is invertible
+(Exercise~2.4.11). So $Ue^X$ is invertible.
+
+\begin{joexercise}{2.4.15}{}
+Show that every $A\in\mathcal M_n(\C)$ can be written as $A=D+N$ with $D$
+diagonalisable, $N$ nilpotent and $DN=ND$.
+\end{joexercise}
+\solutionhead
+Let $A=PJP^{-1}$ be a Jordan decomposition with the blocks
+$J_{k_1}(\lambda_1),\dots,J_{k_m}(\lambda_m)$. Write $J=D_0+N_0$, where $D_0$ is
+the diagonal of $J$ and $N_0$ contains the entries $1$ above the diagonal.
+
+\emph{Step 1: $D_0N_0=N_0D_0$.} Both matrices are block diagonal, with the sizes
+$k_1,\dots,k_m$. Block number $i$ of $D_0$ is $\lambda_iI$, which commutes with
+every matrix.
+
+\emph{Step 2: $N_0$ is nilpotent}, because it is strictly upper triangular:
+$N_0^n=O$ (Exercise~2.4.16).
+
+\emph{Step 3.} Let $D=PD_0P^{-1}$ and $N=PN_0P^{-1}$. Then $D+N=PJP^{-1}=A$, the
+matrix $D$ is diagonalisable, $N^n=PN_0^nP^{-1}=O$, and
+\[
+  DN=PD_0N_0P^{-1}=PN_0D_0P^{-1}=ND.
+\]
+(The book also proves that $D$ and $N$ are unique,
+Corollary~\bookref{jordan:cor:dunford}.)
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.5 (Summary and Review)}
 
 \solvedbyjohnston{473}{2.5.1(a, c, e, g), 2.5.2(a, c), 2.5.4, 2.5.7}
 
 \begin{joexercise}{2.5.1}{the other parts}
-Which of diagonalisation, Schur triangularisation, spectral
-decomposition, SVD, Jordan decomposition apply to (b)
-$\begin{bsmallmatrix}0&-i\\i&0\end{bsmallmatrix}$; (d)
-$\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$; (f)
-$\begin{bsmallmatrix}1&2&3\\4&5&6\end{bsmallmatrix}$; (h) the
-$75\times75$ all-ones matrix?
+Which of the decompositions (i) diagonalisation, (ii) Schur triangularisation,
+(iii) spectral decomposition, (iv) singular value decomposition, (v) Jordan
+decomposition apply to the matrix?
+\jpart{b} $\begin{bmatrix}0&-i\\i&0\end{bmatrix}$;
+\jpart{d} $\begin{bmatrix}1&2\\3&4\end{bmatrix}$;
+\jpart{f} $\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$;
+\jpart{h} the $75\times75$ matrix with all entries $1$.
 \end{joexercise}
 \solutionhead
-Schur, SVD and Jordan apply to every square complex matrix, the SVD to
-every matrix. (b) Hermitian: all five. (d) Two distinct real eigenvalues
-(discriminant $33>0$), so diagonalisable; not normal: all but the
-spectral decomposition. (f) Not square: only the SVD. (h) Real symmetric:
-all five.
+The singular value decomposition applies to every matrix; the Schur
+triangularisation and the Jordan decomposition to every square matrix; the
+spectral decomposition exactly to the normal matrices.
+
+\jpart{b} All five: the matrix is Hermitian, hence normal.
+
+\jpart{d} All but (iii). The characteristic polynomial $\lambda^2-5\lambda-2$ has
+two distinct roots, as its discriminant is $25+8=33\ne0$. So the matrix is
+diagonalisable. It is not normal (Exercise~2.1.1(b)).
+
+\jpart{f} Only (iv): the matrix is not square.
+
+\jpart{h} All five: the matrix is real symmetric, hence normal.
 
 \begin{joexercise}{2.5.2}{part (b)}
-Two distinct eigenvectors of a Hermitian matrix are orthogonal?
+True or false? Any two distinct eigenvectors of a Hermitian matrix are
+orthogonal.
 \end{joexercise}
 \solutionhead
-False: $e_1$ and $e_1+e_2$ are eigenvectors of $I$. (True for distinct
-eigenvalues.)
+False: $e_1$ and $e_1+e_2$ are distinct eigenvectors of $I$, and
+$e_1\cdot(e_1+e_2)=1$. (Eigenvectors for \emph{distinct eigenvalues} are
+orthogonal: part (a).)
 
 \begin{joexercise}{2.5.3}{}
-If $A$ is normal and $AB=BA$, then $A^*B=BA^*$ (Fuglede); if moreover $B$
-is normal, $AB$ is normal.
+Let $A\in\mathcal M_n(\C)$ be normal, and let $B\in\mathcal M_n(\C)$ commute with
+$A$.
+\jpart{a} Show that $A^*B=BA^*$ (Fuglede's theorem).
+\jpart{b} If $B$ is normal too, show that $AB$ is normal.
 \end{joexercise}
 \solutionhead
-(a) $A^*=p(A)$ for a polynomial $p$ (2.1.14; the guide to Axler, 7B.9),
-which commutes with $B$. (b) By (a), applied to $A$ and to $B$, the four
-matrices $A,A^*,B,B^*$ commute pairwise; then $(AB)^*AB=B^*A^*AB$ and
-$AB(AB)^*=ABB^*A^*$ are both $AA^*BB^*$.
+\jpart{a} By Exercise~2.1.14, $A^*=c_0I+c_1A+\dots+c_kA^k$ for some scalars $c_j$.
+As $B$ commutes with $A$, $B$ commutes with every power of $A$; hence
+$A^*B=BA^*$.
+
+\jpart{b} By (a), $B$ commutes with $A$ and $A^*$. The matrix $A$ commutes with
+the normal matrix $B$; by (a) with the roles of $A$ and $B$ exchanged, $A$
+commutes with $B^*$. Taking the adjoint of $AB=BA$ gives $B^*A^*=A^*B^*$. So each
+of $A,A^*$ commutes with each of $B,B^*$. With $A^*A=AA^*$ and $B^*B=BB^*$,
+\[
+  (AB)(AB)^*=ABB^*A^*=AA^*BB^*,\qquad
+  (AB)^*(AB)=B^*A^*AB=A^*AB^*B=AA^*BB^*.
+\]
 
 \begin{joexercise}{2.5.5}{}
-Every Hermitian $A$ is $*$-congruent ($A=SBS^*$, $S$ invertible) to
-exactly one $\diag(I_p,-I_n,O)$.
+Hermitian matrices $A$ and $B$ are \emph{$*$-congruent} if $A=SBS^*$ for some
+invertible $S\in\mathcal M_n(\C)$.
+\jpart{a} Show that every Hermitian $A$ is $*$-congruent to a matrix
+\[
+  K_{p,q}=\begin{bmatrix}I_p&O&O\\O&-I_q&O\\O&O&O\end{bmatrix}.
+\]
+\jpart{b} Show that $p$ and $q$ are determined by $A$ (Sylvester's law of
+inertia).
 \end{joexercise}
 \solutionhead
-(a) Write $A=UDU^*$ with $D$ real diagonal, ordered positive, negative,
-zero, and let $E$ be diagonal with $E_{kk}=\sqrt{\abs{\lambda_k}}$, or $1$
-when $\lambda_k=0$. Then $A=(UE)\diag(I_p,-I_n,O)(UE)^*$.
-(b) $p$ is the largest dimension of a subspace on which $v^*Av>0$ for
-$v\ne0$ (as in 2.2.17), and this number is the same for $A$ and $SAS^*$
-since $v^*(SAS^*)v=(S^*v)^*A(S^*v)$. Likewise for $n$ with $-A$. This is
-Sylvester's law of inertia (Theorem~\bookref{forms:thm:sylvester} for the
-real case).
+\jpart{a} Write $A=UDU^*$ with $U$ unitary and
+$D=\diag(\lambda_1,\dots,\lambda_n)$ real, in the order: $p$ positive entries, $q$
+negative ones, then zeros. Let $E=\diag(\epsilon_1,\dots,\epsilon_n)$ with
+$\epsilon_k=\sqrt{\abs{\lambda_k}}$ if $\lambda_k\ne0$ and $\epsilon_k=1$ if
+$\lambda_k=0$. Then $EK_{p,q}E=D$, since
+$\epsilon_k(\pm1)\epsilon_k=\pm\abs{\lambda_k}=\lambda_k$ for $\lambda_k\ne0$, and
+both sides have the entry $0$ for $\lambda_k=0$. Hence
+\[
+  A=UEK_{p,q}EU^*=(UE)K_{p,q}(UE)^*,
+\]
+and $S=UE$ is invertible.
+
+\jpart{b} For a Hermitian $M$ let $r(M)$ be the largest $r$ for which $P^*MP$ is
+positive definite for some $P\in\mathcal M_{n,r}$. By Exercise~2.2.17, $r(M)$ is
+the number of positive eigenvalues of $M$.
+
+\emph{Step 1: if $A=SBS^*$, then $r(A)=r(B)$.} We have
+$P^*AP=(S^*P)^*B(S^*P)$. So if $P$ works for $A$, then $S^*P$ works for $B$, with
+the same $r$; hence $r(A)\le r(B)$. As $B=S^{-1}A(S^{-1})^*$, also
+$r(B)\le r(A)$.
+
+\emph{Step 2.} If $A$ is $*$-congruent to $K_{p,q}$, then
+$p=r(K_{p,q})=r(A)$. Moreover $-A$ is $*$-congruent to $-K_{p,q}$, which has $q$
+positive eigenvalues, so $q=r(-A)$. Thus $p$ and $q$ depend only on $A$.
+
+(The book proves this for real symmetric matrices,
+Theorem~\bookref{forms:thm:sylvester}.)
 
 \begin{joexercise}{2.5.6}{}
-For $A$, $B$ diagonalisable with $A$ having distinct eigenvalues: $AB=BA$
-iff $B\in\spn\{I,A,A^2,\dots\}$; not without distinct eigenvalues.
+Let $A,B\in\mathcal M_n(\C)$ be diagonalisable, and let $A$ have $n$ distinct
+eigenvalues.
+\jpart{a} Show that $AB=BA$ if and only if $B\in\spn\{I,A,A^2,\dots\}$.
+\jpart{b} Give an example, with an $A$ whose eigenvalues are not distinct, where
+$AB=BA$ but $B\notin\spn\{I,A,A^2,\dots\}$.
 \end{joexercise}
 \solutionhead
-If $AB=BA$, $B$ preserves the eigenspaces of $A$, which are lines; so
-the eigenvectors $v_k$ of $A$ are eigenvectors of $B$, $Bv_k=\mu_kv_k$.
-Interpolate $p(\lambda_k)=\mu_k$; then $p(A)v_k=\mu_kv_k$, so $B=p(A)$.
-The converse is clear. (b) $A=I$, $B=\diag(1,2)$.
+\jpart{a} \emph{If $B$ is in the span}, then $B$ is a linear combination of powers
+of $A$, which commute with $A$.
 
+\emph{Conversely, let $AB=BA$.} By Exercise~2.1.29, $A=PD_1P^{-1}$ and
+$B=PD_2P^{-1}$ with $D_1=\diag(\lambda_1,\dots,\lambda_n)$ and
+$D_2=\diag(\mu_1,\dots,\mu_n)$. The $\lambda_k$ are distinct, so there is a
+polynomial $p$ with $p(\lambda_k)=\mu_k$ for all $k$ (Lagrange interpolation).
+Then $p(D_1)=D_2$, and
+\[
+  p(A)=Pp(D_1)P^{-1}=PD_2P^{-1}=B.
+\]
+So $B$ is a linear combination of $I,A,A^2,\dots$
+
+\jpart{b} Let $A=I$ and $B=\diag(1,2)$ in $\mathcal M_2$. Then $AB=BA$, but the span
+of the powers of $I$ contains only the matrices $cI$.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.A}
 
 \solvedbyjohnston{474}{2.A.1(a, c, e, g, i), 2.A.2(a, c, e, g), 2.A.3(a,
 c, e, g), 2.A.4(a, c, e)}
 
 \begin{joexercise}{2.A.1}{the other parts}
-Classify (b) $3y^2-2x^2$; (d) $x^2+4xy+4y^2$; (f) $2xy-2x^2-y^2$; (h)
-$3x^2+3y^2+3z^2-2xy-2xz-2yz$; (j) $w^2+2x^2-y^2-2xy+xz-2wx+yz$.
+Is the quadratic form positive or negative (semi)definite, or indefinite?
+\jpart{b} $3y^2-2x^2$;
+\jpart{d} $x^2+4xy+4y^2$;
+\jpart{f} $2xy-2x^2-y^2$;
+\jpart{h} $3x^2+3y^2+3z^2-2xy-2xz-2yz$;
+\jpart{j} $q(w,x,y,z)=w^2+2x^2-y^2-2xy+xz-2wx+yz$.
 \end{joexercise}
 \solutionhead
-(b) Indefinite. (d) $(x+2y)^2$: positive semidefinite, not definite.
-(f) $-(x^2+(x-y)^2)$: negative definite. (h) Matrix $4I-J$, eigenvalues
-$4,4,1$: positive definite. (j) Indefinite: $q(e_w)=1$ and $q(e_y)=-1$.
+\jpart{b} Indefinite: $q(0,1)=3>0$ and $q(1,0)=-2<0$.
+
+\jpart{d} Positive semidefinite, not definite: $q(x,y)=(x+2y)^2\ge0$, and
+$q(2,-1)=0$.
+
+\jpart{f} Negative definite: $q(x,y)=-\bigl(x^2+(x-y)^2\bigr)\le0$, and
+$q(x,y)=0$ only for $x=0$ and $x-y=0$, that is, $(x,y)=(0,0)$.
+
+\jpart{h} Positive definite:
+\[
+  q(x,y,z)=x^2+y^2+z^2+(x-y)^2+(x-z)^2+(y-z)^2,
+\]
+which is $\ge0$, and $0$ only at $(0,0,0)$.
+
+\jpart{j} Indefinite: $q(1,0,0,0)=1>0$ and $q(0,0,1,0)=-1<0$.
 
 \begin{joexercise}{2.A.2}{the other parts}
-What are the curves (b) $x^2-2y^2=-4$; (d) $x^2+2xy+2y^2=-2$; (f)
-$2x^2+4xy+y^2=0$; (h) $2x^2+xy+3y^2=0$?
+What is the set of the solutions in $\R^2$ of
+\jpart{b} $x^2-2y^2=-4$;
+\jpart{d} $x^2+2xy+2y^2=-2$;
+\jpart{f} $2x^2+4xy+y^2=0$;
+\jpart{h} $2x^2+xy+3y^2=0$?
 \end{joexercise}
 \solutionhead
-(b) A hyperbola. (d) $(x+y)^2+y^2=-2$: empty. (f) The matrix
-$\begin{bsmallmatrix}2&2\\2&1\end{bsmallmatrix}$ has negative determinant
-(indefinite): two lines through the origin. (h) The matrix
-$\begin{bsmallmatrix}2&1/2\\1/2&3\end{bsmallmatrix}$ is positive definite:
-the single point $0$.
+\jpart{b} A hyperbola: the equation is $\frac{y^2}2-\frac{x^2}4=1$.
+
+\jpart{d} The empty set: the left side is $(x+y)^2+y^2\ge0$.
+
+\jpart{f} Two lines through the origin: the equation is
+$(y+2x)^2-2x^2=0$, that is, $y+2x=\sqrt2\,x$ or $y+2x=-\sqrt2\,x$.
+
+\jpart{h} The single point $(0,0)$: the left side is
+$2\bigl(x+\frac y4\bigr)^2+\frac{23}8y^2$, which is $0$ only for $y=0$ and
+$x=0$.
 
 \begin{joexercise}{2.A.3}{the other parts}
-What are the surfaces (b) $x^2+3y^2+2z^2=-3$; (d)
-$2x^2+2xy-2xz+2yz=-2$; (f) $x^2+y^2+4z^2-2xy-4xz=2$; (h)
-$2x^2+y^2+4z^2-2xy-4xz=0$?
+What is the set of the solutions in $\R^3$ of
+\jpart{b} $x^2+3y^2+2z^2=-3$;
+\jpart{d} $2x^2+2xy-2xz+2yz=-2$;
+\jpart{f} $x^2+y^2+4z^2-2xy-4xz=2$;
+\jpart{h} $2x^2+y^2+4z^2-2xy-4xz=0$?
 \end{joexercise}
 \solutionhead
-Diagonalise the matrix of the form (eigenvalues computed numerically).
-(b) Empty. (d) Eigenvalues $1$, $\approx2.56$, $\approx-1.56$; level $-2$
-of a form with one negative eigenvalue: a hyperboloid of two sheets.
-(f) Eigenvalues $\approx5.05$, $\approx1.48$, $\approx-0.53$, level $2>0$:
-a hyperboloid of one sheet. (h) Eigenvalues $\approx5.30$, $\approx1.70$,
-$0$: positive semidefinite of rank $2$, so the zero set is its kernel,
-the line spanned by $(2,2,1)$.
+Let $q(v)$ be the left side. In a suitable orthonormal basis
+$q=\lambda_1y_1^2+\lambda_2y_2^2+\lambda_3y_3^2$ (Corollary~2.A.2). For the type
+of the surface only the signs of the $\lambda_k$ matter. By Sylvester's law of
+inertia (Exercise~2.5.5) they are also the signs in \emph{any} writing of $q$ as a
+combination of squares of independent linear forms, so we complete the squares.
+
+\jpart{b} The empty set: $q(v)\ge0$ for all $v$.
+
+\jpart{d} \emph{Completing the square in $x$:}
+\[
+  q=2\Bigl(x+\frac{y-z}2\Bigr)^2-\frac{(y-z)^2}2+2yz.
+\]
+With $4yz=(y+z)^2-(y-z)^2$, this is
+\[
+  q=2\Bigl(x+\frac{y-z}2\Bigr)^2+\frac12(y+z)^2-(y-z)^2.
+\]
+There are two positive signs and one negative sign, as in $x^2+y^2-z^2$, and the
+level is $-2<0$. So the surface is a hyperboloid of two sheets.
+
+\jpart{f} \emph{Completing the square in $x$:} as
+$(x-y-2z)^2=x^2+y^2+4z^2-2xy-4xz+4yz$,
+\[
+  q=(x-y-2z)^2-4yz=(x-y-2z)^2+(y-z)^2-(y+z)^2.
+\]
+There are two positive signs and one negative sign, and the level is $2>0$. So
+the surface is a hyperboloid of one sheet.
+
+\jpart{h} Here $q=(x-y)^2+(x-2z)^2$. This is $0$ if and only if $x=y$ and $x=2z$.
+So the set is the line spanned by $(2,2,1)$.
 
 \begin{joexercise}{2.A.4}{the other parts}
-True or false? (b) A sum of quadratic forms is a quadratic form. (d) The
-graph of a non-zero quadratic form on $\R^2$ is an ellipse, a hyperbola,
-or two lines.
+True or false?
+\jpart{b} The sum of two quadratic forms is a quadratic form.
+\jpart{d} The graph of a non-zero quadratic form $q\colon\R^2\to\R$ is an ellipse,
+a hyperbola or two lines.
 \end{joexercise}
 \solutionhead
-(b) True: $v\tp Av+v\tp Bv=v\tp(A+B)v$. (d) False: the graph
-$\{(x,y,q(x,y))\}$ is a surface in $\R^3$; and even its level sets can be
-empty, a point, or a pair of parallel lines ($q=x^2$, level $1$).
+\jpart{b} True. If $q_1(v)=f_1(v,v)$ and $q_2(v)=f_2(v,v)$ with bilinear $f_1$,
+$f_2$, then $f_1+f_2$ is bilinear and $(q_1+q_2)(v)=(f_1+f_2)(v,v)$.
+
+\jpart{d} False. The graph of $q$ is the set of the points $(x,y,q(x,y))$, a
+surface in $\R^3$. Ellipses, hyperbolas and pairs of lines are level sets of $q$,
+that is, subsets of $\R^2$; and a level set can also be empty, one point or one
+line, such as $x^2=0$.
 
 \begin{joexercise}{2.A.5}{}
-For which $a$ is $x^2+y^2+z^2-a(xy+xz+yz)$ positive definite?
+For which $a\in\R$ is $q(x,y,z)=x^2+y^2+z^2-a(xy+xz+yz)$ positive definite?
 \end{joexercise}
 \solutionhead
-The matrix is $(1+\frac a2)I-\frac a2J$, with eigenvalues $1-a$ (on
-$(1,1,1)$) and $1+\frac a2$ (twice). Positive definite iff $-2<a<1$.
+The matrix of $q$ has the diagonal entries $1$ and the other entries
+$-\frac a2$. So it is
+\[
+  \Bigl(1+\frac a2\Bigr)I-\frac a2J,
+\]
+where $J$ has all entries $1$. The eigenvalues of $J$ are $3$, with eigenvector
+$(1,1,1)$, and $0$ on the plane $x+y+z=0$. So the eigenvalues of the matrix are
+\[
+  1+\frac a2-\frac{3a}2=1-a,\qquad 1+\frac a2,\qquad 1+\frac a2.
+\]
+They are all positive if and only if $-2<a<1$.
 
+\Needspace{12\baselineskip}
 \subsection*{Section 2.B}
 
-For $Q=\begin{bsmallmatrix}A&B\\C&D\end{bsmallmatrix}$ with $A$ invertible,
-the Schur complement of $A$ is $S=D-CA^{-1}B$, and
+For $Q=\begin{bmatrix}A&B\\C&D\end{bmatrix}$ with $A$ invertible, the Schur
+complement of $A$ is $S=D-CA^{-1}B$, and
 \[
   Q=\begin{bmatrix}I&O\\CA^{-1}&I\end{bmatrix}
   \begin{bmatrix}A&O\\O&S\end{bmatrix}
-  \begin{bmatrix}I&A^{-1}B\\O&I\end{bmatrix},
+  \begin{bmatrix}I&A^{-1}B\\O&I\end{bmatrix}
 \]
-so $\det Q=\det A\det S$, and, when $C=B^*$, $Q$ is congruent to
-$\diag(A,S)$: for $A$ positive definite, $Q$ is positive (semi)definite
-iff $S$ is.
+(Theorem~2.B.1). So $\det Q=\det A\det S$ (Theorem~2.B.2). When $Q$ is
+self-adjoint ($C=B^*$) and $A$ is positive definite, $Q$ is positive
+(semi)definite if and only if $S$ is (Theorem~2.B.4).
 
 \solvedbyjohnston{474}{2.B.2(a), 2.B.3(a, c), 2.B.4, 2.B.7, 2.B.8,
 2.B.11, 2.B.12}
 
 \begin{joexercise}{2.B.1}{}
-Solve with $2\times2$ computations only:
-$2w+x+y+z=-3$, $w-x+2y-z=3$, $-w+x+2y+z=1$, $3w+y+2z=2$.
+Solve this system by computing only with $2\times2$ matrices:
+\[
+  \begin{aligned}2w+x+y+z&=-3,&\quad w-x+2y-z&=3,\\
+  -w+x+2y+z&=1,&\quad 3w+y+2z&=2.\end{aligned}
+\]
 \end{joexercise}
 \solutionhead
-With $x_1=(w,x)$, $x_2=(y,z)$, the blocks are
-$A=\begin{bsmallmatrix}2&1\\1&-1\end{bsmallmatrix}$,
-$B=\begin{bsmallmatrix}1&1\\2&-1\end{bsmallmatrix}$,
-$C=\begin{bsmallmatrix}-1&1\\3&0\end{bsmallmatrix}$,
-$D=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$, $b_1=(-3,3)$,
-$b_2=(1,2)$. Eliminating $x_1=A^{-1}(b_1-Bx_2)$ gives
-$Sx_2=b_2-CA^{-1}b_1$, that is,
-$\begin{bsmallmatrix}4&0\\-2&2\end{bsmallmatrix}x_2=(4,2)$, so
-$x_2=(1,2)$, and then $x_1=(-1,-4)$:
-$(w,x,y,z)=(-1,-4,1,2)$.
+Let $s=(w,x)$ and $t=(y,z)$. The system is $As+Bt=b_1$, $Cs+Dt=b_2$ with
+\[
+  A=\begin{bmatrix}2&1\\1&-1\end{bmatrix},\
+  B=\begin{bmatrix}1&1\\2&-1\end{bmatrix},\
+  C=\begin{bmatrix}-1&1\\3&0\end{bmatrix},\
+  D=\begin{bmatrix}2&1\\1&2\end{bmatrix},\quad
+  b_1=(-3,3),\ b_2=(1,2).
+\]
+
+\emph{Step 1: eliminate $s$.} The first equation gives $s=A^{-1}b_1-A^{-1}Bt$.
+Put this into the second one:
+\[
+  (D-CA^{-1}B)t=b_2-CA^{-1}b_1.
+\]
+
+\emph{Step 2: the numbers.} $A^{-1}=\frac13\begin{bmatrix}1&1\\1&-2
+\end{bmatrix}$, so
+\[
+  A^{-1}B=\begin{bmatrix}1&0\\-1&1\end{bmatrix},\qquad
+  S=D-C(A^{-1}B)=\begin{bmatrix}2&1\\1&2\end{bmatrix}
+  -\begin{bmatrix}-2&1\\3&0\end{bmatrix}
+  =\begin{bmatrix}4&0\\-2&2\end{bmatrix},
+\]
+$A^{-1}b_1=(0,-3)$ and $b_2-C(0,-3)=(1,2)-(-3,0)=(4,2)$.
+
+\emph{Step 3: solve.} $St=(4,2)$ gives $4y=4$ and $-2y+2z=2$, so $y=1$, $z=2$.
+Then
+\[
+  s=(0,-3)-A^{-1}B(1,2)=(0,-3)-(1,1)=(-1,-4).
+\]
+The solution is $(w,x,y,z)=(-1,-4,1,2)$.
 
 \begin{joexercise}{2.B.2}{part (b)}
-Schur complement of the top-left $2\times2$ block of
-$\begin{bsmallmatrix}3&2&0&-1\\2&2&1&0\\0&1&2&0\\-1&0&0&3
-\end{bsmallmatrix}$, determinant, definiteness.
+Compute the Schur complement of the top-left $2\times2$ block of
+\[
+  Q=\begin{bmatrix}3&2&0&-1\\2&2&1&0\\0&1&2&0\\-1&0&0&3\end{bmatrix},
+\]
+then $\det Q$, and decide whether $Q$ is positive (semi)definite.
 \end{joexercise}
 \solutionhead
-$A=\begin{bsmallmatrix}3&2\\2&2\end{bsmallmatrix}$ is positive definite
-($\det A=2$) and $S=\begin{bsmallmatrix}1/2&-1\\-1&2\end{bsmallmatrix}$
-has eigenvalues $\frac52$, $0$. So $\det Q=2\cdot0=0$, and $Q$ is positive
-semidefinite but not definite.
+Here $A=\begin{bmatrix}3&2\\2&2\end{bmatrix}$, with $\det A=2$ and
+$A^{-1}=\frac12\begin{bmatrix}2&-2\\-2&3\end{bmatrix}$. With
+$B=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ and $C=B\tp$,
+\[
+  A^{-1}B=\frac12\begin{bmatrix}-2&-2\\3&2\end{bmatrix},\qquad
+  B\tp A^{-1}B=\frac12\begin{bmatrix}0&1\\-1&0\end{bmatrix}
+  \begin{bmatrix}-2&-2\\3&2\end{bmatrix}
+  =\frac12\begin{bmatrix}3&2\\2&2\end{bmatrix},
+\]
+\[
+  S=\begin{bmatrix}2&0\\0&3\end{bmatrix}-\frac12\begin{bmatrix}3&2\\2&2
+  \end{bmatrix}=\begin{bmatrix}1/2&-1\\-1&2\end{bmatrix}.
+\]
+
+\emph{Determinant.} $\det S=1-1=0$, so $\det Q=\det A\det S=2\cdot0=0$.
+
+\emph{Definiteness.} $A$ is positive definite (diagonal entries and determinant
+positive). $S$ has the trace $\frac52$ and the determinant $0$, so its
+eigenvalues are $\frac52$ and $0$: it is positive semidefinite and not definite.
+Hence $Q$ is positive semidefinite and not positive definite.
 
 \begin{joexercise}{2.B.3}{part (b)}
-Are the Schur complements of the top-left blocks of a positive definite
-matrix positive definite?
+True or false? If a matrix is positive definite, then so are the Schur
+complements of all its top-left blocks.
 \end{joexercise}
 \solutionhead
-True: $A$ is positive definite (a principal block), and $Q$ is congruent
-to $\diag(A,S)$, so $S$ is.
+True. Let $Q=\begin{bmatrix}A&B\\B^*&D\end{bmatrix}$ be positive definite. Then
+$A$ is positive definite: for $x\ne0$, the vector $v=(x,0)$ gives
+$x^*Ax=v^*Qv>0$. So $A$ is invertible, and Theorem~2.B.4 says that $S$ is
+positive definite.
 
 \begin{joexercise}{2.B.5}{}
-$\begin{bsmallmatrix}cI_m&X\\X^*&cI_n\end{bsmallmatrix}$ is positive
-semidefinite iff $\norm X\le c$.
+Let $X\in\mathcal M_{m,n}$ and $c\in\R$. Show with the Schur complement that
+$M=\begin{bmatrix}cI_m&X\\X^*&cI_n\end{bmatrix}$ is positive semidefinite if and
+only if $\norm X\le c$.
 \end{joexercise}
 \solutionhead
-For $c>0$, the Schur complement is $cI-X^*X/c$, positive semidefinite iff
-$X^*X\le c^2I$, that is, $\sigma_1^2\le c^2$. For $c=0$ the matrix is
-positive semidefinite iff $X=O$ (2.3.22: $\Img X\subseteq\Img O$). For
-$c<0$ both conditions fail.
+\emph{Case $c>0$.} The block $cI_m$ is positive definite. Hence $M$ is positive
+semidefinite if and only if its Schur complement
+\[
+  S=cI_n-X^*(cI_m)^{-1}X=\frac1c\bigl(c^2I_n-X^*X\bigr)
+\]
+is. The eigenvalues of $X^*X$ are the numbers $\sigma^2$, $\sigma$ a singular
+value of $X$ (and $0$ if $n>m$). So $S$ is positive semidefinite if and only if
+$\sigma^2\le c^2$ for every singular value, that is, $\norm X\le c$.
+
+\emph{Case $c=0$.} If $M$ is positive semidefinite, then
+$\Img X\subseteq\Img O=\{0\}$ (Exercise~2.3.22), so $X=O$, that is,
+$\norm X\le0$. Conversely, $\norm X\le0$ gives $M=O$.
+
+\emph{Case $c<0$.} Both conditions fail: $\norm X\le c$ is impossible, and $M$
+has a negative diagonal entry.
 
 \begin{joexercise}{2.B.6}{}
-$Q=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$ and
-$R=\begin{bsmallmatrix}1&3\\3&6\end{bsmallmatrix}$: same top-left block and
-Schur complement, different eigenvalues.
+Let $Q=\begin{bmatrix}1&2\\2&1\end{bmatrix}$ and
+$R=\begin{bmatrix}1&3\\3&6\end{bmatrix}$. Compute
+\jpart{a} the Schur complements of the top-left $1\times1$ blocks;
+\jpart{b} the eigenvalues of $Q$ and $R$.
 \end{joexercise}
 \solutionhead
-Both top-left blocks are $1$, and $1-4=6-9=-3$. The eigenvalues are $3$,
-$-1$ for $Q$ and $\frac{7\pm\sqrt{61}}2$ for $R$.
+\jpart{a} They are $1-2\cdot1^{-1}\cdot2=-3$ for $Q$ and
+$6-3\cdot1^{-1}\cdot3=-3$ for $R$: the same number.
 
-\begin{joexercise}{2.B.9--2.B.10}{}
-$\det(I_m+AB)=\det(I_n+BA)$; so one is invertible iff the other is, and
-then $(I_n+BA)^{-1}=I_n-B(I_m+AB)^{-1}A$.
-\end{joexercise}
-\solutionhead
-Factor $Q=\begin{bsmallmatrix}I_m&-A\\B&I_n\end{bsmallmatrix}$ in two ways:
+\jpart{b} The characteristic polynomials are
 \[
-  Q=\begin{bmatrix}I&O\\B&I\end{bmatrix}\begin{bmatrix}I&-A\\O&I+BA
-  \end{bmatrix}=\begin{bmatrix}I&-A\\O&I\end{bmatrix}
-  \begin{bmatrix}I+AB&O\\B&I\end{bmatrix},
+  \lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)\qquad\text{and}\qquad
+  \lambda^2-7\lambda-3.
 \]
-so $\det Q$ is both $\det(I+BA)$ and $\det(I+AB)$. For the inverse,
-$(I+BA)\bigl(I-B(I+AB)^{-1}A\bigr)=I+BA-B(I+AB)(I+AB)^{-1}A=I$.
+So the eigenvalues are $3,-1$ for $Q$ and $\frac{7\pm\sqrt{61}}2$ for $R$.
 
+Thus the block $A$ and its Schur complement do not determine the eigenvalues of
+the whole matrix.
+
+\begin{joexercise}{2.B.9}{}
+Let $A\in\mathcal M_{m,n}$ and $B\in\mathcal M_{n,m}$. Show that
+$\det(I_m+AB)=\det(I_n+BA)$.
+\end{joexercise}
+\solutionhead
+Let $Q=\begin{bmatrix}I_m&-A\\B&I_n\end{bmatrix}$. We compute $\det Q$ in two
+ways.
+
+\emph{With the block $I_m$.} Its Schur complement is $I_n-B(-A)=I_n+BA$. So
+$\det Q=\det(I_m)\det(I_n+BA)=\det(I_n+BA)$.
+
+\emph{With the block $I_n$.} Its Schur complement is $I_m-(-A)B=I_m+AB$. By
+Exercise~2.B.8(b), $\det Q=\det(I_n)\det(I_m+AB)=\det(I_m+AB)$.
+
+Hence the two determinants are equal.
+
+\begin{joexercise}{2.B.10}{}
+Let $A\in\mathcal M_{m,n}$ and $B\in\mathcal M_{n,m}$.
+\jpart{a} Show that $I_m+AB$ is invertible if and only if $I_n+BA$ is.
+\jpart{b} Find a formula for $(I_m+AB)^{-1}$ in terms of $A$, $B$ and
+$(I_n+BA)^{-1}$.
+\end{joexercise}
+\solutionhead
+\jpart{a} By Exercise~2.B.9 the two determinants are equal, so one is non-zero if
+and only if the other is.
+
+\jpart{b} The formula is
+\[
+  (I_m+AB)^{-1}=I_m-A(I_n+BA)^{-1}B.
+\]
+\emph{How to find it.} In $(I_m+AB)x=b$, put $y=Bx$. Then $x=b-Ay$, and so
+$y=Bb-BAy$, that is, $y=(I_n+BA)^{-1}Bb$. Therefore
+$x=b-A(I_n+BA)^{-1}Bb$.
+
+\emph{Check.} As $(I_m+AB)A=A+ABA=A(I_n+BA)$,
+\[
+  \begin{aligned}
+  (I_m+AB)\bigl(I_m-A(I_n+BA)^{-1}B\bigr)
+  &=I_m+AB-A(I_n+BA)(I_n+BA)^{-1}B\\
+  &=I_m+AB-AB=I_m.
+  \end{aligned}
+\]
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.C}
 
 \solvedbyjohnston{475}{2.C.1(a, c), 2.C.2(a, c), 2.C.3(a, c),
 2.C.4(a, c, e), 2.C.5--2.C.7, 2.C.9}
 
 \begin{joexercise}{2.C.1}{the other parts}
-Solve $Ax=b$ with least norm, or minimise $\norm{Ax-b}$: (b)
-$A=\begin{bsmallmatrix}1&2\\3&6\end{bsmallmatrix}$, $b=(1,3)$; (d)
-$A=\begin{bsmallmatrix}1&1&1\\1&0&1\\0&1&0\end{bsmallmatrix}$, $b=(1,1,1)$.
+Does $Ax=b$ have a solution? If yes, find the solution of least norm; if not,
+find a vector $x$ that minimises $\norm{Ax-b}$.
+\jpart{b} $A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$, $b=(1,3)$;
+\jpart{d} $A=\begin{bmatrix}1&1&1\\1&0&1\\0&1&0\end{bmatrix}$, $b=(1,1,1)$.
 \end{joexercise}
 \solutionhead
-In both cases $x=A^\dagger b$ (Theorem~\bookref{svd:thm:pinv}).
-(b) $A=\begin{bsmallmatrix}1\\3\end{bsmallmatrix}\begin{bsmallmatrix}1&2\end{bsmallmatrix}$ has rank $1$ and $A^\dagger=A\tp/50$; the system is
-consistent and $x=(\frac15,\frac25)$. (d) Row $1$ is the sum of rows $2$
-and $3$, but $b_1\ne b_2+b_3$: no solution. The least-norm minimiser is
-$x=(\frac13,\frac23,\frac13)$, with residual $Ax-b=\frac13(1,-1,-1)$
-(computed by computer).
+In both cases $x=A^\dagger b$ answers the question (Theorems~2.C.3 and 2.C.4; the
+book: Theorem~\bookref{svd:thm:pinv}). The vector $A^\dagger b$ is in
+$(\Ker A)^\perp$, and this can be used in place of $A^\dagger$.
+
+\jpart{b} \emph{There are solutions}: both equations say $x_1+2x_2=1$. The kernel
+of $A$ is spanned by $(2,-1)$. The solution orthogonal to it satisfies
+$2x_1-x_2=0$, so $x_2=2x_1$ and $5x_1=1$. Hence
+\[
+  x=\Bigl(\frac15,\frac25\Bigr).
+\]
+
+\jpart{d} \emph{There is no solution}: row 1 of $A$ is the sum of rows 2 and 3,
+but $b_1=1\ne2=b_2+b_3$.
+
+\emph{All minimisers} are the solutions of $A^*Ax=A^*b$:
+\[
+  \begin{bmatrix}2&1&2\\1&2&1\\2&1&2\end{bmatrix}
+  \begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}2\\2\\2\end{bmatrix}.
+\]
+With $s=x_1+x_3$, the equations are $2s+x_2=2$ and $s+2x_2=2$, so
+$s=x_2=\frac23$.
+
+\emph{The one of least norm} is orthogonal to $\Ker A=\spn\{(1,0,-1)\}$, so
+$x_1=x_3=\frac13$:
+\[
+  x=A^\dagger b=\Bigl(\frac13,\frac23,\frac13\Bigr),\qquad
+  Ax-b=\frac13(1,-1,-1).
+\]
 
 \begin{joexercise}{2.C.2}{the other parts}
-Lines of best fit through (b) $(-1,4),(0,1),(1,-1)$; (d)
-$(-1,3),(0,1),(1,-1),(2,2)$.
+Find the line of best fit $y=mx+c$ for the points
+\jpart{b} $(-1,4),(0,1),(1,-1)$;
+\jpart{d} $(-1,3),(0,1),(1,-1),(2,2)$.
 \end{joexercise}
 \solutionhead
-Solve the normal equations of 2.C.10,
-$\begin{bsmallmatrix}\sum x_i^2&\sum x_i\\\sum x_i&n\end{bsmallmatrix}
-\begin{bsmallmatrix}m\\b\end{bsmallmatrix}=
-\begin{bsmallmatrix}\sum x_iy_i\\\sum y_i\end{bsmallmatrix}$.
-(b) $\begin{bsmallmatrix}2&0\\0&3\end{bsmallmatrix}(m,b)=(-5,4)$:
-$y=-\frac52x+\frac43$. (d) $\begin{bsmallmatrix}6&2\\2&4\end{bsmallmatrix}
-(m,b)=(0,5)$: $y=-\frac12x+\frac32$.
+For $n$ points $(x_i,y_i)$ with $x_i$ not all equal, the pair $(m,c)$ is the
+solution of $A^*A(m,c)=A^*b$ (Exercise~2.C.10 below), that is, of
+\[
+  \begin{bmatrix}\sum x_i^2&\sum x_i\\\sum x_i&n\end{bmatrix}
+  \begin{bmatrix}m\\c\end{bmatrix}=
+  \begin{bmatrix}\sum x_iy_i\\\sum y_i\end{bmatrix}.
+\]
+
+\jpart{b} $\sum x_i^2=2$, $\sum x_i=0$, $\sum x_iy_i=-4+0-1=-5$, $\sum y_i=4$. So
+$2m=-5$ and $3c=4$:
+\[
+  y=-\frac52x+\frac43.
+\]
+
+\jpart{d} $\sum x_i^2=1+0+1+4=6$, $\sum x_i=2$, $\sum x_iy_i=-3+0-1+4=0$ and
+$\sum y_i=5$. So $6m+2c=0$ and $2m+4c=5$. The first gives $c=-3m$, and then
+$-10m=5$:
+\[
+  y=-\frac12x+\frac32.
+\]
+\Needspace{16\baselineskip}
+\Cref{jo2:fig:fit} shows the two lines.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=left,width=0.46\linewidth,height=5.6cm,axis lines=middle,
+  xmin=-1.6,xmax=2.6,ymin=-1.8,ymax=4.8,xtick={-1,1,2},ytick={-1,3,4},
+  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$}]
+\addplot[blue,thick,domain=-1.35:1.2]{-2.5*x+4/3};
+\addplot[only marks,mark=*,red] coordinates {(-1,4)(0,1)(1,-1)};
+\addplot[red,dashed] coordinates {(-1,4)(-1,3.8333)};
+\addplot[red,dashed] coordinates {(0,1)(0,1.3333)};
+\addplot[red,dashed] coordinates {(1,-1)(1,-1.1667)};
+\node at (axis cs:1.9,4.2) {\small(b)};
+\end{axis}
+\begin{axis}[at={(0.54\linewidth,0)},width=0.46\linewidth,height=5.6cm,
+  axis lines=middle,
+  xmin=-1.6,xmax=2.6,ymin=-1.8,ymax=4.8,xtick={-1,2},ytick={-1,1,2,3,4},
+  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$}]
+\addplot[blue,thick,domain=-1.4:2.4]{-0.5*x+1.5};
+\addplot[only marks,mark=*,red] coordinates {(-1,3)(0,1)(1,-1)(2,2)};
+\addplot[red,dashed] coordinates {(-1,3)(-1,2)};
+\addplot[red,dashed] coordinates {(0,1)(0,1.5)};
+\addplot[red,dashed] coordinates {(1,-1)(1,1)};
+\addplot[red,dashed] coordinates {(2,2)(2,0.5)};
+\node at (axis cs:1.9,4.2) {\small(d)};
+\end{axis}
+\end{tikzpicture}
+\caption{The points (red) and the lines of best fit (blue) of Exercise~2.C.2.
+The line minimises the sum of the squares of the vertical distances (red, dashed)
+from the points to the line.}
+\label{jo2:fig:fit}
+\end{figure}
 
 \begin{joexercise}{2.C.3}{the other parts}
-Best rank-$k$ approximations: (b) $\begin{bsmallmatrix}1&-2&3\\3&2&1
-\end{bsmallmatrix}$, $k=1$; (d) $\begin{bsmallmatrix}1&0&2\\0&1&1\\
--2&-1&1\end{bsmallmatrix}$, $k=2$.
+Find a best approximation of rank at most $k$ (in the operator norm) of
+\jpart{b} $A=\begin{bmatrix}1&-2&3\\3&2&1\end{bmatrix}$, $k=1$;
+\jpart{d} $A=\begin{bmatrix}1&0&2\\0&1&1\\-2&-1&1\end{bmatrix}$, $k=2$.
 \end{joexercise}
 \solutionhead
-$A_k=\sum_{j\le k}\sigma_ju_jv_j^*=AP$, with $P$ the projection onto the
-span of the top $k$ right singular vectors
-(Theorem~\bookref{svd:thm:eckart-young}).
-(b) $A\tp A$ has eigenvalues $16,12,0$, and $A_1=\begin{bsmallmatrix}2&0&2\\
-2&0&2\end{bsmallmatrix}$; $\norm{A-A_1}=\sqrt{12}=\sigma_2$. (d) $A\tp A$
-has eigenvalues $6,6,1$; the top eigenspace is determined, so
-$A_2=\frac15\begin{bsmallmatrix}4&2&10\\2&1&5\\-10&-5&5\end{bsmallmatrix}$
-is the unique best approximation, and $A-A_2$ has rank $1$ and norm
-$1=\sigma_3$. (Computed and checked by computer.)
+By the Eckart--Young--Mirsky theorem (Theorem~2.C.5), $A_k=\sum_{j\le k}\sigma_j
+u_jv_j^*$ is one, and $\norm{A-A_k}=\sigma_{k+1}$.
+
+\jpart{b} $AA^*=\begin{bmatrix}14&2\\2&14\end{bmatrix}$ has the eigenvalues $16$
+and $12$, with $u_1=\frac1{\sqrt2}(1,1)$. As $\sigma_1v_1^*=u_1^*A$,
+\[
+  A_1=u_1u_1^*A=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}
+  \begin{bmatrix}1&-2&3\\3&2&1\end{bmatrix}
+  =\begin{bmatrix}2&0&2\\2&0&2\end{bmatrix},\qquad
+  \norm{A-A_1}=\sigma_2=\sqrt{12}.
+\]
+
+\jpart{d} $A^*A=\begin{bmatrix}5&2&0\\2&2&0\\0&0&6\end{bmatrix}$. Its
+eigenvalues are $6$ (for $(0,0,1)$) and those of the first block, $6$ and $1$.
+The unit eigenvector for $1$ is $v_3=\frac1{\sqrt5}(1,-2,0)$, and
+$Av_3=\frac1{\sqrt5}(1,-2,0)$. As $\sigma_3u_3=Av_3$,
+\[
+  A_2=A-\sigma_3u_3v_3^*=A-\frac15\begin{bmatrix}1&-2&0\\-2&4&0\\0&0&0
+  \end{bmatrix}
+  =\frac15\begin{bmatrix}4&2&10\\2&1&5\\-10&-5&5\end{bmatrix},\qquad
+  \norm{A-A_2}=\sigma_3=1.
+\]
+
+\pagelabel{jo2:par:closest}\emph{Is the best approximation unique?} Not in the
+operator norm. In (d), let $0<\epsilon\le1/\sqrt6$ and
+$B=A_2-\epsilon\sigma_1u_1v_1^*=(1-\epsilon)\sigma_1u_1v_1^*+\sigma_2u_2v_2^*$. This
+matrix also has rank $2$, and as $\sigma_1=\sqrt6$ and $\sigma_3=1$,
+\[
+  A-B=\epsilon\sqrt6\,u_1v_1^*+u_3v_3^*.
+\]
+The singular values of $A-B$ are $\epsilon\sqrt6\le1$ and $1$. So
+$\norm{A-B}=1=\norm{A-A_2}$: there are infinitely many best approximations.
+
+In the \emph{Frobenius} norm the best approximation is unique here, since
+$\sigma_2>\sigma_3$ (Proposition~\bookref{svd:prop:eckart-young-unique}).
 
 \begin{joexercise}{2.C.4}{the other parts}
-True or false? (b) $A\mapsto A^\dagger$ is linear. (d) A consistent system
-has a unique solution of least norm.
+True or false?
+\jpart{b} $T(A)=A^\dagger$ is a linear transformation on $\mathcal M_3(\R)$.
+\jpart{d} If $A\in\mathcal M_{m,n}(\R)$ and $Ax=b$ has a solution, then there is a
+unique solution of least norm.
 \end{joexercise}
 \solutionhead
-(b) False: $(2I)^\dagger=\frac12I\ne2I^\dagger$. (d) True: it is
-$A^\dagger b$, the solution in $(\Ker A)^\perp$.
+\jpart{b} False: $(2I)^\dagger=(2I)^{-1}=\frac12I$, but $2I^\dagger=2I$.
 
-\begin{joexercise}{2.C.8, 2.C.10}{}
-How to compute $ABC$ from $AB$, $B$ and $BC$. The line of best fit solves
-$A^*Ax=A^*b$.
+\jpart{d} True: by Theorem~2.C.3, $A^\dagger b$ is a solution, and every other
+solution has a larger norm.
+
+\begin{joexercise}{2.C.8}{}
+Let $A\in\mathcal M_{m,n}(\F)$, $B\in\mathcal M_{n,p}(\F)$ and
+$C\in\mathcal M_{p,r}(\F)$, with $\F=\R$ or $\C$. How can $ABC$ be computed from
+$AB$, $B$ and $BC$, when $A$ and $C$ are not known?
 \end{joexercise}
 \solutionhead
-$ABC=(AB)B^\dagger(BC)$, since $BB^\dagger B=B$ (6C.22 of the guide to
-Axler). For 2.C.10: if the $x_i$ are not all equal, the two columns of $A$
-are independent, so $A^*A$ is invertible and $A^\dagger=(A^*A)^{-1}A^*$
-(2.C.9); the best fit $A^\dagger b$ is the unique solution of
-$A^*Ax=A^*b$ (Theorem~\bookref{inner:thm:least-squares}).
+The answer is
+\[
+  ABC=(AB)B^\dagger(BC).
+\]
+Indeed $BB^\dagger$ is the orthogonal projection onto $\Img B$
+(Theorem~2.C.1(a)), which fixes every vector of $\Img B$. So
+$BB^\dagger(Bx)=Bx$ for all $x$, that is, $BB^\dagger B=B$. Therefore
+\[
+  (AB)B^\dagger(BC)=A(BB^\dagger B)C=ABC.
+\]
+(If $B$ is invertible, $B^\dagger=B^{-1}$ and the formula is
+$(AB)B^{-1}(BC)=ABC$.)
 
+\begin{joexercise}{2.C.10}{}
+Let $x_1,\dots,x_n$ be real numbers that are not all the same. Show that the line
+of best fit $y=mx+c$ for the points $(x_1,y_1),\dots,(x_n,y_n)$ is given by the
+unique solution $z=(m,c)$ of
+\[
+  A^*Az=A^*b,\qquad
+  A=\begin{bmatrix}x_1&1\\\vdots&\vdots\\x_n&1\end{bmatrix},\qquad
+  b=(y_1,\dots,y_n).
+\]
+\end{joexercise}
+\solutionhead
+\emph{Step 1: what is minimised.} The entry number $i$ of $Az-b$ is
+$mx_i+c-y_i$, so the line of best fit minimises
+$\norm{Az-b}^2=\sum_i(mx_i+c-y_i)^2$. A minimiser is $z=A^\dagger b$
+(Theorem~2.C.4).
+
+\emph{Step 2: the columns of $A$ are independent.} If $\alpha x_i+\beta=0$ for all
+$i$, choose $i,j$ with $x_i\ne x_j$. Subtracting, $\alpha(x_i-x_j)=0$, so
+$\alpha=0$, and then $\beta=0$.
+
+\emph{Step 3: the formula.} By Step~2 and Exercise~2.C.9(a),
+$A^\dagger=(A^*A)^{-1}A^*$. Hence $z=(A^*A)^{-1}A^*b$ is the unique solution of
+$A^*Az=A^*b$.
+
+\emph{Step 4: no other line is as good.} If $\norm{Aw-b}$ is also minimal, then
+$Aw$ and $Az$ are both the vector of $\Img A$ closest to $b$, so $Aw=Az$, and
+$w=z$ by Step~2.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 2.D}
 
 \solvedbyjohnston{475}{2.D.2(a), 2.D.3, 2.D.5, 2.D.7}
 
 \begin{joexercise}{2.D.1}{}
-$\lim_kA^k$ for $A=\frac1{10}\begin{bsmallmatrix}9&2\\1&8\end{bsmallmatrix}$.
+Compute $\lim_{k\to\infty}A^k$ for
+$A=\frac1{10}\begin{bmatrix}9&2\\1&8\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-$\chi_A=(\lambda-1)(\lambda-\frac7{10})$. The eigenvector for $1$ is
-$v=(2,1)$; the columns of $A$ sum to $1$, so $w=(1,1)$ satisfies
-$w\tp A=w\tp$. Diagonalising, $A^k=\frac{vw\tp}{w\tp v}+(\frac7{10})^kE$
-for a fixed matrix $E$, so $A^k\to\frac13\begin{bsmallmatrix}2&2\\1&1
-\end{bsmallmatrix}$.
+\emph{Step 1: diagonalise.} The characteristic polynomial is
+\[
+  \lambda^2-\frac{17}{10}\lambda+\frac{70}{100}
+  =(\lambda-1)\Bigl(\lambda-\frac7{10}\Bigr).
+\]
+Eigenvectors are $(2,1)$ for $1$ and $(1,-1)$ for $\frac7{10}$. So $A=PDP^{-1}$
+with
+\[
+  P=\begin{bmatrix}2&1\\1&-1\end{bmatrix},\qquad
+  D=\begin{bmatrix}1&0\\0&7/10\end{bmatrix},\qquad
+  P^{-1}=\frac13\begin{bmatrix}1&1\\1&-2\end{bmatrix}.
+\]
+
+\emph{Step 2: the limit.} $A^k=PD^kP^{-1}$ and
+$D^k\to\begin{bmatrix}1&0\\0&0\end{bmatrix}$, since $(7/10)^k\to0$. Matrix
+products are continuous, so
+\[
+  \lim_{k\to\infty}A^k=\frac13\begin{bmatrix}2&1\\1&-1\end{bmatrix}
+  \begin{bmatrix}1&0\\0&0\end{bmatrix}\begin{bmatrix}1&1\\1&-2\end{bmatrix}
+  =\frac13\begin{bmatrix}2&2\\1&1\end{bmatrix}.
+\]
 
 \begin{joexercise}{2.D.2}{part (b)}
-Is $A\mapsto A^\dagger$ continuous?
+True or false? The function $T(A)=A^\dagger$ from $\mathcal M_{m,n}$ to
+$\mathcal M_{n,m}$ is continuous.
 \end{joexercise}
 \solutionhead
-No: $A_k=\diag(1,\frac1k)\to\diag(1,0)$, but
-$A_k^\dagger=\diag(1,k)$ diverges, while $\diag(1,0)^\dagger=\diag(1,0)$.
+False, for all $m,n\ge1$. Let $A_k=\frac1kE_{1,1}$, so $A_k\to O$. The only
+non-zero singular value of $A_k$ is $\frac1k$, and $A_k^\dagger=kE_{1,1}$ (of
+size $n\times m$). This sequence has no limit, while $O^\dagger=O$.
 
 \begin{joexercise}{2.D.4}{}
-$\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$.
+Show that $\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$ for
+all $A,B\in\mathcal M_n$.
 \end{joexercise}
 \solutionhead
-For invertible $X$, $\operatorname{adj}X=\det X\,X^{-1}$
-(Theorem~\bookref{determinants:thm:adjugate}), which gives the identity
-for $A$, $B$ invertible. In general, replace $A$, $B$ by $A+tI$, $B+tI$:
-the entries of the difference of the two sides are polynomials in $t$,
-zero for all but finitely many $t$ (where both are invertible), hence
-zero, in particular at $t=0$.
+\emph{Step 1: for invertible $A$ and $B$.} By Definition~2.D.3 and Cayley--Hamilton,
+$A\operatorname{adj}(A)=a_0I$ with $a_0=p_A(0)=\det A$. So for invertible $A$
+\[
+  \operatorname{adj}(A)=(\det A)A^{-1}.
+\]
+Then $AB$ is invertible, and
+\[
+  \operatorname{adj}(AB)=\det(AB)(AB)^{-1}
+  =(\det B)B^{-1}(\det A)A^{-1}=\operatorname{adj}(B)\operatorname{adj}(A).
+\]
+
+\emph{Step 2: for all $A$ and $B$.} Let $A_k=A+\frac1kI$ and
+$B_k=B+\frac1kI$. As $A$ and $B$ have finitely many eigenvalues, $A_k$ and $B_k$
+are invertible for all large $k$, and by Step~1
+\[
+  \operatorname{adj}(A_kB_k)=\operatorname{adj}(B_k)\operatorname{adj}(A_k).
+\]
+The entries of $\operatorname{adj}(X)$ are polynomials in the entries of $X$, so
+$\operatorname{adj}$ is continuous. Letting $k\to\infty$ gives the claim.
 
 \begin{joexercise}{2.D.6}{}
-If $A$, $B$ are positive semidefinite, the eigenvalues of $AB$ are real
-and non-negative.
+Let $A,B\in\mathcal M_n$ be positive semidefinite. Show that all eigenvalues of
+$AB$ are real and non-negative.
 \end{joexercise}
 \solutionhead
-$AB=\sqrt A\,(\sqrt AB)$ and $(\sqrt AB)\sqrt A=\sqrt AB\sqrt A$ have the
-same eigenvalues (the guide to Axler, 5A.23), and $\sqrt AB\sqrt A$ is
-positive semidefinite: $v^*\sqrt AB\sqrt Av=(\sqrt Av)^*B(\sqrt Av)\ge0$.
+\emph{Step 1: $AB$ and $C=\sqrt A\,B\sqrt A$ have the same eigenvalues.} For
+square matrices $X$ and $Y$, $XY$ and $YX$ have the same characteristic
+polynomial (Exercise~2.B.11 with $m=n$). Take $X=\sqrt A$ and $Y=\sqrt A\,B$: then
+$XY=AB$ and $YX=C$.
+
+\emph{Step 2: $C$ is positive semidefinite.} $C$ is self-adjoint, and
+$v^*Cv=(\sqrt Av)^*B(\sqrt Av)\ge0$ for every $v$. So its eigenvalues are real and
+non-negative.

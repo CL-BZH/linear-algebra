@@ -1,11 +1,22 @@
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{Preface}
 
-This book is a course in linear and multilinear algebra: vector spaces,
-linear maps and their matrices, the structure of an operator, inner
-products and bilinear forms, and then the tensor products, symmetric
-tensors and exterior powers that are built from them. It is written to be
-read alongside two textbooks:
+Linear algebra studies what can be added and multiplied by numbers: arrows in
+the plane, lists of numbers, polynomials, functions. This book starts from the
+definition of a vector space and goes as far as tensors.
+
+Part~I introduces vector spaces, bases and dimension, the linear maps between
+vector spaces and the matrices that describe these maps, then quotients,
+duality and determinants. Part~II studies one linear map from a space to
+itself: its eigenvalues, and the simplest matrices that can describe it.
+Part~III adds lengths and angles, which lead to orthogonal projections, the
+spectral theorems and the singular value decomposition, and ends with bilinear
+and quadratic forms. Part~IV is multilinear algebra: maps that are linear in
+each of several variables, and the tensor products, symmetric powers and
+exterior powers that are built to study them.
+
+The book can be read on its own. It is also written to be read alongside two
+textbooks:
 \begin{itemize}
   \item Sheldon Axler, \emph{Linear Algebra Done Right} (4th edition,
         Springer, 2024), which develops the theory of operators on
@@ -22,9 +33,8 @@ products over an arbitrary field; Werner Greub, \emph{Multilinear Algebra}
 algebras; Nicholas Loehr, \emph{Advanced Linear Algebra} (2nd edition, CRC
 Press, 2024), for universal mapping properties.
 
-The book does not replace these texts. It explains each topic once, and a
-box headed \emph{In the textbooks} at the end of each chapter gives the
-matching sections, so that other accounts are always one step away.
+At the end of each chapter, a box headed \emph{In the textbooks} gives the
+matching sections, for a reader who wants a second account of a topic.
 
 \paragraph{Prerequisites.} The language of sets and functions and the real
 numbers, which \realanbook{} (Appendix~A and Chapter~1) recalls in
@@ -32,30 +42,62 @@ the same series. The complex numbers are defined in
 \cref{vector-spaces:sec:fields}.
 No earlier course in linear algebra is assumed: matrices are introduced as
 the coordinates of linear maps, and row reduction as a way of computing
-with them. The book is part of a series: \acmlbook{} uses its duality, inner products, spectral theorem and
-multilinear algebra, and \funcanbook{} extends its inner
+with them.
+
+A few sections and examples also use limits, series or integrals, for instance
+the exponential of a matrix (\cref{jordan:sec:exponential}). They quote what
+they need from \realanbook{}, and can be skipped at a first reading.
+
+The book is part of a series: \acmlbook{} uses its duality, inner products,
+spectral theorem and multilinear algebra, and \funcanbook{} extends its inner
 product spaces to infinite dimension. Remarks point to these books where a
 topic continues.
 
-\paragraph{Conventions.} Each chapter opens with its goals and
-prerequisites, and closes with a summary and exercises. Every result that
-is stated is proved, and proofs are written step by step: a proof longer
-than a few lines is cut into labelled steps, each saying what it proves
-before proving it. A definition only defines: when it relies on a fact,
-the fact is stated and proved first. Every definition or result that has
-a picture comes with a figure. Worked examples give each computation first
-as an expression, then with the numbers. Boxes headed \emph{Machine
-learning} show where the mathematics is used in machine learning.
-Complete solutions to the exercises are in a separate volume, \emph{Linear
-and Multilinear Algebra: Solutions to the Exercises}.
+\paragraph{How to read this book.}
+\Cref{ch:vector-spaces,ch:dimension,ch:linear-maps} are used everywhere. The
+box at the start of each later chapter lists the chapters that it needs, so
+that a reader interested in one topic can find a shorter way.
 
-\paragraph{Notation.} $\F$ is a field; from \cref{ch:inner} on, $\K$ is
-$\R$ or $\C$. $\N=\{1,2,3,\dots\}$. $\Lin(V,W)$ is the space of linear maps
-from $V$ to $W$ and $\Lin(V)=\Lin(V,V)$. $\Ker T$ and $\Img T$ are the
-kernel and the image of $T$. $\dual V$ is the dual space and $T\tp$ the
-transpose (dual map) of $T$; $T^*$ is the adjoint of $T$ for inner
-products. $\Fmn mn$ is the space of $m\times n$ matrices, and $\mat T$ the
-matrix of $T$ in given bases. Matrices have square brackets and no commas:
-$\begin{bsmallmatrix}4&1\end{bsmallmatrix}$ is a matrix, whereas $(4,1)$ is a
-tuple, that is, a vector of $\F^2$ (p.~\pageref{vector-spaces:par:columns}). A list of all macros is in the file
-\texttt{STYLE.md} of the repository.
+The numbers by which vectors are multiplied belong to a \emph{field}, which is
+often left unspecified. At a first reading, take the field to be the real
+numbers: the results that need a particular field say so.
+
+After a definition or a result, an example with small numbers shows what is
+meant. Do its computations again with pencil and paper, and try each exercise
+before reading its hint.
+
+Complete solutions to the exercises are in a separate volume, \emph{Linear
+and Multilinear Algebra: Solutions to the Exercises}. A third volume, the
+\emph{Essentials}, collects the main definitions and results for revision, and
+two reading guides accompany the books of Axler and Johnston. All of them are at
+\href{\seriesroot/linear-algebra}{\texttt{github.com/CL-BZH/linear-algebra}}.
+
+\paragraph{Conventions.} Each chapter opens with its goals and
+prerequisites, and closes with a summary and exercises. A result that is
+stated is proved, or quoted with a reference to a proof. Proofs are written
+step by step: a proof longer than a few lines is cut into labelled steps, each
+saying what it proves before proving it.
+
+A definition only defines: when it relies on a fact, the fact is stated and
+proved, before the definition or right after it. Definitions and results that
+can be drawn are accompanied by figures. Worked examples give each computation
+first as an expression, then with the numbers. Boxes headed \emph{Machine
+learning} show where the mathematics is used in machine learning.
+
+\paragraph{Notation.} Every symbol is defined where it is first used; the
+following list is for later reference.
+\begin{itemize}
+  \item $\N=\{1,2,3,\dots\}$. The letter $\F$ denotes a field; in
+        \cref{ch:inner,ch:normal,ch:svd}, $\K$ is $\R$ or $\C$.
+  \item $\Lin(V,W)$ is the space of linear maps from $V$ to $W$, and
+        $\Lin(V)=\Lin(V,V)$. The kernel and the image of $T$ are $\Ker T$ and
+        $\Img T$.
+  \item $\dual V$ is the dual space of $V$, and $T\tp$ the transpose (dual map)
+        of $T$; $T^*$ is the adjoint of $T$ for inner products.
+  \item $\Fmn mn$ is the space of $m\times n$ matrices, and $\mat T$ the matrix
+        of $T$ in given bases.
+  \item Matrices have square brackets and no commas:
+        $\begin{bmatrix}4&1\end{bmatrix}$ is a matrix, whereas $(4,1)$ is a
+        tuple, that is, a vector of $\F^2$
+        (p.~\pageref{vector-spaces:par:columns}).
+\end{itemize}

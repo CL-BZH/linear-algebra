@@ -66,30 +66,29 @@ $\dim(V_1\times\dots\times V_m)=\dim V_1+\dots+\dim V_m$.
 \end{proposition}
 
 \begin{proof}
-Let $\iota_k\colon V_k\to V_1\times\dots\times V_m$ put $v$ in position $k$
-and $0$ elsewhere: $\iota_kv=(0,\dots,0,v,0,\dots,0)$. The map $\iota_k$
-is linear, because the operations of the product are entry by entry.
-Let $n_k=\dim V_k$, choose a basis $b_{k,1},\dots,b_{k,n_k}$ of each
-$V_k$, and let $\mathcal L$ be the list of the vectors
-$\iota_kb_{k,i}$ ($k=1,\dots,m$, $i=1,\dots,n_k$), of length
-$n_1+\dots+n_m$.
+For $v\in V_k$ let $\gamma_kv=(0,\dots,0,v,0,\dots,0)$, with $v$ in position
+$k$. The map $\gamma_k\colon V_k\to V_1\times\dots\times V_m$ is linear, because the operations of the product are entry by entry.
 
-\emph{Step 1: $\mathcal L$ spans the product.} Let $(v_1,\dots,v_m)$ be
+Let $n_k=\dim V_k$, and choose a basis $b_{k,1},\dots,b_{k,n_k}$ of each
+$V_k$. The vectors $\gamma_kb_{k,i}$ with $1\le k\le m$ and $1\le i\le n_k$
+form a list $\mathcal B$ of length $n_1+\dots+n_m$.
+
+\emph{Step 1: $\mathcal B$ spans the product.} Let $(v_1,\dots,v_m)$ be
 a vector of the product, and write $v_k=\sum_{i=1}^{n_k}a_{k,i}b_{k,i}$.
 Then
 \[
-  (v_1,\dots,v_m)=\iota_1v_1+\dots+\iota_mv_m
-  =\sum_{k=1}^m\sum_{i=1}^{n_k}a_{k,i}\,\iota_kb_{k,i}.
+  (v_1,\dots,v_m)=\gamma_1v_1+\dots+\gamma_mv_m
+  =\sum_{k=1}^m\sum_{i=1}^{n_k}a_{k,i}\,\gamma_kb_{k,i}.
 \]
 
-\emph{Step 2: $\mathcal L$ is independent.} Suppose
-$\sum_{k=1}^m\sum_{i=1}^{n_k}a_{k,i}\,\iota_kb_{k,i}=0$. The entry in
+\emph{Step 2: $\mathcal B$ is independent.} Suppose
+$\sum_{k=1}^m\sum_{i=1}^{n_k}a_{k,i}\,\gamma_kb_{k,i}=0$. The entry in
 position $k$ of the left side is $\sum_{i=1}^{n_k}a_{k,i}b_{k,i}$,
-because only the vectors $\iota_kb_{k,i}$ have a non-zero entry there.
+because only the vectors $\gamma_kb_{k,i}$ have a non-zero entry there.
 So $\sum_ia_{k,i}b_{k,i}=0$ in $V_k$, and $a_{k,i}=0$ for all $i$ by the
 independence of the basis of $V_k$; this holds for every $k$.
 
-So $\mathcal L$ is a basis of the product, and its length is
+So $\mathcal B$ is a basis of the product, and its length is
 $\sum_k\dim V_k$.
 \end{proof}
 
@@ -222,7 +221,7 @@ are the same set.
 \begin{lemma}[Equal and disjoint translates]
 \label{duality:lem:translates}
 Let $U$ be a subspace of $V$ and $v,w\in V$. The following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $v-w\in U$;
   \item $v+U=w+U$;
   \item $(v+U)\cap(w+U)\ne\emptyset$.
@@ -232,25 +231,25 @@ $v$ lies in exactly one translate of $U$, namely $v+U$.
 \end{lemma}
 
 \begin{proof}
-\emph{(a)$\Rightarrow$(b).} Suppose $v-w\in U$, and let $u\in U$. Then
+\emph{(i)$\Rightarrow$(ii)}: suppose $v-w\in U$, and let $u\in U$. Then
 $v+u=w+\bigl((v-w)+u\bigr)$ with $(v-w)+u\in U$, so $v+u\in w+U$; hence
 $v+U\subseteq w+U$. Also $w-v=-(v-w)\in U$, so
 $w+u=v+\bigl((w-v)+u\bigr)\in v+U$; hence $w+U\subseteq v+U$.
 
-\emph{(b)$\Rightarrow$(c).} The vector $v=v+0$ lies in $v+U$, which is
+\emph{(ii)$\Rightarrow$(iii)}: the vector $v=v+0$ lies in $v+U$, which is
 also $w+U$; so the intersection contains $v$.
 
-\emph{(c)$\Rightarrow$(a).} If $v+u_1=w+u_2$ with $u_1,u_2\in U$,
+\emph{(iii)$\Rightarrow$(i)}: if $v+u_1=w+u_2$ with $u_1,u_2\in U$,
 then $v-w=u_2-u_1\in U$.
 
 \emph{Consequences.} If two translates $v+U$ and $w+U$ are not disjoint,
-they are equal, by (c)$\Rightarrow$(b). Every $v$ lies in $v+U$, since
+they are equal, by (iii)$\Rightarrow$(i)$\Rightarrow$(ii). Every $v$ lies in $v+U$, since
 $v=v+0$; and if $v$ lies in a translate $w+U$ as well, then
 $(v+U)\cap(w+U)$ contains $v$, so $w+U=v+U$.
 \end{proof}
 
-In particular $v+U=U$ if and only if $v\in U$ (take $w=0$ in (a) and
-(b)). The translates of $U$ cut $V$ into pieces, like the parallel lines
+In particular $v+U=U$ if and only if $v\in U$ (take $w=0$ in (i) and
+(ii)). The translates of $U$ cut $V$ into pieces, like the parallel lines
 of \cref{duality:fig:translates} (left) and of
 \cref{duality:fig:quotient}.
 
@@ -271,7 +270,7 @@ subspace,
 \[
   (v+w)-(z+y)=(v-z)+(w-y)\in U\qquad\text{and}\qquad av-az=a(v-z)\in U;
 \]
-therefore, by \cref{duality:lem:translates} ((a)$\Rightarrow$(b)),
+therefore, by \cref{duality:lem:translates}, (i)$\Rightarrow$(ii),
 $(v+w)+U=(z+y)+U$ and $(av)+U=(az)+U$.
 \end{proof}
 
@@ -1096,7 +1095,7 @@ $\mat{T\tp}=A\tp$ (\cref{linear-maps:def:transpose}).
 \label{duality:thm:transpose-kernel}
 Let $T\in\Lin(V,W)$. Then $\Ker T\tp=\ann{(\Img T)}$. If $V$ and $W$ are
 finite-dimensional, then moreover:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $\Img T\tp=\ann{(\Ker T)}$;
   \item $\rank T\tp=\rank T$;
   \item $T$ is surjective if and only if $T\tp$ is injective;
@@ -1110,32 +1109,32 @@ is the zero form on $V$ if and only if $\psi(Tv)=0$ for all $v\in V$,
 that is, if and only if $\psi$ vanishes on $\Img T=\{Tv:v\in V\}$. So
 $\Ker T\tp=\ann{(\Img T)}$.
 
-\emph{Step 2: the rank.} By Step~1 and \cref{duality:thm:annihilator-dim},
+\emph{Step 2: (ii), the rank.} By Step~1 and \cref{duality:thm:annihilator-dim},
 $\dim\Ker T\tp=\dim W-\rank T$. Rank--nullity for $T\tp$, with
 $\dim\dual W=\dim W$, gives $\rank T\tp=\dim W-\dim\Ker T\tp=\rank T$.
 
-\emph{Step 3: the image.} If $\varphi=T\tp\psi$ and $v\in\Ker T$, then
+\emph{Step 3: (i), the image.} If $\varphi=T\tp\psi$ and $v\in\Ker T$, then
 $\varphi(v)=\psi(Tv)=0$; so $\Img T\tp\subseteq\ann{(\Ker T)}$. Both have
 dimension $\rank T$: the first by Step~2, the second by
 \cref{duality:thm:annihilator-dim} and rank--nullity,
 $\dim V-\dim\Ker T=\rank T$. So they are equal.
 
-\emph{Step 4: (c).} By \cref{duality:thm:annihilator-dim},
+\emph{Step 4: (iii).} By \cref{duality:thm:annihilator-dim},
 $\dim\ann{(\Img T)}=\dim W-\dim\Img T$, which is $0$ if and only if
 $\dim\Img T=\dim W$, that is $\Img T=W$
 (\cref{dimension:prop:subspace-dim}). So $T$ is surjective if and only
 if $\ann{(\Img T)}=\{0\}$, that is, by Step~1, $\Ker T\tp=\{0\}$:
 $T\tp$ is injective.
 
-\emph{Step 5: (d).} By the same theorem,
+\emph{Step 5: (iv).} By the same theorem,
 $\dim\ann{(\Ker T)}=\dim V-\dim\Ker T$, which equals
 $\dim V=\dim\dual V$ if and only if $\Ker T=\{0\}$. So $T$ is injective
 if and only if the subspace $\ann{(\Ker T)}$ of $\dual V$ is all of
-$\dual V$, that is, by (a), $\Img T\tp=\dual V$: $T\tp$ is surjective.
+$\dual V$, that is, by (i), $\Img T\tp=\dual V$: $T\tp$ is surjective.
 \end{proof}
 
-In words: (c) a map reaches everything exactly when no non-zero form on
-the target vanishes on all the values; (d) a map loses nothing exactly
+In words: (iii) a map reaches everything exactly when no non-zero form on
+the target vanishes on all the values; (iv) a map loses nothing exactly
 when every form on the domain can be computed from the values $Tv$.
 
 For example, take $\F=\R$ and the map $T=T_A\colon\R^2\to\R^3$ with
@@ -1145,12 +1144,12 @@ $T$ has rank $2$; it is injective and not surjective.
   \item A form with the row $y\tp$ is in $\Ker T\tp$ if and only if
         $y\tp A=0$, that is $y_1+3y_3=0$ and $2y_1+y_2=0$. So
         $y=y_3(-3,6,1)$: the kernel of $T\tp$ has dimension $1=3-2$, and
-        $T\tp$ is not injective, as (c) says.
+        $T\tp$ is not injective, as (iii) says.
   \item The rank of $T\tp$ is $3-1=2=\dim\dual{(\R^2)}$, so $T\tp$ is
-        surjective, as (d) says.
+        surjective, as (iv) says.
 \end{itemize}
 
-The proof counts dimensions, hence the hypothesis; the equality (a) remains
+The proof counts dimensions, hence the hypothesis; the equality (i) remains
 true in infinite dimension (Roman, Theorem~3.19), but we shall not use this.
 
 With \cref{duality:thm:transpose-matrix}, the equality
@@ -1216,12 +1215,12 @@ $\varphi_1,\dots,\varphi_n$ is the dual basis.
 \end{corollary}
 
 \begin{proof}
-\emph{Existence.} Let $\Lambda_1,\dots,\Lambda_n$ be the basis of $\bidual V$
-dual to $\varphi_1,\dots,\varphi_n$, and let $v_k=\iota^{-1}(\Lambda_k)$. By
+\emph{Existence.} Let $\xi_1,\dots,\xi_n$ be the basis of $\bidual V$
+dual to $\varphi_1,\dots,\varphi_n$, and let $v_k=\iota^{-1}(\xi_k)$. By
 \cref{linear-maps:prop:iso-bases}, applied to the isomorphism $\iota^{-1}$,
 the list $v_1,\dots,v_n$ is a basis of $V$. And
 \[
-  \varphi_j(v_k)=\iota(v_k)(\varphi_j)=\Lambda_k(\varphi_j)=\delta_{jk},
+  \varphi_j(v_k)=\iota(v_k)(\varphi_j)=\xi_k(\varphi_j)=\delta_{jk},
 \]
 so $\varphi_1,\dots,\varphi_n$ is the dual basis of $v_1,\dots,v_n$.
 
@@ -1297,7 +1296,7 @@ Let $A\in\Fmn mn$, $y\in\F^n$ and $b\in\F^m$.
 \begin{proof}
 We read the results of this chapter with the identification above.
 
-(i) By \cref{duality:thm:transpose-kernel}(a), the row space $\Img A\tp$ is
+(i) By \cref{duality:thm:transpose-kernel}(i), the row space $\Img A\tp$ is
 the annihilator of the null space $\Ker A$. This is the statement.
 
 (ii) The equation $Ax=b$ has a solution if and only if $b\in\Img A$. By

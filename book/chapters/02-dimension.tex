@@ -912,9 +912,9 @@ every $m$).
 \label{dimension:sec:sums}
 % =====================================================================
 
-\Cref{ch:vector-spaces} left two questions open. Does every subspace $U$ of
-$V$ have a complement? And how large are $U+W$ and $U\cap W$? Bases answer
-both.
+Two questions about the subspaces of \cref{ch:vector-spaces} are still open.
+Does every subspace $U$ of $V$ have a complement? And how large are $U+W$ and
+$U\cap W$? Bases answer both.
 
 \begin{proposition}[Complements exist]
 \label{dimension:prop:complement}
@@ -1007,21 +1007,21 @@ $x_1,\dots,x_k,w_1,\dots,w_q$ of $W$
 (\cref{dimension:prop:shrink-extend}(ii)). So $\dim(U\cap W)=k$,
 $\dim U=k+p$ and $\dim W=k+q$. We show that
 \[
-  \mathcal L=(x_1,\dots,x_k,u_1,\dots,u_p,w_1,\dots,w_q)
+  \mathcal B=(x_1,\dots,x_k,u_1,\dots,u_p,w_1,\dots,w_q)
 \]
 is a basis of $U+W$; then $\dim(U+W)=k+p+q=\dim U+\dim W-\dim(U\cap W)$.
 
-\emph{Step 2: $\mathcal L$ spans $U+W$.} Every vector of $\mathcal L$
+\emph{Step 2: $\mathcal B$ spans $U+W$.} Every vector of $\mathcal B$
 lies in $U$ or in $W$, hence in the subspace $U+W$; so
-$\spn(\mathcal L)\subseteq U+W$
+$\spn(\mathcal B)\subseteq U+W$
 (\cref{vector-spaces:prop:span-smallest}).
 
 Conversely, let $u\in U$ and $w\in W$. The vector $u$ is a combination of the
 $x$'s and the $u_j$'s, and $w$ is a combination of the $x$'s and the $w_l$'s;
-adding the two expressions writes $u+w$ as a combination of $\mathcal L$. So
-$U+W\subseteq\spn(\mathcal L)$.
+adding the two expressions writes $u+w$ as a combination of $\mathcal B$. So
+$U+W\subseteq\spn(\mathcal B)$.
 
-\emph{Step 3: $\mathcal L$ is independent.} Let
+\emph{Step 3: $\mathcal B$ is independent.} Let
 \[
   \sum_ia_ix_i+\sum_jb_ju_j+\sum_lc_lw_l=0.
 \]
@@ -1160,8 +1160,8 @@ the set of its entries is independent in the sense of
 \cref{dimension:def:hamel}, because the lists of distinct elements of this
 set are the sublists of the list, up to the order
 (\cref{dimension:prop:sublists}). The list and the set also have the same
-span (\cref{vector-spaces:prop:span-smallest}, Step~4 of the proof); so one
-is a basis if and only if the other is.
+span (\cref{vector-spaces:prop:span-smallest}); so one is a basis if and only
+if the other is.
 
 \begin{proposition}[Unique coordinates in any basis]
 \label{dimension:prop:hamel-coordinates}
@@ -1309,8 +1309,7 @@ data vary. This dimension can be much smaller than the number of features;
 principal component analysis (\cref{ch:svd}) looks for a few directions that
 carry most of the variation.
 
-The size of an embedding layer is the dimension of the space into which a
-network maps its inputs.
+The size of an embedding layer is the dimension of the space of its outputs.
 \end{mlthread}
 
 \begin{sources}
@@ -1319,16 +1318,16 @@ lemma, the length of independent and spanning lists), 2B (bases), 2C
 (dimension, dimension of a sum). \textbf{Johnston.} 1.1 and 1.2 (linear
 independence, bases, dimension, coordinates). \textbf{Roman.} Chapter~1
 (bases in arbitrary dimension, via Zorn's lemma; the cardinality of
-bases). \textbf{Loehr.} Chapter~1 (bases and dimension over an arbitrary
-field) and Chapter~17, \S17.13--17.14 (Zorn's lemma, existence of
-bases).
+bases). \textbf{Loehr.} Chapter~1 (bases and dimension) and Chapter~17,
+\S17.13--17.14 (Zorn's lemma, existence of bases).
 \end{sources}
 
+\Needspace{18\baselineskip}
 \begin{chaptersummary}
 \begin{itemize}
   \item A list is independent if $0$ is its combination only with zero
-        coefficients; in a dependent list some vector lies in the span of
-        the previous ones and can be removed without changing the span.
+        coefficients. Every dependent list has a vector in the span of the
+        previous ones; removing it keeps the span.
   \item Replacement lemma: an independent list is never longer than a
         spanning list.
   \item A basis is an independent spanning list; equivalently, every

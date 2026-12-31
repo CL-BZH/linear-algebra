@@ -1161,36 +1161,36 @@ For operators, invertibility can be checked on one side.
 \label{linear-maps:thm:operator-invertible}
 Let $V$ be finite-dimensional and $T\in\Lin(V)$. The following are
 equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $T$ is invertible;
   \item $T$ is injective;
   \item $T$ is surjective;
   \item there is $S\in\Lin(V)$ with $ST=\id$;
   \item there is $S\in\Lin(V)$ with $TS=\id$.
 \end{enumerate}
-In (d) and (e), $S=T^{-1}$.
+In (iv) and (v), $S=T^{-1}$.
 \end{theorem}
 
 \begin{proof}
-\emph{(b) if and only if (c)}: this is \cref{linear-maps:cor:rank-nullity}(iv), applied
-with $W=V$.
+\emph{(ii)$\Leftrightarrow$(iii)}: this is
+\cref{linear-maps:cor:rank-nullity}(iv), applied with $W=V$.
 
-\emph{(a) if and only if ((b) and (c))}: this is \cref{linear-maps:prop:bijective}:
-invertible means bijective. With the previous point, (a), (b) and (c)
-are equivalent.
+\emph{(i)$\Leftrightarrow$((ii) and (iii))}: by \cref{linear-maps:prop:bijective},
+invertible means bijective, that is, injective and surjective. With the
+previous point, (i), (ii) and (iii) are equivalent.
 
-\emph{(d)$\Rightarrow$(b).} If $ST=\id$ and $Tv=0$, then
+\emph{(iv)$\Rightarrow$(ii)}: if $ST=\id$ and $Tv=0$, then
 $v=S(Tv)=S0=0$; so $\Ker T=\{0\}$ and $T$ is injective.
 
-\emph{(e)$\Rightarrow$(c).} If $TS=\id$, then every $v\in V$ is
+\emph{(v)$\Rightarrow$(iii)}: if $TS=\id$, then every $v\in V$ is
 $v=T(Sv)\in\Img T$; so $T$ is surjective.
 
-\emph{(a)$\Rightarrow$(d) and (e)}, with $S=T^{-1}$.
+\emph{(i)$\Rightarrow$(iv) and (v)}: take $S=T^{-1}$.
 
 \emph{$S=T^{-1}$.} If $ST=\id$, then $T$ is invertible by
-(d)$\Rightarrow$(b)$\Rightarrow$(a), and
+(iv)$\Rightarrow$(ii)$\Rightarrow$(i), and
 $S=S(TT^{-1})=(ST)T^{-1}=T^{-1}$. If $TS=\id$, then $T$ is invertible by
-(e)$\Rightarrow$(c)$\Rightarrow$(a), and
+(v)$\Rightarrow$(iii)$\Rightarrow$(i), and
 $S=(T^{-1}T)S=T^{-1}(TS)=T^{-1}$.
 \end{proof}
 
@@ -1222,7 +1222,7 @@ Let $A,B\in\Fmn nn$.
 
 \begin{proof}
 (i) If $AB=I_n$, then $T_AT_B=T_{AB}=\id$ (\cref{linear-maps:thm:composite}).
-Therefore, by \cref{linear-maps:thm:operator-invertible}(e), $T_A$ is
+Therefore, by \cref{linear-maps:thm:operator-invertible}(v), $T_A$ is
 invertible and $T_B=T_A^{-1}$. Then $T_{BA}=T_BT_A=\id=T_{I_n}$; the two maps
 have the matrices $BA$ and $I_n$ in the standard basis, so $BA=I_n$.
 

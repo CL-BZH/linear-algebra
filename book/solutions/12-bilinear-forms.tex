@@ -6,55 +6,79 @@
 By Proposition~\ref*{book-forms:prop:matrix}, in the standard basis
 $\beta(x,y)=\sum_{i,j}A_{ij}x_iy_j$, so $A_{ij}$ is the coefficient of
 $x_iy_j$: $A_{12}=1$, $A_{21}=-2$, $A_{22}=1$ and $A_{11}=0$, that is
-$A=\begin{bsmallmatrix}0&1\\-2&1\end{bsmallmatrix}$. Write
-$A=\frac12(A+A\tp)+\frac12(A-A\tp)$, with
-$A\tp=\begin{bsmallmatrix}0&-2\\1&1\end{bsmallmatrix}$. The symmetric
-and antisymmetric parts are
+\[
+  A=\begin{bmatrix}0&1\\-2&1\end{bmatrix},\qquad
+  A\tp=\begin{bmatrix}0&-2\\1&1\end{bmatrix}.
+\]
+
+Write $A=\frac12(A+A\tp)+\frac12(A-A\tp)$. The first matrix is symmetric, the
+second one antisymmetric:
 \[
   \tfrac12(A+A\tp)=\begin{bmatrix}0&-\frac12\\-\frac12&1\end{bmatrix},
   \qquad\tfrac12(A-A\tp)=\begin{bmatrix}0&\frac32\\-\frac32&0\end{bmatrix},
 \]
-the second with zero diagonal, hence alternating
-(Proposition~\ref*{book-forms:prop:matrix}). So
-$\beta=\beta_s+\beta_a$ with $\beta_s(x,y)=-\frac12(x_1y_2+x_2y_1)+x_2y_2$
-symmetric and $\beta_a(x,y)=\frac32(x_1y_2-x_2y_1)$ alternating. Check
-on the coefficient of $x_1y_2$: $-\frac12+\frac32=1$; and of $x_2y_1$:
+the second with zero diagonal, so that its form is alternating
+(Proposition~\ref*{book-forms:prop:matrix}). Therefore
+$\beta=\beta_s+\beta_a$ with
+\[
+  \beta_s(x,y)=-\tfrac12(x_1y_2+x_2y_1)+x_2y_2\ \text{ symmetric},\qquad
+  \beta_a(x,y)=\tfrac32(x_1y_2-x_2y_1)\ \text{ alternating}.
+\]
+
+Check on the coefficient of $x_1y_2$: $-\frac12+\frac32=1$; and of $x_2y_1$:
 $-\frac12-\frac32=-2$.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:squares}
-First the terms with $x_1$: $x_1^2+4x_1x_2=(x_1+2x_2)^2-4x_2^2$, so
-$q=(x_1+2x_2)^2-3x_2^2+2x_2x_3$. Then the terms with $x_2$:
-$-3x_2^2+2x_2x_3=-3\bigl(x_2-\frac{x_3}3\bigr)^2+\frac{x_3^2}3$. Hence
+\emph{The squares.} First the terms with $x_1$:
+$x_1^2+4x_1x_2=(x_1+2x_2)^2-4x_2^2$, so
+$q(x)=(x_1+2x_2)^2-3x_2^2+2x_2x_3$.
+
+Then the terms with $x_2$:
+$-3x_2^2+2x_2x_3=-3\bigl(x_2-\frac{x_3}3\bigr)^2+\frac{x_3^2}3$. Indeed
+$-3\bigl(x_2-\frac{x_3}3\bigr)^2=-3x_2^2+2x_2x_3-\frac{x_3^2}3$. Hence
 \[
-  q=y_1^2-3y_2^2+\tfrac13y_3^2,\qquad y_1=x_1+2x_2,\ y_2=x_2-\tfrac13x_3,
+  q(x)=y_1^2-3y_2^2+\tfrac13y_3^2,\qquad y_1=x_1+2x_2,\ y_2=x_2-\tfrac13x_3,
   \ y_3=x_3.
 \]
-Check of the second step: $-3\bigl(x_2-\frac{x_3}3\bigr)^2
-=-3x_2^2+2x_2x_3-\frac{x_3^2}3$, and adding $\frac{x_3^2}3$ gives
-$-3x_2^2+2x_2x_3$. The change of coordinates $y=Mx$ has the matrix
-$M=\begin{bsmallmatrix}1&2&0\\0&1&-\frac13\\0&0&1\end{bsmallmatrix}$,
-triangular with ones on the diagonal, hence invertible; so
-$y_1,y_2,y_3$ are the coordinates in a basis of $\R^3$, and that basis
-is $\beta$-orthogonal with $q$-values $1$, $-3$, $\frac13$. Two positive
-and one negative value: the signature is $(2,1,0)$
+
+\emph{The basis.} We solve for $x$: $x_3=y_3$, $x_2=y_2+\frac13y_3$ and
+$x_1=y_1-2x_2=y_1-2y_2-\frac23y_3$. So $x=y_1v_1+y_2v_2+y_3v_3$ with
+\[
+  v_1=(1,0,0),\qquad v_2=(-2,1,0),\qquad
+  v_3=\bigl(-\tfrac23,\tfrac13,1\bigr).
+\]
+In this basis $q$ has no cross term, so the basis is $\beta$-orthogonal, with
+$q(v_1)=1$, $q(v_2)=-3$ and $q(v_3)=\frac13$. Check of the last value:
+$q(v_3)=\frac49-\frac89+\frac19+\frac23=\frac39=\frac13$.
+
+\emph{The signature.} Two values are positive and one is negative: the
+signature is $(2,1,0)$
 (Theorem~\ref*{book-forms:thm:sylvester}).
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:hyperbolic}
 The symmetric bilinear form with quadratic form $q$ is, by polarisation
 (Proposition~\ref*{book-forms:prop:polarisation}),
-$\beta(x,y)=\frac12\bigl((x_1+y_1)(x_2+y_2)-x_1x_2-y_1y_2\bigr)
-=\frac12(x_1y_2+x_2y_1)$. The vectors $v_1=(1,1)$, $v_2=(1,-1)$ form a
+\[
+  \beta(x,y)=\tfrac12\bigl((x_1+y_1)(x_2+y_2)-x_1x_2-y_1y_2\bigr)
+  =\tfrac12(x_1y_2+x_2y_1).
+\]
+
+The vectors $v_1=(1,1)$, $v_2=(1,-1)$ form a
 basis of $\R^2$ and satisfy $\beta(v_1,v_2)=\frac12(1\cdot(-1)+1\cdot1)
 =0$, $q(v_1)=1\cdot1=1$ and $q(v_2)=1\cdot(-1)=-1$: a
 $\beta$-orthogonal basis, with one positive and one negative value. So
 the signature is $(1,1,0)$ (Theorem~\ref*{book-forms:thm:sylvester}).
-The same follows from
-$x_1x_2=\frac14\bigl((x_1+x_2)^2-(x_1-x_2)^2\bigr)$, a difference of
-two squares of independent linear forms. Note that $e_1$ and $e_2$ are
+
+How are these vectors found? By
+$x_1x_2=\frac14\bigl((x_1+x_2)^2-(x_1-x_2)^2\bigr)$. With
+$y_1=\frac12(x_1+x_2)$ and $y_2=\frac12(x_1-x_2)$ this is $y_1^2-y_2^2$, and
+$x=(y_1+y_2,y_1-y_2)=y_1(1,1)+y_2(1,-1)$.
+
+Note that $e_1$ and $e_2$ are
 isotropic, $q(e_1)=q(e_2)=0$, and that $\beta$ is nevertheless
-non-degenerate.
+non-degenerate: its rank is $1+1=2$.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:sylvester-criterion}
@@ -62,10 +86,15 @@ Let $A$ be the matrix and $q(x)=x\tp Ax=ax_1^2+2bx_1x_2+cx_2^2$.
 
 \emph{Necessity.} If $A$ is positive definite, $a=q(e_1)>0$. The number
 $ac-b^2$ is the determinant of $A$. By the real spectral theorem
-(Theorem~\ref*{book-normal:thm:real-spectral}) the matrix is $QDQ\tp$
-with $Q\tp Q=I$ and $D=\diag(\lambda_1,\lambda_2)$, the eigenvalues; as
-$(\det Q)^2=\det Q\tp\det Q=1$, $ac-b^2=\det D=\lambda_1\lambda_2$, and both
-eigenvalues are positive (Corollary~\ref*{book-forms:cor:eigen-signature}).
+(Theorem~\ref*{book-normal:thm:real-spectral}) $A=QDQ\tp$
+with $Q\tp Q=I$ and $D=\diag(\lambda_1,\lambda_2)$, where $\lambda_1$,
+$\lambda_2$ are the eigenvalues of $A$. As $(\det Q)^2=\det Q\tp\det Q=1$,
+\[
+  ac-b^2=\det A=(\det Q)^2\det D=\lambda_1\lambda_2.
+\]
+Both
+eigenvalues are positive (Corollary~\ref*{book-forms:cor:eigen-signature});
+therefore $ac-b^2>0$.
 
 \emph{Sufficiency.} If $a>0$, completing the square gives
 \[
@@ -74,21 +103,29 @@ eigenvalues are positive (Corollary~\ref*{book-forms:cor:eigen-signature}).
 \]
 as one checks by expanding:
 $a\bigl(x_1+\frac bax_2\bigr)^2=ax_1^2+2bx_1x_2+\frac{b^2}ax_2^2$, and
-$\frac{b^2}a+\frac{ac-b^2}a=c$. If also $ac-b^2>0$, both coefficients
+$\frac{b^2}a+\frac{ac-b^2}a=c$.
+
+If also $ac-b^2>0$, both coefficients
 are positive; the expression is then $\ge0$, and it is $0$ only if
 $x_2=0$ and $x_1+\frac bax_2=0$, that is $x=0$. So $A$ is positive
 definite.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:critical}
-$\partial_xf=2x+3y$ and $\partial_yf=3x+2y$ vanish at $(0,0)$. The Hessian
-is $H=\begin{bsmallmatrix}\partial_{xx}f&\partial_{xy}f\\
-\partial_{yx}f&\partial_{yy}f\end{bsmallmatrix}
-=\begin{bsmallmatrix}2&3\\3&2\end{bsmallmatrix}$. As $H(1,1)=(5,5)$ and
+The partial derivatives $\partial_xf=2x+3y$ and $\partial_yf=3x+2y$ vanish at
+$(0,0)$. The Hessian matrix is
+\[
+  H=\begin{bmatrix}\partial_{xx}f&\partial_{xy}f\\
+  \partial_{yx}f&\partial_{yy}f\end{bmatrix}
+  =\begin{bmatrix}2&3\\3&2\end{bmatrix}.
+\]
+As $H(1,1)=(5,5)$ and
 $H(1,-1)=(-1,1)$, its eigenvalues are $5$ (on $(1,1)$) and $-1$ (on
 $(1,-1)$): by Corollary~\ref*{book-forms:cor:eigen-signature} the
 signature is $(1,1,0)$, a saddle.
-Indeed $\frac12(2x^2+2\cdot3xy+2y^2)=f(x,y)$: here $f$ is exactly half the
+
+This can be seen directly. We have $\frac12(2x^2+2\cdot3xy+2y^2)=f(x,y)$: here
+$f$ is exactly half the
 quadratic form of $H$, and $f(t,t)=5t^2>0$ while
 $f(t,-t)=-t^2<0$ for $t\ne0$.
 
@@ -98,7 +135,10 @@ In any basis the matrix $A$ of an alternating form satisfies $A\tp=-A$
 (Proposition~\ref*{book-forms:prop:matrix}). The determinant is
 unchanged by transposition, and multiplying each of the $n$ columns by
 $-1$ multiplies it by $(-1)^n$; so for odd $n$,
-$\det A=\det A\tp=\det(-A)=(-1)^n\det A=-\det A$. Hence $2\det A=0$, and
+\[
+  \det A=\det A\tp=\det(-A)=(-1)^n\det A=-\det A.
+\]
+Hence $2\det A=0$, and
 $\det A=0$ because $2\ne0$
 (Exercise~\ref*{book-determinants:exr:antisym}). So $A$ is not
 invertible, and the form is degenerate
@@ -106,12 +146,17 @@ invertible, and the form is degenerate
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:char2}
-$\beta(y,x)=y_1x_2+y_2x_1=\beta(x,y)$: symmetric;
-$\beta(e_1,e_2)=1\cdot1+0\cdot0=1$: non-zero.
-$\beta(x,x)=x_1x_2+x_2x_1=2x_1x_2=0$ since $2=0$ in $\F_2$. If
+\emph{Symmetric, non-zero, alternating.} We have
+$\beta(y,x)=y_1x_2+y_2x_1=\beta(x,y)$, so $\beta$ is symmetric. As
+$\beta(e_1,e_2)=1\cdot1+0\cdot0=1$, $\beta$ is not $0$. For every $x$,
+$\beta(x,x)=x_1x_2+x_2x_1=2x_1x_2=0$, since $2=0$ in $\F_2$.
+
+\emph{No orthogonal basis.} If
 $b_1,b_2$ were a $\beta$-orthogonal basis, the matrix of $\beta$ in this
-basis would be diagonal with the entries $\beta(b_i,b_i)=0$, so the matrix
-would be $0$ and $\beta=0$, a contradiction. So
+basis would be diagonal with the entries $\beta(b_i,b_i)=0$. So the matrix
+would be $0$, and $\beta=0$: a contradiction.
+
+So
 Theorem~\ref*{book-forms:thm:diagonalise} needs $2\ne0$. So does
 polarisation (Proposition~\ref*{book-forms:prop:polarisation}): $\beta$ and
 the zero form have the same quadratic form $0$.

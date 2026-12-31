@@ -29,8 +29,10 @@ You will learn:
   \item Hermitian forms;
   \item symplectic bases of alternating forms.
 \end{itemize}
-\prerequisites{\cref{ch:duality}; \cref{ch:normal} for the
-spectral theorems.}
+\prerequisites{\cref{ch:linear-maps} (matrices, rank, change of basis);
+\cref{ch:duality} (dual space, dual basis); \cref{ch:normal} for the
+spectral theorems; from \cref{ch:determinants}, the area given by a
+$2\times2$ determinant.}
 \end{chapterintro}
 
 Throughout, $V$ is a vector space over $\F$ of finite dimension $n$.
@@ -39,6 +41,11 @@ Throughout, $V$ is a vector space over $\F$ of finite dimension $n$.
 \section{Bilinear forms and their matrices}
 \label{forms:sec:bilinear}
 % =====================================================================
+
+The dot product of $\R^n$ takes two vectors and gives a number, and it is
+linear in each of them. Many useful maps of two vectors have this property
+without being symmetric or positive. The dot product also makes sense
+over any field. So we keep only the linearity in each argument.
 
 \begin{definition}[Bilinear form]
 \label{forms:def:bilinear}
@@ -67,7 +74,9 @@ Four examples to keep in mind:
         $\beta(x,x)=x_1x_2-x_2x_1=0$;
   \item $\beta(u,v)=\varphi(u)\psi(v)$ for two linear forms
         $\varphi,\psi\in\dual V$, which in general is neither symmetric
-        nor alternating;
+        nor alternating: for instance $\beta(x,y)=x_1y_2$ on $\F^2$, with
+        $\beta(e_1,e_2)=1$, $\beta(e_2,e_1)=0$ and
+        $\beta(e_1+e_2,e_1+e_2)=1$;
   \item an inner product on a real vector space
         (\cref{inner:def:inner}), but not one on a complex space, which
         is conjugate-linear in the second argument (see
@@ -87,6 +96,9 @@ $V\times V\to\F$. It contains the zero map. For $\beta,\gamma\in\Bil(V)$
 and $a\in\F$, when one argument is fixed, $\beta+\gamma$ and $a\beta$ are a
 sum and a multiple of linear forms in the other argument, hence linear
 (\cref{linear-maps:prop:operations}).
+
+The words ``antisymmetric'' and ``alternating'' describe the same forms over
+$\R$ and $\C$, but not over every field.
 
 \begin{proposition}[Alternating and antisymmetric forms]
 \label{forms:prop:alternating}
@@ -110,12 +122,25 @@ symmetric. The form $\beta(x,y)=x_1y_1$ on $\F_2^2$ is then antisymmetric,
 but not alternating, as $\beta(e_1,e_1)=1$ (see also
 \cref{determinants:rem:char2}).
 
+A linear map is known once its values on a basis are known. In the same way a
+bilinear form is known from its values on the pairs of basis vectors. There
+are $n^2$ pairs, and we write the values in a square matrix.
+
 \begin{definition}[Matrix of a bilinear form]
 \label{forms:def:matrix}
 Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$. The matrix of $\beta$
 is $\mat{\beta;\mathcal B}\in\Fmn nn$ with entries
-$\mat\beta_{ij}=\beta(v_i,v_j)$.
+$\mat{\beta;\mathcal B}_{ij}=\beta(v_i,v_j)$.
 \end{definition}
+
+For example, in the standard basis of $\F^2$ the forms
+$x_1y_1+x_2y_2$, $x_1y_2-x_2y_1$ and $x_1y_2$ have the matrices
+\[
+  \begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+  \begin{bmatrix}0&1\\-1&0\end{bmatrix},\qquad
+  \begin{bmatrix}0&1\\0&0\end{bmatrix}.
+\]
+The entry $(i,j)$ is $\beta(e_i,e_j)$, that is, the coefficient of $x_iy_j$.
 
 \begin{proposition}[Forms and matrices]
 \label{forms:prop:matrix}
@@ -150,23 +175,34 @@ linearity in the first argument, then in the second, gives
 linear, because the entries $(\beta+\gamma)(v_i,v_j)$ and
 $(a\beta)(v_i,v_j)$ are $\beta(v_i,v_j)+\gamma(v_i,v_j)$ and
 $a\beta(v_i,v_j)$. It is injective: by the formula, a form whose matrix
-is $0$ is $0$. It is surjective: given $A\in\Fmn nn$, the map
-$\beta_A(u,v)=x\tp Ay$ is bilinear (the coordinates $x$, $y$ depend
-linearly on $u$, $v$), and $\beta_A(v_i,v_j)=\epsilon_i\tp A\epsilon_j
-=A_{ij}$, where $\epsilon_i$ is the coordinate column of $v_i$; so the
-matrix of $\beta_A$ is $A$. As $\dim\Fmn nn=n^2$, $\dim\Bil(V)=n^2$
+is $0$ is $0$.
+
+It is also surjective. Given $A\in\Fmn nn$, the map
+$\beta_A(u,v)=x\tp Ay$ is bilinear, because the coordinates $x$, $y$ depend
+linearly on $u$, $v$. Let $\epsilon_i$ be the coordinate column of $v_i$, with
+the entry $1$ in the row $i$ and $0$ elsewhere. Then
+$\beta_A(v_i,v_j)=\epsilon_i\tp A\epsilon_j=A_{ij}$; so the
+matrix of $\beta_A$ is $A$.
+
+Therefore the map is an isomorphism, and
+$\dim\Bil(V)=\dim\Fmn nn=n^2$
 (\cref{linear-maps:thm:iso-dim}).
 
 \emph{Symmetry.} By the formula, and because a $1\times1$ matrix is its
-own transpose, $\beta(v,u)=y\tp Ax=(y\tp Ax)\tp=x\tp A\tp y$. So
-$\beta(v,u)=\beta(u,v)$ for all $u,v$ if and only if
-$x\tp A\tp y=x\tp Ay$ for all $x,y$, that is, if and only if $A\tp=A$: two
-forms are equal exactly when their matrices are, as shown in the paragraph
-\emph{Isomorphism}.
+own transpose,
+\[
+  \beta(v,u)=y\tp Ax=(y\tp Ax)\tp=x\tp A\tp y.
+\]
+So the form $(u,v)\mapsto\beta(v,u)$ has the matrix $A\tp$. It is equal to
+$\beta$ if and only if the two matrices are equal, because two different forms
+have different matrices (paragraph \emph{Isomorphism}). Therefore $\beta$ is
+symmetric if and only if $A\tp=A$.
 
 \emph{Alternating forms.} If $\beta$ is alternating, then
 $A_{ii}=\beta(v_i,v_i)=0$, and $A_{ij}=-A_{ji}$ because $\beta$ is
-antisymmetric (\cref{forms:prop:alternating}). Conversely, if $A$ has zero
+antisymmetric (\cref{forms:prop:alternating}).
+
+Conversely, if $A$ has zero
 diagonal and
 $A_{ij}=-A_{ji}$, then, grouping the terms $(i,j)$ and $(j,i)$,
 \[
@@ -182,10 +218,11 @@ the identity map), so
   \beta(u,v)=x\tp Ay=(P\tilde x)\tp A(P\tilde y)
   =\tilde x\tp(P\tp AP)\tilde y.
 \]
-By the formula in the basis $\widetilde{\mathcal B}$, also
-$\beta(u,v)=\tilde x\tp\,\mat{\beta;\widetilde{\mathcal B}}\,\tilde y$, for
-all $\tilde x,\tilde y$; taking $\tilde x=\epsilon_i$ and
-$\tilde y=\epsilon_j$ shows that the two matrices have the same entries:
+Take for $u$ and $v$ the $i$-th and the $j$-th vector of
+$\widetilde{\mathcal B}$, that is, $\tilde x=\epsilon_i$ and
+$\tilde y=\epsilon_j$. The left side is the entry $(i,j)$ of
+$\mat{\beta;\widetilde{\mathcal B}}$ by definition, and the right side is the
+entry $(i,j)$ of $P\tp AP$. Therefore
 $\mat{\beta;\widetilde{\mathcal B}}=P\tp AP$.
 \end{proof}
 
@@ -200,7 +237,8 @@ $b_1=(1,0)$, $b_2=(1,1)$ its matrix has the entries $b_i\dotp b_j$:
 where the columns of $P$ are those of $b_1$ and $b_2$. The form is the same;
 its matrix depends on the basis.
 
-Check of the formula for $u=b_1+b_2=(2,1)$ and $v=b_2=(1,1)$, whose
+Let us check the formula $\beta(u,v)=x\tp Ay$ for $u=b_1+b_2=(2,1)$ and
+$v=b_2=(1,1)$, whose
 coordinates in the basis $(b_1,b_2)$ are $1,1$ and $0,1$:
 \[
   \begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}1&1\\1&2\end{bmatrix}
@@ -209,11 +247,17 @@ coordinates in the basis $(b_1,b_2)$ are $1,1$ and $0,1$:
   =1+2=3,\qquad u\dotp v=2\cdot1+1\cdot1=3.
 \]
 
+The matrices of one form in two bases are related by $P\tp AP$. This relation
+between matrices has a name.
+
 \begin{definition}[Congruence]
 \label{forms:def:congruence}
 $A,C\in\Fmn nn$ are \emph{congruent} if $C=P\tp AP$ for some invertible
 $P\in\Fmn nn$.
 \end{definition}
+
+For instance $I$ and $\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$ are
+congruent, by the example above.
 
 \begin{proposition}[Congruent matrices]
 \label{forms:prop:congruent}
@@ -242,6 +286,8 @@ form $\beta(x,y)=x\tp Ay$ has the matrix $A$ in $\mathcal E$; therefore, by
 $P\tp AP=C$.
 \end{proof}
 
+What do two congruent matrices have in common? The rank, to begin with.
+
 \begin{lemma}[Congruent matrices have the same rank]
 \label{forms:lem:congruent-rank}
 If $C=P\tp AP$ with $P$ invertible, then $\rank C=\rank A$.
@@ -264,15 +310,26 @@ using Step~1's argument for the matrix $B\tp$ in the third equality,
 Hence $\rank C=\rank(BP)=\rank B=\rank A$.
 \end{proof}
 
-\begin{pitfall}
+\begin{pitfall}[Congruence is not similarity]
 An operator has matrices related by \emph{similarity}, $P^{-1}AP$; a
 bilinear form by \emph{congruence}, $P\tp AP$. The two agree when
-$P\tp=P^{-1}$, that is for orthogonal changes of basis. Eigenvalues are
+$P\tp=P^{-1}$, that is, for orthogonal changes of basis.
+
+Eigenvalues are
 invariants of similarity, not of congruence: $\diag(1,1)$ and $\diag(4,9)$
-are congruent ($P=\diag(2,3)$) but not similar. Congruence preserves the
+are congruent ($P=\diag(2,3)$) but not similar.
+
+Congruence preserves the
 rank and, for real symmetric matrices, the numbers of positive and of
 negative eigenvalues (\cref{forms:cor:eigen-signature}).
 \end{pitfall}
+
+Fix the first argument of a bilinear form $\beta$: for each $u\in V$ the map
+$v\mapsto\beta(u,v)$ is a linear form on $V$. So a bilinear form turns vectors
+into linear forms, as an inner product does. Does every linear form come from a
+vector? Is there a vector $u\ne0$ that gives the linear form $0$, which means
+that $\beta$ ``does not see'' $u$? The following notions answer these
+questions.
 
 \begin{definition}[Rank, radical, non-degenerate]
 \label{forms:def:nondegenerate}
@@ -289,11 +346,13 @@ basis is invertible).
 Here $\beta^\flat(u)$ is the map $v\mapsto\beta(u,v)$; it is a linear
 form on $V$ because $\beta$ is linear in its second argument, and
 $u\mapsto\beta^\flat(u)$ is linear because $\beta$ is linear in its
-first argument. For instance, on $\R^2$ the form $\beta(x,y)=x_1y_1$ has
+first argument.
+
+For instance, on $\R^2$ the form $\beta(x,y)=x_1y_1$ has
 the matrix $\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ in the
-standard basis; its rank is $1$, and its radical is the set of $x$ with
-$x_1y_1=0$ for all $y$, that is the line $\spn(e_2)$: $\beta$ is
-degenerate, and it ``does not see'' the direction $e_2$.
+standard basis, and its rank is $1$. Its radical is the set of $x$ with
+$x_1y_1=0$ for all $y$, that is, the line $\spn(e_2)$. So $\beta$ is
+degenerate: it does not see the direction $e_2$.
 
 The radical uses the first argument. For a symmetric or an alternating form
 the second argument gives the same subspace, because
@@ -303,10 +362,12 @@ whereas $\beta(y,x)=y_1x_2=0$ for all $y$ means $x_2=0$.
 
 \begin{proposition}[Non-degeneracy]
 \label{forms:prop:nondegenerate}
-Let $\mathcal B$ be a basis of $V$. The matrix of $\beta^\flat$ in
-$\mathcal B$ and its dual
+Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$ and $\beta\in\Bil(V)$. The
+matrix of $\beta^\flat$ in $\mathcal B$ and its dual
 basis $\varphi_1,\dots,\varphi_n$ of $\dual V$ is $\mat{\beta;\mathcal
-B}\tp$. So the dimension of the radical of $\beta$ is $n-\rank\beta$, and
+B}\tp$.
+
+So the dimension of the radical of $\beta$ is $n-\rank\beta$, and
 the following are equivalent: (a) $\beta$ is non-degenerate; (b) the radical
 of $\beta$ is $\{0\}$; (c) $\beta^\flat$ is an isomorphism.
 \end{proposition}
@@ -335,6 +396,13 @@ $\beta^\flat$ is injective, which is equivalent to (c) because
 $\dim\dual V=\dim V$ (\cref{linear-maps:cor:rank-nullity}(iv)).
 \end{proof}
 
+Take $\beta(x,y)=x_1y_2$ on $\F^2$, with
+$A=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$. The linear form
+$\beta^\flat(e_1)$ is $y\mapsto y_2$, that is, $\varphi_2$, and
+$\beta^\flat(e_2)=0$. So the matrix of $\beta^\flat$ is
+$\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}=A\tp$. The rank is $1$, and the
+radical $\spn(e_2)$ has the dimension $2-1=1$.
+
 An inner product on a real space is a non-degenerate symmetric form: if
 $\inner uv=0$ for all $v$, then $\inner uu=0$ and $u=0$. Its map
 $\beta^\flat$ is then the Riesz map of \cref{inner:thm:riesz}. Every
@@ -345,7 +413,9 @@ Non-degeneracy says that no non-zero vector is $\beta$-orthogonal to
 \emph{all} vectors; it does not say that $\beta(v,v)\ne0$ for $v\ne0$.
 On $\R^2$, $\beta(x,y)=x_1y_2+x_2y_1$ has the invertible matrix
 $\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, so it is
-non-degenerate; yet $\beta(e_1,e_1)=0$. Consequently the restriction of
+non-degenerate; yet $\beta(e_1,e_1)=0$.
+
+Consequently the restriction of
 a non-degenerate form to a subspace can be degenerate: on the line
 $\spn(e_1)$ this $\beta$ is $0$. For an inner product this never
 happens, since its restriction to a subspace is again an inner product.
@@ -357,6 +427,10 @@ chapter and that of \cref{ch:inner}.
 \section{Quadratic forms}
 \label{forms:sec:quadratic}
 % =====================================================================
+
+The square of the norm, $\norm v^2=\inner vv$, is obtained from the inner
+product by giving it the same vector twice. The same can be done with every
+bilinear form.
 
 \begin{definition}[Quadratic form]
 \label{forms:def:quadratic}
@@ -370,9 +444,21 @@ a sum of terms of degree $2$ in the coordinates.
 \end{definition}
 
 The coordinate expression is \cref{forms:prop:matrix} with $y=x$, where
-the two terms $A_{ij}x_ix_j$ and $A_{ji}x_jx_i$ have been grouped. A
-quadratic form is not linear: $q(av)=\beta(av,av)=a^2q(v)$, and
-$q(u+v)=q(u)+\beta(u,v)+\beta(v,u)+q(v)$.
+the two terms $A_{ij}x_ix_j$ and $A_{ji}x_jx_i$ have been grouped.
+
+Conversely, every sum $\sum_{i\le j}c_{ij}x_ix_j$ of terms of degree $2$ is a
+quadratic form on $\F^n$: take the matrix $A$ with $A_{ij}=c_{ij}$ for
+$i\le j$ and $A_{ij}=0$ for $i>j$. For example $x_1^2+4x_1x_2+x_2^2$ is the
+quadratic form of $\beta(x,y)=x_1y_1+4x_1y_2+x_2y_2$.
+
+A quadratic form is not linear:
+\[
+  q(av)=\beta(av,av)=a^2q(v),\qquad
+  q(u+v)=q(u)+\beta(u,v)+\beta(v,u)+q(v).
+\]
+
+Can $\beta$ be found again from $q$? Not in general: an alternating form has
+the quadratic form $0$. For symmetric forms it can, if one can divide by $2$.
 
 \begin{proposition}[Polarisation]
 \label{forms:prop:polarisation}
@@ -388,8 +474,10 @@ matrix with this property.
 
 \begin{proof}
 \emph{The identity.} For a symmetric $\beta$,
-$q(u+v)=\beta(u+v,u+v)=q(u)+\beta(u,v)+\beta(v,u)+q(v)
-=q(u)+2\beta(u,v)+q(v)$. As $2\ne0$, one can solve for $\beta(u,v)$.
+\[
+  q(u+v)=q(u)+\beta(u,v)+\beta(v,u)+q(v)=q(u)+2\beta(u,v)+q(v).
+\]
+As $2\ne0$, one can solve for $\beta(u,v)$.
 
 \emph{The matrix $A_s$.} The matrix $A_s=\frac12(A+A\tp)$ is symmetric.
 A scalar is its own transpose, so $x\tp Ax=(x\tp Ax)\tp=x\tp A\tp x$,
@@ -403,9 +491,13 @@ just proved, and their matrices in the standard basis are equal:
 $S=A_s$.
 \end{proof}
 
-For instance $q(x)=x_1^2+4x_1x_2+x_2^2$ has symmetric matrix
-$\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$: the coefficient of the
+For instance $q(x)=x_1^2+4x_1x_2+x_2^2$ has the symmetric matrix
+$\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$: the coefficient $4$ of the
 cross term is split equally between the two off-diagonal entries. The
+identity gives the same entry: with $q(e_1)=q(e_2)=1$ and
+$q(e_1+e_2)=1+4+1=6$, $\beta(e_1,e_2)=\frac12(6-1-1)=2$.
+
+The
 non-symmetric matrices $\begin{bsmallmatrix}1&4\\0&1\end{bsmallmatrix}$
 and $\begin{bsmallmatrix}1&3\\1&1\end{bsmallmatrix}$ give the same
 $q$: if $2\ne0$, a quadratic form only sees the symmetric part $A_s$ of a
@@ -420,6 +512,14 @@ quadratic form $0$ (\cref{forms:exr:char2}).
 \label{forms:sec:diagonal}
 % =====================================================================
 
+In which basis has a symmetric form $\beta$ the simplest expression? The best
+that we can hope for is a diagonal matrix. Then there are no cross terms:
+\[
+  q\Bigl(\sum_iy_iv_i\Bigr)=d_1y_1^2+\dots+d_ny_n^2,\qquad d_i=q(v_i).
+\]
+The matrix is diagonal when $\beta(v_i,v_j)=0$ for $i\ne j$. For an inner
+product this says that the basis is orthogonal, and we keep the word.
+
 \begin{definition}[Orthogonal vectors for a form]
 \label{forms:def:orthogonal}
 For a symmetric $\beta$, vectors $u,v$ are \emph{$\beta$-orthogonal} if
@@ -429,14 +529,58 @@ is diagonal. For $v\in V$, $v^{\perp_\beta}=\{u\in V:\beta(u,v)=0\}$.
 \end{definition}
 
 The vocabulary is that of \cref{ch:inner}, but one habit must be
-dropped: a non-zero vector can be $\beta$-orthogonal to itself. For
-$q(x)=x_1^2-x_2^2$ on $\R^2$, with $\beta(x,y)=x_1y_1-x_2y_2$, the
-vector $v=(1,1)$ has $q(v)=0$; a non-zero vector $v$ with $q(v)=0$ is called
-\emph{isotropic}. Here $v^{\perp_\beta}=\{u:u_1-u_2=0\}=\spn(v)$, which is
-not a complement of $\spn(v)$.
+dropped: a non-zero vector can be $\beta$-orthogonal to itself. A non-zero
+vector $v$ with $q(v)=0$ is called \emph{isotropic}.
 
-So the Gram--Schmidt procedure, which divides
-by $\norm{f_k}^2=\inner{f_k}{f_k}$, cannot be used as it stands; the next
+\Needspace{27\baselineskip}
+Take $q(x)=x_1^2-x_2^2$ on $\R^2$, with $\beta(x,y)=x_1y_1-x_2y_2$
+(\cref{forms:fig:isotropic}). For $v=(2,1)$,
+\[
+  v^{\perp_\beta}=\{u:2u_1-u_2=0\}=\spn((1,2)).
+\]
+In general, for $v\ne0$, the line $v^{\perp_\beta}$ is spanned by $(v_2,v_1)$,
+the mirror image of $v$ in the diagonal $x_1=x_2$, because
+$v_1v_2-v_2v_1=0$. The mirror image of $w=(-1,1)$ is $(1,-1)=-w$. So
+$w^{\perp_\beta}=\spn(w)$: the vector $w$ is isotropic, and the line
+$w^{\perp_\beta}$ is not a complement of $\spn(w)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (3.1,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-2.6) -- (0,3.0) node[above] {$x_2$};
+  \foreach \sg in {1,-1} {
+    \draw[thick,blue!45,domain=-1.55:1.55,samples=50,smooth,variable=\u]
+      plot ({\sg*cosh(\u)},{sinh(\u)});
+    \draw[thick,orange!70,domain=-1.55:1.55,samples=50,smooth,variable=\u]
+      plot ({sinh(\u)},{\sg*cosh(\u)});
+  }
+  \draw[dashed,violet] (-2.5,-2.5) -- (2.5,2.5);
+  \draw[dashed,violet] (-2.5,2.5) -- (2.5,-2.5);
+  \draw[green!50!black,thick] (-1.25,-2.5) -- (1.4,2.8)
+    node[right] {$v^{\perp_\beta}$};
+  \draw[->,very thick,red!70!black] (0,0) -- (2,1) node[right] {$v$};
+  \draw[->,very thick,violet] (0,0) -- (-1,1);
+  \node[violet] at (-0.42,0.84) {$w$};
+\end{tikzpicture}
+\caption{The form $\beta(x,y)=x_1y_1-x_2y_2$ on $\R^2$. The vector $v=(2,1)$
+(red) and the line $v^{\perp_\beta}$ (green), the mirror image of the line of
+$v$ in the diagonal $x_1=x_2$.
+The isotropic vectors form the two dashed lines (violet, without the origin);
+the vector $w=(-1,1)$ is on one of them, and $w^{\perp_\beta}$ is the line of
+$w$ itself. The level sets $q=1$ (blue) and $q=-1$ (orange) are hyperbolas with
+the dashed lines as asymptotes.}
+\label{forms:fig:isotropic}
+\end{figure}
+
+This form is the one of special relativity with one dimension of space: $x_1$
+is a position and $x_2=ct$ a time multiplied by the speed of light $c$. The
+isotropic lines $x_1=\pm ct$ are the paths of the light rays through the
+origin.
+
+The Gram--Schmidt procedure divides
+by $\norm{f_k}^2=\inner{f_k}{f_k}$. For a form with isotropic vectors this
+number can be $0$, and the procedure cannot be used as it stands. The next
 proof avoids the isotropic vectors by a choice.
 
 \begin{theorem}[Diagonalisation of symmetric forms]
@@ -447,7 +591,9 @@ matrix is congruent to a diagonal matrix.
 \end{theorem}
 
 \begin{proof}
-By induction on $n=\dim V$. For $n\le1$ every basis is
+By induction on $n=\dim V$: we split off one vector $v_1$ with
+$q(v_1)\ne0$ and use the induction hypothesis on $v_1^{\perp_\beta}$. For
+$n\le1$ every basis is
 $\beta$-orthogonal (there are no pairs of distinct basis vectors). Let
 $n\ge2$, and assume the theorem for spaces of dimension $n-1$.
 
@@ -460,9 +606,11 @@ $q(v_1)\ne0$.
 \emph{Step 2: a complement.} The map $\psi\colon u\mapsto\beta(u,v_1)$
 is a linear form on $V$, and $\psi(v_1)=q(v_1)\ne0$. So $\psi$ is
 surjective onto $\F$, and its kernel $W=v_1^{\perp_\beta}$ has
-dimension $n-1$ (\cref{linear-maps:thm:rank-nullity}). As
-$\psi(v_1)\ne0$, $v_1\notin W$, so $\spn(v_1)\cap W=\{0\}$; the sum
-$\spn(v_1)+W$ is direct, of dimension $1+(n-1)=n$, hence
+dimension $n-1$ (\cref{linear-maps:thm:rank-nullity}).
+
+A multiple $av_1$ is in $W$ only if $a\,\psi(v_1)=0$, that is, $a=0$. So
+$\spn(v_1)\cap W=\{0\}$, and the sum
+$\spn(v_1)+W$ is direct, of dimension $1+(n-1)=n$; therefore
 $V=\spn(v_1)\oplus W$.
 
 \emph{Step 3: induction.} The restriction of $\beta$ to $W\times W$ is a
@@ -475,21 +623,30 @@ $\beta$-orthogonal.
 \emph{Matrices.} A symmetric matrix $A$ is the matrix of the symmetric
 form $\beta(x,y)=x\tp Ay$ on $\F^n$ in the standard basis; in a
 $\beta$-orthogonal basis the matrix of this form is diagonal, and it is
-$P\tp AP$ by \cref{forms:prop:matrix}. Conversely, if the matrix $A$ of
+$P\tp AP$ by \cref{forms:prop:matrix}.
+
+Conversely, if the matrix $A$ of
 $\beta$ in some basis is congruent to a diagonal matrix $D=P\tp AP$, then
 $D$ is the matrix of $\beta$ in the basis whose vectors have the columns of
 $P$ as coordinate columns, and this basis is $\beta$-orthogonal.
 \end{proof}
 
 In practice one diagonalises by \emph{completing squares} (Lagrange's
-method).
+method): the coordinates $y_i$ are found first, the basis afterwards.
 
 \begin{example}[Completing squares]
 \label{forms:ex:squares}
-Let $q(x)=x_1^2+4x_1x_2+x_2^2$ on $\R^2$. Gather the terms with $x_1$:
+Let $q(x)=x_1^2+4x_1x_2+x_2^2$ on $\R^2$.
+
+\emph{The squares.} Gather the terms with $x_1$:
 $x_1^2+4x_1x_2=(x_1+2x_2)^2-4x_2^2$. So
-$q(x)=(x_1+2x_2)^2-3x_2^2=y_1^2-3y_2^2$ with $y_1=x_1+2x_2$, $y_2=x_2$.
-To find the basis in which $y_1,y_2$ are the coordinates, solve for $x$:
+\[
+  q(x)=(x_1+2x_2)^2-3x_2^2=y_1^2-3y_2^2\qquad\text{with}\quad
+  y_1=x_1+2x_2,\quad y_2=x_2.
+\]
+
+\emph{The basis.} To find the basis in which $y_1,y_2$ are the coordinates,
+solve for $x$:
 $x_2=y_2$ and $x_1=y_1-2y_2$, that is
 \[
   x=(y_1-2y_2,y_2)=y_1(1,0)+y_2(-2,1)=Py,\qquad
@@ -499,34 +656,53 @@ So $y_1,y_2$ are the coordinates of $x$ in the basis $v_1=(1,0)$,
 $v_2=(-2,1)$, and in this basis the symmetric form of $q$ has the matrix
 $\diag(1,-3)$.
 
-Check, with $A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$:
-$q(v_1)=1$, $q(v_2)=4-8+1=-3$, and $Av_2=(-2+2,-4+1)=(0,-3)$, so
-$\beta(v_1,v_2)=v_1\tp Av_2=0$; in matrix form,
-$P\tp AP=\begin{bsmallmatrix}1&0\\0&-3\end{bsmallmatrix}$.
+\emph{Check}, with $A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$. We have
+$q(v_1)=1$ and $q(v_2)=4-8+1=-3$. Moreover $Av_2=(-2+2,-4+1)=(0,-3)$, so
+$\beta(v_1,v_2)=v_1\tp Av_2=0$. In matrix form,
+\[
+  P\tp AP=\begin{bmatrix}1&0\\-2&1\end{bmatrix}
+  \begin{bmatrix}1&2\\2&1\end{bmatrix}
+  \begin{bmatrix}1&-2\\0&1\end{bmatrix}
+  =\begin{bmatrix}1&2\\0&-3\end{bmatrix}
+  \begin{bmatrix}1&-2\\0&1\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&-3\end{bmatrix}.
+\]
 \end{example}
 
-The method in general, for $2\ne0$ in $\F$: if some square $x_i^2$ has a
-non-zero coefficient $a$, the terms containing $x_i$ are $ax_i^2+\ell x_i$,
+The method in general, for $2\ne0$ in $\F$, has two cases.
+
+\emph{A square occurs.} Let $a\ne0$ be the coefficient of $x_i^2$. The terms
+that contain $x_i$ are $ax_i^2+\ell x_i$,
 where $\ell$ is a linear form in the other variables. Write
 \[
   ax_i^2+\ell x_i=a\Bigl(x_i+\frac\ell{2a}\Bigr)^2-\frac{\ell^2}{4a},
 \]
-take $y_i=x_i+\frac\ell{2a}$ as new coordinate, and continue with the
-remaining variables.
+and take $y_i=x_i+\frac\ell{2a}$ as new coordinate. What remains contains only
+the other variables; continue with them.
 
-If no
-square occurs but a product $x_ix_j$ does, first substitute
-$x_i=y_i+y_j$, $x_j=y_i-y_j$, which turns $x_ix_j$ into $y_i^2-y_j^2$
-(\cref{forms:exr:hyperbolic}). Each step is an invertible change of
-coordinates, and the method is the proof of
-\cref{forms:thm:diagonalise} made explicit.
+\emph{No square occurs, but a product does.} Let $c\ne0$ be the coefficient of
+$x_ix_j$. Substitute
+$x_i=y_i+y_j$, $x_j=y_i-y_j$. This turns $cx_ix_j$ into $c(y_i^2-y_j^2)$
+(\cref{forms:exr:hyperbolic}), and the other products give no squares; so we
+are in the first case.
+
+Both changes of coordinates are invertible: in the first case
+$x_i=y_i-\frac\ell{2a}$, and in the second one $y_i=\frac12(x_i+x_j)$,
+$y_j=\frac12(x_i-x_j)$. The first case is Step~2 of the proof of
+\cref{forms:thm:diagonalise}, with the basis vector $e_i$ as $v_1$, since
+$q(e_i)=a$.
 
 \pagelabel{forms:par:not-unique}%
-\emph{The diagonal entries are not unique}:
-$q=y_1^2-3y_2^2=y_1^2-(\sqrt3y_2)^2$.
-Replacing a basis vector $v$ with $q(v)=d\ne0$ by $cv$, $c\ne0$, multiplies
-the diagonal entry by $c^2$, since $q(cv)=c^2d$. Over $\C$ one can take
+\emph{The diagonal entries are not unique}. In the example,
+$y_1^2-3y_2^2=y_1^2-(\sqrt3y_2)^2$ over $\R$, so another basis gives
+$\diag(1,-1)$.
+In general, replacing a basis vector $v$ with $q(v)=d\ne0$ by $cv$, $c\ne0$,
+multiplies
+the diagonal entry by $c^2$, since $q(cv)=c^2d$.
+
+Over $\C$ one can take
 $c$ with $c^2=1/d$, so every non-zero diagonal entry can be made $1$.
+
 Over $\R$, $c^2>0$: with $c=1/\sqrt{\abs d}$ the entries become
 $\pm1$ or $0$, but a sign cannot be changed in this way. The next theorem
 says that it cannot be changed in any way: the numbers of positive and of
@@ -544,7 +720,7 @@ $u\in U$, $u\ne0$.
 \end{theorem}
 
 \begin{proof}
-Let $v_1,\dots,v_n$ be $\beta$-orthogonal, with $q(v_i)>0$ for $i\le p$,
+Let $v_1,\dots,v_n$ be a $\beta$-orthogonal basis, with $q(v_i)>0$ for $i\le p$,
 $q(v_i)<0$ for $p<i\le p+m$, $q(v_i)=0$ for $i>p+m$. We show that $p$ is
 the largest dimension of a subspace on which $q$ is positive definite; this
 number does not depend on the basis.
@@ -577,9 +753,17 @@ $p+m=\rank\beta$ and $z=n-\rank\beta$, which does not depend on the
 basis either (\cref{forms:def:nondegenerate}).
 \end{proof}
 
+For example, $q(x)=x_1^2+x_2^2-x_3^2$ on $\R^3$ has the signature $(2,1,0)$.
+It is positive definite on the plane $x_3=0$; it is not on $\R^3$, since
+$q(e_3)=-1$. By the theorem no change of basis turns $q$ into
+$y_1^2-y_2^2-y_3^2$, whose signature is $(1,2,0)$.
+
 Some books, Roman's for example, call the triple $(p,m,z)$ the inertia and
 the number $p-m$ the signature. The \emph{signature of a real symmetric
 matrix} $A$ is that of the form $\beta(x,y)=x\tp Ay$.
+
+The number of positive eigenvalues of $A$ is another way of counting signs. The
+two counts agree.
 
 \begin{corollary}[Signature from eigenvalues]
 \label{forms:cor:eigen-signature}
@@ -606,19 +790,40 @@ for all $x\ne0$ in $\R^n$, that is, that $A$ is positive definite.
 \end{proof}
 
 For the form $q(x)=x_1^2+4x_1x_2+x_2^2$ of \cref{forms:ex:squares}, the
-two methods give different diagonal matrices and the same signature:
-completing squares gave $\diag(1,-3)$; the eigenvalues of
-$A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$ are $3$ (on $(1,1)$)
-and $-1$ (on $(1,-1)$), giving $\diag(3,-1)$. Both have one positive
+two methods give different diagonal matrices and the same signature.
+\begin{itemize}
+  \item Completing squares gave $\diag(1,-3)$.
+  \item The eigenvalues of
+        $A=\begin{bsmallmatrix}1&2\\2&1\end{bsmallmatrix}$ are $3$ (on
+        $(1,1)$) and $-1$ (on $(1,-1)$), giving $\diag(3,-1)$.
+\end{itemize}
+Both have one positive
 and one negative entry: the signature is $(1,1,0)$. The entries
-$1,-3$ are \emph{not} eigenvalues of $A$; only their signs have a
-meaning. Note also that the signature cannot be read off the entries of
+$1,-3$ are \emph{not} the eigenvalues of $A$; what does not depend on the basis
+is how many entries are positive and how many are negative.
+
+Note also that the signature cannot be read off the signs of the entries of
 $A$: here all entries of $A$ are positive, and $q$ takes negative
 values, for instance $q(1,-1)=-2$.
 
+For $\R^2$ the signature tells the shape of the level sets. In the coordinates
+$y_1,y_2$ of an orthonormal basis of eigenvectors of $A$,
+$q=\lambda_1y_1^2+\lambda_2y_2^2$.
+\begin{itemize}
+  \item Signature $(2,0,0)$: for $c>0$ the level set $q=c$ is an ellipse (a
+        circle if $\lambda_1=\lambda_2$).
+  \item Signature $(1,1,0)$: for $c\ne0$ the level set $q=c$ is a hyperbola, and
+        $q=0$ consists of two lines, the isotropic directions.
+  \item Signature $(1,0,1)$: with $\lambda_1>0=\lambda_2$, for $c>0$ the level
+        set $q=c$ consists of the two parallel lines
+        $y_1=\pm\sqrt{c/\lambda_1}$.
+\end{itemize}
+The signatures $(0,2,0)$ and $(0,1,1)$ are those of the forms $-q$ in the first
+and the last case, and $(0,0,2)$ is that of the form $0$.
+
 \Needspace{22\baselineskip}
-\Cref{forms:fig:conics} shows the level sets of this form (right), next
-to those of a positive definite form (left).
+\Cref{forms:fig:conics} shows the first two cases: a positive definite form
+(left) and the form $x_1^2+4x_1x_2+x_2^2$ (right).
 
 \begin{figure}[H]
 \noindent
@@ -700,7 +905,8 @@ Let $A,C\in\Fmn nn$ be symmetric.
 \end{corollary}
 
 \begin{proof}
-Let $\beta(x,y)=x\tp Ay$, let $v_1,\dots,v_n$ be a $\beta$-orthogonal basis
+\emph{The normalised basis.} Let $\beta(x,y)=x\tp Ay$, with quadratic form
+$q$, let $v_1,\dots,v_n$ be a $\beta$-orthogonal basis
 of $\F^n$ (\cref{forms:thm:diagonalise}) and $d_i=q(v_i)$. Replace $v_i$ by
 $c_iv_i$ if $d_i\ne0$, with $c_i^2=1/d_i$ over $\C$ and
 $c_i=1/\sqrt{\abs{d_i}}$ over $\R$, and order the vectors. The basis is
@@ -722,6 +928,16 @@ $A$ and $C$ are congruent, they are the matrices of one form in two bases
 they have the same signature.
 \end{proof}
 
+The field matters. The matrices $\diag(1,1)$ and $\diag(1,-1)$ have the same
+rank, and they are congruent over $\C$: with $P=\diag(1,i)$,
+$P\tp\diag(1,1)P=\diag(1,i^2)=\diag(1,-1)$. They are not congruent over $\R$,
+because their signatures are $(2,0,0)$ and $(1,1,0)$.
+
+So a symmetric bilinear form $\beta$ on a complex space has no signature. The
+reason is visible on one vector: $q(iv)=i^2q(v)=-q(v)$. To keep a sign over
+$\C$ we need, as for inner products, conjugate-linearity in the second
+argument.
+
 \begin{definition}[Hermitian form]
 \label{forms:def:hermitian}
 Let $V$ be a complex vector space of dimension $n$. A \emph{Hermitian
@@ -731,14 +947,10 @@ basis $v_1,\dots,v_n$ is $A$ with $A_{ij}=h(v_i,v_j)$.
 \end{definition}
 
 Inner products over $\C$ are the Hermitian forms with $h(v,v)>0$ for
-$v\ne0$. Hermitian forms, not symmetric bilinear forms, are the right
-complex analogue of real symmetric forms when signs matter: for a
-symmetric \emph{bilinear} form on a complex space,
-$q(iv)=i^2q(v)=-q(v)$, so the sign of $q(v)$ has no meaning and there
-is no signature: up to congruence only the rank counts
-(\cref{forms:cor:classification}(i)). For a
-Hermitian form, $h(iv,iv)=i\,\conj i\,h(v,v)=h(v,v)$, and $h(v,v)$ is
-real.
+$v\ne0$. Now $h(iv,iv)=i\,\conj i\,h(v,v)=h(v,v)$, and $h(v,v)$ is
+real: its sign has a meaning. The next proposition shows that Hermitian forms
+have the properties of real symmetric forms, with $\conj P$ in one place of the
+formula for a change of basis.
 
 \begin{proposition}[Hermitian forms]
 \label{forms:prop:hermitian}
@@ -761,19 +973,25 @@ $\mathcal B$.
 \end{proposition}
 
 \begin{proof}
-(i) By the Hermitian symmetry, then linearity in the first argument,
-$h(u,cv)=\conj{h(cv,u)}=\conj{c\,h(v,u)}=\conj c\,\conj{h(v,u)}
-=\conj c\,h(u,v)$, and
-$h(u,v+w)=\conj{h(v+w,u)}=\conj{h(v,u)}+\conj{h(w,u)}
-=h(u,v)+h(u,w)$. The number $h(v,v)=\conj{h(v,v)}$ is real, and
-$A_{ji}=h(v_j,v_i)=\conj{h(v_i,v_j)}=\conj{A_{ij}}$, that is $A^*=A$.
+(i) \emph{The second argument.} By the Hermitian symmetry, then linearity in
+the first argument,
+\begin{align*}
+  h(u,cv)&=\conj{h(cv,u)}=\conj{c\,h(v,u)}=\conj c\,\conj{h(v,u)}
+  =\conj c\,h(u,v),\\
+  h(u,v+w)&=\conj{h(v+w,u)}=\conj{h(v,u)}+\conj{h(w,u)}
+  =h(u,v)+h(u,w).
+\end{align*}
+
+\emph{The matrix.} The number $h(v,v)=\conj{h(v,v)}$ is real, and
+$A_{ji}=h(v_j,v_i)=\conj{h(v_i,v_j)}=\conj{A_{ij}}$, that is, $A^*=A$.
 Expanding $u=\sum_ix_iv_i$ and $v=\sum_jy_jv_j$, linearly in the first
 argument and conjugate-linearly in the second,
 \[
   h(u,v)=\sum_{i,j}x_i\conj{y_j}\,h(v_i,v_j)
   =\sum_{i,j}x_iA_{ij}\conj{y_j}=x\tp A\conj y.
 \]
-With the coordinate columns $\tilde x$, $\tilde y$ in
+
+\emph{Change of basis.} With the coordinate columns $\tilde x$, $\tilde y$ in
 $\widetilde{\mathcal B}$, $x=P\tilde x$ and $y=P\tilde y$ (as in the proof
 of \cref{forms:prop:matrix}), so $\conj y=\conj P\,\conj{\tilde y}$ and
 $h(u,v)=\tilde x\tp(P\tp A\conj P)\conj{\tilde y}$. Taking for $u$ and $v$
@@ -787,12 +1005,16 @@ $\widetilde{\mathcal B}$.
 product is self-adjoint, hence normal, so $A=QDQ^*$ with $Q$ unitary and
 $D=\diag(\lambda_1,\dots,\lambda_n)$ (\cref{normal:thm:complex-spectral});
 the $\lambda_k$ are the eigenvalues of $A$, with multiplicity, and are
-real (\cref{normal:prop:self-adjoint}). Let $\widetilde{\mathcal B}$ be the
+real (\cref{normal:prop:self-adjoint}).
+
+Let $\widetilde{\mathcal B}$ be the
 basis with change-of-basis matrix $P=\conj Q$ (invertible, with inverse
 $Q\tp$, the conjugate of $Q^*=Q^{-1}$). By (i) the matrix of $h$ in
 $\widetilde{\mathcal B}$ is $P\tp A\conj P=Q^*AQ=D$: the vectors $u_k$ of
 $\widetilde{\mathcal B}$ satisfy
-$h(u_i,u_j)=0$ for $i\ne j$ and $h(u_k,u_k)=\lambda_k$. Put
+$h(u_i,u_j)=0$ for $i\ne j$ and $h(u_k,u_k)=\lambda_k$.
+
+Put
 $w_k=\abs{\lambda_k}^{-1/2}u_k$ if $\lambda_k\ne0$ and $w_k=u_k$
 otherwise; then $h(w_k,w_k)=\abs{\lambda_k}^{-1}\lambda_k=\pm1$, or $0$.
 
@@ -805,12 +1027,16 @@ $i\ne j$, for all complex $x_i$,
   =\sum_{i,j}x_i\conj{x_j}\,h(w_i,w_j)=\sum_i\abs{x_i}^2h(w_i,w_i).
 \]
 On $\spn(w_1,\dots,w_p)$ this value is $>0$ unless all $x_i=0$; on
-$N=\spn(w_{p+1},\dots,w_n)$, of dimension $n-p$, it is $\le0$. If
-$h(u,u)>0$ for all non-zero $u$ in a subspace $U$, then
+$N=\spn(w_{p+1},\dots,w_n)$, of dimension $n-p$, it is $\le0$.
+
+If $U$ is a subspace with $h(u,u)>0$ for every $u\in U$, $u\ne0$, then
 $U\cap N=\{0\}$, so $\dim U+\dim N\le n$ (\cref{dimension:thm:sum}) and
-$\dim U\le p$. So $p$ is the largest dimension of a subspace on which
-$h(u,u)>0$ for $u\ne0$, and this number does not depend on the basis.
-Applied to $-h$, the same holds for $m$, and $z=n-p-m$. Finally the
+$\dim U\le p$. So $p$ is the largest dimension of such a subspace, and this
+number does not depend on the basis.
+
+Applied to $-h$, the same holds for $m$, and $z=n-p-m$.
+
+Finally the
 basis $u_1,\dots,u_n$ of (ii) has $h(u_i,u_j)=0$ for $i\ne j$ and
 $h(u_k,u_k)=\lambda_k$; computing $p$, $m$, $z$ in this basis shows
 that they count the positive, negative and zero eigenvalues of $A$.
@@ -839,9 +1065,12 @@ The matrix of $\omega$ in the
 standard basis is $\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}$,
 which is invertible: $\omega$ is non-degenerate. The theorem of this
 section says that every non-degenerate alternating form is a sum of
-copies of this one. For such a form $\omega(v,v)=0$ for every vector $v$. A
-basis with $\omega(v_i,v_j)=0$ for $i\ne j$ would give the matrix $0$, and
-there are no signs to count; the right notion of a good basis is different.
+copies of this one.
+
+What is a good basis for an alternating form? Not one with
+$\omega(v_i,v_j)=0$ for $i\ne j$: as also $\omega(v_i,v_i)=0$, the matrix
+would be $0$. Instead we look for vectors that go in pairs $e_i,f_i$ with
+$\omega(e_i,f_i)=1$, all the other values being $0$.
 
 \Needspace{18\baselineskip}
 \Cref{forms:fig:area} shows the oriented area $\omega(x,y)$ for two
@@ -894,7 +1123,9 @@ $J=\begin{bsmallmatrix}0&I_m\\-I_m&0\end{bsmallmatrix}$.
 
 \begin{proof}
 By strong induction on $n$: we assume the theorem for all spaces of
-dimension less than $n$. If $n=0$, there is nothing to prove; $n=1$ is
+dimension less than $n$. As in the proof of \cref{forms:thm:diagonalise} we
+split off a part and continue in a complement, but here the part is a plane. If
+$n=0$, there is nothing to prove; $n=1$ is
 impossible, since an alternating form on a line is $0$
 ($\omega(av,bv)=ab\,\omega(v,v)=0$), which is degenerate.
 
@@ -905,8 +1136,8 @@ non-degenerate, its radical is $\{0\}$
 (\cref{forms:prop:nondegenerate}), so $e_1$ is not in the radical:
 there is $w$ with $\omega(e_1,w)\ne0$. Put $f_1=w/\omega(e_1,w)$; then
 $\omega(e_1,f_1)=1$ and, by antisymmetry, $\omega(f_1,e_1)=-1$. The
-vectors $e_1,f_1$ are independent: $e_1\ne0$, and if $f_1=ce_1$, then
-$\omega(e_1,f_1)=c\,\omega(e_1,e_1)=0\ne1$.
+vectors $e_1,f_1$ are independent: $e_1\ne0$, and $f_1=ce_1$ is impossible,
+because $\omega(e_1,ce_1)=c\,\omega(e_1,e_1)=0\ne1$.
 
 \emph{Step 2: a complement.} Let
 \[
@@ -915,30 +1146,39 @@ $\omega(e_1,f_1)=c\,\omega(e_1,e_1)=0\ne1$.
 $W$ is the kernel of the linear map $\Psi\colon V\to\F^2$,
 $\Psi(v)=(\omega(v,e_1),\omega(v,f_1))$. As $\Psi(e_1)=(0,1)$ and
 $\Psi(f_1)=(-1,0)$ span $\F^2$, $\Psi$ is surjective, and
-$\dim W=n-2$ (\cref{linear-maps:thm:rank-nullity}). Moreover
+$\dim W=n-2$ (\cref{linear-maps:thm:rank-nullity}).
+
+Moreover
 $\spn(e_1,f_1)\cap W=\{0\}$: for $v=ae_1+bf_1$,
 $\Psi(v)=a(0,1)+b(-1,0)=(-b,a)$, which is $0$ only if $a=b=0$. So the
 sum $\spn(e_1,f_1)+W$ is direct, of dimension $2+(n-2)=n$, and
 $V=\spn(e_1,f_1)\oplus W$.
 
 \emph{Step 3: the restriction to $W$.} The restriction of $\omega$ to $W$ is
-an alternating form on $W$, and it is non-degenerate. To see this, let
+an alternating form on $W$. We show that its radical is $\{0\}$. Let
 $x\in W$ with $\omega(x,y)=0$ for all $y\in W$. Also
 $\omega(x,e_1)=\omega(x,f_1)=0$ by the definition of $W$. Every $v\in V$
 is $v=ae_1+bf_1+y$ with $y\in W$ (Step~2), so
-$\omega(x,v)=a\,\omega(x,e_1)+b\,\omega(x,f_1)+\omega(x,y)=0$: $x$ is
-in the radical of $\omega$, hence $x=0$. By \cref{forms:prop:nondegenerate}
+\[
+  \omega(x,v)=a\,\omega(x,e_1)+b\,\omega(x,f_1)+\omega(x,y)=0.
+\]
+So $x$ is in the radical of $\omega$, and $x=0$. Therefore, by
+\cref{forms:prop:nondegenerate}
 in the space $W$, the restriction is non-degenerate.
 
 \emph{Step 4: induction.} By the induction hypothesis
 (as $\dim W=n-2<n$), $\dim W$ is even, $n-2=2(m-1)$ for an integer
 $m\ge1$, and $W$ has a symplectic
 basis $e_2,\dots,e_m,f_2,\dots,f_m$; so $n=2m$. Adding $e_1,f_1$ gives
-a basis of $V$, because $V=\spn(e_1,f_1)\oplus W$. It is symplectic: for
-$j\ge2$, $e_j,f_j\in W$ give
-$\omega(e_j,e_1)=\omega(e_j,f_1)=\omega(f_j,e_1)=\omega(f_j,f_1)=0$, hence
-by antisymmetry $\omega(e_1,e_j)=\omega(e_1,f_j)=\omega(f_1,e_j)=
-\omega(f_1,f_j)=0$; and $\omega(e_1,f_1)=1$ by Step~1.
+a basis of $V$, because $V=\spn(e_1,f_1)\oplus W$.
+
+This basis is symplectic. First, $\omega(e_1,f_1)=1$ by Step~1. For $j\ge2$ the
+vectors $e_j$ and $f_j$ are in $W$, so
+\[
+  \omega(e_j,e_1)=\omega(e_j,f_1)=\omega(f_j,e_1)=\omega(f_j,f_1)=0,
+\]
+and by antisymmetry the values with the two arguments exchanged are $0$ too.
+The other relations are those of the symplectic basis of $W$.
 \end{proof}
 
 The matrix $J$ is read off the relations, with the basis ordered
@@ -948,14 +1188,104 @@ $\omega(f_i,e_j)=-\omega(e_j,f_i)=-\delta_{ij}$ is $-I_m$, and the two
 other blocks are $0$. For $m=1$, $J$ is the matrix of the determinant
 form on $\F^2$.
 
-The hypothesis of non-degeneracy is needed for the conclusion on the
-dimension: the zero form is alternating on a space of any dimension.
+\begin{example}[A symplectic basis of $\R^4$]
+\label{forms:ex:symplectic}
+Let $\omega(x,y)=x\tp Ay$ on $\R^4$ with
+\[
+  A=\begin{bmatrix}0&1&1&0\\-1&0&0&0\\-1&0&0&1\\0&0&-1&0\end{bmatrix},
+\]
+that is, $\omega(x,y)=x_1y_2-x_2y_1+x_1y_3-x_3y_1+x_3y_4-x_4y_3$. We write
+$\epsilon_1,\dots,\epsilon_4$ for the standard basis and follow the proof.
 
-On $\R^{2m}$ with coordinates $(q_1,\dots,q_m,p_1,\dots,p_m)$, the standard
-symplectic form $\omega(x,y)=x\tp Jy=\sum_i(q_i(x)p_i(y)-p_i(x)q_i(y))$ is
-the form of Hamiltonian mechanics; it is the sum over $i$ of the oriented
-areas (as in \cref{forms:fig:area}) of the projections of $x$ and $y$ to the
-$(q_i,p_i)$-planes.
+\emph{First pair.} Take $e_1=\epsilon_1$. As
+$\omega(\epsilon_1,\epsilon_2)=A_{12}=1$, we can take $f_1=\epsilon_2$.
+
+\emph{Complement.} From the formula for $\omega$,
+$\omega(v,\epsilon_1)=-v_2-v_3$ and $\omega(v,\epsilon_2)=v_1$. So
+\[
+  W=\{v:v_1=0,\ v_2+v_3=0\}
+  =\spn\bigl((0,1,-1,0),(0,0,0,1)\bigr).
+\]
+
+\emph{Second pair.} Take $e_2=(0,1,-1,0)$ in $W$, and $w=(0,0,0,1)$. Only the
+term $x_3y_4$ is not $0$, and $\omega(e_2,w)=(-1)\cdot1=-1$. So
+$f_2=w/(-1)=(0,0,0,-1)$.
+
+The basis $e_1,e_2,f_1,f_2$ is symplectic. In particular $\omega$ is
+non-degenerate, since its matrix in this basis is $J$, which is invertible.
+\end{example}
+
+The hypothesis of non-degeneracy is needed for the conclusion on the
+dimension: the zero form is alternating on a space of any dimension. For a
+degenerate form one separates the radical first.
+
+\begin{proposition}[Normal form of an alternating form]
+\label{forms:prop:alternating-normal}
+Let $\omega$ be an alternating form on $V$, with radical $R$, and
+$r=\rank\omega$.
+\begin{enumerate}
+  \item If $W$ is a complement of $R$ in $V$, the restriction of $\omega$ to
+        $W$ is non-degenerate.
+  \item The rank $r=2m$ is even, and $V$ has a basis
+        $e_1,\dots,e_m,f_1,\dots,f_m,g_1,\dots,g_{n-2m}$ in which
+        $\omega(e_i,f_j)=\delta_{ij}$,
+        $\omega(e_i,e_j)=\omega(f_i,f_j)=0$, and the vectors $g_k$ form a
+        basis of $R$. The matrix of $\omega$ in this basis is
+        $\begin{bsmallmatrix}J&0\\0&0\end{bsmallmatrix}$, with $J$ of size
+        $2m$.
+  \item Let $A,C\in\Fmn nn$ be matrices of alternating forms, that is,
+        $A\tp=-A$, $C\tp=-C$, with zeros on the diagonals. Then $A$ and $C$
+        are congruent if and only if they have the same rank.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $x\in W$ with $\omega(x,y)=0$ for all $y\in W$. For $g\in R$,
+$\omega(x,g)=-\omega(g,x)=0$ by the definition of the radical. Every $v\in V$
+is $v=g+y$ with $g\in R$ and $y\in W$, so
+$\omega(x,v)=\omega(x,g)+\omega(x,y)=0$. Hence $x\in R\cap W=\{0\}$. The
+radical of the restriction is $\{0\}$; therefore, by
+\cref{forms:prop:nondegenerate} in the space $W$, the restriction is
+non-degenerate.
+
+(ii) Let $W$ be a complement of $R$ (\cref{dimension:prop:complement}). By (i)
+and \cref{forms:thm:symplectic}, $\dim W=2m$ is even, and $W$ has a symplectic
+basis $e_1,\dots,e_m,f_1,\dots,f_m$. By \cref{forms:prop:nondegenerate},
+$\dim R=n-r$; so $r=n-\dim R=\dim W=2m$. Add a basis $g_1,\dots,g_{n-2m}$ of
+$R$: this gives a basis of $V=W\oplus R$. The values $\omega(g_k,v)$ are $0$
+for all $v\in V$, and so are the values $\omega(v,g_k)=-\omega(g_k,v)$. This
+gives the zero blocks of the matrix.
+
+(iii) Two congruent matrices have the same rank
+(\cref{forms:lem:congruent-rank}). Conversely, let $\rank A=\rank C=2m$. By
+(ii) for the forms $x\tp Ay$ and $x\tp Cy$ on $\F^n$, and by
+\cref{forms:prop:congruent}(ii), $A$ and $C$ are both congruent to
+$\begin{bsmallmatrix}J&0\\0&0\end{bsmallmatrix}$ with $J$ of size $2m$; so they
+are congruent to each other.
+\end{proof}
+
+So an alternating form is described, up to the choice of a basis, by the two
+numbers $n$ and $r$. For example, on $\R^3$ let
+\[
+  \omega(x,y)=x_1y_2-x_2y_1+x_2y_3-x_3y_2,\qquad
+  A=\begin{bmatrix}0&1&0\\-1&0&1\\0&-1&0\end{bmatrix}.
+\]
+The rank is even and not $0$, so it is $2$. We have
+$\omega(x,y)=-x_2y_1+(x_1-x_3)y_2+x_2y_3$, which is $0$ for all $y$ if and only
+if $x_2=0$ and $x_1=x_3$. So the radical is spanned by $g=(1,0,1)$. With
+$e=(1,0,0)$ and $f=(0,1,0)$, $\omega(e,f)=1$; the matrix of $\omega$ in the
+basis $e,f,g$ is $\begin{bsmallmatrix}0&1&0\\-1&0&0\\0&0&0\end{bsmallmatrix}$.
+
+The most important example is the \emph{standard symplectic form} of
+$\R^{2m}$, $\omega(x,y)=x\tp Jy$. In Hamiltonian mechanics the first $m$
+coordinates of a vector $x$ are positions, written $q_1(x),\dots,q_m(x)$, and
+the last $m$ are momenta, written $p_1(x),\dots,p_m(x)$. In this notation
+\[
+  \omega(x,y)=\sum_{i=1}^m\bigl(q_i(x)p_i(y)-p_i(x)q_i(y)\bigr).
+\]
+This is the sum over $i$ of the oriented
+areas (as in \cref{forms:fig:area}) of the parallelograms on the projections of
+$x$ and $y$ to the $(q_i,p_i)$-planes.
 
 \begin{mlthread}
 At a critical point $a\in\R^n$ of a twice differentiable loss $L$, the
@@ -1016,7 +1346,7 @@ Gauss's algorithm). \textbf{Loehr.} Chapter~14 (bilinear forms).
         is given by the signs of the eigenvalues of the matrix of the form,
         in any basis. Hermitian forms have a signature in the same way.
   \item A non-degenerate alternating form lives in even dimension and has
-        a symplectic basis.
+        a symplectic basis. The rank of every alternating form is even.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1027,18 +1357,22 @@ Gauss's algorithm). \textbf{Loehr.} Chapter~14 (bilinear forms).
 \label{forms:exr:parts}
 Let $\beta(x,y)=x_1y_2-2x_2y_1+x_2y_2$ on $\R^2$. Find its matrix, and
 write $\beta$ as the sum of a symmetric and an alternating form.
+\hint{$A=\frac12(A+A\tp)+\frac12(A-A\tp)$.}
 \end{exercise}
 
 \begin{exercise}[Completing squares]
 \label{forms:exr:squares}
 Diagonalise $q(x)=x_1^2+4x_1x_2+x_2^2+2x_2x_3$ on $\R^3$ by completing
-squares, and find its signature.
+squares, give a $\beta$-orthogonal basis, and find the signature.
+\hint{treat $x_1$ first, then $x_2$; for the basis, express $x$ by the new
+coordinates, as in \cref{forms:ex:squares}.}
 \end{exercise}
 
 \begin{exercise}[The hyperbolic plane]
 \label{forms:exr:hyperbolic}
 Find the signature of $q(x)=x_1x_2$ on $\R^2$, and a $\beta$-orthogonal
 basis.
+\hint{$x_1x_2$ is a difference of two squares.}
 \end{exercise}
 
 \begin{exercise}[Positive definite $2\times2$ matrices]
@@ -1046,18 +1380,24 @@ basis.
 Show that the real symmetric matrix $\begin{bsmallmatrix}a&b\\b&c
 \end{bsmallmatrix}$ is positive definite if and only if $a>0$ and
 $ac-b^2>0$.
+\hint{for one direction, $ac-b^2$ is the product of the eigenvalues; for the
+other one, complete the square.}
 \end{exercise}
 
 \begin{exercise}[A critical point]
 \label{forms:exr:critical}
 Classify the critical point $(0,0)$ of $f(x,y)=x^2+3xy+y^2$, using the
-signature of its Hessian.
+signature of its Hessian matrix (the matrix of the second partial derivatives
+of $f$ at the point).
+\hint{\cref{forms:cor:eigen-signature}.}
 \end{exercise}
 
 \begin{exercise}[Odd dimension]
 \label{forms:exr:odd}
 Let $2\ne0$ in $\F$. Show directly, using determinants, that an
 alternating form on a space of odd dimension is degenerate.
+\hint{compare $\det A$ with $\det A\tp$. (For every field the result is
+contained in \cref{forms:thm:symplectic}.)}
 \end{exercise}
 
 \begin{exercise}[Characteristic $2$]
@@ -1065,4 +1405,6 @@ alternating form on a space of odd dimension is degenerate.
 On $\F_2^2$ let $\beta(x,y)=x_1y_2+x_2y_1$. Show that $\beta$ is
 symmetric and non-zero, that $\beta(v,v)=0$ for all $v$, and that
 $\F_2^2$ has no $\beta$-orthogonal basis.
+\hint{what would the diagonal entries of the matrix of $\beta$ in such a basis
+be?}
 \end{exercise}

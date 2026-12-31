@@ -1,239 +1,542 @@
 % Essentials of Chapter 11: The Singular Value Decomposition
-\esschapter{ch:svd}{The Singular Value Decomposition}{Every linear map
-between finite-dimensional inner product spaces sends a suitable
-orthonormal basis $e_k$ to pairwise orthogonal vectors, $\sigma_kf_k$ or
-$0$: $A=U\Sigma V^*$, where the singular values $\sigma_k$ are the square
-roots of the eigenvalues of $A^*A$. The largest is the operator
-norm, and their squares add up to the squared Frobenius norm. The SVD gives
-the pseudo-inverse, hence the minimal-norm least-squares solution;
-truncating it gives a best approximation of low rank (Eckart--Young);
+\esschapter{ch:svd}{The Singular Value Decomposition}{Every linear map between
+finite-dimensional inner product spaces sends the vectors of a suitable
+orthonormal basis to multiples $\sigma_kf_k$ of orthonormal vectors, or to $0$;
+for a matrix, $A=U\Sigma V^*$. The singular values $\sigma_k$ are the square
+roots of the eigenvalues of $A^*A$. The largest one is the operator norm, and
+the sum of their squares is the squared Frobenius norm. The decomposition gives
+the pseudo-inverse, hence the shortest least-squares solution; cut after $k$
+terms, it gives a best approximation of rank at most $k$ (Eckart--Young);
 applied to centred data, it gives the principal components.}
 
 \esssection{The decomposition}
 
 \begin{essdef}[3]{Singular values}{svd:def:singular-values}
-Let $V$, $W$ be finite-dimensional inner product spaces over $\K$, of
-dimensions $n$ and $m$, and $T\in\Lin(V,W)$. The singular values of $T$ are
-the square roots of the eigenvalues of the positive operator $T^*T\in\Lin(V)$,
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$,
+with $\dim V=n$, and $T\in\Lin(V,W)$. The \emph{singular values} of $T$ are the
+square roots of the eigenvalues of the positive operator $T^*T\in\Lin(V)$,
 repeated according to multiplicity and in decreasing order:
-$\sigma_1\ge\dots\ge\sigma_n\ge0$.
+\[
+  \sigma_1\ge\sigma_2\ge\dots\ge\sigma_n\ge0 .
+\]
+The singular values of an $m\times n$ matrix $A$ are those of the map
+$x\mapsto Ax$, with the standard inner products: the square roots of the
+eigenvalues of $A^*A$.
 
-The singular values of a matrix $A\in\K^{m\times n}$ are those of the map
-$x\mapsto Ax$ from $\K^n$ to $\K^m$ (standard inner products): the square
-roots of the eigenvalues of $A^*A$.
+\emph{Example.} For $A=\begin{bmatrix}2&0\\0&-3\end{bmatrix}$,
+$A^*A=\diag(4,9)$, so $\sigma_1=3$ and $\sigma_2=2$.
 \end{essdef}
 
-\begin{essthm}[3]{Singular value decomposition}{svd:thm:svd}
-Let $V$, $W$ be finite-dimensional inner product spaces over $\K$, of
-dimensions $n$ and $m$, let $T\in\Lin(V,W)$ and $r=\rank T$. There are
+\begin{essthm}[3]{Singular value decomposition of a linear map}{svd:thm:svd}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$,
+with $\dim V=n$ and $\dim W=m$. Let $T\in\Lin(V,W)$ and $r=\rank T$. There are
 orthonormal bases $e_1,\dots,e_n$ of $V$ and $f_1,\dots,f_m$ of $W$ with
-$Te_k=\sigma_kf_k$ for $k\le r$ and $Te_k=0$ for $k>r$, where
-$\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular values. So
-$Tv=\sum_{k\le r}\sigma_k\inner v{e_k}f_k$, and $T^*f_k=\sigma_ke_k$ for
-$k\le r$, $T^*f_k=0$ for $k>r$.
+\[
+  Te_k=\sigma_kf_k\quad(k\le r),\qquad Te_k=0\quad(k>r),
+\]
+where $\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular values of $T$.
+So the rank of $T$ is the number of its non-zero singular values.
 
-In matrix form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with
-unitary matrices $U\in\K^{m\times m}$ (its columns are those of the $f_k$)
-and $V\in\K^{n\times n}$ (its columns are those of the $e_k$; here $V$ is a
-matrix, not the space) and $\Sigma\in\R^{m\times
-n}$ zero except $\Sigma_{kk}=\sigma_k$, $k\le\min(m,n)$. Equivalently
-$A=\sum_{k\le r}\sigma_kf_ke_k^*$.
+Consequently, for $v\in V$,
+\[
+  Tv=\sum_{k=1}^r\sigma_k\inner v{e_k}f_k,
+\]
+and $T^*f_k=\sigma_ke_k$ for $k\le r$, $T^*f_k=0$ for $k>r$.
 \end{essthm}
 
-\begin{essproof}[3]{Diagonalise $T^*T$, then normalise the images}{svd:thm:svd}
-The setting is that of \bk{svd:thm:svd}. \emph{Step 1.} The spectral theorem
-gives an orthonormal basis $e_k$ with $T^*Te_k=\sigma_k^2e_k$. \emph{Step 2.}
-$\inner{Te_j}{Te_k}=\inner{T^*Te_j} {e_k}=\sigma_j^2\delta_{jk}$, so the
-$Te_k$ are orthogonal with $\norm{Te_k}=\sigma_k$; exactly $r$ of them are
-non-zero. \emph{Step 3.} $f_k=Te_k/\sigma_k$ for $k\le r$ are orthonormal;
-extend them to an orthonormal basis of $W$.
+\begin{essthm}[3]{Singular value decomposition of a matrix}{svd:thm:svd}
+Let $\K$ be $\R$ or $\C$. Every matrix $A\in\K^{m\times n}$ of rank $r$ is
+\[
+  A=U\Sigma V^*=\sum_{k=1}^r\sigma_k\,f_ke_k^* ,
+\]
+where:
+\begin{itemize}
+  \item $V\in\K^{n\times n}$ is unitary; its columns are those of an orthonormal
+        basis $e_1,\dots,e_n$ of $\K^n$, the \emph{right singular vectors};
+  \item $U\in\K^{m\times m}$ is unitary; its columns are those of an orthonormal
+        basis $f_1,\dots,f_m$ of $\K^m$, the \emph{left singular vectors};
+  \item $\Sigma\in\R^{m\times n}$ has the entries $\Sigma_{kk}=\sigma_k$, the
+        singular values of $A$, for $k\le\min(m,n)$, and zeros elsewhere.
+\end{itemize}
+\inwords{an isometry, then a stretch along the coordinate axes, then another
+isometry.}
+\end{essthm}
+
+\begin{essproof}[2]{Diagonalise $T^*T$, then normalise the
+images}{svd:thm:svd}
+Let $T\in\Lin(V,W)$ have rank $r$, with $V$, $W$ finite-dimensional inner
+product spaces, $\dim V=n$. We look for orthonormal bases $(e_k)$ of $V$ and
+$(f_k)$ of $W$ with $Te_k=\sigma_kf_k$ for $k\le r$ and $Te_k=0$ for $k>r$.
+
+\emph{Step 1.} The operator $T^*T$ is positive. By the spectral theorem, $V$ has
+an orthonormal basis $e_1,\dots,e_n$ with $T^*Te_k=\sigma_k^2e_k$ and
+$\sigma_1\ge\dots\ge\sigma_n\ge0$.
+
+\emph{Step 2.} For all $j,k$,
+$\inner{Te_j}{Te_k}=\inner{T^*Te_j}{e_k}=\sigma_j^2\inner{e_j}{e_k}$. So the
+vectors $Te_k$ are pairwise orthogonal, and $\norm{Te_k}=\sigma_k$.
+
+\emph{Step 3.} For $\sigma_k>0$ put $f_k=Te_k/\sigma_k$. These vectors are
+orthonormal and span $\Img T$; so there are $r$ of them, and $\sigma_k>0$
+exactly for $k\le r$.
+
+\emph{Step 4.} Extend $f_1,\dots,f_r$ to an orthonormal basis of $W$.
 \end{essproof}
 
-\begin{essthm}[2]{Any such form shows the singular values}{svd:prop:converse}
-Let $V$, $W$ be finite-dimensional inner product spaces over $\K$, of
-dimensions $n$ and $m$, and $T\in\Lin(V,W)$. If $(e_k)_{k\le n}$ and
-$(f_k)_{k\le m}$ are orthonormal bases of $V$ and $W$, $p\le\min(m,n)$,
-$s_1,\dots,s_p\ge0$, $Te_k=s_kf_k$ for $k\le p$ and $Te_k=0$ for $k>p$, then
-the singular values of $T$ are the $s_k$ in decreasing order, completed by
-zeros.
-\end{essthm}
-
-\begin{essex}[3]{A $2\times2$ SVD}{svd:ex:svd}
-For $A=\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$,
-$A\tp A=\begin{bsmallmatrix}25&20\\20&25\end{bsmallmatrix}$ has eigenvalues
-$45$ and $5$, with $e_1=\frac1{\sqrt2}(1,1)$, $e_2=\frac1{\sqrt2}(1,-1)$. So
-the singular values are $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$, and
-$f_1=Ae_1/\sigma_1=\frac{(1,3)}{\sqrt{10}}$,
-$f_2=Ae_2/\sigma_2=\frac{(3,-1)}{\sqrt{10}}$. The eigenvalues of $A$ are $3$
-and $5$: the singular values are not the eigenvalues.
-\end{essex}
-
-\begin{essmethod}[3]{compute an SVD}
+\begin{essmethod}[2]{compute a singular value decomposition by hand}
+Input: $A\in\K^{m\times n}$ of rank $r$. Output: $U$, $\Sigma$, $V$ with
+$A=U\Sigma V^*$.
 \begin{steps}
-  \item For $A\in\K^{m\times n}$ of rank $r$, diagonalise $A^*A$ orthogonally:
-        eigenvalues $\sigma_k^2$ in decreasing order, orthonormal eigenvectors
-        $e_k$.
-  \item For $\sigma_k>0$, put $f_k=Ae_k/\sigma_k$; they are orthonormal.
-  \item Complete the $f_k$ to an orthonormal basis of $\K^m$ if $r<m$; then
-        $A=U\Sigma V^*$, where the columns of $U$ are those of
-        $f_1,\dots,f_m$, the columns of $V$ those of $e_1,\dots,e_n$, and
-        $\Sigma\in\R^{m\times n}$ is zero except $\Sigma_{kk}=\sigma_k$.
+  \item Find an orthonormal basis $e_1,\dots,e_n$ of eigenvectors of $A^*A$,
+        with the eigenvalues in decreasing order. Their columns form $V$.
+  \item The singular values $\sigma_k$ are the square roots of the eigenvalues.
+        They are the entries $\Sigma_{kk}$ of the $m\times n$ matrix $\Sigma$.
+  \item For $\sigma_k>0$, put $f_k=Ae_k/\sigma_k$. These vectors are
+        orthonormal.
+  \item If $r<m$, complete them to an orthonormal basis $f_1,\dots,f_m$ of
+        $\K^m$. The columns of $U$ are those of $f_1,\dots,f_m$.
 \end{steps}
 \end{essmethod}
 
+\begin{essex}[2]{A $2\times2$ singular value decomposition}{svd:ex:svd}
+Let $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$. Then
+$A\tp A=\begin{bmatrix}25&20\\20&25\end{bmatrix}$ has the eigenvalues $45$ and
+$5$, with the unit eigenvectors $e_1=\frac1{\sqrt2}(1,1)$ and
+$e_2=\frac1{\sqrt2}(1,-1)$.
+
+So $\sigma_1=\sqrt{45}=3\sqrt5$ and $\sigma_2=\sqrt5$. The normalised images are
+$f_1=Ae_1/\sigma_1=\frac1{\sqrt{10}}(1,3)$ and
+$f_2=Ae_2/\sigma_2=\frac1{\sqrt{10}}(3,-1)$. In matrix form,
+\[
+  \begin{bmatrix}3&0\\4&5\end{bmatrix}
+  =\frac1{\sqrt{10}}\begin{bmatrix}1&3\\3&-1\end{bmatrix}
+  \begin{bmatrix}3\sqrt5&0\\0&\sqrt5\end{bmatrix}
+  \frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+\]
+The eigenvalues of $A$ are $3$ and $5$: they are not the singular values.
+\end{essex}
+
+\begin{essex}[1]{A $3\times2$ singular value decomposition}{svd:ex:tall}
+Let $M=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}$. Then
+$M\tp M=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has the eigenvalues $3$ and $1$.
+So $\sigma_1=\sqrt3$, $\sigma_2=1$, with $e_1=\frac1{\sqrt2}(1,1)$,
+$e_2=\frac1{\sqrt2}(1,-1)$, $f_1=\frac1{\sqrt6}(1,1,2)$ and
+$f_2=\frac1{\sqrt2}(1,-1,0)$.
+
+Here $r=2<3$, and $f_3=\frac1{\sqrt3}(1,1,-1)$ completes the basis of $\R^3$. As
+a sum of matrices of rank one,
+\[
+  M=\sqrt3\,f_1e_1\tp+f_2e_2\tp
+  =\frac12\begin{bmatrix}1&1\\1&1\\2&2\end{bmatrix}
+  +\frac12\begin{bmatrix}1&-1\\-1&1\\0&0\end{bmatrix}.
+\]
+\end{essex}
+
 \begin{esspitfall}
-\begin{tight}
-  \item Singular values are not the absolute values of the eigenvalues in
-        general: $\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ has
-        eigenvalues $0,0$ and singular values $1,0$. They are for normal
-        operators over $\C$ and self-adjoint ones over $\R$; over $\R$ the
-        rotation by $\frac\pi2$ has singular values $1,1$ and no eigenvalue
-        (\exr{svd:exr:normal}).
-  \item The singular vectors of a linear map $T$ between finite-dimensional
-        inner product spaces are not unique: a sign can be changed, or a basis
-        of an eigenspace of $T^*T$ rotated: for $T=\id$ on $\R^2$, every
-        orthonormal basis $e_1,e_2$ gives an SVD with $f_k=e_k$ and
-        $\sigma_1=\sigma_2=1$. The singular values, and the
-        pseudo-inverse, do not depend on this choice
-        (\bk{svd:def:singular-values},
-        \bk{svd:thm:pinv}).
-\end{tight}
+\emph{Singular values are not eigenvalues.} The matrix
+$\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has the eigenvalues $0,0$ and the
+singular values $1,0$. The quarter turn $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$
+has no real eigenvalue; its singular values are $1,1$. For a normal operator
+over $\C$, or a self-adjoint one over $\R$, the singular values are the absolute
+values of the eigenvalues (\exr{svd:exr:normal}).
+
+\emph{The singular vectors are not unique.} A pair $(e_k,f_k)$ can be replaced
+by $(-e_k,-f_k)$, and there is more freedom when a singular value is repeated.
+For the identity of $\R^2$, every orthonormal basis $e_1,e_2$, with $f_k=e_k$,
+gives a singular value decomposition. The singular values are unique.
 \end{esspitfall}
 
-\esssection{Norms and the pseudo-inverse}
+\begin{essthm}[1]{Any diagonal form shows the singular
+values}{svd:prop:converse}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$, of
+dimensions $n$ and $m$, with orthonormal bases $e_1,\dots,e_n$ and
+$f_1,\dots,f_m$. Let $T\in\Lin(V,W)$, $p\le\min(m,n)$ and $s_1,\dots,s_p\ge0$
+with
+\[
+  Te_k=s_kf_k\quad(k\le p),\qquad Te_k=0\quad(k>p).
+\]
+Then the singular values of $T$ are $s_1,\dots,s_p$ in decreasing order,
+completed by $n-p$ zeros.
+\end{essthm}
+
+\begin{essthm}[1]{Image of the unit sphere}{svd:prop:ellipsoid}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\K=\R$ or $\C$,
+and let $T\in\Lin(V,W)$ have rank $r\ge1$, singular values
+$\sigma_1\ge\dots\ge\sigma_r>0$ and left singular vectors $f_1,\dots,f_r$. The
+set $\{Tv:\norm v=1\}$ consists of the vectors $\sum_{k\le r}b_kf_k$,
+$b_k\in\K$, with
+\begin{enumerate}
+  \item $\sum_{k\le r}\abs{b_k}^2/\sigma_k^2=1$, if $T$ is injective;
+  \item $\sum_{k\le r}\abs{b_k}^2/\sigma_k^2\le1$, if $T$ is not injective.
+\end{enumerate}
+\emph{Example.} The matrix $\begin{bmatrix}3&0\\4&5\end{bmatrix}$ maps the unit
+circle onto the ellipse with the semi-axes $\sigma_1f_1=\frac1{\sqrt2}(3,9)$ and
+$\sigma_2f_2=\frac1{\sqrt2}(3,-1)$. The map $\R^3\to\R^2$,
+$x\mapsto(x_1+x_3,x_2+x_3)$, maps the unit sphere onto an ellipse together with
+its interior.
+\end{essthm}
+
+\esssection{Norms}
+
+\begin{essdef}[2]{Operator norm, Frobenius norm}{svd:def:norms}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\K=\R$ or $\C$.
+The \emph{operator norm} of $T\in\Lin(V,W)$ is
+\[
+  \norm T=\max\{\norm{Tv}:\ v\in V,\ \norm v=1\},
+\]
+and $\norm T=0$ if $V=\{0\}$. The operator norm of a matrix $A\in\K^{m\times n}$
+is that of $x\mapsto Ax$, with the standard inner products.
+
+The \emph{Frobenius norm} of $A\in\K^{m\times n}$ is
+\[
+  \norm A_F=\Bigl(\sum_{i,j}\abs{A_{ij}}^2\Bigr)^{1/2}=\sqrt{\tr(A^*A)} .
+\]
+\end{essdef}
 
 \begin{essthm}[3]{Norms and singular values}{svd:thm:norms}
-Let $V$, $W$ be finite-dimensional inner product spaces over $\K$ and
-$T\in\Lin(V,W)$, with singular values $\sigma_1\ge\sigma_2\ge\cdots$. The
-operator norm is $\norm T=\max\{\norm{Tv}:\norm v=1\}$ (and $0$ if
-$V=\{0\}$) and the Frobenius norm
-of a matrix is $\norm A_F=(\sum_{i,j}\abs{A_{ij}}^2)^{1/2}= \sqrt{\tr(A^*A)}$
-(\bk{svd:def:norms}). If $V\ne\{0\}$, $\norm{Tv}\le\sigma_1\norm v$, with
-equality at the
-first right singular vector $e_1$ (\bk{svd:thm:svd}), so $\norm T=\sigma_1$;
-and for a matrix $A$ with non-zero singular values $\sigma_1,\dots,\sigma_r$,
-$\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$; so
-$\norm A\le\norm A_F\le\sqrt r\,\norm A$ (\bk{svd:prop:norm-rules}).
+Let $V\ne\{0\}$ and $W$ be finite-dimensional inner product spaces over $\R$ or
+$\C$, and let $T\in\Lin(V,W)$ have the largest singular value $\sigma_1$. Then
+$\norm{Tv}\le\sigma_1\norm v$ for all $v\in V$, with equality for the first
+right singular vector $v=e_1$. So
+\[
+  \norm T=\sigma_1 .
+\]
+For a matrix $A$ with the non-zero singular values $\sigma_1,\dots,\sigma_r$,
+\[
+  \norm A_F^2=\sigma_1^2+\dots+\sigma_r^2 .
+\]
+\emph{Example.} $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ has the singular values
+$3\sqrt5$ and $\sqrt5$. So $\norm A=3\sqrt5\approx6.71$, and
+$\norm A_F^2=9+16+25=50=45+5$.
+\end{essthm}
+
+\begin{essthm}[2]{Rules for the operator norm}{svd:prop:norm-rules}
+Let $U$, $V$, $W$ be finite-dimensional inner product spaces over $\K=\R$ or
+$\C$, $S,T\in\Lin(V,W)$, $R\in\Lin(W,U)$ and $a\in\K$.
+\begin{enumerate}
+  \item $\norm{Tv}\le\norm T\,\norm v$ for all $v\in V$, and $\norm T$ is the
+        smallest $c\ge0$ with $\norm{Tv}\le c\norm v$ for all $v\in V$.
+  \item $\norm{RT}\le\norm R\,\norm T$.
+  \item $\norm T=0$ only for $T=0$, $\norm{aT}=\abs a\,\norm T$ and
+        $\norm{S+T}\le\norm S+\norm T$: the operator norm is a norm on
+        $\Lin(V,W)$.
+  \item $\norm A\le\norm A_F\le\sqrt r\,\norm A$ for a matrix $A$ of rank $r$.
+\end{enumerate}
+The inequality (ii) can be strict: for
+$N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $\norm N=1$ and $\norm{N^2}=0$.
 \end{essthm}
 
 \begin{essthm}[2]{Inverse and condition number}{svd:prop:inverse-norm}
-Let $A\in\K^{n\times n}$, $n\ge1$, be invertible, with singular values
-$\sigma_1\ge\dots\ge\sigma_n$. Then $\sigma_n>0$ and
-$\norm{A^{-1}}=1/\sigma_n$. If $Ax=b\ne0$ and $A(x+\delta x)=b+\delta b$,
-then $\frac{\norm{\delta x}}{\norm x}\le\kappa(A)\frac{\norm{\delta b}}
-{\norm b}$, with the condition number $\kappa(A)=\norm A\norm{A^{-1}}=
-\sigma_1/\sigma_n$.
+Let $\K$ be $\R$ or $\C$, $n\ge1$, and let $A\in\K^{n\times n}$ be invertible,
+with the singular values $\sigma_1\ge\dots\ge\sigma_n>0$. Then
+$\norm{A^{-1}}=1/\sigma_n$. The \emph{condition number} of $A$ is
+\[
+  \kappa(A)=\norm A\,\norm{A^{-1}}=\frac{\sigma_1}{\sigma_n}.
+\]
+It bounds the relative error of the solution of a linear system. If $Ax=b\ne0$
+and $A(x+\delta x)=b+\delta b$, where $\delta x$ and $\delta b$ are vectors of
+errors, then
+\[
+  \frac{\norm{\delta x}}{\norm x}\le\kappa(A)\,\frac{\norm{\delta b}}{\norm b}.
+\]
+\emph{Example.} For $A=\begin{bmatrix}1&0\\0&0.01\end{bmatrix}$,
+$\kappa(A)=100$. With $b=(1,0)$ and $\delta b=(0,0.01)$, $x=(1,0)$ and $\delta
+x=(0,1)$: an error of $1\%$ on $b$ gives an error of $100\%$ on $x$.
 \end{essthm}
 
-\begin{essdef}[3]{Moore--Penrose pseudo-inverse}{svd:def:pinv}
-In the setting of \bk{svd:thm:svd}, with its orthonormal bases $(e_k)$ of $V$
-and $(f_k)$ of $W$, singular values $\sigma_k$ and $r=\rank T$, the
-pseudo-inverse $\pinv T\in\Lin(W,V)$ of $T\in\Lin(V,W)$ is the linear map with
-$\pinv Tf_k=\frac1{\sigma_k}e_k$ for $k\le r$ and $\pinv Tf_k=0$ for $k>r$.
-For a matrix $A=U\Sigma V^*\in\K^{m\times n}$, $\pinv A=V\Sigma^+U^*$, where
-$\Sigma^+\in \R^{n\times m}$ has $\Sigma^+_{kk}=1/\sigma_k$ for $k\le r$ and
-zeros elsewhere.
+\esssection{The pseudo-inverse}
+
+\begin{essdef}[2]{Moore--Penrose pseudo-inverse}{svd:def:pinv}
+Let $T\in\Lin(V,W)$ have rank $r$, where $V$ and $W$ are finite-dimensional
+inner product spaces over $\K=\R$ or $\C$, of dimensions $n$ and $m$. Let
+$e_1,\dots,e_n$ and $f_1,\dots,f_m$ be orthonormal bases of $V$ and $W$ with
+$Te_k=\sigma_kf_k$, $\sigma_k>0$, for $k\le r$ and $Te_k=0$ for $k>r$ (a
+singular value decomposition). The \emph{pseudo-inverse} $\pinv T\in\Lin(W,V)$
+is the linear map with
+\[
+  \pinv Tf_k=\frac1{\sigma_k}e_k\quad(k\le r),\qquad\pinv Tf_k=0\quad(k>r).
+\]
+For a matrix $A=U\Sigma V^*\in\K^{m\times n}$ (singular value decomposition),
+$\pinv A=V\Sigma^+U^*$, where $\Sigma^+\in\R^{n\times m}$ has the entries
+$\Sigma^+_{kk}=1/\sigma_k$ for $k\le r$ and zeros elsewhere.
+
+The map $\pinv T$ does not depend on the singular vectors chosen
+(\bk{svd:thm:pinv}).
 \end{essdef}
 
-\begin{essthm}[3]{Characterisation of the pseudo-inverse}{svd:thm:pinv}
-Let $V$, $W$ be finite-dimensional inner product spaces over $\K$,
-$T\in\Lin(V,W)$ with pseudo-inverse $\pinv T$ (\bk{svd:def:pinv}), and $P_U$
-the orthogonal projection onto a subspace $U$. For $w\in W$, $\pinv Tw$ is the
-unique vector of $(\Ker T)^\perp$ with $T\pinv Tw=P_{\Img T}w$; equivalently,
-among the vectors $v\in V$ that minimise $\norm{Tv-w}$, it is the one of
-smallest norm. So $\pinv T$ does not depend on the singular vectors chosen.
-
-Moreover $T\pinv T=P_{\Img T}$ and $\pinv TT=P_{(\Ker T)^\perp}$. If $T$ is
-invertible, $\pinv T=T^{-1}$; if the columns of $A\in\K^{m\times n}$ are
-independent, $\pinv A=(A^*A)^{-1}A^*$ (\bk{svd:cor:pinv-cases}).
+\begin{essthm}[3]{The pseudo-inverse gives the shortest least-squares
+solution}{svd:thm:pinv}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$,
+$T\in\Lin(V,W)$ and $w\in W$. Write $P_U$ for the orthogonal projection onto a
+subspace $U$.
+\begin{enumerate}
+  \item $\pinv Tw$ is the only vector $v\in(\Ker T)^\perp$ with
+        $Tv=P_{\Img T}w$.
+  \item Among the vectors $v\in V$ that minimise $\norm{Tv-w}$, $\pinv Tw$ is
+        the one of smallest norm.
+  \item $T\pinv T=P_{\Img T}$ and $\pinv TT=P_{(\Ker T)^\perp}$.
+\end{enumerate}
+\emph{Reason for (ii).} The minimisers are the vectors $\pinv Tw+y$ with
+$y\in\Ker T$. As $\pinv Tw\perp y$,
+$\norm{\pinv Tw+y}^2=\norm{\pinv Tw}^2+\norm y^2$.
 \end{essthm}
 
-\esssection{Low-rank approximation and principal components}
+\begin{essthm}[2]{Pseudo-inverse in two simple cases}{svd:cor:pinv-cases}
+Let $\K$ be $\R$ or $\C$.
+\begin{enumerate}
+  \item If the columns of $A\in\K^{m\times n}$ are independent, then
+        $\pinv A=(A^*A)^{-1}A^*$.
+  \item If $T$ is an invertible linear map between finite-dimensional inner
+        product spaces, then $\pinv T=T^{-1}$.
+\end{enumerate}
+\emph{Example.}
+\[
+  M=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix},\qquad
+  \pinv M=\begin{bmatrix}2&1\\1&2\end{bmatrix}^{-1}
+  \begin{bmatrix}1&0&1\\0&1&1\end{bmatrix}
+  =\frac13\begin{bmatrix}2&-1&1\\-1&2&1\end{bmatrix}.
+\]
+Here $\pinv MM=I$, but $M\pinv M\ne I$: it is the matrix of the orthogonal
+projection of $\R^3$ onto the plane $\Img M$.
+\end{essthm}
+
+\begin{essex}[2]{One equation, two unknowns}{svd:sec:pseudo-inverse}
+Let $A=\begin{bmatrix}1&1\end{bmatrix}$ and $b\in\R$. The solutions of $Ax=b$
+form the line $x_1+x_2=b$, parallel to $\Ker A=\spn\bigl((1,-1)\bigr)$.
+
+The matrix $A\tp A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$ has the eigenvalues $2$
+and $0$, so $\sigma_1=\sqrt2$, with $e_1=\frac1{\sqrt2}(1,1)$ and
+$f_1=Ae_1/\sigma_1=1$. Therefore
+\[
+  \pinv A=\frac1{\sigma_1}e_1f_1\tp=\begin{bmatrix}1/2\\1/2\end{bmatrix},\qquad
+  \pinv Ab=\Bigl(\frac b2,\frac b2\Bigr).
+\]
+This is the point of the line closest to $0$.
+\end{essex}
+
+\esssection{Low-rank approximation}
+
+\begin{essdef}[2]{Truncated singular value
+decomposition}{svd:sec:eckart-young}
+Let $\K$ be $\R$ or $\C$, and let $A=\sum_{j\le r}\sigma_jf_je_j^*$ be a
+singular value decomposition of a matrix $A\in\K^{m\times n}$ of rank $r$. For
+$0\le k<r$ the \emph{truncated singular value decomposition} keeps the first $k$
+terms, those with the largest singular values:
+\[
+  A_k=\sum_{j=1}^k\sigma_jf_je_j^*\qquad(A_0=0).
+\]
+It has rank $k$, and the errors in the operator norm and in the Frobenius norm
+are (equation (\bk{svd:eq:truncation-error}))
+\[
+  \norm{A-A_k}=\sigma_{k+1},\qquad
+  \norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2}.
+\]
+\end{essdef}
 
 \begin{essthm}[3]{Eckart--Young}{svd:thm:eckart-young}
-Let $\norm\cdot$ be the operator norm and $\norm\cdot_F$ the Frobenius norm.
-Let $A\in\K^{m\times n}$ have rank $r$, singular values $\sigma_j$ and SVD
-$A=\sum_{j\le r}\sigma_jf_j e_j^*$, and for $0\le k<r$ let $A_k=\sum_{j\le
-k}\sigma_jf_je_j^*$ be the truncated SVD. For every $B\in\K^{m\times n}$ of
-rank at most $k$,
+Let $\K$ be $\R$ or $\C$, and let $A\in\K^{m\times n}$ have rank $r$ and the
+singular values $\sigma_1\ge\sigma_2\ge\cdots$. Let $0\le k<r$, and let $A_k$ be
+the truncated singular value decomposition of $A$ with $k$ terms. For every
+$B\in\K^{m\times n}$ of rank at most $k$,
 \[
   \norm{A-B}\ge\norm{A-A_k}=\sigma_{k+1},\qquad
-  \norm{A-B}_F\ge\norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2}.
+  \norm{A-B}_F\ge\norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2},
 \]
-For $k\ge1$ and $\sigma_k>\sigma_{k+1}$, $A_k$ is the only best
-approximation in the Frobenius norm; if $\sigma_k=\sigma_{k+1}$ there are
-several, in both norms (\bk{svd:prop:eckart-young-unique}).
+where $\norm\cdot$ is the operator norm and $\norm\cdot_F$ the Frobenius norm.
+
+\inwords{no matrix of rank at most $k$ is closer to $A$ than $A_k$, in either
+norm.}
+\end{essthm}
+
+\begin{essex}[2]{A best approximation of rank one}{svd:ex:truncated}
+The matrix $M$ below has the singular values $\sqrt3$ and $1$, and its truncated
+singular value decomposition with one term is $M_1$:
+\[
+  M=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix},\qquad
+  M_1=\frac12\begin{bmatrix}1&1\\1&1\\2&2\end{bmatrix},\qquad
+  \norm{M-M_1}=\norm{M-M_1}_F=1 .
+\]
+The rows of $M$ contain the coordinates of the points $(1,0)$, $(0,1)$, $(1,1)$
+of $\R^2$. The rows of $M_1$ contain those of their orthogonal projections
+$(\frac12,\frac12)$, $(\frac12,\frac12)$, $(1,1)$ onto the line spanned by
+$(1,1)$.
+\end{essex}
+
+\begin{essthm}[1]{Uniqueness of the best
+approximation}{svd:prop:eckart-young-unique}
+Let $\K$ be $\R$ or $\C$, let $A\in\K^{m\times n}$ have rank $r$ and singular
+values $\sigma_1\ge\sigma_2\ge\cdots$, let $1\le k<r$, and let $A_k$ be a
+truncated singular value decomposition of $A$ with $k$ terms.
+\begin{enumerate}
+  \item If $\sigma_k>\sigma_{k+1}$, then $A_k$ is the only best approximation of
+        $A$ of rank at most $k$ in the Frobenius norm. In particular $A_k$ does
+        not depend on the singular vectors chosen.
+  \item If $\sigma_k=\sigma_{k+1}$, there are several best approximations, in
+        the operator norm and in the Frobenius norm.
+\end{enumerate}
 \end{essthm}
 
 \begin{esspitfall}
-In the operator norm a best approximation of rank at most $k$ need not be
-unique, even if $\sigma_k>\sigma_{k+1}$. For
-$A=\begin{bsmallmatrix}2&0\\0&1\end{bsmallmatrix}$, $k=1$ and every
-$t\in[1,3]$, the matrix $B=\begin{bsmallmatrix}t&0\\0&0\end{bsmallmatrix}$
-has $\norm{A-B}=\max(\abs{2-t},1)=1=\sigma_2$
-(\bk{svd:prop:eckart-young-unique}).
+\emph{Repeated singular values.} For the identity matrix of size $2$ and $k=1$,
+$\begin{bmatrix}1&0\\0&0\end{bmatrix}$ and
+$\begin{bmatrix}0&0\\0&1\end{bmatrix}$ are two best approximations of rank one,
+in both norms.
+
+\emph{In the operator norm a best approximation can fail to be unique, even if
+$\sigma_k>\sigma_{k+1}$.} Let $A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and
+$k=1$. For every $t\in[1,3]$ the matrix $B=\begin{bmatrix}t&0\\0&0\end{bmatrix}$
+has $\norm{A-B}=\max(\abs{2-t},1)=1=\sigma_2$. In the Frobenius norm only $t=2$
+is best.
 \end{esspitfall}
 
-\begin{essproof}[1]{Interlacing under a rank-$k$ perturbation}{svd:thm:eckart-young}
-The setting is that of \bk{svd:thm:eckart-young}. Write $\sigma_i(M)$ for the
-$i$-th singular value of a matrix $M$. \emph{Step 1.} If $\rank B\le k$ and
-$C=A-B$, then $\sigma_{i+k}(A)\le\sigma_i(C)$ for every $i\ge1$ with
-$i+k\le n$ (\bk{svd:lem:weyl}). \emph{Step
-2.} For $i=1$ this gives $\norm C=\sigma_1(C)\ge\sigma_{k+1}(A)$; summing the
-squares over $i$ gives the Frobenius bound.
+\begin{essthm}[1]{Singular values under a perturbation of low
+rank}{svd:lem:weyl}
+Let $\K$ be $\R$ or $\C$, $A,B\in\K^{m\times n}$ and $k\ge0$ with $\rank B\le
+k$. Write $\sigma_i(D)$ for the $i$-th singular value of a matrix $D$. Then
+\[
+  \sigma_{i+k}(A)\le\sigma_i(A-B)\qquad\text{for every }i\ge1\text{ with }
+  i+k\le n .
+\]
+\end{essthm}
+
+\begin{essproof}[1]{A unit vector in three
+subspaces}{svd:thm:eckart-young}
+Let $A,B\in\K^{m\times n}$ with $\rank B\le k<\rank A$, and let $\sigma_i(D)$ be
+the $i$-th singular value of a matrix $D$. We bound $\norm{A-B}$ and
+$\norm{A-B}_F$ from below.
+
+\emph{Step 1: $\sigma_{i+k}(A)\le\sigma_i(A-B)$ if $i+k\le n$.} Let
+$S\subseteq\K^n$ be spanned by the first $i+k$ right singular vectors of $A$,
+and $R$ by the right singular vectors of $A-B$ of index at least $i$. The
+dimensions of $S$, $R$ and $\Ker B$ are $i+k$, $n-i+1$ and at least $n-k$. So
+the three subspaces have a common unit vector $x$. As $Bx=0$,
+\[
+  \sigma_{i+k}(A)\le\norm{Ax}=\norm{(A-B)x}\le\sigma_i(A-B).
+\]
+
+\emph{Step 2: operator norm.} For $i=1$,
+$\norm{A-B}=\sigma_1(A-B)\ge\sigma_{k+1}(A)$.
+
+\emph{Step 3: Frobenius norm.} Sum the squares:
+$\norm{A-B}_F^2\ge\sum_{i=1}^{n-k}\sigma_i(A-B)^2\ge\sum_{j>k}\sigma_j(A)^2$.
 \end{essproof}
 
+\esssection{Principal component analysis}
+
+\begin{essdef}[2]{Centred data, covariance, variance along a
+direction}{svd:sec:pca}
+Let $x_1,\dots,x_N\in\R^n$ be data points with the mean
+$\bar x=\frac1N\sum_ix_i$. The \emph{centred data matrix} $X\in\R^{N\times n}$
+has the rows $(x_i-\bar x)\tp$, and the \emph{sample covariance matrix} is
+\[
+  C=\frac1NX\tp X\in\R^{n\times n},
+\]
+a positive semidefinite matrix.
+
+For a unit vector $w\in\R^n$, the \emph{variance} of the data along $w$ is the
+mean square of the coordinates $\inner{x_i-\bar x}w$ of the centred points:
+\[
+  \frac1N\sum_{i=1}^N\inner{x_i-\bar x}w^2=\frac1N\norm{Xw}^2=w\tp Cw .
+\]
+\end{essdef}
+
 \begin{essthm}[2]{Principal components}{svd:thm:pca}
-Let $x_1,\dots,x_N\in\R^n$ have mean $\bar x$, let $X\in\R^{N\times n}$ have
-rows $(x_i-\bar x)\tp$, and $C=\frac1NX\tp X$ the sample covariance matrix.
-Let $X=U\Sigma_XV\tp$ be an SVD, with singular values
-$s_1\ge\dots\ge s_n\ge0$ and right singular vectors $v_1,\dots,v_n$.
-
-The variance $w\tp Cw$ along a unit vector $w$ is maximal at $w=v_1$, with
-value $s_1^2/N$, and, among the unit vectors $w\perp v_1,\dots,v_{k-1}$
-($2\le k\le n$), at $w=v_k$, with value $s_k^2/N$.
-
-Among the subspaces of dimension $k\le n$ of $\R^n$, $\spn(v_1,\dots,v_k)$
-minimises the mean squared distance of the centred points $x_i-\bar x$ to
-the subspace, which is then $\frac1N\sum_{j>k}s_j^2$.
-
-Among all the translates $a+L$ of the subspaces $L$ of dimension $k$, the
-translate $\bar x+\spn(v_1,\dots,v_k)$ minimises the mean squared distance to
-the points $x_i$: a best translate passes through the mean
-(\bk{svd:prop:pca-mean}).
+Let $X\in\R^{N\times n}$ be the matrix whose rows are $(x_i-\bar x)\tp$, for
+data points $x_1,\dots,x_N\in\R^n$, $n\ge1$, with the mean $\bar x$, and let
+$C=\frac1NX\tp X$. Let $s_1\ge\dots\ge s_n\ge0$ be the singular values of $X$
+and $v_1,\dots,v_n$ right singular vectors.
+\begin{enumerate}
+  \item The variance $w\tp Cw$ along a unit vector $w$ is largest for $w=v_1$,
+        with the value $s_1^2/N$. For $2\le k\le n$, among the unit vectors
+        $w\perp v_1,\dots,v_{k-1}$, it is largest for $w=v_k$, with the value
+        $s_k^2/N$.
+  \item Let $0\le k\le n$. Among the subspaces of $\R^n$ of dimension $k$,
+        $\spn(v_1,\dots,v_k)$ has the smallest mean squared distance to the
+        centred points $x_i-\bar x$. This minimum is $\frac1N\sum_{j>k}s_j^2$.
+\end{enumerate}
 \end{essthm}
+
+\begin{essthm}[2]{Principal directions from the covariance
+matrix}{svd:sec:pca}
+Let $C=\frac1NX\tp X$ be the covariance matrix of data points
+$x_1,\dots,x_N\in\R^n$, where the rows of $X\in\R^{N\times n}$ are
+$(x_i-\bar x)\tp$, and let $s_1\ge\dots\ge s_n$ be the singular values of $X$.
+
+The \emph{principal directions} $v_1,\dots,v_n$, the right singular vectors of
+$X$, are orthonormal eigenvectors of $C$, and the variances $s_k^2/N$ along them
+are the eigenvalues of $C$.
+
+The total variance is $\frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\sum_js_j^2$. If
+the points are not all equal, the fraction of the \emph{variance explained} by
+the first $k$ principal directions is
+\[
+  \frac{s_1^2+\dots+s_k^2}{s_1^2+\dots+s_n^2}.
+\]
+\end{essthm}
+
+\begin{essthm}[1]{The best translate passes through the
+mean}{svd:prop:pca-mean}
+Let $x_1,\dots,x_N\in\R^n$ have the mean $\bar x$, and let $L$ be a subspace of
+$\R^n$. Among the translates $a+L$, $a\in\R^n$, the translate $\bar x+L$ has the
+smallest mean squared distance to the points $x_1,\dots,x_N$, and it is the only
+one.
+
+Among all the translates of the subspaces of dimension $k$, the mean squared
+distance is smallest for $\bar x+\spn(v_1,\dots,v_k)$, where $v_1,\dots,v_k$ are
+the first $k$ principal directions.
+\end{essthm}
+
+\begin{essex}[2]{Principal components of four points}{svd:ex:pca}
+The points $(5,3)$, $(4,4)$, $(2,0)$, $(1,1)$ of $\R^2$ have the mean
+$\bar x=(3,2)$. The centred points are $(2,1)$, $(1,2)$, $(-1,-2)$, $(-2,-1)$,
+so
+\[
+  X=\begin{bmatrix}2&1\\1&2\\-1&-2\\-2&-1\end{bmatrix},\qquad
+  X\tp X=\begin{bmatrix}10&8\\8&10\end{bmatrix},\qquad
+  s_1^2=18,\quad s_2^2=2 .
+\]
+The principal directions are $v_1=\frac1{\sqrt2}(1,1)$ and
+$v_2=\frac1{\sqrt2}(1,-1)$. The variances along them are $\frac{18}4=4.5$ and
+$\frac24=0.5$.
+
+The line $\bar x+\R v_1$ has the smallest mean squared distance to the points,
+$0.5$. The first direction explains $\frac{18}{20}=90\%$ of the variance.
+\end{essex}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{svd:exr:normal}: on a finite-dimensional inner product space, for
-        normal operators over $\C$, and self-adjoint ones over $\R$, the
-        singular values are the absolute values of the eigenvalues; not for
-        $\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ (\stars{3}).
-  \item \exr{svd:exr:det}: for $A\in\K^{n\times n}$ with singular values
+\begin{itemize}
+  \item \exr{svd:exr:normal}: the singular values of a normal operator on a
+        finite-dimensional complex inner product space, or of a self-adjoint one
+        on a real one, are the absolute values of its eigenvalues; this fails
+        for $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ (\stars{3}).
+  \item \exr{svd:exr:det}: for $A\in\K^{n\times n}$ with the singular values
         $\sigma_1,\dots,\sigma_n$, $\abs{\det A}=\sigma_1\cdots\sigma_n$
         (\stars{3}).
-  \item \exr{svd:exr:inverse-norm}: for an invertible $A\in\K^{n\times n}$,
-        $\kappa(A)\ge1$, with equality if and only if $A$ is a positive
-        multiple of a unitary matrix (\stars{2}).
-  \item \exr{svd:exr:pinv}: $A=\begin{bsmallmatrix}1&2\\2&4\end{bsmallmatrix}$
-        has $\pinv A=\frac1{25}A$, and the minimal-norm least-squares
-        solution of $Ax=(1,0)$ is $\frac1{25}(1,2)$ (\stars{3}).
-  \item \exr{svd:exr:penrose}: for a matrix $A\in\K^{m\times n}$, $X=\pinv A$
-        satisfies the four Penrose equations $AXA=A$, $XAX=X$, $(AX)^*=AX$,
-        $(XA)^*=XA$ (\stars{2}).
-  \item \exr{svd:exr:rank-one}: the truncated SVD $A_1$ of
-        $\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$ is
-        $\frac32\begin{bsmallmatrix}1&1\\3&3\end{bsmallmatrix}$, a best
-        approximation of rank at most one, with error $\sqrt5$ in both
-        norms (\stars{2}).
-  \item \exr{svd:exr:adjoint}: a linear map $T$ between finite-dimensional
-        inner product spaces and its adjoint $T^*$ have the same non-zero
-        singular values (\stars{2}).
-  \item \exr{svd:exr:gradient}: for $A\in\R^{m\times n}$, $A\ne0$, gradient
-        descent on $\frac12\norm{Ax-b}^2$, started at $0$ with a constant
-        step $\eta\in(0,2/\sigma_1^2)$, converges to the minimal-norm
-        least-squares solution $\pinv Ab$ (\stars{1}).
-\end{tight}
+  \item \exr{svd:exr:inverse-norm}: for an invertible $A\in\K^{n\times n}$, the
+        condition number satisfies $\kappa(A)\ge1$, with equality if and only if
+        $A=cW$ with $c>0$ and $W$ unitary (\stars{2}).
+  \item \exr{svd:exr:pinv}: $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ has
+        $\pinv A=\frac1{25}A$, and the shortest least-squares solution of
+        $Ax=(1,0)$ is $\frac1{25}(1,2)$ (\stars{3}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{svd:exr:penrose}: $X=\pinv A$ satisfies the four Penrose equations
+        $AXA=A$, $XAX=X$, $(AX)^*=AX$ and $(XA)^*=XA$ (\stars{2}).
+  \item \exr{svd:exr:rank-one}: a best approximation of rank at most one of
+        $\begin{bmatrix}3&0\\4&5\end{bmatrix}$ is
+        $\frac32\begin{bmatrix}1&1\\3&3\end{bmatrix}$, with the error $\sqrt5$
+        in the operator norm and in the Frobenius norm (\stars{2}).
+  \item \exr{svd:exr:adjoint}: a linear map $T$ between finite-dimensional inner
+        product spaces and its adjoint $T^*$ have the same non-zero singular
+        values (\stars{2}).
+  \item \exr{svd:exr:gradient}: for $A\in\R^{m\times n}$, $A\ne0$, with the
+        largest singular value $\sigma_1$, and $b\in\R^m$, gradient descent on
+        $\frac12\norm{Ax-b}^2$, started at $0$ with a constant step
+        $\eta\in(0,2/\sigma_1^2)$, converges to $\pinv Ab$ (\stars{1}).
+\end{itemize}
 \end{essexercises}

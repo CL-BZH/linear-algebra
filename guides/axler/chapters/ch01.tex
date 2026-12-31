@@ -7,20 +7,24 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.40\linewidth}p{0.40\linewidth}@{}}
+\begin{tabular}{@{}lL{0.40\linewidth}L{0.40\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-1A & complex numbers, lists, $\F^n$, fields &
-  Definition~\bookref{vector-spaces:def:field},
+1A & complex numbers (1.1--1.5), lists (1.8), $\F^n$ (1.11--1.18), fields
+  &
+  Definitions~\bookref{vector-spaces:def:field},
+  \bookref{vector-spaces:def:complex},
+  Proposition~\bookref{vector-spaces:prop:complex-field},
   Example~\bookref{vector-spaces:ex:fields}, start of
   Section~\bookref{vector-spaces:sec:vector-spaces} \\
-1B & definition of a vector space, $\F^S$, first properties
+1B & definition of a vector space (1.20), $\F^S$ (1.24), first properties
   (1.26--1.32) &
   Definition~\bookref{vector-spaces:def:vector-space},
-  Proposition~\bookref{vector-spaces:prop:rules},
-  Example~\bookref{vector-spaces:ex:functions} \\
-1C & subspaces (1.34), sums (1.40), direct sums (1.45, 1.46) &
+  Example~\bookref{vector-spaces:ex:functions},
+  Proposition~\bookref{vector-spaces:prop:rules} \\
+1C & subspaces (1.33, 1.34), sums (1.36, 1.40), direct sums (1.41, 1.45,
+  1.46) &
   Section~\bookref{vector-spaces:sec:subspaces},
   Proposition~\bookref{vector-spaces:prop:subspace-test},
   Section~\bookref{vector-spaces:sec:sums},
@@ -39,11 +43,13 @@ only mentions general fields in a short digression in 1A. The book works
 over an arbitrary field in Parts~I--II, with $\F_2$ as a recurring source
 of counterexamples, and needs $\R$ or $\C$ only for inner products.
 
-\paragraph{Complex numbers.} Axler defines $\C$ as pairs $a+bi$ and checks
-the field properties (1.3); so does the book, in the paragraph ``The
-complex numbers'' of Section~\bookref{vector-spaces:sec:fields}, which
-also proves the rules for the conjugate and the modulus that Axler gives
-in 4.4--4.5.
+\paragraph{Complex numbers.} Both books define a complex number as a pair
+$(a,b)$ of real numbers, written $a+bi$
+(Definition~\bookref{vector-spaces:def:complex} of the book). Axler leaves
+the proof of the field properties (1.3) to the exercises of 1A; the book
+proves them in Proposition~\bookref{vector-spaces:prop:complex-field}. The
+rules for the conjugate and the modulus, which Axler gives in 4.4, are in
+Proposition~\bookref{vector-spaces:prop:conjugate}.
 
 \paragraph{Span comes later.} Axler's Chapter~1 has subspaces and sums;
 linear combinations and spans are in 2A. The book puts span in
@@ -51,12 +57,13 @@ Section~\bookref{vector-spaces:sec:span}, before sums, and proves that the
 sum of subspaces is the span of their union
 (Proposition~\bookref{vector-spaces:prop:sum}).
 
-\paragraph{Subspaces.} Axler's definition of a subspace asks for the same
-additive identity as $V$; the book's
-Definition~\bookref{vector-spaces:def:subspace} does not, and Step~1 of
+\paragraph{Subspaces.} Axler's definition of a subspace (1.33) asks for the
+same additive identity as $V$. The book's
+Definition~\bookref{vector-spaces:def:subspace} does not; Step~1 of
 the proof of Proposition~\bookref{vector-spaces:prop:subspace-test}
 shows that the zero of a subspace is automatically that of $V$.
 
+\Needspace{16\baselineskip}
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
@@ -64,425 +71,973 @@ shows that the zero of a subspace is automatically that of $V$.
 \begin{pitfall}[The field matters in 1C.13]
 \pagelabel{ax1:box:field-1C13}%
 Exercise~1C.13 (a union of three subspaces) uses that $\F$ has more than
-two elements: over $\F_2$ the plane $\F_2^2$ is the union of its three
-lines, none of which contains the others. Axler's remark under the
-exercise says so; keep it in mind when reading the book, which allows
-$\F_2$.
+two elements.
+
+Over $\F_2$ the statement is false: the four vectors of $\F_2^2$ are
+$(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$, so $\F_2^2$ is the union of the three
+lines
+\[
+  \{(0,0),(1,0)\},\qquad\{(0,0),(0,1)\},\qquad\{(0,0),(1,1)\},
+\]
+and none of these lines contains the two others. Axler's remark under the
+exercise says so.
+
+The digression at the end of 1A (p.~10) says that the exercise requires
+$1+1\ne0$. The solution below needs less: a scalar different from $0$ and
+$1$. Such a scalar exists in every field with more than two elements, also in
+one with $1+1=0$.
 \end{pitfall}
 
 \begin{pitfall}[Lists, not sets]
-From 1A on, Axler's lists are finite, ordered and may repeat entries;
-$\F^\infty$ (1.23) is not a space of lists. The book uses the same
-convention (start of \bookch{ch:dimension}).
+From 1A on, Axler's lists are finite, ordered and may repeat entries. An
+element $(x_1,x_2,\dots)$ of $\F^\infty$ (1.23) is a sequence, not a list. The
+book uses the word in the same way (start of \bookch{ch:dimension}).
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-Throughout, $\alpha=a+bi$, $\beta=c+di$, $\lambda=e+fi$ with
-$a,\dots,f\in\R$.
-
 \subsection*{Section 1A}
 
+In Exercises~1A.1 to 1A.6 we write
+\[
+  \alpha=a+bi,\qquad\beta=c+di,\qquad\lambda=e+fi,
+  \qquad a,b,c,d,e,f\in\R .
+\]
+By definition (Axler 1.1),
+\[
+  \alpha+\beta=(a+c)+(b+d)i,\qquad\alpha\beta=(ac-bd)+(ad+bc)i .
+\]
+
 \begin{axexercise}{1A.1--1A.4}{Field properties of $\C$}
-Show that for complex numbers $\alpha+\beta=\beta+\alpha$,
-$(\alpha+\beta)+\lambda=\alpha+(\beta+\lambda)$,
-$(\alpha\beta)\lambda=\alpha(\beta\lambda)$ and
-$\lambda(\alpha+\beta)=\lambda\alpha+\lambda\beta$.
+Show that for all complex numbers $\alpha,\beta,\lambda$:
+
+(1) $\alpha+\beta=\beta+\alpha$;
+
+(2) $(\alpha+\beta)+\lambda=\alpha+(\beta+\lambda)$;
+
+(3) $(\alpha\beta)\lambda=\alpha(\beta\lambda)$;
+
+(4) $\lambda(\alpha+\beta)=\lambda\alpha+\lambda\beta$.
 \end{axexercise}
 \solutionhead
-Each identity reduces to identities in $\R$ for the real and imaginary
-parts. (1) $\alpha+\beta=(a+c)+(b+d)i=(c+a)+(d+b)i=\beta+\alpha$.
-(2) Both sides equal $(a+c+e)+(b+d+f)i$, by associativity of real
-addition. (3) $\alpha\beta=(ac-bd)+(ad+bc)i$, and
+Two complex numbers are equal when their real parts are equal and their
+imaginary parts are equal. So each identity reduces to two identities in
+$\R$.
+
+(1) Real addition is commutative, so
 \[
-  (\alpha\beta)\lambda=\bigl((ac-bd)e-(ad+bc)f\bigr)+\bigl((ac-bd)f+
-  (ad+bc)e\bigr)i.
+  \alpha+\beta=(a+c)+(b+d)i=(c+a)+(d+b)i=\beta+\alpha .
 \]
-Expanding, the real part is $ace-bde-adf-bcf$ and the imaginary part
-$acf-bdf+ade+bce$. Computing $\beta\lambda=(ce-df)+(cf+de)i$ and then
-$\alpha(\beta\lambda)$ gives real part $a(ce-df)-b(cf+de)$ and imaginary
-part $a(cf+de)+b(ce-df)$, which expand to the same expressions.
-(4) $\lambda(\alpha+\beta)$ has real part $e(a+c)-f(b+d)$ and imaginary
-part $e(b+d)+f(a+c)$; $\lambda\alpha+\lambda\beta$ has real part
-$(ea-fb)+(ec-fd)$ and imaginary part $(eb+fa)+(ed+fc)$: the same.
+
+(2) Real addition is associative, so
+\[
+  (\alpha+\beta)+\lambda=\bigl((a+c)+e\bigr)+\bigl((b+d)+f\bigr)i
+  =\bigl(a+(c+e)\bigr)+\bigl(b+(d+f)\bigr)i=\alpha+(\beta+\lambda).
+\]
+
+(3) On the left, $\alpha\beta=(ac-bd)+(ad+bc)i$, so
+\begin{align*}
+  (\alpha\beta)\lambda
+  &=\bigl((ac-bd)e-(ad+bc)f\bigr)+\bigl((ac-bd)f+(ad+bc)e\bigr)i\\
+  &=(ace-bde-adf-bcf)+(acf-bdf+ade+bce)i .
+\end{align*}
+On the right, $\beta\lambda=(ce-df)+(cf+de)i$, so
+\begin{align*}
+  \alpha(\beta\lambda)
+  &=\bigl(a(ce-df)-b(cf+de)\bigr)+\bigl(a(cf+de)+b(ce-df)\bigr)i\\
+  &=(ace-adf-bcf-bde)+(acf+ade+bce-bdf)i .
+\end{align*}
+The real parts have the same four terms, and so have the imaginary parts;
+therefore $(\alpha\beta)\lambda=\alpha(\beta\lambda)$.
+
+(4) By the definition of the product,
+\begin{align*}
+  \lambda(\alpha+\beta)
+  &=\bigl(e(a+c)-f(b+d)\bigr)+\bigl(e(b+d)+f(a+c)\bigr)i\\
+  &=\bigl((ea-fb)+(ec-fd)\bigr)+\bigl((eb+fa)+(ed+fc)\bigr)i\\
+  &=\lambda\alpha+\lambda\beta .
+\end{align*}
 
 \begin{axexercise}{1A.5}{Additive inverse}
-Every $\alpha\in\C$ has a unique $\beta$ with $\alpha+\beta=0$.
+Show that for every $\alpha\in\C$ there is a unique $\beta\in\C$ with
+$\alpha+\beta=0$.
 \end{axexercise}
 \solutionhead
-$\beta=-a-bi$ works. If $\alpha+\beta=\alpha+\beta'=0$, then
-$\beta=\beta+(\alpha+\beta')=(\beta+\alpha)+\beta'=\beta'$, using
-1A.1--1A.2.
+\emph{Existence.} The number $\beta=-a+(-b)i$ satisfies
+$\alpha+\beta=(a-a)+(b-b)i=0$.
+
+\emph{Uniqueness.} Suppose $\alpha+\beta=0$ and $\alpha+\gamma=0$. By
+1A.1 and 1A.2,
+\[
+  \beta=\beta+0=\beta+(\alpha+\gamma)=(\beta+\alpha)+\gamma
+  =(\alpha+\beta)+\gamma=0+\gamma=\gamma .
+\]
 
 \begin{axexercise}{1A.6}{Multiplicative inverse}
-Every $\alpha\ne0$ has a unique $\beta$ with $\alpha\beta=1$.
+Show that for every $\alpha\in\C$ with $\alpha\ne0$ there is a unique
+$\beta\in\C$ with $\alpha\beta=1$.
 \end{axexercise}
 \solutionhead
-As $\alpha\ne0$, $a^2+b^2>0$. Let $\beta=\frac{a-bi}{a^2+b^2}$; then
-$\alpha\beta=\frac{(a+bi)(a-bi)}{a^2+b^2}=\frac{a^2+b^2}{a^2+b^2}=1$. If also
-$\alpha\beta'=1$, then $\beta=\beta(\alpha\beta')=(\beta\alpha)\beta'=
-\beta'$, by commutativity and associativity of multiplication.
+\emph{Existence.} As $\alpha\ne0$, at least one of $a$, $b$ is not $0$, so
+the real number $a^2+b^2$ is positive. Let
+\[
+  \beta=\frac a{a^2+b^2}-\frac b{a^2+b^2}\,i .
+\]
+Then
+\[
+  \alpha\beta=\frac{a\cdot a-b\cdot(-b)}{a^2+b^2}
+  +\frac{a\cdot(-b)+b\cdot a}{a^2+b^2}\,i
+  =\frac{a^2+b^2}{a^2+b^2}+0i=1 .
+\]
+
+\emph{Uniqueness.} Suppose $\alpha\beta=1$ and $\alpha\gamma=1$. By
+commutativity (Axler 1.4) and associativity (1A.3) of the product,
+\[
+  \beta=\beta\cdot1=\beta(\alpha\gamma)=(\beta\alpha)\gamma
+  =(\alpha\beta)\gamma=1\cdot\gamma=\gamma .
+\]
 
 \begin{axexercise}{1A.7}{A cube root of $1$}
-Show that $\omega=\frac{-1+\sqrt3i}2$ satisfies $\omega^3=1$.
+Show that $\omega=\dfrac{-1+\sqrt3\,i}2$ satisfies $\omega^3=1$.
 \end{axexercise}
 \solutionhead
-$\omega^2=\frac{1-2\sqrt3i+3i^2}4=\frac{-2-2\sqrt3i}4=\frac{-1-\sqrt3i}2$.
-Then $\omega^3=\omega^2\omega=\frac{(-1-\sqrt3i)(-1+\sqrt3i)}4=
-\frac{1-3i^2}4=\frac44=1$.
+First the square: since $i^2=-1$,
+\[
+  \omega^2=\frac{1-2\sqrt3\,i+3i^2}4=\frac{-2-2\sqrt3\,i}4
+  =\frac{-1-\sqrt3\,i}2 .
+\]
+Then
+\[
+  \omega^3=\omega^2\omega
+  =\frac{(-1-\sqrt3\,i)(-1+\sqrt3\,i)}4
+  =\frac{(-1)^2-(\sqrt3\,i)^2}4=\frac{1+3}4=1 .
+\]
 
 \begin{axexercise}{1A.8}{Square roots of $i$}
 Find two distinct square roots of $i$.
 \end{axexercise}
 \solutionhead
-$\bigl(\frac{1+i}{\sqrt2}\bigr)^2=\frac{1+2i+i^2}2=\frac{2i}2=i$, so
-$\pm\frac{1+i}{\sqrt2}$ are square roots of $i$, and they are distinct.
+Let $\sigma=\dfrac{1+i}{\sqrt2}$. Then
+\[
+  \sigma^2=\frac{1+2i+i^2}2=\frac{2i}2=i,
+  \qquad(-\sigma)^2=\sigma^2=i .
+\]
+So $\sigma$ and $-\sigma$ are square roots of $i$. They are distinct, because
+$\sigma\ne0$.
+
+\Needspace{20\baselineskip}
+\Cref{ax1:fig:roots} shows the numbers of 1A.7 and 1A.8. They all have modulus
+$1$: for instance $\abs\omega^2=\frac14+\frac34=1$ and
+$\abs\sigma^2=\frac12+\frac12=1$.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.75,>=Stealth]
+  \draw[->,gray] (-1.35,0) -- (1.5,0) node[below] {$\operatorname{Re}$};
+  \draw[->,gray] (0,-1.25) -- (0,1.35) node[right] {$\operatorname{Im}$};
+  \draw[gray] (0,0) circle (1);
+  \draw[dashed,blue!70!black] (1,0) -- (120:1) -- (240:1) -- cycle;
+  \fill[blue!70!black] (1,0) circle (1.1pt)
+    node[above right] {$1=\omega^3$};
+  \fill[blue!70!black] (120:1) circle (1.1pt)
+    node[above left] {$\omega$};
+  \fill[blue!70!black] (240:1) circle (1.1pt)
+    node[below left] {$\omega^2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.75,>=Stealth]
+  \draw[->,gray] (-1.35,0) -- (1.5,0) node[below] {$\operatorname{Re}$};
+  \draw[->,gray] (0,-1.25) -- (0,1.35) node[right] {$\operatorname{Im}$};
+  \draw[gray] (0,0) circle (1);
+  \draw[dashed,red!70!black] (45:1) -- (225:1);
+  \fill[red!70!black] (45:1) circle (1.1pt)
+    node[above right] {$\sigma$};
+  \fill[red!70!black] (225:1) circle (1.1pt)
+    node[below left] {$-\sigma$};
+  \fill (0,1) circle (1.1pt) node[above left] {$i$};
+\end{tikzpicture}
+\caption{Left: the number $\omega$ of 1A.7 and its powers $\omega^2$ and
+$\omega^3=1$, three points of the unit circle (gray). Right: the two square
+roots $\sigma$ and $-\sigma$ of $i$ of 1A.8.}
+\label{ax1:fig:roots}
+\end{figure}
 
 \begin{axexercise}{1A.9}{Solving in $\R^4$}
 Find $x\in\R^4$ with $(4,-3,1,7)+2x=(5,9,-6,8)$.
 \end{axexercise}
 \solutionhead
-Subtract and divide by $2$ (using the vector space rules in $\R^4$):
-$x=\frac12\bigl((5,9,-6,8)-(4,-3,1,7)\bigr)=\frac12(1,12,-7,1)=
-(\frac12,6,-\frac72,\frac12)$; it is the only solution.
+Subtract $(4,-3,1,7)$ from both sides:
+\[
+  2x=(5,9,-6,8)-(4,-3,1,7)=(1,12,-7,1).
+\]
+Multiply both sides by $\frac12$:
+\[
+  x=\bigl(\tfrac12,\,6,\,-\tfrac72,\,\tfrac12\bigr).
+\]
+This $x$ is a solution, since
+$(4,-3,1,7)+(1,12,-7,1)=(5,9,-6,8)$. It is the only one: the two steps
+started from an arbitrary solution $x$.
 
 \begin{axexercise}{1A.10}{No scalar multiple}
 Explain why no $\lambda\in\C$ satisfies
-$\lambda(2-3i,5+4i,-6+7i)=(12-5i,7+22i,-32-9i)$.
+$\lambda(2-3i,\,5+4i,\,-6+7i)=(12-5i,\,7+22i,\,-32-9i)$.
 \end{axexercise}
 \solutionhead
-The first coordinate forces
-$\lambda=\frac{12-5i}{2-3i}=\frac{(12-5i)(2+3i)}{13}=\frac{39+26i}{13}=3+2i$.
-This value works for the second coordinate, $(3+2i)(5+4i)=15+12i+10i-8=
-7+22i$, but not for the third: $(3+2i)(-6+7i)=-18+21i-12i-14=-32+9i\ne
--32-9i$.
+Suppose $\lambda$ satisfies the equation. The first coordinates give
+\[
+  \lambda=\frac{12-5i}{2-3i}=\frac{(12-5i)(2+3i)}{(2-3i)(2+3i)}
+  =\frac{24+36i-10i+15}{13}=\frac{39+26i}{13}=3+2i .
+\]
+The third coordinates should then be equal, but
+\[
+  (3+2i)(-6+7i)=-18+21i-12i-14=-32+9i\ne-32-9i .
+\]
+So no such $\lambda$ exists.
+
+The second coordinates do not show the contradiction:
+$(3+2i)(5+4i)=15+12i+10i-8=7+22i$, as required.
 
 \begin{axexercise}{1A.11--1A.15}{Properties of $\F^n$}
-Show that in $\F^n$, addition is associative, $(ab)x=a(bx)$, $1x=x$,
-$\lambda(x+y)=\lambda x+\lambda y$ and $(a+b)x=ax+bx$.
+Show that for all $x,y,z\in\F^n$ and $a,b,\lambda\in\F$:
+
+(11) $(x+y)+z=x+(y+z)$;
+
+(12) $(ab)x=a(bx)$;
+
+(13) $1x=x$;
+
+(14) $\lambda(x+y)=\lambda x+\lambda y$;
+
+(15) $(a+b)x=ax+bx$.
 \end{axexercise}
 \solutionhead
-All operations in $\F^n$ are coordinatewise, so the $k$-th coordinate of
-each side is the corresponding expression in $\F$:
-$(x_k+y_k)+z_k=x_k+(y_k+z_k)$, $(ab)x_k=a(bx_k)$, $1x_k=x_k$,
-$\lambda(x_k+y_k)=\lambda x_k+\lambda y_k$, $(a+b)x_k=ax_k+bx_k$. These hold
-because $\F$ is a field (for $\F=\C$ by 1A.1--1A.4). Two lists with the same
-coordinates are equal.
+Write $x=(x_1,\dots,x_n)$, $y=(y_1,\dots,y_n)$, $z=(z_1,\dots,z_n)$. Two
+lists of length $n$ are equal when their $k$-th coordinates are equal for
+$k=1,\dots,n$. The operations of $\F^n$ are defined coordinate by
+coordinate, so the $k$-th coordinates of the two sides are
+\begin{align*}
+  \text{(11)}&& (x_k+y_k)+z_k&=x_k+(y_k+z_k),\\
+  \text{(12)}&& (ab)x_k&=a(bx_k),\\
+  \text{(13)}&& 1x_k&=x_k,\\
+  \text{(14)}&& \lambda(x_k+y_k)&=\lambda x_k+\lambda y_k,\\
+  \text{(15)}&& (a+b)x_k&=ax_k+bx_k .
+\end{align*}
+These five equalities are properties of the numbers of $\F$: known for
+$\F=\R$, and proved in Axler 1.3 for $\F=\C$. (For (15), use commutativity
+and (4) of 1A.1--1A.4: $(a+b)x_k=x_k(a+b)=x_ka+x_kb=ax_k+bx_k$.)
 
 \subsection*{Section 1B}
 
-\begin{axexercise}{1B.1}{}
-Prove that $-(-v)=v$.
+\begin{axexercise}{1B.1}{The opposite of the opposite}
+Prove that $-(-v)=v$ for every $v\in V$.
 \end{axexercise}
 \solutionhead
-$-(-v)$ is the unique $w$ with $(-v)+w=0$ (Axler 1.27). Since
-$(-v)+v=v+(-v)=0$, $w=v$ works, so $-(-v)=v$.
+By definition, $-(-v)$ is the unique vector $w$ with $(-v)+w=0$ (Axler 1.27,
+1.28). The vector $w=v$ has this property, since
+\[
+  (-v)+v=v+(-v)=0 ;
+\]
+therefore $-(-v)=v$.
 
-\begin{axexercise}{1B.2}{}
-If $av=0$, then $a=0$ or $v=0$.
+\begin{axexercise}{1B.2}{When is a multiple zero?}
+Let $a\in\F$ and $v\in V$ with $av=0$. Prove that $a=0$ or $v=0$.
 \end{axexercise}
 \solutionhead
-This is Proposition~\bookref{vector-spaces:prop:rules}(iv): if $a\ne0$,
-$v=1v=(a^{-1}a)v=a^{-1}(av)=a^{-1}0=0$.
+If $a=0$, there is nothing to prove. If $a\ne0$, then $a$ has an inverse
+$\frac1a$, and
+\[
+  v=1v=\Bigl(\frac1a\,a\Bigr)v=\frac1a(av)=\frac1a\,0=0,
+\]
+where the last equality is Axler 1.31. (This is
+Proposition~\bookref{vector-spaces:prop:rules}(iv) of the book.)
 
-\begin{axexercise}{1B.3}{}
-For $v,w\in V$ there is a unique $x$ with $v+3x=w$.
+\begin{axexercise}{1B.3}{A linear equation in $V$}
+Let $v,w\in V$. Explain why there is a unique $x\in V$ with $v+3x=w$.
 \end{axexercise}
 \solutionhead
-$x=\frac13(w-v)$ works: $v+3\cdot\frac13(w-v)=v+(w-v)=w$. If $v+3x=v+3x'$,
-add $-v$: $3x=3x'$; multiply by $\frac13$: $x=x'$.
+\emph{Existence.} Let $x=\frac13(w-v)$. Then
+\[
+  v+3x=v+\bigl(3\cdot\tfrac13\bigr)(w-v)=v+(w-v)=w .
+\]
+
+\emph{Uniqueness.} Suppose $v+3x=w$ and $v+3y=w$, so that $v+3x=v+3y$. Adding
+$-v$ to both sides gives $3x=3y$. Multiplying by $\frac13$ gives $x=y$.
 
 \begin{axexercise}{1B.4}{The empty set}
-Which condition of the definition of a vector space does $\emptyset$ fail?
+The empty set fails exactly one of the requirements in the definition of a
+vector space (Axler 1.20). Which one?
 \end{axexercise}
 \solutionhead
-Only the existence of an additive identity. All other conditions are
-statements ``for all $u,v,\dots\in V$'' (including the existence of
-inverses ``for every $v$''), which hold vacuously when $V=\emptyset$.
+The existence of an additive identity. It asks for an element $0\in V$, and
+the empty set has no element.
+
+All other requirements begin with ``for all $u,v,w\in V$'' or ``for every
+$v\in V$'' (for the additive inverse: for every $v\in V$ there is a
+$w\in V$). When $V=\emptyset$ there is no $v$ for which they could fail, so
+they hold.
 
 \begin{axexercise}{1B.5}{Replacing the inverse axiom}
-In the definition of a vector space, the additive inverse condition can be
-replaced by ``$0v=0$ for all $v$''.
+Show that in the definition of a vector space, the additive inverse
+condition can be replaced by the condition ``$0v=0$ for all $v\in V$''.
 \end{axexercise}
 \solutionhead
-A vector space satisfies $0v=0$ (Axler 1.30). Conversely, suppose a set
-satisfies all conditions except possibly the additive inverse one, and
-$0v=0$ for all $v$. Then
-$v+(-1)v=1v+(-1)v=(1+(-1))v=0v=0$, so $(-1)v$ is an additive inverse of
-$v$. So the two definitions describe the same objects.
+We show that the two lists of conditions describe the same objects.
 
-\begin{axexercise}{1B.6}{The extended reals}
-With the operations described by Axler, is $\R\cup\{\infty,-\infty\}$ a
-vector space over $\R$?
-\end{axexercise}
-\solutionhead
-No. Distributivity $(a+b)v=av+bv$ fails: $(2+(-1))\infty=1\infty=\infty$,
-while $2\infty+(-1)\infty=\infty+(-\infty)=0$. (Associativity of addition
-fails too: $(\infty+(-\infty))+1=1$ but $\infty+((-\infty)+1)=\infty+
-(-\infty)=0$.)
+\emph{A vector space satisfies the new condition.} This is Axler 1.30.
 
-\begin{axexercise}{1B.7}{$V^S$}
-For a non-empty set $S$, make the functions $S\to V$ into a vector space.
+\emph{The new condition gives additive inverses.} Suppose that $V$ satisfies
+all conditions of Axler 1.20 except possibly the one on additive inverses,
+and that $0v=0$ for all $v\in V$. (The additive identity $0$ of $V$ is still
+unique: the proof of Axler 1.26 uses only the property of an identity and
+commutativity.)
+
+Let $v\in V$. Then
+\[
+  v+(-1)v=1v+(-1)v=\bigl(1+(-1)\bigr)v=0v=0,
+\]
+by the multiplicative identity, the distributive property and the new
+condition. So $(-1)v$ is an additive inverse of $v$; hence $V$ is a vector
+space.
+
+\begin{axexercise}{1B.6}{The real line with two infinite elements}
+Let $\infty$ and $-\infty$ be two distinct objects that are not real numbers.
+On $\R\cup\{\infty,-\infty\}$ the sum and the product of two real numbers are
+the usual ones, and for $t\in\R$
+\[
+  t\infty=\begin{cases}-\infty&t<0,\\0&t=0,\\\infty&t>0,\end{cases}
+  \qquad
+  t(-\infty)=\begin{cases}\infty&t<0,\\0&t=0,\\-\infty&t>0,\end{cases}
+\]
+\begin{gather*}
+  t+\infty=\infty+t=\infty+\infty=\infty,\\
+  t+(-\infty)=(-\infty)+t=(-\infty)+(-\infty)=-\infty,\\
+  \infty+(-\infty)=(-\infty)+\infty=0 .
+\end{gather*}
+Is $\R\cup\{\infty,-\infty\}$ a vector space over $\R$?
 \end{axexercise}
 \solutionhead
-Define $(f+g)(s)=f(s)+g(s)$ and $(af)(s)=af(s)$. Each condition holds
-because it holds in $V$ at every point $s$: for instance
-$((f+g)+h)(s)=(f(s)+g(s))+h(s)=f(s)+(g(s)+h(s))=(f+(g+h))(s)$. The zero
-vector is the function $s\mapsto0$, the inverse of $f$ is $s\mapsto-f(s)$,
-and $(1f)(s)=1f(s)=f(s)$. This is Example~\bookref{vector-spaces:ex:functions}
-with $V$ in place of $\F$.
+No. Addition is not associative:
+\[
+  \bigl(\infty+(-\infty)\bigr)+1=0+1=1,\qquad\text{but}\qquad
+  \infty+\bigl((-\infty)+1\bigr)=\infty+(-\infty)=0 .
+\]
+One false condition is enough. The distributive property
+$(a+b)v=av+bv$ is false too: for $a=2$, $b=-1$ and $v=\infty$,
+\[
+  \bigl(2+(-1)\bigr)\infty=1\infty=\infty,\qquad\text{but}\qquad
+  2\infty+(-1)\infty=\infty+(-\infty)=0 .
+\]
+
+\begin{axexercise}{1B.7}{Functions with values in $V$}
+Let $S$ be a non-empty set and let $V^S$ be the set of functions from $S$ to
+$V$. Define a natural addition and scalar multiplication on $V^S$, and show
+that $V^S$ is a vector space.
+\end{axexercise}
+\solutionhead
+For $f,g\in V^S$ and $a\in\F$, define functions $f+g$ and $af$ from $S$ to
+$V$ by
+\[
+  (f+g)(s)=f(s)+g(s),\qquad(af)(s)=a\,f(s)\qquad(s\in S).
+\]
+
+Two functions are equal when they have the same value at every $s\in S$. So
+each condition of Axler 1.20 is checked at a point $s$, where it is a
+condition satisfied by the vectors $f(s),g(s),h(s)$ of $V$. Let
+$f,g,h\in V^S$ and $a,b\in\F$.
+\begin{itemize}
+  \item Commutativity: $(f+g)(s)=f(s)+g(s)=g(s)+f(s)=(g+f)(s)$.
+  \item Associativity: $((f+g)+h)(s)=(f(s)+g(s))+h(s)=f(s)+(g(s)+h(s))
+        =(f+(g+h))(s)$, and $((ab)f)(s)=(ab)f(s)=a(b\,f(s))=(a(bf))(s)$.
+  \item Additive identity: let $0\in V^S$ be the function with $0(s)=0$ for
+        all $s$. Then $(f+0)(s)=f(s)+0=f(s)$.
+  \item Additive inverse: let $g(s)=-f(s)$ for all $s$. Then
+        $(f+g)(s)=f(s)+(-f(s))=0$.
+  \item Multiplicative identity: $(1f)(s)=1f(s)=f(s)$.
+  \item Distributive properties: $(a(f+g))(s)=a(f(s)+g(s))
+        =a\,f(s)+a\,g(s)=(af+ag)(s)$, and
+        $((a+b)f)(s)=(a+b)f(s)=a\,f(s)+b\,f(s)=(af+bf)(s)$.
+\end{itemize}
+Hence $V^S$ is a vector space. This is
+Example~\bookref{vector-spaces:ex:functions} of the book with $V$ in place of
+$\F$.
 
 \begin{axexercise}{1B.8}{Complexification}
-For a real vector space $V$, show that $V_\C=V\times V$, written
-$u+iv$, with $(u_1+iv_1)+(u_2+iv_2)=(u_1+u_2)+i(v_1+v_2)$ and
-$(a+bi)(u+iv)=(au-bv)+i(av+bu)$, is a complex vector space.
+Let $V$ be a real vector space. Its \emph{complexification} $V_\C$ is the set
+$V\times V$, with the pair $(u,v)$ written $u+iv$, and with the operations
+\begin{gather*}
+  (u_1+iv_1)+(u_2+iv_2)=(u_1+u_2)+i(v_1+v_2),\\
+  (a+bi)(u+iv)=(au-bv)+i(av+bu)
+\end{gather*}
+for $u,v,u_1,v_1,u_2,v_2\in V$ and $a,b\in\R$. Prove that $V_\C$ is a complex
+vector space.
 \end{axexercise}
 \solutionhead
-\emph{Addition.} It is the addition of $V\times V$ coordinatewise, so it
-is commutative and associative, with identity $0+i0$ and inverse
-$-u+i(-v)$.
+In $u+iv$ we call $u$ the first and $v$ the second component. Two elements of
+$V_\C$ are equal when their first components are equal and their second
+components are equal.
 
-\emph{$1z=z$.} $(1+0i)(u+iv)=(u-0)+i(v+0)=u+iv$.
+\emph{Addition.} The sum is taken component by component in $V$. So it is
+commutative and associative, as the addition of $V$ is. The additive identity
+is $0+i0$, and $(-u)+i(-v)$ is an additive inverse of $u+iv$.
 
-\emph{Associativity of scalars.} Let $\alpha=a+bi$, $\beta=c+di$,
-$z=u+iv$. Then $\beta z=(cu-dv)+i(cv+du)$, and
+\emph{Multiplicative identity.} The complex number $1$ is $1+0i$, and
 \[
-  \alpha(\beta z)=\bigl(a(cu-dv)-b(cv+du)\bigr)+i\bigl(a(cv+du)+b(cu-dv)
-  \bigr).
+  (1+0i)(u+iv)=(1u-0v)+i(1v+0u)=u+iv .
 \]
-On the other side $\alpha\beta=(ac-bd)+(ad+bc)i$, and
-$(\alpha\beta)z=\bigl((ac-bd)u-(ad+bc)v\bigr)+i\bigl((ac-bd)v+(ad+bc)u\bigr)$.
-Expanding both, the real parts are $acu-adv-bcv-bdu$ and the imaginary
-parts $acv+adu+bcu-bdv$: they agree.
 
-\emph{Distributivity.} $\alpha(z_1+z_2)$ has real part
-$a(u_1+u_2)-b(v_1+v_2)=(au_1-bv_1)+(au_2-bv_2)$ and imaginary part
-$a(v_1+v_2)+b(u_1+u_2)$, the sum of those of $\alpha z_1$ and $\alpha
-z_2$. And $(\alpha+\beta)z$ has real part $(a+c)u-(b+d)v=(au-bv)+(cu-dv)$
-and imaginary part $(a+c)v+(b+d)u$, the sum of those of $\alpha z$ and
-$\beta z$.
+\emph{Associativity of the scalar multiplication.} Let $\alpha=a+bi$,
+$\beta=c+di$ and $z=u+iv$. Then $\beta z=(cu-dv)+i(cv+du)$, and
+\begin{align*}
+  \alpha(\beta z)
+  &=\bigl(a(cu-dv)-b(cv+du)\bigr)+i\bigl(a(cv+du)+b(cu-dv)\bigr)\\
+  &=(acu-adv-bcv-bdu)+i(acv+adu+bcu-bdv).
+\end{align*}
+On the other side, $\alpha\beta=(ac-bd)+(ad+bc)i$, and
+\begin{align*}
+  (\alpha\beta)z
+  &=\bigl((ac-bd)u-(ad+bc)v\bigr)+i\bigl((ac-bd)v+(ad+bc)u\bigr)\\
+  &=(acu-bdu-adv-bcv)+i(acv-bdv+adu+bcu).
+\end{align*}
+The first components have the same four terms, and so have the second ones;
+hence $\alpha(\beta z)=(\alpha\beta)z$.
+
+\emph{Distributivity over the sum of two elements of $V_\C$.} Let
+$z_1=u_1+iv_1$ and $z_2=u_2+iv_2$. The first component of
+$\alpha(z_1+z_2)$ is
+\[
+  a(u_1+u_2)-b(v_1+v_2)=(au_1-bv_1)+(au_2-bv_2),
+\]
+and the second one is
+\[
+  a(v_1+v_2)+b(u_1+u_2)=(av_1+bu_1)+(av_2+bu_2).
+\]
+These are the components of $\alpha z_1+\alpha z_2$.
+
+\emph{Distributivity over the sum of two scalars.} The first component of
+$(\alpha+\beta)z$ is
+\[
+  (a+c)u-(b+d)v=(au-bv)+(cu-dv),
+\]
+and the second one is
+\[
+  (a+c)v+(b+d)u=(av+bu)+(cv+du).
+\]
+These are the components of $\alpha z+\beta z$.
+
+All conditions of Axler 1.20 hold with the scalars $\C$; so $V_\C$ is a
+complex vector space.
 
 \subsection*{Section 1C}
 
+We use throughout the subspace test (Axler 1.34; the book's
+Proposition~\bookref{vector-spaces:prop:subspace-test}): a subset of $V$ is a
+subspace if and only if it contains $0$ and is closed under addition and
+under scalar multiplication.
+
 \begin{axexercise}{1C.1}{Subspaces of $\F^3$}
-Which are subspaces: (a) $x_1+2x_2+3x_3=0$; (b) $x_1+2x_2+3x_3=4$;
-(c) $x_1x_2x_3=0$; (d) $x_1=5x_3$?
+Which of these subsets of $\F^3$ are subspaces?
+
+(a) $\{(x_1,x_2,x_3):x_1+2x_2+3x_3=0\}$;
+
+(b) $\{(x_1,x_2,x_3):x_1+2x_2+3x_3=4\}$;
+
+(c) $\{(x_1,x_2,x_3):x_1x_2x_3=0\}$;
+
+(d) $\{(x_1,x_2,x_3):x_1=5x_3\}$.
 \end{axexercise}
 \solutionhead
-(a) Yes: the solution set of a homogeneous linear equation
-(Example~\bookref{vector-spaces:ex:subspaces}(iii)). (b) No: $0$ is not in
-it. (c) No: $(1,1,0)$ and $(0,0,1)$ are in it, their sum $(1,1,1)$ is not.
-(d) Yes: it is $\{x:x_1-5x_3=0\}$, as in (a).
+(a) Yes. The vector $0$ is in the set. If $x$ and $y$ are in the set and
+$c\in\F$, then
+\begin{gather*}
+  (x_1+y_1)+2(x_2+y_2)+3(x_3+y_3)
+  =(x_1+2x_2+3x_3)+(y_1+2y_2+3y_3)=0+0=0,\\
+  cx_1+2cx_2+3cx_3=c(x_1+2x_2+3x_3)=c\cdot0=0,
+\end{gather*}
+so $x+y$ and $cx$ are in the set.
+
+(b) No: $0+2\cdot0+3\cdot0=0\ne4$, so $0$ is not in the set.
+
+(c) No: $(1,1,0)$ and $(0,0,1)$ are in the set, but their sum $(1,1,1)$ is
+not, since $1\cdot1\cdot1\ne0$.
+
+(d) Yes. We have $0=5\cdot0$. If $x_1=5x_3$, $y_1=5y_3$ and $c\in\F$, then
+$x_1+y_1=5(x_3+y_3)$ and $cx_1=5(cx_3)$.
 
 \begin{axexercise}{1C.2}{Axler's Example 1.35}
-Verify the five assertions of Axler 1.35.
+Verify the five assertions of Axler 1.35:
+
+(a) for $b\in\F$, $\{(x_1,x_2,x_3,x_4)\in\F^4:x_3=5x_4+b\}$ is a subspace of
+$\F^4$ if and only if $b=0$;
+
+(b) the continuous real-valued functions on $[0,1]$ form a subspace of
+$\R^{[0,1]}$;
+
+(c) the differentiable real-valued functions on $\R$ form a subspace of
+$\R^\R$;
+
+(d) for $b\in\R$, the differentiable real-valued functions $f$ on $(0,3)$
+with $f'(2)=b$ form a subspace of $\R^{(0,3)}$ if and only if $b=0$;
+
+(e) the sequences of complex numbers with limit $0$ form a subspace of
+$\C^\infty$.
 \end{axexercise}
 \solutionhead
-We use the subspace test (Axler 1.34; the book's
-Proposition~\bookref{vector-spaces:prop:subspace-test}).
+(a) If $b\ne0$, the vector $0$ is not in the set, since $0\ne5\cdot0+b$; so
+the set is not a subspace. If $b=0$, the set contains $0$. If $x_3=5x_4$,
+$y_3=5y_4$ and $c\in\F$, then $x_3+y_3=5(x_4+y_4)$ and $cx_3=5(cx_4)$. So the
+set is a subspace.
 
-(a) If $b=0$, the set $\{x_3=5x_4\}$ contains $0$ and is closed under sums
-and scalar multiples (the condition is linear). If $b\ne0$, $0$ does not
-satisfy $0=5\cdot0+b$.
+(b) The zero function is continuous. Sums and scalar multiples of continuous
+functions are continuous (\realanbook{}, Proposition~6.14).
 
-(b) The zero function is continuous; sums and scalar multiples of
-continuous functions are continuous (\emph{Real Analysis}, Chapter~6).
+(c) The zero function is differentiable. Sums and scalar multiples of
+differentiable functions are differentiable (\realanbook{}, Theorem~7.6).
 
-(c) Same with differentiable functions (\emph{Real Analysis}, Chapter~7).
+(d) If $b\ne0$, the zero function is not in the set, since its derivative at
+$2$ is $0\ne b$.
 
-(d) The differentiable functions on $(0,3)$ form a subspace as in (c). If
-$b=0$, the condition $f'(2)=0$ is preserved: $(f+g)'(2)=f'(2)+g'(2)=0$ and
-$(cf)'(2)=cf'(2)=0$; and $0$ satisfies it. If $b\ne0$, the zero function
-has $0'(2)=0\ne b$.
+Let $b=0$. The zero function is in the set. If $f'(2)=g'(2)=0$ and $c\in\R$,
+then $f+g$ and $cf$ are differentiable, with
+\[
+  (f+g)'(2)=f'(2)+g'(2)=0,\qquad(cf)'(2)=c\,f'(2)=0 .
+\]
+So the set is a subspace.
 
-(e) The zero sequence tends to $0$; if $x_n\to0$ and $y_n\to0$ then
-$x_n+y_n\to0$ and $cx_n\to0$ (limit laws, valid for complex sequences by
-taking real and imaginary parts).
+(e) The zero sequence has limit $0$. Let $x_n\to0$ and $y_n\to0$ be
+sequences of complex numbers and $c\in\C$. This means that $\abs{x_n}\to0$
+and $\abs{y_n}\to0$. Then
+\[
+  0\le\abs{x_n+y_n}\le\abs{x_n}+\abs{y_n}\to0,\qquad
+  \abs{cx_n}=\abs c\,\abs{x_n}\to0,
+\]
+by the rules for limits of real sequences (\realanbook{}, Theorems~3.10
+and~3.15). So $x_n+y_n\to0$ and $cx_n\to0$.
 
-\begin{axexercise}{1C.3}{}
-The differentiable $f\colon(-4,4)\to\R$ with $f'(-1)=3f(2)$ form a
-subspace of $\R^{(-4,4)}$.
+\begin{axexercise}{1C.3}{A condition on $f$ and its derivative}
+Show that the differentiable functions $f\colon(-4,4)\to\R$ with
+$f'(-1)=3f(2)$ form a subspace of $\R^{(-4,4)}$.
 \end{axexercise}
 \solutionhead
-The zero function satisfies $0=3\cdot0$. If $f$, $g$ satisfy the condition
-and $c\in\R$, then $(f+g)'(-1)=f'(-1)+g'(-1)=3f(2)+3g(2)=3(f+g)(2)$ and
-$(cf)'(-1)=cf'(-1)=3cf(2)=3(cf)(2)$; and sums and multiples of
-differentiable functions are differentiable.
+The zero function is differentiable, and $0=3\cdot0$. Let $f,g$ be in the set
+and $c\in\R$. Then $f+g$ and $cf$ are differentiable, and
+\begin{gather*}
+  (f+g)'(-1)=f'(-1)+g'(-1)=3f(2)+3g(2)=3(f+g)(2),\\
+  (cf)'(-1)=c\,f'(-1)=3c\,f(2)=3(cf)(2).
+\end{gather*}
+So $f+g$ and $cf$ are in the set.
 
-\begin{axexercise}{1C.4}{}
-For $b\in\R$, the continuous $f$ on $[0,1]$ with $\int_0^1f=b$ form a
-subspace iff $b=0$.
+\begin{axexercise}{1C.4}{A condition on the integral}
+Let $b\in\R$. Show that the continuous functions $f\colon[0,1]\to\R$ with
+$\int_0^1f=b$ form a subspace of $\R^{[0,1]}$ if and only if $b=0$.
 \end{axexercise}
 \solutionhead
-If $b\ne0$, the zero function, with integral $0$, is not in the set. If
-$b=0$: $\int0=0$, and by linearity of the integral
-$\int(f+g)=\int f+\int g=0$ and $\int cf=c\int f=0$.
+If the set is a subspace, it contains the zero function; so
+$b=\int_0^10=0$.
 
-\begin{axexercise}{1C.5}{}
+Conversely, let $b=0$. The zero function is in the set. If
+$\int_0^1f=\int_0^1g=0$ and $c\in\R$, then $f+g$ and $cf$ are continuous
+(1C.2(b)), and by linearity of the integral
+\[
+  \int_0^1(f+g)=\int_0^1f+\int_0^1g=0,\qquad
+  \int_0^1cf=c\int_0^1f=0 .
+\]
+So the set is a subspace.
+
+\begin{axexercise}{1C.5}{$\R^2$ in $\C^2$}
 Is $\R^2$ a subspace of the complex vector space $\C^2$?
 \end{axexercise}
 \solutionhead
-No: it is not closed under complex scalar multiplication, since
-$i(1,0)=(i,0)\notin\R^2$.
+No. The scalars of $\C^2$ are the complex numbers, and $\R^2$ is not closed
+under multiplication by them: $(1,0)\in\R^2$, but
+\[
+  i(1,0)=(i,0)\notin\R^2 .
+\]
 
-\begin{axexercise}{1C.6}{}
-Is $\{(a,b,c):a^3=b^3\}$ a subspace (a) of $\R^3$; (b) of $\C^3$?
+\begin{axexercise}{1C.6}{Equal cubes}
+(a) Is $\{(a,b,c)\in\R^3:a^3=b^3\}$ a subspace of $\R^3$?
+
+(b) Is $\{(a,b,c)\in\C^3:a^3=b^3\}$ a subspace of $\C^3$?
 \end{axexercise}
 \solutionhead
-(a) Yes: for real numbers, $a^3=b^3$ iff $a=b$ ($t\mapsto t^3$ is strictly
-increasing), so the set is $\{a=b\}$, a subspace.
+(a) Yes. The function $t\mapsto t^3$ is strictly increasing on $\R$, so for
+real numbers $a^3=b^3$ if and only if $a=b$. The set is therefore
+$\{(a,b,c)\in\R^3:a=b\}$. It contains $0$. If $(a,b,c)$ and $(r,s,q)$ are
+in it and $t\in\R$, then $a=b$ and $r=s$, so $a+r=b+s$ and $ta=tb$: it is
+closed under the two operations.
 
-(b) No. Let $\omega=\frac{-1+\sqrt3i}2$, so $\omega^3=1$ (1A.7). The
-vectors $(1,1,0)$ and $(\omega,1,0)$ are in the set, but their sum
-$(1+\omega,2,0)$ is not: $1+\omega=\frac{1+\sqrt3i}2=-\omega^2$ (as
-$1+\omega+\omega^2=0$), so $(1+\omega)^3=-\omega^6=-1\ne8=2^3$.
+(b) No. Let $\omega=\frac{-1+\sqrt3\,i}2$, so that $\omega^3=1$ (1A.7). The
+vectors $(1,1,0)$ and $(\omega,1,0)$ are in the set, because
+$1^3=1^3$ and $\omega^3=1=1^3$. Their sum is
+\[
+  (1,1,0)+(\omega,1,0)=(1+\omega,\,2,\,0).
+\]
 
-\begin{axexercise}{1C.7}{}
-A non-empty $U\subseteq\R^2$ closed under addition and additive inverses
-need not be a subspace.
+By the solution of 1A.7, $\omega^2=\frac{-1-\sqrt3\,i}2$, so
+$1+\omega=\frac{1+\sqrt3\,i}2=-\omega^2$. Hence
+\[
+  (1+\omega)^3=(-\omega^2)^3=-\omega^6=-(\omega^3)^2=-1\ne8=2^3 .
+\]
+The sum is not in the set, so the set is not closed under addition.
+
+\begin{axexercise}{1C.7}{Closed under addition and opposites}
+Prove or give a counterexample: a non-empty $U\subseteq\R^2$ that is closed
+under addition and under additive inverses is a subspace of $\R^2$.
 \end{axexercise}
 \solutionhead
-$U=\Z^2$ is closed under addition and negatives, but $\frac12(1,0)\notin
-U$: it is not closed under scalar multiplication.
+False. Let $U=\Z^2$, the set of the pairs of integers. The sum of two pairs
+of integers and the opposite of a pair of integers are pairs of integers. But
+\[
+  \tfrac12(1,0)=\bigl(\tfrac12,0\bigr)\notin\Z^2 ,
+\]
+so $U$ is not closed under scalar multiplication (\cref{ax1:fig:not}, left).
 
-\begin{axexercise}{1C.8}{}
-A non-empty $U\subseteq\R^2$ closed under scalar multiplication but not a
-subspace.
+\begin{axexercise}{1C.8}{Closed under scalar multiplication}
+Give a non-empty $U\subseteq\R^2$ that is closed under scalar multiplication
+but is not a subspace of $\R^2$.
 \end{axexercise}
 \solutionhead
-The union of the two axes, $\{(x,y):xy=0\}$: multiples stay on the same
-axis, but $(1,0)+(0,1)=(1,1)$ is not in it.
+Let $U=\{(x,y)\in\R^2:xy=0\}$, the union of the two axes. If $xy=0$ and
+$c\in\R$, then $(cx)(cy)=c^2xy=0$, so $U$ is closed under scalar
+multiplication.
+
+But $(1,0)$ and $(0,1)$ are in $U$, and their sum $(1,1)$ is not: $U$ is not
+closed under addition (\cref{ax1:fig:not}, right).
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,gray] (-2.4,0) -- (2.8,0) node[below] {$x$};
+  \draw[->,gray] (0,-1.5) -- (0,2.7) node[right] {$y$};
+  \foreach \x in {-2,...,2} \foreach \y in {-1,...,2}
+    \fill[blue!70!black] (\x,\y) circle (1.8pt);
+  \draw[red!70!black,thick] (0.5,0) circle (2.4pt);
+  \node[red!70!black,above right] at (0.48,0.05) {$\frac12(1,0)$};
+  \node[below] at (1,-0.05) {$(1,0)$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[blue!70!black,very thick] (-2.4,0) -- (2.8,0);
+  \draw[blue!70!black,very thick] (0,-1.5) -- (0,2.7);
+  \draw[dashed,gray] (1,0) -- (1,1) -- (0,1);
+  \fill[blue!70!black] (1,0) circle (2pt) node[below,black] {$(1,0)$};
+  \fill[blue!70!black] (0,1) circle (2pt) node[left,black] {$(0,1)$};
+  \draw[red!70!black,thick] (1,1) circle (2.4pt)
+    node[above right] {$(1,1)$};
+\end{tikzpicture}
+\caption{Two subsets of $\R^2$ (blue) that are not subspaces, each with a
+vector that a subspace would have to contain (red). Left: $\Z^2$, of 1C.7, does
+not contain half of $(1,0)$. Right: the union of the two axes, of 1C.8, does
+not contain the sum of $(1,0)$ and $(0,1)$.}
+\label{ax1:fig:not}
+\end{figure}
 
 \begin{axexercise}{1C.9}{Periodic functions}
-Do the periodic functions $\R\to\R$ form a subspace of $\R^\R$?
+A function $f\colon\R\to\R$ is \emph{periodic} if there is a number $p>0$ with
+$f(x+p)=f(x)$ for all $x\in\R$. Is the set of periodic functions a subspace of
+$\R^\R$?
 \end{axexercise}
 \solutionhead
-No. $\sin x$ (period $2\pi$) and $\sin(\sqrt2x)$ (period $\sqrt2\pi$) are
-periodic; we show that $f(x)=\sin x+\sin(\sqrt2x)$ is not.
+No. The functions $x\mapsto\sin x$ and $x\mapsto\sin(\sqrt2\,x)$ are periodic,
+with $p=2\pi$ and $p=\sqrt2\,\pi$. We show that their sum
+\[
+  f(x)=\sin x+\sin(\sqrt2\,x)
+\]
+is not periodic. The idea: a period of $f$ would be a period of each of the
+two terms, and the two terms have no common period.
 
-\emph{Step 1: periods of $\sin(cx)$.} If $c>0$ and $p>0$ satisfy
-$\sin(c(x+p))=\sin(cx)$ for all $x$, then at $x=0$, $\sin(cp)=0$, and
-differentiating at $x=0$, $c\cos(cp)=c$, so $\cos(cp)=1$; hence
-$cp\in2\pi\Z$.
+\emph{Step 1: the periods of $x\mapsto\sin(cx)$.} Let $c>0$ and $p>0$ satisfy
+$\sin(c(x+p))=\sin(cx)$ for all $x$. Differentiating both sides,
+\[
+  c\cos(c(x+p))=c\cos(cx)\qquad\text{for all }x .
+\]
+At $x=0$ this gives $\cos(cp)=1$. Therefore $cp$ is an integer multiple of
+$2\pi$.
 
-\emph{Step 2.} Suppose $f(x+p)=f(x)$ for all $x$, with $p>0$. Then $f''$
-also has period $p$, and so do $f+f''=-\sin(\sqrt2x)$ and
-$2f+f''=\sin x$. By Step~1, $p\in2\pi\Z$ and $\sqrt2p\in2\pi\Z$, say
-$p=2\pi m$ and $\sqrt2p=2\pi k$ with $m,k\in\N$. Then $\sqrt2=k/m$ is
-rational, a contradiction.
+\emph{Step 2: a period of $f$ is a period of both terms.} Suppose
+$f(x+p)=f(x)$ for all $x$, with $p>0$. Differentiating twice,
+$f''(x+p)=f''(x)$ for all $x$. We have
+\[
+  f''(x)=-\sin x-2\sin(\sqrt2\,x),
+\]
+so
+\[
+  f(x)+f''(x)=-\sin(\sqrt2\,x),\qquad 2f(x)+f''(x)=\sin x .
+\]
+The left sides do not change when $x$ is replaced by $x+p$; hence the right
+sides do not either.
+
+\emph{Step 3: a contradiction.} By Step~1 with $c=1$ and with $c=\sqrt2$,
+there are integers $m$ and $k$, positive since $p>0$, with
+\[
+  p=2\pi m\qquad\text{and}\qquad\sqrt2\,p=2\pi k .
+\]
+Dividing, $\sqrt2=\frac km$ would be rational, which is false. So $f$ is not
+periodic, and the set is not closed under addition.
 
 \begin{axexercise}{1C.10--1C.11}{Intersections}
-The intersection of two, or of any collection, of subspaces is a
-subspace.
+(10) Prove that the intersection of two subspaces of $V$ is a subspace of $V$.
+
+(11) Prove that the intersection of every collection of subspaces of $V$ is a
+subspace of $V$.
 \end{axexercise}
 \solutionhead
-This is Proposition~\bookref{vector-spaces:prop:intersection} (every
-subspace contains $0$, and closure under the two operations holds in each
-subspace, hence in the intersection).
+(10) is (11) for a collection of two subspaces.
+
+(11) Let $(U_i)_{i\in I}$ be a non-empty collection of subspaces of $V$, and
+$U=\bigcap_{i\in I}U_i$.
+
+Every $U_i$ contains $0$, so $0\in U$.
+
+Let $u,w\in U$ and $a\in\F$. For every $i\in I$ the vectors $u$ and $w$ are in
+the subspace $U_i$, so $u+w\in U_i$ and $au\in U_i$. As this is true for every
+$i$, $u+w\in U$ and $au\in U$; thus $U$ is a subspace of $V$. (This is
+Proposition~\bookref{vector-spaces:prop:intersection} of the book.)
 
 \begin{axexercise}{1C.12}{Union of two subspaces}
-$U_1\cup U_2$ is a subspace iff one contains the other.
+Prove that the union of two subspaces of $V$ is a subspace of $V$ if and only
+if one of the subspaces is contained in the other.
 \end{axexercise}
 \solutionhead
-This is Exercise~\bookref{vector-spaces:exr:union} of the book. If neither
-contains the other, take $u_1\in U_1\setminus U_2$, $u_2\in U_2\setminus
-U_1$; then $u_1+u_2$ is in neither (otherwise $u_2=(u_1+u_2)-u_1\in U_1$, or
-$u_1\in U_2$), so the union is not closed under addition. The converse is
-clear.
+Let $U_1$ and $U_2$ be the two subspaces.
+
+\emph{If one contains the other}, the union is the larger one, which is a
+subspace.
+
+\emph{If neither contains the other}, choose $u_1\in U_1$ with $u_1\notin U_2$
+and $u_2\in U_2$ with $u_2\notin U_1$. The vector $u_1+u_2$ is not in $U_1$,
+because otherwise
+\[
+  u_2=(u_1+u_2)-u_1\in U_1 .
+\]
+It is not in $U_2$, because otherwise $u_1=(u_1+u_2)-u_2\in U_2$. So $u_1$ and
+$u_2$ are in $U_1\cup U_2$, but their sum is not: the union is not a subspace.
+(This is Exercise~\bookref{vector-spaces:exr:union} of the book.)
 
 \begin{axexercise}{1C.13}{Union of three subspaces}
-$U_1\cup U_2\cup U_3$ is a subspace iff one of the $U_i$ contains the other
-two.
+Prove that the union of three subspaces of $V$ is a subspace of $V$ if and
+only if one of the subspaces contains the other two.
 \end{axexercise}
 \solutionhead
-If $U_1$, say, contains $U_2$ and $U_3$, the union is $U_1$. Conversely,
-let $W=U_1\cup U_2\cup U_3$ be a subspace.
+Let $U_1,U_2,U_3$ be the subspaces and $W=U_1\cup U_2\cup U_3$.
 
-\emph{Case 1: some $U_i$ is contained in the union of the other two},
-say $U_3\subseteq U_1\cup U_2$. Then $W=U_1\cup U_2$ is a subspace, so by
-1C.12 one of $U_1,U_2$ contains the other, say $U_1\subseteq U_2$. Then
-$W=U_2$, and $U_2$ contains $U_1$ and $U_3\subseteq W$.
+If one of them contains the other two, then $W$ is this subspace.
 
-\emph{Case 2: otherwise.} Pick $u_1\in U_1\setminus(U_2\cup U_3)$ and
-$u_2\in U_2\setminus(U_1\cup U_3)$. The vectors $u_1+u_2$ and $u_1+2u_2$
-lie in $W$. Neither lies in $U_1$ (else $u_2$ or $2u_2$, hence $u_2$, would
-be in $U_1$), and neither lies in $U_2$ (else $u_1\in U_2$). So both lie in
-$U_3$, and so does their difference $u_2$, a contradiction. (The argument
-uses $2\ne0$ and $2\ne1$ in $\F$; over $\F_2$ the statement is false, see
-the pitfall \emph{The field matters in 1C.13},
-p.~\pageref{ax1:box:field-1C13}.)
+Conversely, let $W$ be a subspace.
 
-\begin{axexercise}{1C.14}{}
-Describe $U+W$ for $U=\{(x,-x,2x)\}$ and $W=\{(x,x,2x)\}$ in $\F^3$.
+\emph{Case 1: one of the three subspaces is contained in the union of the
+other two.} We may number them so that $U_3\subseteq U_1\cup U_2$. Then
+$W=U_1\cup U_2$ is a subspace. By 1C.12 one of $U_1,U_2$ contains the other;
+we may number them so that $U_1\subseteq U_2$. Then $W=U_2$, and $U_2$ contains
+$U_1$ and $U_3$, which are subsets of $W$.
+
+\emph{Case 2: none of the three is contained in the union of the other two.}
+We show that this is impossible. Choose
+\[
+  u_1\in U_1\ \text{ with }\ u_1\notin U_2\cup U_3,\qquad
+  u_2\in U_2\ \text{ with }\ u_2\notin U_1\cup U_3 .
+\]
+Let $c\in\F$ be a scalar different from $0$ and $1$, for instance $c=2$. The
+vectors $u_1+u_2$ and $u_1+cu_2$ are in $W$, because $W$ is a subspace.
+
+Neither of them is in $U_1$: otherwise, after subtracting $u_1$, $u_2$ or
+$cu_2$ would be in $U_1$, and in both cases $u_2\in U_1$, since $c\ne0$.
+
+Neither of them is in $U_2$: otherwise, after subtracting $u_2$ or $cu_2$,
+$u_1$ would be in $U_2$.
+
+So both are in $U_3$. Then their difference $(c-1)u_2$ is in $U_3$; as
+$c\ne1$, it follows that $u_2\in U_3$, a contradiction.
+
+The argument needs a scalar $c$ with $c\ne0$ and $c\ne1$. Over $\F_2$ there is
+none, and the statement is false: see the pitfall \emph{The field matters in
+1C.13}, p.~\pageref{ax1:box:field-1C13}.
+
+\begin{axexercise}{1C.14}{A sum of two lines}
+Let $U=\{(x,-x,2x)\in\F^3:x\in\F\}$ and $W=\{(x,x,2x)\in\F^3:x\in\F\}$.
+Describe $U+W$ with symbols, and then without symbols.
 \end{axexercise}
 \solutionhead
-$U+W=\{(a+b,\,-a+b,\,2a+2b):a,b\in\F\}$. Given $(x,y,z)$ with $z=2x$, take
-$a=\frac{x-y}2$, $b=\frac{x+y}2$; conversely every vector of $U+W$ has
-third coordinate twice the first. So $U+W=\{(x,y,z):z=2x\}$: the plane
-that contains the two lines $U$ and $W$.
+We show that
+\[
+  U+W=\{(x,y,z)\in\F^3:z=2x\}.
+\]
+
+\emph{First inclusion.} A vector of $U+W$ is, for some $a,b\in\F$,
+\[
+  (a,-a,2a)+(b,b,2b)=(a+b,\,-a+b,\,2(a+b)),
+\]
+and its third coordinate is twice the first.
+
+\emph{Second inclusion.} Let $z=2x$. We look for $a,b$ with $a+b=x$ and
+$-a+b=y$; they are $a=\frac{x-y}2$ and $b=\frac{x+y}2$. With these scalars
+\[
+  (a,-a,2a)+(b,b,2b)=(x,y,2x)=(x,y,z),
+\]
+so $(x,y,z)\in U+W$.
+
+In words: $U+W$ is the set of the vectors of $\F^3$ whose third coordinate is
+twice the first. For $\F=\R$ it is the plane that contains the two lines $U$
+and $W$.
 
 \begin{axexercise}{1C.15--1C.18}{Algebra of sums}
-What is $U+U$? Is the sum of subspaces commutative, associative? Is there
-an identity, and which subspaces have inverses?
+(15) Let $U$ be a subspace of $V$. What is $U+U$?
+
+(16) Is $U+W=W+U$ for all subspaces $U,W$ of $V$?
+
+(17) Is $(V_1+V_2)+V_3=V_1+(V_2+V_3)$ for all subspaces $V_1,V_2,V_3$ of $V$?
+
+(18) Does the addition of subspaces of $V$ have an additive identity? Which
+subspaces have additive inverses?
 \end{axexercise}
 \solutionhead
-$U+U=U$: $U\subseteq U+U$ (write $u=u+0$) and $U+U\subseteq U$ (closure).
-Commutative: $U+W=\{u+w\}=\{w+u\}=W+U$. Associative: both
-$(V_1+V_2)+V_3$ and $V_1+(V_2+V_3)$ equal $\{v_1+v_2+v_3:v_k\in V_k\}$.
-Identity: $\{0\}$, since $U+\{0\}=U$. If $U+W=\{0\}$, then
-$U\subseteq U+W=\{0\}$; so only $\{0\}$ has an inverse.
+(15) $U+U=U$. If $u\in U$, then $u=u+0\in U+U$. If $u,w\in U$, then
+$u+w\in U$, because $U$ is closed under addition.
 
-\begin{axexercise}{1C.19}{}
-Does $V_1+U=V_2+U$ imply $V_1=V_2$?
+(16) Yes. For $u\in U$ and $w\in W$ we have $u+w=w+u$, so
+\[
+  U+W=\{u+w:u\in U,\ w\in W\}=\{w+u:w\in W,\ u\in U\}=W+U .
+\]
+
+(17) Yes. An element of the left side is $(v_1+v_2)+v_3$ and an element of the
+right side is $v_1+(v_2+v_3)$, with $v_k\in V_k$. The addition of $V$ is
+associative, so both sides are the set
+\[
+  \{v_1+v_2+v_3:v_1\in V_1,\ v_2\in V_2,\ v_3\in V_3\}.
+\]
+
+(18) The subspace $\{0\}$ is an additive identity:
+$U+\{0\}=\{u+0:u\in U\}=U$ for every subspace $U$. It is the only one: if $E$ is
+an additive identity, then $E=E+\{0\}=\{0\}+E=\{0\}$.
+
+Suppose that $U$ has an additive inverse $W$, that is $U+W=\{0\}$. Every
+$u\in U$ is $u+0\in U+W$, so $u=0$. Hence $U=\{0\}$. Conversely
+$\{0\}+\{0\}=\{0\}$. So $\{0\}$ is the only subspace that has an additive
+inverse.
+
+\begin{axexercise}{1C.19}{No cancellation}
+Prove or give a counterexample: if $V_1,V_2,U$ are subspaces of $V$ with
+$V_1+U=V_2+U$, then $V_1=V_2$.
 \end{axexercise}
 \solutionhead
-No: in $V=\F^2$ take $U=\F^2$, $V_1=\F^2$, $V_2=\{0\}$; both sums are
-$\F^2$.
+False. In $V=\F^2$ let $U=\F^2$, $V_1=\F^2$ and $V_2=\{0\}$. Then
+\[
+  V_1+U=\F^2=V_2+U,\qquad\text{but}\qquad V_1\ne V_2 .
+\]
+(In 1C.23 the sums are direct, and the answer is still no.)
 
-\begin{axexercise}{1C.20}{}
-Find $W$ with $\F^4=U\oplus W$ for $U=\{(x,x,y,y)\}$.
+\begin{axexercise}{1C.20}{A complement in $\F^4$}
+Let $U=\{(x,x,y,y)\in\F^4:x,y\in\F\}$. Find a subspace $W$ of $\F^4$ with
+$\F^4=U\oplus W$.
 \end{axexercise}
 \solutionhead
-$W=\{(x,0,y,0)\}$. Every vector decomposes:
-$(p,q,r,s)=(q,q,s,s)+(p-q,0,r-s,0)$. And $U\cap W=\{0\}$: $(x,x,y,y)=
-(a,0,b,0)$ forces $x=0$ and $y=0$. So the sum is direct
-(Axler 1.46; the book's
-Proposition~\bookref{vector-spaces:prop:direct-criterion}(ii)).
+Let $W=\{(a,0,b,0)\in\F^4:a,b\in\F\}$. It contains $0$ and is closed under
+sums and multiples, so it is a subspace.
 
-\begin{axexercise}{1C.21--1C.22}{}
-For $U=\{(x,y,x+y,x-y,2x)\}\subseteq\F^5$, find $W$ with $\F^5=U\oplus W$,
-and then non-zero $W_1,W_2,W_3$ with $\F^5=U\oplus W_1\oplus W_2\oplus W_3$.
+\emph{$U+W=\F^4$.} For every $(p,q,r,s)\in\F^4$,
+\[
+  (p,q,r,s)=(q,q,s,s)+(p-q,\,0,\,r-s,\,0)\in U+W .
+\]
+
+\emph{$U\cap W=\{0\}$.} If $(x,x,y,y)\in W$, its second and fourth coordinates
+are $0$, so $x=0$ and $y=0$.
+
+Hence, by Axler 1.46 (the book's
+Proposition~\bookref{vector-spaces:prop:direct-criterion}(ii)), the sum is
+direct and $\F^4=U\oplus W$.
+
+\begin{axexercise}{1C.21--1C.22}{Complements in $\F^5$}
+Let $U=\{(x,y,x+y,x-y,2x)\in\F^5:x,y\in\F\}$.
+
+(21) Find a subspace $W$ of $\F^5$ with $\F^5=U\oplus W$.
+
+(22) Find three subspaces $W_1,W_2,W_3$ of $\F^5$, none equal to $\{0\}$, with
+$\F^5=U\oplus W_1\oplus W_2\oplus W_3$.
 \end{axexercise}
 \solutionhead
-Let $W=\{(0,0,z,w,u)\}$. Every vector decomposes:
-$(a,b,c,d,e)=(a,b,a+b,a-b,2a)+(0,0,c-a-b,d-a+b,e-2a)$; and a vector of
-$U\cap W$ has $x=y=0$, hence is $0$. So $\F^5=U\oplus W$.
+(21) Let $W=\{(0,0,p,q,r)\in\F^5:p,q,r\in\F\}$, a subspace of $\F^5$.
 
-For 1C.22 split $W$: $W_1=\spn(e_3)$, $W_2=\spn(e_4)$, $W_3=\spn(e_5)$.
-The decomposition
-$(a,b,c,d,e)=(a,b,a+b,a-b,2a)+(0,0,c-a-b,d-a+b,e-2a)$ found for 1C.21
-is a decomposition along $U,W_1,W_2,W_3$. It is
-unique: if $u+w_1+w_2+w_3=0$, then $u=-(w_1+w_2+w_3)\in U\cap W=\{0\}$, and
-then $w_1+w_2+w_3=0$ forces each $w_j=0$ (they occupy different
-coordinates). So the sum is direct (Axler 1.45).
+\emph{$U+W=\F^5$.} For every $(a,b,c,d,e)\in\F^5$,
+\begin{equation}\label{ax1:eq:five}
+  (a,b,c,d,e)=(a,b,a+b,a-b,2a)+(0,0,\,c-a-b,\,d-a+b,\,e-2a),
+\end{equation}
+a vector of $U$ plus a vector of $W$.
 
-\begin{axexercise}{1C.23}{}
-Does $V=V_1\oplus U=V_2\oplus U$ imply $V_1=V_2$?
+\emph{$U\cap W=\{0\}$.} If $(x,y,x+y,x-y,2x)\in W$, its first two coordinates
+are $0$, so $x=y=0$ and the vector is $0$.
+
+Hence $\F^5=U\oplus W$ (Axler 1.46).
+
+(22) Split $W$ along its three free coordinates:
+\[
+  W_1=\{(0,0,p,0,0)\},\qquad W_2=\{(0,0,0,q,0)\},\qquad
+  W_3=\{(0,0,0,0,r)\},
+\]
+with $p,q,r\in\F$. These are three non-zero subspaces with
+$W_1+W_2+W_3=W$. By \eqref{ax1:eq:five}, $U+W_1+W_2+W_3=\F^5$.
+
+The sum is direct by Axler 1.45. Indeed, suppose $u+w_1+w_2+w_3=0$ with
+$u\in U$ and $w_j\in W_j$. Then
+\[
+  u=-(w_1+w_2+w_3)\in U\cap W=\{0\},
+\]
+so $u=0$ and $w_1+w_2+w_3=0$. This last sum is $(0,0,p,q,r)$ with
+$w_1=(0,0,p,0,0)$, $w_2=(0,0,0,q,0)$, $w_3=(0,0,0,0,r)$; so $p=q=r=0$ and
+$w_1=w_2=w_3=0$.
+
+\begin{axexercise}{1C.23}{Several complements}
+Prove or give a counterexample: if $V_1,V_2,U$ are subspaces of $V$ with
+$V=V_1\oplus U$ and $V=V_2\oplus U$, then $V_1=V_2$.
 \end{axexercise}
 \solutionhead
-No. In $\F^2$ let $U$ be the $x$-axis, $V_1$ the $y$-axis and $V_2$ the
-diagonal $\{(t,t)\}$. Both $V_1$ and $V_2$ meet $U$ only at $0$, and
-$(a,b)=(a,0)+(0,b)=(a-b,0)+(b,b)$, so both are complements of $U$
-(Figure~\bookref{vector-spaces:fig:direct-sum} of the book shows the same
-non-uniqueness).
+False. In $V=\F^2$ let
+\[
+  U=\{(x,0):x\in\F\},\qquad V_1=\{(0,y):y\in\F\},\qquad
+  V_2=\{(t,t):t\in\F\}.
+\]
+
+For every $(a,b)\in\F^2$,
+\[
+  (a,b)=(0,b)+(a,0)\in V_1+U,\qquad(a,b)=(b,b)+(a-b,\,0)\in V_2+U .
+\]
+
+A vector of $U$ has second coordinate $0$. The only vector of $V_1$ with second
+coordinate $0$ is $0$, and the same holds for $V_2$. So
+$V_1\cap U=V_2\cap U=\{0\}$.
+
+Hence $\F^2=V_1\oplus U=V_2\oplus U$ (Axler 1.46), although $V_1\ne V_2$.
+In $\R^2$ every line through $0$ other than $U$ is a complement of $U$: this is
+Example~\bookref{vector-spaces:ex:direct}(ii) of the book.
 
 \begin{axexercise}{1C.24}{Even and odd functions}
-$\R^\R=V_e\oplus V_o$.
+Let $V_{\mathrm e}$ be the set of the even functions $f\colon\R\to\R$, those
+with $f(-x)=f(x)$ for all $x$, and $V_{\mathrm o}$ the set of the odd ones,
+those with $f(-x)=-f(x)$ for all $x$. Show that
+$\R^\R=V_{\mathrm e}\oplus V_{\mathrm o}$.
 \end{axexercise}
 \solutionhead
-This is Example~\bookref{vector-spaces:ex:even-odd} of the book:
-$f=\frac{f(x)+f(-x)}2+\frac{f(x)-f(-x)}2$, with the first part even and the
-second odd; and a function both even and odd satisfies $f(x)=-f(x)$, so
-$f=0$.
+\emph{Both sets are subspaces.} The zero function is even and odd. If $f,g$
+are even and $c\in\R$, then for all $x$
+\[
+  (f+g)(-x)=f(-x)+g(-x)=(f+g)(x),\qquad(cf)(-x)=c\,f(-x)=(cf)(x).
+\]
+If $f,g$ are odd, then
+\[
+  (f+g)(-x)=-f(x)-g(x)=-(f+g)(x),\qquad(cf)(-x)=-c\,f(x)=-(cf)(x).
+\]
+
+\emph{The sum is $\R^\R$.} Let $f\in\R^\R$, and define two functions by
+\[
+  g(x)=\frac{f(x)+f(-x)}2,\qquad h(x)=\frac{f(x)-f(-x)}2 .
+\]
+Then $g(x)+h(x)=f(x)$ for all $x$, that is $f=g+h$. Moreover
+\[
+  g(-x)=\frac{f(-x)+f(x)}2=g(x),\qquad
+  h(-x)=\frac{f(-x)-f(x)}2=-h(x),
+\]
+so $g$ is even and $h$ is odd.
+
+\emph{The intersection is $\{0\}$.} If $f$ is even and odd, then
+$f(x)=f(-x)=-f(x)$, so $2f(x)=0$ and $f(x)=0$ for all $x$.
+
+Therefore, by Axler 1.46, $\R^\R=V_{\mathrm e}\oplus V_{\mathrm o}$. (This is
+Example~\bookref{vector-spaces:ex:even-odd} of the book.)

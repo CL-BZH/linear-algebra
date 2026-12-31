@@ -21,6 +21,9 @@
 %   \solutionhead ...
 \newtcolorbox{axexercise}[2]{bookbox=bookdef,
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
+% keep the statement of an exercise with the beginning of its solution
+\BeforeBeginEnvironment{axexercise}{\Needspace{10\baselineskip}}
+\pretocmd{\subsection}{\Needspace{16\baselineskip}}{}{}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
@@ -53,31 +56,56 @@ book}. For each chapter of Axler it has four parts.
         strategies, notation, order of results.
   \item \textbf{Points to watch}: conventions that differ from the book,
         and places to read carefully.
-  \item \textbf{Exercises}: Axler gives no solutions. The guide solves
-        every exercise in full. Each is restated in our own words and
-        referred to by section and number (Exercise~3B.7 is the seventh
-        exercise of Section~3B). Results of Axler are cited by his numbers
-        (``Axler 3.21''); results of the book by ``the book''.
+  \item \textbf{Exercises}: Axler gives no solutions; the guide solves
+        every exercise in full. Each exercise is restated in our own words and
+        referred to by section and number: 3B.7 is the seventh exercise of
+        Section~3B.
 \end{itemize}
 
-\paragraph{Notation.} Axler writes $\F$ for $\R$ or $\C$ (the book allows
-any field in Parts~I--II), $\mathcal L(V,W)$ as the book does,
-$\operatorname{null}T$ and $\operatorname{range}T$ for the book's $\Ker T$
-and $\Img T$, $\mathcal P(\F)$ and $\mathcal P_m(\F)$ for polynomials (as
-the book), $\F^{m,n}$ for the book's $\Fmn mn$, $V'$ and $T'$ for the
-dual space and the dual map (the book's $\dual V$ and $T\tp$), and
-$\mathcal M(T)$ for the matrix, as the book does. His inner products are
-linear in the first slot, as in the book.
+Results of Axler are cited by his numbers: ``Axler 3.21'', or ``3.21'' alone.
+A number that belongs to the book is always given with the words ``the book''.
+
+\paragraph{The field.} Axler writes $\F$ for $\R$ or $\C$, and so do the
+solutions of this guide. The book allows any field in Parts~I--II.
 
 \paragraph{The overall difference.} Axler avoids determinants until his
-last chapter and builds the theory of operators on the minimal
-polynomial; the book follows the same route for eigenvalues
-(\bookch{ch:eigen}) but introduces determinants earlier
-(\bookch{ch:determinants}), through the same alternating forms that
-Axler uses in his Chapter~9, so that the characteristic polynomial is
-available for computations. Axler's Chapter~4 (polynomials) is in
-\bookch{ch:eigen}; his tensor products (9D) are developed further in
-\bookch{ch:tensor}--\bookch{ch:computation}.
+last chapter and builds the theory of operators on the minimal polynomial.
+The book follows the same route for eigenvalues (\bookch{ch:eigen}), but
+introduces determinants earlier (\bookch{ch:determinants}), through the same
+alternating forms that Axler uses in his Chapter~9. So the characteristic
+polynomial is available for computations.
+
+Axler's Chapter~4 (polynomials) is in \bookch{ch:eigen}. His tensor products
+(9D) are developed further in
+Chapters~\bookref{ch:tensor}--\bookref{ch:computation}.
+
+\Needspace{20\baselineskip}
+\paragraph{Notation.} The guide keeps Axler's notation, except for the
+identity operator, written $\id$, and the transpose of a matrix, written
+$A\tp$. The table compares it with that of the book.
+
+\begin{center}
+\begin{tabular}{@{}L{0.46\linewidth}L{0.2\linewidth}L{0.24\linewidth}@{}}
+\toprule
+& Axler & The book \\
+\midrule
+linear maps $V\to W$, operators on $V$ & $\Lin(V,W)$, $\Lin(V)$ &
+  $\Lin(V,W)$, $\Lin(V)$ \\
+null space (kernel) and range (image) & $\operatorname{null}T$,
+  $\operatorname{range}T$ & $\Ker T$, $\Img T$ \\
+identity operator & $I$ & $\id$ \\
+polynomials, of degree at most $m$ & $\Poly(\F)$, $\Poly_m(\F)$ &
+  $\Poly(\F)$, $\Poly_m(\F)$ \\
+$m\times n$ matrices & $\F^{m,n}$ & $\Fmn mn$ \\
+matrix of a linear map & $\mat T$ & $\mat T$ \\
+transpose of a matrix & $A^{\mathrm t}$ & $A\tp$ \\
+dual space, linear functionals (linear forms) & $V'$ & $\dual V$ \\
+dual map & $T'$ & $T\tp$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Axler's inner products are linear in the first slot, as in the book.
 
 \tableofcontents
 

@@ -7,7 +7,8 @@ dimension is $\dim V\cdot\dim W$. The space $\F^m\otimes\F^n$ is a copy of the
 space of $m\times n$ matrices, in which the pure tensors are the matrices of
 rank at most one, and $\dual V\otimes W\cong\Lin(V,W)$. Tensor products of maps
 have the Kronecker products as matrices, and the trace is the contraction
-$\varphi\otimes v\mapsto\varphi(v)$.}
+$\varphi\otimes v\mapsto\varphi(v)$. Inner products on $V$ and $W$ give one on
+$V\otimes W$, in which $\norm{v\otimes w}=\norm v\,\norm w$.}
 
 \esssection{Multilinear maps}
 
@@ -116,7 +117,8 @@ quotient, so $\tau$ is bilinear.
 
 \emph{Step 3: the universal property.} Let $\beta\colon V\times W\to U$ be
 bilinear. The linear map $B\colon F\to U$ with $B(\delta_{(v,w)})=\beta(v,w)$
-vanishes on $R$. By the universal property of the quotient, $B$ gives a linear
+sends the vectors of Step~2 to $0$, because $\beta$ is bilinear. So $B$ vanishes
+on $R$. By the universal property of the quotient, $B$ gives a linear
 map $\tilde\beta\colon F/R\to U$ with $\tilde\beta(\tau(v,w))=\beta(v,w)$.
 
 \emph{Step 4: uniqueness of $\tilde\beta$.} The vectors $\tau(v,w)$ span $F/R$,
@@ -446,9 +448,12 @@ $(S\otimes T)(v\otimes w)=Sv\otimes Tw$.
 $\F^2\otimes\F^2$ let $\sigma$ be the swap, the linear map with
 $\sigma(e_i\otimes e_j)=e_j\otimes e_i$.
 
-If $\sigma=S\otimes T$, then $Se_1\otimes Te_1=e_1\otimes e_1$ and
-$Se_1\otimes Te_2=e_2\otimes e_1$. The first equation makes $Se_1$ a non-zero
-multiple of $e_1$, the second a non-zero multiple of $e_2$: a contradiction.
+If $\sigma=S\otimes T$, then $Se_1\otimes Te_1=\sigma(e_1\otimes e_1)
+=e_1\otimes e_1$ and $Se_1\otimes Te_2=\sigma(e_1\otimes e_2)=e_2\otimes e_1$.
+
+Two equal non-zero pure tensors have proportional first factors
+(\exr{tensor:exr:zero}). So the first equation makes $Se_1$ a non-zero multiple
+of $e_1$, and the second a non-zero multiple of $e_2$: a contradiction.
 \end{esspitfall}
 
 \begin{essdef}[2]{Kronecker product}{tensor:def:kronecker}
@@ -675,6 +680,43 @@ different vectors of a basis; as matrices they are $E_{12}$ and $E_{21}$.
 For non-zero $v$ and $w$ in a finite-dimensional space, $v\otimes w=w\otimes v$
 if and only if $w$ is a multiple of $v$.
 \end{esspitfall}
+
+\esssection{Inner products}
+
+\begin{essthm}[2]{Inner product on a tensor product}{tensor:prop:inner}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$.
+There is exactly one inner product on $V\otimes W$ with
+\[
+  \inner{v_1\otimes w_1}{v_2\otimes w_2}=\inner{v_1}{v_2}\,\inner{w_1}{w_2}
+  \qquad\text{for all }v_1,v_2\in V,\ w_1,w_2\in W .
+\]
+In particular $\norm{v\otimes w}=\norm v\,\norm w$.
+
+If $e_1,\dots,e_m$ is an orthonormal basis of $V$ and $f_1,\dots,f_n$ one of
+$W$, the tensors $e_i\otimes f_j$ form an orthonormal basis of $V\otimes W$. So
+\[
+  \Bigl\|\sum_{i,j}t_{ij}\,e_i\otimes f_j\Bigr\|^2=\sum_{i,j}\abs{t_{ij}}^2 .
+\]
+The same holds for several factors (\bk{tensor:prop:inner-several}):
+$\norm{v_1\otimes\dots\otimes v_k}=\norm{v_1}\cdots\norm{v_k}$.
+
+\end{essthm}
+
+\begin{essex}[1]{The inner product of $\R^m\otimes\R^n$}{tensor:ex:inner}
+Let $\R^m$ and $\R^n$ have the dot product, and let $\R^m\otimes\R^n$ have the
+inner product with
+$\inner{v_1\otimes w_1}{v_2\otimes w_2}=(v_1\dotp v_2)(w_1\dotp w_2)$. In terms
+of the coefficient matrices it is the Frobenius inner product, the sum of the
+products of their entries.
+
+For example,
+\[
+  \inner{(1,2)\otimes(3,-1)}{(1,1)\otimes(2,1)}
+  =(1\cdot1+2\cdot1)(3\cdot2-1\cdot1)=3\cdot5=15 .
+\]
+The matrices of the two tensors are $\begin{bmatrix}3&-1\\6&-2\end{bmatrix}$ and
+$\begin{bmatrix}2&1\\2&1\end{bmatrix}$, and $6-1+12-2=15$.
+\end{essex}
 
 \esssection{Exercises}
 

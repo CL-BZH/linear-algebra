@@ -1571,6 +1571,31 @@ signed areas of the projections on the three coordinate planes
 (\cref{exterior:fig:bivector}), and the square of the area is the sum of their
 squares.
 
+\begin{pitfall}[Two inner products for a wedge]
+Over $\R$, the exterior power $\Ext^kV$ has a copy in $\Tens^kV$, the space of
+the alternating tensors (\cref{exterior:prop:alternating-tensors}). But
+$\Tens^kV$ has its own inner product (\cref{tensor:prop:inner-several}), and the
+two inner products differ already for $k=2$.
+
+Take $k=2$. The copy of $v_1\wedge v_2$ is
+$\mathcal A(v_1\otimes v_2)=\frac12(v_1\otimes v_2-v_2\otimes v_1)$. By the rule
+$\inner{v_1\otimes v_2}{w_1\otimes w_2}=\inner{v_1}{w_1}\inner{v_2}{w_2}$,
+\begin{align*}
+  \inner{\mathcal A(v_1\otimes v_2)}{\mathcal A(w_1\otimes w_2)}
+  &=\tfrac14\bigl(\inner{v_1}{w_1}\inner{v_2}{w_2}
+    -\inner{v_1}{w_2}\inner{v_2}{w_1}\\
+  &\qquad-\inner{v_2}{w_1}\inner{v_1}{w_2}
+    +\inner{v_2}{w_2}\inner{v_1}{w_1}\bigr)\\
+  &=\tfrac12\det\bigl(\inner{v_i}{w_j}\bigr)
+   =\tfrac12\inner{v_1\wedge v_2}{w_1\wedge w_2} .
+\end{align*}
+For example, $e_1\wedge e_2$ has the norm $1$, the area of the unit square, but
+$\frac12(e_1\otimes e_2-e_2\otimes e_1)$ has the norm
+$\sqrt{\frac14+\frac14}=\frac1{\sqrt2}$. The norm of a wedge is always taken in
+$\Ext^kV$.
+\end{pitfall}
+
+\Needspace{14\baselineskip}
 ``Base times height'' holds for every $k$. In the next statement $f_i$ is the
 height of $v_i$ above the space spanned by $v_1,\dots,v_{i-1}$, as a vector.
 

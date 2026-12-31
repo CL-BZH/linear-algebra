@@ -30,6 +30,8 @@ You will learn:
         forms on $V\otimes W$ as the bilinear forms on $V\times W$;
   \item tensor products of maps and the Kronecker product;
   \item the trace as a contraction, and tensor products of several
+        spaces;
+  \item the inner product of $V\otimes W$ when $V$ and $W$ are inner product
         spaces.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; the
@@ -38,7 +40,8 @@ The examples mention determinants (\cref{ch:determinants}) and bilinear
 forms (\cref{ch:forms}); \cref{tensor:sec:trace} uses the trace of an
 operator (\cref{jordan:sec:trace}), and \cref{tensor:exr:eigen} the
 characteristic polynomial (\cref{ch:eigen}) and triangular matrices
-(\cref{ch:triangular}).}
+(\cref{ch:triangular}); \cref{tensor:sec:inner} uses inner products and
+orthonormal bases (\cref{ch:inner}).}
 \end{chapterintro}
 
 Throughout, $U$, $V$, $W$ are vector spaces over $\F$. From
@@ -1982,6 +1985,275 @@ The tensors fixed by the swap, and those that change sign, are the
 subject of \cref{ch:tensor-algebra}.
 \end{pitfall}
 
+% =====================================================================
+\section{Inner products on a tensor product}
+\label{tensor:sec:inner}
+% =====================================================================
+
+In this section $\K$ is $\R$ or $\C$, and the spaces are finite-dimensional
+inner product spaces over $\K$ (\cref{inner:def:inner}). As in \cref{ch:inner},
+an inner product is linear in the first slot and conjugate-linear in the second.
+
+Lengths and right angles in $V$ and in $W$ should give lengths and right angles
+in $V\otimes W$. The matrix model shows what to expect. For $x,u\in\R^m$ and
+$y,z\in\R^n$, the Frobenius inner product (\cref{inner:ex:inner}(iv)) of the
+matrices $xy\tp$ and $uz\tp$ is
+\[
+  \sum_{i,j}(x_iy_j)(u_iz_j)
+  =\Bigl(\sum_ix_iu_i\Bigr)\Bigl(\sum_jy_jz_j\Bigr)
+  =(x\dotp u)(y\dotp z) .
+\]
+The two factors separate. We ask for the same rule for all $V$ and $W$.
+
+A rule for pure tensors is not yet an inner product on $V\otimes W$: a tensor is
+a sum of pure tensors in many ways, and the values must not depend on the
+way chosen. The next proposition says that the rule defines an inner product,
+and only one.
+
+\begin{proposition}[Inner product on a tensor product]
+\label{tensor:prop:inner}
+Let $V$ and $W$ be finite-dimensional inner product spaces over $\K$.
+\begin{enumerate}
+  \item There is exactly one inner product on $V\otimes W$ with
+        \[
+          \inner{v_1\otimes w_1}{v_2\otimes w_2}
+          =\inner{v_1}{v_2}\,\inner{w_1}{w_2}
+          \qquad\text{for all }v_1,v_2\in V,\ w_1,w_2\in W .
+        \]
+  \item Let $V\otimes W$ carry this inner product. If $e_1,\dots,e_m$ is an
+        orthonormal basis of $V$ and $f_1,\dots,f_n$ an orthonormal basis of
+        $W$, the $mn$ tensors $e_i\otimes f_j$ form an orthonormal basis of
+        $V\otimes W$. So, for $s=\sum_{i,j}s_{ij}\,e_i\otimes f_j$ and
+        $t=\sum_{i,j}t_{ij}\,e_i\otimes f_j$,
+        \[
+          \inner st=\sum_{i,j}s_{ij}\,\conj{t_{ij}},\qquad
+          \norm t^2=\sum_{i,j}\abs{t_{ij}}^2 .
+        \]
+  \item $\norm{v\otimes w}=\norm v\,\norm w$ for all $v\in V$ and $w\in W$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first show that there is at most one such inner product (Step~1). To find
+one, we choose orthonormal bases and take the standard inner product of the
+coordinates (Step~2); then we check the rule for pure tensors (Step~3). Parts
+(ii) and (iii) follow from the rule (Steps~4 and~5).
+
+\emph{Step 1: there is at most one.} Let $\inner\cdot\cdot_1$ and
+$\inner\cdot\cdot_2$ be two inner products on $V\otimes W$ that satisfy the
+rule in (i). Let $s,t\in V\otimes W$. The pure tensors span $V\otimes W$
+(\cref{tensor:thm:exists}), and a scalar can be moved into the first factor; so
+$s$ and $t$ are finite sums
+\[
+  s=\sum_kv_k\otimes w_k,\qquad t=\sum_lx_l\otimes y_l
+  \qquad(v_k,x_l\in V,\ w_k,y_l\in W) .
+\]
+An inner product is additive in each slot. Hence
+\[
+  \inner st_1=\sum_{k,l}\inner{v_k\otimes w_k}{x_l\otimes y_l}_1
+  =\sum_{k,l}\inner{v_k}{x_l}\,\inner{w_k}{y_l}
+  =\sum_{k,l}\inner{v_k\otimes w_k}{x_l\otimes y_l}_2=\inner st_2 .
+\]
+
+\emph{Step 2: an inner product on $V\otimes W$.} Choose an orthonormal basis
+$g_1,\dots,g_m$ of $V$ and an orthonormal basis $h_1,\dots,h_n$ of $W$
+(\cref{inner:cor:onb}). By \cref{tensor:thm:basis}, the tensors $g_i\otimes h_j$
+form a basis of $V\otimes W$. So every $s$ and $t$ in $V\otimes W$ are
+$s=\sum_{i,j}s_{ij}\,g_i\otimes h_j$ and
+$t=\sum_{i,j}t_{ij}\,g_i\otimes h_j$, with unique coordinates $s_{ij}$, $t_{ij}$
+in $\K$. Put
+\[
+  \inner st=\sum_{i,j}s_{ij}\,\conj{t_{ij}} .
+\]
+The three axioms of \cref{inner:def:inner} hold.
+\begin{itemize}
+  \item (I1) The coordinates $s_{ij}$ depend linearly on $s$; hence $\inner st$
+        is linear in $s$.
+  \item (I2) $\inner ts=\sum_{i,j}t_{ij}\,\conj{s_{ij}}
+        =\conj{\sum_{i,j}s_{ij}\,\conj{t_{ij}}}=\conj{\inner st}$.
+  \item (I3) $\inner ss=\sum_{i,j}\abs{s_{ij}}^2\ge0$. If this sum is $0$, every
+        $s_{ij}$ is $0$, so $s=0$.
+\end{itemize}
+
+\emph{Step 3: the rule for pure tensors.} Let
+\[
+  v_1=\sum_ia_ig_i,\qquad w_1=\sum_jb_jh_j,\qquad
+  v_2=\sum_ic_ig_i,\qquad w_2=\sum_jd_jh_j .
+\]
+By \eqref{tensor:eq:double-sum}, $v_1\otimes w_1$ has the coordinates $a_ib_j$
+and $v_2\otimes w_2$ the coordinates $c_id_j$. Therefore
+\[
+  \inner{v_1\otimes w_1}{v_2\otimes w_2}
+  =\sum_{i,j}a_ib_j\,\conj{c_id_j}
+  =\sum_{i,j}(a_i\,\conj{c_i})(b_j\,\conj{d_j})
+  =\Bigl(\sum_ia_i\,\conj{c_i}\Bigr)\Bigl(\sum_jb_j\,\conj{d_j}\Bigr) .
+\]
+As $(g_i)$ and $(h_j)$ are orthonormal, the two sums are $\inner{v_1}{v_2}$ and
+$\inner{w_1}{w_2}$, by \cref{inner:prop:orthonormal}(iii). This is the rule, and
+(i) is proved.
+
+\emph{Step 4: orthonormal bases.} Let $(e_i)$ and $(f_j)$ be orthonormal bases
+of $V$ and $W$, not necessarily those of Step~2. By the rule,
+\[
+  \inner{e_i\otimes f_j}{e_k\otimes f_l}=\inner{e_i}{e_k}\,\inner{f_j}{f_l}
+  =\delta_{ik}\,\delta_{jl} ,
+\]
+which is $1$ if $(i,j)=(k,l)$ and $0$ otherwise. So the tensors $e_i\otimes f_j$
+are orthonormal; they form a basis of $V\otimes W$ (\cref{tensor:thm:basis}),
+hence an orthonormal basis. The two formulas of (ii) are
+\cref{inner:prop:orthonormal}(iii) and (i) for this basis.
+
+\emph{Step 5: the norm of a pure tensor.} The rule with $v_1=v_2=v$ and
+$w_1=w_2=w$ gives $\norm{v\otimes w}^2=\inner vv\,\inner ww
+=\norm v^2\,\norm w^2$. Norms are non-negative; therefore
+$\norm{v\otimes w}=\norm v\,\norm w$.
+\end{proof}
+
+The inner product was built from one pair of orthonormal bases. By the
+uniqueness in (i), every other pair gives the same one.
+
+For $V=\K^m$ and $W=\K^n$ with their standard inner products, (ii) for the
+standard bases says that $\inner st$ is the Frobenius inner product
+$\tr(D^*C)$ of the coefficient matrices $C=[s_{ij}]$ and $D=[t_{ij}]$. So the
+isomorphism $\K^m\otimes\K^n\to\K^{m\times n}$ of
+\cref{tensor:cor:matrix-model} preserves inner products, and the norm of a
+tensor is the Frobenius norm of its matrix (\cref{svd:def:norms}).
+
+\begin{example}[$\R^2\otimes\R^2$ and $2\times2$ matrices]
+\label{tensor:ex:inner}
+Let $\R^2$ have the dot product.
+
+\emph{Two pure tensors.} For $v_1=(1,2)$, $w_1=(3,-1)$, $v_2=(1,1)$ and
+$w_2=(2,1)$, the rule gives
+\[
+  \inner{v_1\otimes w_1}{v_2\otimes w_2}
+  =(1\cdot1+2\cdot1)(3\cdot2-1\cdot1)=3\cdot5=15 .
+\]
+The matrices are
+\[
+  v_1w_1\tp=\begin{bmatrix}3&-1\\6&-2\end{bmatrix},\qquad
+  v_2w_2\tp=\begin{bmatrix}2&1\\2&1\end{bmatrix} ,
+\]
+and the sum of the products of their entries is
+$3\cdot2-1\cdot1+6\cdot2-2\cdot1=6-1+12-2=15$.
+
+\emph{A norm.} $\norm{v_1\otimes w_1}=\norm{v_1}\,\norm{w_1}
+=\sqrt5\cdot\sqrt{10}=\sqrt{50}$, and the squared entries of the matrix give
+$9+1+36+4=50$.
+
+\emph{A tensor that is not pure.} For $t=e_1\otimes e_1+e_2\otimes e_2$, with
+the matrix $I_2$, $\norm t^2=1+1=2$. By additivity,
+$\inner{x\otimes y}t=x_1y_1+x_2y_2=x\dotp y$ for all $x,y\in\R^2$: the inner
+product with $t$ is the linear form on $\R^2\otimes\R^2$ that corresponds to the
+dot product (\cref{tensor:thm:dual}).
+
+\emph{Another orthonormal basis.} The vectors $q_1=\frac1{\sqrt2}(1,1)$ and
+$q_2=\frac1{\sqrt2}(1,-1)$ form an orthonormal basis of $\R^2$. By
+\cref{tensor:prop:inner}(ii), the four tensors $q_i\otimes q_j$ form an
+orthonormal basis of $\R^2\otimes\R^2$. \Cref{tensor:fig:orthonormal} shows
+their matrices $q_iq_j\tp$.
+\begin{figurehere}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % entries of 2 q_i q_j^T: q_1 ~ (1,1), q_2 ~ (1,-1)
+  \foreach \x/\lab/\a/\b/\c/\d in {%
+      0/{q_1\otimes q_1}/1/1/1/1,
+      3.6/{q_1\otimes q_2}/1/-1/1/-1,
+      7.2/{q_2\otimes q_1}/1/1/-1/-1,
+      10.8/{q_2\otimes q_2}/1/-1/-1/1} {
+    \foreach \v/\j/\i in {\a/0/0,\b/1/0,\c/0/1,\d/1/1} {
+      \ifnum\v>0
+        \filldraw[fill=blue!25,draw=black] ({\x+\j},{-\i}) rectangle ++(1,-1);
+        \node at ({\x+\j+0.5},{-\i-0.5}) {$\frac12$};
+      \else
+        \filldraw[fill=red!25,draw=black] ({\x+\j},{-\i}) rectangle ++(1,-1);
+        \node at ({\x+\j+0.5},{-\i-0.5}) {$-\frac12$};
+      \fi
+    }
+    \node at ({\x+1},-2.5) {$\lab$};
+  }
+\end{tikzpicture}
+\captionof{figure}{The matrices of the four tensors $q_i\otimes q_j$ for
+$q_1=\frac1{\sqrt2}(1,1)$ and $q_2=\frac1{\sqrt2}(1,-1)$ (blue for the entries
+$\frac12$, red for the entries $-\frac12$). Each has the squared norm
+$4\cdot\frac14=1$. Two different ones have equal entries in two places and
+opposite entries in the two others, so their inner product is
+$2\cdot\frac14-2\cdot\frac14=0$.}
+\label{tensor:fig:orthonormal}
+\end{figurehere}
+\end{example}
+
+\Needspace{16\baselineskip}
+For $k$ factors the rule has $k$ inner products in place of two. It is used for
+arrays with several indices (\cref{ch:computation}).
+
+\begin{proposition}[Inner product for several factors]
+\label{tensor:prop:inner-several}
+Let $k\ge1$ and let $V_1,\dots,V_k$ be finite-dimensional inner product spaces
+over $\K$.
+\begin{enumerate}
+  \item There is exactly one inner product on $V_1\otimes\dots\otimes V_k$ with
+        \[
+          \inner{v_1\otimes\dots\otimes v_k}{u_1\otimes\dots\otimes u_k}
+          =\prod_{j=1}^k\inner{v_j}{u_j}
+          \qquad\text{for all }v_j,u_j\in V_j .
+        \]
+        In particular $\norm{v_1\otimes\dots\otimes v_k}
+        =\norm{v_1}\cdots\norm{v_k}$.
+  \item If $(e^{(j)}_i)_{i\le n_j}$ is an orthonormal basis of $V_j$ for each
+        $j$, the tensors $e^{(1)}_{i_1}\otimes\dots\otimes e^{(k)}_{i_k}$ form
+        an orthonormal basis of $V_1\otimes\dots\otimes V_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: there is at most one inner product as in (i).} Every tensor is a
+finite sum of pure tensors (\cref{tensor:thm:several}(i)), and an inner product
+is additive in each slot. So its values are determined by those on pairs of pure
+tensors, which the rule prescribes.
+
+\emph{Step 2: an inner product.} Choose an orthonormal basis
+$(e^{(j)}_i)_{i\le n_j}$ of each $V_j$. For a list $I=(i_1,\dots,i_k)$ with
+$i_j\le n_j$ put $e_I=e^{(1)}_{i_1}\otimes\dots\otimes e^{(k)}_{i_k}$. The $e_I$
+form a basis (\cref{tensor:thm:several}(ii)). For $s=\sum_Is_I\,e_I$ and
+$t=\sum_It_I\,e_I$ put
+\[
+  \inner st=\sum_Is_I\,\conj{t_I} .
+\]
+This is the standard inner product of the lists of coordinates
+(\cref{inner:ex:inner}(i)). The coordinates of $s$ depend linearly on $s$, and
+they are all $0$ only for $s=0$. So the three axioms pass from the lists to the
+tensors: this is an inner product on $V_1\otimes\dots\otimes V_k$.
+
+\emph{Step 3: the rule.} Let $v_j=\sum_ia_{ji}\,e^{(j)}_i$ and
+$u_j=\sum_ic_{ji}\,e^{(j)}_i$. By \eqref{tensor:eq:multi-expand}, the coordinates
+of $v_1\otimes\dots\otimes v_k$ and of $u_1\otimes\dots\otimes u_k$ of index $I$
+are $\prod_ja_{ji_j}$ and $\prod_jc_{ji_j}$. Hence
+\[
+  \inner{v_1\otimes\dots\otimes v_k}{u_1\otimes\dots\otimes u_k}
+  =\sum_{i_1,\dots,i_k}\;\prod_{j=1}^ka_{ji_j}\,\conj{c_{ji_j}}
+  =\prod_{j=1}^k\Bigl(\sum_{i=1}^{n_j}a_{ji}\,\conj{c_{ji}}\Bigr)
+  =\prod_{j=1}^k\inner{v_j}{u_j} .
+\]
+The second equality multiplies out the product of the $k$ sums, read from right
+to left; the third is \cref{inner:prop:orthonormal}(iii) in each $V_j$. With
+$u_j=v_j$ the rule gives $\norm{v_1\otimes\dots\otimes v_k}^2
+=\prod_j\norm{v_j}^2$, the formula for the norm.
+
+\emph{Step 4: orthonormal bases.} Now let $(e^{(j)}_i)$ be any orthonormal bases,
+and define the $e_I$ with them. For $I=(i_1,\dots,i_k)$ and
+$L=(l_1,\dots,l_k)$, the rule gives
+$\inner{e_I}{e_L}=\prod_j\inner{e^{(j)}_{i_j}}{e^{(j)}_{l_j}}$. This is $1$ if
+$i_j=l_j$ for all $j$, that is, if $I=L$; otherwise one of the factors is $0$.
+So the basis $(e_I)$ is orthonormal.
+\end{proof}
+
+For the pure tensor $a\otimes b\otimes c$ of \cref{tensor:fig:cube}, with
+$a=(1,2)$, $b=(3,1)$ and $c=(1,2)$, the squared norm is
+$5\cdot10\cdot5=250$. The squares of its eight coordinates give the same number:
+$(9+1+36+4)+(36+4+144+16)=50+200=250$.
+
+\Needspace{8\baselineskip}
 \begin{mlthread}
 Outer products are everywhere in machine learning. For a linear layer
 $y=Wx$, the gradient of the loss with respect to the weight matrix $W$ is,
@@ -2037,6 +2309,12 @@ universal property, in full generality). \textbf{Loehr.} Chapters~19--20
   \item For several factors the same results hold: $V_1\otimes\dots\otimes
         V_k$ linearises the $k$-linear maps, and
         $\dim(V_1\otimes\dots\otimes V_k)=\prod_j\dim V_j$.
+  \item If $V$ and $W$ are inner product spaces over $\R$ or $\C$, there is
+        exactly one inner product on $V\otimes W$ with
+        $\inner{v_1\otimes w_1}{v_2\otimes w_2}
+        =\inner{v_1}{v_2}\inner{w_1}{w_2}$. The products $e_i\otimes f_j$ of
+        two orthonormal bases form an orthonormal basis, and
+        $\norm{v\otimes w}=\norm v\,\norm w$.
 \end{itemize}
 \end{chaptersummary}
 

@@ -255,31 +255,31 @@ The unit circle is mapped onto an ellipse whose semi-axes are
 $\sigma_1f_1$ and $\sigma_2f_2$ if $A$ is $2\times2$ and invertible
 (\cref{svd:prop:ellipsoid}): \cref{svd:fig:svd}.
 \begin{figurehere}
-\begin{tikzpicture}[scale=0.5,>=Stealth]
-  % A = (3 0; 4 5); e1=(1,1)/sqrt2, e2=(1,-1)/sqrt2;
-  % sigma1 f1 = (3,9)/sqrt2, sigma2 f2 = (3,-1)/sqrt2
-  \begin{scope}
-    \draw[->,gray] (-2,0) -- (2.2,0);
-    \draw[->,gray] (0,-2) -- (0,2.2);
-    \draw[thick,blue!60!black] (0,0) circle (1.5);
-    \draw[->,very thick,red!70!black] (0,0) -- ({1.5/sqrt(2)},{1.5/sqrt(2)})
-      node[above right] {$e_1$};
-    \draw[->,very thick,green!50!black] (0,0)
-      -- ({1.5/sqrt(2)},{-1.5/sqrt(2)}) node[below right] {$e_2$};
-    \node at (0,-2.7) {unit circle};
-  \end{scope}
-  \draw[->,thick] (2.6,0) -- (4.2,0) node[midway,above] {$A$};
-  \begin{scope}[xshift=9.5cm,scale=0.5]
-    \draw[->,gray] (-5,0) -- (5.5,0);
-    \draw[->,gray] (0,-7.5) -- (0,8);
-    \draw[thick,orange!80!black,domain=0:360,samples=120,smooth,
-      variable=\s] plot ({1.5*3*cos(\s)},{1.5*(4*cos(\s)+5*sin(\s))});
-    \draw[->,very thick,red!70!black] (0,0)
-      -- ({1.5*3/sqrt(2)},{1.5*9/sqrt(2)}) node[above] {$\sigma_1f_1$};
-    \draw[->,very thick,green!50!black] (0,0)
-      -- ({1.5*3/sqrt(2)},{-1.5/sqrt(2)}) node[right] {$\sigma_2f_2$};
-  \end{scope}
-  \node at (9.5,-5.6) {image ellipse};
+% A = (3 0; 4 5); e1=(1,1)/sqrt2, e2=(1,-1)/sqrt2;
+% sigma1 f1 = (3,9)/sqrt2, sigma2 f2 = (3,-1)/sqrt2
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,>=Stealth,baseline={(0,0)}]
+  \draw[->,gray] (-1.5,0) -- (1.8,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.5) -- (0,1.8) node[above] {$x_2$};
+  \draw[thick,blue!60!black] (0,0) circle (1);
+  \draw[->,very thick,red!70!black] (0,0) -- ({1/sqrt(2)},{1/sqrt(2)})
+    node[above right] {$e_1$};
+  \draw[->,very thick,green!50!black] (0,0)
+    -- ({1/sqrt(2)},{-1/sqrt(2)}) node[below right] {$e_2$};
+  \node at (0,-2) {unit circle};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,baseline={(0,0)}]
+  \draw[->,thick] (0,0) -- (2.4,0) node[midway,above] {$A$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,>=Stealth,baseline={(0,0)}]
+  \draw[->,gray] (-4,0) -- (4.8,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-6.6) -- (0,7.2) node[above] {$x_2$};
+  \draw[thick,orange!80!black,domain=0:360,samples=120,smooth,
+    variable=\s] plot ({3*cos(\s)},{4*cos(\s)+5*sin(\s)});
+  \draw[->,very thick,red!70!black] (0,0)
+    -- ({3/sqrt(2)},{9/sqrt(2)}) node[above right] {$\sigma_1f_1$};
+  \draw[->,very thick,green!50!black] (0,0)
+    -- ({3/sqrt(2)},{-1/sqrt(2)}) node[below right] {$\sigma_2f_2$};
+  \node at (0,-7.4) {image ellipse};
 \end{tikzpicture}
 \captionof{figure}{The SVD of $A=\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$
 (\cref{svd:ex:svd}). The orthonormal vectors $e_1,e_2$ (left) are sent to
@@ -651,9 +651,9 @@ to $0$: the one in $(\Ker A)^\perp=\spn((1,1))$
   \draw[->,very thick,red!70!black] (0,0) -- (1,1);
   \node[red!70!black,right] at (1.3,1.0) {$\pinv Ab=(1,1)$};
   \draw[->,thick,orange!80!black] (0,0) -- (2.4,-0.4);
-  \node[orange!80!black,right=6pt,yshift=3pt] at (2.4,-0.4)
+  \node[orange!80!black,right=7pt,yshift=0.5pt] at (2.4,-0.4)
     {$x=(2.4,-0.4)$};
-  \draw (0.88,0.88) -- (1.0,0.76) -- (1.12,0.88);
+  \draw (0.86,1.14) -- (1.0,1.28) -- (1.14,1.14);
   \fill (0,0) circle (1.2pt);
   \fill[red!70!black] (1,1) circle (1.6pt);
   \fill[orange!80!black] (2.4,-0.4) circle (1.6pt);
@@ -1015,7 +1015,7 @@ $40$ points of $\R^2$.
     -- ++(\pcaax,\pcaay) node[above left] {$v_1$};
   \draw[->,very thick,red!70!black] (m) -- ++(-\pcaax,-\pcaay);
   \draw[->,very thick,green!50!black] (m)
-    -- ++(\pcabx,\pcaby) node[left] {$v_2$};
+    -- ++(\pcabx,\pcaby) node[above left,xshift=2pt] {$v_2$};
   \draw[->,very thick,green!50!black] (m) -- ++(-\pcabx,-\pcaby);
   \fill[orange!90!black] (m) circle (2.5pt);
 \end{tikzpicture}
@@ -1024,9 +1024,9 @@ and analysed by \texttt{tools/pca\_data.py}). The arrows start at the mean
 (orange) and have length twice the standard deviation $s_k/\sqrt N$ along
 the principal directions $v_1$ and $v_2$:
 $s_1/\sqrt N\approx\pcastdA$ and $s_2/\sqrt N\approx\pcastdB$. The first
-component carries $\pcaexplained\%$ of the variance. Among the lines
-through the mean, $\bar x+\R v_1$ is the one with the smallest mean squared
-distance to the points (\cref{svd:thm:pca}(ii) with $k=1$).}
+component carries $\pcaexplained\%$ of the variance. No line through the
+mean has a smaller mean squared distance to the points than $\bar x+\R v_1$
+(\cref{svd:thm:pca}(ii) with $k=1$).}
 \label{svd:fig:pca}
 \end{figure}
 
@@ -1057,15 +1057,16 @@ $\pinv Ab$ (\cref{svd:exr:gradient}).
 
 \begin{sources}
 \textbf{Axler.} 7E (singular values, the SVD), 7F (consequences: norms,
-approximation by lower rank, polar decomposition); 6C for the
+approximation by lower rank, polar decomposition); 6C and 7E for the
 pseudo-inverse. \textbf{Johnston.} 2.3 (the singular value
 decomposition, its geometry), 2.C (applications: pseudo-inverse,
 low-rank approximation: the Eckart--Young--Mirsky theorem, for the operator
 norm). \textbf{Roman.}
 Chapter~17 (singular values and the Moore--Penrose inverse).
-\textbf{Strang}, \emph{The fundamental theorem of linear algebra}, gives
-the SVD as the last layer of the four-subspace picture: for a real matrix,
-$e_1,\dots,e_r$ span the row space, $f_1,\dots,f_r$ the column space.
+\textbf{Strang}, \emph{The fundamental theorem of linear algebra} (American
+Mathematical Monthly, 1993), puts the singular vectors into the picture of
+the four subspaces: for a real matrix, $e_1,\dots,e_r$ span the row space,
+$f_1,\dots,f_r$ the column space.
 \end{sources}
 
 \begin{chaptersummary}

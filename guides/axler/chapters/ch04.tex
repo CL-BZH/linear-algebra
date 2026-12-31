@@ -11,17 +11,17 @@
 \toprule
 Topic & Axler & The book \\
 \midrule
-complex conjugate and absolute value & 4.3--4.5 &
+complex conjugate and absolute value & 4.1--4.4 &
   Section~\bookref{vector-spaces:sec:fields} (``The complex numbers'') \\
-zeros and linear factors; at most $m$ zeros & 4.6--4.8 &
+zeros and linear factors; at most $m$ zeros & 4.5--4.8 &
   Corollary~\bookref{eigen:cor:roots},
   Lemma~\bookref{dimension:lem:roots} \\
 division algorithm & 4.9 & Theorem~\bookref{eigen:thm:division} \\
-fundamental theorem of algebra; factorisation over $\C$ & 4.12--4.14 &
+fundamental theorem of algebra; factorisation over $\C$ & 4.12--4.13 &
   Theorem~\bookref{eigen:thm:fta},
   Corollary~\bookref{eigen:cor:factor-C} \\
-factorisation over $\R$ & 4.15--4.16 &
-  Corollary~\bookref{eigen:cor:factor-R} \\
+zeros in conjugate pairs; factorisation over $\R$ & 4.14--4.16 &
+  Corollary~\bookref{eigen:cor:factor-R} and its proof \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -30,171 +30,419 @@ factorisation over $\R$ & 4.15--4.16 &
 \section{What Axler does differently}
 % =====================================================================
 
-\paragraph{Division by linear algebra.} Axler proves the division
-algorithm (4.9) by showing that $(q,r)\mapsto sq+r$ is an injective linear
-map between spaces of the same dimension. The book uses the classical
-induction on the degree (Theorem~\bookref{eigen:thm:division}). Both are
-short; Axler's illustrates rank--nullity, the book's works over any field
-without dimension counts.
+\paragraph{Division by linear algebra.} To divide $p$ by $s$, with
+$n=\deg p\ge m=\deg s$, Axler (4.9) looks at the list
+\[
+  1,z,\dots,z^{m-1},\ s,zs,\dots,z^{n-m}s
+\]
+of $n+1$ polynomials. Their degrees $0,1,\dots,n$ are all different, so the
+list is linearly independent; therefore it is a basis of $\Poly_n(\F)$, and
+the coordinates of $p$ in this basis give the quotient and the remainder at
+once, with their uniqueness.
 
-\paragraph{A proof of the fundamental theorem.} Axler proves it (4.12)
-from the existence of a minimum of $\abs p$ on a closed disc. The book
-quotes the theorem and refers to \emph{Complex Analysis} (Liouville).
+The book uses the classical induction on the degree
+(Theorem~\bookref{eigen:thm:division}), which is also the algorithm used to
+divide by hand. Both proofs work over any field.
 
-\paragraph{Polynomials as functions.} Axler keeps polynomials as functions
-on $\F=\R$ or $\C$; the book uses coefficient lists, which matters only
-over finite fields.
+\paragraph{A proof of the fundamental theorem.} Axler proves the theorem
+(4.12) from a fact of analysis: a continuous real function on a closed disc
+has a minimum. The book quotes the theorem
+(Theorem~\bookref{eigen:thm:fta}) and refers to \emph{Complex Analysis}
+for a proof by Liouville's theorem.
+
+\paragraph{Uniqueness over $\R$.} Axler's 4.16 also says that the
+factorisation of a real polynomial is unique up to the order of the factors.
+The book's Corollary~\bookref{eigen:cor:factor-R} states the existence only.
+
+\paragraph{Polynomials as functions.} For Axler a polynomial is a function
+on $\F=\R$ or $\C$. In the book a polynomial is the list of its
+coefficients. Over an infinite field the two points of view agree, since two
+polynomials with the same values have the same coefficients
+(Lemma~\bookref{dimension:lem:roots}). Over a finite field they do not: on
+$\F_2=\{0,1\}$ the polynomial $t^2+t$ takes only the value $0$.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Exercise 4.11]
-The polynomial in Exercise~4.11 is $q(z)=p(z)\,\conj{p(\conj z)}$: the
-second factor conjugates the coefficients of $p$, not the value $p(z)$.
+\begin{pitfall}[Exercise 4.11: two bars]
+The polynomial in Exercise~4.11 is $q(z)=p(z)\,\conj{p(\conj z)}$, with one
+bar over $z$ and one over the whole value.
+
+The two bars together conjugate the \emph{coefficients} of $p$ and leave the
+variable alone. For $p(z)=iz$, for example,
+$\conj{p(\conj z)}=\conj{i\,\conj z}=-iz$ and $q(z)=z^2$. With one bar only,
+$p(z)\,\conj{p(z)}=\abs{p(z)}^2=z\conj z$, which is not a polynomial in $z$.
+\end{pitfall}
+
+\begin{pitfall}[The zero polynomial]
+The degree of the zero polynomial is $-\infty$. So $\deg r<\deg s$ in the
+division algorithm allows $r=0$, also when $s$ is a non-zero constant; in that
+case $r=0$ is the only possibility.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+In this chapter $\F$ is $\R$ or $\C$. As usual, $x$ or $z$ is the variable of
+a polynomial, and $p'$ is the derivative of $p$. For a polynomial
+$p(z)=\sum_{k=0}^ma_kz^k$ with complex coefficients the derivative is
+\emph{defined} by
+\[
+  p'(z)=\sum_{k=1}^mka_kz^{k-1}.
+\]
+The product rule $(pq)'=p'q+pq'$ holds for this definition: both sides are
+linear in $p$ and in $q$, and for $p=z^j$, $q=z^k$ both sides are
+$(j+k)z^{j+k-1}$.
+
 \begin{axexercise}{4.1}{Complex conjugation}
-For $w,z\in\C$: $z+\conj z=2\Re z$, $z-\conj z=2(\Im z)i$,
-$z\conj z=\abs z^2$, $\conj{w+z}=\conj w+\conj z$, $\conj{wz}=\conj w\,
-\conj z$, $\conj{\conj z}=z$, $\abs{\Re z},\abs{\Im z}\le\abs z$,
-$\abs{\conj z}=\abs z$, $\abs{wz}=\abs w\abs z$.
+Let $w,z\in\C$. Verify:
+\begin{enumerate}[label=(\alph*)]
+  \item $z+\conj z=2\Re z$;
+  \item $z-\conj z=2(\Im z)i$;
+  \item $z\conj z=\abs z^2$;
+  \item $\conj{w+z}=\conj w+\conj z$ and $\conj{wz}=\conj w\,\conj z$;
+  \item $\conj{\conj z}=z$;
+  \item $\abs{\Re z}\le\abs z$ and $\abs{\Im z}\le\abs z$;
+  \item $\abs{\conj z}=\abs z$;
+  \item $\abs{wz}=\abs w\,\abs z$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Write $z=a+bi$, $w=c+di$. Then $z+\conj z=2a$, $z-\conj z=2bi$,
-$z\conj z=a^2+b^2$. Conjugation changes the sign of the imaginary part,
-so it respects sums, and
-$\conj{wz}=(ca-db)-(cb+da)i=(c-di)(a-bi)$. Clearly $\conj{\conj z}=z$.
-$\abs a=\sqrt{a^2}\le\sqrt{a^2+b^2}$, and likewise for $b$;
-$\abs{\conj z}^2=a^2+(-b)^2$. Finally
-$\abs{wz}^2=wz\,\conj{wz}=w\conj w\,z\conj z=\abs w^2\abs z^2$.
+Write $z=a+bi$ and $w=c+di$ with $a,b,c,d\in\R$. Then $\conj z=a-bi$ and
+$\conj w=c-di$.
+
+(a) $z+\conj z=(a+bi)+(a-bi)=2a=2\Re z$.
+
+(b) $z-\conj z=(a+bi)-(a-bi)=2bi=2(\Im z)i$.
+
+(c) $z\conj z=(a+bi)(a-bi)=a^2-(bi)^2=a^2+b^2=\abs z^2$.
+
+(d) For the sum, $w+z=(c+a)+(d+b)i$, so
+\[
+  \conj{w+z}=(c+a)-(d+b)i=(c-di)+(a-bi)=\conj w+\conj z .
+\]
+For the product, $wz=(c+di)(a+bi)=(ca-db)+(cb+da)i$, so
+\[
+  \conj{wz}=(ca-db)-(cb+da)i .
+\]
+On the other side,
+$\conj w\,\conj z=(c-di)(a-bi)=ca-cbi-dai+dbi^2=(ca-db)-(cb+da)i$. The two
+results are equal.
+
+(e) $\conj{\conj z}=\conj{a-bi}=a+bi=z$.
+
+(f) Since $b^2\ge0$ and $a^2\ge0$,
+\[
+  \abs{\Re z}=\abs a=\sqrt{a^2}\le\sqrt{a^2+b^2}=\abs z,\qquad
+  \abs{\Im z}=\abs b=\sqrt{b^2}\le\sqrt{a^2+b^2}=\abs z .
+\]
+
+(g) $\abs{\conj z}=\sqrt{a^2+(-b)^2}=\sqrt{a^2+b^2}=\abs z$.
+
+(h) By (c), applied to $wz$, then (d), then (c) again,
+\[
+  \abs{wz}^2=wz\,\conj{wz}=wz\,\conj w\,\conj z=(w\conj w)(z\conj z)
+  =\abs w^2\abs z^2 .
+\]
+The numbers $\abs{wz}$ and $\abs w\,\abs z$ are non-negative and have the same
+square; therefore they are equal.
 
 \begin{axexercise}{4.2}{Reverse triangle inequality}
-$\bigl|\abs w-\abs z\bigr|\le\abs{w-z}$.
+Let $w,z\in\C$. Prove that $\bigl|\abs w-\abs z\bigr|\le\abs{w-z}$.
 \end{axexercise}
 \solutionhead
-$\abs w=\abs{(w-z)+z}\le\abs{w-z}+\abs z$, so $\abs w-\abs z\le\abs{w-z}$;
-exchanging $w$ and $z$ gives $\abs z-\abs w\le\abs{w-z}$.
+By the triangle inequality (Axler 4.4),
+$\abs w=\abs{(w-z)+z}\le\abs{w-z}+\abs z$, so
+\[
+  \abs w-\abs z\le\abs{w-z}.
+\]
+Exchange $w$ and $z$ in this inequality:
+\[
+  \abs z-\abs w\le\abs{z-w}=\abs{w-z}.
+\]
+The number $\bigl|\abs w-\abs z\bigr|$ is one of the two left sides;
+therefore it is at most $\abs{w-z}$.
 
-\begin{axexercise}{4.3}{}
-For $\varphi\in V'$ on a complex space and $\sigma=\Re\varphi$,
-$\varphi(v)=\sigma(v)-i\sigma(iv)$.
+\begin{axexercise}{4.3}{A linear functional and its real part}
+Let $V$ be a complex vector space, $\varphi\in V'$, and
+$\sigma(v)=\Re\varphi(v)$ for $v\in V$. Show that
+$\varphi(v)=\sigma(v)-i\sigma(iv)$ for all $v\in V$.
 \end{axexercise}
 \solutionhead
-$\varphi(v)=\Re\varphi(v)+i\Im\varphi(v)$, and $\Re(i\zeta)=-\Im\zeta$ for
-$\zeta\in\C$, so
+We know that $\varphi(v)=\Re\varphi(v)+i\,\Im\varphi(v)$, so we must express
+$\Im\varphi(v)$ by $\sigma$.
+
+For $\zeta=a+bi$ with $a,b\in\R$ we have $i\zeta=-b+ai$, so
+$\Re(i\zeta)=-\Im\zeta$. Take $\zeta=\varphi(v)$. Since $\varphi$ is linear
+over $\C$, $i\varphi(v)=\varphi(iv)$, and
 \[
   \Im\varphi(v)=-\Re\bigl(i\varphi(v)\bigr)=-\Re\varphi(iv)=-\sigma(iv).
 \]
+Therefore $\varphi(v)=\sigma(v)+i\,\Im\varphi(v)=\sigma(v)-i\sigma(iv)$.
 
-\begin{axexercise}{4.4--4.5}{}
-Are $\{0\}\cup\{\deg p=m\}$ and $\{0\}\cup\{\deg p\text{ even}\}$
-subspaces of $\Poly(\F)$?
+\begin{axexercise}{4.4}{Polynomials of one degree}
+Let $m$ be a positive integer. Is $\{0\}\cup\{p\in\Poly(\F):\deg p=m\}$ a
+subspace of $\Poly(\F)$?
 \end{axexercise}
 \solutionhead
-No. $x^m+1$ and $-x^m$ have degree $m$, but their sum $1$ has degree $0\ne
-m$ (for $m\ge1$). $x^2+x$ and $-x^2$ have even degree, but their sum $x$
-has odd degree.
+No: the set is not closed under addition. The polynomials $x^m+1$ and $-x^m$
+have degree $m$. Their sum is the constant $1$, which is not $0$ and has degree
+$0\ne m$.
 
-\begin{axexercise}{4.6}{}
-For $m\le n$ and $\lambda_1,\dots,\lambda_m$, some $p$ of degree $n$ has
-exactly the zeros $\lambda_1,\dots,\lambda_m$.
+\begin{axexercise}{4.5}{Polynomials of even degree}
+Is $\{0\}\cup\{p\in\Poly(\F):\deg p\text{ is even}\}$ a subspace of
+$\Poly(\F)$?
 \end{axexercise}
 \solutionhead
-$p=(x-\lambda_1)^{n-m+1}(x-\lambda_2)\cdots(x-\lambda_m)$ has degree $n$,
-vanishes at each $\lambda_k$, and at no other point, since a product of
-non-zero numbers is non-zero.
+No: the set is not closed under addition. The polynomials $x^2+x$ and $-x^2$
+have the even degree $2$, but their sum $x$ has degree $1$.
+
+\begin{axexercise}{4.6}{Prescribed zeros and degree}
+Let $m$ and $n$ be positive integers with $m\le n$ and let
+$\lambda_1,\dots,\lambda_m\in\F$. Find $p\in\Poly(\F)$ of degree $n$ with
+$p(\lambda_1)=\dots=p(\lambda_m)=0$ and no other zero.
+\end{axexercise}
+\solutionhead
+Give the $n-m$ missing degrees to the first factor:
+\[
+  p(z)=(z-\lambda_1)^{n-m+1}(z-\lambda_2)\cdots(z-\lambda_m).
+\]
+The degree of $p$ is $(n-m+1)+(m-1)=n$, and $p(\lambda_k)=0$ for each $k$.
+
+If $\mu\in\F$ is different from all the $\lambda_k$, then $p(\mu)$ is a product
+of non-zero numbers, so $p(\mu)\ne0$. Therefore $p$ has no other zero. (The
+$\lambda_k$ need not be distinct.)
 
 \begin{axexercise}{4.7}{Interpolation}
-Given distinct $z_1,\dots,z_{m+1}$ and any $w_k$, a unique $p\in\Poly_m(\F)$
-has $p(z_k)=w_k$.
+Let $m\ge0$ be an integer, $z_1,\dots,z_{m+1}$ distinct elements of $\F$, and
+$w_1,\dots,w_{m+1}\in\F$. Prove that there is a unique $p\in\Poly_m(\F)$ with
+$p(z_k)=w_k$ for $k=1,\dots,m+1$.
 \end{axexercise}
 \solutionhead
-The book's Exercise~\bookref{linear-maps:exr:interpolation}: the map
-$p\mapsto(p(z_1),\dots,p(z_{m+1}))$ is injective (a polynomial of degree
-at most $m$ with $m+1$ zeros is $0$) between spaces of dimension $m+1$, so
-it is bijective.
+Consider the linear map
+\[
+  E\colon\Poly_m(\F)\to\F^{m+1},\qquad
+  Ep=\bigl(p(z_1),\dots,p(z_{m+1})\bigr).
+\]
+The exercise says that $E$ takes the value $(w_1,\dots,w_{m+1})$ exactly once.
+We show that $E$ is an isomorphism.
+
+\emph{Step 1: $E$ is injective.} Let $Ep=0$. Then $p$ has $m+1$ distinct zeros
+and degree at most $m$. A polynomial of degree $d\ge1$ has at most $d$ zeros
+(Axler 4.8) and a non-zero constant has none; therefore $p=0$.
+
+\emph{Step 2: $E$ is surjective.} The two spaces have the same dimension $m+1$.
+An injective linear map between finite-dimensional spaces of the same dimension
+is surjective (Axler 3.65).
+
+So for each $(w_1,\dots,w_{m+1})$ there is exactly one $p\in\Poly_m(\F)$ with
+$Ep=(w_1,\dots,w_{m+1})$. This is the book's
+Exercise~\bookref{linear-maps:exr:interpolation}, there over $\R$.
 
 \begin{axexercise}{4.8}{Simple zeros}
-$p\in\Poly(\C)$ of degree $m$ has $m$ distinct zeros iff $p$ and $p'$ have
-no common zero.
+Let $p\in\Poly(\C)$ have degree $m$. Prove that $p$ has $m$ distinct zeros if
+and only if $p$ and $p'$ have no zero in common.
 \end{axexercise}
 \solutionhead
-Let $\lambda$ be a zero of $p$ of multiplicity $a\ge1$: $p=(x-\lambda)^aq$
-with $q(\lambda)\ne0$. Then $p'=(x-\lambda)^{a-1}\bigl(aq+(x-\lambda)q'\bigr)$,
-and the second factor is $aq(\lambda)\ne0$ at $\lambda$; so $p'(\lambda)=0$
-iff $a\ge2$. By the factorisation over $\C$ (4.13), $p$ has $m$ distinct
-zeros iff all multiplicities are $1$, iff no zero of $p$ is a zero of
-$p'$.
+If $m=0$, then $p$ is a non-zero constant: it has $0$ distinct zeros, and no
+zero in common with $p'$. Both statements are true. Let $m\ge1$.
 
-\begin{axexercise}{4.9}{}
-A real polynomial of odd degree has a real zero.
+\emph{Step 1: multiplicities.} By Axler 4.13, $p$ is a constant $c\ne0$ times
+$m$ factors of degree $1$. Collect the equal factors:
+\[
+  p(z)=c(z-\mu_1)^{a_1}\cdots(z-\mu_d)^{a_d},\qquad a_1+\dots+a_d=m,
+\]
+with distinct $\mu_1,\dots,\mu_d$ and each $a_k\ge1$. The distinct zeros of $p$
+are $\mu_1,\dots,\mu_d$. Since each $a_k\ge1$ and their sum is $m$, we have
+$d=m$ if and only if $a_1=\dots=a_d=1$.
+
+\emph{Step 2: the derivative at a zero.} Fix $k$ and write
+$p(z)=(z-\mu_k)^{a_k}q(z)$, where $q$ is the product of $c$ and of the other
+factors; so $q(\mu_k)\ne0$. By the product rule,
+\[
+  p'(z)=a_k(z-\mu_k)^{a_k-1}q(z)+(z-\mu_k)^{a_k}q'(z).
+\]
+If $a_k\ge2$, both terms vanish at $\mu_k$, so $p'(\mu_k)=0$.
+
+If $a_k=1$, then $p'(\mu_k)=q(\mu_k)\ne0$.
+
+\emph{Step 3: conclusion.} By Step~2, $p$ and $p'$ have no common zero if and
+only if $a_k=1$ for every $k$. By Step~1 this holds if and only if $p$ has $m$
+distinct zeros.
+
+\begin{axexercise}{4.9}{Odd degree}
+Prove that every polynomial of odd degree with real coefficients has a real
+zero.
 \end{axexercise}
 \solutionhead
-By 4.16 (the book's Corollary~\bookref{eigen:cor:factor-R}) it is a
-constant times a product of real factors of degree $1$ and $2$. If there
-were no factor of degree $1$, the degree would be even. A factor $x-\lambda$
-gives the zero $\lambda$.
+Let $p\in\Poly(\R)$ have odd degree. By Axler 4.16 (the book's
+Corollary~\bookref{eigen:cor:factor-R}), $p$ is a non-zero constant times $m$
+real factors $x-\lambda_k$ of degree $1$ and $M$ real factors
+$x^2+b_kx+c_k$ of degree $2$, where $m,M\ge0$. Comparing degrees,
+\[
+  \deg p=m+2M .
+\]
+Since $\deg p$ is odd, $m$ is odd, so $m\ge1$. Thus $p$ has a factor
+$x-\lambda_1$ with $\lambda_1\in\R$, and $p(\lambda_1)=0$.
 
 \begin{axexercise}{4.10}{Difference quotients}
-$(Tp)(x)=\frac{p(x)-p(3)}{x-3}$ for $x\ne3$, $(Tp)(3)=p'(3)$, defines a
-linear map on $\Poly(\R)$.
+For $p\in\Poly(\R)$ define $Tp\colon\R\to\R$ by
+\[
+  (Tp)(x)=\frac{p(x)-p(3)}{x-3}\quad\text{if }x\ne3,\qquad
+  (Tp)(3)=p'(3).
+\]
+Show that $Tp\in\Poly(\R)$ for every $p\in\Poly(\R)$, and that
+$T\colon\Poly(\R)\to\Poly(\R)$ is linear.
 \end{axexercise}
 \solutionhead
-By 4.6 (the book's Corollary~\bookref{eigen:cor:roots}), $p-p(3)=(x-3)q$
-for a polynomial $q$; so $Tp=q$ for $x\ne3$. Differentiating
-$p=p(3)+(x-3)q$ gives $p'=q+(x-3)q'$, so $p'(3)=q(3)$: $Tp=q$ everywhere,
-a polynomial. Linearity: for $x\ne3$ the quotient is linear in $p$, and
-$p\mapsto p'(3)$ is linear.
+\emph{Step 1: $Tp$ is a polynomial.} The polynomial $p-p(3)$ vanishes at $3$.
+So there is $q\in\Poly(\R)$ with
+\[
+  p(x)-p(3)=(x-3)q(x)\qquad\text{for all }x\in\R:
+\]
+if $p$ is constant take $q=0$, and otherwise use Axler 4.6. We show that
+$Tp=q$.
 
-\begin{axexercise}{4.11}{}
-$q(z)=p(z)\,\conj{p(\conj z)}$ has real coefficients.
-\end{axexercise}
-\solutionhead
-If $p=\sum a_kz^k$, then $\conj{p(\conj z)}=\sum\conj{a_k}z^k$. The
-coefficient of $z^j$ in $q$ is $c_j=\sum_{k+l=j}a_k\conj{a_l}$, and
-$\conj{c_j}=\sum_{k+l=j}\conj{a_k}a_l=c_j$ (exchange $k$ and $l$). So
-$c_j\in\R$.
+For $x\ne3$, divide by $x-3$: $(Tp)(x)=q(x)$.
 
-\begin{axexercise}{4.12}{}
-If $p\in\Poly_m(\C)$ is real at $m+1$ distinct real points, its
-coefficients are real.
-\end{axexercise}
-\solutionhead
-Let $\tilde p$ have the conjugate coefficients. For real $x$,
-$\tilde p(x)=\conj{p(x)}=p(x)$ at the given points. So $p-\tilde p\in
-\Poly_m(\C)$ has $m+1$ zeros and is $0$: each coefficient equals its
-conjugate.
+For $x=3$, differentiate $p(x)=p(3)+(x-3)q(x)$. This gives
+$p'(x)=q(x)+(x-3)q'(x)$, so $(Tp)(3)=p'(3)=q(3)$.
 
-\begin{axexercise}{4.13}{}
-For $p\ne0$ and $U=p\,\Poly(\F)$, $\dim\Poly(\F)/U=\deg p$; find a basis.
+Hence $(Tp)(x)=q(x)$ for every $x\in\R$; that is, $Tp=q\in\Poly(\R)$.
+
+\emph{Step 2: $T$ is linear.} Let $p,r\in\Poly(\R)$ and $a,b\in\R$. For
+$x\ne3$,
+\[
+  \frac{(ap+br)(x)-(ap+br)(3)}{x-3}
+  =a\,\frac{p(x)-p(3)}{x-3}+b\,\frac{r(x)-r(3)}{x-3},
+\]
+and $(ap+br)'(3)=ap'(3)+br'(3)$. So $T(ap+br)=a\,Tp+b\,Tr$.
+
+\begin{axexercise}{4.11}{A polynomial with real coefficients}
+Let $p\in\Poly(\C)$ and $q(z)=p(z)\,\conj{p(\conj z)}$ for $z\in\C$. Prove that
+$q$ is a polynomial with real coefficients.
 \end{axexercise}
 \solutionhead
-Let $m=\deg p$. By division, every $f$ is $pq+r$ with $\deg r<m$, so
-$\Poly(\F)=U+\Poly_{m-1}(\F)$; and a non-zero multiple of $p$ has degree
-at least $m$, so $U\cap\Poly_{m-1}(\F)=\{0\}$. By 3E.14, the classes of
-$1,x,\dots,x^{m-1}$ form a basis of $\Poly(\F)/U$, which has dimension
-$m$.
+Write $p(z)=\sum_{k=0}^ma_kz^k$. By the rules of Exercise~4.1(d) and (e),
+\[
+  \conj{p(\conj z)}=\conj{\sum_{k=0}^ma_k\,\conj z^{\,k}}
+  =\sum_{k=0}^m\conj{a_k}\,z^k .
+\]
+So $q$ is the product of two polynomials in $z$. For $0\le j\le2m$ its
+coefficient of $z^j$ is
+\[
+  c_j=\sum_{k+l=j}a_k\conj{a_l},
+\]
+where $k$ and $l$ run from $0$ to $m$. Conjugate this sum, and then exchange
+the names of the two indices, which is allowed because the condition $k+l=j$ is
+symmetric:
+\[
+  \conj{c_j}=\sum_{k+l=j}\conj{a_k}\,a_l=\sum_{k+l=j}\conj{a_l}\,a_k=c_j .
+\]
+A complex number equal to its conjugate is real; therefore every $c_j$ is real.
+
+\begin{axexercise}{4.12}{Real values at real points}
+Let $m\ge0$ be an integer and $p\in\Poly_m(\C)$. Suppose that $p(x_k)\in\R$ for
+$m+1$ distinct real numbers $x_0,x_1,\dots,x_m$. Prove that all the
+coefficients of $p$ are real.
+\end{axexercise}
+\solutionhead
+Write $p(z)=\sum_{k=0}^ma_kz^k$, and let $\tilde p(z)=\sum_{k=0}^m
+\conj{a_k}z^k$. For real $x$ we have $\conj x=x$, so
+\[
+  \tilde p(x)=\sum_{k=0}^m\conj{a_k}\,x^k=\conj{\sum_{k=0}^ma_kx^k}
+  =\conj{p(x)} .
+\]
+At $x=x_j$ the value $p(x_j)$ is real, so
+$\tilde p(x_j)=\conj{p(x_j)}=p(x_j)$.
+
+Thus $p-\tilde p$ is a polynomial of degree at most $m$ with the $m+1$ distinct
+zeros $x_0,\dots,x_m$; therefore $p-\tilde p=0$ (Axler 4.8, as in Step~1 of
+Exercise~4.7). So $a_k=\conj{a_k}$, that is, $a_k\in\R$, for every $k$.
+
+\begin{axexercise}{4.13}{Quotient by the multiples of $p$}
+Let $p\in\Poly(\F)$, $p\ne0$, and $U=\{pq:q\in\Poly(\F)\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\dim\Poly(\F)/U=\deg p$.
+  \item Find a basis of $\Poly(\F)/U$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $m=\deg p\ge0$, and let $W=\Poly_{m-1}(\F)$ be the space of the polynomials
+of degree less than $m$ (so $W=\{0\}$ if $m=0$). We show that $W$ is a
+complement of $U$, and read off a basis of the quotient.
+
+\emph{Step 1: $\Poly(\F)=U+W$.} Let $f\in\Poly(\F)$. By the division algorithm
+(Axler 4.9) there are $q,r\in\Poly(\F)$ with $f=pq+r$ and $\deg r<m$. Here
+$pq\in U$ and $r\in W$.
+
+\emph{Step 2: $U\cap W=\{0\}$.} Let $pq\in W$. If $q\ne0$, then
+$\deg(pq)=m+\deg q\ge m$, which is not possible for an element of $W$. So $q=0$
+and $pq=0$.
+
+\emph{Step 3: a basis.} By Steps 1 and 2, $\Poly(\F)=U\oplus W$, and
+$1,z,\dots,z^{m-1}$ is a basis of $W$. By Exercise~3E.14 (the classes of a
+basis of a complement of $U$ form a basis of the quotient by $U$), the list
+\[
+  1+U,\ z+U,\ \dots,\ z^{m-1}+U
+\]
+is a basis of $\Poly(\F)/U$. This answers (b). The basis has $m$ elements;
+therefore $\dim\Poly(\F)/U=m=\deg p$, which is (a).
+
+For example, for $p=z^2+1$ every class contains exactly one polynomial $a+bz$.
 
 \begin{axexercise}{4.14}{A Bézout identity}
-If $p,q\in\Poly(\C)$ are non-constant with no common zero, of degrees $m$,
-$n$, there are $r\in\Poly_{n-1}(\C)$ and $s\in\Poly_{m-1}(\C)$ with
-$rp+sq=1$.
+Let $p,q\in\Poly(\C)$ be non-constant, of degrees $m$ and $n$, with no zero in
+common. Prove that there are $r\in\Poly_{n-1}(\C)$ and $s\in\Poly_{m-1}(\C)$
+with $rp+sq=1$, in three steps:
+\begin{enumerate}[label=(\alph*)]
+  \item the linear map $T\colon\Poly_{n-1}(\C)\times\Poly_{m-1}(\C)\to
+        \Poly_{m+n-1}(\C)$, $T(r,s)=rp+sq$, is injective;
+  \item $T$ is surjective;
+  \item conclude.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) $T(r,s)=rp+sq$ maps $\Poly_{n-1}(\C)\times\Poly_{m-1}(\C)$ into
-$\Poly_{m+n-1}(\C)$. Suppose $rp+sq=0$. Each zero $\lambda$ of $p$, of
-multiplicity $a$, satisfies $q(\lambda)\ne0$; from $sq=-rp$,
-$(x-\lambda)^a$ divides $sq$, and peeling off one factor $x-\lambda$ at a
-time (each time the remaining power still divides $s$ times $q$, and
-$q(\lambda)\ne0$ forces the next factor into $s$) shows that
-$(x-\lambda)^a$ divides $s$. Hence $p$, the product of these powers up to a
-constant, divides $s$. As $\deg s\le m-1<m$, $s=0$, and then $rp=0$ gives
-$r=0$. So $T$ is injective. (b) Domain and target both have dimension
-$m+n$, so $T$ is surjective. (c) Take $(r,s)$ with $T(r,s)=1$. Compare
-the book's Lemma~\bookref{jordan:lem:bezout}, proved there by a minimal-degree
-argument.
+The degrees of $rp$ and $sq$ are at most $m+n-1$, so $T$ takes its values in
+$\Poly_{m+n-1}(\C)$.
+
+(a) Let $T(r,s)=0$, that is, $sq=-rp$. We show first that $s=0$.
+
+Suppose $s\ne0$. Then $sq\ne0$, so $rp\ne0$ and $r\ne0$. Write the
+factorisation of $p$ given by Axler 4.13 with the equal factors collected:
+\[
+  p(z)=c(z-\mu_1)^{a_1}\cdots(z-\mu_d)^{a_d},\qquad a_1+\dots+a_d=m,
+\]
+with distinct $\mu_1,\dots,\mu_d$. By the uniqueness in 4.13, we may count how
+often the factor $z-\mu_k$ occurs in the polynomial $sq=-rp$, on both sides:
+\begin{itemize}
+  \item in $rp$ it occurs at least $a_k$ times, since it occurs $a_k$ times in
+        $p$;
+  \item in $q$ it does not occur, because $p(\mu_k)=0$ and so
+        $q(\mu_k)\ne0$.
+\end{itemize}
+So $z-\mu_k$ occurs at least $a_k$ times in $s$. This holds for each $k$;
+therefore
+\[
+  \deg s\ge a_1+\dots+a_d=m,
+\]
+which contradicts $s\in\Poly_{m-1}(\C)$. Hence $s=0$.
+
+Then $rp=0$ with $p\ne0$, so $r=0$. The kernel of $T$ is $\{(0,0)\}$; that is,
+$T$ is injective.
+
+(b) The dimension of a product is the sum of the dimensions (Axler 3.92), so
+the domain of $T$ has dimension $n+m$. The space $\Poly_{m+n-1}(\C)$ also has
+dimension $m+n$. By (a) and Axler 3.65, $T$ is surjective.
+
+(c) The constant polynomial $1$ is in $\Poly_{m+n-1}(\C)$. By (b) there is
+$(r,s)$ in the domain of $T$ with $T(r,s)=1$, that is, $rp+sq=1$.
+
+For example, for $p=z-3$ and $q=(z-2)^2$ the solution is $r=1-z$, $s=1$:
+\[
+  (1-z)(z-3)+(z-2)^2=(-z^2+4z-3)+(z^2-4z+4)=1 .
+\]
+The book proves such an identity for several polynomials, over any field, in
+Lemma~\bookref{jordan:lem:bezout}, by choosing a combination of least degree.

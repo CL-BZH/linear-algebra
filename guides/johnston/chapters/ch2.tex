@@ -66,7 +66,8 @@ Appendix~B.2 contains only the technical steps of these proofs
 
 The book proves existence first, also through generalised eigenspaces and Jordan
 chains (Theorems~\bookref{jordan:thm:decomposition},
-\bookref{jordan:thm:nilpotent}), and then counts the blocks with ranks of powers
+\bookref{jordan:thm:nilpotent}), and then counts the blocks as Johnston does,
+with the dimensions $\gamma_k$ of the kernels of the powers
 (Proposition~\bookref{jordan:prop:block-count}).
 
 \paragraph{The characteristic polynomial.} Johnston's is
@@ -106,11 +107,12 @@ in general (the margin note calls it ``the closest''); see the solution of Exerc
 p.~\pageref{jo2:par:closest}.
 \end{pitfall}
 
+\Needspace{24\baselineskip}
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.1}
 
 \solvedbyjohnston{465}{2.1.1(a, c, e, g), 2.1.2(a, c, e, g), 2.1.3(a),
@@ -474,8 +476,12 @@ $y^*S(w)=-w^*S(y)=w^*x=0$.
 
 \emph{Step 4: an orthonormal basis of $\C^n$.} Take a pair $x_1,y_1$ as in
 Step~2, then a unit vector $x_2$ in $\{x_1,y_1\}^\perp$ and $y_2=S(x_2)$, which
-lies in $\{x_1,y_1\}^\perp$ by Step~3, and so on. After $n/2$ pairs we have an
-orthonormal basis, which we order as
+lies in $\{x_1,y_1\}^\perp$ by Step~3.
+
+We go on in the same way: each new unit vector $x_k$ is orthogonal to all the
+pairs already chosen, and by Step~3, applied to each of these pairs, so is
+$y_k=S(x_k)$. As $n$ is even by (a), $n/2$ pairs give an orthonormal basis, which
+we order as
 \[
   y_1,x_1,\ y_2,x_2,\ \dots,\ y_{n/2},x_{n/2}.
 \]
@@ -615,7 +621,7 @@ $B_k$. Together they form a basis of $\C^n$; each of its vectors is an
 eigenvector of $B$, and also of $A$, as it lies in some $V_k$. The matrix $P$ with
 the columns of these vectors diagonalises both matrices.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.2}
 
 \solvedbyjohnston{467}{2.2.1(a, c, e, g), 2.2.2(a, c, e), 2.2.3(a, c, e),
@@ -949,7 +955,7 @@ definite. As $A+B=\sqrt A(I+C)\sqrt A$, (a) gives
 \]
 because $\det A\det C=\det(\sqrt A)\det C\det(\sqrt A)=\det B$.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.3}
 
 \solvedbyjohnston{470}{2.3.1(a, c, e), 2.3.4(a, c, e, g, i), 2.3.5--2.3.7,
@@ -1291,7 +1297,7 @@ $U=\begin{bmatrix}1\end{bmatrix}$ and $T=\begin{bmatrix}0&1\end{bmatrix}$,
 $A=UT$ is a QR decomposition, and $t_{11}=0$. But $\sigma_1=1$, as
 $AA^*=\begin{bmatrix}1\end{bmatrix}$.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.4}
 
 \solvedbyjohnston{472}{2.4.1(a, c, e, g), 2.4.3(a, c, e), 2.4.4(a, e),
@@ -1626,7 +1632,7 @@ matrix $D$ is diagonalisable, $N^n=PN_0^nP^{-1}=O$, and
 (The book also proves that $D$ and $N$ are unique,
 Corollary~\bookref{jordan:cor:dunford}.)
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.5 (Summary and Review)}
 
 \solvedbyjohnston{473}{2.5.1(a, c, e, g), 2.5.2(a, c), 2.5.4, 2.5.7}
@@ -1747,7 +1753,7 @@ So $B$ is a linear combination of $I,A,A^2,\dots$
 \jpart{b} Let $A=I$ and $B=\diag(1,2)$ in $\mathcal M_2$. Then $AB=BA$, but the span
 of the powers of $I$ contains only the matrices $cI$.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.A}
 
 \solvedbyjohnston{474}{2.A.1(a, c, e, g, i), 2.A.2(a, c, e, g), 2.A.3(a,
@@ -1866,7 +1872,7 @@ $(1,1,1)$, and $0$ on the plane $x+y+z=0$. So the eigenvalues of the matrix are
 \]
 They are all positive if and only if $-2<a<1$.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.B}
 
 For $Q=\begin{bmatrix}A&B\\C&D\end{bmatrix}$ with $A$ invertible, the Schur
@@ -2047,7 +2053,7 @@ $x=b-A(I_n+BA)^{-1}Bb$.
   \end{aligned}
 \]
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.C}
 
 \solvedbyjohnston{475}{2.C.1(a, c), 2.C.2(a, c), 2.C.3(a, c),
@@ -2121,32 +2127,36 @@ $-10m=5$:
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=left,width=0.46\linewidth,height=5.6cm,axis lines=middle,
+\begin{axis}[scale only axis,width=0.40\linewidth,height=4.6cm,
+  axis lines=middle,
   xmin=-1.6,xmax=2.6,ymin=-1.8,ymax=4.8,xtick={-1,1,2},ytick={-1,3,4},
-  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$}]
+  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=west}]
 \addplot[blue,thick,domain=-1.35:1.2]{-2.5*x+4/3};
+\draw[red,thick,densely dashed] (axis cs:-1,4)--(axis cs:-1,3.8333);
+\draw[red,thick,densely dashed] (axis cs:0,1)--(axis cs:0,1.3333);
+\draw[red,thick,densely dashed] (axis cs:1,-1)--(axis cs:1,-1.1667);
 \addplot[only marks,mark=*,red] coordinates {(-1,4)(0,1)(1,-1)};
-\addplot[red,dashed] coordinates {(-1,4)(-1,3.8333)};
-\addplot[red,dashed] coordinates {(0,1)(0,1.3333)};
-\addplot[red,dashed] coordinates {(1,-1)(1,-1.1667)};
 \node at (axis cs:1.9,4.2) {\small(b)};
 \end{axis}
-\begin{axis}[at={(0.54\linewidth,0)},width=0.46\linewidth,height=5.6cm,
-  axis lines=middle,
+\begin{axis}[at={(0.55\linewidth,0)},scale only axis,width=0.40\linewidth,
+  height=4.6cm,axis lines=middle,
   xmin=-1.6,xmax=2.6,ymin=-1.8,ymax=4.8,xtick={-1,2},ytick={-1,1,2,3,4},
-  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$}]
+  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=west}]
 \addplot[blue,thick,domain=-1.4:2.4]{-0.5*x+1.5};
+\draw[red,thick,densely dashed] (axis cs:-1,3)--(axis cs:-1,2);
+\draw[red,thick,densely dashed] (axis cs:0,1)--(axis cs:0,1.5);
+\draw[red,thick,densely dashed] (axis cs:1,-1)--(axis cs:1,1);
+\draw[red,thick,densely dashed] (axis cs:2,2)--(axis cs:2,0.5);
 \addplot[only marks,mark=*,red] coordinates {(-1,3)(0,1)(1,-1)(2,2)};
-\addplot[red,dashed] coordinates {(-1,3)(-1,2)};
-\addplot[red,dashed] coordinates {(0,1)(0,1.5)};
-\addplot[red,dashed] coordinates {(1,-1)(1,1)};
-\addplot[red,dashed] coordinates {(2,2)(2,0.5)};
 \node at (axis cs:1.9,4.2) {\small(d)};
 \end{axis}
 \end{tikzpicture}
 \caption{The points (red) and the lines of best fit (blue) of Exercise~2.C.2.
 The line minimises the sum of the squares of the vertical distances (red, dashed)
-from the points to the line.}
+from the points to the line. In (b) these distances are only $\frac16$, $\frac13$
+and $\frac16$.}
 \label{jo2:fig:fit}
 \end{figure}
 
@@ -2251,7 +2261,7 @@ $A^*Az=A^*b$.
 $Aw$ and $Az$ are both the vector of $\Img A$ closest to $b$, so $Aw=Az$, and
 $w=z$ by Step~2.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 2.D}
 
 \solvedbyjohnston{475}{2.D.2(a), 2.D.3, 2.D.5, 2.D.7}

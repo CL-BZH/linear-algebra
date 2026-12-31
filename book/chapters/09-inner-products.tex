@@ -19,14 +19,15 @@ You will learn:
   \item inner products and norms; the Cauchy--Schwarz and triangle
         inequalities;
   \item orthonormal bases, the Gram--Schmidt procedure, the QR
-        decomposition and Schur's theorem;
+        decomposition, Hadamard's inequality and Schur's theorem;
   \item the Riesz representation of linear forms;
   \item orthogonal complements, orthogonal projections and Bessel's
         inequality;
   \item minimisation and least squares.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; for
-Schur's theorem, \cref{ch:triangular}; the trace
+Schur's theorem, \cref{ch:triangular}; for Hadamard's inequality,
+\cref{ch:determinants}; the trace
 (\cref{jordan:def:trace}) in one example, and integrals of continuous
 functions (\realanbook{}, Chapter~8) in the examples with functions.}
 \end{chapterintro}
@@ -940,6 +941,150 @@ $QQ^*=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}\ne I_2$.
 matrix of the orthogonal projection onto the column space of $Q$.
 \end{pitfall}
 
+For a square matrix $A$ the QR decomposition also compares the determinant of
+$A$ with the lengths of its columns. In $\R^2$ the area of a parallelogram is
+base times height, and the height is at most the length of the second edge; so
+the area is at most the product of the lengths of the two edges. The next
+result says the same in every dimension, over $\R$ and over $\C$.
+
+\begin{proposition}[Hadamard's inequality]
+\label{inner:prop:hadamard}
+Let $A\in\K^{n\times n}$, and let $a_1,\dots,a_n$ be the vectors of $\K^n$ whose
+columns form $A$. For the norm of the standard inner product,
+\[
+  \abs{\det A}\le\norm{a_1}\,\norm{a_2}\cdots\norm{a_n},
+\]
+with equality if and only if one of the $a_k$ is $0$ or the $a_k$ are pairwise
+orthogonal.
+\end{proposition}
+
+\begin{proof}
+If the $a_k$ are dependent, the determinant is $0$ (Step~1). If they are
+independent, the QR decomposition reduces the inequality to
+$R_{kk}\le\norm{a_k}$ for each $k$ (Steps~2 and~3).
+
+\emph{Step 1: the $a_k$ are linearly dependent.} Then $\det A=0$
+(\cref{determinants:cor:consequences}(v)), and the inequality holds because its
+right side is $\ge0$. There is equality if and only if
+$\norm{a_1}\cdots\norm{a_n}=0$, that is, if and only if one of the $a_k$ is $0$.
+
+This is the condition of the statement, because dependent $a_k$ that are all
+non-zero are not pairwise orthogonal: otherwise the vectors $a_k/\norm{a_k}$
+would form an orthonormal list, which is independent
+(\cref{inner:prop:orthonormal}(i)), and then $a_1,\dots,a_n$ would be
+independent too.
+
+\emph{Step 2: the $a_k$ are independent; the determinant.} Let $A=QR$ as in
+\cref{inner:thm:qr}, with $Q,R\in\K^{n\times n}$. We first show that
+$\abs{\det Q}=1$.
+
+By the Leibniz formula (\cref{determinants:thm:leibniz}), $\det\conj Q$ is a sum
+of products of the numbers $\conj{Q_{jk}}$ with signs, so
+$\det\conj Q=\conj{\det Q}$. As $Q^*=\conj Q\tp$ and a matrix and its transpose
+have the same determinant (\cref{determinants:cor:consequences}(ii)),
+$\det Q^*=\conj{\det Q}$. Therefore
+\[
+  1=\det I_n=\det(Q^*Q)=\det Q^*\det Q=\conj{\det Q}\,\det Q=\abs{\det Q}^2 .
+\]
+The matrix $R$ is upper triangular with positive diagonal entries, so
+\[
+  \abs{\det A}=\abs{\det Q}\,\abs{\det R}=R_{11}R_{22}\cdots R_{nn}
+\]
+by \cref{determinants:cor:consequences}(i) and (iii).
+
+\emph{Step 3: the inequality.} Let $q_1,\dots,q_n$ be the orthonormal vectors
+whose columns form $Q$. Column $k$ of $A=QR$ says that
+$a_k=\sum_{j\le k}R_{jk}q_j$. By \cref{inner:prop:orthonormal}(i),
+\[
+  \norm{a_k}^2=\sum_{j\le k}\abs{R_{jk}}^2
+  =R_{kk}^2+\sum_{j<k}\abs{R_{jk}}^2\ge R_{kk}^2,
+  \tag{$*$}
+\]
+so $0<R_{kk}\le\norm{a_k}$ for each $k$. Multiplying these $n$ inequalities
+between positive numbers gives
+$\abs{\det A}=R_{11}\cdots R_{nn}\le\norm{a_1}\cdots\norm{a_n}$.
+
+\emph{Step 4: equality for independent $a_k$.} No $a_k$ is $0$, so we have to
+show that there is equality if and only if the $a_k$ are pairwise orthogonal.
+
+If $R_{kk}<\norm{a_k}$ for one $k$, the product of the $R_{kk}$ is smaller than
+the product of the $\norm{a_k}$, because all these numbers are positive. So there
+is equality if and only if $R_{kk}=\norm{a_k}$ for every $k$; by $(*)$, this
+means that $R_{jk}=0$ for all $j<k$.
+
+If $R_{jk}=0$ for all $j<k$, then $a_k=R_{kk}q_k$ for each $k$, and the $a_k$ are
+pairwise orthogonal, as the $q_k$ are.
+
+Conversely, let the $a_k$ be pairwise orthogonal and $j<k$. The inner product of
+$a_k=\sum_{i\le k}R_{ik}q_i$ with $q_j$ is $R_{jk}=\inner{a_k}{q_j}$. By
+\cref{inner:thm:qr} and its proof, $q_1,\dots,q_n$ are the vectors that
+Gram--Schmidt makes from $a_1,\dots,a_n$; so $q_j\in\spn(a_1,\dots,a_j)$
+(\cref{inner:thm:gram-schmidt}). As $j<k$, $a_k$ is orthogonal to
+$a_1,\dots,a_j$, hence to $q_j$, and $R_{jk}=0$.
+\end{proof}
+
+In the case of equality, a zero vector among the $a_k$ is a case of its own: the
+three vectors $(1,0,0)$, $(1,1,0)$, $(0,0,0)$ give $0=1\cdot\sqrt2\cdot0$,
+although the first two are not orthogonal.
+
+For $\K=\R$, $\abs{\det A}$ is the volume of the parallelepiped spanned by
+$a_1,\dots,a_n$ (\cref{determinants:thm:volume}). So, among the parallelepipeds
+whose edges have given positive lengths $\ell_1,\dots,\ell_n$, the largest volume
+is $\ell_1\cdots\ell_n$, and only those with pairwise orthogonal edges, the
+rectangular boxes, have this volume.
+
+\Needspace{26\baselineskip}
+\begin{example*}[Hadamard's inequality in $\R^2$]
+\pagelabel{inner:box:hadamard-example}%
+Let $a_1=(4,3)$ and $a_2=(0,5)$, two vectors of length $5$. Then
+\[
+  \det\begin{bmatrix}4&0\\3&5\end{bmatrix}=20
+  <25=\norm{a_1}\,\norm{a_2} .
+\]
+Gram--Schmidt gives $q_1=\frac15(4,3)$ and $R_{12}=\inner{a_2}{q_1}=3$. The
+remainder is $a_2-3q_1=\frac15(-12,16)$, of norm
+$R_{22}=\frac15\sqrt{144+256}=4$. So the parallelogram has the base $R_{11}=5$,
+the height $R_{22}=4$ and the area $5\cdot4=20$.
+
+The vector $b_2=(-3,4)$ has the same length $5$ as $a_2$ and is orthogonal to
+$a_1$. The parallelogram spanned by $a_1$ and $b_2$ is a square, with the area
+$4\cdot4-3\cdot(-3)=25$ (\cref{inner:fig:hadamard}).
+
+\begin{figurehere}
+\begin{tikzpicture}[scale=0.55,>=Stealth,baseline=0pt]
+  % a1 = (4,3), a2 = (0,5); foot of the height 3 q1 = (2.4,1.8)
+  \fill[blue!10] (0,0) -- (4,3) -- (4,8) -- (0,5) -- cycle;
+  \draw[gray,thick] (4,3) -- (4,8) -- (0,5);
+  \draw[violet,thick,dashed] (0,5) -- (2.4,1.8)
+    node[pos=0.45,above right=-2pt] {$4$};
+  \draw (2.16,2.12) -- (1.84,1.88) -- (2.08,1.56);
+  \draw[->,very thick,blue!70!black] (0,0) -- (4,3)
+    node[below right=-1pt] {$a_1$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0,5)
+    node[midway,left] {$a_2$};
+  \fill (0,0) circle (2pt);
+  \node[anchor=base] at (1.8,-1.3) {area $5\cdot4=20$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.55,>=Stealth,baseline=0pt]
+  % a1 = (4,3), b2 = (-3,4)
+  \fill[blue!10] (0,0) -- (4,3) -- (1,7) -- (-3,4) -- cycle;
+  \draw[gray,thick] (4,3) -- (1,7) -- (-3,4);
+  \draw (0.4,0.3) -- (0.1,0.7) -- (-0.3,0.4);
+  \draw[->,very thick,blue!70!black] (0,0) -- (4,3)
+    node[below right=-1pt] {$a_1$};
+  \draw[->,very thick,red!70!black] (0,0) -- (-3,4)
+    node[midway,below left=-1pt] {$b_2$};
+  \fill (0,0) circle (2pt);
+  \node[anchor=base] at (0.5,-1.3) {area $5\cdot5=25$};
+\end{tikzpicture}
+\captionof{figure}{Two parallelograms whose edges all have length $5$. Left:
+spanned by $a_1=(4,3)$ (blue) and $a_2=(0,5)$ (red); the height (violet, dashed)
+is $4<5$. Right: spanned by $a_1$ and $b_2=(-3,4)$ (red), which is orthogonal to
+$a_1$; the height is the edge itself, and the area is the largest possible.}
+\label{inner:fig:hadamard}
+\end{figurehere}
+\end{example*}
+
 Over $\C$, every operator has an upper-triangular matrix in some basis
 (\cref{triangular:thm:triangularisation}). Can this basis be orthonormal? It
 can, because Gram--Schmidt does not change the spans of the first $k$
@@ -1085,19 +1230,45 @@ constant polynomial. Check: for $p=a+bt$,
   \inner p{\tfrac12}=\frac12\int_{-1}^1(a+bs)\dd s=\frac12\cdot2a=a=p(0).
 \]
 
-\Needspace{27\baselineskip}
-The representing vector has a geometric meaning. The kernel of
-$\varphi=\inner\cdot u$ is the set of the vectors orthogonal to $u$. Let
-$\K=\R$ and $u\ne0$. As $\varphi\bigl(\frac c{\norm u^2}u\bigr)=c$, the level
-set $\{\varphi=c\}$ is the translate of $\Ker\varphi$ by the vector
-$\frac c{\norm u^2}u$ (\cref{linear-maps:prop:solutions}): every level set is
-crossed at a right angle by the line $\R u$.
+The representing vector has a geometric meaning: it gives the direction
+orthogonal to the level sets of the form, and the direction in which the form
+is largest.
 
-Moreover, by Cauchy--Schwarz, $\varphi(v)=\inner vu\le\norm u$ for every unit
-vector $v$, and $\varphi\bigl(\frac u{\norm u}\bigr)=\norm u$. So among all
-unit vectors the form takes its largest value in the direction of $u$, and
-this value is $\norm u$. \Cref{inner:fig:riesz} shows the vector $u$ and three
-level lines of a form on $\R^2$.
+\begin{proposition}[What the representing vector shows]
+\label{inner:prop:representing-vector}
+Let $\K=\R$, let $u\in V$ be non-zero, and let $\varphi$ be the linear form
+$\varphi(v)=\inner vu$ on $V$.
+\begin{enumerate}
+  \item $\Ker\varphi$ is the set of the vectors orthogonal to $u$.
+        For $c\in\R$, the level set $\{\varphi=c\}$ is the translate of
+        $\Ker\varphi$ by the vector $\frac c{\norm u^2}u$. If $v$ and $w$ are in
+        the same level set, then $v-w\perp u$.
+  \item For every unit vector $v$, $\varphi(v)\le\norm u$, with equality if and
+        only if $v=\frac u{\norm u}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By definition $\varphi(v)=0$ means $\inner vu=0$. The vector
+$v_0=\frac c{\norm u^2}u$ satisfies
+$\varphi(v_0)=\frac c{\norm u^2}\inner uu=c$; therefore, by
+\cref{linear-maps:prop:solutions}, $\{\varphi=c\}=v_0+\Ker\varphi$. If
+$\varphi(v)=\varphi(w)$, then $\inner{v-w}u=\varphi(v)-\varphi(w)=0$.
+
+(ii) Let $\norm v=1$ and let $e=\frac u{\norm u}$, a unit vector. By
+\eqref{inner:eq:norm-sum} for the vectors $v$ and $-e$,
+\[
+  \norm{v-e}^2=\norm v^2+\norm e^2-2\inner ve
+  =2-\frac{2\varphi(v)}{\norm u} .
+\]
+So $\varphi(v)=\norm u\bigl(1-\frac12\norm{v-e}^2\bigr)\le\norm u$, with equality
+if and only if $\norm{v-e}=0$, that is, $v=e$.
+\end{proof}
+
+\Needspace{22\baselineskip}
+By (i), the line $\R u$ crosses every level set at a right angle.
+\Cref{inner:fig:riesz} shows the vector $u$ and three level lines of a form on
+$\R^2$.
 
 \begin{figure}[H]
 \centering
@@ -1818,10 +1989,12 @@ $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
 \textbf{Axler.} 6A (inner products, norms, Cauchy--Schwarz, triangle inequality,
 parallelogram law), 6B (orthonormal bases, Bessel's inequality, Gram--Schmidt,
 Schur's theorem, Riesz representation), 6C (orthogonal complements, projections,
-minimisation, pseudo-inverse), 7D (QR factorisation). \textbf{Johnston.} 1.3
+minimisation, pseudo-inverse), 7D (QR factorisation), 9C (Hadamard's inequality).
+\textbf{Johnston.} 1.3
 (inner products, Cauchy--Schwarz), 1.4 (orthonormal bases, Gram--Schmidt,
 projections, least squares), 1.B (orthogonal complement), 1.C (QR
-decomposition), 1.D (norms and isometries), 2.1 (Schur triangularisation), 2.C
+decomposition), 1.D (norms and isometries), 2.1 (Schur triangularisation), 2.2
+(Hadamard's inequality, Exercise~2.2.28), 2.C
 (pseudo-inverse and least squares). \textbf{Roman.} Chapter~9 (real and complex
 inner product spaces, also in infinite dimension). \acmlbook{}: Chapter~3
 (inner products, the Riesz map, projections and least squares), Section~4.7
@@ -1839,8 +2012,12 @@ inner product spaces, also in infinite dimension). \acmlbook{}: Chapter~3
         with the same nested spans; it gives the QR decomposition and
         Schur's theorem: over $\C$, every operator on a finite-dimensional
         space has an upper-triangular matrix in some orthonormal basis.
+  \item Hadamard: the determinant of a square matrix is, in absolute value, at
+        most the product of the norms of its columns.
   \item On a finite-dimensional $V$, every linear form is $\inner\cdot u$
-        for a unique $u$ (Riesz).
+        for a unique $u$ (Riesz). Over $\R$, $u\ne0$ is orthogonal to the level
+        sets of the form and points in the direction in which the form is
+        largest.
   \item For a finite-dimensional subspace $U$, $V=U\oplus U^\perp$, and
         $P_Uv$ is the point of $U$ closest to $v$.
         Bessel: $\sum_k\abs{\inner v{e_k}}^2\le\norm v^2$ for an orthonormal

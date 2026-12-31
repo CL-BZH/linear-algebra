@@ -57,7 +57,8 @@ $\K^n\to\K^m$, is $y\mapsto A^*y$. Over $\R$, $A^*=A\tp$.
 
 \begin{essthm}[2]{Kernel, image and rank of the adjoint}{normal:prop:adjoint}
 Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$,
-and $T\in\Lin(V,W)$. Then
+and $T\in\Lin(V,W)$. Write $X^\perp$ for the orthogonal complement of a subspace
+$X$. Then
 \[
   \Ker T^*=(\Img T)^\perp,\qquad\Img T^*=(\Ker T)^\perp,\qquad
   \rank T^*=\rank T .
@@ -88,8 +89,8 @@ over $\R$ or $\C$.
 A matrix with $A^*=A$ is \emph{Hermitian}; a real matrix with $A\tp=A$ is
 \emph{symmetric}. A square matrix with $AA^*=A^*A$ is \emph{normal}.
 
-$T$ is self-adjoint (normal) if and only if its matrix in an orthonormal basis
-is Hermitian (normal). Every self-adjoint operator is normal.
+$T$ is self-adjoint (normal) if and only if its matrix in one, equivalently in
+every, orthonormal basis is Hermitian (normal). Every self-adjoint operator is normal.
 \end{essdef}
 
 \begin{essex}[2]{Three real matrices}{normal:sec:normal}
@@ -234,8 +235,8 @@ works.
 \emph{Step 1: an eigenvector.} For $V\ne\{0\}$, $T$ has an eigenvalue $\lambda$
 (\bk{normal:lem:real-eigenvalue}). Let $e_1$ be an eigenvector of norm $1$.
 
-\emph{Step 2: the complement is invariant.} Let $U=\spn(e_1)^\perp$. For $u\in
-U$, $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda\inner u{e_1}=0$, so $Tu\in U$.
+\emph{Step 2: the complement is invariant.} Let $U$ be the subspace of the vectors
+orthogonal to $e_1$. For $u\in U$, $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda\inner u{e_1}=0$, so $Tu\in U$.
 
 \emph{Step 3: induction.} The restriction $T|_U$ is self-adjoint and
 $\dim U=\dim V-1$. So $U$ has an orthonormal basis $e_2,\dots,e_n$ of
@@ -288,7 +289,7 @@ of $\lambda_i$. Then
 \]
 \end{essthm}
 
-\begin{essmethod}[3]{diagonalise a real symmetric matrix orthogonally}
+\begin{essmethod}[2]{diagonalise a real symmetric matrix orthogonally}
 Input: a symmetric matrix $A\in\R^{n\times n}$. Output: $Q$ with $Q\tp Q=I$ and
 a diagonal $D$ with $A=QDQ\tp$.
 \begin{steps}
@@ -537,24 +538,30 @@ isometry, as $z=e^{i\theta}\abs z$ for a complex number $z$.}
 \begin{essproof}[2]{$\norm{Rv}=\norm{Tv}$ defines $S$ on
 $\Img R$}{normal:thm:polar}
 Let $T$ be an operator on a finite-dimensional inner product space $V$ and
-$R=\sqrt{T^*T}$. We look for a unitary $S$ with $T=SR$.
+$R=\sqrt{T^*T}$. We look for a unitary $S$ with $T=SR$, and show that $R$ is the
+only possible positive factor.
 
 \emph{Step 1.} For all $v\in V$, $\norm{Rv}^2=\inner{R^2v}v=\inner{T^*Tv}v
 =\norm{Tv}^2$.
 
 \emph{Step 2: $S$ on $\Img R$.} Put $S_1(Rv)=Tv$. If $Rv=Rw$, then
-$\norm{Tv-Tw}=\norm{R(v-w)}=0$, so $S_1$ is well defined. By Step 1 it is an
-isometry of $\Img R$ onto $\Img T$.
+$\norm{Tv-Tw}=\norm{R(v-w)}=0$ by Step 1, so $S_1$ is well defined; it is linear,
+as $R$ and $T$ are. By Step 1 it is an isometry of $\Img R$ onto $\Img T$.
 
 \emph{Step 3: $S$ on the complement.} So $\Img R$ and $\Img T$ have the same
-dimension, and so have $(\Img R)^\perp$ and $(\Img T)^\perp$. Let $S_2$ send an
+dimension, and so have their orthogonal complements $(\Img R)^\perp$ and
+$(\Img T)^\perp$. Let $S_2$ send an
 orthonormal basis of $(\Img R)^\perp$ to one of $(\Img T)^\perp$.
 
 \emph{Step 4: $S$.} For $x\in\Img R$ and $y\in(\Img R)^\perp$ put
-$S(x+y)=S_1x+S_2y$. By Pythagoras $S$ is an isometry, and $SRv=S_1(Rv)=Tv$.
+$S(x+y)=S_1x+S_2y$. The vectors $S_1x\in\Img T$ and $S_2y\in(\Img T)^\perp$ are
+orthogonal and have the norms of $x$ and $y$. So, by Pythagoras,
+$\norm{S(x+y)}^2=\norm x^2+\norm y^2=\norm{x+y}^2$: $S$ is an isometry of $V$,
+hence unitary, and $SRv=S_1(Rv)=Tv$.
 
 \emph{Step 5: uniqueness of the positive factor.} If $T=SR_1$ with $S$ unitary
-and $R_1$ positive, then $T^*T=R_1S^*SR_1=R_1^2$, so $R_1=\sqrt{T^*T}$.
+and $R_1$ positive, then $T^*T=R_1S^*SR_1=R_1^2$. A positive operator has only one
+positive square root, so $R_1=\sqrt{T^*T}$.
 \end{essproof}
 
 \begin{essex}[1]{Polar decomposition of a shear}{normal:box:polar-shear}

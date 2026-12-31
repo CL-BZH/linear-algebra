@@ -161,7 +161,7 @@ completed by $n-p$ zeros.
 
 \begin{essthm}[1]{Image of the unit sphere}{svd:prop:ellipsoid}
 Let $V$ and $W$ be finite-dimensional inner product spaces over $\K=\R$ or $\C$,
-and let $T\in\Lin(V,W)$ have rank $r\ge1$, singular values
+and let $T\in\Lin(V,W)$ have rank $r\ge1$, the non-zero singular values
 $\sigma_1\ge\dots\ge\sigma_r>0$ and left singular vectors $f_1,\dots,f_r$. The
 set $\{Tv:\norm v=1\}$ consists of the vectors $\sum_{k\le r}b_kf_k$,
 $b_k\in\K$, with
@@ -267,8 +267,8 @@ The map $\pinv T$ does not depend on the singular vectors chosen
 \begin{essthm}[3]{The pseudo-inverse gives the shortest least-squares
 solution}{svd:thm:pinv}
 Let $V$ and $W$ be finite-dimensional inner product spaces over $\R$ or $\C$,
-$T\in\Lin(V,W)$ and $w\in W$. Write $P_U$ for the orthogonal projection onto a
-subspace $U$.
+$T\in\Lin(V,W)$ and $w\in W$. Write $U^\perp$ for the orthogonal complement of a
+subspace $U$, and $P_U$ for the orthogonal projection onto $U$.
 \begin{enumerate}
   \item $\pinv Tw$ is the only vector $v\in(\Ker T)^\perp$ with
         $Tv=P_{\Img T}w$.
@@ -419,6 +419,9 @@ $\norm{A-B}=\sigma_1(A-B)\ge\sigma_{k+1}(A)$.
 
 \emph{Step 3: Frobenius norm.} Sum the squares:
 $\norm{A-B}_F^2\ge\sum_{i=1}^{n-k}\sigma_i(A-B)^2\ge\sum_{j>k}\sigma_j(A)^2$.
+
+The two bounds are the errors of the truncated singular value decomposition of $A$
+with $k$ terms. So this truncation is a best approximation in both norms.
 \end{essproof}
 
 \esssection{Principal component analysis}
@@ -457,16 +460,22 @@ and $v_1,\dots,v_n$ right singular vectors.
 \end{essthm}
 
 \begin{essthm}[2]{Principal directions from the covariance
-matrix}{svd:sec:pca}
+matrix}{svd:prop:covariance}
 Let $C=\frac1NX\tp X$ be the covariance matrix of data points
-$x_1,\dots,x_N\in\R^n$, where the rows of $X\in\R^{N\times n}$ are
-$(x_i-\bar x)\tp$, and let $s_1\ge\dots\ge s_n$ be the singular values of $X$.
+$x_1,\dots,x_N\in\R^n$ with the mean $\bar x$, where the rows of
+$X\in\R^{N\times n}$ are $(x_i-\bar x)\tp$, and let $s_1\ge\dots\ge s_n$ be the singular values of $X$.
 
 The \emph{principal directions} $v_1,\dots,v_n$, the right singular vectors of
-$X$, are orthonormal eigenvectors of $C$, and the variances $s_k^2/N$ along them
-are the eigenvalues of $C$.
+$X$, are orthonormal eigenvectors of $C$:
+\[
+  Cv_k=\frac{s_k^2}N\,v_k,
+\]
+and the eigenvalue $s_k^2/N$ is the variance along $v_k$. Conversely, every
+orthonormal basis of eigenvectors of $C$, with the eigenvalues in decreasing
+order, is a list of principal directions.
 
-The total variance is $\frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\sum_js_j^2$. If
+The \emph{total variance} is
+$\frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\sum_ks_k^2$. If
 the points are not all equal, the fraction of the \emph{variance explained} by
 the first $k$ principal directions is
 \[

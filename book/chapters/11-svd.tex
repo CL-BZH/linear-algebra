@@ -1519,34 +1519,80 @@ to the four points.}
 \end{keeptogether}
 \end{example}
 
-The vectors $v_k$ are the \emph{principal directions}, and the numbers
-$s_k^2/N$ the variances along them. They can also be read off the
-covariance matrix: from $X=U\Sigma_XV\tp$ and $U\tp U=I$,
+The vectors $v_1,\dots,v_n$ of \cref{svd:thm:pca} are called the \emph{principal
+directions} of the data, and the numbers $s_k^2/N$ are the variances along them.
+They can also be read off the covariance matrix: PCA is the SVD applied to $X$,
+or the spectral theorem applied to $C$.
+
+\begin{proposition}[Principal directions from the covariance matrix]
+\label{svd:prop:covariance}
+Let $X\in\R^{N\times n}$, $n\ge1$, be the centred data matrix of the points
+$x_1,\dots,x_N\in\R^n$, with singular values $s_1\ge\dots\ge s_n\ge0$, and
+$C=\frac1NX\tp X$.
+\begin{enumerate}
+  \item If $v_1,\dots,v_n$ are right singular vectors of $X$, then
+        $Cv_k=\frac{s_k^2}Nv_k$ for every $k$: they form an orthonormal basis of
+        eigenvectors of $C$, and the variances $s_k^2/N$ along them are the
+        eigenvalues of $C$.
+  \item Conversely, let $v_1,\dots,v_n$ be an orthonormal basis of $\R^n$ with
+        $Cv_k=\mu_kv_k$ and $\mu_1\ge\dots\ge\mu_n$. Then $\mu_k=s_k^2/N$, and
+        $v_1,\dots,v_n$ are right singular vectors of $X$.
+  \item The \emph{total variance}
+        $\frac1N\sum_{i=1}^N\norm{x_i-\bar x}^2$ is the sum
+        $\frac1N\sum_{k=1}^ns_k^2$ of the variances along the principal
+        directions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $X=U\Sigma_XV\tp$ be an SVD, where the columns of $V$ are those of
+$v_1,\dots,v_n$. As $U\tp U=I$,
 \[
   C=\frac1NX\tp X=\frac1NV\Sigma_X\tp U\tp U\Sigma_XV\tp
-  =V\Bigl(\frac1N\Sigma_X\tp\Sigma_X\Bigr)V\tp,
+  =V\Bigl(\frac1N\Sigma_X\tp\Sigma_X\Bigr)V\tp .
 \]
-and $\frac1N\Sigma_X\tp\Sigma_X$ is the diagonal matrix with the
-entries $s_k^2/N$. So \emph{the principal directions are orthonormal
-eigenvectors of the covariance matrix $C$, and the variances $s_k^2/N$
-are its eigenvalues}: PCA is the spectral theorem applied to $C$, or
-the SVD applied to $X$.
+The matrix $\frac1N\Sigma_X\tp\Sigma_X$ is diagonal, with the entries $s_k^2/N$.
+Multiplying by $V$ on the right, with $V\tp V=I$, gives
+$CV=V\bigl(\frac1N\Sigma_X\tp\Sigma_X\bigr)$, whose column $k$ says that
+$Cv_k=\frac{s_k^2}Nv_k$.
+
+(ii) As $X\tp X=NC$, we have $X\tp Xv_k=N\mu_kv_k$. So
+$N\mu_1\ge\dots\ge N\mu_n$ are the eigenvalues of $X\tp X$, repeated according to
+multiplicity; therefore, by \cref{svd:def:singular-values}, $s_k^2=N\mu_k$.
+
+It remains to find the left singular vectors. For all $j,k$,
+\[
+  \inner{Xv_j}{Xv_k}=\inner{X\tp Xv_j}{v_k}=s_j^2\inner{v_j}{v_k} .
+\]
+Let $r$ be the number of the non-zero $s_k$. For $k>r$ this gives
+$\norm{Xv_k}^2=s_k^2=0$, so $Xv_k=0$. For $k\le r$ the vectors
+$u_k=\frac1{s_k}Xv_k$ are orthonormal, and they extend to an orthonormal basis
+$u_1,\dots,u_N$ of $\R^N$ (\cref{inner:cor:onb}). So $Xv_k=s_ku_k$ for $k\le r$
+and $Xv_k=0$ for $k>r$, which is a singular value decomposition of $X$ with the
+right singular vectors $v_1,\dots,v_n$.
+
+(iii) Row $i$ of $X$ is $(x_i-\bar x)\tp$, so
+$\sum_i\norm{x_i-\bar x}^2$ is the sum of the squares of all the entries of $X$,
+that is, $\norm X_F^2$. By \cref{svd:thm:norms}, $\norm X_F^2=\sum_ks_k^2$.
+Dividing by $N$ gives the formula.
+\end{proof}
+
+For the four points of \cref{svd:ex:pca},
+$C=\frac14\begin{bsmallmatrix}10&8\\8&10\end{bsmallmatrix}$ has the eigenvalue
+$\frac{18}4=4.5$ on $(1,1)$ and $\frac24=0.5$ on $(1,-1)$. The total variance is
+$\frac14(5+5+5+5)=5=4.5+0.5$.
 
 Like all singular vectors, the principal directions
 are not unique (p.~\pageref{svd:par:not-unique}): each can be replaced by
 its opposite, and there is more freedom when two of the variances are
 equal.
 
-How much of the data is lost when only the first $k$ directions are kept? By
-\cref{svd:thm:norms}, the total variance is the sum of the variances along the
-principal directions:
-\[
-  \frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\norm X_F^2
-  =\frac1N\sum_{j\le n}s_j^2.
-\]
-If the data points are not all equal, that is, if $X\ne0$, the quotient
+How much of the data is lost when only the first $k$ directions are kept? If the
+data points are not all equal, that is, if $X\ne0$, the quotient
 $\sum_{j\le k}s_j^2/\sum_{j\le n}s_j^2$ is called the fraction of the
-\emph{variance explained} by the first $k$ principal directions. For the four
+\emph{variance explained} by the first $k$ principal directions. By
+\cref{svd:prop:covariance}(iii) it is the sum of the variances along these $k$
+directions divided by the total variance. For the four
 points of \cref{svd:ex:pca} and $k=1$ it is $18/(18+2)=90\%$.
 
 \Needspace{22\baselineskip}

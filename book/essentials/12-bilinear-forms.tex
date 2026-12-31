@@ -89,7 +89,7 @@ are the matrices of one bilinear form on $\F^n$ in two bases
 \begin{esspitfall}
 \emph{Congruence is not similarity.} The matrices of an operator in two bases
 are similar, $P^{-1}AP$; those of a bilinear form are congruent, $P\tp AP$. The
-two formulas agree when $P\tp=P^{-1}$, that is, for an orthogonal $P$ over $\R$.
+two formulas agree when $P\tp=P^{-1}$; over $\R$ these are the orthogonal matrices.
 
 Congruence does not preserve the eigenvalues: $\diag(1,1)$ and $\diag(4,9)$ are
 congruent, with $P=\diag(2,3)$, but not similar.
@@ -229,7 +229,7 @@ vectors is $\beta$-orthogonal to $v_1$, so $v_1,\dots,v_n$ is a
 $\beta$-orthogonal basis of $V$.
 \end{essproof}
 
-\begin{essmethod}[3]{diagonalise a quadratic form by completing squares}
+\begin{essmethod}[2]{diagonalise a quadratic form by completing squares}
 Input: a quadratic form $q$ in the coordinates $x_1,\dots,x_n$ over a field with
 $2\ne0$. Output: new coordinates in which $q$ has no products, and the basis
 that belongs to them.
@@ -242,9 +242,12 @@ that belongs to them.
         \]
         and take $y_i=x_i+\frac\ell{2a}$.
   \item If no square occurs but a product $cx_ix_j$, $c\ne0$, does, substitute
-        $x_i=y_i+y_j$, $x_j=y_i-y_j$: then $cx_ix_j=c(y_i^2-y_j^2)$.
-  \item Continue with the remaining variables.
-  \item Solve for $x$: writing $x=\sum_iy_iv_i$ gives the orthogonal basis
+        $x_i=u_i+u_j$, $x_j=u_i-u_j$ everywhere in $q$. As
+        $cx_ix_j=c(u_i^2-u_j^2)$, squares now occur: go back to step 1.
+  \item Continue in the same way with what remains after the square: it contains
+        only the other variables. A variable that is left at the end is itself a
+        new coordinate.
+  \item Solve for $x$ in terms of $y_1,\dots,y_n$: writing $x=\sum_iy_iv_i$ gives the orthogonal basis
         $v_1,\dots,v_n$, and the coefficient of $y_i^2$ is $q(v_i)$.
 \end{steps}
 \end{essmethod}
@@ -338,17 +341,25 @@ $Q\tp AQ=D$: the diagonal matrix $D$ of the eigenvalues is congruent to $A$.
 and $-1$, so its signature is $(1,1,0)$, although all its entries are positive.
 \end{essthm}
 
-\begin{essex}[1]{Level sets of a quadratic form on $\R^2$}{forms:sec:diagonal}
-Let $q(x)=x\tp Ax$ on $\R^2$ with a real symmetric matrix $A$. The signature of
-$q$ gives the shape of the level sets $\{q=c\}$:
+\begin{essthm}[1]{Level sets of a quadratic form on
+$\R^2$}{forms:prop:level-sets}
+Let $q(x)=x\tp Ax$ on $\R^2$ with a real symmetric matrix $A$. Let
+$\lambda_1,\lambda_2$ be the eigenvalues of $A$, on the orthonormal vectors
+$w_1,w_2$. For $x=y_1w_1+y_2w_2$,
+\[
+  q(x)=\lambda_1y_1^2+\lambda_2y_2^2 .
+\]
+The signature of $q$ gives the shape of the level sets $\{q=c\}$:
 \begin{itemize}
-  \item signature $(2,0,0)$, $c>0$: an ellipse (or a circle), for example
-        $3x_1^2+2x_1x_2+2x_2^2=1$;
+  \item signature $(2,0,0)$, $c>0$: an ellipse with the half-axes
+        $\sqrt{c/\lambda_1}$ along $w_1$ and $\sqrt{c/\lambda_2}$ along $w_2$,
+        for example $3x_1^2+2x_1x_2+2x_2^2=1$;
   \item signature $(1,1,0)$, $c\ne0$: a hyperbola, for example
-        $x_1^2+4x_1x_2+x_2^2=1$; for $c=0$, two lines through $0$;
+        $x_1^2+4x_1x_2+x_2^2=1$; for $c=0$, two lines through $0$, the asymptotes
+        of these hyperbolas;
   \item signature $(1,0,1)$, $c>0$: two parallel lines, for example $x_1^2=1$.
 \end{itemize}
-\end{essex}
+\end{essthm}
 
 \begin{essthm}[2]{Symmetric matrices up to
 congruence}{forms:cor:classification}
@@ -425,8 +436,9 @@ $\Psi\colon V\to\F^2$, $\Psi(v)=(\omega(v,e_1),\omega(v,f_1))$. As
 $\Psi(ae_1+bf_1)=(-b,a)$, the map $\Psi$ is surjective, and $ae_1+bf_1$ is in
 $W$ only for $a=b=0$. So $\dim W=n-2$ and $V=\spn(e_1,f_1)\oplus W$.
 
-\emph{Step 3: induction.} A vector of $W$ in the radical of the restriction of
-$\omega$ to $W$ is also in the radical of $\omega$, so it is $0$. Hence the
+\emph{Step 3: induction.} Let $x\in W$ with $\omega(x,y)=0$ for all $y\in W$. By the
+definition of $W$, also $\omega(x,e_1)=\omega(x,f_1)=0$; so $x$ is in the radical of
+$\omega$, and $x=0$. Hence the
 restriction is non-degenerate, and $W$ has a symplectic basis
 $e_2,\dots,e_s,f_2,\dots,f_s$. With $e_1,f_1$ it gives one of $V$.
 \end{essproof}

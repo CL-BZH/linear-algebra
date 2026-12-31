@@ -82,7 +82,7 @@ product space, $\inner u{iv}=-i\inner uv$, not $i\inner uv$.
 
 \begin{essthm}[2]{Pythagoras}{inner:prop:pythagoras}
 Let $u,v$ be vectors of an inner product space over $\R$ or $\C$. If $u\perp v$,
-then
+that is, $\inner uv=0$, then
 \[
   \norm{u+v}^2=\norm u^2+\norm v^2 .
 \]
@@ -96,7 +96,8 @@ $\abs{1+i}^2=2=1+1$, but $\inner uv=-i\ne0$.
 \begin{essthm}[2]{Orthogonal decomposition along a
 vector}{inner:lem:decomposition}
 Let $u$ and $v\ne0$ be vectors of an inner product space over $\K=\R$ or $\C$.
-There is exactly one scalar $c\in\K$ such that $u-cv\perp v$, namely
+There is exactly one scalar $c\in\K$ such that $u-cv$ is orthogonal to $v$,
+namely
 \[
   c=\frac{\inner uv}{\norm v^2}.
 \]
@@ -132,7 +133,7 @@ multiple of the other.
 \emph{Step 1: $v=0$.} Both sides are $0$, and $v=0u$ is a multiple of $u$.
 
 \emph{Step 2: the inequality for $v\ne0$.} Write $u=cv+w$ with
-$c=\inner uv/\norm v^2$ and $w\perp v$. By Pythagoras,
+$c=\inner uv/\norm v^2$ and $\inner wv=0$. By Pythagoras,
 \[
   \norm u^2=\abs c^2\norm v^2+\norm w^2\ge\abs c^2\norm v^2
   =\frac{\abs{\inner uv}^2}{\norm v^2}.
@@ -142,9 +143,10 @@ Multiply by $\norm v^2$ and take square roots.
 \emph{Step 3: equality for $v\ne0$.} The only inequality used is
 $\norm w^2\ge0$. So equality holds if and only if $w=0$, that is, $u=cv$.
 
-If $u=av$ for some scalar $a$, then $u-av=0\perp v$, so $a=c$ because $c$ is the
-only scalar with $u-cv\perp v$. If $v=au$, then $a\ne0$ and $u=a^{-1}v$, which
-is the case before.
+This is the condition of the statement. If $u=av$ for some scalar $a$, then
+$u-av=0$ is orthogonal to $v$, so $a=c$, because $c$ is the only scalar for which
+$u-cv$ is orthogonal to $v$. If $v=au$, then $a\ne0$ because $v\ne0$; so
+$u=a^{-1}v$ is a multiple of $v$, and again $u=cv$.
 \end{essproof}
 
 \begin{essthm}[2]{Triangle inequality}{inner:thm:triangle}
@@ -373,6 +375,29 @@ In general $QQ^*$ is the matrix of the orthogonal projection onto the column
 space of $Q$ (\bk{inner:prop:projection}).
 \end{esspitfall}
 
+\begin{essthm}[1]{Hadamard's inequality}{inner:prop:hadamard}
+Let $\K$ be $\R$ or $\C$, $A\in\K^{n\times n}$, and let $a_1,\dots,a_n$ be the
+vectors of $\K^n$ whose columns form $A$. For the norm of the standard inner
+product,
+\[
+  \abs{\det A}\le\norm{a_1}\,\norm{a_2}\cdots\norm{a_n},
+\]
+with equality if and only if one of the $a_k$ is $0$ or the $a_k$ are pairwise
+orthogonal.
+
+\emph{Reason.} If the $a_k$ are dependent, $\det A=0$. If they are independent and
+$A=QR$ is the QR decomposition, then $\abs{\det Q}=1$, so
+$\abs{\det A}=R_{11}\cdots R_{nn}$; and $R_{kk}\le\norm{a_k}$, because
+$\norm{a_k}^2=R_{kk}^2+\sum_{j<k}\abs{R_{jk}}^2$.
+
+\inwords{among the parallelepipeds of $\R^n$ whose edges have given positive
+lengths, exactly the rectangular boxes have the largest volume.}
+
+\emph{Example.} The vectors $(4,3)$ and $(0,5)$ of $\R^2$ have length $5$ and span
+a parallelogram of area $4\cdot5-3\cdot0=20<25$. The vectors $(4,3)$ and
+$(-3,4)$, of the same length $5$, are orthogonal and span a square of area $25$.
+\end{essthm}
+
 \begin{essthm}[2]{Schur's theorem}{inner:thm:schur}
 Let $V$ be a finite-dimensional \emph{complex} inner product space and
 $T\in\Lin(V)$. There is an orthonormal basis of $V$ in which the matrix of $T$
@@ -455,15 +480,16 @@ $\norm{u-w}^2=\inner{u-w}{u-w}=0$, so $u=w$.
 \end{itemize}
 \end{essex}
 
-\begin{essthm}[1]{What the representing vector shows}{inner:sec:riesz}
-Let $V$ be a finite-dimensional \emph{real} inner product space, $u\in V$ a
-non-zero vector and $\varphi$ the linear form $\varphi(v)=\inner vu$.
+\begin{essthm}[1]{What the representing vector
+shows}{inner:prop:representing-vector}
+Let $V$ be a \emph{real} inner product space, $u\in V$ a non-zero vector and $\varphi$ the linear form $\varphi(v)=\inner vu$.
 \begin{enumerate}
   \item The kernel of $\varphi$ is the set of the vectors orthogonal to $u$, and
         the level set $\{\varphi=c\}$ is its translate by $\frac c{\norm u^2}u$.
-        So $u$ is perpendicular to the level sets.
-  \item Among the unit vectors $v$, $\varphi(v)$ is largest for
-        $v=\frac u{\norm u}$, and this largest value is $\norm u$.
+        So $u$ is orthogonal to the level sets: if $\varphi(v)=\varphi(w)$, then
+        $v-w\perp u$.
+  \item For every unit vector $v$, $\varphi(v)\le\norm u$, with equality only
+        for $v=\frac u{\norm u}$.
 \end{enumerate}
 \emph{Example.} For $\varphi(x)=x_1+2x_2$ on $\R^2$ with the dot product,
 $u=(1,2)$: the level lines $x_1+2x_2=c$ are perpendicular to $(1,2)$.
@@ -505,8 +531,9 @@ vectors of $V$ orthogonal to every vector of $U$.
 \end{essthm}
 
 \begin{essthm}[3]{Orthogonal decomposition}{inner:thm:complement}
-Let $V$ be an inner product space and $U$ a \emph{finite-dimensional} subspace
-of $V$. Then
+Let $V$ be an inner product space, $U$ a \emph{finite-dimensional} subspace of
+$V$, and $U^\perp$ its orthogonal complement: the subspace of the vectors of $V$
+that are orthogonal to every vector of $U$. Then
 \[
   V=U\oplus U^\perp .
 \]
@@ -524,7 +551,8 @@ $u=(2,2,2)$ and $w=(1,-1,0)$.
 \end{essthm}
 
 \begin{esspitfall}
-\emph{For an infinite-dimensional $U$, $V=U\oplus U^\perp$ can fail.} On the
+\emph{For an infinite-dimensional $U$, $V=U\oplus U^\perp$ can fail.} Here
+$U^\perp$ is the set of the vectors orthogonal to every vector of $U$. On the
 space $V=\Poly(\R)$ of the real polynomials with $\inner
 pq=\int_0^1p(s)q(s)\dd s$, let $U=\{p\in V:p(0)=0\}$.
 
@@ -534,7 +562,8 @@ $U\oplus U^\perp=U\ne V$, and $(U^\perp)^\perp=V\ne U$.
 \end{esspitfall}
 
 \begin{essdef}[2]{Orthogonal projection}{inner:def:projection}
-Let $U$ be a finite-dimensional subspace of an inner product space $V$. The
+Let $U$ be a finite-dimensional subspace of an inner product space $V$, and
+$U^\perp$ the subspace of the vectors orthogonal to every vector of $U$. The
 \emph{orthogonal projection} onto $U$ is the map $P_U\colon V\to V$ with
 \[
   P_Uv=u,\qquad\text{where }v=u+w,\ u\in U,\ w\in U^\perp
@@ -545,8 +574,8 @@ is the only decomposition of $v$ of this form (\bk{inner:thm:complement}).
 \begin{essthm}[3]{Properties of the orthogonal
 projection}{inner:prop:projection}
 Let $V$ be an inner product space over $\K=\R$ or $\C$, $U$ a
-finite-dimensional subspace of $V$, and $P_U$ the orthogonal projection onto
-$U$.
+finite-dimensional subspace of $V$, $U^\perp$ its orthogonal complement, and $P_U$
+the orthogonal projection onto $U$.
 \begin{enumerate}
   \item $P_U$ is linear, and $P_Uv=\sum_k\inner v{e_k}\,e_k$ for any orthonormal
         basis $(e_k)$ of $U$.
@@ -589,21 +618,24 @@ every $v\in V$,
 \]
 with equality if and only if $v\in\spn(e_1,\dots,e_m)$.
 
-\emph{Reason.} For $U=\spn(e_1,\dots,e_m)$ the left side is $\norm{P_Uv}^2$, and
+\emph{Reason.} Let $P_U$ be the orthogonal projection onto
+$U=\spn(e_1,\dots,e_m)$. The left side is $\norm{P_Uv}^2$, and
 $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$ by Pythagoras.
 \end{essthm}
 
 \begin{essthm}[1]{Orthogonal complement and
 annihilator}{inner:rem:annihilator}
-Let $U$ be a subspace of a finite-dimensional inner product space $V$. The
-annihilator $\ann U$ consists of the linear forms on $V$ that vanish on $U$. The
+Let $U$ be a subspace of a finite-dimensional inner product space $V$, and
+$U^\perp$ its orthogonal complement. The annihilator $\ann U$ consists of the linear forms on $V$ that vanish on $U$. The
 bijection $V\to\dual V$ that sends $w$ to the form $v\mapsto\inner vw$ maps
 $U^\perp$ onto $\ann U$: the form vanishes on $U$ if and only if $w\in U^\perp$.
 \end{essthm}
 
 \begin{essthm}[2]{The four subspaces of a matrix are orthogonal in
 pairs}{inner:prop:four-subspaces}
-Let $A\in\R^{m\times n}$, with the dot products on $\R^n$ and $\R^m$. Then
+Let $A\in\R^{m\times n}$, with the dot products on $\R^n$ and $\R^m$. The kernel
+of each of the matrices $A$, $A\tp$ is the orthogonal complement of the image of
+the other one:
 \[
   \Ker A=(\Img A\tp)^\perp\ \text{in }\R^n,\qquad
   \Ker A\tp=(\Img A)^\perp\ \text{in }\R^m .
@@ -635,8 +667,8 @@ $d(v,U)^2=\norm v^2-\norm{P_Uv}^2$.
 most $1$}{inner:ex:exp}
 On the space of the continuous functions $[-1,1]\to\R$ take
 $\inner fg=\int_{-1}^1fg$. The functions $s\mapsto a+bs$ form a subspace $U$
-with the orthonormal basis $e_1=\frac1{\sqrt2}$, $e_2=\sqrt{\frac32}\,s$. So the
-function of $U$ closest to $\exp$ is
+with the orthonormal basis $e_1=\frac1{\sqrt2}$, $e_2=\sqrt{\frac32}\,s$. The
+function of $U$ closest to $\exp$ is the orthogonal projection $P_U\exp$:
 \[
   (P_U\exp)(s)=\frac12\Bigl(e-\frac1e\Bigr)+\frac3e\,s\approx1.175+1.104\,s .
 \]
@@ -664,10 +696,11 @@ Let $\K$ be $\R$ or $\C$, $A\in\K^{m\times n}$, $b\in\K^m$ and $U=\Img A$. We
 look for the vectors $x\in\K^n$ that minimise $\norm{Ax-b}$.
 
 \emph{Step 1: minimisers.} The vectors $Ax$ run over the subspace $U$. The point
-of $U$ closest to $b$ is $P_Ub$. So $x$ is a minimiser if and only if
+of $U$ closest to $b$ is the orthogonal projection $P_Ub$ of $b$ onto $U$. So $x$ is a minimiser if and only if
 $Ax=P_Ub$, and such an $x$ exists because $P_Ub\in\Img A$.
 
-\emph{Step 2: orthogonality.} $Ax=P_Ub$ if and only if $Ax-b\in U^\perp$.
+\emph{Step 2: orthogonality.} $Ax=P_Ub$ if and only if $Ax-b\in U^\perp$, that
+is, $Ax-b$ is orthogonal to every vector of $U$.
 
 \emph{Step 3: normal equations.} $Ax-b\in U^\perp$ means that for all $y\in\K^n$
 \[
@@ -727,8 +760,9 @@ which $\norm{Ax-b}$ is smallest.
         (\bk{svd:thm:pinv}).
   \item Check that $b-Ax$ is orthogonal to the vectors whose columns form $A$.
 \end{steps}
-Step 2 avoids $A\tp A$: its ratio $\sigma_1/\sigma_n$ of extreme singular values
-is the square of that of $A$.
+Step 2 avoids the product $A\tp A$, which is more sensitive to errors: for
+$A\tp A$ the ratio of the largest to the smallest singular value is the square of
+the same ratio for $A$.
 \end{essmethod}
 
 \esssection{Exercises}

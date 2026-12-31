@@ -680,23 +680,45 @@ $v$ is an eigenvector.
 The equation $Tv=\lambda v$ says $(T-\lambda\id)v=0$; so the eigenspace
 $\Eig(\lambda,T)=\Ker(T-\lambda\id)$ consists of the eigenvectors for
 $\lambda$ together with the zero vector, and it is a subspace
-(\cref{linear-maps:prop:kernel-subspace}). Thus $\lambda$ is an
-eigenvalue if and only if $\Eig(\lambda,T)\ne\{0\}$, that is,
-$T-\lambda\id$ is not injective.
+(\cref{linear-maps:prop:kernel-subspace}). In finite dimension this gives a
+test for eigenvalues that mentions no vector.
 
-Since $V$ is finite-dimensional, the three properties injective, surjective
-and invertible are equivalent for an operator on $V$
-(\cref{linear-maps:thm:operator-invertible}); hence
-\[
-  \lambda\text{ is an eigenvalue}\iff T-\lambda\id\text{ is not
-  injective}\iff\text{not surjective}\iff\text{not invertible}.
-\]
+\begin{proposition}[Eigenvalues and invertibility]
+\label{eigen:prop:invertible}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $\lambda\in\F$. The following
+are equivalent:
+\begin{enumerate}
+  \item $\lambda$ is an eigenvalue of $T$;
+  \item $T-\lambda\id$ is not injective;
+  \item $T-\lambda\id$ is not surjective;
+  \item $T-\lambda\id$ is not invertible.
+\end{enumerate}
 In particular, $0$ is an eigenvalue of $T$ if and only if $T$ is not
-invertible, and then $\Eig(0,T)=\Ker T$.
+invertible.
+\end{proposition}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): by definition, $\lambda$ is an eigenvalue of $T$ if
+and only if some $v\ne0$ satisfies $(T-\lambda\id)v=0$, that is,
+$\Ker(T-\lambda\id)\ne\{0\}$. This means that $T-\lambda\id$ is not injective
+(\cref{linear-maps:prop:kernel-subspace}).
+
+(ii)$\Leftrightarrow$(iii)$\Leftrightarrow$(iv): for the operator
+$T-\lambda\id$ on the finite-dimensional space $V$, the properties injective,
+surjective and invertible are equivalent
+(\cref{linear-maps:thm:operator-invertible}); hence so are their negations. The
+last statement is (i)$\Leftrightarrow$(iv) for $\lambda=0$.
+\end{proof}
+
+The equivalence of (i) and (ii) holds on every vector space, but (iii) and (iv)
+need finite dimension. On $\F[t]$ the operator $M\colon p\mapsto tp$ is
+injective, so $0$ is not an eigenvalue of $M$; but $M$ is not surjective,
+because no polynomial $p$ satisfies $tp=1$, and so $M$ is not invertible.
 
 \begin{pitfall}[The zero vector, the zero eigenvalue]
 An eigenvector is non-zero by definition: $T0=\lambda0$ holds for every
-$\lambda$ and says nothing. An eigenvalue, on the other hand, may be $0$.
+$\lambda$ and says nothing. An eigenvalue, on the other hand, may be $0$; its
+eigenspace is then $\Eig(0,T)=\Ker T$.
 And if $v$ is an eigenvector for $\lambda$, so is $cv$ for every
 $c\ne0$. So an eigenvector is not unique, as soon as $\F$ has more than two
 elements, and one speaks of \emph{an}
@@ -1121,7 +1143,7 @@ and $m_A=t^2-4t+3$, as in \cref{eigen:ex:minimal}(i).
 % =====================================================================
 
 A scalar $\lambda$ is an eigenvalue of $T$ if and only if $\lambda\id-T$ is
-not invertible, that is, $\det(\lambda\id-T)=0$
+not invertible (\cref{eigen:prop:invertible}), that is, $\det(\lambda\id-T)=0$
 (\cref{determinants:thm:properties}(iii)). We want to see
 $\lambda\mapsto\det(\lambda\id-T)$ as a polynomial in $\lambda$, whose
 roots are then the eigenvalues. For
@@ -1500,13 +1522,28 @@ $\det(\lambda I-A)=\det(\lambda\id-T)$
 (\cref{determinants:thm:leibniz}). This determinant is $0$ if and only if
 $\lambda\id-T$ is not invertible
 (\cref{determinants:thm:properties}(iii)), that is, $\lambda$ is an
-eigenvalue of $T$. Therefore, by \cref{eigen:thm:minimal-roots}, $\chi_T$ and
+eigenvalue of $T$ (\cref{eigen:prop:invertible}). Therefore, by \cref{eigen:thm:minimal-roots}, $\chi_T$ and
 $m_T$ have the same roots in $\F$.
 \end{proof}
 
 The sum $A_{11}+\dots+A_{nn}$ is the \emph{trace} of $A$, studied in
 \cref{ch:jordan}. For $n=2$, part (i) is formula
 \eqref{eigen:eq:chi-two}: $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
+
+\emph{Finding eigenvalues and eigenvectors of a matrix.} Compute
+$\chi_A$, find its roots in $\F$, and for each root $\lambda$ solve the
+linear system $(A-\lambda I)x=0$, whose non-zero solutions are the
+eigenvectors.
+
+For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$:
+$\chi_A=t^2-4t+3=(t-1)(t-3)$; for $\lambda=3$ the system is
+$-x_1+x_2=0$, $x_1-x_2=0$, with solutions the multiples of $(1,1)$; for
+$\lambda=1$ it is $x_1+x_2=0$ (twice), with solutions the multiples of
+$(1,-1)$.
+
+For large matrices this is not how eigenvalues are computed in
+practice (the roots of a polynomial of high degree can be very sensitive to
+small errors in its coefficients), but for small ones it is the standard method.
 
 \Needspace{21\baselineskip}
 For a real $2\times2$ matrix $A$, $\lambda\mapsto\chi_A(\lambda)$ is a quadratic
@@ -1540,21 +1577,6 @@ $\chi_R(\lambda)=\lambda^2+1>0$ for every $\lambda\in\R$: $R$ has no real
 eigenvalue.}
 \label{eigen:fig:parabolas}
 \end{figure}
-
-\emph{Finding eigenvalues and eigenvectors of a matrix.} Compute
-$\chi_A$, find its roots in $\F$, and for each root $\lambda$ solve the
-linear system $(A-\lambda I)x=0$, whose non-zero solutions are the
-eigenvectors.
-
-For $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$:
-$\chi_A=t^2-4t+3=(t-1)(t-3)$; for $\lambda=3$ the system is
-$-x_1+x_2=0$, $x_1-x_2=0$, with solutions the multiples of $(1,1)$; for
-$\lambda=1$ it is $x_1+x_2=0$ (twice), with solutions the multiples of
-$(1,-1)$.
-
-For large matrices this is not how eigenvalues are computed in
-practice (the roots of a polynomial of high degree can be very sensitive to
-small errors in its coefficients), but for small ones it is the standard method.
 
 \begin{example}[Three eigenvalues]
 \label{eigen:ex:three-distinct}

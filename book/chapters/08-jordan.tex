@@ -31,8 +31,8 @@ You will learn:
   \item the exponential of a matrix.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:eigen,ch:triangular}; for
-\cref{jordan:sec:exponential}, absolutely convergent series
-(\realanbook{}, Chapter~4).}
+\cref{jordan:sec:exponential}, absolutely convergent series and derivatives
+(\realanbook{}, Chapters~4 and~7).}
 \end{chapterintro}
 
 Throughout, $V$ is a vector space over $\F$ of finite dimension $n\ge1$
@@ -1539,19 +1539,91 @@ $e^S$ is $\sum_{k\text{ even}}\frac1{k!}=1+\frac12+\frac1{24}+\dots>1$,
 whereas the $(2,2)$ entry of $e^Ae^B$ is $1$. So $e^{A+B}\ne e^Ae^B$.
 \end{pitfall}
 
-The function $x(s)=e^{sA}x_0$ is the solution of the linear
-differential equation $x'=Ax$, $x(0)=x_0$; the proof is in \acmlbook{},
-Theorem~26.8.
+We come back to the differential equation $x'=Ax$. A function
+$x\colon\R\to\F^n$ is differentiable if each coordinate is, and $x'$ is the
+function of the derivatives of the coordinates; for $\F=\C$, a complex-valued
+function is differentiable if its real and imaginary parts are. The same
+convention, entry by entry, is used for functions with values in $\Fmn nn$.
 
-The Jordan form shows what the solutions look like. Over $\C$,
-$e^{sA}=Pe^{sJ}P^{-1}$ with $J$ a Jordan matrix. So, by
-\cref{jordan:prop:exp-jordan}, each coordinate of $x(s)$ is a sum of terms
-$e^{s\lambda}p(s)$, one for each eigenvalue $\lambda$ of $A$, where $p$ is a
-polynomial of degree less than the size of the largest block for $\lambda$.
+\Needspace{13\baselineskip}
+\begin{proposition}[Linear differential equations]
+\label{jordan:prop:linear-equation}
+Let $\F=\R$ or $\C$, $A\in\Fmn nn$ and $x_0\in\F^n$.
+\begin{enumerate}
+  \item There is exactly one differentiable function $x\colon\R\to\F^n$ with
+        \[
+          x'(s)=Ax(s)\quad(s\in\R),\qquad x(0)=x_0 ,
+        \]
+        namely $x(s)=e^{sA}x_0$.
+  \item Each coordinate of $x(s)$ is a sum of terms $e^{s\lambda}p_\lambda(s)$,
+        one for each complex eigenvalue $\lambda$ of $A$, where $p_\lambda$ is a
+        polynomial with complex coefficients, of degree less than the size of
+        the largest block for $\lambda$ in the Jordan form of $A$ over $\C$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The path: Step~1 differentiates $s\mapsto e^{sA}$, Step~2 checks that
+$e^{sA}x_0$ is a solution, Step~3 shows that there is no other one, and Step~4
+reads the form of the solution on the Jordan form of $A$.
+
+\emph{Step 1: the derivative of $s\mapsto e^{sA}$ is $s\mapsto Ae^{sA}$.} Let
+$c=n\norm A_{\max}$. By the proof of \cref{jordan:lem:exp},
+$\norm{A^k}_{\max}\le c^k$ for $k\ge1$. For $0<\abs h\le1$ we have
+\[
+  \frac{e^{hA}-I}h-A=\sum_{k\ge2}\frac{h^{k-1}}{k!}A^k,\qquad\text{so}\qquad
+  \Bigl\lVert\frac{e^{hA}-I}h-A\Bigr\rVert_{\max}
+  \le\sum_{k\ge2}\frac{\abs h^{k-1}c^k}{k!}\le\abs h\,e^c ,
+\]
+because $\abs h^{k-1}\le\abs h$ for $k\ge2$. Hence
+$\frac1h(e^{hA}-I)\to A$, entry by entry, when $h\to0$.
+
+For $s\in\R$ the matrices $hA$ and $sA$ commute, so
+$e^{(s+h)A}=e^{hA}e^{sA}$ (\cref{jordan:prop:exp-sum}), and
+\[
+  \frac{e^{(s+h)A}-e^{sA}}h=\frac{e^{hA}-I}h\,e^{sA}\to Ae^{sA}
+  \qquad(h\to0).
+\]
+
+\emph{Step 2: existence.} Let $x(s)=e^{sA}x_0$. The coordinates of $x(s)$ are
+combinations of the entries of $e^{sA}$ with constant coefficients; therefore,
+by Step~1, $x'(s)=Ae^{sA}x_0=Ax(s)$. And $x(0)=e^0x_0=x_0$.
+
+\emph{Step 3: uniqueness.} Let $y\colon\R\to\F^n$ be differentiable with
+$y'=Ay$ and $y(0)=x_0$. Put $z(s)=e^{-sA}y(s)$. By Step~1 for the matrix $-A$,
+the derivative of $s\mapsto e^{-sA}$ is $s\mapsto-Ae^{-sA}$. The product rule,
+applied to each term of the sums that give the coordinates of $z(s)$, yields
+\[
+  z'(s)=-Ae^{-sA}y(s)+e^{-sA}Ay(s)=0 ,
+\]
+because $A$ commutes with the partial sums of the series of $e^{-sA}$, and so
+with $e^{-sA}$.
+
+A function on $\R$ whose derivative is $0$ is constant (\realanbook{},
+Corollary~7.15(i)). Applied to the coordinates of $z$, or to their real and
+imaginary parts, this gives $z(s)=z(0)=x_0$ for every $s$. Since $e^{sA}$ is the
+inverse of $e^{-sA}$ (\cref{jordan:prop:exp-sum}),
+$y(s)=e^{sA}z(s)=e^{sA}x_0$.
+
+\emph{Step 4: the form of the solution.} Regard $A$ as a complex matrix. By
+\cref{jordan:thm:jordan}, $A=PJP^{-1}$ with $J$ a Jordan matrix; hence
+$e^{sA}=Pe^{sJ}P^{-1}$, and $e^{sJ}$ is block diagonal with the blocks
+$e^{sJ_m(\lambda)}$ (\cref{jordan:prop:exp-jordan}(i)).
+
+By \cref{jordan:prop:exp-jordan}(ii), every entry of $e^{sJ_m(\lambda)}$ is $0$
+or $e^{s\lambda}\frac{s^k}{k!}$ with $0\le k\le m-1$. Each coordinate of
+$x(s)=Pe^{sJ}P^{-1}x_0$ is a combination of these entries with coefficients in
+$\C$ that do not depend on $s$. Grouping the terms with the same $\lambda$ gives
+$\sum_\lambda e^{s\lambda}p_\lambda(s)$, where the degree of $p_\lambda$ is less
+than the size of the largest block for $\lambda$.
+\end{proof}
+
+\acmlbook{}, Theorem~26.8, proves (i) in another way, by successive
+approximations.
 
 \Needspace{24\baselineskip}
 For example, let $A=J_2(-1)$ and $x_0=(0,1)$. By
-\cref{jordan:prop:exp-jordan},
+\cref{jordan:prop:linear-equation,jordan:prop:exp-jordan},
 \[
   x(s)=e^{-s}\begin{bmatrix}1&s\\0&1\end{bmatrix}x_0=(s\,e^{-s},\ e^{-s}).
 \]
@@ -1649,6 +1721,7 @@ bases).
   \item $e^A=\sum A^k/k!$ converges; on a Jordan block it is $e^{\lambda}$
         times a polynomial in the nilpotent part. If $AB=BA$, then
         $e^{A+B}=e^Ae^B$.
+  \item The only solution of $x'=Ax$, $x(0)=x_0$, is $x(s)=e^{sA}x_0$.
 \end{itemize}
 \end{chaptersummary}
 

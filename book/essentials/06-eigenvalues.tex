@@ -187,13 +187,20 @@ it contains the eigenvectors for $\lambda$ and the vector $0$. The set of the
 eigenvalues of $T$ is the \emph{spectrum} of $T$.
 \end{essdef}
 
-\begin{essthm}[2]{Eigenvalues and invertibility}{eigen:sec:eigen}
+\begin{essthm}[2]{Eigenvalues and invertibility}{eigen:prop:invertible}
 Let $T$ be an operator on a finite-dimensional vector space $V$ over a field
-$\F$, and $\lambda\in\F$. Then $\lambda$ is an eigenvalue of $T$ if and only if
-$T-\lambda\id$ is not injective, if and only if $T-\lambda\id$ is not
-invertible.
-
+$\F$, and $\lambda\in\F$. The following are equivalent:
+\begin{enumerate}
+  \item $\lambda$ is an eigenvalue of $T$;
+  \item $T-\lambda\id$ is not injective;
+  \item $T-\lambda\id$ is not surjective;
+  \item $T-\lambda\id$ is not invertible.
+\end{enumerate}
 In particular, $0$ is an eigenvalue of $T$ if and only if $T$ is not invertible.
+
+In infinite dimension only (i) and (ii) are equivalent in general. On $\F[t]$
+the operator $p\mapsto tp$ is injective, so $0$ is not an eigenvalue; but it is
+not surjective, because $tp\ne1$ for every polynomial $p$.
 \end{essthm}
 
 \begin{essex}[2]{Eigenvalues in the plane}{eigen:ex:plane}
@@ -358,8 +365,10 @@ of algebra, and its roots are the eigenvalues of $T$.
 \begin{esspitfall}
 \emph{In infinite dimension an operator over $\C$ may have no eigenvalue.} On
 $\C[t]$ the operator $p\mapsto tp$ has none: for $p\ne0$, $tp$ has degree
-$\deg p+1$, so $tp\ne\lambda p$ for every $\lambda\in\C$. No non-zero polynomial
-annihilates this operator, so there is no minimal polynomial.
+$\deg p+1$, so $tp\ne\lambda p$ for every $\lambda\in\C$.
+
+There is no minimal polynomial either. Call this operator $M$: for every
+$q\in\C[t]$, $q(M)$ sends the polynomial $1$ to $q$, so $q(M)=0$ only for $q=0$.
 \end{esspitfall}
 
 \begin{essthm}[1]{Small invariant subspaces over
@@ -367,9 +376,10 @@ $\R$}{eigen:thm:real-invariant}
 Let $V\ne\{0\}$ be a finite-dimensional vector space over $\R$. Every
 $T\in\Lin(V)$ has an invariant subspace of dimension $1$ or $2$.
 
-\emph{Reason.} The minimal polynomial of $T$ is a product of real factors of
-degree $1$ and $2$, so $q(T)$ is not injective for one of these factors $q$.
-Take $v\ne0$ with $q(T)v=0$; then $\spn(v,Tv)$ is invariant.
+\emph{Reason.} The minimal polynomial of $T$ is a product $q_1\cdots q_k$ of real
+factors of degree $1$ or $2$. As $q_1(T)\cdots q_k(T)=0$, one of the operators
+$q_j(T)$ is not injective. Take $v\ne0$ with $q_j(T)v=0$. Then $T^2v$ is in
+$\spn(v,Tv)$, and this subspace is invariant.
 \end{essthm}
 
 \begin{essmethod}[2]{find a minimal polynomial among the divisors}
@@ -475,7 +485,8 @@ Let $\F$ be a field, and let $M,N$ be $n\times n$ matrices with entries in
 $\F[t]$, where $\det M\in\F[t]$ is defined by the Leibniz formula. The usual
 rules remain true:
 \begin{enumerate}
-  \item $\det(MN)=\det M\det N$ and $\det M\tp=\det M$;
+  \item $\det(MN)=\det M\det N$ (\bk{eigen:lem:det-poly}) and
+        $\det M\tp=\det M$;
   \item the determinant of a triangular matrix is the product of its diagonal
         entries, and that of a block upper-triangular matrix is the product of
         the determinants of its square diagonal blocks;

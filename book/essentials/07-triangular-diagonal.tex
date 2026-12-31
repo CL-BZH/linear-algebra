@@ -96,9 +96,13 @@ vector of such a basis would be an eigenvector. Over $\C$ it has one.
 eigenvalues.} $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has the diagonal entries
 $2$, $2$ and the eigenvalues $3$, $1$.
 
-\emph{The triangular matrix is not unique.} Only its diagonal is the same in all
-these bases, up to the order of its entries: these are the roots of the
-characteristic polynomial, each repeated according to its multiplicity.
+\emph{The triangular matrix is in general not unique.} The operator with the
+matrix $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ in a basis $u_1,u_2$ has the matrix
+$\begin{bmatrix}2&2\\0&2\end{bmatrix}$ in the basis $u_1,2u_2$.
+
+All the upper-triangular matrices of an operator $T$ have the same diagonal, up
+to the order of its entries: these are the roots of the characteristic
+polynomial $\chi_T$, each repeated according to its multiplicity.
 \end{esspitfall}
 
 \esssection{The Cayley--Hamilton theorem}
@@ -161,11 +165,16 @@ $\chi_T=g\,p$. So $\chi_T(T)v=g(T)\,p(T)v=0$.
 Let $\F$ be a field and $A\in\Fmn nn$, with the characteristic polynomial
 $\chi_A$.
 \begin{steps}
-  \item \emph{Powers.} Divide: $t^k=q\,\chi_A+r$ with $\deg r<n$. As
-        $\chi_A(A)=0$, $A^k=r(A)$. So every power of $A$ is a combination of
-        $I,A,\dots,A^{n-1}$.
+  \item \emph{Powers.} For $k\ge0$ divide $t^k$ by $\chi_A$: $t^k=q\,\chi_A+r$
+        with $q,r\in\F[t]$ and $\deg r<n$. As $\chi_A(A)=0$, $A^k=r(A)$. So
+        every power of $A$ is a combination of $I,A,\dots,A^{n-1}$.
   \item \emph{Inverse.} If $\det A\ne0$, the constant term of $\chi_A$ is not
-        $0$. Solve $\chi_A(A)=0$ for $I$, and take the factor $A$ out.
+        $0$. Solve $\chi_A(A)=0$ for $I$, and take the factor $A$ out. For
+        $\chi_A=t^n+c_{n-1}t^{n-1}+\dots+c_1t+c_0$ this gives
+        \[
+          A^{-1}=-\frac1{c_0}\,(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I),\qquad
+          c_0=(-1)^n\det A .
+        \]
 \end{steps}
 \emph{Example} (\bk{triangular:ex:two}, \exr{triangular:exr:ch-inverse}). For
 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ over $\R$, $\chi_A=t^2-5t-2$. So
@@ -198,19 +207,24 @@ diagonal for some invertible $P\in\Fmn nn$.
 \end{essdef}
 
 \begin{essthm}[2]{Diagonal matrices and
-eigenvectors}{triangular:sec:diagonalisable}
-Let $V$ be a finite-dimensional vector space over a field $\F$. The matrix of
-$T\in\Lin(V)$ in a basis $v_1,\dots,v_n$ is
-$\diag(\lambda_1,\dots,\lambda_n)$ if and only if $Tv_k=\lambda_kv_k$ for every
-$k$. So $T$ is diagonalisable if and only if $V$ has a basis of eigenvectors of
-$T$.
+eigenvectors}{triangular:prop:diagonal-basis}
+Let $\F$ be a field and $\lambda_1,\dots,\lambda_n\in\F$, $n\ge1$.
+\begin{enumerate}
+  \item Let $V$ be a vector space over $\F$ with a basis $v_1,\dots,v_n$, and
+        $T\in\Lin(V)$. The matrix of $T$ in this basis is
+        $\diag(\lambda_1,\dots,\lambda_n)$ if and only if $Tv_k=\lambda_kv_k$
+        for every $k$.
 
-For a matrix $A\in\Fmn nn$ and a basis $v_1,\dots,v_n$ of $\F^n$ with
-$Av_k=\lambda_kv_k$,
-\[
-  P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n),
-\]
-where the columns of $P$ are those of $v_1,\dots,v_n$.
+        So $T$ is diagonalisable if and only if $V$ has a basis of eigenvectors
+        of $T$. The diagonal entries are then the eigenvalues of $T$.
+  \item Let $A\in\Fmn nn$, and let $P\in\Fmn nn$ be the matrix whose columns are
+        those of the vectors $v_1,\dots,v_n$ of a basis of $\F^n$. Then $P$ is
+        invertible, and
+        \[
+          P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n)\qquad\text{if and only
+          if}\qquad Av_k=\lambda_kv_k\text{ for every }k .
+        \]
+\end{enumerate}
 \end{essthm}
 
 \begin{essthm}[3]{Criteria for
@@ -262,6 +276,8 @@ $\ell_i$ is the Lagrange polynomial
   \ell_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j},\qquad
   \ell_i(\lambda_i)=1,\qquad\ell_i(\lambda_k)=0\quad(k\ne i).
 \]
+If some $\lambda_i$ is not an eigenvalue of $T$, then $\Eig(\lambda_i,T)=\{0\}$.
+
 \emph{Example.} $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ over $\R$ has the
 eigenvalues $3$ and $1$. The component of $v=(v_1,v_2)$ in $\Eig(3,A)$ is
 $\frac12(A-I)v=\frac12(v_1+v_2)\,(1,1)$, and the component in $\Eig(1,A)$ is
@@ -452,17 +468,17 @@ operator is multiplication by $3$.
         finite-dimensional vector space $V$ with $P^2=P$, then
         $V=\Ker P\oplus\Img P$, $P$ is the identity on $\Img P$, and $P$ is
         diagonalisable (\stars{3}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
   \item \exr{triangular:exr:multiplicities}: over $\R$, the eigenvalue $2$ of
         $\begin{bmatrix}2&1&0\\0&2&0\\0&0&2\end{bmatrix}$ has the algebraic
         multiplicity $3$ and the geometric multiplicity $2$; the eigenvalue $2$
         of $\begin{bmatrix}2&0&0\\1&2&0\\0&0&3\end{bmatrix}$ has the
         multiplicities $2$ and $1$. Neither matrix is diagonalisable
         (\stars{2}).
-\end{itemize}
-\end{essexercises}
-
-\begin{essexercises}
-\begin{itemize}
   \item \exr{triangular:exr:involution}: if $2\ne0$ in $\F$, an operator $T$ on
         a finite-dimensional vector space over $\F$ with $T^2=\id$ is
         diagonalisable, with eigenvalues in $\{1,-1\}$. Over the field $\F_2$

@@ -531,8 +531,15 @@ gives $A^k=q(A)\,\chi_A(A)+r(A)=r(A)$. In the example, $A^2=5A+2I$, so
 \[
   A^3=A\cdot A^2=5A^2+2A=5(5A+2I)+2A=27A+10I .
 \]
-If moreover $\det A\ne0$, the relation $\chi_A(A)=0$ gives $A^{-1}$ as a
-polynomial in $A$ (\cref{triangular:exr:ch-inverse}).
+Another consequence concerns the inverse. Let
+$\chi_A=t^n+c_{n-1}t^{n-1}+\dots+c_1t+c_0$. If $\det A\ne0$, then
+$c_0=(-1)^n\det A\ne0$ (\cref{eigen:thm:characteristic}(i)), and
+$\chi_A(A)=0$ reads $A\,(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I)=-c_0I$. Hence
+\[
+  A^{-1}=-\frac1{c_0}\,(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I),
+\]
+a polynomial in $A$. \Cref{triangular:exr:ch-inverse} computes
+it for the matrix above.
 \end{example}
 
 \begin{pitfall}[What Cayley--Hamilton does not say]
@@ -570,37 +577,72 @@ is similar to a diagonal matrix, that is, if $P^{-1}AP$ is diagonal for some
 invertible $P\in\Fmn nn$.
 \end{definition}
 
-Column $k$ of the matrix of $T$ in a basis $v_1,\dots,v_n$ holds the
-coordinates of $Tv_k$. So this matrix is
-$\diag(\lambda_1,\dots,\lambda_n)$ if and only if $Tv_k=\lambda_kv_k$ for
-every $k$, that is, if and only if every vector of the basis is an
-eigenvector. Hence
-\begin{equation}
-\label{triangular:eq:diag-eigenbasis}
-  T\text{ is diagonalisable}\iff V\text{ has a basis of eigenvectors of
-  }T,
-\end{equation}
-and the diagonal entries are then the eigenvalues
-(\cref{triangular:lem:diagonal}).
+The next proposition says what both definitions mean for eigenvectors. An
+eigenvector of a matrix $A\in\Fmn nn$ is an eigenvector of the operator
+$x\mapsto Ax$ of $\F^n$.
 
-In the same way, a matrix $A\in\Fmn nn$ is diagonalisable if and only if
-$\F^n$ has a basis of eigenvectors of $A$, that is, of $x\mapsto Ax$.
+\begin{proposition}[Diagonal matrices and eigenvectors]
+\label{triangular:prop:diagonal-basis}
+Let $\lambda_1,\dots,\lambda_n\in\F$.
+\begin{enumerate}
+  \item Let $v_1,\dots,v_n$ be a basis of $V$. The matrix of $T$ in this basis
+        is $\diag(\lambda_1,\dots,\lambda_n)$ if and only if
+        $Tv_k=\lambda_kv_k$ for every $k$. Hence
+        \begin{equation}
+        \label{triangular:eq:diag-eigenbasis}
+          T\text{ is diagonalisable}\iff V\text{ has a basis of eigenvectors
+          of }T,
+        \end{equation}
+        and the diagonal entries are then the eigenvalues of $T$.
+  \item Let $A\in\Fmn nn$, let $v_1,\dots,v_n$ be a basis of $\F^n$, and let
+        $P\in\Fmn nn$ be the matrix whose columns are those of
+        $v_1,\dots,v_n$. Then $P$ is invertible, and
+        \[
+          P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n)\qquad\text{if and only
+          if}\qquad Av_k=\lambda_kv_k\text{ for every }k .
+        \]
+        Hence $A$ is diagonalisable if and only if $\F^n$ has a basis of
+        eigenvectors of $A$.
+\end{enumerate}
+\end{proposition}
 
-Suppose first that $v_1,\dots,v_n$ is such a basis, $Av_k=\lambda_kv_k$. Let
-$P$ be the matrix whose columns are those of $v_1,\dots,v_n$, and
-$D=\diag(\lambda_1,\dots,\lambda_n)$. Then $P^{-1}AP=D$
-(\cref{linear-maps:thm:change}).
+\begin{proof}
+(i) Column $k$ of the matrix of $T$ holds the coordinates of $Tv_k$ in the
+basis $v_1,\dots,v_n$. This column is the $k$-th column of
+$\diag(\lambda_1,\dots,\lambda_n)$ if and only if $Tv_k=\lambda_kv_k$.
 
-This can be checked directly: the $k$-th
-column of $AP$ is that of $Av_k=\lambda_kv_k$, and the $k$-th column of
-$PD$ is that of $P(\lambda_ke_k)=\lambda_kv_k$; so $AP=PD$, and $P$ is
-invertible because $v_1,\dots,v_n$ is a basis of $\F^n$.
+The vectors of a basis are not $0$; so $Tv_k=\lambda_kv_k$ for some
+$\lambda_k\in\F$ if and only if $v_k$ is an eigenvector of $T$. This gives
+\eqref{triangular:eq:diag-eigenbasis}. A diagonal matrix is upper triangular;
+therefore its diagonal entries are the eigenvalues of $T$, by
+\cref{triangular:lem:diagonal}.
 
-Conversely, suppose $P^{-1}AP=D=\diag(\lambda_1,\dots,\lambda_n)$. Then
-$AP=PD$, and the vectors $v_k=Pe_k$ satisfy
-$Av_k=APe_k=PDe_k=P(\lambda_ke_k)=\lambda_kv_k$. They form a basis of
-$\F^n$, because $P$ is invertible; so $v_1,\dots,v_n$ is a basis of
-eigenvectors of $A$.
+(ii) The columns of $P$ are linearly independent, so $P$ is invertible
+(\cref{determinants:cor:consequences}(i), (v)). Put
+$D=\diag(\lambda_1,\dots,\lambda_n)$. Multiplying by $P$ or by $P^{-1}$ on the
+left, we see that $P^{-1}AP=D$ if and only if $AP=PD$.
+
+We compare the columns of $AP$ and $PD$. As $Pe_k=v_k$, the $k$-th column of
+$AP$ is that of $Av_k$, and the $k$-th column of $PD$ is that of
+$P(\lambda_ke_k)=\lambda_kv_k$. Hence $AP=PD$ if and only if
+$Av_k=\lambda_kv_k$ for every $k$.
+
+\emph{The last statement.} If $v_1,\dots,v_n$ is a basis of eigenvectors of
+$A$, then $P^{-1}AP$ is diagonal. Conversely, let $P$ be any invertible matrix
+such that $P^{-1}AP$ is diagonal. The vectors $v_k=Pe_k$ have the columns of
+$P$ as columns, and they form a basis of $\F^n$ because $P$ is invertible;
+therefore, by the equivalence just proved, they are eigenvectors of $A$.
+\end{proof}
+
+For example, $A=\begin{bsmallmatrix}1&2\\0&3\end{bsmallmatrix}$ over $\R$ has
+the eigenvectors $(1,0)$ for $1$ and $(1,1)$ for $3$, because $A(1,1)=(3,3)$.
+With $P=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$,
+\[
+  AP=\begin{bmatrix}1&3\\0&3\end{bmatrix}
+  =P\begin{bmatrix}1&0\\0&3\end{bmatrix},\qquad\text{so}\qquad
+  P^{-1}AP=\diag(1,3).
+\]
+The eigenvalues stand on the diagonal in the order of the eigenvectors in $P$.
 
 How can one see that there are enough eigenvectors, without computing them?
 Suppose that $T$ is annihilated by $(t-\lambda_1)\cdots(t-\lambda_m)$ with
@@ -736,7 +778,7 @@ By the preceding paragraph we may suppose $m\ge1$. We prove
 (ii)$\Rightarrow$(iii)$\Rightarrow$(iv)$\Rightarrow$(ii), and last
 (ii)$\Rightarrow$(v)$\Rightarrow$(iii).
 
-(i)$\Leftrightarrow$(ii): this is \eqref{triangular:eq:diag-eigenbasis}.
+(i)$\Leftrightarrow$(ii): this is \cref{triangular:prop:diagonal-basis}(i).
 
 (ii)$\Rightarrow$(iii): let $v_1,\dots,v_n$ be a basis of eigenvectors.
 Each $v_k$ belongs to one of the eigenspaces $\Eig(\lambda_i,T)$, so

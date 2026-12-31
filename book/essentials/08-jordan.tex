@@ -94,17 +94,26 @@ There are polynomials $a_i$ with $a_1h_1+\dots+a_qh_q=1$ (Bézout identity,
 K_i$, because $(T-\lambda_i\id)^{k_i}P_iv=a_i(T)\,m_T(T)v=0$.
 
 \emph{Step 3: the sum is direct.} $P_i$ is $0$ on $K_j$ for $j\ne i$, because
-$h_i$ contains the factor $(t-\lambda_j)^{k_j}$. So $P_i$ is the identity on
-$K_i$. If $\sum_ju_j=0$ with $u_j\in K_j$, applying $P_i$ gives $u_i=0$.
+$h_i$ contains the factor $(t-\lambda_j)^{k_j}$. As $\sum_jP_j=\id$, $P_i$ is the
+identity on $K_i$. If $\sum_ju_j=0$ with $u_j\in K_j$, applying $P_i$ gives
+$u_i=0$.
 
 \emph{Step 4: $K_i=\GEig(\lambda_i,T)$.} By Cayley--Hamilton $k_i\le n$, so
-$K_i\subseteq\Ker(T-\lambda_i\id)^n$. For $j\ne i$, $T-\lambda_i\id$ is
-injective on $K_j$; so a vector of $\Ker(T-\lambda_i\id)^n$ has no component in
-$K_j$, and lies in $K_i$.
+$K_i\subseteq\Ker(T-\lambda_i\id)^n=\GEig(\lambda_i,T)$.
 
-\emph{Step 5: the dimension.} On $K_i$ the operator $T$ has an upper-triangular
-matrix whose diagonal entries are all $\lambda_i$. So
-$\chi_T=\prod_i(t-\lambda_i)^{\dim K_i}$.
+Conversely, let $j\ne i$. The subspace $K_j$ is invariant under $T$, and
+$T-\lambda_i\id$ is injective on it: if $u\in K_j$ and $Tu=\lambda_iu$, then
+$0=(T-\lambda_j\id)^{k_j}u=(\lambda_i-\lambda_j)^{k_j}u$, so $u=0$. Hence a
+vector of $\Ker(T-\lambda_i\id)^n$ has the component $0$ in each $K_j$ with
+$j\ne i$, and lies in $K_i$.
+
+\emph{Step 5: the dimension.} The minimal polynomial of $T|_{K_i}$ divides
+$(t-\lambda_i)^{k_i}$. So $T|_{K_i}$ has an upper-triangular matrix, whose
+diagonal entries are all $\lambda_i$. Put together, these matrices give a block
+diagonal matrix of $T$, and
+\[
+  \chi_T=\prod_i(t-\lambda_i)^{\dim K_i} .
+\]
 \end{essproof}
 
 \begin{esspitfall}
@@ -122,8 +131,8 @@ the same size, with $AB=BA$. For every integer $k\ge0$,
 \[
   (A+B)^k=\sum_{i=0}^k\binom ki A^iB^{k-i}.
 \]
-If $AB\ne BA$, the formula is false for $k=2$, because
-$(A+B)^2=A^2+AB+BA+B^2$.
+If $AB\ne BA$, the formula is false for $k=2$: $(A+B)^2=A^2+AB+BA+B^2$ differs
+from $A^2+2AB+B^2$ by $BA-AB\ne0$.
 \end{essthm}
 
 \begin{essthm}[2]{Dunford decomposition}{jordan:cor:dunford}
@@ -152,20 +161,27 @@ polynomial splits, with the distinct eigenvalues $\lambda_1,\dots,\lambda_q$. We
 show that $T=D+N$ for exactly one pair with $D$ diagonalisable, $N$ nilpotent
 and $DN=ND$.
 
-\emph{Step 1: existence.} Let $P_i$ be the projection of $V$ onto
-$\GEig(\lambda_i,T)$ along the other generalised eigenspaces; it is a polynomial
-in $T$. Put $D=\sum_i\lambda_iP_i$ and $N=T-D$. On $\GEig(\lambda_i,T)$, $D$ is
-$\lambda_i\id$ and $N$ is $T-\lambda_i\id$, which is nilpotent there. Both are
-polynomials in $T$, so they commute.
+\emph{Step 1: existence.} $V$ is the direct sum of the generalised eigenspaces
+$\GEig(\lambda_i,T)$. Let $P_i$ be the projection of $V$ onto
+$\GEig(\lambda_i,T)$ along the others; it is a polynomial in $T$. Put
+\[
+  D=\sum_i\lambda_iP_i,\qquad N=T-D .
+\]
+On $\GEig(\lambda_i,T)$, $D$ is $\lambda_i\id$ and $N$ is $T-\lambda_i\id$, which
+is nilpotent there. So $D$ is diagonalisable and $N$ is nilpotent. Both are
+polynomials in $T$; therefore they commute.
 
 \emph{Step 2: another pair commutes with this one.} Let $T=D_1+N_1$ with $D_1$
 diagonalisable, $N_1$ nilpotent and $D_1N_1=N_1D_1$. Then $D_1$ and $N_1$
-commute with $T$, hence with the polynomials $D$ and $N$ in $T$.
+commute with $T=D_1+N_1$, hence with $D$ and $N$, which are polynomials in $T$.
 
-\emph{Step 3: uniqueness.} The operator $D-D_1=N_1-N$ is diagonalisable, because
-$D$ and $D_1$ have a common basis of eigenvectors. It is nilpotent, by the
-binomial formula for the commuting operators $N_1$ and $-N$. An operator that is
-diagonalisable and nilpotent is $0$.
+\emph{Step 3: uniqueness.} From $D+N=D_1+N_1$ we get $D-D_1=N_1-N$. This operator
+is diagonalisable: $D$ and $D_1$ are diagonalisable and commute, so they have a
+common basis of eigenvectors.
+
+It is also nilpotent, by the binomial formula for the commuting operators $N_1$
+and $-N$. An operator that is diagonalisable and nilpotent is $0$; hence
+$D_1=D$ and $N_1=N$.
 \end{essproof}
 
 \begin{esspitfall}
@@ -227,8 +243,8 @@ chain $v,Nv,\dots,N^{m-1}v$ is linearly independent, and its span is invariant
 under $N$.
 
 In the basis $N^{m-1}v,\dots,Nv,v$ of this span, from the last vector of the
-chain to the first, the matrix of $N$ is $J_m(0)$, with $1$ just above the
-diagonal and $0$ elsewhere.
+chain to the first, the matrix of the restriction of $N$ is $J_m(0)$, with $1$
+just above the diagonal and $0$ elsewhere.
 \end{essthm}
 
 \begin{essthm}[2]{Structure of nilpotent operators}{jordan:thm:nilpotent}
@@ -248,11 +264,14 @@ where $m_j$ is the length of the $j$-th chain.
 kernel}{jordan:thm:nilpotent}
 Let $N$ be a nilpotent operator on a vector space $V$ of finite dimension $n$.
 We show, by strong induction on $n$, that $V$ has a basis made of Jordan chains
-of $N$. For $n=0$ the list is empty, and for $n=1$, $N=0$. Let $n\ge2$.
+of $N$, that is, of lists $v,Nv,\dots,N^{m-1}v$ with $N^{m-1}v\ne0$ and
+$N^mv=0$. For $n=0$ the basis is empty. For $n=1$, $N=0$, and every $v\ne0$ is a
+chain. Let $n\ge2$.
 
-\emph{Step 1: the image.} As $\Ker N\ne\{0\}$, $W=\Img N$ has a dimension
-smaller than $n$. By induction $W$ has a basis made of the chains of vectors
-$w_1,\dots,w_s$.
+\emph{Step 1: the image.} As $N$ is nilpotent, $\Ker N\ne\{0\}$, so $W=\Img N$
+has a dimension smaller than $n$. The operator $N$ maps $W$ into itself and is
+nilpotent there. By induction $W$ has a basis made of the chains of vectors
+$w_1,\dots,w_s$ (none if $W=\{0\}$).
 
 \emph{Step 2: longer chains.} Choose $v_j\in V$ with $Nv_j=w_j$. The chain of
 $v_j$ is $v_j$ followed by the chain of $w_j$.
@@ -264,10 +283,13 @@ Each $u_i$ is a chain of length $1$.
 \emph{Step 4: counting.} The chains of the $v_j$ and the $u_i$ contain
 $\dim W+s+p=\dim\Img N+\dim\Ker N=n$ vectors.
 
-\emph{Step 5: independence.} Applying $N$ to a linear relation between these
-vectors gives a relation between basis vectors of $W$. So only the last vectors
-of the chains and the $u_i$ remain in the relation, and they form a basis of
-$\Ker N$. Hence all the coefficients are $0$.
+\emph{Step 5: independence.} Take a linear relation between these vectors and
+apply $N$. The last vectors of the chains and the $u_i$ are sent to $0$, and the
+other vectors to distinct vectors of the basis of $W$. So the coefficients of
+the other vectors are $0$.
+
+What remains is a relation between the last vectors of the chains and the
+$u_i$, which form a basis of $\Ker N$. Hence all the coefficients are $0$.
 \end{essproof}
 
 \begin{essthm}[2]{Counting the blocks}{jordan:prop:block-count}
@@ -394,10 +416,11 @@ with the blocks $J_2(0),J_2(0)$ and with the blocks $J_2(0),J_1(0),J_1(0)$ both
 have $\chi=t^4$ and $m=t^2$. They are not similar: their kernels have the
 dimensions $2$ and $3$.
 
-\emph{Nor does the number of blocks.} The blocks $J_2(0),J_2(0)$ and
-$J_3(0),J_1(0)$ both give a kernel of dimension $2$, but the matrices are not
-similar: their minimal polynomials are $t^2$ and $t^3$
-(\exr{jordan:exr:partitions}).
+\emph{$\chi$ and the number of blocks do not decide similarity either.} The
+$4\times4$ matrices with the blocks $J_2(0),J_2(0)$ and with the blocks
+$J_3(0),J_1(0)$ both have $\chi=t^4$ and two blocks, that is, a kernel of
+dimension $2$. They are not similar: their minimal polynomials are $t^2$ and
+$t^3$ (\exr{jordan:exr:partitions}).
 
 \emph{The minimal polynomial must split.} Over $\R$ the rotation by $\frac\pi2$,
 with $m=t^2+1$, has no Jordan form. Over any field there is another canonical
@@ -496,15 +519,18 @@ $e^Ae^B=(I+A)(I+B)=\begin{bmatrix}2&1\\1&1\end{bmatrix}$. But the entry $(2,2)$
 of $e^{A+B}$ is $1+\frac12+\frac1{24}+\dots>1$, because $(A+B)^2=I$.
 \end{esspitfall}
 
-\begin{essthm}[1]{Linear differential equations}{jordan:sec:exponential}
-Let $\F=\R$ or $\C$, $A\in\Fmn nn$ and $x_0\in\F^n$. The solution of $x'=Ax$,
-$x(0)=x_0$, is
+\begin{essthm}[1]{Linear differential
+equations}{jordan:prop:linear-equation}
+Let $\F=\R$ or $\C$, $A\in\Fmn nn$ and $x_0\in\F^n$. There is exactly one
+differentiable function $x\colon\R\to\F^n$ with
 \[
+  x'(s)=Ax(s)\quad(s\in\R),\qquad x(0)=x_0,\qquad\text{namely}\qquad
   x(s)=e^{sA}x_0 .
 \]
-Each coordinate of $x(s)$ is a sum of terms $e^{s\lambda}p(s)$, one for each
-complex eigenvalue $\lambda$ of $A$, where $p$ is a polynomial of degree less
-than the size of the largest Jordan block for $\lambda$.
+Each coordinate of $x(s)$ is a sum of terms $e^{s\lambda}p_\lambda(s)$, one for
+each complex eigenvalue $\lambda$ of $A$, where $p_\lambda$ is a polynomial with
+complex coefficients, of degree less than the size of the largest block for
+$\lambda$ in the Jordan form of $A$ over $\C$.
 
 \emph{Example.} For $A=\begin{bmatrix}-1&1\\0&-1\end{bmatrix}$ and $x_0=(0,1)$,
 $x(s)=(s\,e^{-s},\,e^{-s})$.

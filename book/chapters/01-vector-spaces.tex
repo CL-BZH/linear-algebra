@@ -13,7 +13,7 @@ everything that can be added and multiplied by numbers, called
 
 This chapter states the rules (a vector space over a field), gives the
 examples that will recur through the book, and studies the vector spaces
-that lie inside a bigger one, the subspaces. There are three ways to build
+that lie inside a bigger one, the subspaces. It shows three ways to build
 them: intersections, spans and sums.
 
 You will learn:
@@ -43,8 +43,8 @@ The scalars by which vectors are multiplied come from a field: a set in
 which one can add, subtract, multiply and divide by non-zero elements, with
 the usual rules.
 
-Why not simply take the real numbers? The arguments of linear algebra use
-nothing else about the scalars than these rules. One proof is then valid for
+Why not simply take the real numbers? Most arguments of linear algebra use
+nothing about the scalars except these rules. One proof is then valid for
 the real numbers, for the complex numbers, which the theory of eigenvalues
 needs (\cref{ch:eigen}), and for a finite set of scalars such as the two
 bits $0$ and $1$.
@@ -1016,7 +1016,7 @@ but $\spn((1,0))$ is only the $x_1$-axis.
 $\spn(S)$ is everything that can be reached from $S$ using the two
 operations of a vector space. In $\R^3$ the span of one non-zero vector is
 the line through $0$ that carries it; the span of two vectors that are not
-on one line is the plane through $0$ that contains them.
+on one line through $0$ is the plane through $0$ that contains them.
 \end{intuition}
 
 \Needspace{20\baselineskip}
@@ -1465,13 +1465,14 @@ phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
 \begin{mlthread}
 A data set with $n$ numerical features is a list of points of $\R^n$, and
 many methods of machine learning combine them with the operations of this
-chapter. A linear model with weights $w_1,\dots,w_n$ predicts the number
-$w_1x_1+\dots+w_nx_n$, a linear combination of the features.
+chapter. For a point $x=(x_1,\dots,x_n)$, a linear model with weights
+$w_1,\dots,w_n$ predicts the number $w_1x_1+\dots+w_nx_n$, a linear
+combination of the features $x_1,\dots,x_n$.
 
-An average $\frac1N(x_1+\dots+x_N)$ of data points $x_1,\dots,x_N\in\R^n$ is a
-linear combination in $\R^n$, and so is a gradient step $w-\eta\nabla L(w)$,
-which moves the weights $w\in\R^n$ against the gradient $\nabla L(w)$ of a
-loss function $L$ with a step $\eta>0$.
+An average $\frac1N(z_1+\dots+z_N)$ of data points $z_1,\dots,z_N\in\R^n$ is a
+linear combination in $\R^n$. So is a gradient step $w-\eta\nabla L(w)$,
+which moves the vector $w=(w_1,\dots,w_n)$ of the weights against the gradient
+$\nabla L(w)$ of a loss function $L$, with a step $\eta>0$.
 
 Spaces of functions, such as $\R^S$ for a set $S$ of inputs, are where
 regression and kernel methods look for their answers.

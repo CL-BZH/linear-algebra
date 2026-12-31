@@ -34,7 +34,10 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; the
 quotient space and its universal property (\cref{duality:sec:quotients}).
-\Cref{tensor:exr:eigen} also uses triangular matrices
+The examples mention determinants (\cref{ch:determinants}) and bilinear
+forms (\cref{ch:forms}); \cref{tensor:sec:trace} uses the trace of an
+operator (\cref{jordan:sec:trace}), and \cref{tensor:exr:eigen} the
+characteristic polynomial (\cref{ch:eigen}) and triangular matrices
 (\cref{ch:triangular}).}
 \end{chapterintro}
 
@@ -484,16 +487,17 @@ $M\bigl(\sum c_{ij}e_i\otimes e_j\bigr)=\sum c_{ij}E_{ij}=[c_{ij}]$.
 
 \Needspace{19\baselineskip}
 In \eqref{tensor:eq:expand-example}, $(e_1+2e_2)\otimes(3e_1-e_2)$
-corresponds to
-the matrix
-$\begin{bsmallmatrix}1\\2\end{bsmallmatrix}
-\begin{bsmallmatrix}3&-1\end{bsmallmatrix}=
-\begin{bsmallmatrix}3&-1\\6&-2\end{bsmallmatrix}$, whose entries are the
-four coefficients $c_{ij}$. \Cref{tensor:fig:outer} shows a larger case.
+corresponds to the matrix
+\[
+  \begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}3&-1\end{bmatrix}
+  =\begin{bmatrix}3&-1\\6&-2\end{bmatrix} ,
+\]
+whose entries are the four coefficients $c_{ij}$. \Cref{tensor:fig:outer}
+shows a larger case.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.55]
+\noindent
+\begin{tikzpicture}[scale=0.65]
   % x = (1,2,3), y = (1,0,2,1): entries x_i y_j
   \def\xs{{1,2,3}}
   \def\ys{{1,0,2,1}}
@@ -515,20 +519,22 @@ four coefficients $c_{ij}$. \Cref{tensor:fig:outer} shows a larger case.
     \node at (\j+0.5,0.6) {$\pgfmathprintnumber{\v}$};
   }
   \node at (-0.7,0.6) {$x\backslash y$};
-  \node at (2,-3.8) {$x\otimes y=xy\tp$, rank $1$};
-  \begin{scope}[xshift=8cm]
-    % x y^T + e_1 e_2^T: add 1 at position (1,2)
-    \foreach \i in {0,1,2} {
-      \foreach \j in {0,1,2,3} {
-        \pgfmathsetmacro{\v}{\xs[\i]*\ys[\j]+and(\i==0,\j==1)}
-        \pgfmathsetmacro{\shade}{60*\v/6}
-        \fill[blue!\shade!white] (\j,-\i) rectangle ++(1,-1);
-        \node at (\j+0.5,-\i-0.5) {$\pgfmathprintnumber{\v}$};
-      }
+  \node at (2,-3.7) {$x\otimes y=xy\tp$, rank $1$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.65]
+  % x y^T + e_1 e_2^T: add 1 at position (1,2)
+  \def\xs{{1,2,3}}
+  \def\ys{{1,0,2,1}}
+  \foreach \i in {0,1,2} {
+    \foreach \j in {0,1,2,3} {
+      \pgfmathsetmacro{\v}{\xs[\i]*\ys[\j]+and(\i==0,\j==1)}
+      \pgfmathsetmacro{\shade}{60*\v/6}
+      \fill[blue!\shade!white] (\j,-\i) rectangle ++(1,-1);
+      \node at (\j+0.5,-\i-0.5) {$\pgfmathprintnumber{\v}$};
     }
-    \draw (0,0) grid[step=1] (4,-3);
-    \node at (2,-3.8) {$x\otimes y+e_1\otimes e_2$, rank $2$};
-  \end{scope}
+  }
+  \draw (0,0) grid[step=1] (4,-3);
+  \node at (2,-3.7) {$x\otimes y+e_1\otimes e_2$, rank $2$};
 \end{tikzpicture}
 \caption{Left: the pure tensor $x\otimes y$ for $x=(1,2,3)$ and
 $y=(1,0,2,1)$, as the matrix of products $x_iy_j$ (shaded by value);
@@ -728,9 +734,10 @@ $a=(1,2)$, and $w=(2,1)$. Then
   =\begin{bmatrix}2&4\\1&2\end{bmatrix}x,
 \]
 and the matrix is indeed
-$\begin{bsmallmatrix}2&4\\1&2\end{bsmallmatrix}=
-\begin{bsmallmatrix}2\\1\end{bsmallmatrix}
-\begin{bsmallmatrix}1&2\end{bsmallmatrix}=wa\tp$.
+\[
+  \begin{bmatrix}2&4\\1&2\end{bmatrix}
+  =\begin{bmatrix}2\\1\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}=wa\tp .
+\]
 The theorem gives the same matrix: with the standard basis and its dual
 basis, $\varphi=\varphi_1+2\varphi_2$ and $w=2e_1+e_2$, so
 $\varphi\otimes w=2\,\varphi_1\otimes e_1+\varphi_1\otimes e_2
@@ -754,7 +761,7 @@ the fixed vector $w$.
   \end{scope}
   \draw[->,gray] (-2.4,0) -- (2.7,0) node[right,black] {$x_1$};
   \draw[->,gray] (0,-2.4) -- (0,2.7) node[above,black] {$x_2$};
-  \foreach \c/\col in {-2/red!85!black,-1/red!45!black,0/black,%
+  \foreach \c/\col in {-2/red!85!black,-1/red!55,0/black,%
       1/blue!55,2/blue!85!black}
     \node[left,font=\footnotesize,text=\col] at (-2.4,{(\c+2.4)/2})
       {$\varphi=\c$};
@@ -1516,7 +1523,7 @@ matrix of rank at most one. The matrix of attention scores of a transformer
 is, before scaling and softmax, $QK\tp$, a sum of outer products.
 
 Second-order optimisers such
-as K-FAC approximate the block of the Fisher matrix that belongs to one
+as K-FAC (Martens and Grosse, 2015) approximate the block of the Fisher matrix that belongs to one
 layer by a Kronecker product $A\otimes G$ of two much smaller matrices. When
 $A$ and $G$ are invertible, the inverse is
 $A^{-1}\otimes G^{-1}$ (\cref{tensor:prop:kronecker}): only the two small

@@ -25,7 +25,7 @@ the series.
   proofs and a figure for every result that has a picture. Each chapter
   ends with a box giving the matching sections of the textbooks, and with
   exercises; the solutions are in a separate volume.
-- **The reading guides** (`guides/`, in progress), one to Axler and one to
+- **The reading guides** (`guides/`), one to Axler and one to
   Johnston. A guide does not explain the theory again. For each chapter of
   its textbook it says where the material is in the book, what the author
   does differently and what to watch for, and it deals with the textbook's
@@ -45,9 +45,6 @@ Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) and
 [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis)
 build on this book.
 
-**Status.** All chapters are complete (*drafted* in the table below). The
-text may still be revised.
-
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/linear-algebra/releases/download/latest/Linear_Algebra.pdf)
@@ -61,24 +58,24 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 Sections of Axler and of Johnston, and chapters of Roman and Greub. A
 dash means that the textbook does not treat the topic.
 
-| | Chapter | Status | Axler | Johnston | Roman | Greub |
-|---|---|---|---|---|---|---|
-| 1 | Vector Spaces | drafted | 1A–1C | 1.1 | 1 | — |
-| 2 | Bases and Dimension | drafted | 2A–2C | 1.1–1.2 | 1 | — |
-| 3 | Linear Maps and Matrices | drafted | 3A–3D | 1.2–1.3 | 2 | — |
-| 4 | Quotients and Duality | drafted | 3E–3F | 1.3, 1.B | 3 | — |
-| 5 | Determinants | drafted | 9B–9C | — | — | 5 |
-| 6 | Eigenvalues and the Minimal Polynomial | drafted | 4, 5A–5B | — | 7–8 | — |
-| 7 | Triangular and Diagonal Forms | drafted | 5C–5E | 2.1 | 8 | — |
-| 8 | The Jordan Form | drafted | 8A–8D | 2.4 | 7 | — |
-| 9 | Inner Product Spaces | drafted | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
-| 10 | Operators on Inner Product Spaces | drafted | 7A–7D | 2.1–2.2, 2.B | 10 | — |
-| 11 | The Singular Value Decomposition | drafted | 7E–7F | 2.3, 2.C | 17 | — |
-| 12 | Bilinear and Quadratic Forms | drafted | 9A | 2.A | 11 | — |
-| 13 | Tensor Products | drafted | 9D | 3.1–3.3 | 14 | 1 |
-| 14 | The Tensor Algebra | drafted | — | 3.2, 3.B | 14 | 3–4, 9 |
-| 15 | The Exterior Algebra | drafted | 9B–9C | 3.3 | — | 5–6 |
-| 16 | Tensors in Coordinates | drafted | — | 3.1, 3.A | — | — |
+| | Chapter | Axler | Johnston | Roman | Greub |
+|---|---|---|---|---|---|
+| 1 | Vector Spaces | 1A–1C | 1.1 | 1 | — |
+| 2 | Bases and Dimension | 2A–2C | 1.1–1.2 | 1 | — |
+| 3 | Linear Maps and Matrices | 3A–3D | 1.2–1.3 | 2 | — |
+| 4 | Quotients and Duality | 3E–3F | 1.3, 1.B | 3 | — |
+| 5 | Determinants | 9B–9C | — | — | 5 |
+| 6 | Eigenvalues and the Minimal Polynomial | 4, 5A–5B | — | 7–8 | — |
+| 7 | Triangular and Diagonal Forms | 5C–5E | 2.1 | 8 | — |
+| 8 | The Jordan Form | 8A–8D | 2.4 | 7 | — |
+| 9 | Inner Product Spaces | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
+| 10 | Operators on Inner Product Spaces | 7A–7D | 2.1–2.2, 2.B | 10 | — |
+| 11 | The Singular Value Decomposition | 7E–7F | 2.3, 2.C | 17 | — |
+| 12 | Bilinear and Quadratic Forms | 9A | 2.A | 11 | — |
+| 13 | Tensor Products | 9D | 3.1–3.3 | 14 | 1 |
+| 14 | The Tensor Algebra | — | 3.2, 3.B | 14 | 3–4, 9 |
+| 15 | The Exterior Algebra | 9B–9C | 3.3 | — | 5–6 |
+| 16 | Tensors in Coordinates | — | 3.1, 3.A | — | — |
 
 ## Layout
 
@@ -90,7 +87,6 @@ book/figures/            figure data written by the scripts in tools/
 tex/                     packages and style shared by all documents
 tools/                   scripts that compute the data of figures
 STYLE.md                 conventions (environments, notation, writing)
-PLAN.md                  sources and design decisions
 ```
 
 Build with `make` in `book/` (`make solutions` for the solutions volume,

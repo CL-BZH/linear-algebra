@@ -12,10 +12,10 @@ and does not explain the theory again (that is the job of the book in
 4. **Exercises** — each exercise restated in our own words and referred to
    by its number in the textbook.
 
-| Guide | Textbook | Exercises | Status |
+| Guide | Textbook | Covers | Exercises |
 | --- | --- | --- | --- |
-| `axler/` | Sheldon Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024 | Axler gives no solutions; the guide solves every exercise in full | complete (Chapters 1--9) |
-| `johnston/` | Nathaniel Johnston, *Advanced Linear and Matrix Algebra*, Springer, 2021 | Johnston solves the starred exercises in his Appendix C; the guide lists them and solves all the others | complete (Chapters 1--3) |
+| `axler/` | Sheldon Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024 | Chapters 1–9 | Axler gives no solutions; the guide solves every exercise in full |
+| `johnston/` | Nathaniel Johnston, *Advanced Linear and Matrix Algebra*, Springer, 2021 | Chapters 1–3 | Johnston solves the starred exercises in his Appendix C; the guide lists them and solves all the others |
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.

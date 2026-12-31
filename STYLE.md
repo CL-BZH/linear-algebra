@@ -59,8 +59,10 @@ results they concern. Rules:
   it is longer.
 - A pitfall gives the counterexample itself; an exercise line says what
   the exercise shows.
+- A box is not packed: one idea per paragraph, each step of a proof in a
+  paragraph of its own, conditions as a list, the main formula displayed.
 - Stars: 3 core (statement by heart, and the proof idea if a box gives
-  it), 2 working knowledge, 1 recognise, 0 reference. They are proposed
+  it; at most about a quarter of the boxes), 2 working knowledge, 1 recognise, 0 reference. They are proposed
   from how often a result is cited later in the book and the solutions,
   then adjusted by hand and against the weight the result has in standard
   textbooks of the same level, English and French.
@@ -82,6 +84,21 @@ results they concern. Rules:
 The `sources` box at the end of a chapter gives section numbers for Axler
 (for example 3E) and Johnston (for example 2.3 or 2.C), and chapter numbers
 for the others.
+
+## Choices
+
+- Chapters 1–8 and 12–16 work over an arbitrary field `\F`; the
+  inner-product chapters (9–11) over `\K` = R or C. Characteristic 2 is
+  flagged where it matters (alternating against antisymmetric, symmetric
+  forms and quadratic forms).
+- Eigenvalues come from the minimal polynomial (Axler's route), without
+  determinants; Chapter 5 introduces determinants through alternating
+  forms, so that the characteristic polynomial is available in Chapter 6
+  as a second description, and Chapter 15 comes back to them with exterior
+  powers.
+- Tensor products are defined by their universal property, then
+  constructed (free vector space modulo relations, with the quotients of
+  Chapter 4).
 
 ## Cross-references to the other books of the series
 
@@ -184,7 +201,7 @@ introduces a notion gives the translation once.
 
 ## Writing
 
-- Explain before formalizing: motivation, then definition, then result
+- Explain before formalising: motivation, then definition, then result
   and proof, then a worked example with numbers.
 - Clarity before elegance, in the book and its solutions: every step of a
   proof or computation is written out, including the ones a specialist
@@ -208,6 +225,20 @@ introduces a notion gives the translation once.
   `tools/`, not sketched by hand.
 - Results used by the other books of the series keep stable labels, so
   that those books can cite them instead of proving them again.
+- The page is not packed: short paragraphs, one idea each; a new step, a new
+  case or a new line of argument starts a new paragraph; a formula that
+  carries the argument is displayed. The space between paragraphs is set in
+  `tex/style.tex`; no `\medskip` by hand. A longer page count is no reason to
+  shorten a text.
+- A prime denotes a derivative only; a second object gets another letter, an
+  index or a tilde.
+- "if and only if" is written out; "endpoint" is one word; British spelling
+  with -ise.
+- The parts of a statement are numbered (i), (ii), (iii) by default, as they
+  are cited. Inside a box or a list, where `\Needspace` has no effect, a
+  figure and its text go into the environment `keeptogether`.
+- A proof separated from its theorem by an example or a figure says whose
+  proof it is: `\begin{proof}[Proof of \cref{...}]`.
 - Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the textbooks: statements, proofs and exercises

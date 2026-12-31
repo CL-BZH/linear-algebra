@@ -7,13 +7,13 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.40\linewidth}p{0.40\linewidth}@{}}
+\begin{tabular}{@{}lL{0.40\linewidth}L{0.40\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-2A & span (2.6), polynomials (2.10--2.14), linear independence, the
-  linear dependence lemma (2.19), independent lists are shorter than
-  spanning lists (2.22), subspaces of finite-dimensional spaces (2.25) &
+2A & span (2.4, 2.6), polynomials (2.10--2.14), linear independence (2.15),
+  the linear dependence lemma (2.19), an independent list is not longer than
+  a spanning list (2.22), subspaces of finite-dimensional spaces (2.25) &
   Definition~\bookref{vector-spaces:def:span},
   Proposition~\bookref{vector-spaces:prop:span-smallest},
   Example~\bookref{vector-spaces:ex:polynomials},
@@ -44,476 +44,1190 @@ Section & Topic & The book \\
 
 \paragraph{Polynomials as functions.} Axler defines a polynomial as a
 function $\F\to\F$ (2.10). As $\F$ is $\R$ or $\C$, an infinite field, the
-coefficients are determined by the function (Axler 4.8; the book's
-Lemma~\bookref{dimension:lem:roots}). The book proves that lemma in
-\bookch{ch:dimension}, because it needs it for the basis $1,t,\dots,t^m$,
-and switches to polynomials as coefficient lists in \bookch{ch:eigen}.
+coefficients are determined by the function; he proves this only in 4.8.
 
-\paragraph{The linear dependence lemma.} Axler's version (2.19) takes
-the \emph{smallest} index $k$ such that $v_k$ lies in
-$\spn(v_1,\dots,v_{k-1})$; the book's
-(Lemma~\bookref{dimension:lem:dependence}) takes the largest index with a
-non-zero coefficient in a given relation. Both give an index with the
-required properties, and both proofs of the exchange lemma work with
-either.
+The book proves it in \bookch{ch:dimension}
+(Lemma~\bookref{dimension:lem:roots}), because the basis $1,t,\dots,t^m$ needs
+it, and switches to polynomials as lists of coefficients in
+\bookch{ch:eigen}.
 
-\paragraph{Infinite dimension.} Axler stays in finite dimension. The book
-adds Section~\bookref{dimension:sec:infinite}: bases of arbitrary spaces,
-and their existence from Zorn's lemma.
+\paragraph{The linear dependence lemma.} Axler's statement (2.19) and that of
+the book (Lemma~\bookref{dimension:lem:dependence}) are the same, and so are
+the proofs: in a relation $a_1v_1+\dots+a_mv_m=0$ with some non-zero
+coefficient, take the largest $k$ with $a_k\ne0$.
+
+Another index may have the same property. Axler's Example~2.21 looks for the
+smallest one.
+
+\paragraph{Shrinking a spanning list.} In the proof of 2.30 Axler goes once
+through the list and deletes each vector that is in the span of the vectors
+before it. The book removes one vector at a time, and stops when the list is
+independent (Proposition~\bookref{dimension:prop:shrink-extend}).
+
+\paragraph{Infinite dimension.} Axler defines infinite-dimensional spaces
+(2.13) and gives examples, but his bases are lists, so only
+finite-dimensional spaces have one. The book adds
+Section~\bookref{dimension:sec:infinite}: bases of arbitrary spaces, and their
+existence from Zorn's lemma.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
 \begin{pitfall}[Order of the tools in 2A and 2B]
-Exercises of 2A and 2B must be solved without dimension, which is
-defined only in 2C. The solutions below respect this, using 2.22 (an
-independent list is not longer than a spanning list) instead.
+Dimension is defined only in 2C, so the exercises of 2A and 2B must be solved
+without it. The solutions below respect this. In place of dimension they use
+2.22: an independent list is not longer than a spanning list.
+\end{pitfall}
+
+\begin{pitfall}[A misprint in the proof of 2.22]
+On p.~35, Step~1 says that $u_1$ is a linear combination of $w_1,\dots,w_m$.
+Read $w_1,\dots,w_n$: this is the list that spans $V$. (The number $m$ is the
+length of the other list, $u_1,\dots,u_m$, and $m\le n$ is what the proof has
+to show.)
 \end{pitfall}
 
 \begin{pitfall}[Inclusion--exclusion]
-Exercise~2C.19 suggests a formula that is false; 2C.20 gives a correct
-but strange-looking one. The book's
-Exercise~\bookref{dimension:exr:three} has the same counterexample.
+Exercise~2C.19 suggests a formula for $\dim(V_1+V_2+V_3)$ that is false;
+2C.20 gives a correct one. The counterexample below is also that of the book's
+Exercise~\bookref{dimension:exr:three}.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+In this chapter ``independent'' means linearly independent, and ``dependent''
+means linearly dependent. A \emph{relation} between $v_1,\dots,v_m$ is an
+equation $a_1v_1+\dots+a_mv_m=0$ in which not all the $a_k$ are $0$.
+
 \subsection*{Section 2A}
 
-\begin{axexercise}{2A.1}{}
-Find four distinct vectors of $\F^3$ that span $\{x+y+z=0\}$.
+\begin{axexercise}{2A.1}{Four vectors that span a plane}
+Find a list of four distinct vectors of $\F^3$ whose span is
+$P=\{(x,y,z)\in\F^3:x+y+z=0\}$.
 \end{axexercise}
 \solutionhead
-$(1,0,-1)$, $(0,1,-1)$, $(1,-1,0)$, $(1,1,-2)$. They satisfy $x+y+z=0$, and
-every $(x,y,z)$ with $z=-x-y$ equals $x(1,0,-1)+y(0,1,-1)$, so already the
-first two span the plane.
+Take
+\[
+  (1,0,-1),\qquad(0,1,-1),\qquad(1,-1,0),\qquad(1,1,-2).
+\]
+The coordinates of each vector have the sum $0$, so the four vectors are in the
+subspace $P$, and their span is contained in $P$ (Axler 2.6).
 
-\begin{axexercise}{2A.2}{}
-If $v_1,v_2,v_3,v_4$ spans $V$, does $v_1-v_2,v_2-v_3,v_3-v_4,v_4$?
+Conversely, let $(x,y,z)\in P$, so that $z=-x-y$. Then
+\[
+  (x,y,z)=(x,y,-x-y)=x(1,0,-1)+y(0,1,-1).
+\]
+So already the first two vectors span $P$.
+
+\begin{axexercise}{2A.2}{Differences of a spanning list}
+Prove or give a counterexample: if $v_1,v_2,v_3,v_4$ spans $V$, then
+$v_1-v_2,\ v_2-v_3,\ v_3-v_4,\ v_4$ also spans $V$.
 \end{axexercise}
 \solutionhead
-Yes. The sums telescope: $v_4=v_4$, $v_3=(v_3-v_4)+v_4$,
-$v_2=(v_2-v_3)+(v_3-v_4)+v_4$, $v_1=(v_1-v_2)+(v_2-v_3)+(v_3-v_4)+v_4$. So
-the span of the new list contains $v_1,\dots,v_4$, hence $V$ (Axler 2.6).
+True. Let $S$ be the span of the new list. The sums telescope:
+\begin{align*}
+  v_3&=(v_3-v_4)+v_4,\\
+  v_2&=(v_2-v_3)+(v_3-v_4)+v_4,\\
+  v_1&=(v_1-v_2)+(v_2-v_3)+(v_3-v_4)+v_4 .
+\end{align*}
+So $S$ is a subspace that contains $v_1,v_2,v_3,v_4$. By Axler 2.6 it contains
+their span, which is $V$; hence $S=V$.
 
-\begin{axexercise}{2A.3}{}
-With $w_k=v_1+\dots+v_k$, $\spn(v_1,\dots,v_m)=\spn(w_1,\dots,w_m)$.
+\begin{axexercise}{2A.3}{Partial sums, the span}
+Let $v_1,\dots,v_m$ be a list in $V$ and $w_k=v_1+\dots+v_k$ for
+$k=1,\dots,m$. Show that $\spn(v_1,\dots,v_m)=\spn(w_1,\dots,w_m)$.
 \end{axexercise}
 \solutionhead
-Each $w_k$ is a combination of the $v_j$; conversely $v_1=w_1$ and
-$v_k=w_k-w_{k-1}$ for $k\ge2$. Each span contains the other list, hence
-the other span (Axler 2.6).
+Each $w_k$ is a linear combination of $v_1,\dots,v_m$. So the subspace
+$\spn(v_1,\dots,v_m)$ contains $w_1,\dots,w_m$, and therefore their span
+(Axler 2.6).
 
-\begin{axexercise}{2A.4}{}
-(a) A list $v$ of length one is independent iff $v\ne0$. (b) A list $v,w$
-is independent iff neither is a multiple of the other.
+Conversely,
+\[
+  v_1=w_1\qquad\text{and}\qquad v_k=w_k-w_{k-1}\quad(k=2,\dots,m),
+\]
+so $\spn(w_1,\dots,w_m)$ contains $v_1,\dots,v_m$, and therefore their span.
+
+\begin{axexercise}{2A.4}{Lists of length one and two}
+(a) Show that a list of length one is independent if and only if its vector is
+not $0$.
+
+(b) Show that a list of length two is independent if and only if neither
+vector is a scalar multiple of the other.
 \end{axexercise}
 \solutionhead
-(a) $av=0$ with $a\ne0$ happens iff $v=0$ (1B.2).
+(a) If $v=0$, then $1\cdot v=0$ is a relation, so the list is dependent. If
+$v\ne0$ and $av=0$, then $a=0$ by 1B.2, so the list is independent.
 
-(b) If $v=cw$, then $1\cdot v-cw=0$ is a relation with a non-zero
-coefficient; likewise if $w=cv$. Conversely, let $av+bw=0$ with $(a,b)\ne
-(0,0)$. If $a\ne0$, then $v=-\frac baw$, a multiple of $w$; if $a=0$,
-then $b\ne0$ and $bw=0$, so $w=0=0\cdot v$, a multiple of $v$.
+(b) Let $v,w$ be the list. We show that it is dependent if and only if one
+vector is a multiple of the other.
 
-\begin{axexercise}{2A.5}{}
-Find $t$ such that $(3,1,4),(2,-3,5),(5,9,t)$ is dependent in $\R^3$.
+Suppose $v=cw$. Then $1\cdot v+(-c)w=0$ is a relation, since the coefficient of
+$v$ is not $0$. In the same way, $w=cv$ gives the relation $(-c)v+1\cdot w=0$.
+
+Conversely, let $av+bw=0$ with $a$ and $b$ not both $0$. If $a\ne0$, then
+$v=-\frac baw$ is a multiple of $w$. If $a=0$, then $b\ne0$ and $bw=0$, so
+$w=0=0\cdot v$ is a multiple of $v$.
+
+\begin{axexercise}{2A.5}{A dependent list in $\R^3$}
+Find a number $t$ such that $(3,1,4),(2,-3,5),(5,9,t)$ is not independent in
+$\R^3$.
 \end{axexercise}
 \solutionhead
-Look for $a,b$ with $a(3,1,4)+b(2,-3,5)=(5,9,t)$. The first two
-coordinates give $3a+2b=5$ and $a-3b=9$; so $a=9+3b$, $27+11b=5$, $b=-2$,
-$a=3$. Then $t=4a+5b=12-10=2$. For $t=2$, $3(3,1,4)-2(2,-3,5)-(5,9,2)=0$.
+It is enough that the third vector is a combination of the other two:
+\[
+  a(3,1,4)+b(2,-3,5)=(5,9,t).
+\]
+The first two coordinates give $3a+2b=5$ and $a-3b=9$. From the second,
+$a=9+3b$; then $27+11b=5$, so $b=-2$ and $a=3$. The third coordinate gives
+\[
+  t=4a+5b=12-10=2 .
+\]
+For $t=2$ the list is dependent, with the relation
+\[
+  3(3,1,4)-2(2,-3,5)-(5,9,2)=(9-4-5,\ 3+6-9,\ 12-10-2)=(0,0,0).
+\]
 
-\begin{axexercise}{2A.6}{}
-$(2,3,1),(1,-1,2),(7,3,c)$ is dependent iff $c=8$.
+\begin{axexercise}{2A.6}{For which $c$ is the list dependent?}
+Show that $(2,3,1),(1,-1,2),(7,3,c)$ is dependent in $\F^3$ if and only if
+$c=8$.
 \end{axexercise}
 \solutionhead
-The first two vectors are independent (neither is a multiple of the
-other, 2A.4). By 2A.13 below, the list is dependent iff $(7,3,c)$ lies in
-their span: $a(2,3,1)+b(1,-1,2)=(7,3,c)$. The first two coordinates give
-$2a+b=7$, $3a-b=3$, so $a=2$, $b=3$, and then the third coordinate must be
-$a+2b=8$. So the list is dependent iff $c=8$.
+Neither of the first two vectors is a multiple of the other, so they are
+independent (2A.4). By 2A.13 below, the list of three vectors is therefore
+dependent if and only if $(7,3,c)$ is in the span of the first two, that is, if
+and only if there are $a,b\in\F$ with
+\[
+  a(2,3,1)+b(1,-1,2)=(7,3,c).
+\]
+The first two coordinates give $2a+b=7$ and $3a-b=3$. Adding, $5a=10$; so $a=2$
+and $b=3$, and there is no other choice. With these scalars the third
+coordinate is $a+2b=8$. So $a$ and $b$ exist if and only if $c=8$.
 
-\begin{axexercise}{2A.7}{}
-$1+i,1-i$ is independent in $\C$ over $\R$, dependent over $\C$.
+\begin{axexercise}{2A.7}{The field matters}
+(a) Show that $1+i,\ 1-i$ is independent in $\C$ as a vector space over $\R$.
+
+(b) Show that the same list is dependent in $\C$ as a vector space over $\C$.
 \end{axexercise}
 \solutionhead
-Over $\R$: $a(1+i)+b(1-i)=(a+b)+(a-b)i=0$ with $a,b$ real gives $a+b=0$
-and $a-b=0$, so $a=b=0$. Over $\C$: $-i(1+i)=1-i$, so $(1-i)+i(1+i)=0$ is a
-relation with coefficients $1,i$.
+(a) Let $a,b\in\R$ with $a(1+i)+b(1-i)=0$, that is
+\[
+  (a+b)+(a-b)i=0 .
+\]
+The numbers $a+b$ and $a-b$ are real, so both are $0$. Adding and subtracting,
+$2a=0$ and $2b=0$; so $a=b=0$.
 
-\begin{axexercise}{2A.8}{}
-If $v_1,\dots,v_4$ is independent, so is $v_1-v_2,v_2-v_3,v_3-v_4,v_4$.
+(b) With complex scalars, $i(1+i)=i-1=-(1-i)$, so
+\[
+  i(1+i)+1(1-i)=0
+\]
+is a relation, with the coefficients $i$ and $1$.
+
+\begin{axexercise}{2A.8}{Differences of an independent list}
+Let $v_1,v_2,v_3,v_4$ be independent in $V$. Prove that
+$v_1-v_2,\ v_2-v_3,\ v_3-v_4,\ v_4$ is also independent.
 \end{axexercise}
 \solutionhead
-If $a(v_1-v_2)+b(v_2-v_3)+c(v_3-v_4)+dv_4=0$, then
-$av_1+(b-a)v_2+(c-b)v_3+(d-c)v_4=0$, so $a=0$, $b=a=0$, $c=b=0$, $d=c=0$.
-(This is the book's Exercise~\bookref{dimension:exr:triangular} for
-$m=4$.)
+Suppose $a(v_1-v_2)+b(v_2-v_3)+c(v_3-v_4)+dv_4=0$. Collecting the terms,
+\[
+  av_1+(b-a)v_2+(c-b)v_3+(d-c)v_4=0 .
+\]
+As $v_1,v_2,v_3,v_4$ is independent, $a=0$, $b-a=0$, $c-b=0$ and $d-c=0$. So
+$a=0$, then $b=0$, then $c=0$, then $d=0$. (The book's
+Exercise~\bookref{dimension:exr:triangular} is the same statement for $m$
+vectors.)
 
-\begin{axexercise}{2A.9--2A.10}{}
-If $v_1,\dots,v_m$ is independent, so are $5v_1-4v_2,v_2,\dots,v_m$ and,
-for $\lambda\ne0$, $\lambda v_1,\dots,\lambda v_m$.
+\begin{axexercise}{2A.9--2A.10}{Two changes of an independent list}
+Prove or give a counterexample. Let $v_1,\dots,v_m$ be independent in $V$.
+
+(9) Then $5v_1-4v_2,\ v_2,\ v_3,\dots,v_m$ is independent (here $m\ge2$).
+
+(10) If $\lambda\in\F$ and $\lambda\ne0$, then
+$\lambda v_1,\lambda v_2,\dots,\lambda v_m$ is independent.
 \end{axexercise}
 \solutionhead
-Both true. $a(5v_1-4v_2)+bv_2+\sum_{k\ge3}c_kv_k=5av_1+(b-4a)v_2+\sum
-c_kv_k=0$ gives $5a=0$, $b-4a=0$, $c_k=0$, so all coefficients vanish.
-And $\sum a_k\lambda v_k=0$ gives $\lambda a_k=0$, so $a_k=0$.
+(9) True. Suppose $a_1(5v_1-4v_2)+a_2v_2+a_3v_3+\dots+a_mv_m=0$. Then
+\[
+  5a_1v_1+(a_2-4a_1)v_2+a_3v_3+\dots+a_mv_m=0 .
+\]
+By independence $5a_1=0$, $a_2-4a_1=0$ and $a_3=\dots=a_m=0$. So $a_1=0$, and
+then $a_2=0$.
 
-\begin{axexercise}{2A.11}{}
-If $v_1,\dots,v_m$ and $w_1,\dots,w_m$ are independent, is
-$v_1+w_1,\dots,v_m+w_m$?
+(10) True. Suppose $a_1(\lambda v_1)+\dots+a_m(\lambda v_m)=0$, that is
+$(a_1\lambda)v_1+\dots+(a_m\lambda)v_m=0$. By independence $a_k\lambda=0$ for
+every $k$; since $\lambda\ne0$, every $a_k=0$.
+
+\begin{axexercise}{2A.11}{Sums of two independent lists}
+Prove or give a counterexample: if $v_1,\dots,v_m$ and $w_1,\dots,w_m$ are
+independent lists in $V$, then $v_1+w_1,\dots,v_m+w_m$ is independent.
 \end{axexercise}
 \solutionhead
-No: with $w_k=-v_k$ the new list is $0,\dots,0$.
+False. Let $m\ge1$, let $v_1,\dots,v_m$ be independent and let $w_k=-v_k$. The
+list $w_1,\dots,w_m$ is independent by 2A.10 with $\lambda=-1$. But
+$v_1+w_1,\dots,v_m+w_m$ is the list $0,\dots,0$, which is dependent. For
+instance, in $\R$, the lists $1$ and $-1$ are independent, and $1+(-1)=0$.
 
-\begin{axexercise}{2A.12}{}
-If $v_1,\dots,v_m$ is independent and $v_1+w,\dots,v_m+w$ is dependent,
-then $w\in\spn(v_1,\dots,v_m)$.
+\begin{axexercise}{2A.12}{Adding one vector to all vectors of a list}
+Let $v_1,\dots,v_m$ be independent in $V$ and $w\in V$. Prove that if
+$v_1+w,\dots,v_m+w$ is dependent, then $w\in\spn(v_1,\dots,v_m)$.
 \end{axexercise}
 \solutionhead
-Let $\sum a_k(v_k+w)=0$ with not all $a_k$ zero. Then $\sum a_kv_k=-sw$,
-with $s=\sum a_k$. If $s=0$, then $\sum a_kv_k=0$ and all $a_k=0$,
-impossible. So $s\ne0$ and $w=-\frac1s\sum a_kv_k$.
+There are scalars $a_1,\dots,a_m$, not all $0$, with
+$a_1(v_1+w)+\dots+a_m(v_m+w)=0$. Let $s=a_1+\dots+a_m$. Then
+\[
+  a_1v_1+\dots+a_mv_m=-sw .
+\]
 
-\begin{axexercise}{2A.13}{}
-If $v_1,\dots,v_m$ is independent, then $v_1,\dots,v_m,w$ is independent
-iff $w\notin\spn(v_1,\dots,v_m)$.
+If $s$ were $0$, the right side would be $0$, and all $a_k$ would be $0$ because
+$v_1,\dots,v_m$ is independent. This is not the case; so $s\ne0$, and
+\[
+  w=-\frac{a_1}sv_1-\dots-\frac{a_m}sv_m\in\spn(v_1,\dots,v_m).
+\]
+
+\begin{axexercise}{2A.13}{Adding a vector to an independent list}
+Let $v_1,\dots,v_m$ be independent in $V$ and $w\in V$. Show that
+$v_1,\dots,v_m,w$ is independent if and only if
+$w\notin\spn(v_1,\dots,v_m)$.
 \end{axexercise}
 \solutionhead
-If $w=\sum c_kv_k$, then $\sum c_kv_k-w=0$ is a relation with coefficient
-$-1$ on $w$. Conversely, let $w\notin\spn(v_1,\dots,v_m)$ and
-$\sum a_kv_k+bw=0$. If $b\ne0$, $w=-\frac1b\sum a_kv_k$ would be in the
-span; so $b=0$, and then all $a_k=0$.
+\emph{If $w\in\spn(v_1,\dots,v_m)$, the longer list is dependent.} Write
+$w=c_1v_1+\dots+c_mv_m$. Then
+\[
+  c_1v_1+\dots+c_mv_m+(-1)w=0
+\]
+is a relation, because the coefficient of $w$ is $-1\ne0$.
 
-\begin{axexercise}{2A.14}{}
-With $w_k=v_1+\dots+v_k$: $v_1,\dots,v_m$ is independent iff
-$w_1,\dots,w_m$ is.
+\emph{If $w\notin\spn(v_1,\dots,v_m)$, the longer list is independent.} Suppose
+$a_1v_1+\dots+a_mv_m+bw=0$. If $b\ne0$, then
+\[
+  w=-\frac{a_1}bv_1-\dots-\frac{a_m}bv_m
+\]
+would be in the span. So $b=0$, and then $a_1v_1+\dots+a_mv_m=0$; by
+independence every $a_k=0$. (This is the book's
+Lemma~\bookref{dimension:lem:extension}.)
+
+\begin{axexercise}{2A.14}{Partial sums, independence}
+Let $v_1,\dots,v_m$ be a list in $V$ and $w_k=v_1+\dots+v_k$ for
+$k=1,\dots,m$. Show that $v_1,\dots,v_m$ is independent if and only if
+$w_1,\dots,w_m$ is independent.
 \end{axexercise}
 \solutionhead
-$\sum_ka_kw_k=\sum_jb_jv_j$ with $b_j=a_j+a_{j+1}+\dots+a_m$. If the
-$v$'s are independent and $\sum a_kw_k=0$, then every $b_j=0$; from
-$b_m=a_m=0$ and $a_j=b_j-b_{j+1}$, all $a_j=0$. Conversely, with $w_0=0$,
-$v_j=w_j-w_{j-1}$, so $\sum_jc_jv_j=\sum_j(c_j-c_{j+1})w_j$ (with
-$c_{m+1}=0$). If the $w$'s are independent and $\sum c_jv_j=0$, then
-$c_j=c_{j+1}$ for all $j$ and $c_m=c_{m+1}=0$: all $c_j=0$.
+\emph{Step 1: if the $v$'s are independent, so are the $w$'s.} Suppose
+$a_1w_1+\dots+a_mw_m=0$. The vector $v_j$ occurs in $w_j,w_{j+1},\dots,w_m$, so
+\[
+  a_1w_1+\dots+a_mw_m=b_1v_1+\dots+b_mv_m,\qquad
+  b_j=a_j+a_{j+1}+\dots+a_m .
+\]
+By independence every $b_j=0$. Hence $a_m=b_m=0$, and
+$a_j=b_j-b_{j+1}=0$ for $j<m$.
 
-\begin{axexercise}{2A.15--2A.16}{}
-No list of six polynomials is independent in $\Poly_4(\F)$, and no list of
-four spans it.
+\emph{Step 2: if the $w$'s are independent, so are the $v$'s.} Suppose
+$c_1v_1+\dots+c_mv_m=0$. We have $v_1=w_1$ and $v_j=w_j-w_{j-1}$ for $j\ge2$, so
+\[
+  c_1v_1+\dots+c_mv_m
+  =(c_1-c_2)w_1+(c_2-c_3)w_2+\dots+(c_{m-1}-c_m)w_{m-1}+c_mw_m .
+\]
+By independence $c_m=0$ and $c_j=c_{j+1}$ for $j<m$; so
+$c_1=c_2=\dots=c_m=0$.
+
+\begin{axexercise}{2A.15--2A.16}{Lists that are too long or too short}
+(15) Explain why no list of six polynomials is independent in $\Poly_4(\F)$.
+
+(16) Explain why no list of four polynomials spans $\Poly_4(\F)$.
 \end{axexercise}
 \solutionhead
-$1,x,\dots,x^4$ spans $\Poly_4(\F)$ and is independent (five vectors).
-By Axler 2.22, an independent list has at most $5$ vectors, and a
-spanning list at least $5$.
+The list $1,x,x^2,x^3,x^4$ has length $5$. It spans $\Poly_4(\F)$, by the
+definition of a polynomial of degree at most $4$, and it is independent (Axler
+2.16(b)). Now use Axler 2.22 twice.
 
-\begin{axexercise}{2A.17}{}
-$V$ is infinite-dimensional iff there is a sequence $v_1,v_2,\dots$ with
-$v_1,\dots,v_m$ independent for every $m$.
+(15) An independent list is not longer than the spanning list
+$1,x,x^2,x^3,x^4$, so its length is at most $5$.
+
+(16) A spanning list is not shorter than the independent list
+$1,x,x^2,x^3,x^4$, so its length is at least $5$.
+
+\begin{axexercise}{2A.17}{A test for infinite dimension}
+Prove that $V$ is infinite-dimensional if and only if there is a sequence
+$v_1,v_2,\dots$ of vectors of $V$ such that $v_1,\dots,v_m$ is independent for
+every positive integer $m$.
 \end{axexercise}
 \solutionhead
-\emph{If.} If a list of length $n$ spanned $V$, the independent list
-$v_1,\dots,v_{n+1}$ would contradict 2.22.
+\emph{Such a sequence gives infinite dimension.} Suppose that some list spans
+$V$, and let $n$ be its length. The list $v_1,\dots,v_{n+1}$ is independent and
+longer than the spanning list, which contradicts Axler 2.22. So no list spans
+$V$.
 
-\emph{Only if.} $V\ne\{0\}$ (the empty list spans $\{0\}$), so choose
-$v_1\ne0$. Having an independent $v_1,\dots,v_m$, the space $V$ is not
-their span (it is infinite-dimensional), so choose
-$v_{m+1}\notin\spn(v_1,\dots,v_m)$; by 2A.13 the longer list is
-independent. Induction gives the sequence.
+\emph{Infinite dimension gives such a sequence.} Let $V$ be
+infinite-dimensional. We choose $v_1,v_2,\dots$ one after the other.
 
-\begin{axexercise}{2A.18--2A.19}{}
-$\F^\infty$ and $C[0,1]$ are infinite-dimensional.
+The empty list spans $\{0\}$, so $V\ne\{0\}$. Choose $v_1\ne0$; the list $v_1$
+is independent (2A.4).
+
+Suppose that $v_1,\dots,v_m$ is chosen and independent. It does not span $V$,
+because no list does. Choose $v_{m+1}\in V$ with
+$v_{m+1}\notin\spn(v_1,\dots,v_m)$. By 2A.13, $v_1,\dots,v_{m+1}$ is
+independent.
+
+By induction the sequence $v_1,v_2,\dots$ has the required property.
+
+\begin{axexercise}{2A.18--2A.19}{Two infinite-dimensional spaces}
+(18) Prove that $\F^\infty$ is infinite-dimensional.
+
+(19) Prove that the real vector space of the continuous functions
+$[0,1]\to\R$ is infinite-dimensional.
 \end{axexercise}
 \solutionhead
-In $\F^\infty$, $e_1,\dots,e_m$ is independent for every $m$ (the
-coordinates of $\sum a_ke_k$ are the $a_k$); apply 2A.17. In $C[0,1]$,
-$1,x,\dots,x^m$ is independent for every $m$: a polynomial vanishing on
-$[0,1]$ has infinitely many roots, so all its coefficients are $0$ (the
-book's Lemma~\bookref{dimension:lem:roots}); apply 2A.17.
+In both cases we give a sequence as in 2A.17.
 
-\begin{axexercise}{2A.20}{}
-If $p_0,\dots,p_m\in\Poly_m(\F)$ all vanish at $2$, they are dependent.
+(18) Let $e_k\in\F^\infty$ be the sequence with $1$ in position $k$ and $0$
+elsewhere. Then
+\[
+  a_1e_1+\dots+a_me_m=(a_1,\dots,a_m,0,0,\dots),
+\]
+which is $0$ only if $a_1=\dots=a_m=0$. So $e_1,\dots,e_m$ is independent for
+every $m$.
+
+(19) Consider the functions $1,x,x^2,\dots$ on $[0,1]$, which are continuous.
+Let $a_0+a_1x+\dots+a_mx^m=0$ for all $x\in[0,1]$. A polynomial with a
+coefficient different from $0$ and of degree at most $m$ has at most $m$ zeros
+(Axler 4.8; the book's Lemma~\bookref{dimension:lem:roots}), and $[0,1]$ is
+infinite; so $a_0=\dots=a_m=0$. Hence $1,x,\dots,x^m$ is independent for every
+$m$.
+
+\begin{axexercise}{2A.20}{Polynomials that vanish at $2$}
+Let $p_0,p_1,\dots,p_m\in\Poly_m(\F)$ with $p_k(2)=0$ for every $k$. Prove that
+$p_0,\dots,p_m$ is not independent.
 \end{axexercise}
 \solutionhead
-Every combination of the $p_k$ vanishes at $2$, so the constant $1$ is not
-in their span. If the $p_k$ were independent, then $p_0,\dots,p_m,1$
-would be independent (2A.13): $m+2$ independent vectors in
-$\Poly_m(\F)$, which is spanned by the $m+1$ vectors $1,\dots,x^m$,
-contradicting 2.22.
+Suppose the list is independent. For all $a_0,\dots,a_m\in\F$,
+\[
+  (a_0p_0+\dots+a_mp_m)(2)=a_0p_0(2)+\dots+a_mp_m(2)=0 .
+\]
+So the constant polynomial $1$, whose value at $2$ is $1$, is not in
+$\spn(p_0,\dots,p_m)$. By 2A.13 the list $p_0,\dots,p_m,1$, of length $m+2$, is
+independent.
+
+But $\Poly_m(\F)$ is spanned by $1,x,\dots,x^m$, a list of length $m+1$. This
+contradicts Axler 2.22. So $p_0,\dots,p_m$ is dependent.
 
 \subsection*{Section 2B}
 
-\begin{axexercise}{2B.1}{}
-Which vector spaces have exactly one basis?
+\begin{axexercise}{2B.1}{Exactly one basis}
+Find all vector spaces that have exactly one basis.
 \end{axexercise}
 \solutionhead
-Only $\{0\}$, whose only basis is the empty list. If $V\ne\{0\}$ has a
-basis $v_1,\dots,v_n$ with $n\ge1$, then $2v_1,v_2,\dots,v_n$ is another
-basis (multiplying one vector by a non-zero scalar keeps independence and
-the span), and it differs since $2v_1\ne v_1$.
+Only $\{0\}$. A list that contains the vector $0$ is dependent, so the empty
+list is the only independent list in $\{0\}$; it spans $\{0\}$, so it is the
+only basis.
+
+Now let $V\ne\{0\}$. If $V$ is infinite-dimensional, it has no basis, because a
+basis is a list that spans $V$.
+
+If $V$ is finite-dimensional, it has a basis $v_1,\dots,v_n$ (Axler 2.31), and
+$n\ge1$ because the empty list does not span $V$. We show that
+$2v_1,v_2,\dots,v_n$ is a second basis.
+\begin{itemize}
+  \item It spans $V$: every $a_1v_1+a_2v_2+\dots+a_nv_n$ is
+        $\frac{a_1}2(2v_1)+a_2v_2+\dots+a_nv_n$.
+  \item It is independent: $a_1(2v_1)+a_2v_2+\dots+a_nv_n=0$ gives $2a_1=0$ and
+        $a_2=\dots=a_n=0$, so all coefficients are $0$.
+  \item It is a different list: $2v_1=v_1$ would give $v_1=0$.
+\end{itemize}
+
+This uses a scalar different from $0$ and $1$. Over $\F_2$ the space $\F_2$
+itself has also exactly one basis, the list $1$.
 
 \begin{axexercise}{2B.2}{Axler's Example 2.27}
-Verify the assertions of Axler 2.27.
-\end{axexercise}
-\solutionhead
-(a) The standard basis: Example~\bookref{dimension:ex:bases}(i) of the
-book. (b) $(1,2),(3,5)$: solving $a+3b=x$, $2a+5b=y$ gives the unique
-solution $b=2x-y$, $a=-5x+3y$; so every vector has unique coordinates, and
-the list is a basis (2.28). (c) $(1,2,-4),(7,-5,6)$ is independent (neither
-is a multiple of the other: the first coordinates force the factor $7$,
-which fails in the second coordinate). It does not span $\F^3$: the
-standard basis is an independent list of length $3$, so by 2.22 no list of
-length $2$ spans.
+Verify the seven assertions of Axler 2.27:
 
-\begin{axexercise}{2B.3}{}
-$U=\{x\in\R^5:x_1=3x_2,\ x_3=7x_4\}$: find a basis, extend it to $\R^5$,
-and find $W$ with $\R^5=U\oplus W$.
-\end{axexercise}
-\solutionhead
-(a) $u_1=(3,1,0,0,0)$, $u_2=(0,0,7,1,0)$, $u_3=e_5$. Every $x\in U$ is
-$x_2u_1+x_4u_2+x_5u_3$, and the coordinates $2,4,5$ of
-$au_1+bu_2+cu_3$ are $a,b,c$, so the list is independent.
-(b) Add $e_1,e_3$: the list $u_1,u_2,u_3,e_1,e_3$ spans $\R^5$ since
-$e_2=u_1-3e_1$, $e_4=u_2-7e_3$, and it has $5$ vectors, so it is a basis
-(Axler 2.42). (c) $W=\spn(e_1,e_3)$ (Axler 2.33).
+(a) $(1,0,\dots,0),\dots,(0,\dots,0,1)$ is a basis of $\F^n$;
 
-\begin{axexercise}{2B.4}{}
-Same for $U=\{z\in\C^5:6z_1=z_2,\ z_3+2z_4+3z_5=0\}$.
-\end{axexercise}
-\solutionhead
-(a) $u_1=(1,6,0,0,0)$, $u_2=(0,0,-2,1,0)$, $u_3=(0,0,-3,0,1)$: every $z\in U$
-is $z_1u_1+z_4u_2+z_5u_3$, and coordinates $1,4,5$ show independence.
-(b) Add $e_2,e_3$: $e_1=u_1-6e_2$, $e_4=u_2+2e_3$, $e_5=u_3+3e_3$, so the
-five vectors span $\C^5$ and form a basis. (c) $W=\spn(e_2,e_3)$.
+(b) $(1,2),(3,5)$ is a basis of $\F^2$;
 
-\begin{axexercise}{2B.5}{}
-If $V=U+W$ is finite-dimensional, $V$ has a basis made of vectors of
-$U\cup W$.
-\end{axexercise}
-\solutionhead
-$U$ and $W$ are finite-dimensional (2.25); concatenate spanning lists of
-them. The result consists of vectors of $U\cup W$ and spans $U+W=V$;
-shrink it to a basis (2.30) by removing vectors.
+(c) $(1,2,-4),(7,-5,6)$ is independent in $\F^3$ but is not a basis;
 
-\begin{axexercise}{2B.6}{}
-If none of $p_0,\dots,p_3\in\Poly_3(\F)$ has degree $2$, they are not a
-basis?
-\end{axexercise}
-\solutionhead
-False: $1,x,x^3+x^2,x^3$. They span $\Poly_3(\F)$, since
-$x^2=(x^3+x^2)-x^3$. They are independent: in
-$a+bx+c(x^3+x^2)+dx^3=0$ the coefficients of $x^2$ and $x^3$ give $c=0$ and
-$c+d=0$, then $a=b=0$.
+(d) $(1,2),(3,5),(4,13)$ spans $\F^2$ but is not a basis;
 
-\begin{axexercise}{2B.7}{}
-If $v_1,\dots,v_4$ is a basis, so is $v_1+v_2,v_2+v_3,v_3+v_4,v_4$.
-\end{axexercise}
-\solutionhead
-Spanning: $v_4$, $v_3=(v_3+v_4)-v_4$, $v_2=(v_2+v_3)-v_3$,
-$v_1=(v_1+v_2)-v_2$ lie in the span. Independence:
-$a(v_1+v_2)+b(v_2+v_3)+c(v_3+v_4)+dv_4=av_1+(a+b)v_2+(b+c)v_3+(c+d)v_4$, so
-$a=0$, then $b=0$, $c=0$, $d=0$.
+(e) $(1,1,0),(0,0,1)$ is a basis of $\{(x,x,y)\in\F^3:x,y\in\F\}$;
 
-\begin{axexercise}{2B.8}{}
-If $v_1,\dots,v_4$ is a basis of $V$, $U$ a subspace with $v_1,v_2\in U$,
-$v_3,v_4\notin U$, is $v_1,v_2$ a basis of $U$?
-\end{axexercise}
-\solutionhead
-No. In $\F^4$ with the standard basis, let $U=\spn(e_1,e_2,e_3+e_4)=
-\{(a,b,c,c)\}$. Then $e_1,e_2\in U$, $e_3,e_4\notin U$, but $e_3+e_4\in U$
-is not in $\spn(e_1,e_2)$.
+(f) $(1,-1,0),(1,0,-1)$ is a basis of $\{(x,y,z)\in\F^3:x+y+z=0\}$;
 
-\begin{axexercise}{2B.9}{}
-With $w_k=v_1+\dots+v_k$: $v_1,\dots,v_m$ is a basis iff $w_1,\dots,w_m$
-is.
+(g) $1,x,\dots,x^m$ is a basis of $\Poly_m(\F)$.
 \end{axexercise}
 \solutionhead
-The two lists have the same span (2A.3) and are independent together
-(2A.14).
+By Axler 2.28, a list is a basis of a space if and only if every vector of the
+space is a linear combination of the list in exactly one way.
 
-\begin{axexercise}{2B.10}{}
-If $V=U\oplus W$, a basis of $U$ followed by a basis of $W$ is a basis of
-$V$.
+(a) We have $a_1(1,0,\dots,0)+\dots+a_n(0,\dots,0,1)=(a_1,\dots,a_n)$. This is
+$(x_1,\dots,x_n)$ if and only if $a_k=x_k$ for every $k$: exactly one way.
+
+(b) The equation $a(1,2)+b(3,5)=(x,y)$ means $a+3b=x$ and $2a+5b=y$. Subtract
+the second from twice the first: $b=2x-y$. Then $a=x-3b=-5x+3y$. Conversely,
+with these scalars
+\[
+  a+3b=-5x+3y+6x-3y=x,\qquad2a+5b=-10x+6y+10x-5y=y .
+\]
+So there is exactly one way for every $(x,y)$.
+
+(c) \emph{Independent.} If $(7,-5,6)=c(1,2,-4)$, the first coordinate gives
+$c=7$ and the second $c=-\frac52$: impossible. If $(1,2,-4)=c(7,-5,6)$, then
+$c\ne0$, and $(7,-5,6)=\frac1c(1,2,-4)$ is impossible as well. So the list is
+independent (2A.4).
+
+\emph{Not a basis.} The standard basis of $\F^3$ is an independent list of
+length $3$. By Axler 2.22, every list that spans $\F^3$ has length at least $3$.
+So the list, of length $2$, does not span $\F^3$.
+
+(d) \emph{Spans.} The first two vectors already span $\F^2$, by (b).
+
+\emph{Not a basis.} By the formulas of (b) with $(x,y)=(4,13)$: $b=8-13=-5$ and
+$a=-20+39=19$. So
+\[
+  19(1,2)-5(3,5)-(4,13)=(19-15-4,\ 38-25-13)=(0,0)
+\]
+is a relation, and the list is dependent.
+
+(e) We have $a(1,1,0)+b(0,0,1)=(a,a,b)$. So the span of the list is the given
+space, and $(x,x,y)$ is obtained only with $a=x$ and $b=y$.
+
+(f) We have $a(1,-1,0)+b(1,0,-1)=(a+b,-a,-b)$, a vector whose coordinates have
+the sum $0$. If $x+y+z=0$, then $(x,y,z)=(a+b,-a,-b)$ if and only if $a=-y$ and
+$b=-z$, since then $a+b=-y-z=x$. So there is exactly one way.
+
+(g) The list spans $\Poly_m(\F)$, by the definition of $\Poly_m(\F)$. It is
+independent by Axler 2.16(b), which relies on 4.8: only the coefficients
+$0,\dots,0$ give the zero polynomial.
+
+\begin{axexercise}{2B.3}{A subspace of $\R^5$}
+Let $U=\{(x_1,x_2,x_3,x_4,x_5)\in\R^5:x_1=3x_2\text{ and }x_3=7x_4\}$.
+
+(a) Find a basis of $U$.
+
+(b) Extend the basis in (a) to a basis of $\R^5$.
+
+(c) Find a subspace $W$ of $\R^5$ with $\R^5=U\oplus W$.
 \end{axexercise}
 \solutionhead
-It spans $U+W=V$. If $\sum a_iu_i+\sum b_jw_j=0$, then
-$\sum a_iu_i=-\sum b_jw_j\in U\cap W=\{0\}$ (Axler 1.46); independence of
-each basis gives all coefficients $0$. (The book's
+Let $e_1,\dots,e_5$ be the standard basis of $\R^5$.
+
+(a) A vector of $U$ is
+\[
+  (3x_2,\,x_2,\,7x_4,\,x_4,\,x_5)=x_2u_1+x_4u_2+x_5u_3,
+\]
+where
+\[
+  u_1=(3,1,0,0,0),\qquad u_2=(0,0,7,1,0),\qquad u_3=(0,0,0,0,1).
+\]
+These three vectors are in $U$, and they span $U$. They are independent: the
+second, fourth and fifth coordinates of $au_1+bu_2+cu_3$ are $a$, $b$, $c$. So
+$u_1,u_2,u_3$ is a basis of $U$.
+
+(b) Add $e_1$ and $e_3$. The list $u_1,u_2,u_3,e_1,e_3$ spans $\R^5$, since its
+span contains $e_1$, $e_3$, $e_5=u_3$ and
+\[
+  e_2=u_1-3e_1,\qquad e_4=u_2-7e_3 .
+\]
+It is independent: if
+\[
+  au_1+bu_2+cu_3+de_1+fe_3=(3a+d,\ a,\ 7b+f,\ b,\ c)=0,
+\]
+then $a=b=c=0$, and then $d=0$ and $f=0$. So it is a basis of $\R^5$.
+
+(c) $W=\spn(e_1,e_3)$. By the proof of Axler 2.33, the vectors added to a basis
+of $U$ to obtain a basis of the whole space span a subspace $W$ with
+$\R^5=U\oplus W$.
+
+\begin{axexercise}{2B.4}{A subspace of $\C^5$}
+Let $U=\{(z_1,z_2,z_3,z_4,z_5)\in\C^5:6z_1=z_2\text{ and }
+z_3+2z_4+3z_5=0\}$.
+
+(a) Find a basis of $U$.
+
+(b) Extend the basis in (a) to a basis of $\C^5$.
+
+(c) Find a subspace $W$ of $\C^5$ with $\C^5=U\oplus W$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_5$ be the standard basis of $\C^5$.
+
+(a) A vector of $U$ is
+\[
+  (z_1,\,6z_1,\,-2z_4-3z_5,\,z_4,\,z_5)=z_1u_1+z_4u_2+z_5u_3,
+\]
+where
+\[
+  u_1=(1,6,0,0,0),\qquad u_2=(0,0,-2,1,0),\qquad u_3=(0,0,-3,0,1).
+\]
+These three vectors are in $U$, and they span $U$. They are independent: the
+first, fourth and fifth coordinates of $au_1+bu_2+cu_3$ are $a$, $b$, $c$. So
+$u_1,u_2,u_3$ is a basis of $U$.
+
+(b) Add $e_2$ and $e_3$. The list $u_1,u_2,u_3,e_2,e_3$ spans $\C^5$, since its
+span contains $e_2$, $e_3$ and
+\[
+  e_1=u_1-6e_2,\qquad e_4=u_2+2e_3,\qquad e_5=u_3+3e_3 .
+\]
+It is independent: if
+\[
+  au_1+bu_2+cu_3+de_2+fe_3=(a,\ 6a+d,\ -2b-3c+f,\ b,\ c)=0,
+\]
+then $a=b=c=0$, and then $d=0$ and $f=0$. So it is a basis of $\C^5$.
+
+(c) $W=\spn(e_2,e_3)$, by the proof of Axler 2.33.
+
+\begin{axexercise}{2B.5}{A basis inside a union}
+Let $V$ be finite-dimensional and $U,W$ subspaces of $V$ with $V=U+W$. Prove
+that $V$ has a basis whose vectors are in $U\cup W$.
+\end{axexercise}
+\solutionhead
+The subspaces $U$ and $W$ are finite-dimensional (Axler 2.25). Let
+$u_1,\dots,u_m$ span $U$ and $w_1,\dots,w_n$ span $W$.
+
+The list $u_1,\dots,u_m,w_1,\dots,w_n$ spans $V$: every vector of $V=U+W$ is
+$u+w$, where $u\in U$ is a combination of the $u$'s and $w\in W$ is a
+combination of the $w$'s.
+
+By Axler 2.30, some vectors of this list can be removed so that a basis of $V$
+remains. All its vectors are in $U\cup W$.
+
+\begin{axexercise}{2B.6}{No polynomial of degree $2$}
+Prove or give a counterexample: if none of $p_0,p_1,p_2,p_3\in\Poly_3(\F)$ has
+degree $2$, then $p_0,p_1,p_2,p_3$ is not a basis of $\Poly_3(\F)$.
+\end{axexercise}
+\solutionhead
+False. The polynomials
+\[
+  1,\qquad x,\qquad x^3+x^2,\qquad x^3
+\]
+have the degrees $0,1,3,3$. We show that they form a basis of $\Poly_3(\F)$.
+
+\emph{They span.} The span contains $1$, $x$, $x^3$ and
+$x^2=(x^3+x^2)-x^3$, hence all of $\Poly_3(\F)$.
+
+\emph{They are independent.} Suppose
+\[
+  a+bx+c(x^3+x^2)+dx^3=a+bx+cx^2+(c+d)x^3=0 .
+\]
+The coefficients are $0$, so $a=b=c=0$ and $c+d=0$; then $d=0$.
+
+\begin{axexercise}{2B.7}{Sums of neighbours in a basis}
+Let $v_1,v_2,v_3,v_4$ be a basis of $V$. Prove that
+$v_1+v_2,\ v_2+v_3,\ v_3+v_4,\ v_4$ is also a basis of $V$.
+\end{axexercise}
+\solutionhead
+\emph{It spans $V$.} Its span contains, one after the other,
+\[
+  v_4,\qquad v_3=(v_3+v_4)-v_4,\qquad v_2=(v_2+v_3)-v_3,\qquad
+  v_1=(v_1+v_2)-v_2 .
+\]
+
+\emph{It is independent.} Suppose
+$a(v_1+v_2)+b(v_2+v_3)+c(v_3+v_4)+dv_4=0$, that is
+\[
+  av_1+(a+b)v_2+(b+c)v_3+(c+d)v_4=0 .
+\]
+Then $a=0$, $a+b=0$, $b+c=0$ and $c+d=0$; so $a=b=c=d=0$.
+
+\begin{axexercise}{2B.8}{Part of a basis in a subspace}
+Prove or give a counterexample: if $v_1,v_2,v_3,v_4$ is a basis of $V$ and $U$
+is a subspace of $V$ with $v_1,v_2\in U$, $v_3\notin U$ and $v_4\notin U$, then
+$v_1,v_2$ is a basis of $U$.
+\end{axexercise}
+\solutionhead
+False. Let $V=\F^4$, let $v_1,v_2,v_3,v_4$ be the standard basis, and
+\[
+  U=\{(a,b,c,c):a,b,c\in\F\}.
+\]
+This is a subspace. It contains $v_1=(1,0,0,0)$ and $v_2=(0,1,0,0)$, and it
+contains neither $v_3=(0,0,1,0)$ nor $v_4=(0,0,0,1)$.
+
+But $v_3+v_4=(0,0,1,1)$ is in $U$ and is not in
+$\spn(v_1,v_2)=\{(a,b,0,0):a,b\in\F\}$. So $v_1,v_2$ does not span $U$.
+
+\begin{axexercise}{2B.9}{Partial sums of a basis}
+Let $v_1,\dots,v_m$ be a list in $V$ and $w_k=v_1+\dots+v_k$ for
+$k=1,\dots,m$. Show that $v_1,\dots,v_m$ is a basis of $V$ if and only if
+$w_1,\dots,w_m$ is a basis of $V$.
+\end{axexercise}
+\solutionhead
+The two lists have the same span (2A.3), so one spans $V$ if and only if the
+other does. One is independent if and only if the other is (2A.14). Hence one is
+a basis if and only if the other is.
+
+\begin{axexercise}{2B.10}{Bases and direct sums}
+Let $U,W$ be subspaces of $V$ with $V=U\oplus W$, let $u_1,\dots,u_m$ be a basis
+of $U$ and $w_1,\dots,w_n$ a basis of $W$. Prove that
+$u_1,\dots,u_m,w_1,\dots,w_n$ is a basis of $V$.
+\end{axexercise}
+\solutionhead
+\emph{It spans $V$.} Every $v\in V$ is $u+w$ with $u\in U$ and $w\in W$, and
+$u$, $w$ are combinations of the $u$'s and of the $w$'s.
+
+\emph{It is independent.} Suppose
+\[
+  a_1u_1+\dots+a_mu_m+b_1w_1+\dots+b_nw_n=0 .
+\]
+This writes $0$ as a vector of $U$ plus a vector of $W$. As the sum is direct,
+both are $0$ (Axler 1.45):
+\[
+  a_1u_1+\dots+a_mu_m=0,\qquad b_1w_1+\dots+b_nw_n=0 .
+\]
+Each of the two bases is independent, so all $a_i=0$ and all $b_j=0$. (The book
+has this for several subspaces:
 Corollary~\bookref{dimension:cor:direct-bases}.)
 
-\begin{axexercise}{2B.11}{}
-A basis of a real space $V$ is a basis of its complexification $V_\C$.
+\begin{axexercise}{2B.11}{Bases and complexification}
+Let $V$ be a real vector space and $v_1,\dots,v_n$ a basis of $V$. Show that
+$v_1,\dots,v_n$ is also a basis of the complexification $V_\C$ (1B.8) as a
+complex vector space.
 \end{axexercise}
 \solutionhead
-Identify $v\in V$ with $v+i0$. By the definition of the scalar
-multiplication of $V_\C$ (1B.8), $(a+bi)(v+i0)=av+i(bv)$. So
-$\sum_k(a_k+ib_k)v_k=\bigl(\sum a_kv_k\bigr)+i\bigl(\sum b_kv_k\bigr)$.
-\emph{Spanning:} $u+iw$ with $u=\sum a_kv_k$ and $w=\sum b_kv_k$ equals
-$\sum(a_k+ib_k)v_k$. \emph{Independence:} if $\sum(a_k+ib_k)v_k=0$, then
-$\sum a_kv_k=0$ and $\sum b_kv_k=0$ in $V$, so all $a_k=b_k=0$.
+A vector $v\in V$ is regarded as the element $v+i0$ of $V_\C$. By the definition
+of the scalar multiplication of $V_\C$, for $a,b\in\R$,
+\[
+  (a+bi)(v+i0)=(av-b0)+i(a0+bv)=av+i(bv).
+\]
+Hence, for real numbers $a_1,\dots,a_n,b_1,\dots,b_n$,
+\begin{equation}\label{ax2:eq:complexification}
+  \sum_{k=1}^n(a_k+b_ki)v_k
+  =\Bigl(\sum_{k=1}^na_kv_k\Bigr)+i\Bigl(\sum_{k=1}^nb_kv_k\Bigr).
+\end{equation}
+
+\emph{The list spans $V_\C$.} Let $u+iw\in V_\C$ with $u,w\in V$. Write
+$u=\sum_ka_kv_k$ and $w=\sum_kb_kv_k$ with real coefficients. By
+\eqref{ax2:eq:complexification}, $u+iw=\sum_k(a_k+b_ki)v_k$.
+
+\emph{The list is independent.} Suppose $\sum_k(a_k+b_ki)v_k=0$. By
+\eqref{ax2:eq:complexification}, $\sum_ka_kv_k=0$ and $\sum_kb_kv_k=0$ in $V$.
+As $v_1,\dots,v_n$ is independent in $V$, all $a_k=0$ and all $b_k=0$; so every
+coefficient $a_k+b_ki$ is $0$.
 
 \subsection*{Section 2C}
 
-\begin{axexercise}{2C.1--2C.2}{Subspaces of $\R^2$ and $\R^3$}
-The subspaces of $\R^2$ are $\{0\}$, the lines through $0$ and $\R^2$; those
-of $\R^3$ are $\{0\}$, the lines and planes through $0$, and $\R^3$.
+\begin{axexercise}{2C.1}{Subspaces of $\R^2$}
+Show that the subspaces of $\R^2$ are precisely $\{0\}$, the lines in $\R^2$
+that contain the origin, and $\R^2$.
 \end{axexercise}
 \solutionhead
-A line through $0$ is $\spn(v)$ with $v\ne0$, and a plane through $0$ is
-$\spn(u,v)$ with $u,v$ independent; these are subspaces of dimensions $1$
-and $2$. Conversely, a subspace $U$ of $\R^n$ ($n=2,3$) has a basis of
-length $\dim U\le n$ (2.37): $\dim U=0$ gives $\{0\}$, $\dim U=1$ a line,
-$\dim U=2$ a plane, and $\dim U=n$ gives $U=\R^n$ (2.39). (For $\R^2$ this
-is also the book's Exercise~\bookref{vector-spaces:exr:r2}.)
+A line that contains the origin is $\spn(v)=\{av:a\in\R\}$ for a vector
+$v\ne0$. So $\{0\}$, these lines and $\R^2$ are subspaces.
 
-\begin{axexercise}{2C.3}{}
-$U=\{p\in\Poly_4(\F):p(6)=0\}$: basis, extension, complement.
+Conversely, let $U$ be a subspace of $\R^2$. By Axler 2.37, $\dim U$ is $0$, $1$
+or $2$.
+\begin{itemize}
+  \item If $\dim U=0$, the empty list is a basis of $U$, so $U=\{0\}$.
+  \item If $\dim U=1$, then $U$ has a basis $v$ with $v\ne0$, so $U=\spn(v)$ is
+        a line that contains the origin.
+  \item If $\dim U=2=\dim\R^2$, then $U=\R^2$ (Axler 2.39).
+\end{itemize}
+The book proves this without dimension in
+Exercise~\bookref{vector-spaces:exr:r2}.
+
+\begin{axexercise}{2C.2}{Subspaces of $\R^3$}
+Show that the subspaces of $\R^3$ are precisely $\{0\}$, the lines in $\R^3$
+that contain the origin, the planes in $\R^3$ that contain the origin, and
+$\R^3$.
 \end{axexercise}
 \solutionhead
-(a) $(x-6),(x-6)^2,(x-6)^3,(x-6)^4$: they lie in $U$, and have distinct
-degrees, so they are independent (2C.9 below). $U\ne\Poly_4(\F)$ since
-$1\notin U$, so $\dim U\le4$ (2.39); four independent vectors in $U$ form
-a basis (2.38). (b) Add $1$. (c) $W=\spn(1)$, the constants.
+A line that contains the origin is $\spn(v)$ with $v\ne0$. A plane that
+contains the origin is $\spn(u,v)=\{au+bv:a,b\in\R\}$, where neither of $u$, $v$
+is a multiple of the other, that is, where $u,v$ is independent (2A.4). So all
+the sets of the statement are subspaces.
 
-\begin{axexercise}{2C.4}{}
-$U=\{p\in\Poly_4(\R):p''(6)=0\}$.
+Conversely, let $U$ be a subspace of $\R^3$. By Axler 2.37, $\dim U$ is $0$,
+$1$, $2$ or $3$.
+\begin{itemize}
+  \item If $\dim U=0$, then $U=\{0\}$.
+  \item If $\dim U=1$, then $U=\spn(v)$ with $v\ne0$: a line that contains the
+        origin.
+  \item If $\dim U=2$, then $U=\spn(u,v)$ with $u,v$ independent: a plane that
+        contains the origin.
+  \item If $\dim U=3=\dim\R^3$, then $U=\R^3$ (Axler 2.39).
+\end{itemize}
+
+\paragraph{Two lemmas for 2C.3 to 2C.10.} The first one recognises independent
+lists of polynomials by their degrees. The second one gives a basis of a
+subspace that lacks only one dimension, and answers the three questions of 2C.3,
+2C.4, 2C.5 and 2C.7 at once.
+
+\begin{lemma}[Polynomials of different degrees]
+\label{ax2:lem:degrees}
+Let $q_1,\dots,q_n\in\Poly(\F)$ be non-zero polynomials, no two of which have
+the same degree. Then $q_1,\dots,q_n$ is independent.
+\end{lemma}
+
+\begin{proof}
+Suppose $a_1q_1+\dots+a_nq_n=0$ and that not all $a_k$ are $0$. Among the
+indices $k$ with $a_k\ne0$, let $j$ be the one for which $\deg q_k$ is largest,
+and let $d=\deg q_j$.
+
+The other polynomials $q_k$ with $a_k\ne0$ have a degree smaller than $d$. So
+the coefficient of $x^d$ in $a_1q_1+\dots+a_nq_n$ is $a_jc$, where $c$ is the
+coefficient of $x^d$ in $q_j$. Both $a_j$ and $c$ are non-zero, so this
+coefficient is non-zero.
+
+But all coefficients of the zero polynomial are $0$ (Axler 4.8; the book's
+Lemma~\bookref{dimension:lem:roots}). This is a contradiction; hence all $a_k$
+are $0$.
+\end{proof}
+
+\begin{lemma}[A subspace that lacks one dimension]
+\label{ax2:lem:one-less}
+Let $\dim V=n\ge1$, let $U$ be a subspace of $V$, let $u_1,\dots,u_{n-1}$ be an
+independent list of vectors of $U$, and let $w\in V$ with $w\notin U$. Then
+\begin{enumerate}
+  \item $u_1,\dots,u_{n-1}$ is a basis of $U$;
+  \item $u_1,\dots,u_{n-1},w$ is a basis of $V$;
+  \item $V=U\oplus\spn(w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Axler 2.22, $n-1\le\dim U$, and by 2.37, $\dim U\le n$. The dimension of
+$U$ is not $n$, because $U\ne V$ (Axler 2.39). So $\dim U=n-1$, and the
+independent list $u_1,\dots,u_{n-1}$ of this length is a basis of $U$ (Axler
+2.38).
+
+(ii) By (i), $w\notin U=\spn(u_1,\dots,u_{n-1})$. So $u_1,\dots,u_{n-1},w$ is
+independent (2A.13). Its length is $n=\dim V$; therefore, by Axler 2.38, it is a
+basis of $V$.
+
+(iii) By the proof of Axler 2.33, the vectors added to a basis of $U$ to obtain
+a basis of $V$ span a subspace $W$ with $V=U\oplus W$. Here only $w$ was added.
+\end{proof}
+
+We use both with $V=\Poly_4(\F)$, which has the dimension $5$.
+
+\begin{axexercise}{2C.3}{Polynomials with a zero at $6$}
+Let $U=\{p\in\Poly_4(\F):p(6)=0\}$.
+
+(a) Find a basis of $U$.
+
+(b) Extend the basis in (a) to a basis of $\Poly_4(\F)$.
+
+(c) Find a subspace $W$ of $\Poly_4(\F)$ with $\Poly_4(\F)=U\oplus W$.
 \end{axexercise}
 \solutionhead
-(a) $1$, $x-6$, $(x-6)^3$, $(x-6)^4$: their second derivatives $0$, $0$,
-$6(x-6)$, $12(x-6)^2$ vanish at $6$, and the degrees $0,1,3,4$ are
-distinct. As $(x-6)^2\notin U$ (its second derivative is $2$), $\dim U\le4$,
-and the list is a basis. (b) Add $(x-6)^2$. (c) $W=\spn((x-6)^2)$.
+The four polynomials
+\[
+  x-6,\qquad(x-6)^2,\qquad(x-6)^3,\qquad(x-6)^4
+\]
+vanish at $6$, so they are in $U$. Their degrees are $1,2,3,4$, so they are
+independent (\cref{ax2:lem:degrees}). The constant polynomial $1$ is not in $U$.
 
-\begin{axexercise}{2C.5}{}
-$U=\{p\in\Poly_4(\F):p(2)=p(5)\}$.
+Hence, by \cref{ax2:lem:one-less} with $n=5$ and $w=1$:
+
+(a) $x-6,\ (x-6)^2,\ (x-6)^3,\ (x-6)^4$ is a basis of $U$;
+
+(b) $x-6,\ (x-6)^2,\ (x-6)^3,\ (x-6)^4,\ 1$ is a basis of $\Poly_4(\F)$;
+
+(c) $W=\spn(1)$, the space of the constant polynomials.
+
+\begin{axexercise}{2C.4}{Second derivative zero at $6$}
+Let $U=\{p\in\Poly_4(\R):p''(6)=0\}$. Answer the questions (a), (b), (c) of 2C.3
+for this $U$ and $\Poly_4(\R)$.
 \end{axexercise}
 \solutionhead
-(a) Let $q=(x-2)(x-5)$. The list $1,q,xq,x^2q$ lies in $U$ (the last three
-vanish at $2$ and $5$), with degrees $0,2,3,4$, so it is independent. As
-$x\notin U$, $\dim U\le4$: it is a basis. (b) Add $x$. (c) $W=\spn(x)$.
+The polynomials $1$, $x-6$, $(x-6)^3$, $(x-6)^4$ have the second derivatives
+\[
+  0,\qquad0,\qquad6(x-6),\qquad12(x-6)^2,
+\]
+which vanish at $6$; so the four polynomials are in $U$. Their degrees are
+$0,1,3,4$, so they are independent (\cref{ax2:lem:degrees}). The second
+derivative of $(x-6)^2$ is $2$, so $(x-6)^2\notin U$.
 
-\begin{axexercise}{2C.6}{}
-$U=\{p\in\Poly_4(\F):p(2)=p(5)=p(6)\}$.
+Hence, by \cref{ax2:lem:one-less} with $n=5$ and $w=(x-6)^2$:
+
+(a) $1,\ x-6,\ (x-6)^3,\ (x-6)^4$ is a basis of $U$;
+
+(b) $1,\ x-6,\ (x-6)^3,\ (x-6)^4,\ (x-6)^2$ is a basis of $\Poly_4(\R)$;
+
+(c) $W=\spn\bigl((x-6)^2\bigr)$.
+
+\begin{axexercise}{2C.5}{Equal values at two points}
+Let $U=\{p\in\Poly_4(\F):p(2)=p(5)\}$. Answer the questions (a), (b), (c) of
+2C.3 for this $U$.
 \end{axexercise}
 \solutionhead
-(a) Let $r=(x-2)(x-5)(x-6)$. The list $1,r,xr$ lies in $U$, with degrees
-$0,3,4$, so it is independent. We show $\dim U\le3$. The subspace
-$X=\spn(x,x^2)$ meets $U$ only in $0$: $ax+bx^2\in U$ means
-$2a+4b=5a+25b=6a+36b$, that is $3a+21b=0$ and $a+11b=0$, whose only
-solution is $a=b=0$. By 2.43, $\dim U+2=\dim(U+X)\le5$. So $1,r,xr$ is a
-basis. (b) Add $x,x^2$: the five vectors span $U\oplus X$, of dimension
-$5$, which is $\Poly_4(\F)$. (c) $W=\spn(x,x^2)$.
+Let $q=(x-2)(x-5)$. The constant $1$ has equal values at $2$ and $5$. The
+polynomials $q$, $xq$, $x^2q$ vanish at $2$ and at $5$. So
+\[
+  1,\qquad q,\qquad xq,\qquad x^2q
+\]
+are in $U$. Their degrees are $0,2,3,4$, so they are independent
+(\cref{ax2:lem:degrees}). The polynomial $x$ has the values $2$ and $5$ at $2$
+and $5$, so $x\notin U$.
 
-\begin{axexercise}{2C.7}{}
-$U=\{p\in\Poly_4(\R):\int_{-1}^1p=0\}$.
+Hence, by \cref{ax2:lem:one-less} with $n=5$ and $w=x$:
+
+(a) $1,\ q,\ xq,\ x^2q$ is a basis of $U$;
+
+(b) $1,\ q,\ xq,\ x^2q,\ x$ is a basis of $\Poly_4(\F)$;
+
+(c) $W=\spn(x)$.
+
+\begin{axexercise}{2C.6}{Equal values at three points}
+Let $U=\{p\in\Poly_4(\F):p(2)=p(5)=p(6)\}$. Answer the questions (a), (b), (c)
+of 2C.3 for this $U$.
 \end{axexercise}
 \solutionhead
-(a) $x$, $x^3$, $x^2-\frac13$, $x^4-\frac15$: the odd ones integrate to
-$0$, and $\int_{-1}^1x^2=\frac23=\int_{-1}^1\frac13$,
-$\int_{-1}^1x^4=\frac25=\int_{-1}^1\frac15$. Distinct degrees $1,3,2,4$ give
-independence; $1\notin U$ gives $\dim U\le4$. So it is a basis. (b) Add
-$1$. (c) $W$ = the constants.
+Here $U$ lacks two dimensions, so \cref{ax2:lem:one-less} does not apply; we
+first find the subspace $W$ of (c).
 
-\begin{axexercise}{2C.8}{}
-If $v_1,\dots,v_m$ is independent, $\dim\spn(v_1+w,\dots,v_m+w)\ge m-1$.
+\emph{Step 1: an independent list in $U$.} Let $r=(x-2)(x-5)(x-6)$. The
+polynomials $1$, $r$, $xr$ are in $U$: $1$ is constant, and the two others
+vanish at $2$, $5$ and $6$. Their degrees are $0,3,4$, so they are independent
+(\cref{ax2:lem:degrees}).
+
+\emph{Step 2: $W=\spn(x,x^2)$ meets $U$ only in $0$.} Let $p=ax+bx^2\in U$. Then
+\[
+  2a+4b=5a+25b=6a+36b .
+\]
+The first equality gives $3a+21b=0$, the second $a+11b=0$. So $a=-11b$ and
+$-33b+21b=-12b=0$; hence $b=0$ and $a=0$.
+
+\emph{Step 3: the dimension of $U$.} The polynomials $x$, $x^2$ are independent
+(\cref{ax2:lem:degrees}), so $\dim W=2$. By Axler 2.43 and Step~2,
+\[
+  \dim U+2=\dim(U+W)+\dim(U\cap W)=\dim(U+W)\le\dim\Poly_4(\F)=5 .
+\]
+So $\dim U\le3$, and by Step~1 $\dim U\ge3$. Hence $\dim U=3$ and
+$\dim(U+W)=5$, that is $U+W=\Poly_4(\F)$ (Axler 2.39).
+
+Therefore:
+
+(a) $1,\ r,\ xr$ is a basis of $U$ (an independent list of length
+$3=\dim U$, Axler 2.38);
+
+(b) $1,\ r,\ xr,\ x,\ x^2$ is a basis of $\Poly_4(\F)$, by 2B.10;
+
+(c) $W=\spn(x,x^2)$, since $U+W=\Poly_4(\F)$ and $U\cap W=\{0\}$.
+
+\begin{axexercise}{2C.7}{Integral zero}
+Let $U=\{p\in\Poly_4(\R):\int_{-1}^1p=0\}$. Answer the questions (a), (b), (c)
+of 2C.3 for this $U$ and $\Poly_4(\R)$.
 \end{axexercise}
 \solutionhead
-The span contains the $m-1$ vectors $(v_k+w)-(v_m+w)=v_k-v_m$, $k<m$,
-which are independent: $\sum_{k<m}a_k(v_k-v_m)=\sum_{k<m}a_kv_k-
-\bigl(\sum a_k\bigr)v_m=0$ forces all $a_k=0$. An independent list in a
-space has length at most its dimension.
+For a positive integer $k$,
+\[
+  \int_{-1}^1x^k\dd x=\frac{1-(-1)^{k+1}}{k+1}
+  =\begin{cases}0&\text{if $k$ is odd},\\
+  \frac2{k+1}&\text{if $k$ is even}.\end{cases}
+\]
+So the integral of $x$ and of $x^3$ is $0$, that of $x^2$ is $\frac23$, that of
+$x^4$ is $\frac25$. The integral of a constant $c$ is $2c$. Hence
+\[
+  x,\qquad x^2-\tfrac13,\qquad x^3,\qquad x^4-\tfrac15
+\]
+are in $U$. Their degrees are $1,2,3,4$, so they are independent
+(\cref{ax2:lem:degrees}). The constant $1$ has the integral $2$, so $1\notin U$.
 
-\begin{axexercise}{2C.9}{}
-If $\deg p_k=k$ for $k=0,\dots,m$, then $p_0,\dots,p_m$ is a basis of
+Hence, by \cref{ax2:lem:one-less} with $n=5$ and $w=1$:
+
+(a) $x,\ x^2-\frac13,\ x^3,\ x^4-\frac15$ is a basis of $U$;
+
+(b) $x,\ x^2-\frac13,\ x^3,\ x^4-\frac15,\ 1$ is a basis of $\Poly_4(\R)$;
+
+(c) $W=\spn(1)$, the space of the constant polynomials.
+
+\begin{axexercise}{2C.8}{One vector added to all: the dimension}
+Let $v_1,\dots,v_m$ be independent in $V$ and $w\in V$. Prove that
+$\dim\spn(v_1+w,\dots,v_m+w)\ge m-1$.
+\end{axexercise}
+\solutionhead
+Let $S=\spn(v_1+w,\dots,v_m+w)$. It contains the $m-1$ differences
+\[
+  (v_k+w)-(v_m+w)=v_k-v_m\qquad(k=1,\dots,m-1).
+\]
+These are independent: suppose $a_1(v_1-v_m)+\dots+a_{m-1}(v_{m-1}-v_m)=0$, that
+is
+\[
+  a_1v_1+\dots+a_{m-1}v_{m-1}-(a_1+\dots+a_{m-1})v_m=0 .
+\]
+As $v_1,\dots,v_m$ is independent, $a_1=\dots=a_{m-1}=0$.
+
+So $S$ contains an independent list of length $m-1$; therefore, by Axler 2.22,
+$\dim S\ge m-1$.
+
+\begin{axexercise}{2C.9}{One polynomial of each degree}
+Let $m$ be a positive integer and let $p_0,p_1,\dots,p_m\in\Poly(\F)$ be such
+that $p_k$ has degree $k$. Prove that $p_0,\dots,p_m$ is a basis of
 $\Poly_m(\F)$.
 \end{axexercise}
 \solutionhead
-Independence: if $\sum a_kp_k=0$ with some $a_k\ne0$, let $j$ be the
-largest such $k$; the coefficient of $x^j$ in the sum is $a_j$ times the
-leading coefficient of $p_j$ (the other $p_k$ have degree $<j$), which is
-non-zero. So all $a_k=0$. Then $m+1=\dim\Poly_m(\F)$ independent vectors
-form a basis (2.38).
+All $p_k$ are in $\Poly_m(\F)$, and they are independent by
+\cref{ax2:lem:degrees}. The length of the list is $m+1=\dim\Poly_m(\F)$;
+therefore, by Axler 2.38, the list is a basis of $\Poly_m(\F)$.
 
 \begin{axexercise}{2C.10}{Bernstein polynomials}
-$p_k(x)=x^k(1-x)^{m-k}$, $0\le k\le m$, is a basis of $\Poly_m(\F)$.
+Let $m$ be a positive integer and $p_k(x)=x^k(1-x)^{m-k}$ for $0\le k\le m$.
+Show that $p_0,\dots,p_m$ is a basis of $\Poly_m(\F)$.
 \end{axexercise}
 \solutionhead
-It suffices (2.38) to show independence. Suppose $\sum_{k=0}^ma_kp_k=0$,
-and suppose some $a_k\ne0$; let $j$ be the smallest such $k$. Then
-$x^j\sum_{k\ge j}a_kx^{k-j}(1-x)^{m-k}=0$; since $x^j\ne0$ and a product of
-non-zero polynomials is non-zero, $q=\sum_{k\ge j}a_kx^{k-j}(1-x)^{m-k}=0$.
-But $q(0)=a_j$ (all other terms contain the factor $x$), so $a_j=0$, a
-contradiction.
+All these polynomials have the degree $m$, so \cref{ax2:lem:degrees} does not
+help. What distinguishes them is their behaviour at $0$: $p_k$ is divisible by
+$x^k$ and not by $x^{k+1}$.
 
-\begin{axexercise}{2C.11--2C.15}{Large intersections}
-(11) Two $4$-dimensional subspaces of $\C^6$ meet in a space containing
-two vectors, neither a multiple of the other. (12) If $\dim U=3$,
-$\dim W=5$ and $U+W=\R^8$, the sum is direct. (13) Two $5$-dimensional
-subspaces of $\R^9$ meet non-trivially. (14) Three $7$-dimensional
-subspaces of a $10$-dimensional space meet non-trivially. (15) If
-$\dim V_1+\dim V_2+\dim V_3>2\dim V$, then $V_1\cap V_2\cap V_3\ne\{0\}$.
-\end{axexercise}
-\solutionhead
-All follow from 2.43 in the form $\dim(U\cap W)=\dim U+\dim W-\dim(U+W)
-\ge\dim U+\dim W-\dim V$ (the book's
-Exercise~\bookref{dimension:exr:intersection}).
-(11) $\dim(U\cap W)\ge4+4-6=2$, so $U\cap W$ contains two independent
-vectors, neither a multiple of the other (2A.4).
-(12) $\dim(U\cap W)=3+5-8=0$, so $U\cap W=\{0\}$ and the sum is direct
-(1.46).
-(13) $\dim(U\cap W)\ge5+5-9=1$.
-(15) $\dim(V_1\cap V_2)\ge d_1+d_2-n$, and then
-$\dim(V_1\cap V_2\cap V_3)\ge(d_1+d_2-n)+d_3-n>0$, with $n=\dim V$.
-(14) is (15) with $7+7+7=21>20$.
+The list has length $m+1=\dim\Poly_m(\F)$, so by Axler 2.38 it is enough to show
+that it is independent. Suppose $a_0p_0+\dots+a_mp_m=0$ and that not all $a_k$
+are $0$. Let $j$ be the smallest index with $a_j\ne0$. Then, for all $x\in\F$,
+\[
+  0=\sum_{k=j}^ma_kx^k(1-x)^{m-k}=x^jq(x),\qquad
+  q(x)=\sum_{k=j}^ma_kx^{k-j}(1-x)^{m-k} .
+\]
 
-\begin{axexercise}{2C.16}{}
-If $U\ne V$ has dimension $m$ and $\dim V=n$, $U$ is the intersection of
-$n-m$ subspaces of dimension $n-1$.
-\end{axexercise}
-\solutionhead
-Extend a basis $u_1,\dots,u_m$ of $U$ to a basis
-$u_1,\dots,u_m,v_{m+1},\dots,v_n$ of $V$. For $j=m+1,\dots,n$ let $H_j$ be
-the span of all these basis vectors except $v_j$, of dimension $n-1$. A
-vector lies in $H_j$ iff its coordinate along $v_j$ is $0$ (unique
-coordinates, 2.28). So it lies in every $H_j$ iff all its coordinates
-along $v_{m+1},\dots,v_n$ vanish, that is iff it lies in $U$.
+For $x\ne0$ we can divide by $x^j$, so $q(x)=0$. The polynomial $q$ has
+infinitely many zeros; hence all its coefficients are $0$ (Axler 4.8; the book's
+Lemma~\bookref{dimension:lem:roots}), and $q(0)=0$.
 
-\begin{axexercise}{2C.17--2C.18}{}
-(17) $\dim(V_1+\dots+V_m)\le\dim V_1+\dots+\dim V_m$. (18) A space of
-dimension $n\ge1$ is a direct sum of $n$ lines.
+But in $q(0)$ the terms with $k>j$ contain the factor $0^{k-j}=0$, so
+$q(0)=a_j(1-0)^{m-j}=a_j\ne0$. This is a contradiction. So the list is
+independent, and it is a basis.
+
+\Needspace{19\baselineskip}
+\Cref{ax2:fig:bernstein} shows the case $m=3$: the four polynomials
+$(1-x)^3$, $x(1-x)^2$, $x^2(1-x)$ and $x^3$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=0.62\linewidth,height=5.2cm,domain=0:1,samples=80,
+    xmin=0,xmax=1.12,ymin=0,ymax=1.08,axis lines=left,xlabel={$x$},
+    xtick={0,0.5,1},ytick={0,0.5,1},clip=false,
+    every axis plot/.append style={thick}]
+    \addplot[blue!70!black] {(1-x)^3};
+    \addplot[green!50!black] {x*(1-x)^2};
+    \addplot[orange!80!black] {x^2*(1-x)};
+    \addplot[red!70!black] {x^3};
+    \node[blue!70!black,right] at (axis cs:0.13,0.72) {$p_0$};
+    \node[green!50!black,above] at (axis cs:0.31,0.15) {$p_1$};
+    \node[orange!80!black,above] at (axis cs:0.7,0.145) {$p_2$};
+    \node[red!70!black,left] at (axis cs:0.88,0.72) {$p_3$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The polynomials $p_k(x)=x^k(1-x)^{3-k}$ of 2C.10 for $m=3$, on $[0,1]$.
+At $0$ only $p_0$ is different from $0$; for each $k$ the quotient
+$p_k(x)/x^k=(1-x)^{3-k}$ tends to $1$ as $x\to0$.}
+\label{ax2:fig:bernstein}
+\end{figure}
+
+\paragraph{A bound for 2C.11 to 2C.15.} Let $U$ and $W$ be subspaces of a
+finite-dimensional space $V$. By Axler 2.43 and $\dim(U+W)\le\dim V$,
+\begin{equation}\label{ax2:eq:intersection}
+  \dim(U\cap W)=\dim U+\dim W-\dim(U+W)\ge\dim U+\dim W-\dim V .
+\end{equation}
+This is Corollary~\bookref{dimension:cor:complement-dim}(ii) of the book.
+
+\begin{axexercise}{2C.11}{Two subspaces of $\C^6$}
+Let $U,W$ be subspaces of $\C^6$ of dimension $4$. Prove that there are two
+vectors in $U\cap W$ such that neither is a scalar multiple of the other.
 \end{axexercise}
 \solutionhead
-(17) Concatenating bases of the $V_k$ gives a list of length
-$\sum\dim V_k$ that spans $V_1+\dots+V_m$; so the sum is
-finite-dimensional, and its dimension is at most the length of a spanning
-list (2.30). (18) With a basis $v_1,\dots,v_n$ and $V_k=\spn(v_k)$, every
-vector is uniquely $\sum a_kv_k$, a sum of elements of the $V_k$; so
+By \eqref{ax2:eq:intersection}, $\dim(U\cap W)\ge4+4-6=2$. So a basis of
+$U\cap W$ has at least two vectors. The first two form an independent list, so
+neither is a multiple of the other (2A.4).
+
+\begin{axexercise}{2C.12}{Dimensions $3$ and $5$ in $\R^8$}
+Let $U,W$ be subspaces of $\R^8$ with $\dim U=3$, $\dim W=5$ and $U+W=\R^8$.
+Prove that $\R^8=U\oplus W$.
+\end{axexercise}
+\solutionhead
+By Axler 2.43,
+\[
+  \dim(U\cap W)=\dim U+\dim W-\dim(U+W)=3+5-8=0 .
+\]
+So $U\cap W=\{0\}$, and the sum is direct (Axler 1.46).
+
+\begin{axexercise}{2C.13}{Dimensions $5$ and $5$ in $\R^9$}
+Let $U,W$ be subspaces of $\R^9$ of dimension $5$. Prove that
+$U\cap W\ne\{0\}$.
+\end{axexercise}
+\solutionhead
+By \eqref{ax2:eq:intersection}, $\dim(U\cap W)\ge5+5-9=1$. So $U\cap W\ne\{0\}$.
+
+\begin{axexercise}{2C.14--2C.15}{Three subspaces}
+(14) Let $\dim V=10$ and let $V_1,V_2,V_3$ be subspaces of $V$ of dimension $7$.
+Prove that $V_1\cap V_2\cap V_3\ne\{0\}$.
+
+(15) Let $V$ be finite-dimensional and let $V_1,V_2,V_3$ be subspaces of $V$
+with $\dim V_1+\dim V_2+\dim V_3>2\dim V$. Prove that $V_1\cap V_2\cap
+V_3\ne\{0\}$.
+\end{axexercise}
+\solutionhead
+(15) Apply \eqref{ax2:eq:intersection} twice, first to $V_1\cap V_2$ and $V_3$,
+then to $V_1$ and $V_2$:
+\begin{align*}
+  \dim(V_1\cap V_2\cap V_3)
+  &\ge\dim(V_1\cap V_2)+\dim V_3-\dim V\\
+  &\ge\dim V_1+\dim V_2-\dim V+\dim V_3-\dim V\\
+  &=\dim V_1+\dim V_2+\dim V_3-2\dim V>0 .
+\end{align*}
+So $V_1\cap V_2\cap V_3\ne\{0\}$.
+
+(14) is a case of (15), since $7+7+7=21>20=2\cdot10$.
+
+\begin{axexercise}{2C.16}{A subspace as an intersection}
+Let $\dim V=n$ and let $U$ be a subspace of $V$ with $U\ne V$ and $\dim U=m$.
+Prove that there are $n-m$ subspaces of $V$, each of dimension $n-1$, whose
+intersection is $U$.
+\end{axexercise}
+\solutionhead
+Let $u_1,\dots,u_m$ be a basis of $U$. Extend it to a basis
+\[
+  u_1,\dots,u_m,v_1,\dots,v_{n-m}
+\]
+of $V$ (Axler 2.32). As $U\ne V$, we have $n-m\ge1$. For $j=1,\dots,n-m$ let
+$H_j$ be the span of all these basis vectors except $v_j$. The $n-1$ vectors
+that span $H_j$ are independent, so $\dim H_j=n-1$.
+
+Let $v\in V$. In exactly one way (Axler 2.28),
+\[
+  v=a_1u_1+\dots+a_mu_m+b_1v_1+\dots+b_{n-m}v_{n-m} .
+\]
+Because the coefficients are unique, $v\in H_j$ if and only if $b_j=0$. So
+\[
+  v\in H_1\cap\dots\cap H_{n-m}
+  \qquad\text{if and only if}\qquad
+  b_1=\dots=b_{n-m}=0,
+\]
+that is, if and only if $v\in\spn(u_1,\dots,u_m)=U$. Hence
+$H_1\cap\dots\cap H_{n-m}=U$.
+
+\begin{axexercise}{2C.17}{Dimension of a sum of several subspaces}
+Let $V_1,\dots,V_m$ be finite-dimensional subspaces of $V$. Prove that
+$V_1+\dots+V_m$ is finite-dimensional and
+\[
+  \dim(V_1+\dots+V_m)\le\dim V_1+\dots+\dim V_m .
+\]
+\end{axexercise}
+\solutionhead
+Choose a basis of each $V_k$ and write these bases one after the other. The
+resulting list has length $\dim V_1+\dots+\dim V_m$.
+
+This list spans $V_1+\dots+V_m$. Indeed, its vectors are in this sum, and every
+$v_1+\dots+v_m$ with $v_k\in V_k$ is a sum of combinations of the vectors of the
+bases. So $V_1+\dots+V_m$ is finite-dimensional.
+
+A basis of $V_1+\dots+V_m$ is an independent list, so by Axler 2.22 it is not
+longer than this spanning list. This is the inequality.
+
+\begin{axexercise}{2C.18}{A sum of lines}
+Let $V$ be finite-dimensional with $\dim V=n\ge1$. Prove that there are
+one-dimensional subspaces $V_1,\dots,V_n$ of $V$ with
 $V=V_1\oplus\dots\oplus V_n$.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n$ be a basis of $V$ and $V_k=\spn(v_k)$. As $v_k\ne0$,
+$\dim V_k=1$.
+
+By Axler 2.28, every $v\in V$ is in exactly one way
+\[
+  v=a_1v_1+\dots+a_nv_n .
+\]
+The elements of $V_k$ are the vectors $a_kv_k$, and different scalars $a_k$ give
+different vectors, since $v_k\ne0$. So every $v\in V$ is in exactly one way a
+sum of vectors of $V_1,\dots,V_n$, that is $V=V_1\oplus\dots\oplus V_n$.
 
 \begin{axexercise}{2C.19}{Inclusion--exclusion?}
-Is $\dim(V_1+V_2+V_3)$ given by the inclusion--exclusion formula?
+Explain why one might guess, by analogy with the number of elements of the union
+of three finite sets, that for subspaces $V_1,V_2,V_3$ of a finite-dimensional
+vector space
+\begin{align*}
+  \dim(V_1+V_2+V_3)={}&\dim V_1+\dim V_2+\dim V_3\\
+  &-\dim(V_1\cap V_2)-\dim(V_1\cap V_3)-\dim(V_2\cap V_3)\\
+  &+\dim(V_1\cap V_2\cap V_3).
+\end{align*}
+Then prove the formula or give a counterexample.
 \end{axexercise}
 \solutionhead
-The guess comes from $\abs{A\cup B\cup C}$ for finite sets, with $+$
-replaced by $\cup$ and $\cap$ by $\cap$. It is false: for the three lines
-$\spn(e_1)$, $\spn(e_2)$, $\spn(e_1+e_2)$ of $\R^2$, the left side is $2$
-and the right side $1+1+1-0-0-0+0=3$ (the book's
-Exercise~\bookref{dimension:exr:three}). The analogy fails because the sum
-of subspaces is not their union: $V_3$ lies in $V_1+V_2$ without lying in
-$V_1\cup V_2$.
+\emph{The guess.} For finite sets $S_1,S_2,S_3$,
+\begin{align*}
+  \card{S_1\cup S_2\cup S_3}={}&\card{S_1}+\card{S_2}+\card{S_3}\\
+  &-\card{S_1\cap S_2}-\card{S_1\cap S_3}-\card{S_2\cap S_3}
+  +\card{S_1\cap S_2\cap S_3}.
+\end{align*}
+For two sets and two subspaces the analogy holds, if the number of elements is
+replaced by the dimension and the union by the sum: this is Axler 2.43. The same
+replacements in the formula for three sets give the formula above.
+
+\emph{A counterexample.} The formula is false for the three lines
+\[
+  V_1=\spn\bigl((1,0)\bigr),\qquad V_2=\spn\bigl((0,1)\bigr),\qquad
+  V_3=\spn\bigl((1,1)\bigr)
+\]
+of $\R^2$. Their sum is $\R^2$, so the left side is
+$2$. Any two of the lines meet only in $0$, so all intersections are $\{0\}$,
+and the right side is
+\[
+  1+1+1-0-0-0+0=3 .
+\]
+
+\Needspace{24\baselineskip}
+\emph{Why the analogy fails.} For sets,
+$(S_1\cup S_2)\cap S_3=(S_1\cap S_3)\cup(S_2\cap S_3)$. For subspaces the
+corresponding equality is false. Here $V_3\subseteq V_1+V_2$, so
+\[
+  (V_1+V_2)\cap V_3=V_3,\qquad\text{but}\qquad
+  (V_1\cap V_3)+(V_2\cap V_3)=\{0\}.
+\]
+
+The line $V_3$ is in the sum of the two others, but not in their union
+(\cref{ax2:fig:three-lines}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[blue!70!black,very thick] (-1.6,0) -- (2.4,0) node[right] {$V_1$};
+  \draw[green!50!black,very thick] (0,-1.1) -- (0,2) node[above] {$V_2$};
+  \draw[red!70!black,very thick] (-1.1,-1.1) -- (1.9,1.9)
+    node[above right] {$V_3$};
+  \draw[dashed,gray] (1.2,0) -- (1.2,1.2) -- (0,1.2);
+  \fill[blue!70!black] (1.2,0) circle (1.8pt) node[below] {$(1,0)$};
+  \fill[green!50!black] (0,1.2) circle (1.8pt) node[left] {$(0,1)$};
+  \fill[red!70!black] (1.2,1.2) circle (1.8pt)
+    node[right=3pt] {$(1,1)=(1,0)+(0,1)$};
+  \fill (0,0) circle (1.6pt) node[below right] {$0$};
+\end{tikzpicture}
+\caption{The three lines of 2C.19. Any two of them meet only in $0$, and
+$V_3$ lies in the sum $V_1+V_2=\R^2$ although it is not in the union
+$V_1\cup V_2$.}
+\label{ax2:fig:three-lines}
+\end{figure}
 
 \begin{axexercise}{2C.20}{A correct formula}
-Prove Axler's symmetric formula for $\dim(V_1+V_2+V_3)$.
+Prove that for subspaces $V_1,V_2,V_3$ of a finite-dimensional vector space
+\begin{align*}
+  \dim(V_1+{}&V_2+V_3)=\dim V_1+\dim V_2+\dim V_3\\
+  &-\frac{\dim(V_1\cap V_2)+\dim(V_1\cap V_3)+\dim(V_2\cap V_3)}3\\
+  &-\frac{\dim\bigl((V_1+V_2)\cap V_3\bigr)+\dim\bigl((V_1+V_3)\cap V_2\bigr)
+  +\dim\bigl((V_2+V_3)\cap V_1\bigr)}3 .
+\end{align*}
 \end{axexercise}
 \solutionhead
-Write $d_i=\dim V_i$. Applying 2.43 twice,
+Let $s=\dim V_1+\dim V_2+\dim V_3$. Apply Axler 2.43 first to $V_1+V_2$ and
+$V_3$, and then to $V_1$ and $V_2$:
 \begin{align*}
-  \dim(V_1+V_2+V_3)&=\dim(V_1+V_2)+d_3-\dim\bigl((V_1+V_2)\cap V_3\bigr)\\
-  &=d_1+d_2+d_3-\dim(V_1\cap V_2)-\dim\bigl((V_1+V_2)\cap V_3\bigr).
+  \dim(V_1+V_2+V_3)
+  &=\dim(V_1+V_2)+\dim V_3-\dim\bigl((V_1+V_2)\cap V_3\bigr)\\
+  &=s-\dim(V_1\cap V_2)-\dim\bigl((V_1+V_2)\cap V_3\bigr).
 \end{align*}
-The same computation with the groupings $(V_1+V_3)+V_2$ and
-$(V_2+V_3)+V_1$ gives two more expressions for the same number. Adding the
-three and dividing by $3$ gives Axler's formula.
+
+The sum $V_1+V_2+V_3$ does not depend on the order (1C.16, 1C.17). So the same
+computation, with $V_2$ and then with $V_1$ in the place of $V_3$, gives
+\begin{align*}
+  \dim(V_1+V_2+V_3)
+  &=s-\dim(V_1\cap V_3)-\dim\bigl((V_1+V_3)\cap V_2\bigr),\\
+  \dim(V_1+V_2+V_3)
+  &=s-\dim(V_2\cap V_3)-\dim\bigl((V_2+V_3)\cap V_1\bigr).
+\end{align*}
+Add the three equalities and divide by $3$: this is the formula.
+
+For the three lines of 2C.19, $s=3$, the three intersections of the first
+fraction are $\{0\}$, and $(V_1+V_2)\cap V_3=V_3$, $(V_1+V_3)\cap V_2=V_2$,
+$(V_2+V_3)\cap V_1=V_1$. The formula gives
+\[
+  3-\frac{0+0+0}3-\frac{1+1+1}3=2=\dim\R^2,
+\]
+as it should.

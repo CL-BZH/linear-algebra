@@ -7,10 +7,14 @@
 The area of the parallelogram built on two vectors of the plane, counted
 with a sign that records orientation, is linear in each vector and
 vanishes when the two vectors are equal. These two properties determine it
-up to a constant. In dimension $n$ the same properties single out a
+up to a constant.
+
+In dimension $n$ the same properties single out a
 one-dimensional space of \emph{alternating $n$-linear forms}, and an
 operator $T$ acts on this line by multiplication by a scalar: its
-\emph{determinant}. From this definition the main properties follow in a
+\emph{determinant}.
+
+From this definition the main properties follow in a
 few lines: $\det(ST)=\det S\det T$, and $T$ is invertible exactly when
 $\det T\ne0$. The formulas for matrices (Leibniz, cofactor expansion,
 Cramer) come after.
@@ -68,14 +72,21 @@ may be added to $b$). Then
   =\norm u\norm w\sin(b-a).
 \]
 \Needspace{24\baselineskip}
-The angle $b-a$ is the angle by which one turns counterclockwise to go
-from the direction of $u$ to the direction of $w$. If $0<b-a<\pi$ (less
-than half a turn: $w$ lies to the left of $u$), then $\sin(b-a)>0$ and
-$D(u,w)>0$. If $-\pi<b-a<0$ ($w$ lies to the right of $u$), then
-$D(u,w)<0$. Finally $D(u,w)=0$ exactly when $u=0$, or $w=0$, or
-$\sin(b-a)=0$ (that is, $b-a=0$ or $b-a=\pi$: the same direction or
-opposite directions). So $D(u,w)=0$ exactly when $u$ and $w$ are collinear
-(\cref{determinants:fig:area}).
+For $u,w\ne0$, the angle $b-a$ is the angle by which one turns
+counterclockwise to go from the direction of $u$ to the direction of $w$
+(clockwise if $b-a<0$).
+\begin{itemize}
+  \item If $0<b-a<\pi$ (less than half a turn: $w$ lies to the left of
+        $u$), then $\sin(b-a)>0$ and $D(u,w)>0$.
+  \item If $-\pi<b-a<0$ ($w$ lies to the right of $u$), then
+        $\sin(b-a)<0$ and $D(u,w)<0$.
+  \item If $b-a=0$ or $b-a=\pi$ (the same direction or opposite
+        directions), then $\sin(b-a)=0$ and $D(u,w)=0$.
+\end{itemize}
+So $D(u,w)=0$ exactly when $u=0$, or $w=0$, or the two directions are equal
+or opposite, that is, when $u$ and $w$ are collinear.
+\Cref{determinants:fig:area} shows the area, the height and the effect of a
+shear.
 
 \begin{figure}[H]
 \centering
@@ -127,6 +138,50 @@ The function $D$ has three properties:
 Linearity in $w$ explains why a shear does not change the area:
 $D(u,w+cu)=D(u,w)+cD(u,u)=D(u,w)$.
 
+\Needspace{19\baselineskip}
+Additivity, $D(u,v+w)=D(u,v)+D(u,w)$, can be seen by cutting and pasting
+(\cref{determinants:fig:additive}). It needs the sign: for $w=-v$ the two
+parallelograms have the same area $\abs{D(u,v)}$, and their sum is not the
+area $0$ of the parallelogram built on $u$ and $v+w=0$; but the signed areas
+$D(u,v)$ and $D(u,-v)=-D(u,v)$ do have the sum $0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \begin{scope}
+    \fill[blue!15] (0,0) -- (4,0) -- (5,1) -- (1,1) -- cycle;
+    \fill[green!15] (1,1) -- (5,1) -- (5,3) -- (1,3) -- cycle;
+    \draw[dashed] (4,0) -- (5,1) -- (5,3) -- (1,3);
+    \draw[dashed] (1,1) -- (5,1);
+    \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
+    \draw[->,very thick,blue!70!black] (0,0) -- (1,1)
+      node[pos=0.55,above left=-2pt] {$v$};
+    \draw[->,very thick,green!50!black] (1,1) -- (1,3)
+      node[pos=0.55,left] {$w$};
+    \node at (2.6,0.5) {$D(u,v)=4$};
+    \node at (3,2) {$D(u,w)=8$};
+  \end{scope}
+  \begin{scope}[xshift=8.9cm]
+    \fill[orange!20] (0,0) -- (4,0) -- (5,3) -- (1,3) -- cycle;
+    \fill[orange!60] (0,0) -- (1,1) -- (1,3) -- cycle;
+    \draw[dashed] (4,0) -- (5,3) -- (1,3);
+    \draw[densely dotted,thick] (0,0) -- (1,1) -- (1,3);
+    \draw[densely dotted,thick] (4,0) -- (5,1) -- (5,3);
+    \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
+    \draw[->,very thick,orange!80!black] (0,0) -- (1,3)
+      node[pos=0.6,left=1pt] {$v+w$};
+    \node at (2.7,1.5) {$D(u,v+w)=12$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why the signed area is additive in the second argument, for
+$u=(4,0)$, $v=(1,1)$, $w=(0,2)$. Left: the parallelogram built on $u$ and
+$w$ (green) stands on the one built on $u$ and $v$ (blue); the areas are $8$
+and $4$. Right: cut off the dotted triangle on the right, whose sides are
+$v$, $w$ and $v+w$, and paste it on the left (dark orange). The result is the
+parallelogram built on $u$ and $v+w=(1,3)$, of area $12=4+8$.}
+\label{determinants:fig:additive}
+\end{figure}
+
 \emph{These three properties determine $D$.} Let $G\colon\R^2\times\R^2
 \to\R$ be any function with the first two properties. First, exchanging
 the arguments changes the sign of $G$: expanding by linearity in each
@@ -152,12 +207,28 @@ of the chapter carries out the same computation in every dimension
 \label{determinants:sec:permutations}
 % =====================================================================
 
+In dimension $n$ we shall expand in the same way a function
+$G(w_1,\dots,w_n)$ of $n$ vectors that is linear in each argument. The
+expansion contains the values $G(e_{i_1},\dots,e_{i_n})$ for all lists of
+indices $i_1,\dots,i_n$ between $1$ and $n$. If $G$ vanishes when two
+arguments are equal, only the lists without repetition remain, that is, the
+lists that contain each of $1,\dots,n$ once, in some order: the
+\emph{permutations}.
+
+Exchanges of two arguments bring such a list back to the natural order, and
+each exchange changes the sign of $G$. In dimension $2$ there was one
+exchange. For larger $n$ there are many ways to reorder a list, and the final
+sign must not depend on the way chosen. This section defines the sign of a
+permutation without any choice, and then shows that the sign counts
+exchanges, whichever way they are made (\cref{determinants:prop:sign}).
+
 \begin{definition}[Permutation, sign]
 \label{determinants:def:permutation}
 A \emph{permutation} of $\{1,\dots,n\}$ is a bijection
 $\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}$; we write it as the list
-$(\sigma(1),\dots,\sigma(n))$. The permutations form the set $\perm_n$. An
-\emph{inversion} of $\sigma$ is a pair $i<j$ with $\sigma(i)>\sigma(j)$.
+$(\sigma(1),\dots,\sigma(n))$. The permutations form the set $\perm_n$.
+
+An \emph{inversion} of $\sigma$ is a pair $i<j$ with $\sigma(i)>\sigma(j)$.
 The \emph{sign} of $\sigma$ is $\sgn\sigma=(-1)^{N(\sigma)}$, where
 $N(\sigma)$ is the number of inversions.
 \end{definition}
@@ -174,13 +245,19 @@ element $1$ or $-1$ of $\F$. These two elements are equal when $2=0$ in $\F$
 (\emph{characteristic $2$}, for example $\F=\F_2$); the formulas of this
 chapter remain true in that case.
 
-\Needspace{22\baselineskip}
+(Many books also use the notation of \emph{cycles}, in which $(1\ 2\ 3)$,
+without commas, is the permutation $1\mapsto2\mapsto3\mapsto1$, here written
+$(2,3,1)$. We do not use cycles.)
+
+\Needspace{23\baselineskip}
 For example $\sigma=(2,3,1)\in\perm_3$ is the bijection with
 $\sigma(1)=2$, $\sigma(2)=3$, $\sigma(3)=1$. An inversion is a pair of
 \emph{positions}: the pair $(1,2)$ is not an inversion
 ($\sigma(1)=2<3=\sigma(2)$), while $(1,3)$ and $(2,3)$ are
 ($\sigma(1)=2>1=\sigma(3)$ and $\sigma(2)=3>1=\sigma(3)$). So
-$N(\sigma)=2$ and $\sgn\sigma=(-1)^2=+1$. In the picture where position
+$N(\sigma)=2$ and $\sgn\sigma=(-1)^2=+1$.
+
+In the picture where position
 $i$ is joined to the value $\sigma(i)$ by a straight segment, the
 inversions are the crossings (\cref{determinants:fig:inversions}).
 
@@ -252,12 +329,18 @@ inversion $(2,3)$. This agrees with $\sgn\sigma\cdot\sgn\rho=(+1)(-1)$,
 as \cref{determinants:prop:sign} will show in general.
 \end{pitfall}
 
+Counting inversions gives the sign of one permutation, but it does not show
+how the signs of $\sigma$, $\rho$ and $\sigma\rho$ are related. For this we
+write the sign as a product over all pairs of positions, a product of
+rational numbers.
+
 \begin{lemma}[Product formula for the sign]
 \label{determinants:lem:sign-product}
 For $\sigma\in\perm_n$,
 \[
   \sgn\sigma=\prod_{1\le i<j\le n}\frac{\sigma(j)-\sigma(i)}{j-i}.
 \]
+(For $n=1$ there is no pair $i<j$; the product is empty, and equal to $1$.)
 \end{lemma}
 
 \begin{proof}
@@ -309,13 +392,16 @@ by $\rho(j)-\rho(i)\ne0$,
   {\rho(j)-\rho(i)}\cdot\prod_{i<j}\frac{\rho(j)-\rho(i)}{j-i}.
 \]
 The second product is $\sgn\rho$ (\cref{determinants:lem:sign-product}).
+
 In the first product, fix a pair $i<j$ and let $k<l$ be the two numbers
 $\rho(i),\rho(j)$ in increasing order. If $\rho(i)<\rho(j)$, then
 $k=\rho(i)$, $l=\rho(j)$ and the factor is
 $\frac{\sigma(l)-\sigma(k)}{l-k}$. If $\rho(i)>\rho(j)$, then
 $k=\rho(j)$, $l=\rho(i)$ and the factor is
 $\frac{\sigma(k)-\sigma(l)}{k-l}=\frac{\sigma(l)-\sigma(k)}{l-k}$ again
-(numerator and denominator both change sign). As in Step~1 of the proof
+(numerator and denominator both change sign).
+
+As in Step~1 of the proof
 of \cref{determinants:lem:sign-product}, the pair $\{k,l\}=\{\rho(i),
 \rho(j)\}$ runs once over all two-element subsets of $\{1,\dots,n\}$ when
 $\{i,j\}$ does. Hence the first product is
@@ -351,14 +437,18 @@ are equal.
 \emph{Step 4: every permutation is a product of transpositions}, by
 induction on $n$. For $n=1$, the only permutation is $\id$, the empty
 product. Let $n\ge2$, suppose the statement holds for $\perm_{n-1}$, and
-let $\sigma\in\perm_n$ and $j=\sigma(n)$. If $j=n$, put $\rho=\sigma$. If
+let $\sigma\in\perm_n$ and $j=\sigma(n)$. The idea is to bring the value $n$
+to the last position by one exchange. If $j=n$, put $\rho=\sigma$. If
 $j\ne n$, put $\rho=\tau_{jn}\sigma$; then
-$\rho(n)=\tau_{jn}(j)=n$. In both cases $\rho$ fixes $n$, so $\rho$
+$\rho(n)=\tau_{jn}(j)=n$.
+
+In both cases $\rho$ fixes $n$, so $\rho$
 restricts to a permutation of $\{1,\dots,n-1\}$. By the induction
 hypothesis this restriction is a product of transpositions of
 $\{1,\dots,n-1\}$; each of them, extended by $n\mapsto n$, is a
-transposition of $\{1,\dots,n\}$, and $\rho$ is their product. Finally
-$\sigma=\rho$ in the first case, and
+transposition of $\{1,\dots,n\}$, and $\rho$ is their product.
+
+Finally $\sigma=\rho$ in the first case, and
 $\sigma=\tau_{jn}\tau_{jn}\sigma=\tau_{jn}\rho$ in the second case; so
 $\sigma$ is a product of transpositions.
 
@@ -373,8 +463,9 @@ $\rho=\tau_{13}\sigma$, with $\rho(1)=\tau_{13}(2)=2$,
 $\rho(2)=\tau_{13}(3)=1$, $\rho(3)=\tau_{13}(1)=3$; that is,
 $\rho=(2,1,3)=\tau_{12}$. Hence $\sigma=\tau_{13}\tau_{12}$, two
 transpositions, and $\sgn\sigma=(-1)^2=+1$, in agreement with the two
-inversions of $\sigma$ (\cref{determinants:fig:inversions}). A permutation
-can be written as a product of transpositions in many ways (for instance
+inversions of $\sigma$ (\cref{determinants:fig:inversions}).
+
+A permutation can be written as a product of transpositions in many ways (for instance
 $\tau_{12}=\tau_{12}\tau_{13}\tau_{13}$), but by Step~5 the number $r$ of
 factors is always even when $\sgn\sigma=1$ and always odd when
 $\sgn\sigma=-1$.
@@ -383,6 +474,12 @@ $\sgn\sigma=-1$.
 \section{Alternating multilinear forms}
 \label{determinants:sec:alternating}
 % =====================================================================
+
+In \cref{determinants:sec:area}, two properties determined the signed area up
+to a constant factor: it is linear in each vector, and it vanishes when the
+two vectors are equal. We now take these two properties as a definition, for
+$m$ vectors of a vector space. The number $m$ of vectors may differ from the
+dimension of the space; the case $m=\dim V$ will give the determinant.
 
 \begin{definition}[Multilinear and alternating forms]
 \label{determinants:def:alternating}
@@ -428,10 +525,13 @@ by $c^m$, one factor $c$ for each argument:
 \[
   \alpha(cv_1,\dots,cv_m)=c^m\alpha(v_1,\dots,v_m).
 \]
-For $m=2$, $\alpha(u+v,w+x)=\alpha(u,w)+\alpha(u,x)+\alpha(v,w)+\alpha(v,x)$
-has four terms, not two. For
-example $D(2u,2w)=4D(u,w)$: doubling both sides of a parallelogram
-multiplies its area by $4$.
+For example $D(2u,2w)=4D(u,w)$: doubling both sides of a parallelogram
+multiplies its area by $4$. And a sum in each argument is expanded like a
+product of sums: for $m=2$,
+\[
+  \alpha(u+v,w+x)=\alpha(u,w)+\alpha(u,x)+\alpha(v,w)+\alpha(v,x)
+\]
+has four terms, not two.
 \end{pitfall}
 
 \begin{lemma}[The space of alternating forms]
@@ -522,6 +622,13 @@ $i$ and $j$, linearity in position $i$ gives
 and the last term is $0$ because $v_j$ stands in two positions.
 \end{proof}
 
+For example, let $\alpha$ be an alternating $3$-linear form and
+$v_1,v_2,v_3\in V$. The permutation $\sigma=(2,3,1)$ has sign $+1$, so (ii)
+gives $\alpha(v_2,v_3,v_1)=\alpha(v_1,v_2,v_3)$, whereas one exchange gives
+$\alpha(v_2,v_1,v_3)=-\alpha(v_1,v_2,v_3)$. By (iii),
+$\alpha(v_1,v_2,2v_1-v_2)=0$. By (iv),
+$\alpha(v_1+5v_3,v_2,v_3)=\alpha(v_1,v_2,v_3)$.
+
 Part (iii) has a consequence for long lists.
 
 \begin{corollary}[More arguments than the dimension]
@@ -575,10 +682,15 @@ non-zero alternating $n$-form $\alpha$ and $w_1,\dots,w_n\in V$,
 
 For $n=2$ and $c=1$ the formula reads
 $\alpha(w_1,w_2)=a_{11}a_{22}-a_{21}a_{12}$: the sum has the two terms
-$\sigma=\id$ (sign $+1$) and $\sigma=(2,1)$ (sign $-1$). The proof below is
-the computation of \cref{determinants:sec:area} with $n$ vectors instead
-of two. For $n=3$, the expansion in Step~1 has $3^3=27$ terms, of which
-the $3!=6$ terms with distinct indices survive.
+$\sigma=\id$ (sign $+1$) and $\sigma=(2,1)$ (sign $-1$).
+
+The proof has two parts. First the computation of
+\cref{determinants:sec:area}, with $n$ vectors instead of two, shows that an
+alternating $n$-linear form \emph{must} be given by the formula (Step~1). Then
+we verify that the formula does define such a form (Steps~2--4). The
+dimension and the statement about bases follow (Steps~5 and~6). For $n=3$,
+the expansion in Step~1 has $3^3=27$ terms, of which the $3!=6$ terms with
+distinct indices survive.
 
 \begin{proof}
 \emph{Step 1: uniqueness.} Let $\alpha$ be alternating $n$-linear. Write
@@ -590,7 +702,9 @@ in the second, and so on:
   a_{i_11}\cdots a_{i_nn}\,\alpha(v_{i_1},\dots,v_{i_n}).
 \]
 This is a sum of $n^n$ terms, one for each function $j\mapsto i_j$ from
-$\{1,\dots,n\}$ to itself. If $i_j=i_k$ for some $j\ne k$, then
+$\{1,\dots,n\}$ to itself.
+
+If $i_j=i_k$ for some $j\ne k$, then
 $\alpha(v_{i_1},\dots,v_{i_n})$ has two equal arguments and the term is
 $0$. The remaining functions $j\mapsto i_j$ are injective, hence
 bijective (an injective map of a finite set to itself is surjective):
@@ -605,7 +719,9 @@ Therefore
 which is \eqref{determinants:eq:leibniz-form} with
 $c=\alpha(v_1,\dots,v_n)$. So an alternating $n$-linear form is
 determined by its value on $(v_1,\dots,v_n)$: there is at most one with a
-given value $c$. Steps~2--4 show that formula
+given value $c$.
+
+Steps~2--4 show that formula
 \eqref{determinants:eq:leibniz-form} does define an alternating
 $n$-linear form with value $c$ on $(v_1,\dots,v_n)$.
 
@@ -618,7 +734,8 @@ coordinate of $w_j$, namely $a_{\sigma(j)j}$, multiplied by factors that
 do not depend on $w_j$. So each term is linear in $w_j$, and so is the
 sum.
 
-\emph{Step 3: the formula is alternating.} Suppose $w_k=w_l$ with $k<l$,
+\emph{Step 3: the formula is alternating.} We group the terms of the sum in
+pairs whose two terms are opposite. Suppose $w_k=w_l$ with $k<l$,
 so $a_{ik}=a_{il}$ for all $i$. Let $\tau=\tau_{kl}$, and write
 $t(\sigma)=\sgn\sigma\prod_{j=1}^na_{\sigma(j)j}$ for the term of
 $\sigma$. We compare $t(\sigma\tau)$ with $t(\sigma)$.
@@ -634,11 +751,15 @@ $\sigma$. We compare $t(\sigma\tau)$ with $t(\sigma)$.
         $a_{ik}=a_{il}$ twice. These are the factors of $\sigma$ for
         $j=l$ and $j=k$.
 \end{itemize}
-Hence $t(\sigma\tau)=-t(\sigma)$. Now let $P=\{\sigma\in\perm_n:
+Hence $t(\sigma\tau)=-t(\sigma)$.
+
+Now let $P=\{\sigma\in\perm_n:
 \sigma(k)<\sigma(l)\}$. The map $\sigma\mapsto\sigma\tau$ sends $P$
 bijectively onto $\perm_n\setminus P$, because
 $\sigma\tau(k)=\sigma(l)$ and $\sigma\tau(l)=\sigma(k)$, and because
-applying the map twice gives $\sigma\tau\tau=\sigma$. Therefore
+applying the map twice gives $\sigma\tau\tau=\sigma$. (For $n=3$, $k=1$,
+$l=2$, the three pairs are $(1,2,3)$ with $(2,1,3)$, $(1,3,2)$ with
+$(3,1,2)$, and $(2,3,1)$ with $(3,2,1)$.) Therefore
 \[
   \sum_{\sigma\in\perm_n}t(\sigma)
   =\sum_{\sigma\in P}\bigl(t(\sigma)+t(\sigma\tau)\bigr)
@@ -666,6 +787,15 @@ $n=\dim V$ is linearly dependent (\cref{dimension:prop:right-length}(i)),
 and $\alpha(w_1,\dots,w_n)=0$ by \cref{determinants:lem:alternating}(iii).
 \end{proof}
 
+\begin{intuition}
+A non-zero alternating $n$-form on $V$ is a way to measure signed volumes in
+$V$. Such a form is fixed by one number, its value on one basis: choosing the
+form is choosing the unit of volume. No choice is better than the others, but
+two choices differ only by a constant factor, so that the \emph{quotient} of
+two volumes does not depend on the choice. The determinant of an operator will
+be such a quotient.
+\end{intuition}
+
 \begin{pitfall}[The form must be non-zero, and $m$ must equal $n$]
 The equivalence at the end of \cref{determinants:thm:line} needs both
 hypotheses: $\alpha\ne0$, and as many arguments as the dimension. The zero
@@ -682,17 +812,26 @@ independent.
 \label{determinants:sec:determinant}
 % =====================================================================
 
-Let $T\in\Lin(V)$ and let $\alpha$ be an alternating $n$-linear form. The
-form $\alpha_T$ defined by
+By which factor does an operator $T\in\Lin(V)$ change signed volumes? To
+answer, we compare the volume of $w_1,\dots,w_n$ with the volume of the images
+$Tw_1,\dots,Tw_n$. Let $\alpha$ be an alternating $n$-linear form, and let
+$\alpha_T$ be the function defined by
 \[
   \alpha_T(w_1,\dots,w_n)=\alpha(Tw_1,\dots,Tw_n)
+  \qquad(w_1,\dots,w_n\in V).
 \]
-is again $n$-linear: when the other arguments are fixed, $w_k\mapsto
-\alpha(Tw_1,\dots,Tw_k,\dots,Tw_n)$ is the linear map $T$ followed by the
-linear map $x\mapsto\alpha(Tw_1,\dots,x,\dots,Tw_n)$, and a composite of
-linear maps is linear. The form $\alpha_T$ is also alternating: if
+
+The function $\alpha_T$ is again $n$-linear. Indeed, fix all arguments except
+the $k$-th. The map
+\[
+  w_k\mapsto\alpha(Tw_1,\dots,Tw_k,\dots,Tw_n)
+\]
+is the linear map $T$ followed by the linear map
+$x\mapsto\alpha(Tw_1,\dots,x,\dots,Tw_n)$, and a composite of
+linear maps is linear. And $\alpha_T$ is alternating: if
 $w_k=w_l$ with $k\ne l$, then $Tw_k=Tw_l$, so
 $\alpha(Tw_1,\dots,Tw_n)=0$. Thus $\alpha_T\in\Lin^n_{\mathrm{alt}}(V)$.
+
 Since $\Lin^n_{\mathrm{alt}}(V)$ is a line
 (\cref{determinants:thm:line}), $\alpha_T$ must be a multiple of
 $\alpha$ when $\alpha\ne0$; the next lemma says that the factor is the
@@ -750,6 +889,17 @@ An operator multiplies every ``signed volume'' by the same factor, its
 determinant. No basis is involved in the definition.
 \end{intuition}
 
+For example, let $T\in\Lin(\R^2)$ be the operator
+$T(x_1,x_2)=(3x_1+x_2,\,x_1+2x_2)$, and take for $\alpha$ the signed area $D$ of
+\cref{determinants:sec:area}. On the standard basis, $Te_1=(3,1)$ and
+$Te_2=(1,2)$, so
+\[
+  D(Te_1,Te_2)=3\cdot2-1\cdot1=5=5\cdot D(e_1,e_2);\qquad\text{hence }\det T=5.
+\]
+The factor is the same for two other vectors, for instance $w_1=(1,1)$ and
+$w_2=(0,2)$: here $D(w_1,w_2)=1\cdot2-1\cdot0=2$, $Tw_1=(4,3)$,
+$Tw_2=(2,4)$, and $D(Tw_1,Tw_2)=4\cdot4-3\cdot2=10=5\cdot2$.
+
 To compute $\det T$ from the definition, one non-zero form and one basis
 are enough: if $\alpha\ne0$ and $v_1,\dots,v_n$ is a basis, then
 $\alpha(v_1,\dots,v_n)\ne0$ (\cref{determinants:thm:line}), and
@@ -768,6 +918,10 @@ $v_1,\dots,v_n$ a basis of $V$.
         $\alpha(Tv_1,\dots,Tv_n)=\alpha(\lambda_1v_1,\dots,\lambda_nv_n)
         =\lambda_1\cdots\lambda_n\,\alpha(v_1,\dots,v_n)$, so
         $\det T=\lambda_1\cdots\lambda_n$.
+
+        For example the operator $p(t)\mapsto p(2t)$ of $\Poly_2(\F)$
+        multiplies the basis vectors $1,t,t^2$ by $1,2,4$; its determinant
+        is $1\cdot2\cdot4=8$.
   \item \emph{A shear} ($n=2$): $Tv_1=v_1$, $Tv_2=v_2+cv_1$. Then
         $\alpha(v_1,v_2+cv_1)=\alpha(v_1,v_2)+c\,\alpha(v_1,v_1)
         =\alpha(v_1,v_2)$, so $\det T=1$.
@@ -779,6 +933,10 @@ $v_1,\dots,v_n$ a basis of $V$.
         flat parallelogram.
 \end{itemize}
 \end{example*}
+
+If $T$ multiplies every signed volume by $\det T$, and then $S$ multiplies the
+result by $\det S$, the composite $ST$ multiplies by the product of the two
+factors. This is the idea of the central property (ii) below.
 
 \begin{theorem}[Main properties]
 \label{determinants:thm:properties}
@@ -826,8 +984,9 @@ linearly dependent. By \cref{determinants:lem:alternating}(iii),
 \[
   \det T\cdot\alpha(v_1,\dots,v_n)=\alpha(Tv_1,\dots,Tv_n)=0,
 \]
-and since $\alpha(v_1,\dots,v_n)\ne0$, $\det T=0$. Suppose now that $T$ is
-invertible. By (ii) and (i), $\det T\cdot\det T^{-1}=\det(TT^{-1})
+and since $\alpha(v_1,\dots,v_n)\ne0$, $\det T=0$.
+
+Suppose now that $T$ is invertible. By (ii) and (i), $\det T\cdot\det T^{-1}=\det(TT^{-1})
 =\det\id=1$. Hence $\det T\ne0$ and $\det T^{-1}=(\det T)^{-1}$.
 \end{proof}
 
@@ -837,16 +996,17 @@ $S=T=\id$ on a real vector space of dimension $n\ge2$:
 $\det(\id+\id)=\det(2\,\id)=2^n$ by (i), whereas
 $\det\id+\det\id=2\det\id=2$.
 
-The determinant is linear in
-each column of a matrix separately (\cref{determinants:thm:leibniz}), not
-in the matrix: for $A\in\Fmn nn$, $\det(cA)=c^n\det A$, because all $n$
-columns are multiplied by $c$.
+For matrices, below, the determinant will be linear in each column separately
+(\cref{determinants:thm:leibniz}), not in the matrix: for $A\in\Fmn nn$,
+$\det(cA)=c^n\det A$, because all $n$ columns are multiplied by $c$.
 
-A second example, over any field, with the determinant of
-a matrix (\cref{determinants:def:det-matrix}): $\det\begin{bsmallmatrix}1&0\\0&0
-\end{bsmallmatrix}+\det\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}
-=0+0$, but the sum of the two matrices is $I_2$, with $\det I_2=1$.
+A second example, over any field: let $P_1,P_2\in\Lin(\F^2)$ be the
+projections $P_1(x_1,x_2)=(x_1,0)$ and $P_2(x_1,x_2)=(0,x_2)$. Neither is
+invertible, so $\det P_1+\det P_2=0+0=0$; but $P_1+P_2=\id$, and $\det\id=1$.
 \end{pitfall}
+
+We now pass from operators to matrices. A square matrix $A$ defines an
+operator of $\F^n$, and the determinant of $A$ is the one of this operator.
 
 \begin{definition}[Determinant of a matrix]
 \label{determinants:def:det-matrix}
@@ -872,7 +1032,8 @@ $(a_1,\dots,a_n)$ is.)
 \end{theorem}
 
 \begin{proof}
-Let $v_1,\dots,v_n$ be a basis of $V$, $A=\mat T$, and $\alpha$ the
+\emph{The determinant of an operator from its matrix.} Let $v_1,\dots,v_n$ be
+a basis of $V$, $A=\mat T$ the matrix of $T$ in this basis, and $\alpha$ the
 alternating form with $\alpha(v_1,\dots,v_n)=1$. By definition of the
 matrix, $Tv_j=\sum_iA_{ij}v_i$, so by \eqref{determinants:eq:leibniz-form}
 with $c=1$,
@@ -880,6 +1041,7 @@ with $c=1$,
   \det T=\det T\cdot\alpha(v_1,\dots,v_n)=\alpha(Tv_1,\dots,Tv_n)=
   \sum_\sigma\sgn\sigma\prod_jA_{\sigma(j)j}.
 \]
+
 \emph{The formula for a matrix.} Take $V=\F^n$ with the standard basis
 $e_1,\dots,e_n$ and $T=T_A$. The matrix of $T_A$ in the standard basis is
 $A$, so the display reads $\det A=\det T_A=\sum_\sigma\sgn\sigma
@@ -887,7 +1049,7 @@ $A$, so the display reads $\det A=\det T_A=\sum_\sigma\sgn\sigma
 
 \emph{Operators.} For general $V$ and $T$ with matrix $A$ in the basis
 $v_1,\dots,v_n$, the display shows that $\det T$ equals the same sum,
-which we have just seen to be $\det A$.
+which we have just seen to be $\det A$. So $\det T=\det A$.
 
 \emph{The characterisation by the columns.} Let $a_1,\dots,a_n\in\F^n$ be
 the vectors whose columns are those of $A$. A function $f$ of
@@ -908,7 +1070,9 @@ $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$,
   \det A=A_{11}A_{22}-A_{21}A_{12}=ad-cb,
 \]
 the function $D$ of \cref{determinants:sec:area} evaluated on the vectors
-$(a,c)$ and $(b,d)$. For $n=3$ the six permutations $\sigma$, written
+$(a,c)$ and $(b,d)$.
+
+For $n=3$ the six permutations $\sigma$, written
 as lists $(\sigma(1),\sigma(2),\sigma(3))$, are $(1,2,3)$, $(2,3,1)$,
 $(3,1,2)$ with $0$, $2$, $2$ inversions (sign $+1$), and $(1,3,2)$,
 $(2,1,3)$, $(3,2,1)$ with $1$, $1$, $3$ inversions (sign $-1$). In this
@@ -917,8 +1081,38 @@ order they give Sarrus's rule:
   \det A=A_{11}A_{22}A_{33}+A_{21}A_{32}A_{13}+A_{31}A_{12}A_{23}
   -A_{11}A_{32}A_{23}-A_{21}A_{12}A_{33}-A_{31}A_{22}A_{13}.
 \]
-Sarrus's rule is special to $n=3$: for $n=4$ the formula has $4!=24$
-terms, not the $8$ that the diagonals of a $4\times4$ array would give.
+
+\Needspace{17\baselineskip}
+\Cref{determinants:fig:sarrus} shows how to remember the six products: they
+are the diagonals of the array obtained by repeating the first two columns.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.05cm]
+  \foreach \c in {1,2,3} {
+    \draw[blue!70!black,thick] (\c-0.32,-0.68) -- (\c+2.42,-3.42);
+    \draw[red!75!black,thick,dashed] (\c-0.32,-3.32) -- (\c+2.42,-0.58);
+    \node[blue!70!black] at (\c+2.55,-3.62) {$+$};
+    \node[red!75!black] at (\c+2.55,-0.4) {$-$};
+  }
+  \foreach \r in {1,2,3} {
+    \foreach \c/\k in {1/1,2/2,3/3,4/1,5/2} {
+      \node[fill=white,inner sep=2pt] at (\c,-\r) {$A_{\r\k}$};
+    }
+  }
+  \draw[gray] (3.5,-0.72) -- (3.5,-3.28);
+\end{tikzpicture}
+\caption{Sarrus's rule for $n=3$. To the right of the grey line the first two
+columns of $A$ are repeated. Each of the three descending diagonals (blue)
+gives a product with the sign $+$, each of the three ascending diagonals (red,
+dashed) a product with the sign $-$.}
+\label{determinants:fig:sarrus}
+\end{figure}
+
+Sarrus's rule is special to $n=3$. For $n=4$ the same picture would have four
+descending and four ascending diagonals, that is $8$ products, but Leibniz's
+formula has $4!=24$ terms.
+
 The number $n!$ of terms grows so fast ($10!=3\,628\,800$) that Leibniz's
 formula is not a practical method for large $n$; row reduction
 is (\cref{determinants:ex:row-reduce}).
@@ -998,8 +1192,9 @@ $\sigma(2)\ne\sigma(1)=1$ give $\sigma(2)=2$. In general, if
 $\sigma(i)=i$ for all $i<j$, then $\sigma(j)\notin\{1,\dots,j-1\}$ because
 $\sigma$ is injective, and $\sigma(j)\le j$; hence $\sigma(j)=j$. By
 induction, $\sigma(j)=j$ for all $j$. So only the term of $\sigma=\id$ remains,
-and
-it is $A_{11}A_{22}\cdots A_{nn}$. If $A$ is lower triangular, then
+and this term is $A_{11}A_{22}\cdots A_{nn}$.
+
+If $A$ is lower triangular, then
 $A\tp$ is upper triangular with the same diagonal, and
 $\det A=\det A\tp=A_{11}\cdots A_{nn}$ by (ii).
 
@@ -1032,12 +1227,30 @@ More generally, the determinant of a block upper triangular matrix with
 square diagonal blocks $A_1,\dots,A_m$ is $\det A_1\cdots\det A_m$.
 \end{proposition}
 
+For example
+\[
+  \det\begin{bmatrix}1&2&5&6\\3&4&7&8\\0&0&2&1\\0&0&1&3\end{bmatrix}
+  =\det\begin{bmatrix}1&2\\3&4\end{bmatrix}\cdot
+  \det\begin{bmatrix}2&1\\1&3\end{bmatrix}
+  =(4-6)(6-1)=-10,
+\]
+whatever the four entries $5,6,7,8$ of the block $B$ are. Because
+$\det M\tp=\det M$, the same formula holds for block \emph{lower} triangular
+matrices.
+
 \begin{proof}
-Let $n=k+l$. The entries $M_{ij}$ with $i>k$ and $j\le k$ are $0$. In
+\emph{The terms that remain.} The zero block forces a permutation $\sigma$ with
+a non-zero term to permute the first $k$ positions among themselves, and the
+last $l$ positions among themselves; so $\sigma$ is made of two smaller
+permutations.
+
+In detail, let $n=k+l$. The entries $M_{ij}$ with $i>k$ and $j\le k$ are $0$. In
 Leibniz's formula, a term $\prod_jM_{\sigma(j)j}$ can be non-zero only if
 $\sigma(j)\le k$ for all $j\le k$. Then $\sigma$ maps $\{1,\dots,k\}$
 into itself; being injective, $\sigma$ maps this finite set onto itself,
-and therefore maps the complement $\{k+1,\dots,n\}$ onto itself. Such a
+and therefore maps the complement $\{k+1,\dots,n\}$ onto itself.
+
+Such a
 $\sigma$ is given by a pair $(\rho,\pi)\in\perm_k\times\perm_l$, with
 $\sigma(j)=\rho(j)$ for $j\le k$ and $\sigma(k+j)=k+\pi(j)$ for
 $j\le l$, and every pair $(\rho,\pi)$ arises from exactly one such
@@ -1061,7 +1274,8 @@ $\prod_{j\le n}M_{\sigma(j)j}=\prod_{j\le k}A_{\rho(j)j}
   \Bigl(\sum_{\pi\in\perm_l}\sgn\pi\prod_{j\le l}D_{\pi(j)j}\Bigr)
   =\det A\det D.
 \end{align*}
-For $m$ blocks, apply this with $A=A_1$ and $D$ the block upper
+
+\emph{More blocks.} For $m$ blocks, apply this with $A=A_1$ and $D$ the block upper
 triangular matrix with diagonal blocks $A_2,\dots,A_m$, whose determinant
 is $\det A_2\cdots\det A_m$ by the induction hypothesis (induction on
 $m$).
@@ -1097,19 +1311,46 @@ from row~3, then subtract row~2 from row~3:
 The last matrix is triangular with determinant $1\cdot2\cdot2=4$, and
 one exchange was made, so $\det A=-4$. As a check, the cofactor expansion
 along the first column (\cref{determinants:thm:cofactor} below) gives
-$0-1\cdot(2\cdot5-1\cdot4)+2\cdot(2\cdot1-1\cdot1)=-6+2=-4$.
+$0-1\cdot(2\cdot5-1\cdot4)+2\cdot(2\cdot1-1\cdot1)=-6+2=-4$, and Sarrus's
+rule gives $(0+4+4)-(0+10+2)=-4$.
 \end{example}
+
+The method works for every $A\in\Fmn nn$. Treat the columns $j=1,\dots,n$ in
+this order: if column $j$ has a non-zero entry in row $j$ or below, bring this
+entry to row $j$ by at most one exchange, and subtract multiples of row $j$
+from the rows below to make zeros under it; if not, column $j$ already has
+zeros below the diagonal. The zeros made in the earlier columns stay, because
+rows $j,\dots,n$ all have zeros there. The result is an upper triangular matrix $U$, and if
+$r$ exchanges were made,
+\[
+  \det A=(-1)^r\,U_{11}U_{22}\cdots U_{nn}.
+\]
 
 % =====================================================================
 \section{Cofactors, the adjugate and Cramer's rule}
 \label{determinants:sec:cofactors}
 % =====================================================================
 
+Every term of Leibniz's formula contains exactly one entry of the first
+column. Let us collect, for $n=3$, the terms that contain $A_{11}$, those that
+contain $A_{21}$ and those that contain $A_{31}$:
+\[
+  \det A=A_{11}(A_{22}A_{33}-A_{32}A_{23})-A_{21}(A_{12}A_{33}-A_{32}A_{13})
+  +A_{31}(A_{12}A_{23}-A_{22}A_{13}).
+\]
+Each bracket is the $2\times2$ determinant of what is left of $A$ when the row
+and the column of the entry in front are deleted. This section shows that the
+same is true for every $n$ and for every row or column. A determinant of size
+$n$ is thus reduced to determinants of size $n-1$; from this come a formula for
+the inverse matrix and one for the solution of $Ax=b$.
+
 Let $n\ge2$. For $A\in\Fmn nn$ and $1\le i,j\le n$, let
 $A^{(ij)}\in\Fmn{(n-1)}{(n-1)}$ be
 the matrix obtained by deleting row $i$ and column $j$, and
-$C_{ij}=(-1)^{i+j}\det A^{(ij)}$ the \emph{cofactor} of the entry
-$(i,j)$. The signs $(-1)^{i+j}$ form a checkerboard starting with $+$ in
+\[
+  C_{ij}=(-1)^{i+j}\det A^{(ij)}
+\]
+the \emph{cofactor} of the entry $(i,j)$. The signs $(-1)^{i+j}$ form a checkerboard starting with $+$ in
 the top left corner. For example, for
 \[
   A=\begin{bmatrix}0&2&1\\1&1&1\\2&4&5\end{bmatrix},\qquad
@@ -1143,11 +1384,15 @@ $\det B=1\cdot\det B^{(11)}=\det B^{(11)}$.
 \emph{Step 2: column $j$ equal to $e_i$.} Suppose column $j$ of $A$ is
 $e_i$. Move column $j$ to the first position by $j-1$ exchanges of
 adjacent columns, and then row $i$ to the first position by $i-1$
-exchanges of adjacent rows. Exchanging adjacent columns (or rows) moves
+exchanges of adjacent rows.
+
+Exchanging adjacent columns (or rows) moves
 one column (row) past its neighbour without disturbing the order of the
 others; so in the result $B$ the other rows and columns of $A$ appear in
 their original order. Thus $B$ has first column $e_1$, and deleting its
-first row and first column leaves $B^{(11)}=A^{(ij)}$. Each of the
+first row and first column leaves $B^{(11)}=A^{(ij)}$.
+
+Each of the
 $(j-1)+(i-1)$ exchanges changes the sign of the determinant
 (\cref{determinants:cor:consequences}(iv)); therefore, by Step~1,
 \[
@@ -1158,7 +1403,9 @@ $(j-1)+(i-1)$ exchanges changes the sign of the determinant
 \emph{Step 3: the column expansion.} Column $j$ of $A$ is
 $\sum_iA_{ij}e_i$. For each $i$, let $A_{[i]}$ be the matrix $A$ with
 column $j$ replaced by $e_i$. By linearity of $\det$ in column $j$,
-$\det A=\sum_iA_{ij}\det A_{[i]}$. The matrices $A_{[i]}$ and $A$ differ
+$\det A=\sum_iA_{ij}\det A_{[i]}$.
+
+The matrices $A_{[i]}$ and $A$ differ
 only in column $j$, so deleting row $i$ and column $j$ from either gives
 the same matrix $A^{(ij)}$; hence, by Step~2 applied to $A_{[i]}$,
 $\det A_{[i]}=(-1)^{i+j}\det A^{(ij)}=C_{ij}$, and
@@ -1188,6 +1435,16 @@ $\det A=A_{11}C_{11}+A_{21}C_{21}+A_{31}C_{31}=0\cdot C_{11}+1\cdot(-6)
 +2\cdot1=-4$, as in \cref{determinants:ex:row-reduce}. Choosing a row or
 column with many zeros saves work: the cofactor $C_{11}$ was not needed.
 
+What happens if the entries of one column are multiplied by the cofactors of
+\emph{another} column? For the same matrix, $C_{11}=1\cdot5-4\cdot1=1$, and
+the entries $2,1,4$ of the second column with the cofactors of the first give
+\[
+  A_{12}C_{11}+A_{22}C_{21}+A_{32}C_{31}=2\cdot1+1\cdot(-6)+4\cdot1=0.
+\]
+This is no accident, as the next theorem shows. The sums
+$\sum_iA_{ij}C_{ik}$ are the entries of a product of two matrices, provided the
+matrix of the cofactors is transposed first.
+
 \begin{definition}[Adjugate]
 \label{determinants:def:adjugate}
 Let $A\in\Fmn nn$. For $n\ge2$, the \emph{adjugate} of $A$ is the matrix
@@ -1214,7 +1471,7 @@ entry of $\operatorname{adj}A\,A$ is
   \sum_{i=1}^n(\operatorname{adj}A)_{ki}A_{ij}=\sum_{i=1}^nA_{ij}C_{ik}.
 \]
 For $k=j$ this is $\sum_iA_{ij}C_{ij}=\det A$, the expansion along column
-$j$ (\cref{determinants:thm:cofactor}). 
+$j$ (\cref{determinants:thm:cofactor}).
 
 For $k\ne j$, let $B$ be the
 matrix obtained from $A$ by replacing column $k$ with a copy of column
@@ -1242,6 +1499,47 @@ $A^{-1}=\frac1{\det A}\operatorname{adj}A$
 (\cref{linear-maps:def:invertible-matrix}).
 \end{proof}
 
+For $n=2$ and $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, the
+submatrices $A^{(ij)}$ are single entries, and the cofactors are
+$C_{11}=d$, $C_{12}=-c$, $C_{21}=-b$, $C_{22}=a$. The adjugate is the
+transpose of the matrix of cofactors, so
+\[
+  \operatorname{adj}A=\begin{bmatrix}C_{11}&C_{21}\\C_{12}&C_{22}
+  \end{bmatrix}=\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad
+  \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}
+  \begin{bmatrix}d&-b\\-c&a\end{bmatrix}\quad(ad-bc\ne0).
+\]
+The identity $A\operatorname{adj}A=\det A\cdot I_n$ holds
+for every square matrix, invertible or not; if $\det A=0$ it says
+$A\operatorname{adj}A=0$, and gives no inverse.
+
+\begin{example}[An inverse by cofactors]
+\label{determinants:ex:adjugate}
+Let $A=\begin{bsmallmatrix}0&2&1\\1&1&1\\2&4&5\end{bsmallmatrix}$ again, with
+$\det A=-4$. The nine cofactors are
+\begin{align*}
+  C_{11}&=5-4=1,      & C_{12}&=-(5-2)=-3,  & C_{13}&=4-2=2,\\
+  C_{21}&=-(10-4)=-6, & C_{22}&=0-2=-2,     & C_{23}&=-(0-4)=4,\\
+  C_{31}&=2-1=1,      & C_{32}&=-(0-1)=1,   & C_{33}&=0-2=-2.
+\end{align*}
+The cofactors of the first \emph{row} of $A$ form the first \emph{column} of
+the adjugate, and so on:
+\[
+  \operatorname{adj}A=\begin{bmatrix}1&-6&1\\-3&-2&1\\2&4&-2\end{bmatrix},
+  \qquad
+  A\operatorname{adj}A
+  =\begin{bmatrix}0&2&1\\1&1&1\\2&4&5\end{bmatrix}
+   \begin{bmatrix}1&-6&1\\-3&-2&1\\2&4&-2\end{bmatrix}
+  =\begin{bmatrix}-4&0&0\\0&-4&0\\0&0&-4\end{bmatrix}.
+\]
+Hence
+\[
+  A^{-1}=-\frac14\operatorname{adj}A
+  =\frac14\begin{bmatrix}-1&6&-1\\3&2&-1\\-2&-4&2\end{bmatrix}.
+\]
+\end{example}
+
+\Needspace{9\baselineskip}
 \begin{corollary}[Cramer's rule]
 \label{determinants:cor:cramer}
 Let $A\in\Fmn nn$ with $\det A\ne0$, and let $b\in\F^n$. The equation $Ax=b$
@@ -1267,20 +1565,60 @@ $\sum_ib_iC_{ij}$ is the expansion of $\det A_j$ along column $j$, and
 $x_j=\det A_j/\det A$.
 \end{proof}
 
-For $n=2$ and $A=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, the
-submatrices $A^{(ij)}$ are single entries, and the cofactors are
-$C_{11}=d$, $C_{12}=-c$, $C_{21}=-b$, $C_{22}=a$. The adjugate is the
-transpose of the matrix of cofactors, so
+\Needspace{23\baselineskip}
+The rule can also be read without cofactors. Let $a_1,\dots,a_n\in\F^n$ be the
+vectors whose columns are those of $A$. The equation $Ax=b$ says
+$b=\sum_kx_ka_k$. Put this sum in place of the $j$-th vector and expand by
+linearity: in the term of $a_k$ with $k\ne j$, the vector $a_k$ stands in two
+places, and this term is $0$. Only the term $k=j$ remains, and
 \[
-  \operatorname{adj}A=\begin{bmatrix}C_{11}&C_{21}\\C_{12}&C_{22}
-  \end{bmatrix}=\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad
-  \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}
-  \begin{bmatrix}d&-b\\-c&a\end{bmatrix}\quad(ad-bc\ne0).
+  \det A_j=x_j\det A .
 \]
+For $n=2$ this compares two areas (\cref{determinants:fig:cramer}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.83]
+  \begin{scope}
+    \fill[blue!15] (0,0) -- (3,1) -- (4,3) -- (1,2) -- cycle;
+    \fill[blue!28] (3,1) -- (6,2) -- (7,4) -- (4,3) -- cycle;
+    \draw[dashed] (6,2) -- (7,4) -- (1,2);
+    \draw[dashed] (3,1) -- (4,3);
+    \draw[->,thick] (3,1) -- (6,2) node[below right=-1pt] {$2a_1$};
+    \draw[->,very thick,red!70!black] (0,0) -- (3,1)
+      node[below right=-1pt] {$a_1$};
+    \draw[->,very thick,green!50!black] (0,0) -- (1,2)
+      node[above left=-1pt] {$a_2$};
+    \node at (2,1.5) {$5$};
+    \node at (5,2.5) {$5$};
+  \end{scope}
+  \begin{scope}[xshift=9.3cm]
+    \fill[orange!25] (0,0) -- (7,4) -- (8,6) -- (1,2) -- cycle;
+    \draw[gray,densely dotted,thick] (0,0) -- (6,2) -- (7,4) -- (1,2);
+    \draw[dashed] (7,4) -- (8,6) -- (1,2);
+    \draw[->,very thick,orange!80!black] (0,0) -- (7,4)
+      node[right=1pt] {$b$};
+    \draw[->,very thick,green!50!black] (0,0) -- (1,2)
+      node[above left=-1pt] {$a_2$};
+    \node at (3.2,2.27) {$10$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Cramer's rule in the plane, for $a_1=(3,1)$, $a_2=(1,2)$ and
+$b=(7,4)=2a_1+a_2$. Left: the parallelogram built on $2a_1$ and $a_2$ consists
+of two copies of the one built on $a_1$ and $a_2$, whose area is
+$\det A=3\cdot2-1\cdot1=5$. Right: the parallelogram built on $b$ and $a_2$
+(orange) is a shear of the one on the left (dotted), because
+$b=2a_1+a_2$; its area is $\det A_1=7\cdot2-4\cdot1=10$. The quotient
+$\det A_1/\det A=2$ is the coordinate $x_1$ of $b$.}
+\label{determinants:fig:cramer}
+\end{figure}
+
 Cramer's rule is a formula, not an algorithm: for large $n$, elimination
-is far cheaper. The identity $A\operatorname{adj}A=\det A\cdot I_n$ holds
-for every square matrix, invertible or not; if $\det A=0$ it says
-$A\operatorname{adj}A=0$, and gives no inverse.
+is far cheaper.
+
+The last determinant of this section has a closed formula. Its matrix appears
+whenever a polynomial $c_1+c_2t+\dots+c_nt^{n-1}$ is evaluated at $n$ points
+$x_1,\dots,x_n$: the value at $x_i$ is $\sum_jx_i^{j-1}c_j$.
 
 \begin{theorem}[Vandermonde determinant]
 \label{determinants:thm:vandermonde}
@@ -1355,7 +1693,9 @@ $E\colon\Poly_m(\R)\to\R^{m+1}$, $p\mapsto(p(r_0),\dots,p(r_m))$, has, in
 the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$, the matrix with entry
 $r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
 $V(r_0,\dots,r_m)$. By \cref{determinants:thm:vandermonde} it is
-invertible. Let $S\colon\R^{m+1}\to\Poly_m(\R)$ be the linear map with
+invertible.
+
+Let $S\colon\R^{m+1}\to\Poly_m(\R)$ be the linear map with
 matrix $V(r_0,\dots,r_m)^{-1}$ in the same bases
 (\cref{linear-maps:thm:L-matrices}). By \cref{linear-maps:thm:composite}
 the matrices of $SE$ and $ES$ are $I_{m+1}$, so $SE=\id$ and $ES=\id$, and
@@ -1395,9 +1735,13 @@ The proof belongs to measure theory: it is given in \measurebook{},
 Theorem~8.20 (for Borel sets and invertible $T$ also in \acmlbook{},
 Theorem~16.41). Lebesgue measure is also
 translation invariant: $\lambda(E+x)=\lambda(E)$ (\measurebook{},
-Lemma~3.17). The idea of the proof is visible here. If the
+Lemma~3.17).
+
+The idea of the proof is visible here. If the
 formula holds for $S$ and for $T$, it holds for $ST$, because
-$\det(ST)=\det S\det T$ (\cref{determinants:thm:properties}). So, for
+$\det(ST)=\det S\det T$ (\cref{determinants:thm:properties}).
+
+So, for
 invertible $T$, it suffices to check it for elementary matrices, since every
 invertible matrix is a product of them
 (\cref{linear-maps:cor:elementary-product}). If $T$ is not
@@ -1405,11 +1749,61 @@ invertible, $T(E)$ lies in a proper subspace, of measure $0$, and both
 sides are $0$.
 
 For the elementary matrices: scaling one coordinate
-by $c$ multiplies volumes by $\abs c$, an exchange of coordinates preserves
-them,
-and a shear preserves them by Cavalieri's principle, as in
-\cref{determinants:fig:area}. For $n=2$ it is the computation of
-\cref{determinants:sec:area}.
+by $c$ multiplies volumes by $\abs c$, and an exchange of coordinates preserves
+them. A shear moves each slice of the body along itself, without changing the
+slice, and bodies whose slices at every height have the same size have the
+same volume (Cavalieri's principle); so a shear preserves volumes, as in
+\cref{determinants:fig:area}. For $n=2$ and a parallelogram the theorem is the
+computation of \cref{determinants:sec:area}.
+
+\begin{example}[A parallelepiped in $\R^3$]
+\label{determinants:ex:parallelepiped}
+Let $w_1=(2,0,0)$, $w_2=(1,2,0)$, $w_3=(1,1,3)$. The matrix
+$[\,w_1\ w_2\ w_3\,]$ is triangular, and the parallelepiped spanned by the
+three vectors has the volume
+\[
+  \det\begin{bmatrix}2&1&1\\0&2&1\\0&0&3\end{bmatrix}=2\cdot2\cdot3=12.
+\]
+
+\begin{keeptogether}
+School geometry gives the same number, as area of the base times height
+(\cref{determinants:fig:parallelepiped}). The base, spanned by $w_1$ and $w_2$,
+lies in the plane $x_3=0$ and has the area $2\cdot2-0\cdot1=4$. The height is
+the third coordinate $3$ of $w_3$, and $4\cdot3=12$.
+
+\begin{figurehere}
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % projection (x1,x2,x3) -> (x1+0.5x2, -0.15x1+0.45x2+x3)
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2,-0.3);
+  \coordinate (B) at (2,0.75);
+  \coordinate (C) at (1.5,3.3);
+  \coordinate (AB) at (4,0.45);
+  \coordinate (AC) at (3.5,3.0);
+  \coordinate (BC) at (3.5,4.05);
+  \coordinate (ABC) at (5.5,3.75);
+  \coordinate (H) at (1.5,0.3);
+  \fill[blue!20] (O) -- (A) -- (AB) -- (B) -- cycle;
+  \draw[dashed] (B) -- (AB);
+  \draw[dashed] (B) -- (BC);
+  \draw[densely dotted,very thick,blue!70!black] (C) -- (H)
+    node[pos=0.42,left=-1pt] {$3$};
+  \fill[blue!70!black] (H) circle (1.3pt);
+  \draw (A) -- (AB) -- (ABC) -- (AC) -- cycle;
+  \draw (C) -- (AC) (C) -- (BC) -- (ABC);
+  \draw[->,very thick,green!50!black,dashed] (O) -- (B)
+    node[pos=0.5,above left=-2pt] {$w_2$};
+  \draw[->,very thick,red!70!black] (O) -- (A) node[below] {$w_1$};
+  \draw[->,very thick,orange!80!black] (O) -- (C) node[above left=-1pt] {$w_3$};
+\end{tikzpicture}
+\captionof{figure}{The parallelepiped spanned by $w_1=(2,0,0)$ (red),
+$w_2=(1,2,0)$ (green) and $w_3=(1,1,3)$ (orange); hidden edges are dashed. The
+base (blue) has area $4$. The dotted segment is the height $3$, from the
+endpoint of $w_3$ down to the point $(1,1,0)$ of the base.}
+\label{determinants:fig:parallelepiped}
+\end{figurehere}
+\end{keeptogether}
+\end{example}
 
 \Needspace{19\baselineskip}
 \Cref{determinants:fig:volume} shows the theorem for two operators on
@@ -1474,6 +1868,11 @@ $Re_2$ (green) is now clockwise.}
 \label{determinants:fig:volume}
 \end{figure}
 
+The theorem uses only $\abs{\det T}$. What does the sign of $\det T$ say? In
+the plane, the sign of $D(u,w)$ told whether $w$ lies to the left or to the
+right of $u$. In a general real vector space, ``left'' and ``right'' have no
+meaning, but two bases can still be compared.
+
 \begin{definition}[Orientation]
 \label{determinants:def:orientation}
 Let $V$ be a real vector space of dimension $n$. Two bases $\mathcal B$,
@@ -1483,7 +1882,9 @@ operator $T$ \emph{preserves orientation} if $\det T>0$.
 \end{definition}
 
 The definition needs the field $\R$: ``positive'' has no meaning for a
-complex number or for an element of a finite field. The two notions of
+complex number or for an element of a finite field.
+
+The two notions of
 the definition agree: if $T$ is invertible and
 $\mathcal B=(v_1,\dots,v_n)$ is a basis, the change-of-basis matrix from
 $\mathcal C=(Tv_1,\dots,Tv_n)$ to $\mathcal B$ has as $k$-th column the
@@ -1539,11 +1940,17 @@ matrix from $(-v_1,v_2,\dots,v_n)$ to $\mathcal B$ is
 $\diag(-1,1,\dots,1)$, of determinant $-1$.
 \end{proof}
 
+So a real vector space has two orientations, and nothing in the space itself
+says which one is ``positive'': one chooses a basis and calls its class the
+positive one. In $\R^n$ the usual choice is the class of the standard basis.
+
 In $\R^2$ the bases
 $(e_1,e_2)$ and $(u,w)$ of \cref{determinants:fig:area} have the same
 orientation, since the change-of-basis matrix from $(u,w)$ to
 $(e_1,e_2)$ has the columns of $u$ and $w$ and determinant $D(u,w)=5>0$, while
-$(w,u)$ has the other orientation ($D(w,u)=-5$). The rotation by the
+$(w,u)$ has the other orientation ($D(w,u)=-5$).
+
+The rotation by the
 angle $\theta$, with matrix
 $\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
 \end{bsmallmatrix}$, preserves orientation
@@ -1606,7 +2013,7 @@ algebra, as in \cref{ch:exterior}).
   \item $\det A=\sum_\sigma\sgn\sigma\prod_jA_{\sigma(j)j}$; $\det A\tp=
         \det A$; triangular matrices have the product of the diagonal as
         determinant; row operations change it predictably.
-  \item Cofactor expansion along any row or column;
+  \item A determinant can be expanded by cofactors along any row or column;
         $A\operatorname{adj}A=\det A\cdot I_n$; Cramer's rule;
         $\det[x_i^{j-1}]=\prod_{i<j}(x_j-x_i)$ (Vandermonde).
   \item For $T\in\Lin(\R^n)$, $\abs{\det T}$ is the factor by which $T$
@@ -1646,6 +2053,7 @@ cofactor expansion along the second row, and by row reduction.
 \label{determinants:exr:antisym}
 Let $2\ne0$ in $\F$, $n$ odd, and $A\in\Fmn nn$ with $A\tp=-A$. Show that
 $\det A=0$.
+\hint{compute $\det A\tp$ in two ways.}
 \end{exercise}
 
 \begin{exercise}[Antisymmetric but not alternating]
@@ -1666,6 +2074,8 @@ $j=0,\dots,n-1$, and use \cref{determinants:thm:vandermonde}.}
 \label{determinants:exr:triangle}
 Find the area of the triangle with vertices $(0,0)$, $(4,1)$, $(1,3)$,
 and of the triangle with vertices $(1,1)$, $(5,2)$, $(2,4)$.
+\hint{the first triangle is one half of a parallelogram; compare the second
+triangle with the first.}
 \end{exercise}
 
 \begin{exercise}[Cramer and the adjugate]
@@ -1682,4 +2092,6 @@ $\sigma\in\perm_n$. Show that $v_{\sigma(1)},\dots,v_{\sigma(n)}$ has the
 same orientation as $v_1,\dots,v_n$ if and only if $\sgn\sigma=1$. Deduce
 that reversing the order of a basis changes the orientation in $\R^3$ but
 not in $\R^4$.
+\hint{which columns does the change-of-basis matrix have, and what is its
+determinant?}
 \end{exercise}

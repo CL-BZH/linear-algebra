@@ -19,7 +19,10 @@
 % An exercise of Axler solved in full, restated in our words:
 %   \begin{axexercise}{1C.12}{Title} ... \end{axexercise}
 %   \solutionhead ...
-\newtcolorbox{axexercise}[2]{bookbox=bookdef,
+% The box is not split between two pages, and at least the first lines of
+% the solution stay on its page.
+\newtcolorbox{axexercise}[2]{bookbox=bookdef, unbreakable,
+  after={\par\nopagebreak},
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
 % keep the statement of an exercise with the beginning of its solution
 \BeforeBeginEnvironment{axexercise}{\Needspace{10\baselineskip}}

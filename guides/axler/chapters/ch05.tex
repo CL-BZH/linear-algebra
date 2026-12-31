@@ -16,7 +16,8 @@ invariant subspaces, eigenvalues, eigenvectors & 5.1--5.12 &
   \bookref{eigen:def:eigenvalue};
   Theorem~\bookref{eigen:thm:independent} \\
 polynomials applied to operators & 5.13--5.18 &
-  Proposition~\bookref{eigen:prop:evaluation} \\
+  Propositions~\bookref{eigen:prop:evaluation},
+  \bookref{eigen:prop:kernel-image} \\
 existence of eigenvalues over $\C$ & 5.19 &
   Corollary~\bookref{eigen:cor:exists} \\
 minimal polynomial & 5.21--5.32 &
@@ -35,10 +36,11 @@ diagonalisable operators & 5.48--5.65 &
   Theorem~\bookref{triangular:thm:diagonalisable},
   Corollary~\bookref{triangular:cor:distinct} \\
 Gershgorin disks & 5.66--5.67 & not in the book \\
-commuting operators & 5.71--5.78 &
+commuting operators & 5.71--5.80 &
   Lemma~\bookref{triangular:lem:commute},
   Theorems~\bookref{triangular:thm:simultaneous},
   \bookref{triangular:thm:common-eigenvector} \\
+eigenvalues of $S+T$ and $ST$ when $ST=TS$ & 5.81 & not in the book \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -48,33 +50,44 @@ commuting operators & 5.71--5.78 &
 % =====================================================================
 
 \paragraph{No determinants.} Axler proves that the minimal polynomial
-exists and has degree at most $\dim V$ by induction on $\dim V$ (5.22),
-applying the induction hypothesis to $T$ restricted to $\Img q(T)$. The
-book gets a non-zero annihilating polynomial from $\dim\Lin(V)=n^2$
-(Lemma~\bookref{eigen:lem:annihilating}) and the bound $\deg m_T\le n$
-from Cayley--Hamilton (Theorem~\bookref{triangular:thm:cayley-hamilton}),
-after the characteristic polynomial. Axler's route is self-contained and
-short; the book's gives the characteristic polynomial as well.
+exists and has degree at most $\dim V$ by induction on $\dim V$ (5.22):
+he finds a polynomial $q$ with $\Ker q(T)\ne\{0\}$ and applies the induction
+hypothesis to the restriction of $T$ to $\Img q(T)$.
 
-\paragraph{Odd dimension.}\pagelabel{ax5:par:odd} Axler shows that every operator on an
-odd-dimensional real space has an eigenvalue (5.34), via the fact that
-$\Ker(T^2+bT+c\id)$ has even dimension when $b^2<4c$ (5.33). In the book
-the same follows from $\chi_T$: it has odd degree, so it has a real root
-by the intermediate value theorem, and that root is an eigenvalue
-(Theorem~\bookref{eigen:thm:characteristic}). The book proves instead that
-every real operator has an invariant subspace of dimension $1$ or $2$
+The book gets a non-zero annihilating polynomial from $\dim\Lin(V)=n^2$
+(Lemma~\bookref{eigen:lem:annihilating}). The bound $\deg m_T\le n$ comes
+later, from Cayley--Hamilton
+(Theorem~\bookref{triangular:thm:cayley-hamilton}), after the
+characteristic polynomial.
+
+Axler's route is self-contained and short; the book's route also gives the
+characteristic polynomial.
+
+\paragraph{Odd dimension.}\pagelabel{ax5:par:odd} Axler shows that every
+operator on an odd-dimensional real space has an eigenvalue (5.34), from the
+fact that $\Ker(T^2+bT+c\id)$ has even dimension when $b^2<4c$ (5.33).
+
+In the book the same result follows from the characteristic polynomial
+$\chi_T$. It has odd degree, so it has a real root (Exercise~4.9 above, or the
+intermediate value theorem), and this root is an eigenvalue
+(Theorem~\bookref{eigen:thm:characteristic}). The book proves in addition that
+every operator on a non-zero real space of finite dimension has an invariant
+subspace of dimension $1$ or $2$
 (Theorem~\bookref{eigen:thm:real-invariant}).
 
-\paragraph{The same criterion for triangular form.} Axler's 5.44 (an
-upper-triangular matrix exists iff the minimal polynomial is a product of
-factors $z-\lambda$) is exactly
+\paragraph{The same criteria.} Axler's 5.44 (an upper-triangular matrix exists
+if and only if the minimal polynomial is a product of factors $z-\lambda$ with
+$\lambda\in\F$) is the book's
 Theorem~\bookref{triangular:thm:triangularisation}.
-Axler's 5.62 (diagonalisable iff the minimal polynomial has distinct
-linear factors) is part of Theorem~\bookref{triangular:thm:diagonalisable}.
 
-\paragraph{Gershgorin.} Axler's disk theorem (5.67) locates the
-eigenvalues from the entries of a matrix. The book does not prove it;
-Exercise~5A.16 below is a first, cruder version.
+Axler's 5.62 ($T$ is diagonalisable if and only if the minimal polynomial is a
+product of \emph{distinct} factors $z-\lambda$ with $\lambda\in\F$) is part of
+the book's Theorem~\bookref{triangular:thm:diagonalisable}.
+
+\paragraph{Gershgorin.} Axler's disk theorem (5.67) locates the eigenvalues
+from the entries of a matrix. The book does not prove it. Exercise~5A.16
+below gives a first, cruder bound, and Exercises~5D.22 and 5D.23 use the
+theorem.
 
 % =====================================================================
 \section{Points to watch}
@@ -82,1175 +95,2663 @@ Exercise~5A.16 below is a first, cruder version.
 
 \begin{pitfall}[Eigenvalues lie in $\F$]
 For Axler, as in the book, an eigenvalue of an operator on a real space is
-a real number. The non-real roots of the minimal polynomial of a real
+a real number. The non-real zeros of the minimal polynomial of a real
 operator are not eigenvalues of $T$; they are eigenvalues of its
-complexification (Exercises~5A.17--5A.18).
+complexification (Exercises~5A.17, 5A.18 and 5B.27).
 \end{pitfall}
 
 \begin{pitfall}[Infinite dimension]
-Several 5A exercises live on $\Poly(\R)$ or $\F^\infty$. There an injective
+Some operators in the exercises of Section~5A act on $\Poly(\R)$, on
+$\F^\infty$ or on an unspecified $V$. In infinite dimension an injective
 operator need not be invertible, and an operator need not have a minimal
 polynomial. Check each step that uses finite dimension.
+\end{pitfall}
+
+\begin{pitfall}[Hypotheses that are missing in the text]
+\emph{Exercise 5B.4.} The space $V$ is not supposed to be finite-dimensional,
+and then the statement fails for constant polynomials. The operator
+$(Tp)(z)=zp(z)$ on $\Poly(\C)$ has no eigenvalue (Axler 5.20). For the constant
+polynomial $1$ applied to $T$ we get $\id$, which has the eigenvalue $1$. The
+solution below says where finite dimension is used.
+
+\emph{Exercise 5E.6.} The space $V$ must be non-zero: on $V=\{0\}$ the sum of
+the two ranges is always $\{0\}=V$.
+
+\emph{Proof of 5.22.} The induction hypothesis is stated for ``all operators
+on all complex vector spaces of smaller dimension''. It is used for operators
+on spaces over $\F$, which is $\R$ or $\C$: read ``all vector spaces over
+$\F$''.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+In this chapter $\F$ is $\R$ or $\C$, $V$ is a vector space over $\F$, and
+$\id$ is the identity operator (Axler's $I$). Finite dimension is stated where
+it is assumed.
+
 \subsection*{Section 5A}
 
 \begin{axexercise}{5A.1}{}
-Let $U$ be a subspace of $V$ and $T\in\Lin(V)$. Show that $U$ is
-invariant under $T$ if (a) $U\subseteq\Ker T$, or (b) $\Img T\subseteq U$.
+Let $T\in\Lin(V)$ and let $U$ be a subspace of $V$. Prove that $U$ is
+invariant under $T$ if
+\begin{enumerate}[label=(\alph*)]
+  \item $U\subseteq\Ker T$, or
+  \item $\Img T\subseteq U$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Let $u\in U$. (a) $Tu=0\in U$. (b) $Tu\in\Img T\subseteq U$.
+Let $u\in U$. We must show that $Tu\in U$.
 
-\begin{axexercise}{5A.2--5A.3}{}
-Show that a sum of finitely many $T$-invariant subspaces, and the
-intersection of any family of $T$-invariant subspaces, are $T$-invariant.
-\end{axexercise}
-\solutionhead
-If $v=v_1+\dots+v_m$ with $v_k\in V_k$, then $Tv=Tv_1+\dots+Tv_m$ with
-$Tv_k\in V_k$. If $v$ lies in every member of the family, so does $Tv$.
+(a) Here $u\in\Ker T$, so $Tu=0\in U$.
 
-\begin{axexercise}{5A.4}{}
-Prove or refute: if $V$ is finite-dimensional, a subspace invariant under
-every operator on $V$ is $\{0\}$ or $V$.
+(b) Here $Tu\in\Img T\subseteq U$.
+
+\begin{axexercise}{5A.2}{Sum of invariant subspaces}
+Let $T\in\Lin(V)$ and let $V_1,\dots,V_m$ be subspaces of $V$ invariant under
+$T$. Prove that $V_1+\dots+V_m$ is invariant under $T$.
 \end{axexercise}
 \solutionhead
-True. Suppose $\{0\}\ne U\ne V$. Take $u\in U$, $u\ne0$, and $w\in V$,
-$w\notin U$. Extend $u$ to a basis of $V$ and let $T$ send $u$ to $w$ and
-the other basis vectors to $0$
-(Theorem~\bookref{linear-maps:thm:basis-values}). Then $Tu=w\notin U$, so
-$U$ is not invariant under $T$.
+Let $v\in V_1+\dots+V_m$, that is, $v=v_1+\dots+v_m$ with $v_k\in V_k$. Then
+\[
+  Tv=Tv_1+\dots+Tv_m,
+\]
+and $Tv_k\in V_k$ because $V_k$ is invariant. Therefore
+$Tv\in V_1+\dots+V_m$.
+
+\begin{axexercise}{5A.3}{Intersection of invariant subspaces}
+Let $T\in\Lin(V)$. Prove that the intersection of every collection of
+subspaces of $V$ invariant under $T$ is invariant under $T$.
+\end{axexercise}
+\solutionhead
+Let $v$ be in the intersection, and let $U$ be any member of the collection.
+Then $v\in U$, so $Tv\in U$ because $U$ is invariant. This holds for every
+member $U$; therefore $Tv$ is in the intersection.
+
+\begin{axexercise}{5A.4}{Subspaces invariant under every operator}
+Prove or give a counterexample: if $V$ is finite-dimensional and $U$ is a
+subspace of $V$ invariant under every operator on $V$, then $U=\{0\}$ or
+$U=V$.
+\end{axexercise}
+\solutionhead
+The statement is true. We show that a subspace $U$ with $\{0\}\ne U\ne V$ is
+not invariant under some operator.
+
+Choose $u\in U$ with $u\ne0$, and $w\in V$ with $w\notin U$. Extend $u$ to a
+basis $u,v_2,\dots,v_n$ of $V$. By the linear map lemma (Axler 3.4, the book's
+Theorem~\bookref{linear-maps:thm:basis-values}) there is $T\in\Lin(V)$ with
+\[
+  Tu=w,\qquad Tv_2=\dots=Tv_n=0 .
+\]
+Then $u\in U$ and $Tu=w\notin U$; therefore $U$ is not invariant under $T$.
 
 \begin{axexercise}{5A.5}{}
-Find the eigenvalues of $T(x,y)=(-3y,x)$ on $\R^2$.
+Let $T\in\Lin(\R^2)$, $T(x,y)=(-3y,x)$. Find the eigenvalues of $T$.
 \end{axexercise}
 \solutionhead
-$T(x,y)=\lambda(x,y)$ means $-3y=\lambda x$ and $x=\lambda y$, hence
-$-3y=\lambda^2y$. If $y=0$ then $x=0$. Otherwise $\lambda^2=-3$, which has
-no real solution. So $T$ has no eigenvalues.
+Let $\lambda\in\R$. The equation $T(x,y)=\lambda(x,y)$ means
+\[
+  -3y=\lambda x\qquad\text{and}\qquad x=\lambda y .
+\]
+Put the second equation into the first: $-3y=\lambda^2y$, that is,
+$(\lambda^2+3)y=0$. Since $\lambda$ is real, $\lambda^2+3>0$, so $y=0$, and then
+$x=\lambda y=0$.
+
+So the only solution is $(x,y)=(0,0)$; therefore $T$ has no eigenvalue.
 
 \begin{axexercise}{5A.6}{}
-Find the eigenvalues and eigenvectors of $T(w,z)=(z,w)$ on $\F^2$.
+Let $T\in\Lin(\F^2)$, $T(w,z)=(z,w)$. Find all eigenvalues and eigenvectors of
+$T$.
 \end{axexercise}
 \solutionhead
-$z=\lambda w$ and $w=\lambda z$ give $w=\lambda^2w$; $w=0$ forces $z=0$,
-so $\lambda^2=1$. The eigenvalue $1$ has eigenvectors $(w,w)$, and $-1$
-has eigenvectors $(w,-w)$, with $w\ne0$.
+The equation $T(w,z)=\lambda(w,z)$ means $z=\lambda w$ and $w=\lambda z$. So
+$w=\lambda^2w$.
+
+If $w=0$, then $z=\lambda w=0$, and $(w,z)$ is not an eigenvector. So for an
+eigenvector $w\ne0$ and $\lambda^2=1$, that is, $\lambda=1$ or $\lambda=-1$.
+
+For $\lambda=1$ the two equations both say $z=w$. The eigenvectors for $1$ are
+the vectors $(w,w)$ with $w\ne0$.
+
+For $\lambda=-1$ they both say $z=-w$. The eigenvectors for $-1$ are the
+vectors $(w,-w)$ with $w\ne0$.
 
 \begin{axexercise}{5A.7}{}
-Same for $T(z_1,z_2,z_3)=(2z_2,0,5z_3)$ on $\F^3$.
+Let $T\in\Lin(\F^3)$, $T(z_1,z_2,z_3)=(2z_2,0,5z_3)$. Find all eigenvalues and
+eigenvectors of $T$.
 \end{axexercise}
 \solutionhead
-The equations are $2z_2=\lambda z_1$, $0=\lambda z_2$, $5z_3=\lambda z_3$.
-If $\lambda\ne0$: $z_2=0$, then $\lambda z_1=0$ gives $z_1=0$, so
-$z_3\ne0$ and $\lambda=5$. If $\lambda=0$: $z_2=z_3=0$. Eigenvalue $0$
-with eigenvectors $(z_1,0,0)$, eigenvalue $5$ with eigenvectors
-$(0,0,z_3)$, the free coordinate non-zero.
+The equation $T(z_1,z_2,z_3)=\lambda(z_1,z_2,z_3)$ means
+\[
+  2z_2=\lambda z_1,\qquad0=\lambda z_2,\qquad5z_3=\lambda z_3 .
+\]
+
+\emph{Case $\lambda=0$.} The equations say $z_2=0$ and $z_3=0$, and $z_1$ is
+free. So $0$ is an eigenvalue, with the eigenvectors $(z_1,0,0)$, $z_1\ne0$.
+
+\emph{Case $\lambda\ne0$.} The second equation gives $z_2=0$, and the first
+one then gives $z_1=0$. A non-zero solution has $z_3\ne0$, and the third
+equation gives $\lambda=5$. Conversely, for $\lambda=5$ every $(0,0,z_3)$ is a
+solution. So $5$ is an eigenvalue, with the eigenvectors $(0,0,z_3)$,
+$z_3\ne0$.
+
+There is no other eigenvalue.
 
 \begin{axexercise}{5A.8}{}
-If $P^2=P$, every eigenvalue of $P$ is $0$ or $1$.
+Let $P\in\Lin(V)$ with $P^2=P$. Prove that every eigenvalue of $P$ is $0$ or
+$1$.
 \end{axexercise}
 \solutionhead
-If $Pv=\lambda v$ with $v\ne0$, then $\lambda v=Pv=P^2v=\lambda^2v$, so
-$\lambda^2=\lambda$.
+Let $Pv=\lambda v$ with $v\ne0$. Then
+\[
+  \lambda v=Pv=P^2v=P(\lambda v)=\lambda^2v,
+\]
+so $(\lambda-\lambda^2)v=0$. Since $v\ne0$, $\lambda-\lambda^2=
+\lambda(1-\lambda)=0$; therefore $\lambda=0$ or $\lambda=1$.
 
-\begin{axexercise}{5A.9}{}
-Eigenvalues and eigenvectors of differentiation on $\Poly(\R)$.
+\begin{axexercise}{5A.9}{Differentiation}
+Let $T\colon\Poly(\R)\to\Poly(\R)$, $Tp=p'$. Find all eigenvalues and
+eigenvectors of $T$.
 \end{axexercise}
 \solutionhead
-Let $p'=\lambda p$ with $p\ne0$. If $\lambda\ne0$, the two sides have
-degrees $\deg p'<\deg p=\deg\lambda p$ (or $p'=0\ne\lambda p$), which is
-impossible. So $\lambda=0$, and the eigenvectors are the non-zero
+Let $p'=\lambda p$ with $p\ne0$. We compare degrees; recall that
+$\deg0=-\infty$, so in all cases $\deg p'<\deg p$.
+
+If $\lambda\ne0$, then $\deg(\lambda p)=\deg p>\deg p'$, which contradicts
+$p'=\lambda p$. So $\lambda=0$.
+
+For $\lambda=0$ the equation is $p'=0$, whose non-zero solutions are the
+non-zero constant polynomials.
+
+Hence $0$ is the only eigenvalue, and its eigenvectors are the non-zero
 constants.
 
 \begin{axexercise}{5A.10}{}
-Same for $(Tp)(x)=xp'(x)$ on $\Poly_4(\R)$.
+Let $T\in\Lin(\Poly_4(\R))$, $(Tp)(x)=xp'(x)$. Find all eigenvalues and
+eigenvectors of $T$.
 \end{axexercise}
 \solutionhead
-$T(x^k)=kx^k$, so $0,1,2,3,4$ are eigenvalues with eigenvectors $x^k$.
-These are five distinct eigenvalues in a space of dimension $5$, so there
-are no others and each eigenspace is a line
-(Theorem~\bookref{eigen:thm:independent}). The eigenvectors for $k$ are
-the $cx^k$ with $c\ne0$.
+Write $p(x)=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$. Then
+\[
+  (Tp)(x)=\sum_{k=1}^4ka_kx^k,\qquad
+  (Tp-\lambda p)(x)=\sum_{k=0}^4(k-\lambda)a_kx^k .
+\]
+So $Tp=\lambda p$ if and only if $(k-\lambda)a_k=0$ for $k=0,\dots,4$.
 
-\begin{axexercise}{5A.11}{}
-For $V$ finite-dimensional and $\alpha\in\F$, find $\delta>0$ such that
-$T-\lambda\id$ is invertible whenever $0<\abs{\alpha-\lambda}<\delta$.
-\end{axexercise}
-\solutionhead
-$T$ has finitely many eigenvalues. Let $\delta$ be the least
-$\abs{\alpha-\mu}$ over the eigenvalues $\mu\ne\alpha$ (or $\delta=1$ if
-there are none). If $0<\abs{\alpha-\lambda}<\delta$, $\lambda$ is not an
-eigenvalue, so $T-\lambda\id$ is injective, hence invertible since $V$ is
-finite-dimensional.
+If $\lambda\notin\{0,1,2,3,4\}$, all the $a_k$ are $0$, so $\lambda$ is not an
+eigenvalue.
 
-\begin{axexercise}{5A.12}{}
-$V=U\oplus W$ with $U$, $W$ non-zero, and $P(u+w)=u$. Find the eigenvalues
-and eigenvectors of $P$.
-\end{axexercise}
-\solutionhead
-$P(u+w)=\lambda(u+w)$ reads $(1-\lambda)u=\lambda w$. The left side is in
-$U$, the right in $W$, so both are $0$. If $\lambda\notin\{0,1\}$ this
-gives $u=w=0$. For $\lambda=1$: $w=0$, and the eigenvectors are the
-non-zero vectors of $U$. For $\lambda=0$: $u=0$, and they are the non-zero
-vectors of $W$.
+If $\lambda=j\in\{0,1,2,3,4\}$, the condition is $a_k=0$ for all $k\ne j$, and
+$a_j$ is free.
 
-\begin{axexercise}{5A.13}{}
-For $S$ invertible, compare the eigenvalues and eigenvectors of $T$ and
-$S^{-1}TS$.
+Therefore the eigenvalues are $0,1,2,3,4$, and the eigenvectors for $j$ are
+the polynomials $ax^j$ with $a\in\R$, $a\ne0$.
+
+\begin{axexercise}{5A.11}{Near a number, $T-\lambda\id$ is invertible}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $\alpha\in\F$. Prove that
+there is $\delta>0$ such that $T-\lambda\id$ is invertible for all
+$\lambda\in\F$ with $0<\abs{\alpha-\lambda}<\delta$.
 \end{axexercise}
 \solutionhead
-$S^{-1}TSv=\lambda v$ if and only if $T(Sv)=\lambda Sv$, and $Sv\ne0$ iff
-$v\ne0$. So the eigenvalues agree, and $v$ is an eigenvector of $S^{-1}TS$
-iff $Sv$ is an eigenvector of $T$, for the same eigenvalue.
+The operator $T$ has at most $\dim V$ eigenvalues (Axler 5.12), so the set $E$
+of the eigenvalues of $T$ different from $\alpha$ is finite. Put
+\[
+  \delta=\min\{\abs{\alpha-\mu}:\mu\in E\}\quad\text{if }E\ne\emptyset,
+  \qquad\delta=1\quad\text{if }E=\emptyset .
+\]
+Then $\delta>0$.
+
+Let $0<\abs{\alpha-\lambda}<\delta$. Then $\lambda\ne\alpha$, and
+$\lambda\notin E$ by the choice of $\delta$. So $\lambda$ is not an eigenvalue
+of $T$. Since $V$ is finite-dimensional, $T-\lambda\id$ is invertible (Axler
+5.7).
+
+\begin{axexercise}{5A.12}{A projection}
+Let $V=U\oplus W$ with non-zero subspaces $U$ and $W$, and let $P(u+w)=u$ for
+$u\in U$ and $w\in W$. Find all eigenvalues and eigenvectors of $P$.
+\end{axexercise}
+\solutionhead
+Let $v=u+w$ with $u\in U$ and $w\in W$. The equation $Pv=\lambda v$ is
+$u=\lambda u+\lambda w$, that is,
+\[
+  (1-\lambda)u=\lambda w .
+\]
+The left side is in $U$ and the right side in $W$. Since $U\cap W=\{0\}$, the
+equation holds if and only if $(1-\lambda)u=0$ and $\lambda w=0$.
+
+\emph{Case $\lambda\notin\{0,1\}$.} Then $u=0$ and $w=0$, so $v=0$: $\lambda$
+is not an eigenvalue.
+
+\emph{Case $\lambda=1$.} The condition is $w=0$, that is, $v\in U$. Since
+$U\ne\{0\}$, $1$ is an eigenvalue; its eigenvectors are the non-zero vectors of
+$U$.
+
+\emph{Case $\lambda=0$.} The condition is $u=0$, that is, $v\in W$. Since
+$W\ne\{0\}$, $0$ is an eigenvalue; its eigenvectors are the non-zero vectors of
+$W$.
+
+\begin{axexercise}{5A.13}{Similar operators}
+Let $S,T\in\Lin(V)$ with $S$ invertible.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $T$ and $S^{-1}TS$ have the same eigenvalues.
+  \item How are the eigenvectors of $T$ and of $S^{-1}TS$ related?
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $\lambda\in\F$ and $v\in V$. Apply $S$, respectively $S^{-1}$, to both sides
+of an equation to see that
+\[
+  S^{-1}TSv=\lambda v\quad\text{if and only if}\quad T(Sv)=\lambda(Sv).
+\]
+Moreover, $Sv\ne0$ if and only if $v\ne0$, because $S$ is injective. So:
+
+(b) $v$ is an eigenvector of $S^{-1}TS$ for $\lambda$ if and only if $Sv$ is an
+eigenvector of $T$ for $\lambda$. In other words, $S$ maps the eigenvectors of
+$S^{-1}TS$ for $\lambda$ onto those of $T$ for $\lambda$; onto, because each
+$w\in V$ is $S(S^{-1}w)$.
+
+(a) By (b), $\lambda$ has an eigenvector for one of the two operators if and
+only if it has one for the other. Therefore $T$ and $S^{-1}TS$ have the same
+eigenvalues.
 
 \begin{axexercise}{5A.14}{}
-An operator on $\R^4$ with no eigenvalue.
+Give an operator on $\R^4$ that has no (real) eigenvalue.
 \end{axexercise}
 \solutionhead
-$T(x_1,x_2,x_3,x_4)=(-x_2,x_1,-x_4,x_3)$. Then $T^2=-\id$, so
-$Tv=\lambda v$ with $v\ne0$ gives $\lambda^2v=-v$, $\lambda^2=-1$: no real
-$\lambda$.
+Let $T(x_1,x_2,x_3,x_4)=(-x_2,x_1,-x_4,x_3)$, a rotation by a right angle in
+each of two planes. Applying $T$ twice gives
+\[
+  T^2(x_1,x_2,x_3,x_4)=(-x_1,-x_2,-x_3,-x_4),
+\]
+so $T^2=-\id$. If $Tv=\lambda v$ with $v\ne0$, then $-v=T^2v=\lambda^2v$, so
+$\lambda^2=-1$. No real $\lambda$ satisfies this equation; therefore $T$ has no
+eigenvalue.
 
-\begin{axexercise}{5A.15}{}
-For $V$ finite-dimensional, $T$ and its dual $T'$ have the same
+\begin{axexercise}{5A.15}{The dual operator}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $\lambda\in\F$. Show that
+$\lambda$ is an eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue of
+the dual operator $T'\in\Lin(V')$.
+\end{axexercise}
+\solutionhead
+The dual of a sum is the sum of the duals, the dual of $\lambda S$ is $\lambda
+S'$ (Axler 3.120), and the dual of the identity of $V$ is the identity of $V'$.
+So
+\[
+  (T-\lambda\id_V)'=T'-\lambda\id_{V'} .
+\]
+We use this in three steps:
+\begin{itemize}
+  \item $\lambda$ is an eigenvalue of $T$ if and only if $T-\lambda\id_V$ is
+        not surjective (Axler 5.7);
+  \item $T-\lambda\id_V$ is not surjective if and only if its dual
+        $T'-\lambda\id_{V'}$ is not injective (Axler 3.129);
+  \item $T'-\lambda\id_{V'}$ is not injective if and only if $\lambda$ is an
+        eigenvalue of $T'$, by the definition of an eigenvalue.
+\end{itemize}
+Therefore $T$ and $T'$ have the same eigenvalues.
+
+\begin{axexercise}{5A.16}{A first bound on the eigenvalues}
+Let $v_1,\dots,v_n$ be a basis of $V$, let $A$ be the matrix of $T\in\Lin(V)$
+in this basis, and let $\lambda$ be an eigenvalue of $T$. Prove that
+\[
+  \abs\lambda\le n\max\{\abs{A_{jk}}:1\le j,k\le n\}.
+\]
+\end{axexercise}
+\solutionhead
+Let $M$ be the maximum on the right. Let $v=c_1v_1+\dots+c_nv_n$ be an
+eigenvector for $\lambda$. Then
+\[
+  Tv=\sum_{k=1}^nc_kTv_k=\sum_{k=1}^nc_k\sum_{j=1}^nA_{jk}v_j
+  =\sum_{j=1}^n\Bigl(\sum_{k=1}^nA_{jk}c_k\Bigr)v_j .
+\]
+Compare the coefficients of $v_j$ in $\lambda v=Tv$:
+\[
+  \lambda c_j=\sum_{k=1}^nA_{jk}c_k\qquad(j=1,\dots,n).
+\]
+
+Choose $j$ such that $\abs{c_j}$ is the largest of
+$\abs{c_1},\dots,\abs{c_n}$. Since $v\ne0$, $\abs{c_j}>0$. For this $j$,
+\[
+  \abs\lambda\,\abs{c_j}\le\sum_{k=1}^n\abs{A_{jk}}\,\abs{c_k}
+  \le\sum_{k=1}^nM\,\abs{c_j}=nM\abs{c_j} .
+\]
+Divide by $\abs{c_j}>0$: therefore $\abs\lambda\le nM$.
+
+\begin{axexercise}{5A.17}{Real eigenvalues of the complexification}
+Let $\F=\R$, $T\in\Lin(V)$ and $\lambda\in\R$. Prove that $\lambda$ is an
+eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue of the
+complexification $T_\C$.
+\end{axexercise}
+\solutionhead
+Recall that the elements of $V_\C$ are written $u+iv$ with $u,v\in V$, that
+$u+iv=0$ only if $u=v=0$, and that $T_\C(u+iv)=Tu+iTv$.
+
+Let $\lambda$ be an eigenvalue of $T$, with $Tu=\lambda u$ and $u\in V$,
+$u\ne0$. Then
+\[
+  T_\C(u+i0)=Tu+iT0=\lambda u+i0=\lambda(u+i0)
+\]
+and $u+i0\ne0$, so $\lambda$ is an eigenvalue of $T_\C$.
+
+Conversely, let $T_\C(u+iv)=\lambda(u+iv)$ with $u+iv\ne0$. Since $\lambda$ is
+real, $\lambda(u+iv)=\lambda u+i\lambda v$, so
+\[
+  Tu+iTv=\lambda u+i\lambda v .
+\]
+Hence $Tu=\lambda u$ and $Tv=\lambda v$. At least one of $u$ and $v$ is not
+$0$; that vector is an eigenvector of $T$ for $\lambda$.
+
+\begin{axexercise}{5A.18}{Conjugate eigenvalues}
+Let $\F=\R$, $T\in\Lin(V)$ and $\lambda\in\C$. Prove that $\lambda$ is an
+eigenvalue of $T_\C$ if and only if $\conj\lambda$ is an eigenvalue of $T_\C$.
+\end{axexercise}
+\solutionhead
+Write $\lambda=a+bi$ with $a,b\in\R$, and let $T_\C(u+iv)=\lambda(u+iv)$ with
+$u+iv\ne0$. The product by a complex number in $V_\C$ is
+\[
+  (a+bi)(u+iv)=(au-bv)+i(av+bu),
+\]
+so $Tu=au-bv$ and $Tv=av+bu$. Now consider $u-iv=u+i(-v)$, which is not $0$
+either:
+\[
+  T_\C(u-iv)=Tu-iTv=(au-bv)-i(av+bu)=(a-bi)(u-iv).
+\]
+For the last equality, expand $(a-bi)(u-iv)=(au-bv)+i(-av-bu)$.
+
+So if $\lambda$ is an eigenvalue of $T_\C$, then $\conj\lambda$ is one too.
+Apply this implication to $\conj\lambda$ in place of $\lambda$: if
+$\conj\lambda$ is an eigenvalue, then so is $\conj{\conj\lambda}=\lambda$.
+
+\begin{axexercise}{5A.19}{Forward shift}
+Show that $T\in\Lin(\F^\infty)$, $T(z_1,z_2,\dots)=(0,z_1,z_2,\dots)$, has no
+eigenvalue.
+\end{axexercise}
+\solutionhead
+Let $Tz=\lambda z$ with $z=(z_1,z_2,\dots)$. Comparing the coordinates,
+\[
+  0=\lambda z_1\qquad\text{and}\qquad z_k=\lambda z_{k+1}\quad(k\ge1).
+\]
+
+\emph{Case $\lambda=0$.} The second equations give $z_k=0$ for every $k\ge1$,
+so $z=0$.
+
+\emph{Case $\lambda\ne0$.} The first equation gives $z_1=0$. If $z_k=0$, then
+$z_{k+1}=z_k/\lambda=0$. By induction on $k$, all the $z_k$ are $0$, so $z=0$.
+
+In both cases $z=0$; therefore no $\lambda\in\F$ is an eigenvalue.
+
+\begin{axexercise}{5A.20}{Backward shift}
+Let $S\in\Lin(\F^\infty)$, $S(z_1,z_2,z_3,\dots)=(z_2,z_3,\dots)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that every element of $\F$ is an eigenvalue of $S$.
+  \item Find all eigenvectors of $S$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $\lambda\in\F$. The equation $Sz=\lambda z$ means $z_{k+1}=\lambda z_k$ for
+every $k\ge1$. By induction this is equivalent to
+\[
+  z_k=\lambda^{k-1}z_1\quad(k\ge1),\qquad\text{that is,}\qquad
+  z=z_1(1,\lambda,\lambda^2,\lambda^3,\dots).
+\]
+
+(a) The vector $(1,\lambda,\lambda^2,\dots)$ is a solution, and it is not $0$
+because its first coordinate is $1$. Therefore $\lambda$ is an eigenvalue.
+
+(b) The eigenvectors for $\lambda$ are the vectors
+$c(1,\lambda,\lambda^2,\dots)$ with $c\in\F$, $c\ne0$. For $\lambda=0$ they are
+the vectors $(c,0,0,\dots)$.
+
+\begin{axexercise}{5A.21}{The inverse operator}
+Let $T\in\Lin(V)$ be invertible.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\lambda\in\F$, $\lambda\ne0$. Prove that $\lambda$ is an
+        eigenvalue of $T$ if and only if $\frac1\lambda$ is an eigenvalue of
+        $T^{-1}$.
+  \item Prove that $T$ and $T^{-1}$ have the same eigenvectors.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $\lambda\ne0$ and $v\in V$. If $Tv=\lambda v$, apply $T^{-1}$:
+$v=\lambda T^{-1}v$, so $T^{-1}v=\frac1\lambda v$. If $T^{-1}v=\frac1\lambda v$,
+apply $T$: $v=\frac1\lambda Tv$, so $Tv=\lambda v$. Thus
+\[
+  Tv=\lambda v\quad\text{if and only if}\quad T^{-1}v=\tfrac1\lambda v .
+\]
+
+(a) So a vector $v\ne0$ is an eigenvector of $T$ for $\lambda$ if and only if
+it is an eigenvector of $T^{-1}$ for $\frac1\lambda$. Hence one of these
+numbers is an eigenvalue if and only if the other is.
+
+(b) The operators $T$ and $T^{-1}$ are injective, so $0$ is not an eigenvalue
+of $T$ or of $T^{-1}$. So every eigenvector of $T$ belongs to some
+$\lambda\ne0$, and it is an eigenvector of $T^{-1}$ by the equivalence. In the
+same way, an eigenvector of $T^{-1}$ belongs to a number $\mu\ne0$; write
+$\mu=\frac1\lambda$ with $\lambda=\frac1\mu$, and the equivalence shows that it
+is an eigenvector of $T$.
+
+\begin{axexercise}{5A.22}{}
+Let $T\in\Lin(V)$, and let $u$, $w$ be non-zero vectors with $Tu=3w$ and
+$Tw=3u$. Prove that $3$ or $-3$ is an eigenvalue of $T$.
+\end{axexercise}
+\solutionhead
+Add and subtract the two equations:
+\[
+  T(u+w)=3w+3u=3(u+w),\qquad T(u-w)=3w-3u=-3(u-w).
+\]
+The vectors $u+w$ and $u-w$ are not both $0$, since their sum is $2u\ne0$. If
+$u+w\ne0$, it is an eigenvector for $3$. If $u-w\ne0$, it is an eigenvector for
+$-3$.
+
+\begin{axexercise}{5A.23}{$ST$ and $TS$}
+Let $V$ be finite-dimensional and $S,T\in\Lin(V)$. Prove that $ST$ and $TS$
+have the same eigenvalues.
+\end{axexercise}
+\solutionhead
+By symmetry it is enough to show that every eigenvalue $\lambda$ of $ST$ is an
+eigenvalue of $TS$; then exchange $S$ and $T$.
+
+Let $STv=\lambda v$ with $v\ne0$.
+
+\emph{Step 1: $\lambda\ne0$.} Then $Tv\ne0$, since otherwise
+$\lambda v=S(Tv)=0$. And
+\[
+  (TS)(Tv)=T(STv)=T(\lambda v)=\lambda\,Tv .
+\]
+So $Tv$ is an eigenvector of $TS$ for $\lambda$.
+
+\emph{Step 2: $\lambda=0$.} Then $ST$ is not injective, hence not invertible.
+Suppose that $0$ is not an eigenvalue of $TS$. Then $TS$ is injective, so it is
+invertible because $V$ is finite-dimensional (Axler 3.65).
+
+It follows that $S$ is injective ($Sx=0$ gives $TSx=0$, so $x=0$) and that $T$
+is surjective ($y=TS(TS)^{-1}y$). By Axler 3.65 both $S$ and $T$ are
+invertible, and then $ST$ is invertible, a contradiction. Therefore $0$ is an
+eigenvalue of $TS$.
+
+\begin{axexercise}{5A.24}{Rows or columns with sum $1$}
+Let $A$ be an $n\times n$ matrix with entries in $\F$ and let $T\in\Lin(\F^n)$,
+$Tx=Ax$.
+\begin{enumerate}[label=(\alph*)]
+  \item Suppose that the entries of each row of $A$ have the sum $1$. Prove
+        that $1$ is an eigenvalue of $T$.
+  \item Suppose that the entries of each column of $A$ have the sum $1$. Prove
+        that $1$ is an eigenvalue of $T$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $u=(1,1,\dots,1)\ne0$. The $j$-th coordinate of $Tu$ is
+$\sum_{k=1}^nA_{jk}\cdot1=1$. So $Tu=u$, and $u$ is an eigenvector for $1$.
+
+(b) Here an eigenvector is not visible, but the \emph{sum of the coordinates}
+is preserved by $T$. Let $\varphi(x)=x_1+\dots+x_n$, a linear functional on
+$\F^n$. For $x\in\F^n$,
+\[
+  \varphi(Tx)=\sum_{j=1}^n\sum_{k=1}^nA_{jk}x_k
+  =\sum_{k=1}^n\Bigl(\sum_{j=1}^nA_{jk}\Bigr)x_k=\sum_{k=1}^nx_k
+  =\varphi(x).
+\]
+So $\varphi\bigl((T-\id)x\bigr)=0$ for every $x$; that is,
+$\Img(T-\id)\subseteq\Ker\varphi$.
+
+Now $\Ker\varphi\ne\F^n$, because $\varphi(1,0,\dots,0)=1$. So $T-\id$ is not
+surjective; therefore $1$ is an eigenvalue of $T$ (Axler 5.7).
+
+\begin{axexercise}{5A.25}{Sum of two eigenvectors}
+Let $T\in\Lin(V)$, and let $u$, $w$ and $u+w$ be eigenvectors of $T$. Prove
+that $u$ and $w$ correspond to the same eigenvalue.
+\end{axexercise}
+\solutionhead
+Let $Tu=au$, $Tw=bw$ and $T(u+w)=c(u+w)$. Then $au+bw=cu+cw$, so
+\[
+  (a-c)u+(b-c)w=0 .
+\]
+Suppose $a\ne b$. Then the eigenvectors $u$, $w$ correspond to distinct
+eigenvalues, so they are linearly independent (Axler 5.11, the book's
+Theorem~\bookref{eigen:thm:independent}). Hence $a-c=0$ and $b-c=0$, so
+$a=c=b$, a contradiction. Therefore $a=b$.
+
+\begin{axexercise}{5A.26}{Every vector is an eigenvector}
+Let $T\in\Lin(V)$ be such that every non-zero vector of $V$ is an eigenvector
+of $T$. Prove that $T$ is a scalar multiple of the identity.
+\end{axexercise}
+\solutionhead
+If $V=\{0\}$, then $T=0=0\cdot\id$. Let $V\ne\{0\}$. For $v\ne0$ let
+$\lambda_v\in\F$ be the number with $Tv=\lambda_vv$. We show that $\lambda_v$ is
+the same for all $v$. Let $v,w\in V$ be non-zero.
+
+\emph{Case 1: $w=cv$ for some $c\in\F$.} Then
+$Tw=cTv=c\lambda_vv=\lambda_vw$, so $\lambda_w=\lambda_v$.
+
+\emph{Case 2: $w$ is not a multiple of $v$.} Then $v+w\ne0$, so $v$, $w$ and
+$v+w$ are eigenvectors. By Exercise~5A.25, $\lambda_v=\lambda_w$.
+
+So all the $\lambda_v$ are equal to one number $\lambda$, and $Tv=\lambda v$
+for every $v\ne0$, and also for $v=0$. Therefore $T=\lambda\id$.
+
+\begin{axexercise}{5A.27}{Invariant subspaces of one dimension $k$}
+Let $V$ be finite-dimensional, $k\in\{1,\dots,\dim V-1\}$ and $T\in\Lin(V)$.
+Suppose that every subspace of $V$ of dimension $k$ is invariant under $T$.
+Prove that $T$ is a scalar multiple of the identity.
+\end{axexercise}
+\solutionhead
+By Exercise~5A.26 it is enough to show that every $v\ne0$ is an eigenvector,
+that is, that $\spn(v)$ is invariant under $T$. The idea is to write $\spn(v)$
+as an intersection of subspaces of dimension $k$.
+
+\emph{Step 1: the subspaces.} Let $n=\dim V$ and extend $v$ to a basis
+$v,w_2,\dots,w_n$ of $V$. For each set $J\subseteq\{2,\dots,n\}$ with $k-1$
+elements let $U_J$ be the span of $v$ and of the $w_i$ with $i\in J$. Then
+$\dim U_J=k$, so $U_J$ is invariant under $T$.
+
+\emph{Step 2: their intersection is $\spn(v)$.} Every $U_J$ contains $v$.
+Conversely, let $x=av+b_2w_2+\dots+b_nw_n$ be in every $U_J$, and let
+$i\in\{2,\dots,n\}$. The set $\{2,\dots,n\}$ without $i$ has $n-2\ge k-1$
+elements, so there is a $J$ with $k-1$ elements and $i\notin J$. Since
+$x\in U_J$ and the coordinates of $x$ in the basis are unique, $b_i=0$. This
+holds for each $i$; hence $x=av\in\spn(v)$.
+
+\emph{Step 3.} By Exercise~5A.3 the intersection $\spn(v)$ is invariant under
+$T$. So $Tv\in\spn(v)$; therefore $v$ is an eigenvector of $T$.
+
+\begin{axexercise}{5A.28}{Number of eigenvalues}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ has at most
+$1+\dim\Img T$ distinct eigenvalues.
+\end{axexercise}
+\solutionhead
+Let $\lambda_1,\dots,\lambda_m$ be the distinct \emph{non-zero} eigenvalues of
+$T$, with eigenvectors $v_1,\dots,v_m$. Then
+\[
+  v_k=\frac1{\lambda_k}Tv_k=T\Bigl(\frac1{\lambda_k}v_k\Bigr)\in\Img T .
+\]
+The list $v_1,\dots,v_m$ is linearly independent (Axler 5.11), so
+$m\le\dim\Img T$.
+
+Besides these $m$ eigenvalues only $0$ can be an eigenvalue. Therefore $T$ has
+at most $m+1\le1+\dim\Img T$ eigenvalues.
+
+\begin{axexercise}{5A.29}{}
+Let $T\in\Lin(\R^3)$ have the eigenvalues $-4$, $5$ and $\sqrt7$. Prove that
+there is $x\in\R^3$ with $Tx-9x=(-4,5,\sqrt7)$.
+\end{axexercise}
+\solutionhead
+The operator $T$ has at most $\dim\R^3=3$ eigenvalues (Axler 5.12), and three
+are given. So $9$ is not an eigenvalue. Hence $T-9\id$ is surjective (Axler
+5.7), and some $x\in\R^3$ satisfies $(T-9\id)x=(-4,5,\sqrt7)$.
+
+\begin{axexercise}{5A.30}{}
+Let $T\in\Lin(V)$ with $(T-2\id)(T-3\id)(T-4\id)=0$, and let $\lambda$ be an
+eigenvalue of $T$. Prove that $\lambda=2$ or $\lambda=3$ or $\lambda=4$.
+\end{axexercise}
+\solutionhead
+Let $Tv=\lambda v$ with $v\ne0$. For $a\in\F$ we have
+$(T-a\id)v=(\lambda-a)v$. Apply this three times:
+\[
+  0=(T-2\id)(T-3\id)(T-4\id)v=(\lambda-2)(\lambda-3)(\lambda-4)v .
+\]
+Since $v\ne0$, the number $(\lambda-2)(\lambda-3)(\lambda-4)$ is $0$; therefore
+one of its factors is $0$.
+
+\begin{axexercise}{5A.31}{}
+Give an operator $T\in\Lin(\R^2)$ with $T^4=-\id$.
+\end{axexercise}
+\solutionhead
+A rotation by $\pi/4$, done four times, is the rotation by $\pi$, which is
+$-\id$. So let
+\[
+  T(x,y)=\tfrac1{\sqrt2}(x-y,\,x+y).
+\]
+We check. First
+\[
+  T^2(x,y)=\tfrac12\bigl((x-y)-(x+y),\,(x-y)+(x+y)\bigr)=(-y,x),
+\]
+and then $T^4(x,y)=T^2(-y,x)=(-x,-y)$. Therefore $T^4=-\id$.
+
+\begin{axexercise}{5A.32}{}
+Let $T\in\Lin(V)$ have no eigenvalue and satisfy $T^4=\id$. Prove that
+$T^2=-\id$.
+\end{axexercise}
+\solutionhead
+Since $z^4-1=(z-1)(z+1)(z^2+1)$,
+\[
+  0=T^4-\id=(T-\id)(T+\id)(T^2+\id).
+\]
+The numbers $1$ and $-1$ are not eigenvalues of $T$, so $T-\id$ and $T+\id$ are
+injective, and so is their product.
+
+Let $v\in V$. The injective operator $(T-\id)(T+\id)$ sends $(T^2+\id)v$ to
+$0$, so $(T^2+\id)v=0$. This holds for every $v$; therefore $T^2=-\id$. The
+dimension of $V$ was not used.
+
+\begin{axexercise}{5A.33}{Powers}
+Let $T\in\Lin(V)$ and let $m$ be a positive integer.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $T$ is injective if and only if $T^m$ is injective.
+  \item Prove that $T$ is surjective if and only if $T^m$ is surjective.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) If $T$ is injective, then $T^m$ is injective, as a composite of injective
+maps. Conversely, let $T^m$ be injective and let $Tv=0$. Then
+$T^mv=T^{m-1}(Tv)=0$, so $v=0$. Hence $T$ is injective.
+
+(b) If $T$ is surjective, then $T^m$ is surjective, as a composite of
+surjective maps. Conversely, let $T^m$ be surjective and let $w\in V$. There is
+$v\in V$ with $w=T^mv=T(T^{m-1}v)$, so $w\in\Img T$. Hence $T$ is surjective.
+
+\begin{axexercise}{5A.34}{Independent lists are lists of eigenvectors}
+Let $V$ be finite-dimensional and $v_1,\dots,v_m\in V$. Prove that the list
+$v_1,\dots,v_m$ is linearly independent if and only if there is $T\in\Lin(V)$
+such that $v_1,\dots,v_m$ are eigenvectors of $T$ corresponding to distinct
 eigenvalues.
 \end{axexercise}
 \solutionhead
-$(T-\lambda\id)'=T'-\lambda\id$
-(Proposition~\bookref{duality:prop:transpose-algebra}), and an operator
-and its dual have the same rank
-(Theorem~\bookref{duality:thm:transpose-kernel}). So $T-\lambda\id$ is
-not invertible iff $T'-\lambda\id$ is not.
-
-\begin{axexercise}{5A.16}{}
-If $\lambda$ is an eigenvalue of $T$ and $A$ is the matrix of $T$ in some
-basis, then $\abs\lambda\le n\max_{j,k}\abs{A_{jk}}$.
-\end{axexercise}
-\solutionhead
-Let $Tv=\lambda v$, $v=\sum_kc_kv_k\ne0$, and choose $j$ with
-$\abs{c_j}=\max_k\abs{c_k}>0$. Row $j$ of $Tv=\lambda v$ reads
-$\lambda c_j=\sum_kA_{jk}c_k$, so
+Suppose that the list is independent. Extend it to a basis
+$v_1,\dots,v_m,\dots,v_n$ of $V$. By the linear map lemma (Axler 3.4) there is
+$T\in\Lin(V)$ with
 \[
-  \abs\lambda\abs{c_j}\le\sum_k\abs{A_{jk}}\abs{c_k}
-  \le n\max_{j,k}\abs{A_{jk}}\cdot\abs{c_j}.
+  Tv_k=k\,v_k\qquad(k=1,\dots,n).
 \]
-Divide by $\abs{c_j}$.
+The vectors $v_1,\dots,v_m$ are not $0$, so they are eigenvectors of $T$, for
+the distinct eigenvalues $1,\dots,m$.
 
-\begin{axexercise}{5A.17}{}
-For $\F=\R$ and $\lambda\in\R$: $\lambda$ is an eigenvalue of $T$ iff it
-is one of the complexification $T_\C$.
+Conversely, eigenvectors corresponding to distinct eigenvalues are linearly
+independent (Axler 5.11).
+
+\begin{axexercise}{5A.35}{Exponentials are independent}
+Let $\lambda_1,\dots,\lambda_n$ be distinct real numbers. Prove that the list
+$e^{\lambda_1x},\dots,e^{\lambda_nx}$ is linearly independent in the space of
+real functions on $\R$.
 \end{axexercise}
 \solutionhead
-Recall $T_\C(u+iv)=Tu+iTv$. If $Tv=\lambda v$, $v\ne0$, then
-$T_\C(v+i0)=\lambda(v+i0)$. Conversely, if $T_\C(u+iv)=\lambda(u+iv)$ with
-$\lambda$ real, comparing real and imaginary parts gives $Tu=\lambda u$
-and $Tv=\lambda v$, and $u$ or $v$ is non-zero.
-
-\begin{axexercise}{5A.18}{}
-For $\F=\R$: $\lambda\in\C$ is an eigenvalue of $T_\C$ iff
-$\conj\lambda$ is.
-\end{axexercise}
-\solutionhead
-Write $\lambda=a+ib$. $T_\C(u+iv)=\lambda(u+iv)$ means
-$Tu=au-bv$ and $Tv=av+bu$. Then
+Let $f_k(x)=e^{\lambda_kx}$ and $V=\spn(f_1,\dots,f_n)$. The derivative is
 \[
-  T_\C(u-iv)=(au-bv)-i(av+bu)=(a-ib)(u-iv),
+  f_k'=\lambda_kf_k\in V .
 \]
-and $u-iv\ne0$. The converse is the same argument applied to
-$\conj\lambda$.
+So differentiation $Df=f'$ maps $V$ into $V$, and $D$ is an operator on $V$.
+The function $f_k$ is not $0$, and $Df_k=\lambda_kf_k$. So $f_1,\dots,f_n$ are
+eigenvectors of $D$ for distinct eigenvalues; therefore they are linearly
+independent (Axler 5.11).
 
-\begin{axexercise}{5A.19}{}
-The forward shift $T(z_1,z_2,\dots)=(0,z_1,z_2,\dots)$ on $\F^\infty$ has
-no eigenvalue.
+\begin{axexercise}{5A.36}{Cosines are independent}
+Let $\lambda_1,\dots,\lambda_n$ be distinct positive numbers. Prove that the
+list $\cos(\lambda_1x),\dots,\cos(\lambda_nx)$ is linearly independent in the
+space of real functions on $\R$.
 \end{axexercise}
 \solutionhead
-$Tz=\lambda z$ reads $0=\lambda z_1$ and $z_k=\lambda z_{k+1}$. If
-$\lambda=0$, it gives $z=0$. If $\lambda\ne0$, $z_1=0$, and then each
-$z_{k+1}=z_k/\lambda$ is $0$ by induction.
+Let $f_k(x)=\cos(\lambda_kx)$ and $V=\spn(f_1,\dots,f_n)$. Differentiate twice:
+\[
+  f_k'(x)=-\lambda_k\sin(\lambda_kx),\qquad
+  f_k''(x)=-\lambda_k^2\cos(\lambda_kx).
+\]
+So $f_k''=-\lambda_k^2f_k\in V$, and $Lf=f''$ defines an operator $L$ on $V$.
+The function $f_k$ is not $0$, since $f_k(0)=1$; it is an eigenvector of $L$ for
+$-\lambda_k^2$.
 
-\begin{axexercise}{5A.20}{}
-The backward shift $S(z_1,z_2,\dots)=(z_2,z_3,\dots)$: every $\lambda\in\F$
-is an eigenvalue; find the eigenvectors.
+The numbers $\lambda_k$ are positive and distinct, so their squares are
+distinct. Therefore $f_1,\dots,f_n$ are linearly independent (Axler 5.11).
+
+\begin{axexercise}{5A.37}{Multiplication by $T$}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Define
+$\mathcal A\in\Lin(\Lin(V))$ by $\mathcal A(S)=TS$. Prove that $T$ and
+$\mathcal A$ have the same eigenvalues.
 \end{axexercise}
 \solutionhead
-$Sz=\lambda z$ means $z_{k+1}=\lambda z_k$ for all $k$, that is,
-$z=z_1(1,\lambda,\lambda^2,\dots)$. The eigenvectors for $\lambda$ are
-the non-zero multiples of $(1,\lambda,\lambda^2,\dots)$.
+\emph{Eigenvalues of $T$ are eigenvalues of $\mathcal A$.} Let $Tv=\lambda v$
+with $v\ne0$. Then $V\ne\{0\}$, so there is a linear functional $\varphi\ne0$
+on $V$. Define $S\in\Lin(V)$ by $Sx=\varphi(x)v$. Then $S\ne0$, and for every
+$x\in V$
+\[
+  (TS)x=\varphi(x)Tv=\lambda\varphi(x)v=\lambda Sx .
+\]
+So $\mathcal A(S)=\lambda S$ with $S\ne0$.
 
-\begin{axexercise}{5A.21}{}
-For $T$ invertible and $\lambda\ne0$: $\lambda$ is an eigenvalue of $T$
-iff $1/\lambda$ is one of $T^{-1}$; and $T$, $T^{-1}$ have the same
-eigenvectors.
+\emph{Eigenvalues of $\mathcal A$ are eigenvalues of $T$.} Let $TS=\lambda S$
+with $S\ne0$. Choose $x\in V$ with $Sx\ne0$. Then $T(Sx)=\lambda(Sx)$, so $Sx$
+is an eigenvector of $T$ for $\lambda$.
+
+\begin{axexercise}{5A.38}{Quotient operator}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let $U$ be a subspace of $V$
+invariant under $T$. Put $(T/U)(v+U)=Tv+U$ for $v\in V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T/U$ is well defined and is an operator on $V/U$.
+  \item Show that each eigenvalue of $T/U$ is an eigenvalue of $T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$Tv=\lambda v$ iff $v=\lambda T^{-1}v$ iff $T^{-1}v=\lambda^{-1}v$. Neither
-$T$ nor $T^{-1}$ has the eigenvalue $0$ (they are injective), so every
-eigenvector of either is covered by this equivalence.
+(a) \emph{The value does not depend on the representative.} Let $v+U=w+U$.
+Then $v-w\in U$ (Axler 3.101). Since $U$ is invariant, $Tv-Tw=T(v-w)\in U$, so
+$Tv+U=Tw+U$.
 
-\begin{axexercise}{5A.22}{}
-If $Tu=3w$ and $Tw=3u$ for non-zero $u$, $w$, then $3$ or $-3$ is an
-eigenvalue.
+\emph{Linearity.} For $v,w\in V$ and $a,b\in\F$,
+\begin{align*}
+  (T/U)\bigl(a(v+U)+b(w+U)\bigr)&=(T/U)\bigl((av+bw)+U\bigr)\\
+  &=T(av+bw)+U=(aTv+bTw)+U\\
+  &=a(T/U)(v+U)+b(T/U)(w+U).
+\end{align*}
+
+(b) Let $(T/U)(v+U)=\lambda(v+U)$ with $v+U\ne0$, that is, $v\notin U$. This
+equation says that $Tv-\lambda v\in U$. Put
+\[
+  u=(T-\lambda\id)v\in U .
+\]
+Suppose that $\lambda$ is not an eigenvalue of $T$. Then $T-\lambda\id$ is
+injective. It maps $U$ into $U$, because $T$ does. Its restriction to the
+finite-dimensional space $U$ is an injective operator on $U$, hence surjective
+(Axler 3.65). So there is $u_1\in U$ with $(T-\lambda\id)u_1=u$, and
+\[
+  (T-\lambda\id)(v-u_1)=u-u=0 .
+\]
+By injectivity $v=u_1\in U$, which contradicts $v\notin U$. Therefore
+$\lambda$ is an eigenvalue of $T$.
+
+\begin{axexercise}{5A.39}{Invariant hyperplanes}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ has an
+eigenvalue if and only if $V$ has a subspace of dimension $\dim V-1$ that is
+invariant under $T$.
 \end{axexercise}
 \solutionhead
-$T(u+w)=3(u+w)$ and $T(u-w)=-3(u-w)$. If both $u+w$ and $u-w$ were $0$,
-then $2u=0$ and $u=0$. So one of them is an eigenvector.
+Let $n=\dim V$. If $n=0$, both statements are false: $T$ has no eigenvector,
+and no subspace has dimension $-1$. Let $n\ge1$.
 
-\begin{axexercise}{5A.23}{}
-For $V$ finite-dimensional, $ST$ and $TS$ have the same eigenvalues.
+\emph{From an eigenvalue to a subspace.} Let $\lambda$ be an eigenvalue of $T$.
+Then $T-\lambda\id$ is not surjective (Axler 5.7), so
+$\dim\Img(T-\lambda\id)\le n-1$. Extend a basis of $\Img(T-\lambda\id)$ to a
+basis of $V$ and leave out one of the added vectors: the $n-1$ remaining
+vectors span a subspace $W$ of dimension $n-1$ that contains
+$\Img(T-\lambda\id)$. For $w\in W$,
+\[
+  Tw=(T-\lambda\id)w+\lambda w\in W,
+\]
+since both terms are in $W$. So $W$ is invariant under $T$.
+
+\emph{From a subspace to an eigenvalue.} Let $U$ be invariant under $T$ with
+$\dim U=n-1$. Then $V/U$ has dimension $n-(n-1)=1$ (Axler 3.105). Let $v+U$ be
+a non-zero element of $V/U$. It spans $V/U$, so $(T/U)(v+U)=\lambda(v+U)$ for
+some $\lambda\in\F$, and $\lambda$ is an eigenvalue of $T/U$. By
+Exercise~5A.38(b), $\lambda$ is an eigenvalue of $T$.
+
+\begin{axexercise}{5A.40}{Polynomials of similar operators}
+Let $S,T\in\Lin(V)$ with $S$ invertible, and $p\in\Poly(\F)$. Prove that
+$p(STS^{-1})=S\,p(T)\,S^{-1}$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: $\lambda=0$.} If $ST$ is invertible, $T$ is injective and
-$S$ surjective, so both are invertible
-(Theorem~\bookref{linear-maps:thm:operator-invertible}); conversely a
-composite of invertible maps is invertible. So $ST$ is invertible iff $S$
-and $T$ are, iff $TS$ is.
+\emph{Step 1: powers.} We show that $(STS^{-1})^k=ST^kS^{-1}$ for $k\ge0$, by
+induction on $k$. For $k=0$ both sides are $\id$. If the formula holds for $k$,
+then
+\[
+  (STS^{-1})^{k+1}=(ST^kS^{-1})(STS^{-1})=ST^k(S^{-1}S)TS^{-1}
+  =ST^{k+1}S^{-1}.
+\]
 
-\emph{Step 2: $\lambda\ne0$.} If $STv=\lambda v$, $v\ne0$, then $Tv\ne0$
-(else $\lambda v=0$), and $TS(Tv)=T(STv)=\lambda Tv$. By symmetry the
-converse holds.
+\emph{Step 2: polynomials.} Let $p(z)=\sum_{k=0}^ma_kz^k$. Then
+\[
+  p(STS^{-1})=\sum_{k=0}^ma_kST^kS^{-1}
+  =S\Bigl(\sum_{k=0}^ma_kT^k\Bigr)S^{-1}=S\,p(T)\,S^{-1}.
+\]
 
-\begin{axexercise}{5A.24}{}
-For $A\in\Fmn nn$ and $Tx=Ax$: if each row of $A$, or each column of $A$,
-sums to $1$, then $1$ is an eigenvalue.
+\begin{axexercise}{5A.41}{}
+Let $T\in\Lin(V)$, and let $U$ be a subspace of $V$ invariant under $T$. Prove
+that $U$ is invariant under $p(T)$ for every $p\in\Poly(\F)$.
 \end{axexercise}
 \solutionhead
-(a) $A\mathbf 1=\mathbf 1$ for $\mathbf1=(1,\dots,1)$. (b) Then
-$A\tp$ has rows summing to $1$, so $A\tp-I=(A-I)\tp$ is not invertible;
-$A-I$ has the same rank, so it is not invertible either.
-
-\begin{axexercise}{5A.25}{}
-If $u$, $w$ and $u+w$ are eigenvectors, then $u$ and $w$ have the same
-eigenvalue.
-\end{axexercise}
-\solutionhead
-Let $Tu=au$, $Tw=bw$, $T(u+w)=c(u+w)$. Then $(a-c)u+(b-c)w=0$. If $a\ne b$,
-$u$ and $w$ would be independent
-(Theorem~\bookref{eigen:thm:independent}), so $a=c=b$, a contradiction.
-
-\begin{axexercise}{5A.26}{}
-If every non-zero vector is an eigenvector of $T$, then $T$ is a multiple
-of $\id$.
-\end{axexercise}
-\solutionhead
-Write $Tv=\lambda_vv$ for $v\ne0$. If $v$, $w$ are independent, $v+w$ is
-an eigenvector, so $\lambda_v=\lambda_w$ by 5A.25. If $w=cv$, then
-$Tw=cTv=\lambda_vw$. So all $\lambda_v$ equal one $\lambda$, and
-$T=\lambda\id$.
-
-\begin{axexercise}{5A.27}{}
-If $1\le k\le\dim V-1$ and every $k$-dimensional subspace is $T$-invariant,
-then $T$ is a multiple of $\id$.
-\end{axexercise}
-\solutionhead
-Let $v\ne0$; extend it to a basis $v,w_2,\dots,w_n$. For $S\subseteq
-\{2,\dots,n\}$ with $k-1$ elements, $U_S=\spn(v,w_i:i\in S)$ has dimension
-$k$, so it is invariant. A vector $av+\sum_ib_iw_i$ lies in $U_S$ iff
-$b_i=0$ for $i\notin S$. Since $k-1<n-1$, each $i$ lies outside some $S$,
-so $\bigcap_SU_S=\spn(v)$, which is invariant by 5A.3. So $v$ is an
-eigenvector, and 5A.26 concludes.
-
-\begin{axexercise}{5A.28}{}
-$T$ has at most $1+\dim\Img T$ distinct eigenvalues.
-\end{axexercise}
-\solutionhead
-Take eigenvectors $v_1,\dots,v_m$ for the distinct non-zero eigenvalues
-$\lambda_1,\dots,\lambda_m$. Each $v_k=T(v_k/\lambda_k)\in\Img T$, and the
-list is independent, so $m\le\dim\Img T$. Add $1$ for a possible
-eigenvalue $0$.
-
-\begin{axexercise}{5A.29}{}
-If $-4$, $5$, $\sqrt7$ are eigenvalues of $T\in\Lin(\R^3)$, then
-$Tx-9x=(-4,5,\sqrt7)$ has a solution.
-\end{axexercise}
-\solutionhead
-$T$ has at most three eigenvalues, so $9$ is not one. Then $T-9\id$ is
-injective, hence surjective.
-
-\begin{axexercise}{5A.30}{}
-If $(T-2\id)(T-3\id)(T-4\id)=0$, every eigenvalue is $2$, $3$ or $4$.
-\end{axexercise}
-\solutionhead
-For $Tv=\lambda v$, $v\ne0$: $0=(\lambda-2)(\lambda-3)(\lambda-4)v$.
-
-\begin{axexercise}{5A.31}{}
-An operator on $\R^2$ with $T^4=-\id$.
-\end{axexercise}
-\solutionhead
-The rotation by $\pi/4$,
-$\frac1{\sqrt2}\begin{bsmallmatrix}1&-1\\1&1\end{bsmallmatrix}$: four
-times it is the rotation by $\pi$, which is $-\id$.
-
-\begin{axexercise}{5A.32}{}
-If $T$ has no eigenvalue and $T^4=\id$, then $T^2=-\id$.
-\end{axexercise}
-\solutionhead
-$0=T^4-\id=(T-\id)(T+\id)(T^2+\id)$. $T-\id$ and $T+\id$ are injective
-($\pm1$ are not eigenvalues), so their composite is injective, and
-$(T^2+\id)v=0$ for every $v$. No finite dimension is needed.
-
-\begin{axexercise}{5A.33}{}
-$T$ is injective (surjective) iff $T^m$ is.
-\end{axexercise}
-\solutionhead
-Composites of injective (surjective) maps are injective (surjective). If
-$T^m$ is injective and $Tv=0$, then $T^mv=0$, so $v=0$. If $T^m$ is
-surjective, $V=\Img T^m=T(\Img T^{m-1})\subseteq\Img T$.
-
-\begin{axexercise}{5A.34}{}
-In finite dimension, $v_1,\dots,v_m$ is independent iff they are
-eigenvectors of one operator for distinct eigenvalues.
-\end{axexercise}
-\solutionhead
-If independent, extend to a basis $v_1,\dots,v_n$ and let $Tv_k=kv_k$.
-The converse is Theorem~\bookref{eigen:thm:independent}.
-
-\begin{axexercise}{5A.35--5A.36}{}
-For distinct reals $\lambda_k$, the functions $e^{\lambda_kx}$ are
-independent; for distinct positive $\lambda_k$, so are the
-$\cos(\lambda_kx)$.
-\end{axexercise}
-\solutionhead
-Let $V$ be the span of the functions; it is finite-dimensional. $D=d/dx$
-maps $V$ into $V$ in the first case, with $De^{\lambda_kx}=
-\lambda_ke^{\lambda_kx}$: eigenvectors for distinct eigenvalues. In the
-second, $D^2$ maps $V$ into $V$, with $D^2\cos(\lambda_kx)=
--\lambda_k^2\cos(\lambda_kx)$, and the $-\lambda_k^2$ are distinct because
-the $\lambda_k$ are positive and distinct.
-Theorem~\bookref{eigen:thm:independent} concludes in both cases.
-
-\begin{axexercise}{5A.37}{}
-$\mathcal A(S)=TS$ on $\Lin(V)$ has the same eigenvalues as $T$.
-\end{axexercise}
-\solutionhead
-If $Tv=\lambda v$, $v\ne0$, choose a linear form $\varphi\ne0$ and let
-$Sx=\varphi(x)v$. Then $S\ne0$ and $TS=\lambda S$. Conversely, if
-$TS=\lambda S$, $S\ne0$, pick $u$ with $Su\ne0$: $T(Su)=\lambda Su$.
-
-\begin{axexercise}{5A.38}{}
-For $U$ invariant under $T$: (a) $(T/U)(v+U)=Tv+U$ defines an operator on
-$V/U$; (b) each eigenvalue of $T/U$ is one of $T$.
-\end{axexercise}
-\solutionhead
-(a) If $v+U=w+U$, then $v-w\in U$, so $Tv-Tw=T(v-w)\in U$ and
-$Tv+U=Tw+U$. Linearity follows from that of $T$ and of the operations on
-$V/U$.
-
-(b) \emph{Step 1.} Let $(T/U)(v+U)=\lambda(v+U)$ with $v\notin U$; then
-$u:=(T-\lambda\id)v\in U$.
-
-\emph{Step 2.} Suppose $\lambda$ is not an eigenvalue of $T$. Then
-$T-\lambda\id$ is injective, and it maps $U$ into $U$; an injective
-operator on the finite-dimensional $U$ is surjective, so
-$u=(T-\lambda\id)u'$ with $u'\in U$.
-
-\emph{Step 3.} Then $(T-\lambda\id)(v-u')=0$ with $v-u'\ne0$ (as
-$v\notin U$), contradicting Step~2.
-
-\begin{axexercise}{5A.39}{}
-For $V\ne\{0\}$ finite-dimensional: $T$ has an eigenvalue iff some
-subspace of dimension $\dim V-1$ is $T$-invariant.
-\end{axexercise}
-\solutionhead
-If $\lambda$ is an eigenvalue, $\Img(T-\lambda\id)$ has dimension at most
-$n-1$; let $W\supseteq\Img(T-\lambda\id)$ have dimension $n-1$. For $w\in
-W$, $Tw=(T-\lambda\id)w+\lambda w\in W$. Conversely, if $U$ is invariant of
-dimension $n-1$, $V/U$ has dimension $1$, so $T/U$ is a multiple $\mu$ of
-the identity and $\mu$ is an eigenvalue of $T/U$, hence of $T$ by 5A.38.
-
-\begin{axexercise}{5A.40--5A.41}{}
-For $S$ invertible, $p(STS^{-1})=Sp(T)S^{-1}$. A $T$-invariant subspace
-is $p(T)$-invariant for every polynomial $p$.
-\end{axexercise}
-\solutionhead
-$(STS^{-1})^k=ST^kS^{-1}$ (the inner factors $S^{-1}S$ cancel), and both
-sides are linear in $p$. If $T(U)\subseteq U$, then $T^k(U)\subseteq U$ by
-induction, and a linear combination of maps sending $U$ into $U$ does
-too.
+Let $u\in U$. We have $T^0u=u\in U$, and if $T^ku\in U$, then
+$T^{k+1}u=T(T^ku)\in U$ because $U$ is invariant. So $T^ku\in U$ for all
+$k\ge0$. For $p(z)=\sum_{k=0}^ma_kz^k$,
+\[
+  p(T)u=\sum_{k=0}^ma_kT^ku\in U,
+\]
+since $U$ is a subspace.
 
 \begin{axexercise}{5A.42}{}
-$T(x_1,\dots,x_n)=(x_1,2x_2,\dots,nx_n)$ on $\F^n$: (a) eigenvalues and
-eigenvectors; (b) all invariant subspaces.
+Let $T\in\Lin(\F^n)$, $T(x_1,x_2,\dots,x_n)=(x_1,2x_2,\dots,nx_n)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Find all eigenvalues and eigenvectors of $T$.
+  \item Find all subspaces of $\F^n$ invariant under $T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) $Te_k=ke_k$: $n$ distinct eigenvalues in dimension $n$, so the
-eigenvectors for $k$ are the non-zero multiples of $e_k$.
+Let $e_1,\dots,e_n$ be the standard basis; then $Te_k=ke_k$.
 
-(b) The invariant subspaces are the $\spn(e_k:k\in S)$,
-$S\subseteq\{1,\dots,n\}$. These are invariant since $Te_k=ke_k$.
-Conversely let $U$ be invariant. For each $k$ the polynomial
-$p_k=\prod_{j\ne k}(t-j)/(k-j)$ satisfies $p_k(T)x=x_ke_k$. By 5A.41,
-$x\in U$ implies $x_ke_k\in U$ for all $k$. Hence $U=\spn(e_k:e_k\in U)$.
+(a) The equation $Tx=\lambda x$ says that $(k-\lambda)x_k=0$ for each $k$. If
+$\lambda\notin\{1,\dots,n\}$, then $x=0$. If $\lambda=k\in\{1,\dots,n\}$, the
+solutions are the multiples of $e_k$. Therefore the eigenvalues are
+$1,\dots,n$, and the eigenvectors for $k$ are the vectors $ce_k$ with $c\ne0$.
+
+(b) The invariant subspaces are the $2^n$ subspaces
+\[
+  U_J=\spn(e_k:k\in J),\qquad J\subseteq\{1,\dots,n\}.
+\]
+
+\emph{Step 1: each $U_J$ is invariant.} For $k\in J$, $Te_k=ke_k\in U_J$.
+
+\emph{Step 2: polynomials in $T$ that pick one coordinate.} For
+$k\in\{1,\dots,n\}$ let
+\[
+  p_k(z)=\prod_{j\ne k}\frac{z-j}{k-j},
+\]
+the product over the $j\in\{1,\dots,n\}$ different from $k$. Then $p_k(k)=1$
+and $p_k(j)=0$ for $j\ne k$. Since $Te_j=je_j$, we have $p_k(T)e_j=p_k(j)e_j$.
+So for $x=x_1e_1+\dots+x_ne_n$,
+\[
+  p_k(T)x=x_ke_k .
+\]
+
+\emph{Step 3: every invariant subspace is a $U_J$.} Let $U$ be invariant under
+$T$ and let $J=\{k:e_k\in U\}$. Then $U_J\subseteq U$. Conversely, let $x\in U$.
+By Exercise~5A.41 and Step~2, $x_ke_k\in U$ for each $k$. So whenever
+$x_k\ne0$, $e_k\in U$, that is, $k\in J$. Hence $x=\sum_{k\in J}x_ke_k\in U_J$.
+Therefore $U=U_J$.
 
 \begin{axexercise}{5A.43}{}
-If $\dim V>1$, not every operator on $V$ is a polynomial in $T$.
+Let $V$ be finite-dimensional with $\dim V>1$, and $T\in\Lin(V)$. Prove that
+$\{p(T):p\in\Poly(\F)\}\ne\Lin(V)$.
 \end{axexercise}
 \solutionhead
-Any two polynomials in $T$ commute
-(Proposition~\bookref{eigen:prop:evaluation}). But for $\dim V\ge2$ there
-are operators that do not commute: with matrices in a basis,
-$E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}$.
+Any two polynomials in $T$ commute (Axler 5.17, the book's
+Proposition~\bookref{eigen:prop:evaluation}). So it is enough to find two
+operators on $V$ that do not commute.
+
+Let $v_1,v_2,\dots,v_n$ be a basis of $V$, with $n\ge2$. Define $R,S\in\Lin(V)$
+by
+\[
+  Sv_1=v_2,\quad Sv_k=0\ (k\ne1),\qquad
+  Rv_2=v_1,\quad Rv_k=0\ (k\ne2).
+\]
+Then $RSv_1=Rv_2=v_1$, but $SRv_1=S0=0$. So $RS\ne SR$. Therefore $R$ and $S$
+are not both polynomials in $T$, and the set of the $p(T)$ is not all of
+$\Lin(V)$.
 
 \subsection*{Section 5B}
 
-From here on $V$ is finite-dimensional whenever a minimal polynomial is
-mentioned, and $m_T$ denotes the minimal polynomial of $T$.
+When a minimal polynomial is mentioned, $V$ is finite-dimensional and
+$n=\dim V$. We write $m_T$ for the minimal polynomial of $T$, as the book does.
+Recall Axler 5.29: $q(T)=0$ if and only if $q$ is a polynomial multiple of
+$m_T$; we then say that $m_T$ \emph{divides} $q$.
 
 \begin{axexercise}{5B.1}{}
-$9$ is an eigenvalue of $T^2$ iff $3$ or $-3$ is an eigenvalue of $T$.
+Let $T\in\Lin(V)$. Prove that $9$ is an eigenvalue of $T^2$ if and only if $3$
+or $-3$ is an eigenvalue of $T$.
 \end{axexercise}
 \solutionhead
-If $Tv=\pm3v$, then $T^2v=9v$. Conversely let $T^2v=9v$, $v\ne0$, so
-$(T-3\id)(T+3\id)v=0$. If $(T+3\id)v=0$, $-3$ is an eigenvalue. Otherwise
-$w=(T+3\id)v\ne0$ satisfies $Tw=3w$.
+If $Tv=3v$ or $Tv=-3v$ with $v\ne0$, then $T^2v=9v$, so $9$ is an eigenvalue of
+$T^2$.
+
+Conversely, let $T^2v=9v$ with $v\ne0$. Then
+\[
+  (T-3\id)(T+3\id)v=(T^2-9\id)v=0 .
+\]
+Put $w=(T+3\id)v$. If $w=0$, then $Tv=-3v$ and $-3$ is an eigenvalue of $T$. If
+$w\ne0$, then $(T-3\id)w=0$, that is, $Tw=3w$, and $3$ is an eigenvalue of $T$.
 
 \begin{axexercise}{5B.2}{}
-If $V$ is complex and $T$ has no eigenvalue, every non-zero invariant
-subspace is infinite-dimensional.
+Let $V$ be a complex vector space and let $T\in\Lin(V)$ have no eigenvalue.
+Prove that every subspace of $V$ invariant under $T$ is $\{0\}$ or
+infinite-dimensional.
 \end{axexercise}
 \solutionhead
-If $U\ne\{0\}$ were invariant and finite-dimensional, $T|_U$ would have an
-eigenvalue (Corollary~\bookref{eigen:cor:exists}), which is an eigenvalue
-of $T$.
+Let $U$ be an invariant subspace that is finite-dimensional, and suppose
+$U\ne\{0\}$. Then $T|_U$ is an operator on a non-zero finite-dimensional
+complex space, so it has an eigenvalue $\lambda$ (Axler 5.19, the book's
+Corollary~\bookref{eigen:cor:exists}). An eigenvector $u\in U$ of $T|_U$
+satisfies $Tu=\lambda u$, so $\lambda$ is an eigenvalue of $T$, a contradiction.
+
+Therefore a finite-dimensional invariant subspace is $\{0\}$.
 
 \begin{axexercise}{5B.3}{}
-$T(x)=(s,\dots,s)$ with $s=x_1+\dots+x_n$, on $\F^n$: eigenvalues,
-eigenvectors, minimal polynomial.
+Let $n$ be a positive integer and $T\in\Lin(\F^n)$,
+\[
+  T(x_1,\dots,x_n)=(x_1+\dots+x_n,\dots,x_1+\dots+x_n).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Find all eigenvalues and eigenvectors of $T$.
+  \item Find the minimal polynomial of $T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-For $n=1$, $T=\id$ and $m_T=z-1$. Let $n\ge2$ and $\mathbf1=(1,\dots,1)$.
-Then $T\mathbf1=n\mathbf1$, and $\Ker T=\{x:s=0\}$ has dimension $n-1$.
-The eigenvalue $n$ has eigenvectors $c\mathbf1$, $c\ne0$; the eigenvalue
-$0$ has the non-zero $x$ with $s=0$; the two eigenspaces fill $\F^n$, so
-there are no others. Since $Tx=s\mathbf1$, $T^2x=sn\mathbf1=nTx$, so
-$T^2-nT=0$; $T$ is not a multiple of $\id$, so $m_T=z^2-nz$.
+Let $u=(1,\dots,1)$ and $s(x)=x_1+\dots+x_n$. Then $Tx=s(x)u$, and $s(u)=n$.
 
-\begin{axexercise}{5B.4--5B.5}{}
-For $\F=\C$ and $p\in\C[z]$: $\alpha$ is an eigenvalue of $p(T)$ iff
-$\alpha=p(\lambda)$ for an eigenvalue $\lambda$ of $T$. This fails over
-$\R$.
+(a) For $n=1$ we have $T=\id$ on $\F$: the only eigenvalue is $1$, with every
+$x\ne0$ as eigenvector. Let $n\ge2$, and let $Tx=\lambda x$, that is,
+$s(x)u=\lambda x$, with $x\ne0$.
+
+\emph{Case $\lambda=0$.} The equation is $s(x)u=0$, that is, $s(x)=0$. It has
+non-zero solutions, for example $(1,-1,0,\dots,0)$. So $0$ is an eigenvalue; its
+eigenvectors are the $x\ne0$ with $x_1+\dots+x_n=0$.
+
+\emph{Case $\lambda\ne0$.} Then $x=\frac{s(x)}\lambda u$ is a multiple $cu$ of
+$u$, with $c\ne0$. Since $T(cu)=cs(u)u=n\,cu$, we get $\lambda=n$. So $n$ is an
+eigenvalue; its eigenvectors are the vectors $cu=(c,\dots,c)$ with $c\ne0$.
+
+There is no other eigenvalue.
+
+(b) For $n=1$, $T=\id$ and $m_T(z)=z-1$. Let $n\ge2$. For every $x$,
+\[
+  T^2x=T\bigl(s(x)u\bigr)=s(x)Tu=n\,s(x)u=n\,Tx,
+\]
+so $T^2-nT=0$. No polynomial of degree $1$ will do: $T-a\id=0$ would mean that
+$T$ has the single eigenvalue $a$, but $T$ has the two eigenvalues $0$ and $n$.
+Therefore $m_T(z)=z^2-nz$.
+
+\begin{axexercise}{5B.4}{Eigenvalues of $p(T)$}
+Let $\F=\C$, $T\in\Lin(V)$, $p\in\Poly(\C)$ and $\alpha\in\C$. Prove that
+$\alpha$ is an eigenvalue of $p(T)$ if and only if $\alpha=p(\lambda)$ for some
+eigenvalue $\lambda$ of $T$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} If $Tv=\lambda v$, $v\ne0$, then $p(T)v=p(\lambda)v$.
+\emph{Step 1: ``if''.} Let $Tv=\lambda v$ with $v\ne0$. Then $T^kv=\lambda^kv$
+for $k\ge0$, so for $p(z)=\sum_ka_kz^k$
+\[
+  p(T)v=\sum_ka_kT^kv=\sum_ka_k\lambda^kv=p(\lambda)v .
+\]
+Hence $p(\lambda)$ is an eigenvalue of $p(T)$.
 
-\emph{Step 2: $p$ not constant.} Factor $p-\alpha=c\prod_j(z-\mu_j)$ with
-$c\ne0$ (Corollary~\bookref{eigen:cor:factor-C}). If $p(T)-\alpha\id=
-c\prod_j(T-\mu_j\id)$ is not injective, one factor $T-\mu_j\id$ is not
-injective, so $\lambda=\mu_j$ is an eigenvalue with $p(\lambda)=\alpha$.
+\emph{Step 2: ``only if'', for $p$ not constant.} Let $\alpha$ be an eigenvalue
+of $p(T)$. The polynomial $p-\alpha$ is not constant, so by Axler 4.13 (the
+book's Corollary~\bookref{eigen:cor:factor-C})
+\[
+  p(z)-\alpha=c(z-\mu_1)\cdots(z-\mu_m),\qquad c\ne0,\ m\ge1,
+\]
+and
+\[
+  p(T)-\alpha\id=c(T-\mu_1\id)\cdots(T-\mu_m\id).
+\]
+The left side is not injective. A product of injective operators is injective,
+so at least one factor $T-\mu_j\id$ is not injective. Then $\lambda=\mu_j$ is an
+eigenvalue of $T$, and $p(\lambda)-\alpha=0$ because $\mu_j$ is a zero of
+$p-\alpha$. Therefore $\alpha=p(\lambda)$.
 
-\emph{Step 3: $p=c$ constant.} Then $p(T)=c\id$ and $\alpha=c$; one needs
-an eigenvalue $\lambda$ of $T$, which exists when $V$ is finite-dimensional
-and non-zero (and not always otherwise: multiplication by $z$ on
-$\Poly(\C)$ has none).
+\emph{Step 3: ``only if'', for $p=c$ constant.} Here $p(T)=c\id$. If $\alpha$ is
+an eigenvalue of $c\id$, then $V\ne\{0\}$ and $\alpha=c$. Every eigenvalue
+$\lambda$ of $T$ satisfies $p(\lambda)=c=\alpha$, but we need to know that $T$
+has one. This is true if $V$ is finite-dimensional (Axler 5.19). In infinite
+dimension it can fail; see ``Hypotheses that are missing in the text'' in the
+points to watch.
 
-Over $\R$, the rotation $T(x,y)=(-y,x)$ and $p=z^2$ give $p(T)=-\id$ with
-eigenvalue $-1$, while $T$ has no eigenvalue.
+\begin{axexercise}{5B.5}{}
+Give an operator on $\R^2$ that shows that the result of Exercise~5B.4 does not
+hold with $\R$ in place of $\C$.
+\end{axexercise}
+\solutionhead
+Let $T(x,y)=(-y,x)$ and $p(z)=z^2$. Then $p(T)=T^2=-\id$, which has the
+eigenvalue $-1$.
+
+But $T$ has no eigenvalue at all: $Tv=\lambda v$ with $v\ne0$ gives
+$-v=T^2v=\lambda^2v$, so $\lambda^2=-1$, which is not possible for
+$\lambda\in\R$. So $-1$ is not $p(\lambda)$ for an eigenvalue $\lambda$ of $T$.
 
 \begin{axexercise}{5B.6}{}
-Minimal polynomial of $T(w,z)=(-z,w)$ on $\F^2$.
+Let $T\in\Lin(\F^2)$, $T(w,z)=(-z,w)$. Find the minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-$T^2=-\id$ and $T$ is not a multiple of $\id$, so $m_T=z^2+1$.
+We have $T^2(w,z)=T(-z,w)=(-w,-z)$, so $T^2+\id=0$.
 
-\begin{axexercise}{5B.7}{}
-(a) $S$, $T$ on $\F^2$ with $m_{ST}\ne m_{TS}$. (b) If $S$ or $T$ is
-invertible, $m_{ST}=m_{TS}$.
+The operator $T$ is not a multiple of $\id$: $T(1,0)=(0,1)$ is not a multiple of
+$(1,0)$. So no monic polynomial of degree $1$ or $0$ annihilates $T$. Therefore
+the minimal polynomial is $z^2+1$, for $\F=\R$ and for $\F=\C$.
+
+\begin{axexercise}{5B.7}{$ST$ and $TS$}
+\begin{enumerate}[label=(\alph*)]
+  \item Give $S,T\in\Lin(\F^2)$ such that $ST$ and $TS$ have different minimal
+        polynomials.
+  \item Let $V$ be finite-dimensional and $S,T\in\Lin(V)$, at least one of them
+        invertible. Prove that $ST$ and $TS$ have the same minimal polynomial.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) With matrix units, $S=E_{11}$, $T=E_{12}$: $ST=E_{12}\ne0$ with
-$(ST)^2=0$, so $m_{ST}=z^2$; $TS=E_{12}E_{11}=0$, so $m_{TS}=z$.
-(b) If $S$ is invertible, $TS=S^{-1}(ST)S$, so $p(TS)=S^{-1}p(ST)S$
-(5A.40) and the two operators have the same annihilating polynomials. If
-$T$ is invertible, use $ST=T^{-1}(TS)T$.
-
-\begin{axexercise}{5B.8}{}
-Minimal polynomial of the rotation by $1^\circ$ in $\R^2$.
-\end{axexercise}
-\solutionhead
-With $\theta=1^\circ$ the matrix is $\begin{bsmallmatrix}\cos\theta&
--\sin\theta\\\sin\theta&\cos\theta\end{bsmallmatrix}$, and 5B.11 gives
-$T^2-2\cos\theta\,T+\id=0$. $T$ is not a multiple of $\id$, so
-$m_T=z^2-2\cos(1^\circ)z+1$.
-
-\begin{axexercise}{5B.9}{}
-If some matrix of $T$ has rational entries, $m_T$ has rational
-coefficients.
-\end{axexercise}
-\solutionhead
-Let $A$ be that matrix. $\deg m_T$ is the least $k$ such that
-$I,A,\dots,A^k$ are dependent, that is, such that the $n^2\times(k+1)$
-matrix with columns the entries of $I,\dots,A^k$ has rank $\le k$. This
-matrix is rational, and Gauss--Jordan elimination
-(Theorem~\bookref{linear-maps:thm:gauss-jordan}) computes its rank and
-its kernel with rational arithmetic only. So for this $k$ there is a
-rational relation $A^k=-\sum_{j<k}c_jA^j$, and $z^k+\sum_jc_jz^j$ is a
-monic annihilating polynomial of the least degree: it is $m_T$.
-
-\begin{axexercise}{5B.10, 5B.23}{}
-For $n=\dim V$ and $v\in V$: $\spn(v,\dots,T^mv)=\spn(v,\dots,T^{n-1}v)$
-for all $m\ge n-1$, and this space is invariant under $T$.
-\end{axexercise}
-\solutionhead
-\emph{Step 1.} The $n+1$ vectors $v,\dots,T^nv$ are dependent, so there
-is a least $k\le n$ with $T^kv\in U_k:=\spn(v,\dots,T^{k-1}v)$ (for $v=0$,
-$k=0$ and $U_0=\{0\}$).
-
-\emph{Step 2.} $U_k$ is invariant: $T$ maps $T^jv$ to $T^{j+1}v$, which
-is in $U_k$ for $j<k$. So every $T^jv$ lies in $U_k$.
-
-\emph{Step 3.} For $m\ge n-1\ge k-1$:
-$U_k\subseteq\spn(v,\dots,T^{n-1}v)\subseteq\spn(v,\dots,T^mv)\subseteq
-U_k$. All three are equal, and invariant.
-
-\begin{axexercise}{5B.11}{}
-For a $2\times2$ matrix $\begin{bsmallmatrix}a&c\\b&d\end{bsmallmatrix}$
-of $T$: $T^2-(a+d)T+(ad-bc)\id=0$, and $m_T=z-a$ if $b=c=0$, $a=d$, and
-$m_T=z^2-(a+d)z+ad-bc$ otherwise.
-\end{axexercise}
-\solutionhead
-With $A$ the matrix,
+(a) Let $S(x,y)=(x,0)$ and $T(x,y)=(y,0)$. Then
 \[
-  A^2-(a+d)A=\begin{bmatrix}a^2+bc-a^2-ad&ac+cd-ac-cd\\
-  ab+bd-ab-bd&bc+d^2-ad-d^2\end{bmatrix}=-(ad-bc)I.
+  ST(x,y)=S(y,0)=(y,0),\qquad TS(x,y)=T(x,0)=(0,0).
 \]
-$m_T$ has degree $1$ iff $T$ is a multiple of $\id$, that is, iff $b=c=0$
-and $a=d$. Otherwise it has degree $2$ and, by the identity
-$A^2-(a+d)A+(ad-bc)I=0$ just computed, $m_T(z)=z^2-(a+d)z+(ad-bc)$.
+So $TS=0$, whose minimal polynomial is $z$. On the other hand $ST\ne0$ and
+$(ST)^2(x,y)=ST(y,0)=(0,0)$. So $z^2$ annihilates $ST$ and $m_{ST}$ divides
+$z^2$; it is not $1$ or $z$, since $\id\ne0$ and $ST\ne0$. Therefore
+$m_{ST}=z^2$.
+
+(b) Let $S$ be invertible. Then $TS=S^{-1}(ST)S$. By Exercise~5A.40, with
+$S^{-1}$ in place of $S$,
+\[
+  p(TS)=S^{-1}p(ST)S\qquad\text{for every }p\in\Poly(\F).
+\]
+So $p(TS)=0$ if and only if $p(ST)=0$. The two operators are annihilated by the
+same polynomials; therefore they have the same minimal polynomial.
+
+If instead $T$ is invertible, exchange the names of $S$ and $T$.
+
+\begin{axexercise}{5B.8}{Rotation by one degree}
+Let $T\in\Lin(\R^2)$ be the anticlockwise rotation by $1^\circ$. Find the
+minimal polynomial of $T$.
+\end{axexercise}
+\solutionhead
+Let $\theta=1^\circ$. The matrix of $T$ in the standard basis is
+\[
+  \begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},
+\]
+and $T^2$ is the rotation by $2\theta$. The formulas
+$\cos2\theta=2\cos^2\theta-1$ and $\sin2\theta=2\sin\theta\cos\theta$ give
+\[
+  \begin{bmatrix}\cos2\theta&-\sin2\theta\\\sin2\theta&\cos2\theta
+  \end{bmatrix}
+  =2\cos\theta\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+  \end{bmatrix}-\begin{bmatrix}1&0\\0&1\end{bmatrix}.
+\]
+So $T^2-2\cos\theta\,T+\id=0$.
+
+The operator $T$ is not a multiple of $\id$, because $\sin\theta\ne0$. So no
+monic polynomial of degree less than $2$ annihilates $T$. Therefore
+\[
+  m_T(z)=z^2-2\cos(1^\circ)\,z+1 .
+\]
+
+\begin{axexercise}{5B.9}{Rational matrices}
+Let $T\in\Lin(V)$ be such that in some basis of $V$ all the entries of the
+matrix of $T$ are rational. Explain why all the coefficients of the minimal
+polynomial of $T$ are rational.
+\end{axexercise}
+\solutionhead
+Let $A$ be this matrix and $d=\deg m_T$. A polynomial annihilates $T$ if and
+only if it annihilates $A$. So the coefficients $c_0,\dots,c_{d-1}$ of
+$m_T(z)=c_0+c_1z+\dots+c_{d-1}z^{d-1}+z^d$ are a solution of
+\[
+  c_0I+c_1A+\dots+c_{d-1}A^{d-1}=-A^d ,
+\]
+and they are the only solution, since the minimal polynomial is unique (Axler
+5.22).
+
+Read entry by entry, this matrix equation is a system of $n^2$ linear equations
+in the $d$ unknowns $c_0,\dots,c_{d-1}$. The entries of $I,A,\dots,A^d$ are
+rational, so all the coefficients of the system are rational.
+
+Solve the system by Gaussian elimination. Elimination uses only additions,
+subtractions, multiplications and divisions of the coefficients, and these
+operations lead from rational numbers to rational numbers. As the solution is
+unique, there is no free unknown, and elimination computes $c_0,\dots,c_{d-1}$
+from the coefficients of the system. Therefore they are rational.
+
+\begin{axexercise}{5B.10}{Powers of $T$ applied to a vector}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $v\in V$. Prove that
+\[
+  \spn(v,Tv,\dots,T^mv)=\spn(v,Tv,\dots,T^{\dim V-1}v)
+\]
+for all integers $m\ge\dim V-1$.
+\end{axexercise}
+\solutionhead
+Let $n=\dim V$, and for $k\ge0$ let $U_k=\spn(v,Tv,\dots,T^{k-1}v)$, the span of
+the first $k$ vectors ($U_0=\{0\}$). We must show that $U_{m+1}=U_n$ for
+$m+1\ge n$.
+
+\emph{Step 1: some $T^kv$ with $k\le n$ is in $U_k$.} The list
+$v,Tv,\dots,T^nv$ has $n+1$ vectors, so it is linearly dependent. By the linear
+dependence lemma (Axler 2.19) one of its vectors is in the span of the previous
+ones: $T^kv\in U_k$ for some $k\in\{0,\dots,n\}$. (For $k=0$ this means $v=0$.)
+
+\emph{Step 2: this $U_k$ is invariant under $T$.} The operator $T$ sends the
+spanning vectors $v,Tv,\dots,T^{k-1}v$ of $U_k$ to $Tv,\dots,T^{k-1}v,T^kv$, and
+all these are in $U_k$, the last one by Step~1. So $T(U_k)\subseteq U_k$.
+
+\emph{Step 3: $T^jv\in U_k$ for every $j\ge0$.} If $k\ge1$, then $v\in U_k$, and
+Step~2 gives $T^jv\in U_k$ by induction on $j$. If $k=0$, then $v=0$ and
+$T^jv=0$.
+
+\emph{Step 4: conclusion.} Let $m\ge n-1$. Since $k\le n\le m+1$, and by Step~3,
+\[
+  U_k\subseteq U_n\subseteq U_{m+1}\subseteq U_k .
+\]
+Therefore the three subspaces are equal, and $U_{m+1}=U_n$.
+
+\begin{axexercise}{5B.11}{Dimension two}
+Let $V$ have dimension $2$, and let the matrix of $T\in\Lin(V)$ in some basis be
+$\begin{bsmallmatrix}a&c\\b&d\end{bsmallmatrix}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T^2-(a+d)T+(ad-bc)\id=0$.
+  \item Show that $m_T(z)=z-a$ if $b=c=0$ and $a=d$, and
+        $m_T(z)=z^2-(a+d)z+(ad-bc)$ otherwise.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $A$ be the matrix. Then
+\[
+  A^2=\begin{bmatrix}a^2+cb&ac+cd\\ba+db&bc+d^2\end{bmatrix},\qquad
+  (a+d)A=\begin{bmatrix}a^2+ad&ac+cd\\ab+bd&ad+d^2\end{bmatrix},
+\]
+and the difference is
+\[
+  A^2-(a+d)A=\begin{bmatrix}bc-ad&0\\0&bc-ad\end{bmatrix}=-(ad-bc)I .
+\]
+So $A^2-(a+d)A+(ad-bc)I=0$, and the same equation holds for $T$.
+
+(b) Since $V\ne\{0\}$, $\deg m_T\ge1$. The degree is $1$ if and only if
+$T=\lambda\id$ for some $\lambda\in\F$, that is, $A=\lambda I$. This holds if
+and only if $b=c=0$ and $a=d$; then $\lambda=a$ and $m_T(z)=z-a$.
+
+Otherwise $\deg m_T\ge2$. By (a) the monic polynomial
+$z^2-(a+d)z+(ad-bc)$ of degree $2$ annihilates $T$; therefore it is $m_T$.
 
 \begin{axexercise}{5B.12}{}
-Minimal polynomial of $T(x)=(x_1,2x_2,\dots,nx_n)$.
+Let $T\in\Lin(\F^n)$, $T(x_1,x_2,\dots,x_n)=(x_1,2x_2,\dots,nx_n)$. Find the
+minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-$(T-\id)\cdots(T-n\id)$ kills each $e_k$, so it is $0$. Each $k$ is an
-eigenvalue, hence a root of $m_T$
-(Theorem~\bookref{eigen:thm:minimal-roots}). So
-$m_T=(z-1)(z-2)\cdots(z-n)$.
+By Exercise~5A.42, $1,2,\dots,n$ are eigenvalues of $T$. So they are zeros of
+$m_T$ (Axler 5.27, the book's Theorem~\bookref{eigen:thm:minimal-roots}), and
+$m_T$ is a multiple of
+\[
+  p(z)=(z-1)(z-2)\cdots(z-n).
+\]
+Since $\deg m_T\le\dim\F^n=n$ (Axler 5.22) and both polynomials are monic,
+$m_T=p$.
 
-\begin{axexercise}{5B.13}{}
-For each $p$ there is exactly one $r$ with $p(T)=r(T)$ and
-$\deg r<\deg m_T$.
+\begin{axexercise}{5B.13}{Remainder modulo $m_T$}
+Let $T\in\Lin(V)$ and $p\in\Poly(\F)$. Prove that there is a unique
+$r\in\Poly(\F)$ with $p(T)=r(T)$ and $\deg r<\deg m_T$.
 \end{axexercise}
 \solutionhead
-Divide: $p=m_Tq+r$, $\deg r<\deg m_T$
-(Theorem~\bookref{eigen:thm:division}); then $p(T)=r(T)$. If also
-$p(T)=r_1(T)$ with $\deg r_1<\deg m_T$, then $(r-r_1)(T)=0$, so $m_T$
-divides $r-r_1$, which has smaller degree: $r=r_1$.
+\emph{Existence.} Divide $p$ by $m_T$ (Axler 4.9): $p=m_Tq+r$ with
+$\deg r<\deg m_T$. Then
+\[
+  p(T)=m_T(T)q(T)+r(T)=0\cdot q(T)+r(T)=r(T).
+\]
 
-\begin{axexercise}{5B.14}{}
-$m_T=4+5z-6z^2-7z^3+2z^4+z^5$; find $m_{T^{-1}}$.
+\emph{Uniqueness.} Let also $p(T)=r_1(T)$ with $\deg r_1<\deg m_T$. Then
+$(r-r_1)(T)=0$, so $r-r_1$ is a multiple of $m_T$ (Axler 5.29). A non-zero
+multiple of $m_T$ has degree at least $\deg m_T$, but
+$\deg(r-r_1)<\deg m_T$. Therefore $r-r_1=0$.
+
+\begin{axexercise}{5B.14}{Minimal polynomial of the inverse}
+Let $V$ be finite-dimensional and let $T\in\Lin(V)$ have the minimal polynomial
+$4+5z-6z^2-7z^3+2z^4+z^5$. Find the minimal polynomial of $T^{-1}$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: a general rule.} Let $m_T=\sum_{k=0}^da_kz^k$ with
-$a_0=m_T(0)\ne0$ (as here; $T$ is invertible). Put
-$\tilde m(z)=z^dm_T(1/z)/a_0=\sum_ka_kz^{d-k}/a_0$, monic of degree $d$.
-Then $\tilde m(T^{-1})=T^{-d}m_T(T)/a_0=0$.
+The constant term of $m_T$ is $4\ne0$, so $T$ is invertible (Axler 5.32).
 
-\emph{Step 2: minimality.} If $r\ne0$ with $r(T^{-1})=0$ had degree $e<d$,
-the same computation with $T^{-1}$ in place of $T$ makes $z^er(1/z)$, a
-non-zero polynomial of degree at most $e$, annihilate $T$: impossible.
+\emph{Step 1: a polynomial that annihilates $T^{-1}$.} Multiply the equation
+\[
+  4\id+5T-6T^2-7T^3+2T^4+T^5=0
+\]
+by $T^{-5}$, and divide by $4$. With $R=T^{-1}$:
+\[
+  R^5+\tfrac54R^4-\tfrac32R^3-\tfrac74R^2+\tfrac12R+\tfrac14\id=0 .
+\]
+So $R=T^{-1}$ is annihilated by a monic polynomial of degree $5$.
 
-\emph{Step 3.} Here
-$m_{T^{-1}}=z^5+\frac54z^4-\frac32z^3-\frac74z^2+\frac12z+\frac14$.
+\emph{Step 2: no smaller degree is possible.} Suppose that a non-zero
+polynomial $r(z)=b_0+b_1z+\dots+b_ez^e$ with $e<5$ satisfies $r(T^{-1})=0$.
+Multiply by $T^e$:
+\[
+  b_0T^e+b_1T^{e-1}+\dots+b_e\id=0 .
+\]
+So a non-zero polynomial of degree at most $e<5=\deg m_T$ annihilates $T$, which
+is not possible.
+
+Therefore
+\[
+  m_{T^{-1}}(z)=z^5+\tfrac54z^4-\tfrac32z^3-\tfrac74z^2+\tfrac12z+\tfrac14 .
+\]
 
 \begin{axexercise}{5B.15}{}
-For $V$ complex of positive dimension, $f(\lambda)=\dim\Img(T-\lambda\id)$
-is not continuous on $\C$.
+Let $V$ be a finite-dimensional complex vector space with $\dim V>0$, and
+$T\in\Lin(V)$. Define $f\colon\C\to\R$ by $f(\lambda)=\dim\Img(T-\lambda\id)$.
+Prove that $f$ is not continuous.
 \end{axexercise}
 \solutionhead
-$f(\lambda)=n$ unless $\lambda$ is an eigenvalue, where $f(\lambda)<n$.
-$T$ has an eigenvalue $\lambda_0$ and only finitely many eigenvalues, so
-$f=n$ at points arbitrarily close to $\lambda_0$, while $f(\lambda_0)<n$.
+Let $n=\dim V$. By Axler 5.7, $f(\lambda)=n$ if $\lambda$ is not an eigenvalue
+of $T$, and $f(\lambda)\le n-1$ if $\lambda$ is an eigenvalue.
 
-\begin{axexercise}{5B.16}{}
-The companion matrix of $p=a_0+\dots+a_{n-1}z^{n-1}+z^n$ has minimal
-polynomial $p$.
+The operator $T$ has an eigenvalue $\lambda_0$ (Axler 5.19), and it has only
+finitely many eigenvalues (Axler 5.12). So for all large $j$ the number
+$\lambda_j=\lambda_0+\frac1j$ is not an eigenvalue, and $f(\lambda_j)=n$.
+
+Hence $\lambda_j\to\lambda_0$, but $f(\lambda_j)\to n\ne f(\lambda_0)$.
+Therefore $f$ is not continuous at $\lambda_0$.
+
+\begin{axexercise}{5B.16}{Companion matrix}
+Let $a_0,\dots,a_{n-1}\in\F$ and let $T\in\Lin(\F^n)$ be the operator whose
+matrix in the standard basis is
+\[
+  \begin{bmatrix}
+    0&&&&-a_0\\
+    1&0&&&-a_1\\
+    &1&\ddots&&-a_2\\
+    &&\ddots&0&\vdots\\
+    &&&1&-a_{n-1}
+  \end{bmatrix}
+\]
+(zeros everywhere except under the diagonal and in the last column). Show that
+the minimal polynomial of $T$ is
+\[
+  p(z)=a_0+a_1z+\dots+a_{n-1}z^{n-1}+z^n .
+\]
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $Te_j=e_{j+1}$ for $j<n$, so $T^je_1=e_{j+1}$: the vectors
-$e_1,Te_1,\dots,T^{n-1}e_1$ are independent, and no non-zero polynomial
-of degree $<n$ kills $e_1$. So $\deg m_T\ge n$.
+The columns of the matrix say that
+\[
+  Te_j=e_{j+1}\quad(1\le j\le n-1),\qquad
+  Te_n=-a_0e_1-a_1e_2-\dots-a_{n-1}e_n .
+\]
 
-\emph{Step 2.} $T^ne_1=Te_n=-\sum_ka_ke_{k+1}=-\sum_ka_kT^ke_1$, so
-$p(T)e_1=0$, and $p(T)T^je_1=T^jp(T)e_1=0$. So $p(T)=0$ on a basis.
+\emph{Step 1: $\deg m_T\ge n$.} The first equations give $T^je_1=e_{j+1}$ for
+$0\le j\le n-1$. So the vectors $e_1,Te_1,\dots,T^{n-1}e_1$ are the standard
+basis; they are independent. If $r(z)=b_0+\dots+b_{n-1}z^{n-1}$ satisfies
+$r(T)=0$, then
+\[
+  0=r(T)e_1=b_0e_1+b_1e_2+\dots+b_{n-1}e_n,
+\]
+so $r=0$. Hence no non-zero polynomial of degree less than $n$ annihilates $T$.
 
-\emph{Step 3.} $p$ is monic of degree $n\le\deg m_T$ with $p(T)=0$, so
-$p=m_T$. (Compare Lemma~\bookref{triangular:lem:companion}, which
-computes the characteristic polynomial.)
+\emph{Step 2: $p(T)=0$.} The last column gives
+\[
+  T^ne_1=Te_n=-a_0e_1-a_1Te_1-\dots-a_{n-1}T^{n-1}e_1,
+\]
+that is, $p(T)e_1=0$. Since polynomials in $T$ commute,
+\[
+  p(T)e_{j+1}=p(T)T^je_1=T^jp(T)e_1=0\qquad(0\le j\le n-1).
+\]
+So $p(T)$ is $0$ on a basis, and $p(T)=0$.
 
-\begin{axexercise}{5B.17--5B.18}{}
-With $p=m_T$: $m_{T-\lambda\id}(z)=p(z+\lambda)$, and for $\lambda\ne0$,
-$m_{\lambda T}(z)=\lambda^{\deg p}p(z/\lambda)$.
+\emph{Step 3.} The polynomial $p$ is monic, of degree $n$, and annihilates $T$;
+by Step~1 no polynomial of smaller degree does, except $0$. Therefore $p=m_T$.
+
+The book computes the characteristic polynomial of this matrix, which is also
+$p$ (Lemma~\bookref{triangular:lem:companion}).
+
+\begin{axexercise}{5B.17}{Minimal polynomial of $T-\lambda\id$}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ with minimal polynomial $p$, and
+$\lambda\in\F$. Show that the minimal polynomial of $T-\lambda\id$ is $q$ with
+$q(z)=p(z+\lambda)$.
 \end{axexercise}
 \solutionhead
-Both candidates are monic of degree $\deg p$ and annihilate the new
-operator: substituting $T-\lambda\id$ for $z$ in $p(z+\lambda)$ gives
-$p(T)=0$, and substituting $\lambda T$ in
-$\lambda^dp(z/\lambda)$ gives $\lambda^dp(T)=0$. If a polynomial $r$ of
-smaller degree annihilated $T-\lambda\id$ (resp.\ $\lambda T$), then
-$r(z-\lambda)$ (resp.\ $r(\lambda z)$), of the same degree, would
-annihilate $T$.
+Let $d=\deg p$. The polynomial $q$ is monic of degree $d$, because
+$(z+\lambda)^d$ has the leading term $z^d$. Replacing $z$ by $T-\lambda\id$ in
+$p(z+\lambda)$ gives
+\[
+  q(T-\lambda\id)=p\bigl((T-\lambda\id)+\lambda\id\bigr)=p(T)=0 .
+\]
 
-\begin{axexercise}{5B.19}{}
-$\dim\{q(T):q\in\F[z]\}=\deg m_T$.
+Suppose that a non-zero polynomial $r$ of degree less than $d$ satisfies
+$r(T-\lambda\id)=0$. Then $s(z)=r(z-\lambda)$ is non-zero, has the same degree
+as $r$, and $s(T)=r(T-\lambda\id)=0$. This contradicts the minimality of
+$d=\deg m_T$.
+
+Therefore $q$ is the minimal polynomial of $T-\lambda\id$.
+
+\begin{axexercise}{5B.18}{Minimal polynomial of $\lambda T$}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ with minimal polynomial $p$, and
+$\lambda\in\F$ with $\lambda\ne0$. Show that the minimal polynomial of
+$\lambda T$ is $q$ with $q(z)=\lambda^{\deg p}\,p\bigl(\frac z\lambda\bigr)$.
 \end{axexercise}
 \solutionhead
-With $d=\deg m_T$, every $q(T)$ is an $r(T)$ with $\deg r<d$ (5B.13), so
-$\id,\dots,T^{d-1}$ span the space; they are independent because a
-relation would be a non-zero polynomial of degree $<d$ killing $T$.
+Let $d=\deg p$ and $p(z)=\sum_{k=0}^da_kz^k$ with $a_d=1$. Then
+\[
+  q(z)=\sum_{k=0}^d\lambda^{d-k}a_kz^k,
+\]
+which is monic of degree $d$. Moreover,
+\[
+  q(\lambda T)=\sum_{k=0}^d\lambda^{d-k}a_k\lambda^kT^k
+  =\lambda^d\sum_{k=0}^da_kT^k=\lambda^dp(T)=0 .
+\]
+
+Suppose that a non-zero polynomial $r$ of degree less than $d$ satisfies
+$r(\lambda T)=0$. Then $s(z)=r(\lambda z)$ is non-zero, has the same degree as
+$r$ (as $\lambda\ne0$), and $s(T)=r(\lambda T)=0$. This contradicts the
+minimality of $d$.
+
+Therefore $q$ is the minimal polynomial of $\lambda T$.
+
+\begin{axexercise}{5B.19}{Dimension of the space of the $q(T)$}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let
+$\mathcal E=\{q(T):q\in\Poly(\F)\}$, a subspace of $\Lin(V)$. Prove that
+$\dim\mathcal E=\deg m_T$.
+\end{axexercise}
+\solutionhead
+Let $d=\deg m_T$. We show that $\id,T,\dots,T^{d-1}$ is a basis of $\mathcal E$.
+
+\emph{The list spans $\mathcal E$.} By Exercise~5B.13 each $q(T)$ is equal to
+$r(T)$ for some $r$ of degree less than $d$, and $r(T)$ is a linear combination
+of $\id,T,\dots,T^{d-1}$.
+
+\emph{The list is independent.} Let $b_0\id+b_1T+\dots+b_{d-1}T^{d-1}=0$. Then
+the polynomial $b_0+b_1z+\dots+b_{d-1}z^{d-1}$ annihilates $T$ and has degree
+less than $d$; so it is $0$, and all the $b_k$ are $0$.
+
+The basis has $d$ elements; therefore $\dim\mathcal E=d$.
 
 \begin{axexercise}{5B.20}{}
-If $T\in\Lin(\F^4)$ has eigenvalues $3$, $5$, $8$, then
-$(T-3\id)^2(T-5\id)^2(T-8\id)^2=0$.
+Let $T\in\Lin(\F^4)$ have the eigenvalues $3$, $5$, $8$, and no others. Prove
+that $(T-3\id)^2(T-5\id)^2(T-8\id)^2=0$.
 \end{axexercise}
 \solutionhead
-$m_T$ has $3$, $5$, $8$ among its roots and degree at most $4$, so
-$m_T=(z-3)(z-5)(z-8)s$ with $\deg s\le1$. If $\deg s=1$, $s=z-\mu$ and
-$\mu$ is a root of $m_T$, hence an eigenvalue, so $\mu\in\{3,5,8\}$. In
-all cases $m_T$ divides $(z-3)^2(z-5)^2(z-8)^2$.
+By Axler 5.27, $3$, $5$ and $8$ are zeros of $m_T$. So
+\[
+  m_T(z)=(z-3)(z-5)(z-8)s(z)
+\]
+for a monic polynomial $s$. Since $\deg m_T\le4$ (Axler 5.22), $\deg s\le1$.
 
-\begin{axexercise}{5B.21}{}
+If $\deg s=0$, then $s=1$. If $\deg s=1$, then $s(z)=z-\mu$, and $\mu$ is a zero
+of $m_T$, hence an eigenvalue of $T$; so $\mu$ is $3$, $5$ or $8$.
+
+In every case each of the factors $z-3$, $z-5$, $z-8$ occurs at most twice in
+$m_T$. So $m_T$ divides $q(z)=(z-3)^2(z-5)^2(z-8)^2$; therefore $q(T)=0$.
+
+\begin{axexercise}{5B.21}{Degree and rank}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that
 $\deg m_T\le1+\dim\Img T$.
 \end{axexercise}
 \solutionhead
-$U=\Img T$ is invariant. Let $r=m_{T|_U}$, of degree at most $\dim U$.
-For $v\in V$, $r(T)Tv=r(T|_U)(Tv)=0$. So $zr(z)$ annihilates $T$, and
-$m_T$ divides it.
+The subspace $U=\Img T$ is invariant under $T$ (Axler 5.18). Let $r$ be the
+minimal polynomial of the restriction $T|_U$. By Axler 5.22 its degree is at
+most $\dim U$.
+
+For $v\in V$ the vector $Tv$ is in $U$, so
+\[
+  r(T)Tv=r(T|_U)(Tv)=0 .
+\]
+This says that the polynomial $z\,r(z)$ annihilates $T$. So $m_T$ divides
+$z\,r(z)$; therefore
+\[
+  \deg m_T\le1+\deg r\le1+\dim\Img T .
+\]
 
 \begin{axexercise}{5B.22}{}
-$T$ is invertible iff $\id\in\spn(T,T^2,\dots,T^n)$.
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ is invertible if
+and only if $\id\in\spn(T,T^2,\dots,T^{\dim V})$.
 \end{axexercise}
 \solutionhead
-If $\id=\sum_{k\ge1}c_kT^k=T\cdot\sum_kc_kT^{k-1}$, $T$ has a right
-inverse, so it is surjective, hence invertible. Conversely, if $T$ is
-invertible, $0$ is not an eigenvalue, so $m_T(0)\ne0$
-(Theorem~\bookref{eigen:thm:minimal-roots}). Write $m_T=m_T(0)+zs$ with
-$\deg s\le n-1$; then $\id=-Ts(T)/m_T(0)\in\spn(T,\dots,T^n)$.
+Let $n=\dim V$. If $n=0$, then $T$ is invertible, and $\id=0$ is in the span of
+the empty list. Let $n\ge1$.
+
+\emph{``If''.} Let $\id=c_1T+c_2T^2+\dots+c_nT^n$. Then
+\[
+  \id=T\,(c_1\id+c_2T+\dots+c_nT^{n-1}),
+\]
+so each $v\in V$ is in $\Img T$. So $T$ is surjective, hence invertible (Axler
+3.65).
+
+\emph{``Only if''.} Let $T$ be invertible and write
+$m_T(z)=a_0+a_1z+\dots+a_dz^d$. Then $a_0\ne0$ (Axler 5.32) and $1\le d\le n$
+(Axler 5.22). From $m_T(T)=0$ we get
+\[
+  \id=-\frac1{a_0}\bigl(a_1T+a_2T^2+\dots+a_dT^d\bigr)
+  \in\spn(T,T^2,\dots,T^n).
+\]
+
+\begin{axexercise}{5B.23}{}
+Let $V$ be finite-dimensional with $n=\dim V$, $T\in\Lin(V)$ and $v\in V$. Prove
+that $\spn(v,Tv,\dots,T^{n-1}v)$ is invariant under $T$.
+\end{axexercise}
+\solutionhead
+Let $U=\spn(v,Tv,\dots,T^{n-1}v)$. The operator $T$ sends the spanning vectors
+to $Tv,T^2v,\dots,T^nv$, so $T(U)\subseteq\spn(v,Tv,\dots,T^nv)$. By
+Exercise~5B.10 with $m=n$, this span is $U$. Therefore $T(U)\subseteq U$.
 
 \begin{axexercise}{5B.24}{}
-If $V$ is complex and the eigenvalues of $T$ are exactly $5$ and $6$, then
-$(T-5\id)^{n-1}(T-6\id)^{n-1}=0$.
+Let $V$ be a finite-dimensional complex vector space, and let $T\in\Lin(V)$ have
+the eigenvalues $5$ and $6$ and no others. Prove that
+$(T-5\id)^{\dim V-1}(T-6\id)^{\dim V-1}=0$.
 \end{axexercise}
 \solutionhead
-$m_T=(z-5)^a(z-6)^b$ with $a,b\ge1$ and $a+b\le n$
-(Corollary~\bookref{eigen:cor:factor-C}). So $a,b\le n-1$, and $m_T$
-divides $(z-5)^{n-1}(z-6)^{n-1}$.
+Let $n=\dim V$. Since $\F=\C$, $m_T$ is a product of factors $z-\lambda$ in
+which exactly the eigenvalues of $T$ occur (Axler 5.27(b)). So
+\[
+  m_T(z)=(z-5)^a(z-6)^b\qquad\text{with }a\ge1,\ b\ge1,\ a+b\le n;
+\]
+the last inequality is $\deg m_T\le n$ (Axler 5.22). Hence $a\le n-b\le n-1$ and
+$b\le n-a\le n-1$.
 
-\begin{axexercise}{5B.25}{}
-For $U$ invariant: (a) $m_{T/U}$ divides $m_T$; (b) $m_T$ divides
-$m_{T|_U}m_{T/U}$.
+So $m_T$ divides $(z-5)^{n-1}(z-6)^{n-1}$; therefore
+$(T-5\id)^{n-1}(T-6\id)^{n-1}=0$.
+
+\begin{axexercise}{5B.25}{Restriction and quotient}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let $U$ be a subspace of $V$
+invariant under $T$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $m_T$ is a polynomial multiple of $m_{T/U}$.
+  \item Prove that $m_{T|_U}\,m_{T/U}$ is a polynomial multiple of $m_T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$(T/U)^k(v+U)=T^kv+U$, so $p(T/U)(v+U)=p(T)v+U$ for every $p$.
-(a) $m_T(T/U)=0$. (b) Let $r=m_{T|_U}$, $s=m_{T/U}$. For $v\in V$,
-$s(T)v+U=0$, so $s(T)v\in U$ and $r(T)s(T)v=0$. So $(rs)(T)=0$.
+\emph{Polynomials in $T/U$.} By the definition of $T/U$ and induction on $k$,
+$(T/U)^k(v+U)=T^kv+U$ for all $k\ge0$. Taking linear combinations,
+\[
+  p(T/U)(v+U)=p(T)v+U\qquad\text{for all }p\in\Poly(\F),\ v\in V .
+\]
+
+(a) For $p=m_T$ the right side is $0+U$ for every $v$. So $m_T(T/U)=0$;
+therefore $m_T$ is a multiple of $m_{T/U}$ (Axler 5.29, applied to $T/U$).
+
+(b) Let $r=m_{T|_U}$ and $s=m_{T/U}$, and let $v\in V$. By the formula with
+$p=s$,
+\[
+  s(T)v+U=s(T/U)(v+U)=0+U,
+\]
+so $s(T)v\in U$. On $U$ the operator $r(T)$ is $r(T|_U)=0$. So
+\[
+  (rs)(T)v=r(T)\bigl(s(T)v\bigr)=0 .
+\]
+This holds for every $v\in V$; therefore $(rs)(T)=0$, and $rs$ is a multiple of
+$m_T$.
 
 \begin{axexercise}{5B.26}{}
-For $U$ invariant, the eigenvalues of $T$ are those of $T|_U$ together
-with those of $T/U$.
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let $U$ be a subspace of $V$
+invariant under $T$. Prove that the set of the eigenvalues of $T$ is the union
+of the set of the eigenvalues of $T|_U$ and of the set of the eigenvalues of
+$T/U$.
 \end{axexercise}
 \solutionhead
-Eigenvalues of $T|_U$ are eigenvalues of $T$, and so are those of $T/U$
-(5A.38). Conversely let $Tv=\lambda v$, $v\ne0$. If $v\in U$, $\lambda$
-is an eigenvalue of $T|_U$; otherwise $v+U\ne0$ and
-$(T/U)(v+U)=\lambda(v+U)$.
+An eigenvector of $T|_U$ is an eigenvector of $T$ for the same eigenvalue, so
+the eigenvalues of $T|_U$ are eigenvalues of $T$. The eigenvalues of $T/U$ are
+eigenvalues of $T$ by Exercise~5A.38(b).
 
-\begin{axexercise}{5B.27}{}
-For $\F=\R$, $m_{T_\C}=m_T$.
+Conversely, let $Tv=\lambda v$ with $v\ne0$.
+
+If $v\in U$, then $v$ is an eigenvector of $T|_U$ for $\lambda$.
+
+If $v\notin U$, then $v+U\ne0$ in $V/U$ and
+$(T/U)(v+U)=Tv+U=\lambda(v+U)$, so $\lambda$ is an eigenvalue of $T/U$.
+
+\begin{axexercise}{5B.27}{Complexification}
+Let $\F=\R$, let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that the
+minimal polynomial of $T_\C$ equals the minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} For a real polynomial $p$, $p(T_\C)(u+iv)=p(T)u+ip(T)v$.
-So $m_T(T_\C)=0$, and $m_{T_\C}$ divides $m_T$.
+Let $p$ be the minimal polynomial of $T$ and $q\in\Poly(\C)$ the one of $T_\C$.
 
-\emph{Step 2.} Split $m_{T_\C}=a+ib$ with $a,b\in\R[z]$; $a$ is monic of
-the same degree. For $u\in V$, $0=m_{T_\C}(T_\C)u=a(T)u+i\,b(T)u$, so
-$a(T)u=0$. Hence $a(T)=0$ and $\deg m_T\le\deg a=\deg m_{T_\C}$.
+\emph{Step 1: real polynomials in $T_\C$.} From $T_\C(u+iv)=Tu+iTv$ we get
+$(T_\C)^k(u+iv)=T^ku+iT^kv$ by induction, and hence
+\[
+  f(T_\C)(u+iv)=f(T)u+i\,f(T)v
+\]
+for every polynomial $f$ with real coefficients.
 
-\emph{Step 3.} Two monic polynomials, one dividing the other, of the same
-degree, are equal.
+\emph{Step 2: $q$ divides $p$.} By Step~1, $p(T_\C)=0$, so $p$ is a multiple of
+$q$.
 
-\begin{axexercise}{5B.28}{}
-$m_{T'}=m_T$.
+\emph{Step 3: $\deg p\le\deg q$.} Split the coefficients of $q$ into real and
+imaginary parts: $q=a+ib$ with $a,b\in\Poly(\R)$. Since $q$ is monic, $a$ is
+monic of degree $\deg q$. For $u\in V$, by Step~1,
+\[
+  0=q(T_\C)u=a(T_\C)u+i\,b(T_\C)u=a(T)u+i\,b(T)u ,
+\]
+so $a(T)u=0$. Hence $a(T)=0$, and $\deg p\le\deg a=\deg q$.
+
+\emph{Step 4.} By Steps 2 and 3, $p$ is a multiple of $q$ of the same degree,
+and both are monic. Therefore $p=q$.
+
+\begin{axexercise}{5B.28}{Minimal polynomial of the dual operator}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that the minimal
+polynomial of $T'\in\Lin(V')$ equals the minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-$p(T')=p(T)'$ (Proposition~\bookref{duality:prop:transpose-algebra}), and
-$S'=0$ iff $S=0$, since $S$ and $S'$ have the same rank
-(Theorem~\bookref{duality:thm:transpose-kernel}). So $T$ and $T'$ have the
-same annihilating polynomials.
+\emph{Step 1: $p(T')=p(T)'$ for every $p\in\Poly(\F)$.} By Axler 3.120 (the
+book's Proposition~\bookref{duality:prop:transpose-algebra}) the dual of a
+linear combination is the linear combination of the duals, and
+$(RS)'=S'R'$. So $(T^k)'=(T')^k$ for $k\ge0$, and for $p(z)=\sum_ka_kz^k$
+\[
+  p(T)'=\sum_ka_k(T^k)'=\sum_ka_k(T')^k=p(T').
+\]
 
-\begin{axexercise}{5B.29}{}
-If $\dim V\ge2$, $T$ has an invariant subspace of dimension $2$.
+\emph{Step 2: for $S\in\Lin(V)$, $S'=0$ if and only if $S=0$.} The rank of $S'$
+is the rank of $S$ (Axler 3.130(a), the book's
+Theorem~\bookref{duality:thm:transpose-kernel}), and an operator is $0$ if and
+only if its rank is $0$.
+
+\emph{Step 3.} With $S=p(T)$: $p(T')=0$ if and only if $p(T)=0$. So $T$ and $T'$
+are annihilated by the same polynomials; therefore they have the same minimal
+polynomial.
+
+\begin{axexercise}{5B.29}{Invariant planes}
+Show that every operator on a finite-dimensional vector space of dimension at
+least two has an invariant subspace of dimension two.
 \end{axexercise}
 \solutionhead
-Factor $m_T=LQ$, with $L$ a product of factors $z-\lambda$ and $Q$ a
-product of irreducible real quadratics (empty if $\F=\C$;
-Corollaries~\bookref{eigen:cor:factor-C},~\bookref{eigen:cor:factor-R}).
+We use induction on $n=\dim V\ge2$. For $n=2$ the subspace $V$ itself is
+invariant. Let $n\ge3$, and suppose that the statement holds for operators on
+spaces of dimension $n-1$. Let $T\in\Lin(V)$.
 
-\emph{Case 1: some quadratic factor $q$ has $q(T)$ not injective.} Take
-$v\ne0$ with $q(T)v=0$. Then $\spn(v,Tv)$ is invariant. It has dimension
-$2$: if $Tv=\lambda v$, then $0=q(T)v=q(\lambda)v$, but $q$ has no real
-root.
+\emph{Case 1: $T$ has an eigenvalue.} By Exercise~5A.39, $V$ has an invariant
+subspace $U$ of dimension $n-1\ge2$. By the induction hypothesis $T|_U$ has an
+invariant subspace of dimension $2$, which is also invariant under $T$.
 
-\emph{Case 2: every $q(T)$ is invertible.} Then $Q(T)$ is invertible and
-$0=m_T(T)=Q(T)L(T)$ gives $L(T)=0$. So $m_T$ splits into linear factors,
-$T$ has an upper-triangular matrix in some basis $v_1,\dots,v_n$
-(Theorem~\bookref{triangular:thm:triangularisation}), and
-$\spn(v_1,v_2)$ is invariant
-(Proposition~\bookref{triangular:prop:flag}).
+\emph{Case 2: $T$ has no eigenvalue.} Then $\F=\R$, by Axler 5.19. The minimal
+polynomial $m_T$ has no real zero (Axler 5.27). So its factorisation over $\R$
+(Axler 4.16) has no factor of degree $1$:
+\[
+  m_T=q_1q_2\cdots q_M,\qquad q_k(x)=x^2+b_kx+c_k,\quad b_k^2<4c_k .
+\]
+Since $m_T(T)=0$ is not injective ($V\ne\{0\}$), some $q_k(T)$ is not injective.
+Take $v\ne0$ with $q_k(T)v=0$, that is,
+\[
+  T^2v=-b_kTv-c_kv ,
+\]
+and let $W=\spn(v,Tv)$. Then $Tv\in W$ and $T(Tv)=T^2v\in W$, so $W$ is
+invariant under $T$.
+
+The dimension of $W$ is $2$: otherwise $Tv$ would be a multiple of $v\ne0$, and
+$T$ would have an eigenvalue.
 
 \subsection*{Section 5C}
 
-Throughout, ``$T$ is triangularisable'' means that $T$ has an
-upper-triangular matrix in some basis; by
-Theorem~\bookref{triangular:thm:triangularisation} this happens iff $m_T$
-is a product of factors $z-\lambda$, $\lambda\in\F$.
+``$T$ has an upper-triangular matrix'' is short for: $V$ is finite-dimensional
+and there is a basis of $V$ in which the matrix of $T$ is upper triangular. By
+Axler 5.44 (the book's Theorem~\bookref{triangular:thm:triangularisation}) this
+holds if and only if $m_T$ is a product of factors $z-\lambda$ with
+$\lambda\in\F$. We say then that $m_T$ \emph{splits over} $\F$. The empty
+product $1$ splits: it is the minimal polynomial of the operator on $\{0\}$.
+
+\paragraph{Divisors of a polynomial that splits.}\pagelabel{ax5:par:split}
+We use the following fact in Exercises 5C.12 and 5D.18. \emph{Let
+$p(z)=(z-\lambda_1)\cdots(z-\lambda_m)$ with $\lambda_1,\dots,\lambda_m\in\F$,
+and let $q$ be a monic polynomial that divides $p$. Then $q$ is a product of
+factors $z-\lambda$ with $\lambda\in\F$; if the $\lambda_k$ are distinct, these
+factors are distinct.}
+
+Indeed, let $p=qs$. Factor $q$ and $s$ over $\C$ (Axler 4.13). Together their
+factors form a factorisation of $p$, and by uniqueness they are the
+$z-\lambda_k$, up to the order. So $q$ is the product of some of the
+$z-\lambda_k$. The book proves this for every field in
+Lemma~\bookref{eigen:lem:split-divisor}.
 
 \begin{axexercise}{5C.1}{}
-Prove or refute: if $T^2$ is triangularisable, so is $T$.
+Prove or give a counterexample: if $T\in\Lin(V)$ and $T^2$ has an
+upper-triangular matrix in some basis of $V$, then $T$ has an upper-triangular
+matrix in some basis of $V$.
 \end{axexercise}
 \solutionhead
-False. The rotation $T(x,y)=(-y,x)$ on $\R^2$ has $T^2=-\id$, which is
-diagonal. $T$ has no eigenvalue, while the first vector of a basis giving
-an upper-triangular matrix is an eigenvector.
+The statement is false. Let $T(x,y)=(-y,x)$ on $\R^2$. Then $T^2=-\id$ has a
+diagonal matrix, which is upper triangular, in every basis.
 
-\begin{axexercise}{5C.2}{}
-For upper-triangular $A$, $B$ with diagonals $(\alpha_k)$, $(\beta_k)$,
-$A+B$ and $AB$ are upper triangular with diagonals $(\alpha_k+\beta_k)$
-and $(\alpha_k\beta_k)$.
+If the matrix of $T$ were upper triangular in some basis, its diagonal entries
+would be eigenvalues of $T$ (Axler 5.41). But $T$ has no eigenvalue
+(Exercise~5B.5).
+
+\begin{axexercise}{5C.2}{Sum and product of triangular matrices}
+Let $A$ and $B$ be upper-triangular matrices of the same size, with diagonal
+entries $\alpha_1,\dots,\alpha_n$ and $\beta_1,\dots,\beta_n$. Show that:
+\begin{enumerate}[label=(\alph*)]
+  \item $A+B$ is upper triangular with diagonal entries
+        $\alpha_1+\beta_1,\dots,\alpha_n+\beta_n$;
+  \item $AB$ is upper triangular with diagonal entries
+        $\alpha_1\beta_1,\dots,\alpha_n\beta_n$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-The sum is clear. For $j\ge k$, $(AB)_{jk}=\sum_iA_{ji}B_{ik}$, and a term
-is non-zero only if $j\le i$ and $i\le k$. For $j>k$ there is no such $i$;
-for $j=k$ only $i=j$ remains, giving $\alpha_j\beta_j$.
+Upper triangular means $A_{jk}=0$ and $B_{jk}=0$ for $j>k$.
 
-\begin{axexercise}{5C.3}{}
-If $T$ is invertible with an upper-triangular matrix in $v_1,\dots,v_n$,
-diagonal $\lambda_1,\dots,\lambda_n$, then so is $T^{-1}$, with diagonal
-$1/\lambda_1,\dots,1/\lambda_n$.
+(a) For $j>k$, $(A+B)_{jk}=A_{jk}+B_{jk}=0$. On the diagonal,
+$(A+B)_{jj}=\alpha_j+\beta_j$.
+
+(b) For all $j,k$,
+\[
+  (AB)_{jk}=\sum_{i=1}^nA_{ji}B_{ik}.
+\]
+A term of this sum can be non-zero only if $j\le i$ (otherwise $A_{ji}=0$) and
+$i\le k$ (otherwise $B_{ik}=0$), that is, only for $j\le i\le k$.
+
+If $j>k$, there is no such $i$, so $(AB)_{jk}=0$. If $j=k$, only the term $i=j$
+remains, so $(AB)_{jj}=A_{jj}B_{jj}=\alpha_j\beta_j$.
+
+\begin{axexercise}{5C.3}{Inverse of a triangular matrix}
+Let $T\in\Lin(V)$ be invertible, and let $v_1,\dots,v_n$ be a basis of $V$ in
+which the matrix of $T$ is upper triangular, with $\lambda_1,\dots,\lambda_n$ on
+the diagonal. Show that the matrix of $T^{-1}$ in the same basis is upper
+triangular, with $\frac1{\lambda_1},\dots,\frac1{\lambda_n}$ on the diagonal.
 \end{axexercise}
 \solutionhead
-$U_k=\spn(v_1,\dots,v_k)$ is $T$-invariant
-(Proposition~\bookref{triangular:prop:flag}). $T|_{U_k}$ is injective, so
-$T(U_k)=U_k$, hence $T^{-1}(U_k)=U_k$: the matrix of $T^{-1}$ is upper
-triangular. The product of the two matrices is $I$, so by 5C.2 the
-diagonal entries $\mu_k$ of the second satisfy $\lambda_k\mu_k=1$.
+\emph{Step 1: the matrix of $T^{-1}$ is upper triangular.} Let
+$U_k=\spn(v_1,\dots,v_k)$. By Axler 5.39 (the book's
+Proposition~\bookref{triangular:prop:flag}) $U_k$ is invariant under $T$, that
+is, $T(U_k)\subseteq U_k$. Since $T$ is injective, $\dim T(U_k)=\dim U_k$; so
+$T(U_k)=U_k$. Applying $T^{-1}$ gives $T^{-1}(U_k)=U_k$.
 
-\begin{axexercise}{5C.4--5C.5}{}
-An invertible operator with only zeros on the diagonal of some matrix,
-and a non-invertible one with only non-zero diagonal entries.
+So every $U_k$ is invariant under $T^{-1}$. By Axler 5.39 again, the matrix of
+$T^{-1}$ in the basis $v_1,\dots,v_n$ is upper triangular.
+
+\emph{Step 2: its diagonal.} Let $\mu_1,\dots,\mu_n$ be the diagonal entries of
+the matrix of $T^{-1}$. The product of the matrices of $T$ and of $T^{-1}$ is
+the matrix of $TT^{-1}=\id$, that is, $I$. By Exercise~5C.2(b) its diagonal
+entries are $\lambda_k\mu_k$. So $\lambda_k\mu_k=1$; therefore $\lambda_k\ne0$
+and $\mu_k=\frac1{\lambda_k}$.
+
+\begin{axexercise}{5C.4}{}
+Give an operator whose matrix in some basis has only $0$'s on the diagonal,
+although the operator is invertible.
 \end{axexercise}
 \solutionhead
-$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$ is invertible (it is its
-own inverse). $\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$ has rank
-$1$.
+Let $T(x,y)=(y,x)$ on $\F^2$. Its matrix in the standard basis is
+\[
+  \begin{bmatrix}0&1\\1&0\end{bmatrix},
+\]
+and $T$ is invertible because $T^2=\id$.
 
-\begin{axexercise}{5C.6}{}
-For $\F=\C$ and $1\le k\le\dim V$, $T$ has a $k$-dimensional invariant
-subspace.
+\begin{axexercise}{5C.5}{}
+Give an operator whose matrix in some basis has only non-zero numbers on the
+diagonal, although the operator is not invertible.
 \end{axexercise}
 \solutionhead
-Take a basis giving an upper-triangular matrix; $\spn(v_1,\dots,v_k)$
-is invariant.
+Let $T(x,y)=(x+y,x+y)$ on $\F^2$. Its matrix in the standard basis is
+\[
+  \begin{bmatrix}1&1\\1&1\end{bmatrix},
+\]
+and $T$ is not injective, since $T(1,-1)=(0,0)$.
 
-\begin{axexercise}{5C.7}{}
-(a) For each $v$ there is a unique monic $p_v$ of least degree with
-$p_v(T)v=0$. (b) $p_v$ divides $m_T$.
+\begin{axexercise}{5C.6}{Invariant subspaces of every dimension}
+Let $\F=\C$, let $V$ be finite-dimensional, $T\in\Lin(V)$ and
+$k\in\{1,\dots,\dim V\}$. Prove that $V$ has a $k$-dimensional subspace
+invariant under $T$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: the set $I_v=\{p:p(T)v=0\}$.} It is a subspace, contains
-$m_T\ne0$, and $pq\in I_v$ whenever $p\in I_v$, since
-$(qp)(T)v=q(T)\bigl(p(T)v\bigr)$.
+By Axler 5.47 there is a basis $v_1,\dots,v_n$ of $V$ in which the matrix of $T$
+is upper triangular. By Axler 5.39 the subspace $\spn(v_1,\dots,v_k)$ is
+invariant under $T$. Its dimension is $k$.
 
-\emph{Step 2: existence and uniqueness.} $I_v$ contains monic polynomials;
-take one, $p_v$, of least degree. A second one of the same degree would
-differ from $p_v$ by an element of $I_v$ of smaller degree, which must
-be $0$.
+\begin{axexercise}{5C.7}{Minimal polynomial of a vector}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$ and $v\in V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that there is a unique monic polynomial $p_v$ of smallest degree
+        with $p_v(T)v=0$.
+  \item Prove that the minimal polynomial of $T$ is a polynomial multiple of
+        $p_v$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $I_v=\{p\in\Poly(\F):p(T)v=0\}$. This set is closed under differences and
+under products with any $s\in\Poly(\F)$:
+\[
+  (p-q)(T)v=p(T)v-q(T)v=0,\qquad(sp)(T)v=s(T)\bigl(p(T)v\bigr)=0
+\]
+for $p,q\in I_v$.
 
-\emph{Step 3: divisibility.} For $q\in I_v$ write $q=p_vs+r$ with $\deg
-r<\deg p_v$. Then $r=q-p_vs\in I_v$, so $r=0$. In particular $p_v\mid
-m_T$.
+(a) \emph{Existence.} $I_v$ contains a monic polynomial, namely $m_T$. Choose
+$p_v$ of smallest degree among the monic polynomials of $I_v$.
+
+\emph{Uniqueness.} Let $q\in I_v$ be monic with $\deg q=\deg p_v$. Then
+$p_v-q\in I_v$ has a smaller degree, because the leading terms cancel. If
+$p_v-q$ were not $0$, dividing it by its leading coefficient would give a monic
+element of $I_v$ of smaller degree than $p_v$. Therefore $q=p_v$.
+
+(b) We show more: \emph{every $q\in I_v$ is a multiple of $p_v$}. Divide:
+$q=p_vs+r$ with $\deg r<\deg p_v$. Then $r=q-p_vs\in I_v$. As in (a), $r\ne0$
+would give a monic element of $I_v$ of smaller degree than $p_v$. So $r=0$ and
+$q=p_vs$.
+
+Since $m_T\in I_v$, $m_T$ is a multiple of $p_v$.
 
 \begin{axexercise}{5C.8}{}
-If $T^2v+2Tv=-2v$ for some $v\ne0$: (a) over $\R$, $T$ is not
-triangularisable; (b) over $\C$, $-1+i$ or $-1-i$ is on the diagonal of
-every upper-triangular matrix of $T$.
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let $v\ne0$ be a vector with
+$T^2v+2Tv=-2v$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that if $\F=\R$, then $T$ has no upper-triangular matrix in any
+        basis of $V$.
+  \item Prove that if $\F=\C$ and $A$ is an upper-triangular matrix of $T$ in
+        some basis of $V$, then $-1+i$ or $-1-i$ is on the diagonal of $A$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$q=z^2+2z+2=(z+1)^2+1$ has roots $-1\pm i$, and $q\in I_v$, so $p_v$
-divides $q$ (5C.7), and $p_v\ne1$ as $v\ne0$. (a) Over $\R$, $q$ is
-irreducible, so $p_v=q$ divides $m_T$, which therefore does not split into
-real linear factors. (b) Over $\C$, $p_v$ has a root $-1+i$ or $-1-i$,
-which is a root of $m_T$, hence an eigenvalue, hence on the diagonal of
-every upper-triangular matrix of $T$
-(Lemma~\bookref{triangular:lem:diagonal}).
+The hypothesis is $q(T)v=0$ for
+\[
+  q(z)=z^2+2z+2=(z+1)^2+1,
+\]
+whose complex zeros are $-1+i$ and $-1-i$. Let $p_v$ be the polynomial of
+Exercise~5C.7. By the statement proved in its part (b), $p_v$ divides both $q$
+and $m_T$. Moreover $p_v\ne1$, since $1(T)v=v\ne0$.
 
-\begin{axexercise}{5C.9}{}
-Every complex square matrix $B$ is similar to an upper-triangular one.
-\end{axexercise}
-\solutionhead
-Let $v_1,\dots,v_n$ be a basis of $\C^n$ in which $x\mapsto Bx$ has an
-upper-triangular matrix, and $A$ the matrix with columns $v_k$. Then
-$A^{-1}BA$ is that matrix (Theorem~\bookref{linear-maps:thm:change}).
+(b) Let $\F=\C$. The polynomial $p_v$ is not constant, so it has a zero
+$\mu\in\C$. Since $p_v$ divides $q$, $q(\mu)=0$; so $\mu=-1+i$ or $\mu=-1-i$.
+Since $p_v$ divides $m_T$, $m_T(\mu)=0$; so $\mu$ is an eigenvalue of $T$ (Axler
+5.27). The eigenvalues of $T$ are the diagonal entries of $A$ (Axler 5.41);
+therefore $\mu$ is on the diagonal of $A$.
 
-\begin{axexercise}{5C.10--5C.11}{}
-The matrix is lower triangular iff $\spn(v_k,\dots,v_n)$ is invariant for
-each $k$, iff $Tv_k\in\spn(v_k,\dots,v_n)$ for each $k$. Over $\C$, every
-operator has a lower-triangular matrix.
-\end{axexercise}
-\solutionhead
-Column $k$ of the matrix holds the coordinates of $Tv_k$, so lower
-triangular means $Tv_k\in\spn(v_k,\dots,v_n)$. If this holds for all $k$,
-then for $j\ge k$, $Tv_j\in\spn(v_j,\dots,v_n)\subseteq
-\spn(v_k,\dots,v_n)$, which gives invariance; the converse is clear. Over
-$\C$, take an upper-triangular basis and list it backwards.
+(a) Let $\F=\R$. Then $p_v$ is a real polynomial of degree $1$ or $2$ that
+divides $q$. The degree $1$ is not possible, because $p_v$ would have a real
+zero, which would be a zero of $q$. So $\deg p_v=2$, and $p_v=q$ since both are
+monic. Hence $q$ divides $m_T$, and $m_T(-1+i)=0$.
 
-\begin{axexercise}{5C.12--5C.13}{}
-For $U$ invariant: if $T$ is triangularisable, so are $T|_U$ and $T/U$;
-conversely, if $T|_U$ and $T/U$ are, so is $T$.
+If $T$ had an upper-triangular matrix, $m_T$ would be a product of factors
+$z-\lambda$ with $\lambda\in\R$ (Axler 5.44), and all its complex zeros would be
+real, a contradiction.
+
+\begin{axexercise}{5C.9}{Triangularisation of matrices}
+Let $B$ be a square matrix with complex entries. Prove that there is an
+invertible matrix $A$ with complex entries such that $A^{-1}BA$ is upper
+triangular.
 \end{axexercise}
 \solutionhead
-$m_{T|_U}$ and $m_{T/U}$ divide $m_T$ (5B.25(a) and $m_T(T|_U)=0$), and
-a divisor of a product of linear factors is one too
-(Corollary~\bookref{eigen:cor:roots}, by induction on the degree).
-Conversely $m_T$ divides $m_{T|_U}m_{T/U}$ (5B.25(b)), which is a product
-of linear factors.
+Let $n$ be the size of $B$ and let $T\in\Lin(\C^n)$, $Tx=Bx$. The matrix of $T$
+in the standard basis is $B$.
+
+By Axler 5.47 there is a basis $v_1,\dots,v_n$ of $\C^n$ in which the matrix of
+$T$ is upper triangular. Let $A$ be the matrix whose $k$-th column holds the
+standard coordinates of $v_k$: the change-of-basis matrix from $v_1,\dots,v_n$
+to the standard basis. It is invertible, and by the change-of-basis formula
+(Axler 3.84, the book's Theorem~\bookref{linear-maps:thm:change}) the matrix of
+$T$ in the basis $v_1,\dots,v_n$ is $A^{-1}BA$. Therefore $A^{-1}BA$ is upper
+triangular.
+
+\begin{axexercise}{5C.10}{Lower-triangular matrices}
+Let $T\in\Lin(V)$ and let $v_1,\dots,v_n$ be a basis of $V$. Show that the
+following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item The matrix of $T$ in the basis $v_1,\dots,v_n$ is lower triangular (all
+        the entries above the diagonal are $0$).
+  \item $\spn(v_k,\dots,v_n)$ is invariant under $T$ for each $k=1,\dots,n$.
+  \item $Tv_k\in\spn(v_k,\dots,v_n)$ for each $k=1,\dots,n$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $A$ be the matrix of $T$, so that $Tv_k=\sum_{j=1}^nA_{jk}v_j$, and let
+$W_k=\spn(v_k,\dots,v_n)$. Note that $W_j\subseteq W_k$ for $j\ge k$.
+
+(a) if and only if (c). The matrix is lower triangular if and only if $A_{jk}=0$
+for $j<k$. For a fixed $k$ this says that only $v_k,\dots,v_n$ occur in $Tv_k$,
+that is, $Tv_k\in W_k$, because the coordinates in a basis are unique.
+
+(b) implies (c). $v_k\in W_k$ and $W_k$ is invariant, so $Tv_k\in W_k$.
+
+(c) implies (b). Fix $k$. For $j\ge k$, (c) gives $Tv_j\in W_j\subseteq W_k$. So
+$T$ sends the spanning vectors $v_k,\dots,v_n$ of $W_k$ into $W_k$; therefore
+$W_k$ is invariant.
+
+\begin{axexercise}{5C.11}{}
+Let $\F=\C$, let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ has
+a lower-triangular matrix in some basis of $V$.
+\end{axexercise}
+\solutionhead
+By Axler 5.47 there is a basis $v_1,\dots,v_n$ in which the matrix of $T$ is
+upper triangular; so $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$ (Axler 5.39).
+
+List this basis backwards: $w_1=v_n,\ w_2=v_{n-1},\ \dots,\ w_n=v_1$, that is,
+$w_j=v_{n+1-j}$. Then
+\[
+  Tw_j=Tv_{n+1-j}\in\spn(v_1,\dots,v_{n+1-j})=\spn(w_j,\dots,w_n).
+\]
+By Exercise~5C.10 the matrix of $T$ in the basis $w_1,\dots,w_n$ is lower
+triangular.
+
+\begin{axexercise}{5C.12}{Restriction and quotient}
+Let $V$ be finite-dimensional, let $T\in\Lin(V)$ have an upper-triangular matrix
+in some basis of $V$, and let $U$ be a subspace of $V$ invariant under $T$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $T|_U$ has an upper-triangular matrix in some basis of $U$.
+  \item Prove that $T/U$ has an upper-triangular matrix in some basis of $V/U$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+By Axler 5.44, $m_T$ splits over $\F$.
+
+(a) The minimal polynomial of $T|_U$ divides $m_T$ (Axler 5.31).
+
+(b) The minimal polynomial of $T/U$ divides $m_T$ (Exercise~5B.25(a)).
+
+A monic divisor of a polynomial that splits over $\F$ splits over $\F$
+(p.~\pageref{ax5:par:split}). So both minimal polynomials split over $\F$;
+therefore, by Axler 5.44, $T|_U$ and $T/U$ have upper-triangular matrices.
+
+\begin{axexercise}{5C.13}{}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Suppose that there is a
+subspace $U$ of $V$ invariant under $T$ such that $T|_U$ and $T/U$ have
+upper-triangular matrices in some bases of $U$ and of $V/U$. Prove that $T$ has
+an upper-triangular matrix in some basis of $V$.
+\end{axexercise}
+\solutionhead
+By Axler 5.44 the minimal polynomials of $T|_U$ and of $T/U$ split over $\F$. So
+their product splits over $\F$. By Exercise~5B.25(b), $m_T$ divides this
+product. So $m_T$ splits over $\F$ (p.~\pageref{ax5:par:split}); therefore, by
+Axler 5.44, $T$ has an upper-triangular matrix.
 
 \begin{axexercise}{5C.14}{}
-$T$ is triangularisable iff $T'$ is.
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ has an
+upper-triangular matrix in some basis of $V$ if and only if $T'$ has an
+upper-triangular matrix in some basis of $V'$.
 \end{axexercise}
 \solutionhead
-$m_{T'}=m_T$ (5B.28).
+By Axler 5.44 each of the two statements depends only on the minimal polynomial
+of the operator: it must split over $\F$. The operators $T$ and $T'$ have the
+same minimal polynomial (Exercise~5B.28). Therefore the two statements are
+equivalent.
 
 \subsection*{Section 5D}
 
-The criterion used throughout: $T$ is diagonalisable iff $m_T$ is a
-product of distinct factors $z-\lambda$, $\lambda\in\F$
-(Theorem~\bookref{triangular:thm:diagonalisable}, (a)$\iff$(e)). Since
-$m_T$ divides every annihilating polynomial, it suffices to find one
-annihilating polynomial with distinct linear factors.
+We often use Axler 5.62 (part of the book's
+Theorem~\bookref{triangular:thm:diagonalisable}): $T$ is diagonalisable if and
+only if $m_T$ is a product of \emph{distinct} factors $z-\lambda$ with
+$\lambda\in\F$.
+
+It is enough to know one polynomial $q$ of this form with $q(T)=0$. Then $m_T$
+divides $q$, so $m_T$ is also a product of distinct factors $z-\lambda$
+(p.~\pageref{ax5:par:split}), and $T$ is diagonalisable. We call this \emph{the
+criterion} below; it is the book's
+Corollary~\bookref{triangular:cor:annihilator}.
 
 \begin{axexercise}{5D.1}{}
-Over $\C$: (a) if $T^4=\id$, or (b) if $T^4=T$, then $T$ is
-diagonalisable; (c) $T^4=T^2$ does not suffice.
+Let $V$ be a finite-dimensional complex vector space and $T\in\Lin(V)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that if $T^4=\id$, then $T$ is diagonalisable.
+  \item Prove that if $T^4=T$, then $T$ is diagonalisable.
+  \item Give an operator $T\in\Lin(\C^2)$ with $T^4=T^2$ that is not
+        diagonalisable.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) $z^4-1=(z-1)(z+1)(z-i)(z+i)$. (b) $z^4-z=z(z-1)(z-\omega)(z-\omega^2)$
-with $\omega=e^{2\pi i/3}$. Both have distinct roots. (c)
-$T=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$: $T^2=0$, so $T^4=T^2$,
-but $m_T=z^2$.
+(a) The polynomial
+\[
+  z^4-1=(z-1)(z+1)(z-i)(z+i)
+\]
+annihilates $T$ and is a product of distinct factors. By the criterion $T$ is
+diagonalisable.
 
-\begin{axexercise}{5D.2}{}
-If $T$ has diagonal matrix $A$, each $\lambda$ appears on the diagonal
+(b) Let $\omega=e^{2\pi i/3}$, so that $1$, $\omega$, $\omega^2$ are the three
+distinct zeros of $z^3-1$. The polynomial
+\[
+  z^4-z=z(z^3-1)=z(z-1)(z-\omega)(z-\omega^2)
+\]
+annihilates $T$ and is a product of distinct factors. By the criterion $T$ is
+diagonalisable.
+
+(c) Let $T(x,y)=(y,0)$. Then $T^2(x,y)=T(y,0)=(0,0)$. So $T^2=0$, and
+$T^4=0=T^2$. Since $T\ne0$ and $T^2=0$, $m_T(z)=z^2$. The factor $z$ occurs
+twice; therefore $T$ is not diagonalisable.
+
+\begin{axexercise}{5D.2}{The diagonal and the eigenspaces}
+Let $T\in\Lin(V)$ have a diagonal matrix $A$ in some basis of $V$, and let
+$\lambda\in\F$. Prove that $\lambda$ appears on the diagonal of $A$ precisely
 $\dim\Eig(\lambda,T)$ times.
 \end{axexercise}
 \solutionhead
-With $A=\diag(a_1,\dots,a_n)$ in $v_1,\dots,v_n$,
-$T\sum c_kv_k=\lambda\sum c_kv_k$ iff $(a_k-\lambda)c_k=0$ for all $k$. So
-$\Eig(\lambda,T)=\spn(v_k:a_k=\lambda)$, of dimension
-$\#\{k:a_k=\lambda\}$.
+Let $v_1,\dots,v_n$ be the basis and $a_1,\dots,a_n$ the diagonal entries of
+$A$, so that $Tv_k=a_kv_k$. Let $v=c_1v_1+\dots+c_nv_n$. Then
+\[
+  Tv-\lambda v=\sum_{k=1}^n(a_k-\lambda)c_kv_k .
+\]
+So $v\in\Eig(\lambda,T)$ if and only if $(a_k-\lambda)c_k=0$ for every $k$, that
+is, if and only if $c_k=0$ whenever $a_k\ne\lambda$. Hence
+\[
+  \Eig(\lambda,T)=\spn(v_k:a_k=\lambda).
+\]
+These $v_k$ are independent; therefore $\dim\Eig(\lambda,T)$ is the number of
+indices $k$ with $a_k=\lambda$.
 
-\begin{axexercise}{5D.3--5D.4}{}
-If $T$ is diagonalisable, $V=\Ker T\oplus\Img T$. In general,
-$V=\Ker T\oplus\Img T$ iff $V=\Ker T+\Img T$ iff $\Ker T\cap\Img T=\{0\}$.
+\begin{axexercise}{5D.3}{}
+Let $V$ be finite-dimensional and let $T\in\Lin(V)$ be diagonalisable. Prove
+that $V=\Ker T\oplus\Img T$.
 \end{axexercise}
 \solutionhead
-For 5D.4: $\dim\Ker T+\dim\Img T=\dim V$ (rank--nullity), and
-$\dim(\Ker T+\Img T)=\dim V-\dim(\Ker T\cap\Img T)$. So the sum is $V$ iff
-the intersection is $\{0\}$, and either gives the direct sum. For 5D.3,
-take a basis of eigenvectors $v_k$, $Tv_k=\lambda_kv_k$: $\Ker T$ contains
-the $v_k$ with $\lambda_k=0$, and $\Img T$ the $v_k=T(v_k/\lambda_k)$ with
-$\lambda_k\ne0$, so $\Ker T+\Img T=V$.
+Let $v_1,\dots,v_n$ be a basis of $V$ with $Tv_k=\lambda_kv_k$. Each $v_k$ is in
+$\Ker T$ or in $\Img T$:
+\begin{itemize}
+  \item if $\lambda_k=0$, then $Tv_k=0$, so $v_k\in\Ker T$;
+  \item if $\lambda_k\ne0$, then $v_k=T\bigl(\frac1{\lambda_k}v_k\bigr)
+        \in\Img T$.
+\end{itemize}
+So $V=\Ker T+\Img T$. By the next exercise, whose solution does not use this
+one, the sum is direct.
+
+\begin{axexercise}{5D.4}{}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that the following are
+equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item $V=\Ker T\oplus\Img T$.
+  \item $V=\Ker T+\Img T$.
+  \item $\Ker T\cap\Img T=\{0\}$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+By the fundamental theorem of linear maps (Axler 3.21),
+$\dim\Ker T+\dim\Img T=\dim V$. With the formula for the dimension of a sum
+(Axler 2.43),
+\[
+  \dim(\Ker T+\Img T)=\dim V-\dim(\Ker T\cap\Img T).
+\]
+A subspace of $V$ is equal to $V$ if and only if its dimension is $\dim V$
+(Axler 2.39). So (b) holds if and only if $\dim(\Ker T\cap\Img T)=0$, that is,
+if and only if (c) holds.
+
+By Axler 1.46, (a) holds if and only if both (b) and (c) hold. Since (b) and (c)
+are equivalent, each of them is equivalent to (a).
 
 \begin{axexercise}{5D.5}{}
-Over $\C$, $T$ is diagonalisable iff
-$V=\Ker(T-\lambda\id)\oplus\Img(T-\lambda\id)$ for every $\lambda$.
+Let $V$ be a finite-dimensional complex vector space and $T\in\Lin(V)$. Prove
+that $T$ is diagonalisable if and only if
+\[
+  V=\Ker(T-\lambda\id)\oplus\Img(T-\lambda\id)\qquad
+  \text{for every }\lambda\in\C .
+\]
 \end{axexercise}
 \solutionhead
-If $T$ is diagonalisable, so is $T-\lambda\id$ (same eigenvectors), and
-5D.3 applies. Conversely, suppose $m_T=(z-\lambda)^2s$. Since
-$(z-\lambda)s$ has smaller degree than $m_T$, some $v$ has
-$w:=(T-\lambda\id)s(T)v\ne0$. Then $w\in\Img(T-\lambda\id)$ and
-$(T-\lambda\id)w=m_T(T)v=0$: a non-zero vector in the intersection. So
-$m_T$, which splits over $\C$, has distinct roots.
+\emph{``Only if''.} Let $T$ be diagonalisable, with a basis $v_1,\dots,v_n$ of
+eigenvectors, $Tv_k=\lambda_kv_k$. For $\lambda\in\C$,
+$(T-\lambda\id)v_k=(\lambda_k-\lambda)v_k$. So $T-\lambda\id$ is diagonalisable
+too, and Exercise~5D.3 gives the direct sum.
+
+\emph{``If''.} Suppose that $T$ is not diagonalisable. We find a $\lambda$ for
+which the sum is not direct. Since $\F=\C$, $m_T$ is a product of factors
+$z-\lambda$ (Axler 5.27(b)). By Axler 5.62 they are not all distinct, so there
+are $\lambda\in\C$ and a polynomial $s$ with
+\[
+  m_T(z)=(z-\lambda)^2s(z).
+\]
+The polynomial $(z-\lambda)s(z)$ is non-zero and has smaller degree than $m_T$,
+so $(T-\lambda\id)s(T)\ne0$. Choose $v\in V$ with
+\[
+  w=(T-\lambda\id)s(T)v\ne0 .
+\]
+Then $w\in\Img(T-\lambda\id)$, and
+$(T-\lambda\id)w=(T-\lambda\id)^2s(T)v=m_T(T)v=0$, so
+$w\in\Ker(T-\lambda\id)$. Hence
+\[
+  \Ker(T-\lambda\id)\cap\Img(T-\lambda\id)\ne\{0\},
+\]
+and the sum is not direct for this $\lambda$.
 
 \begin{axexercise}{5D.6}{}
-If $T\in\Lin(\F^5)$ and $\dim\Eig(8,T)=4$, then $T-2\id$ or $T-6\id$ is
+Let $T\in\Lin(\F^5)$ with $\dim\Eig(8,T)=4$. Prove that $T-2\id$ or $T-6\id$ is
 invertible.
 \end{axexercise}
 \solutionhead
-Otherwise $2$, $6$, $8$ are eigenvalues and the direct sum of their
-eigenspaces has dimension at least $1+1+4=6>5$.
+Suppose that neither of them is invertible. Then $2$ and $6$ are eigenvalues of
+$T$ (Axler 5.7), so $\dim\Eig(2,T)\ge1$ and $\dim\Eig(6,T)\ge1$. The sum of
+eigenspaces for distinct eigenvalues is direct (Axler 5.54); hence
+\[
+  5\ge\dim\bigl(\Eig(2,T)\oplus\Eig(6,T)\oplus\Eig(8,T)\bigr)\ge1+1+4=6,
+\]
+a contradiction.
 
-\begin{axexercise}{5D.7--5D.8}{}
-$\Eig(\lambda,T)=\Eig(1/\lambda,T^{-1})$ for $T$ invertible and
-$\lambda\ne0$. The eigenspaces of the non-zero eigenvalues have total
-dimension at most $\dim\Img T$.
+\begin{axexercise}{5D.7}{}
+Let $T\in\Lin(V)$ be invertible. Prove that
+$\Eig(\lambda,T)=\Eig\bigl(\frac1\lambda,T^{-1}\bigr)$ for every $\lambda\in\F$
+with $\lambda\ne0$.
 \end{axexercise}
 \solutionhead
-The first is 5A.21, which shows $Tv=\lambda v\iff T^{-1}v=\lambda^{-1}v$.
-For the second, $\Eig(\lambda,T)\subseteq\Img T$ for $\lambda\ne0$, and
-the eigenspaces form a direct sum inside $\Img T$.
+For $v\in V$ and $\lambda\ne0$ we saw at the beginning of the solution of
+Exercise~5A.21 that $Tv=\lambda v$ if and only if $T^{-1}v=\frac1\lambda v$. The
+first equation says $v\in\Eig(\lambda,T)$, the second
+$v\in\Eig(\frac1\lambda,T^{-1})$. Therefore the two eigenspaces are equal.
 
-\begin{axexercise}{5D.9--5D.10}{}
-If $R,T\in\Lin(\F^3)$ both have eigenvalues $2$, $6$, $7$, then
-$R=S^{-1}TS$ for some invertible $S$. This fails on $\F^4$.
+\begin{axexercise}{5D.8}{}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let
+$\lambda_1,\dots,\lambda_m$ be the distinct non-zero eigenvalues of $T$. Prove
+that
+\[
+  \dim\Eig(\lambda_1,T)+\dots+\dim\Eig(\lambda_m,T)\le\dim\Img T .
+\]
 \end{axexercise}
 \solutionhead
-Three distinct eigenvalues in dimension $3$: both are diagonalisable
-(Corollary~\bookref{triangular:cor:distinct}). Take eigenvectors
-$Rr_k=\lambda_kr_k$, $Tt_k=\lambda_kt_k$ with
-$(\lambda_k)=(2,6,7)$, and let $Sr_k=t_k$. Then $SRr_k=\lambda_kt_k=
-TSr_k$, so $SR=TS$. On $\F^4$, take $R=\diag(2,2,6,7)$ and
-$T=\diag(2,6,6,7)$: by 5A.13, $R=S^{-1}TS$ would give
-$\Eig(2,R)=S^{-1}\Eig(2,T)$, but the dimensions are $2$ and $1$.
+Let $v\in\Eig(\lambda_k,T)$. Since $\lambda_k\ne0$,
+$v=T\bigl(\frac1{\lambda_k}v\bigr)\in\Img T$. So every $\Eig(\lambda_k,T)$ is
+contained in the subspace $\Img T$, and so is their sum. The sum is direct
+(Axler 5.54), so its dimension is the sum of the dimensions; therefore
+\[
+  \dim\Eig(\lambda_1,T)+\dots+\dim\Eig(\lambda_m,T)
+  =\dim\bigl(\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)\bigr)
+  \le\dim\Img T .
+\]
 
-\begin{axexercise}{5D.11--5D.12}{}
-A non-diagonalisable $T\in\Lin(\C^3)$ with eigenvalues $6$ and $7$. For any
-such $T$, $T(z)=(6+8z_1,7+8z_2,13+8z_3)$ has a solution.
+\begin{axexercise}{5D.9}{Same distinct eigenvalues}
+Let $R,T\in\Lin(\F^3)$ each have the eigenvalues $2$, $6$, $7$. Prove that there
+is an invertible $S\in\Lin(\F^3)$ with $R=S^{-1}TS$.
 \end{axexercise}
 \solutionhead
-$T=\begin{bsmallmatrix}6&1&0\\0&6&0\\0&0&7\end{bsmallmatrix}$: its
-eigenvalues are the diagonal entries $6$, $7$
-(Lemma~\bookref{triangular:lem:diagonal}), with
-$\Eig(6,T)=\spn(e_1)$ and $\Eig(7,T)=\spn(e_3)$, of total dimension
-$2<3$. For 5D.12, the equation is $(T-8\id)z=(6,7,13)$. If $8$ were an
-eigenvalue, $T$ would have three distinct eigenvalues and be
-diagonalisable. So $T-8\id$ is invertible.
+Put $\lambda_1=2$, $\lambda_2=6$, $\lambda_3=7$. Choose eigenvectors
+$r_1,r_2,r_3$ of $R$ and $t_1,t_2,t_3$ of $T$:
+\[
+  Rr_k=\lambda_kr_k,\qquad Tt_k=\lambda_kt_k\qquad(k=1,2,3).
+\]
+Each of the two lists is linearly independent (Axler 5.11), so it is a basis of
+$\F^3$.
 
-\begin{axexercise}{5D.13}{}
-If $A$ is diagonal with distinct diagonal entries, $AB=BA$ iff $B$ is
-diagonal.
+Let $S\in\Lin(\F^3)$ be the operator with $Sr_k=t_k$ for $k=1,2,3$ (Axler 3.4).
+It sends a basis to a basis, so it is invertible. For each $k$,
+\[
+  SRr_k=\lambda_kSr_k=\lambda_kt_k=Tt_k=TSr_k .
+\]
+So $SR=TS$ on a basis, hence everywhere; therefore $R=S^{-1}TS$.
+
+\begin{axexercise}{5D.10}{}
+Find $R,T\in\Lin(\F^4)$ that both have $2$, $6$, $7$ as eigenvalues and no
+others, such that there is no invertible $S\in\Lin(\F^4)$ with $R=S^{-1}TS$.
 \end{axexercise}
 \solutionhead
-$(AB)_{jk}=a_jB_{jk}$ and $(BA)_{jk}=B_{jk}a_k$; they agree iff
-$(a_j-a_k)B_{jk}=0$, that is, iff $B_{jk}=0$ for $j\ne k$.
+Give the eigenvalue $2$ twice to $R$ and once to $T$:
+\[
+  R(x_1,x_2,x_3,x_4)=(2x_1,2x_2,6x_3,7x_4),\qquad
+  T(x_1,x_2,x_3,x_4)=(2x_1,6x_2,6x_3,7x_4).
+\]
+Their matrices in the standard basis are diagonal, so the eigenvalues of each
+are its diagonal entries $2$, $6$, $7$. By Exercise~5D.2,
+\[
+  \dim\Eig(2,R)=2,\qquad\dim\Eig(2,T)=1 .
+\]
 
-\begin{axexercise}{5D.14}{}
-(a) $T^2$ diagonalisable but $T$ not. (b) Over $\C$, for $T$ invertible,
-$T$ is diagonalisable iff $T^k$ is.
+Suppose $R=S^{-1}TS$ with $S$ invertible. By Exercise~5A.13, $v\in\Eig(2,R)$ if
+and only if $Sv\in\Eig(2,T)$. So $S$ maps $\Eig(2,R)$ onto $\Eig(2,T)$. An
+invertible operator preserves dimensions, but $2\ne1$, a contradiction.
+
+\begin{axexercise}{5D.11}{}
+Find $T\in\Lin(\C^3)$ with the eigenvalues $6$ and $7$ such that $T$ has no
+diagonal matrix in any basis of $\C^3$.
 \end{axexercise}
 \solutionhead
-(a) $T=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, $T^2=0$.
+Let $T(z_1,z_2,z_3)=(6z_1+z_2,\,6z_2,\,7z_3)$. Its matrix in the standard basis
+is
+\[
+  \begin{bmatrix}6&1&0\\0&6&0\\0&0&7\end{bmatrix}.
+\]
+This matrix is upper triangular, so the eigenvalues of $T$ are its diagonal
+entries $6$ and $7$ (Axler 5.41).
 
-(b) A basis of eigenvectors of $T$ is one of $T^k$. Conversely, let
-$m_{T^k}=\prod_{j=1}^m(z-\mu_j)$ with distinct $\mu_j$, all non-zero
-since $T^k$ is invertible. Then $p=\prod_j(z^k-\mu_j)$ annihilates $T$.
-Each $z^k-\mu_j$ has $k$ distinct roots (the $k$-th roots of
-$\mu_j\ne0$), and roots for different $j$ differ since their $k$-th powers
-do. So $p$ has $km$ distinct roots and the criterion applies.
+\emph{The eigenspaces.} $Tz=6z$ means $z_2=0$ and $7z_3=6z_3$, so $z_2=z_3=0$
+and $\Eig(6,T)=\spn(e_1)$. $Tz=7z$ means $6z_1+z_2=7z_1$ and $6z_2=7z_2$, so
+$z_2=0$, $z_1=0$ and $\Eig(7,T)=\spn(e_3)$.
 
-\begin{axexercise}{5D.15}{}
-Over $\C$, with $p=m_T$, equivalent: (a) $T$ diagonalisable; (b) no
-$(z-\lambda)^2$ divides $p$; (c) $p$ and $p'$ have no common zero; (d)
-$\gcd(p,p')=1$.
+The sum of the dimensions of the eigenspaces is $1+1=2<3$; therefore $T$ is not
+diagonalisable (Axler 5.55).
+
+\begin{axexercise}{5D.12}{}
+Let $T\in\Lin(\C^3)$ have the eigenvalues $6$ and $7$, and have no diagonal
+matrix in any basis of $\C^3$. Prove that there is $(z_1,z_2,z_3)\in\C^3$ with
+\[
+  T(z_1,z_2,z_3)=(6+8z_1,\,7+8z_2,\,13+8z_3).
+\]
 \end{axexercise}
 \solutionhead
-(a)$\iff$(b): $p$ splits over $\C$, so (b) says its roots are distinct.
+With $z=(z_1,z_2,z_3)$ the equation reads $Tz=(6,7,13)+8z$, that is,
+\[
+  (T-8\id)z=(6,7,13).
+\]
+Suppose that $8$ were an eigenvalue of $T$. Then $T$ would have the three
+distinct eigenvalues $6$, $7$, $8$ in a space of dimension $3$, and it would be
+diagonalisable (Axler 5.58), against the hypothesis.
 
-(b)$\iff$(c): if $p=(z-\lambda)^2s$, then $p'=(z-\lambda)(2s+(z-\lambda)s')$
-vanishes at $\lambda$. Conversely if $p(\lambda)=0$, then $p=(z-\lambda)s$
-and $p'=s+(z-\lambda)s'$; if also $p'(\lambda)=0$ then $s(\lambda)=0$ and
-$(z-\lambda)^2\mid p$.
+So $8$ is not an eigenvalue. By Axler 5.7, $T-8\id$ is surjective; therefore the
+equation has a solution $z$.
 
-(c)$\iff$(d): a common zero $\lambda$ makes $z-\lambda$ a common divisor.
-Conversely a non-constant common divisor has a root in $\C$
-(Theorem~\bookref{eigen:thm:fta}), a common zero.
-
-\begin{axexercise}{5D.16}{}
-For $T$ diagonalisable with distinct eigenvalues $\lambda_1,\dots,
-\lambda_m$, $U$ is invariant iff $U=U_1\oplus\dots\oplus U_m$ with
-$U_k\subseteq\Eig(\lambda_k,T)$.
+\begin{axexercise}{5D.13}{Commuting with a diagonal matrix}
+Let $A$ be a diagonal matrix with distinct entries on the diagonal, and let $B$
+be a matrix of the same size. Show that $AB=BA$ if and only if $B$ is diagonal.
 \end{axexercise}
 \solutionhead
-Such a sum is invariant, since each $U_k$ is. Conversely, let $U$ be
-invariant and $U_k=U\cap\Eig(\lambda_k,T)$; the sum of the $U_k$ is
-direct. For $u\in U$, Lemma~\bookref{triangular:lem:split} writes
-$u=\sum_k\ell_k(T)u$ with $\ell_k(T)u\in\Eig(\lambda_k,T)$, and
-$\ell_k(T)u\in U$ by 5A.41. So $u\in\sum_kU_k$.
+Let $a_1,\dots,a_n$ be the diagonal entries of $A$. Then
+\[
+  (AB)_{jk}=a_jB_{jk}\qquad\text{and}\qquad(BA)_{jk}=B_{jk}a_k .
+\]
+So $AB=BA$ if and only if $(a_j-a_k)B_{jk}=0$ for all $j$ and $k$. For $j=k$
+this always holds. For $j\ne k$ we have $a_j-a_k\ne0$, so the condition is
+$B_{jk}=0$.
+
+Therefore $AB=BA$ if and only if $B_{jk}=0$ for all $j\ne k$, that is, if and
+only if $B$ is diagonal.
+
+\begin{axexercise}{5D.14}{Powers and diagonalisability}
+\begin{enumerate}[label=(\alph*)]
+  \item Give a finite-dimensional complex vector space and an operator $T$ on it
+        such that $T^2$ is diagonalisable but $T$ is not.
+  \item Let $\F=\C$, let $V$ be finite-dimensional, let $k$ be a positive
+        integer and let $T\in\Lin(V)$ be invertible. Prove that $T$ is
+        diagonalisable if and only if $T^k$ is diagonalisable.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $T(x,y)=(y,0)$ on $\C^2$. Then $T^2=0$, which is diagonalisable, and $T$
+is not diagonalisable (Exercise~5D.1(c)).
+
+(b) \emph{``Only if''.} If $v_1,\dots,v_n$ is a basis with $Tv_j=\lambda_jv_j$,
+then $T^kv_j=\lambda_j^kv_j$. So the same basis consists of eigenvectors of
+$T^k$.
+
+\emph{``If''.} Let $T^k$ be diagonalisable. By Axler 5.62,
+\[
+  m_{T^k}(z)=(z-\mu_1)\cdots(z-\mu_m)
+\]
+with distinct $\mu_1,\dots,\mu_m\in\C$, the eigenvalues of $T^k$. Since $T^k$ is
+invertible, $\mu_j\ne0$ for each $j$. Put
+\[
+  q(z)=(z^k-\mu_1)\cdots(z^k-\mu_m).
+\]
+Then $q(T)=m_{T^k}(T^k)=0$. We show that $q$ is a product of distinct factors
+$z-\lambda$; the criterion then says that $T$ is diagonalisable.
+
+\emph{Each $z^k-\mu_j$ has $k$ distinct zeros.} Its derivative $kz^{k-1}$ has no
+zero except possibly $0$, and $0$ is not a zero of $z^k-\mu_j$ since
+$\mu_j\ne0$. So the polynomial and its derivative have no common zero, and
+Exercise~4.8 gives $k$ distinct zeros.
+
+\emph{Zeros for different $j$ are different.} If $\lambda$ is a zero of
+$z^k-\mu_j$ and of $z^k-\mu_l$, then $\mu_j=\lambda^k=\mu_l$, so $j=l$.
+
+Hence $q$, of degree $km$, has $km$ distinct zeros and leading coefficient $1$;
+it is the product of the $km$ distinct factors $z-\lambda$.
+
+\begin{axexercise}{5D.15}{Diagonalisability read on the minimal polynomial}
+Let $V$ be a finite-dimensional complex vector space, $T\in\Lin(V)$, and let $p$
+be the minimal polynomial of $T$. Prove that the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item $T$ is diagonalisable.
+  \item There is no $\lambda\in\C$ such that $p$ is a polynomial multiple of
+        $(z-\lambda)^2$.
+  \item $p$ and its derivative $p'$ have no zero in common.
+  \item The greatest common divisor of $p$ and $p'$ is the constant polynomial
+        $1$.
+\end{enumerate}
+(The greatest common divisor is the monic polynomial $q$ of largest degree such
+that $p$ and $p'$ are both polynomial multiples of $q$.)
+\end{axexercise}
+\solutionhead
+\emph{(a) if and only if (b).} Since $\F=\C$, $p$ is a product of factors
+$z-\lambda$. The statement (b) says that no factor occurs twice, that is, that
+the factors are distinct. By Axler 5.62 this is equivalent to (a).
+
+\emph{(b) if and only if (c).} Let $\lambda$ be a zero of $p$, and write
+$p(z)=(z-\lambda)s(z)$. The product rule gives
+$p'(z)=s(z)+(z-\lambda)s'(z)$, so
+\[
+  p'(\lambda)=s(\lambda).
+\]
+So $\lambda$ is a common zero of $p$ and $p'$ if and only if $s(\lambda)=0$,
+that is, if and only if $z-\lambda$ divides $s$, that is, if and only if
+$(z-\lambda)^2$ divides $p$. Hence a common zero exists if and only if (b)
+fails.
+
+\emph{(c) implies (d).} Let $q$ be the greatest common divisor. If $q$ were not
+constant, it would have a zero $\lambda\in\C$ (Axler 4.12), and $\lambda$ would
+be a zero of its multiples $p$ and $p'$, against (c). So $q$ is constant and
+monic, that is, $q=1$.
+
+\emph{(d) implies (c).} If $\lambda$ were a common zero, $z-\lambda$ would
+divide both $p$ and $p'$ (Axler 4.6; if $p'=0$, there is nothing to prove). Then
+the greatest common divisor would have degree at least $1$, against (d).
+
+\begin{axexercise}{5D.16}{Invariant subspaces of a diagonalisable operator}
+Let $T\in\Lin(V)$ be diagonalisable, with the distinct eigenvalues
+$\lambda_1,\dots,\lambda_m$. Prove that a subspace $U$ of $V$ is invariant under
+$T$ if and only if there are subspaces $U_1,\dots,U_m$ of $V$ with
+$U_k\subseteq\Eig(\lambda_k,T)$ for each $k$ and $U=U_1\oplus\dots\oplus U_m$.
+\end{axexercise}
+\solutionhead
+\emph{``If''.} Let $U=U_1\oplus\dots\oplus U_m$ with
+$U_k\subseteq\Eig(\lambda_k,T)$. For $u\in U_k$, $Tu=\lambda_ku\in U_k$. So each
+$U_k$ is invariant, and so is their sum $U$ (Exercise~5A.2).
+
+\emph{``Only if''.} Let $U$ be invariant under $T$, and put
+$U_k=U\cap\Eig(\lambda_k,T)$. The sum of the $U_k$ is direct, because the sum of
+the eigenspaces is direct (Axler 5.54). It is contained in $U$. We show that it
+is all of $U$.
+
+Let $u\in U$. Since $T$ is diagonalisable, $V$ is the sum of the eigenspaces
+(Axler 5.55), so
+\[
+  u=w_1+\dots+w_m,\qquad w_k\in\Eig(\lambda_k,T).
+\]
+We recover each $w_k$ from $u$ with a polynomial in $T$. Let
+\[
+  p_k(z)=\prod_{j\ne k}\frac{z-\lambda_j}{\lambda_k-\lambda_j}.
+\]
+Then $p_k(\lambda_k)=1$ and $p_k(\lambda_j)=0$ for $j\ne k$. Since
+$p_k(T)w_j=p_k(\lambda_j)w_j$, we get $p_k(T)u=w_k$.
+
+By Exercise~5A.41, $U$ is invariant under $p_k(T)$, so $w_k=p_k(T)u\in U$. Hence
+$w_k\in U_k$ for each $k$; therefore $u\in U_1\oplus\dots\oplus U_m$.
 
 \begin{axexercise}{5D.17}{}
-$\Lin(V)$ has a basis of diagonalisable operators.
+Let $V$ be finite-dimensional. Prove that $\Lin(V)$ has a basis consisting of
+diagonalisable operators.
 \end{axexercise}
 \solutionhead
-In matrices, with matrix units $E_{jk}$: take the $E_{jj}$ and, for
-$j\ne k$, $P_{jk}=E_{jj}+E_{jk}$. Since $E_{jj}E_{jk}=E_{jk}$ and
-$E_{jk}E_{jj}=E_{jk}E_{jk}=0$, $P_{jk}^2=P_{jk}$; $z^2-z$ has distinct
-roots, so $P_{jk}$ is diagonalisable. These $n^2$ matrices span, since
-$E_{jk}=P_{jk}-E_{jj}$.
+Let $v_1,\dots,v_n$ be a basis of $V$. For $j,k\in\{1,\dots,n\}$ let
+$E_{jk}\in\Lin(V)$ be the operator with
+\[
+  E_{jk}v_k=v_j,\qquad E_{jk}v_l=0\quad(l\ne k).
+\]
+The $E_{jk}$ form a basis of $\Lin(V)$: their matrices are the matrices with one
+entry $1$ and all the others $0$. The operators $E_{jj}$ are diagonalisable, but
+$E_{jk}$ with $j\ne k$ is not, since $E_{jk}\ne0$ and $E_{jk}^2=0$. We replace
+it by
+\[
+  P_{jk}=E_{jj}+E_{jk}\qquad(j\ne k).
+\]
 
-\begin{axexercise}{5D.18--5D.19}{}
-If $T$ is diagonalisable and $U$ invariant, $T/U$ is diagonalisable. The
-converse (from $T|_U$ and $T/U$) fails.
+\emph{Step 1: $P_{jk}$ is diagonalisable.} We have $P_{jk}v_j=v_j$,
+$P_{jk}v_k=v_j$, and $P_{jk}v_l=0$ for the other $l$. So $P_{jk}^2$ and $P_{jk}$
+agree on the basis, and $P_{jk}^2=P_{jk}$. The polynomial $z^2-z=z(z-1)$ is a
+product of distinct factors; by the criterion $P_{jk}$ is diagonalisable.
+
+\emph{Step 2: the $E_{jj}$ and the $P_{jk}$ with $j\ne k$ form a basis.} They
+span $\Lin(V)$, because $E_{jk}=P_{jk}-E_{jj}$. There are
+$n+(n^2-n)=n^2=\dim\Lin(V)$ of them; therefore they form a basis (Axler 2.42).
+
+\begin{axexercise}{5D.18}{Quotient of a diagonalisable operator}
+Let $T\in\Lin(V)$ be diagonalisable, and let $U$ be a subspace of $V$ invariant
+under $T$. Prove that $T/U$ is a diagonalisable operator on $V/U$.
 \end{axexercise}
 \solutionhead
-$m_{T/U}$ divides $m_T$ (5B.25), so has distinct linear factors. For the
-converse, $T=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ and
-$U=\spn(e_1)$: $T|_U=0$ and $T/U=0$ (on a line), both diagonalisable,
-while $T$ is not.
+By Axler 5.62, $m_T$ is a product of distinct factors $z-\lambda$ with
+$\lambda\in\F$. By Exercise~5B.25(a), $m_{T/U}$ divides $m_T$, that is,
+$m_T(T/U)=0$. By the criterion, applied to $T/U$ and $q=m_T$, $T/U$ is
+diagonalisable.
+
+\begin{axexercise}{5D.19}{}
+Prove or give a counterexample: if $T\in\Lin(V)$ and there is a subspace $U$ of
+$V$ invariant under $T$ such that $T|_U$ and $T/U$ are both diagonalisable, then
+$T$ is diagonalisable.
+\end{axexercise}
+\solutionhead
+The statement is false. Let $T(x,y)=(y,0)$ on $\F^2$ and $U=\spn(e_1)$. Then
+$Te_1=0$, so $U$ is invariant.
+
+The operators $T|_U$ and $T/U$ act on spaces of dimension $1$; so their matrices
+have one entry, and they are diagonalisable. (Both are $0$: $Te_1=0$, and
+$(T/U)(e_2+U)=e_1+U=0$.)
+
+But $T$ is not diagonalisable: $m_T(z)=z^2$, as in Exercise~5D.1(c).
 
 \begin{axexercise}{5D.20}{}
-$T$ is diagonalisable iff $T'$ is.
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ is
+diagonalisable if and only if the dual operator $T'$ is diagonalisable.
 \end{axexercise}
 \solutionhead
-$m_{T'}=m_T$ (5B.28).
+By Axler 5.62 each of the two statements depends only on the minimal polynomial
+of the operator. The operators $T$ and $T'$ have the same minimal polynomial
+(Exercise~5B.28). Therefore the two statements are equivalent.
 
-\begin{axexercise}{5D.21}{}
-Fibonacci numbers via $T(x,y)=(y,x+y)$.
+\begin{axexercise}{5D.21}{Fibonacci numbers}
+Let $F_0=0$, $F_1=1$ and $F_n=F_{n-2}+F_{n-1}$ for $n\ge2$, and let
+$T\in\Lin(\R^2)$, $T(x,y)=(y,x+y)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T^n(0,1)=(F_n,F_{n+1})$ for each integer $n\ge0$.
+  \item Find the eigenvalues of $T$.
+  \item Find a basis of $\R^2$ consisting of eigenvectors of $T$.
+  \item Compute $T^n(0,1)$ with this basis, and conclude that
+        \[
+          F_n=\frac1{\sqrt5}\Bigl[\Bigl(\frac{1+\sqrt5}2\Bigr)^n
+          -\Bigl(\frac{1-\sqrt5}2\Bigr)^n\Bigr]\qquad(n\ge0).
+        \]
+  \item Conclude that $F_n$ is the integer closest to
+        $\frac1{\sqrt5}\bigl(\frac{1+\sqrt5}2\bigr)^n$ for each $n\ge0$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) $T^0(0,1)=(F_0,F_1)$ and $T(F_n,F_{n+1})=(F_{n+1},F_n+F_{n+1})=
-(F_{n+1},F_{n+2})$.
+(a) By induction on $n$. For $n=0$, $T^0(0,1)=(0,1)=(F_0,F_1)$. If the formula
+holds for $n$, then
+\[
+  T^{n+1}(0,1)=T(F_n,F_{n+1})=(F_{n+1},F_n+F_{n+1})=(F_{n+1},F_{n+2}).
+\]
 
-(b) $T(x,y)=\lambda(x,y)$ gives $y=\lambda x$ and $x+\lambda x=\lambda^2x$,
-with $x\ne0$, so $\lambda^2-\lambda-1=0$: $\varphi=\frac{1+\sqrt5}2$ and
-$\psi=\frac{1-\sqrt5}2$.
+(b) The equation $T(x,y)=\lambda(x,y)$ means $y=\lambda x$ and $x+y=\lambda y$.
+Put the first equation into the second: $x+\lambda x=\lambda^2x$. If $x=0$, then
+$y=0$. So for an eigenvector $x\ne0$, and
+\[
+  \lambda^2-\lambda-1=0 .
+\]
+The two solutions are
+\[
+  \varphi=\frac{1+\sqrt5}2\qquad\text{and}\qquad\psi=\frac{1-\sqrt5}2 .
+\]
+Conversely, for $\lambda=\varphi$ or $\lambda=\psi$ the vector $(1,\lambda)$
+satisfies both equations:
+$T(1,\lambda)=(\lambda,1+\lambda)=(\lambda,\lambda^2)$. Therefore the
+eigenvalues are $\varphi$ and $\psi$.
 
-(c) $(1,\varphi)$ and $(1,\psi)$.
+(c) By (b), $(1,\varphi)$ and $(1,\psi)$ are eigenvectors for the distinct
+eigenvalues $\varphi$ and $\psi$. So they are independent (Axler 5.11), and they
+form a basis of $\R^2$.
 
-(d) $(0,1)=\bigl((1,\varphi)-(1,\psi)\bigr)/\sqrt5$, since
-$\varphi-\psi=\sqrt5$. So $T^n(0,1)=\bigl(\varphi^n(1,\varphi)-
-\psi^n(1,\psi)\bigr)/\sqrt5$, whose first coordinate is
-$F_n=(\varphi^n-\psi^n)/\sqrt5$.
+(d) \emph{Coordinates of $(0,1)$.} Since $\varphi-\psi=\sqrt5$,
+\[
+  (0,1)=\frac1{\sqrt5}\bigl((1,\varphi)-(1,\psi)\bigr).
+\]
+\emph{Powers.} Apply $T^n$, which multiplies $(1,\varphi)$ by $\varphi^n$ and
+$(1,\psi)$ by $\psi^n$:
+\[
+  T^n(0,1)=\frac1{\sqrt5}\bigl(\varphi^n(1,\varphi)-\psi^n(1,\psi)\bigr).
+\]
+By (a) the first coordinate of $T^n(0,1)$ is $F_n$; therefore
+$F_n=\frac1{\sqrt5}(\varphi^n-\psi^n)$.
 
-(e) $\abs{\psi^n/\sqrt5}\le1/\sqrt5<1/2$, so the integer $F_n$ is within
-$1/2$ of $\varphi^n/\sqrt5$. Compare Example~\bookref{triangular:ex:fibonacci}.
+(e) By (d), $F_n-\frac1{\sqrt5}\varphi^n=-\frac1{\sqrt5}\psi^n$. Since
+$2<\sqrt5<3$, we have $-1<\psi<-\frac12$, so $\abs{\psi^n}\le1$ and
+\[
+  \Bigl|F_n-\frac1{\sqrt5}\varphi^n\Bigr|=\frac{\abs{\psi}^n}{\sqrt5}
+  \le\frac1{\sqrt5}<\frac12 .
+\]
+At most one integer is at a distance less than $\frac12$ from a given real
+number, and $F_n$ is an integer. Therefore $F_n$ is the integer closest to
+$\frac1{\sqrt5}\varphi^n$.
 
-\begin{axexercise}{5D.22--5D.23}{}
-A strictly diagonally dominant matrix gives an invertible operator. The
-Gershgorin theorem also holds with column sums.
+The book treats these numbers with matrices in
+Example~\bookref{triangular:ex:fibonacci}.
+
+\begin{axexercise}{5D.22}{Dominant diagonal}
+Let $A$ be the $n\times n$ matrix of $T\in\Lin(V)$ in some basis of $V$. Prove
+that if
+\[
+  \abs{A_{jj}}>\sum_{k\ne j}\abs{A_{jk}}\qquad\text{for each }j\in\{1,\dots,n\},
+\]
+then $T$ is invertible.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: Gershgorin (rows).} Let $Tv=\lambda v$, $v=\sum c_kv_k\ne0$,
-and $\abs{c_j}$ maximal. Row $j$ gives $(\lambda-A_{jj})c_j=\sum_{k\ne
-j}A_{jk}c_k$, so $\abs{\lambda-A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}}$.
+Suppose that $T$ is not invertible. Then $0$ is an eigenvalue of $T$ (Axler
+5.7). By the Gershgorin disk theorem (Axler 5.67) $0$ is in one of the
+Gershgorin disks: for some $j$,
+\[
+  \abs{A_{jj}}=\abs{0-A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}},
+\]
+which contradicts the hypothesis. Therefore $T$ is invertible.
 
-\emph{Step 2: 5D.22.} If $T$ were not invertible, $\lambda=0$ would give
-$\abs{A_{jj}}\le\sum_{k\ne j}\abs{A_{jk}}$ for some $j$.
+\begin{axexercise}{5D.23}{Gershgorin disks from the columns}
+Suppose that the definition of the Gershgorin disks is changed: the radius of
+the $k$-th disk is the sum of the absolute values of the entries in
+\emph{column} $k$ of $A$, without the diagonal entry. Show that the Gershgorin
+disk theorem (Axler 5.67) still holds.
+\end{axexercise}
+\solutionhead
+The columns of $A$ are the rows of the transpose $A\tp$, and $A\tp$ is the
+matrix of the dual operator $T'$ in the dual basis (Axler 3.132). So we apply
+the theorem to $T'$.
 
-\emph{Step 3: columns.} $A-\lambda I$ and $A\tp-\lambda I=(A-\lambda
-I)\tp$ have the same rank, so $A$ and $A\tp$ have the same eigenvalues.
-The row disks of $A\tp$ are the column disks of $A$; apply Step~1 to
-$A\tp$.
+Let $\lambda$ be an eigenvalue of $T$. By Exercise~5A.15, $\lambda$ is an
+eigenvalue of $T'$. By Axler 5.67, applied to $T'$ and its matrix $A\tp$, there
+is $k\in\{1,\dots,n\}$ with
+\[
+  \abs{\lambda-(A\tp)_{kk}}\le\sum_{j\ne k}\abs{(A\tp)_{kj}},
+  \qquad\text{that is,}\qquad
+  \abs{\lambda-A_{kk}}\le\sum_{j\ne k}\abs{A_{jk}} .
+\]
+Therefore $\lambda$ is in the $k$-th disk of the changed definition.
+
+\Needspace{26\baselineskip}
+\paragraph{Example.} Let $T\in\Lin(\C^2)$ have the matrix
+$A=\begin{bsmallmatrix}1&-1\\2&3\end{bsmallmatrix}$ in the standard basis. By
+Exercise~5B.11, with $1+3=4$ and $1\cdot3-(-1)\cdot2=5$, the minimal polynomial
+is $z^2-4z+5$, so the eigenvalues are $2+i$ and $2-i$.
+
+The disks from the rows have centre $1$ and radius $\abs{-1}=1$, and centre $3$
+and radius $\abs2=2$. The disks from the columns have centre $1$ and radius $2$,
+and centre $3$ and radius $1$ (\cref{ax5:fig:gershgorin}).
+
+Both eigenvalues are at the distance $\sqrt{1^2+1^2}=\sqrt2$ from each centre.
+So each time they are in the disk of radius $2$ and not in the disk of radius
+$1$: an eigenvalue is in \emph{some} disk, not in every disk, and a disk need
+not contain an eigenvalue.
+
+\begin{figure}[H]
+\begin{tikzpicture}[scale=0.92,baseline=(current bounding box.south)]
+  \fill[bookaccent,fill opacity=0.12] (3,0) circle (2);
+  \draw[bookaccent,thick] (3,0) circle (2);
+  \fill[bookexample,fill opacity=0.18] (1,0) circle (1);
+  \draw[bookexample,thick] (1,0) circle (1);
+  \draw[->,black!60] (-1.4,0)--(5.6,0);
+  \draw[->,black!60] (0,-2.3)--(0,2.4);
+  \fill (1,0) circle (1.6pt) node[below left=1pt] {\small$1$};
+  \fill (3,0) circle (1.6pt) node[below=2pt] {\small$3$};
+  \fill[bookpitfall] (2,1) circle (2.2pt)
+    node[right=2pt] {\small$2+i$};
+  \fill[bookpitfall] (2,-1) circle (2.2pt)
+    node[right=2pt] {\small$2-i$};
+  \node at (2.1,-2.8) {\small disks from the rows};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[scale=0.92,baseline=(current bounding box.south)]
+  \fill[bookexample,fill opacity=0.18] (1,0) circle (2);
+  \draw[bookexample,thick] (1,0) circle (2);
+  \fill[bookaccent,fill opacity=0.12] (3,0) circle (1);
+  \draw[bookaccent,thick] (3,0) circle (1);
+  \draw[->,black!60] (-1.4,0)--(5.6,0);
+  \draw[->,black!60] (0,-2.3)--(0,2.4);
+  \fill (1,0) circle (1.6pt) node[below=2pt] {\small$1$};
+  \fill (3,0) circle (1.6pt) node[below right=1pt] {\small$3$};
+  \fill[bookpitfall] (2,1) circle (2.2pt)
+    node[left=2pt] {\small$2+i$};
+  \fill[bookpitfall] (2,-1) circle (2.2pt)
+    node[left=2pt] {\small$2-i$};
+  \node at (2.1,-2.8) {\small disks from the columns};
+\end{tikzpicture}
+\caption{The Gershgorin disks of
+$A=\begin{bsmallmatrix}1&-1\\2&3\end{bsmallmatrix}$ in the complex plane, with
+centre $1$ (orange) and with centre $3$ (blue), and the eigenvalues $2\pm i$
+(red). Left: radii $1$ and $2$ from the rows. Right: radii $2$ and $1$ from the
+columns.}
+\label{ax5:fig:gershgorin}
+\end{figure}
 
 \subsection*{Section 5E}
 
 \begin{axexercise}{5E.1}{}
-Commuting $S$, $T$ on $\F^4$, a subspace invariant under $S$ but not $T$,
-and one invariant under $T$ but not $S$.
+Give two commuting operators $S$, $T$ on $\F^4$ such that some subspace of
+$\F^4$ is invariant under $S$ but not under $T$, and some subspace is invariant
+under $T$ but not under $S$.
 \end{axexercise}
 \solutionhead
-Let $S=\diag(1,1,2,2)$, and $Te_2=e_1$, $Te_1=Te_3=Te_4=0$. $T$ maps
-$\spn(e_1,e_2)$ and $\spn(e_3,e_4)$ into themselves and $S$ is a scalar
-on each, so $ST=TS$. $\spn(e_2)$ is $S$-invariant but $Te_2=e_1$.
-$\spn(e_1+e_3)$ is $T$-invariant ($T(e_1+e_3)=0$), but
-$S(e_1+e_3)=e_1+2e_3$ is not in it.
+Let
+\[
+  S(x_1,x_2,x_3,x_4)=(x_1,x_2,2x_3,2x_4),\qquad
+  T(x_1,x_2,x_3,x_4)=(x_2,0,0,0).
+\]
 
-\begin{axexercise}{5E.2}{}
-A set $\mathcal E$ of diagonalisable operators is simultaneously
-diagonalisable iff its elements commute pairwise.
+\emph{They commute.} $ST(x)=S(x_2,0,0,0)=(x_2,0,0,0)$, and
+$TS(x)=T(x_1,x_2,2x_3,2x_4)=(x_2,0,0,0)$.
+
+\emph{Invariant under $S$, not under $T$.} Take $\spn(e_2)$. We have $Se_2=e_2$,
+but $Te_2=e_1\notin\spn(e_2)$.
+
+\emph{Invariant under $T$, not under $S$.} Take $\spn(e_1+e_3)$. We have
+$T(e_1+e_3)=0$, but $S(e_1+e_3)=e_1+2e_3$ is not a multiple of $e_1+e_3$.
+
+\begin{axexercise}{5E.2}{Simultaneous diagonalisation of a set of operators}
+Let $\mathcal E$ be a subset of $\Lin(V)$ whose elements are diagonalisable.
+Prove that there is a basis of $V$ in which every element of $\mathcal E$ has a
+diagonal matrix if and only if every pair of elements of $\mathcal E$ commutes.
 \end{axexercise}
 \solutionhead
-Diagonal matrices commute. Conversely, induct on $\dim V$; dimension $0$
-or $1$ is clear.
+\emph{``Only if''.} Diagonal matrices of the same size commute, and operators
+commute if their matrices in one basis commute (Axler 5.74).
 
-\emph{Step 1.} If every element of $\mathcal E$ is a multiple of $\id$,
-any basis works. Otherwise take $S\in\mathcal E$ with at least two
-eigenvalues; then $V=\bigoplus_k\Eig(\lambda_k,S)$, each summand of
-smaller dimension.
+\emph{``If''.} We use induction on $n=\dim V$. If $n=0$ or $n=1$, every matrix
+of an operator on $V$ is diagonal. Let $n\ge2$, and suppose that the statement
+holds for spaces of dimension less than $n$. Let the elements of $\mathcal E$
+commute.
 
-\emph{Step 2.} Each $T\in\mathcal E$ commutes with $S$, so maps each
-$E_k=\Eig(\lambda_k,S)$ into itself
-(Lemma~\bookref{triangular:lem:commute}); $T|_{E_k}$ is diagonalisable
-($m_{T|_{E_k}}$ divides $m_T$), and the restrictions commute.
+\emph{Step 1: splitting $V$.} If every element of $\mathcal E$ is a multiple of
+$\id$, any basis of $V$ will do. Otherwise choose $S\in\mathcal E$ that is not a
+multiple of $\id$, and let $\lambda_1,\dots,\lambda_m$ be its distinct
+eigenvalues. Since $S$ is diagonalisable (Axler 5.55),
+\[
+  V=E_1\oplus\dots\oplus E_m,\qquad E_k=\Eig(\lambda_k,S).
+\]
+Here $m\ge2$, since for $m=1$ we would have $S=\lambda_1\id$. So $\dim E_k<n$
+for each $k$.
 
-\emph{Step 3.} By induction each $E_k$ has a basis diagonalising every
-$T|_{E_k}$. Their concatenation diagonalises every $T\in\mathcal E$.
+\emph{Step 2: restricting the operators.} Let $T\in\mathcal E$. Since $T$
+commutes with $S$, each $E_k$ is invariant under $T$ (Axler 5.75). The
+restriction $T|_{E_k}$ is diagonalisable (Axler 5.65), and the restrictions to
+$E_k$ of the elements of $\mathcal E$ commute with each other.
+
+\emph{Step 3: putting the bases together.} By the induction hypothesis $E_k$ has
+a basis in which all the $T|_{E_k}$, $T\in\mathcal E$, have diagonal matrices;
+that is, a basis of common eigenvectors of the elements of $\mathcal E$. Put
+these bases of $E_1,\dots,E_m$ together. The result is a basis of $V$, because
+the sum is direct, and it consists of common eigenvectors. Therefore every
+$T\in\mathcal E$ has a diagonal matrix in this basis.
 
 \begin{axexercise}{5E.3}{}
-If $ST=TS$, then $\Ker p(S)$ and $\Img p(S)$ are $T$-invariant.
+Let $S,T\in\Lin(V)$ with $ST=TS$, and $p\in\Poly(\F)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\Ker p(S)$ is invariant under $T$.
+  \item Prove that $\Img p(S)$ is invariant under $T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$T$ commutes with $p(S)$. If $p(S)v=0$ then $p(S)Tv=Tp(S)v=0$, and
-$Tp(S)v=p(S)Tv\in\Img p(S)$. This is
-Lemma~\bookref{triangular:lem:commute} with $S$ and $T$ exchanged.
+\emph{$T$ commutes with $p(S)$.} We have $TS^k=S^kT$ for $k\ge0$, by induction:
+$TS^{k+1}=(TS^k)S=S^kTS=S^kST=S^{k+1}T$. Taking linear combinations,
+$T\,p(S)=p(S)\,T$.
+
+(a) Let $p(S)v=0$. Then $p(S)(Tv)=T\bigl(p(S)v\bigr)=T0=0$, so $Tv\in\Ker p(S)$.
+
+(b) Let $w=p(S)v$ be in $\Img p(S)$. Then $Tw=T\,p(S)v=p(S)(Tv)\in\Img p(S)$.
+
+This is the book's Lemma~\bookref{triangular:lem:commute}, with $S$ and $T$
+exchanged.
 
 \begin{axexercise}{5E.4}{}
-Prove or refute: a diagonal matrix commutes with every upper-triangular
-one.
+Prove or give a counterexample: if $A$ is a diagonal matrix and $B$ an
+upper-triangular matrix of the same size, then $A$ and $B$ commute.
 \end{axexercise}
 \solutionhead
-False: $A=\diag(1,2)$ and $B=E_{12}$ give $AB=E_{12}$ and $BA=2E_{12}$.
+The statement is false:
+\[
+  \begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}
+  =\begin{bmatrix}0&1\\0&0\end{bmatrix},\qquad
+  \begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}1&0\\0&2\end{bmatrix}
+  =\begin{bmatrix}0&2\\0&0\end{bmatrix}.
+\]
 
-\begin{axexercise}{5E.5}{}
-In finite dimension, $S$ and $T$ commute iff $S'$ and $T'$ do.
+\begin{axexercise}{5E.5}{Dual operators}
+Let $V$ be finite-dimensional and $S,T\in\Lin(V)$. Prove that $S$ and $T$
+commute if and only if $S'$ and $T'$ commute.
 \end{axexercise}
 \solutionhead
-$(ST)'=T'S'$ and $(TS)'=S'T'$
-(Proposition~\bookref{duality:prop:transpose-algebra}), and $R\mapsto R'$
-is injective (an operator and its dual have the same rank).
+By Axler 3.120, $(ST)'=T'S'$ and $(TS)'=S'T'$, so
+\[
+  (ST-TS)'=T'S'-S'T' .
+\]
+By Step~2 of Exercise~5B.28 an operator is $0$ if and only if its dual is $0$.
+So $ST-TS=0$ if and only if $T'S'-S'T'=0$; therefore $S$ and $T$ commute if and
+only if $S'$ and $T'$ commute.
 
 \begin{axexercise}{5E.6}{}
-Over $\C$, $V\ne\{0\}$, commuting $S$, $T$: some $\alpha$, $\lambda$ have
-$\Img(S-\alpha\id)+\Img(T-\lambda\id)\ne V$.
+Let $V\ne\{0\}$ be a finite-dimensional complex vector space, and let
+$S,T\in\Lin(V)$ commute. Prove that there are $\alpha,\lambda\in\C$ with
+\[
+  \Img(S-\alpha\id)+\Img(T-\lambda\id)\ne V .
+\]
+(Axler does not say $V\ne\{0\}$; see the points to watch.)
 \end{axexercise}
 \solutionhead
-Take a basis $v_1,\dots,v_n$ in which both matrices are upper triangular
-(Theorem~\bookref{triangular:thm:common-eigenvector}), and let $\alpha$,
-$\lambda$ be their last diagonal entries. Then $S-\alpha\id$ has an
-upper-triangular matrix with last diagonal entry $0$, so it maps every
-$v_k$ into $\spn(v_1,\dots,v_{n-1})$; likewise $T-\lambda\id$. The sum of
-the ranges lies in $\spn(v_1,\dots,v_{n-1})\ne V$.
+By Axler 5.80 there is a basis $v_1,\dots,v_n$ of $V$, $n\ge1$, in which the
+matrices $A$ of $S$ and $B$ of $T$ are both upper triangular. Let
+$\alpha=A_{nn}$ and $\lambda=B_{nn}$ be their last diagonal entries.
+
+The matrix $A-\alpha I$ of $S-\alpha\id$ is upper triangular, and its last
+diagonal entry is $0$. So its whole last row is $0$: the coefficient of $v_n$ in
+$(S-\alpha\id)v_k$ is $0$ for every $k$. Hence
+\[
+  \Img(S-\alpha\id)\subseteq W,\qquad W=\spn(v_1,\dots,v_{n-1}).
+\]
+The last row of $B-\lambda I$ is $0$ for the same reason, so
+$\Img(T-\lambda\id)\subseteq W$.
+
+Therefore the sum of the two ranges is contained in $W$, and $W\ne V$ because
+$\dim W=n-1$.
 
 \begin{axexercise}{5E.7}{}
-Over $\C$, if $S$ is diagonalisable and $ST=TS$, some basis makes $S$
-diagonal and $T$ upper triangular.
+Let $V$ be a finite-dimensional complex vector space, let $S\in\Lin(V)$ be
+diagonalisable, and let $T\in\Lin(V)$ commute with $S$. Prove that there is a
+basis of $V$ in which $S$ has a diagonal matrix and $T$ has an upper-triangular
+matrix.
 \end{axexercise}
 \solutionhead
-$V=\bigoplus_k\Eig(\lambda_k,S)$, each summand $T$-invariant. Choose in
-each a basis in which $T|_{\Eig(\lambda_k,S)}$ is upper triangular, and
-concatenate. $S$ is diagonal. $T$ sends each basis vector into the span
-of the earlier vectors of its own block and itself, hence of all
-earlier vectors and itself.
+Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues of $S$ and
+$E_k=\Eig(\lambda_k,S)$. Then $V=E_1\oplus\dots\oplus E_m$ (Axler 5.55), and
+each $E_k$ is invariant under $T$ because $T$ commutes with $S$ (Axler 5.75).
+
+By Axler 5.47, applied to the operator $T|_{E_k}$ on the complex space $E_k$,
+there is a basis of $E_k$ in which $T|_{E_k}$ has an upper-triangular matrix.
+Put these bases of $E_1,\dots,E_m$ one after the other: they form a basis
+$v_1,\dots,v_n$ of $V$.
+
+\emph{$S$ is diagonal in this basis}, since every $v_j$ is in some $E_k$ and is
+therefore an eigenvector of $S$.
+
+\emph{$T$ is upper triangular in this basis.} Let $v_j$ be in $E_k$. By the
+choice of the basis of $E_k$, $Tv_j$ is a linear combination of $v_j$ and of the
+vectors of this basis of $E_k$ that come before $v_j$. So
+$Tv_j\in\spn(v_1,\dots,v_j)$, and Axler 5.39 gives the conclusion.
 
 \begin{axexercise}{5E.8}{}
-A basis of $\Poly_3(\R^2)$ in which $D_x$ and $D_y$ are upper triangular.
+Let $D_x$ and $D_y$ be the partial differentiation operators on the space
+$\Poly_3(\R^2)$ of real polynomials of degree at most $3$ in two variables
+(Axler 5.72). Find a basis of $\Poly_3(\R^2)$ in which $D_x$ and $D_y$ both have
+upper-triangular matrices.
 \end{axexercise}
 \solutionhead
-$1,x,y,x^2,xy,y^2,x^3,x^2y,xy^2,y^3$, ordered by total degree. $D_x$ and
-$D_y$ send each monomial to a multiple of a monomial of lower degree,
-which comes earlier; both matrices are even strictly upper triangular.
+Take the monomials, ordered by their degree:
+\[
+  1,\quad x,\ y,\quad x^2,\ xy,\ y^2,\quad x^3,\ x^2y,\ xy^2,\ y^3 .
+\]
+We have $D_x(x^jy^k)=jx^{j-1}y^k$ and $D_y(x^jy^k)=kx^jy^{k-1}$ (the result is
+$0$ if $j=0$, respectively $k=0$). So each of $D_x$ and $D_y$ sends a monomial
+of degree $d$ to $0$ or to a multiple of a monomial of degree $d-1$, which comes
+earlier in the list.
 
-\begin{axexercise}{5E.9}{}
-Over $\C$, $V\ne\{0\}$, a family $\mathcal E$ of commuting operators has
-(a) a common eigenvector and (b) a common upper-triangular basis.
+So the image of each basis vector is in the span of the vectors before it;
+therefore both matrices are upper triangular (Axler 5.39), with only $0$'s on
+the diagonal.
+
+\begin{axexercise}{5E.9}{Commuting sets of operators}
+Let $V\ne\{0\}$ be a finite-dimensional complex vector space, and let
+$\mathcal E\subseteq\Lin(V)$ be such that $S$ and $T$ commute for all
+$S,T\in\mathcal E$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that there is a vector in $V$ that is an eigenvector of every
+        element of $\mathcal E$.
+  \item Prove that there is a basis of $V$ in which every element of $\mathcal
+        E$ has an upper-triangular matrix.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) \emph{Step 1.} Among the non-zero subspaces invariant under every
-element of $\mathcal E$ ($V$ is one), choose $U$ of least dimension.
+(a) \emph{Step 1: a smallest invariant subspace.} Consider the non-zero
+subspaces of $V$ that are invariant under every element of $\mathcal E$. There
+is at least one, $V$ itself. Choose one of smallest dimension, $U$.
 
-\emph{Step 2.} Let $T\in\mathcal E$. $T|_U$ has an eigenvalue $\lambda$,
-and $W=\{u\in U:Tu=\lambda u\}\ne\{0\}$. Each $S\in\mathcal E$ maps $U$
-into $U$ and commutes with $T$, so maps $W$ into $W$. By minimality
-$W=U$: every $T\in\mathcal E$ is a scalar on $U$.
+\emph{Step 2: each $T\in\mathcal E$ is a scalar on $U$.} The operator $T|_U$ on
+the non-zero complex space $U$ has an eigenvalue $\lambda$ (Axler 5.19). Let
+\[
+  W=\{u\in U:Tu=\lambda u\}\ne\{0\}.
+\]
+Let $S\in\mathcal E$ and $u\in W$. Then $Su\in U$, and
+$T(Su)=S(Tu)=\lambda Su$, so $Su\in W$. Thus $W$ is a non-zero subspace of $U$
+that is invariant under every element of $\mathcal E$. By the choice of $U$,
+$\dim W\ge\dim U$; so $W=U$, and $Tu=\lambda u$ for all $u\in U$.
 
-\emph{Step 3.} Any $u\in U$, $u\ne0$, is a common eigenvector.
+\emph{Step 3.} By Step~2 every non-zero $u\in U$ is an eigenvector of every
+element of $\mathcal E$.
 
-(b) Induct on $\dim V$. Take a common eigenvector $v_1$ and
-$U=\spn(v_1)$. The operators $T/U$ commute; by induction $V/U$ has a
-basis $w_2+U,\dots,w_n+U$ making them all upper triangular. Then
-$Tw_k\in\spn(w_2,\dots,w_k)+U=\spn(v_1,w_2,\dots,w_k)$, so
-$v_1,w_2,\dots,w_n$ works. The book argues the same way for two
-operators (Theorem~\bookref{triangular:thm:common-eigenvector}).
+(b) We use induction on $n=\dim V$. If $n=1$, every matrix of an operator on $V$
+is upper triangular. Let $n\ge2$, and suppose that the statement holds in
+dimension $n-1$.
+
+Let $v_1$ be a common eigenvector, from (a), and $U=\spn(v_1)$. This subspace is
+invariant under every element of $\mathcal E$, so the quotient operators $T/U$
+on $V/U$ are defined. They commute, because
+\[
+  (S/U)(T/U)(v+U)=STv+U=TSv+U=(T/U)(S/U)(v+U).
+\]
+Since $\dim V/U=n-1$, the induction hypothesis gives a basis
+$v_2+U,\dots,v_n+U$ of $V/U$ in which all the $T/U$ have upper-triangular
+matrices.
+
+\emph{The list $v_1,v_2,\dots,v_n$ is a basis of $V$.} It has $n$ vectors. If
+$a_1v_1+\dots+a_nv_n=0$, then in $V/U$ we get $a_2(v_2+U)+\dots+a_n(v_n+U)=0$,
+so $a_2=\dots=a_n=0$; then $a_1v_1=0$ and $a_1=0$.
+
+\emph{Every $T\in\mathcal E$ is upper triangular in this basis.} First
+$Tv_1\in\spn(v_1)$. For $k\ge2$, $Tv_k+U=(T/U)(v_k+U)$ is a linear combination
+of $v_2+U,\dots,v_k+U$. So $Tv_k$ differs from a linear combination of
+$v_2,\dots,v_k$ by an element of $U=\spn(v_1)$, that is,
+$Tv_k\in\spn(v_1,\dots,v_k)$. Therefore the matrix of $T$ is upper triangular
+(Axler 5.39).
+
+The book argues in the same way for two operators
+(Theorem~\bookref{triangular:thm:common-eigenvector}).
 
 \begin{axexercise}{5E.10}{}
-Over $\R$, commuting $S$, $T$ such that $S+T$ has an eigenvalue that is
-not a sum of eigenvalues of $S$ and $T$, and $ST$ one that is not a
-product.
+Give two commuting operators $S$, $T$ on a finite-dimensional real vector space
+such that $S+T$ has an eigenvalue that is not the sum of an eigenvalue of $S$
+and an eigenvalue of $T$, and $ST$ has an eigenvalue that is not the product of
+an eigenvalue of $S$ and an eigenvalue of $T$.
 \end{axexercise}
 \solutionhead
-On $\R^2$ let $R(x,y)=(-y,x)$, $S=R$ and $T=-R$. They commute and have no
-eigenvalues. But $S+T=0$ has the eigenvalue $0$, and $ST=-R^2=\id$ has the
-eigenvalue $1$.
+On $\R^2$ let $S(x,y)=(-y,x)$ and $T=-S$. They commute, since $ST=-S^2=TS$.
+Neither of them has an eigenvalue (Exercise~5B.5 for $S$; if $Tv=\lambda v$,
+then $Sv=-\lambda v$).
+
+But $S+T=0$ has the eigenvalue $0$, and $ST=-S^2=\id$ has the eigenvalue $1$.
+Since $S$ and $T$ have no eigenvalue, $0$ is not a sum and $1$ is not a product
+of eigenvalues of $S$ and $T$.

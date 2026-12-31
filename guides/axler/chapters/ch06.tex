@@ -11,7 +11,7 @@
 \toprule
 Topic & Axler & The book \\
 \midrule
-inner products, norms, orthogonality & 6.2--6.13 &
+inner products, norms, orthogonality & 6.1--6.13 &
   Definitions~\bookref{inner:def:inner}, \bookref{inner:def:norm};
   Proposition~\bookref{inner:prop:pythagoras},
   Lemma~\bookref{inner:lem:decomposition} \\
@@ -28,13 +28,14 @@ Gram--Schmidt; orthonormal bases exist & 6.32--6.36 &
   Theorem~\bookref{inner:thm:gram-schmidt},
   Corollary~\bookref{inner:cor:onb} \\
 Schur's theorem & 6.37--6.38 & Theorem~\bookref{inner:thm:schur} \\
-Riesz representation & 6.42, 6.58 & Theorem~\bookref{inner:thm:riesz} \\
+Riesz representation & 6.39--6.45, 6.58 &
+  Theorem~\bookref{inner:thm:riesz} \\
 orthogonal complements and projections & 6.46--6.57 &
   Definitions~\bookref{inner:def:complement},
   \bookref{inner:def:projection};
   Theorem~\bookref{inner:thm:complement},
   Proposition~\bookref{inner:prop:projection} \\
-minimising the distance to a subspace & 6.61 &
+minimising the distance to a subspace & 6.61--6.65 &
   Theorems~\bookref{inner:thm:best}, \bookref{inner:thm:least-squares} \\
 pseudo-inverse & 6.67--6.72 &
   Definition~\bookref{svd:def:pinv}, Theorem~\bookref{svd:thm:pinv} \\
@@ -50,825 +51,2127 @@ pseudo-inverse & 6.67--6.72 &
 in the first slot and conjugate-linear in the second, so formulas transfer
 without change.
 
-\paragraph{Bessel's inequality.} Axler states it (6.26) for any
-orthonormal list, with the proof of the book: write
-$v=u+w$ with $u=\sum_k\inner v{e_k}e_k$ and $w\perp u$, and apply
-Pythagoras. The book (Corollary~\bookref{inner:cor:bessel}) recognises $u$
-as the projection $P_Uv$ onto the span of the list, and adds the case of
-equality.
+\paragraph{Bessel's inequality.} Axler proves it (6.26) before orthogonal
+complements: he writes $v=u+w$ with $u=\sum_k\inner v{e_k}e_k$, checks that
+$w\perp u$, and applies Pythagoras.
 
-\paragraph{The pseudo-inverse.} Axler defines $T^\dagger$ in 6C, before
-the spectral theorem, as $(T|_{(\Ker T)^\perp})^{-1}P_{\Img T}$. The book
-defines it in Chapter~\bookref{ch:svd} from the singular value
-decomposition, and proves Axler's description as
-Theorem~\bookref{svd:thm:pinv}. Axler's route needs only orthogonal
-projections; the book's gives the formula $\sigma_k^{-1}$ at once.
+The book (Corollary~\bookref{inner:cor:bessel}) comes later, recognises $u$ as
+the projection $P_Uv$ onto the span of the list, and adds the case of equality,
+which is Axler's Exercise~6B.3.
+
+\paragraph{The pseudo-inverse.} Axler defines it in 6C, before the spectral
+theorem, by
+\[
+  T^\dagger=\bigl(T|_{(\Ker T)^\perp}\bigr)^{-1}P_{\Img T}.
+\]
+This needs only orthogonal projections.
+
+The book defines it in Chapter~\bookref{ch:svd} from the singular value
+decomposition, where it divides by the singular values, and proves Axler's
+description as Theorem~\bookref{svd:thm:pinv}. The book writes $\pinv T$ for
+$T^\dagger$.
 
 \paragraph{Least squares.} Axler minimises $\norm{v-u}$ over a subspace
-with $P_U$ (6.61) and then uses $T^\dagger$. The book adds the normal
-equations $A^*Ax=A^*b$ (Theorem~\bookref{inner:thm:least-squares}) and a
-QR decomposition (Theorem~\bookref{inner:thm:qr}).
+with $P_U$ (6.61) and solves $Tx=b$ as well as possible with $T^\dagger$ (6.70).
+
+The book adds the normal equations $A^*Ax=A^*b$
+(Theorem~\bookref{inner:thm:least-squares}) and gives the QR decomposition in
+the same chapter (Theorem~\bookref{inner:thm:qr}); in Axler it is in 7D.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
 \begin{pitfall}[Which slot is conjugated]
-With linearity in the first slot,
-$\inner u{av}=\conj a\inner uv$. Expansions such as
-$\norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+
-\abs a^2\norm v^2$ are where sign or conjugation slips happen.
+With linearity in the first slot, $\inner u{av}=\conj a\inner uv$. So
+\[
+  \norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+
+  \abs a^2\norm v^2 .
+\]
+Expansions of this kind are where slips happen: over $\C$ the middle term
+contains $\conj a$, and it is a real part, not $2\inner uv$.
 \end{pitfall}
 
 \begin{pitfall}[Orthonormal bases only]
-The coefficient formula $v=\sum\inner v{e_k}e_k$ holds for orthonormal
-bases. Exercise~6A.19 below concerns the matrix of $T$ in an arbitrary
-basis; the argument there works with coordinates, not with inner
-products of basis vectors.
+The formula $v=\sum_k\inner v{e_k}e_k$ holds for orthonormal bases. In another
+basis $v_1,\dots,v_n$ the coordinates of $v$ are not the numbers
+$\inner v{v_k}$. In Exercise~6A.19 the basis is arbitrary, and the solution
+works with coordinates, not with inner products of basis vectors.
+\end{pitfall}
+
+\begin{pitfall}[Finite-dimensional subspaces]
+The decomposition $V=U\oplus U^\perp$ (6.49), the equality
+$(U^\perp)^\perp=U$ (6.52) and the projection $P_U$ (6.55) need $U$ to be
+finite-dimensional, but not $V$. Riesz's theorem (6.42) needs $V$ to be
+finite-dimensional. Exercises~6B.22 and 6C.16 show what goes wrong.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+In this chapter $\F$ is $\R$ or $\C$, and $V$ and $W$ are inner product spaces
+over $\F$. Finite dimension is stated where it is assumed. We often use the
+expansion
+\begin{equation}
+\label{ax6:eq:expand}
+  \norm{u+v}^2=\norm u^2+2\Re\inner uv+\norm v^2,
+\end{equation}
+which holds since $\inner uv+\inner vu=\inner uv+\conj{\inner uv}
+=2\Re\inner uv$.
+
 \subsection*{Section 6A}
 
 \begin{axexercise}{6A.1}{}
-Prove or refute: $\sum_{j=1}^m\sum_{k=1}^m\inner{v_j}{v_k}\ge0$.
+Prove or give a counterexample: if $v_1,\dots,v_m\in V$, then
+$\displaystyle\sum_{j=1}^m\sum_{k=1}^m\inner{v_j}{v_k}\ge0$.
 \end{axexercise}
 \solutionhead
-True: the sum is $\inner{\sum_jv_j}{\sum_kv_k}=\norm{\sum_jv_j}^2$.
+The statement is true. By additivity in each slot,
+\[
+  \sum_{j=1}^m\sum_{k=1}^m\inner{v_j}{v_k}
+  =\inner{\sum_{j=1}^mv_j}{\sum_{k=1}^mv_k}
+  =\norm{v_1+\dots+v_m}^2\ge0 .
+\]
 
 \begin{axexercise}{6A.2}{}
-For $S\in\Lin(V)$, $\inner uv_1=\inner{Su}{Sv}$ is an inner product iff
-$S$ is injective.
+Let $S\in\Lin(V)$ and $\inner uv_1=\inner{Su}{Sv}$ for $u,v\in V$. Show that
+$\inner\cdot\cdot_1$ is an inner product on $V$ if and only if $S$ is
+injective.
 \end{axexercise}
 \solutionhead
-Linearity in the first slot and conjugate symmetry are inherited, and
-$\inner vv_1=\norm{Sv}^2\ge0$. It vanishes only for $v=0$ iff $Sv=0$
-forces $v=0$.
+\emph{Linearity and conjugate symmetry always hold.} For $u,v,w\in V$ and
+$a\in\F$,
+\begin{align*}
+  \inner{au+w}v_1&=\inner{aSu+Sw}{Sv}=a\inner uv_1+\inner wv_1,\\
+  \inner vu_1&=\inner{Sv}{Su}=\conj{\inner{Su}{Sv}}=\conj{\inner uv_1}.
+\end{align*}
+
+\emph{Positivity.} We have $\inner vv_1=\norm{Sv}^2\ge0$, and
+$\inner vv_1=0$ if and only if $Sv=0$. So $\inner\cdot\cdot_1$ is an inner
+product if and only if $Sv=0$ implies $v=0$; that is, if and only if $S$ is
+injective.
 
 \begin{axexercise}{6A.3}{}
-Neither $\abs{x_1y_1}+\abs{x_2y_2}$ on $\R^2$ nor $x_1y_1+x_3y_3$ on $\R^3$
-is an inner product.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\bigl((x_1,x_2),(y_1,y_2)\bigr)\mapsto\abs{x_1y_1}+
+        \abs{x_2y_2}$ is not an inner product on $\R^2$.
+  \item Show that $\bigl((x_1,x_2,x_3),(y_1,y_2,y_3)\bigr)\mapsto
+        x_1y_1+x_3y_3$ is not an inner product on $\R^3$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-The first is not linear in $x$: its values at $x=(1,0)$ and $x=(-1,0)$,
-with $y=(1,0)$, are both $1$. The second gives $0$ for $x=y=e_2\ne0$.
+(a) The function is not linear in the first slot. For $y=(1,0)$ it takes the
+value $1$ at $x=(1,0)$ and also at $-x=(-1,0)$; linearity would give $-1$ at
+$-x$.
+
+(b) The function is not positive definite. For $x=y=(0,1,0)$ its value is $0$,
+although $x\ne0$.
 
 \begin{axexercise}{6A.4}{}
-If $\norm{Tv}\le\norm v$ for all $v$, then $T-\sqrt2\id$ is injective.
+Let $T\in\Lin(V)$ with $\norm{Tv}\le\norm v$ for every $v\in V$. Prove that
+$T-\sqrt2\,\id$ is injective.
 \end{axexercise}
 \solutionhead
-If $Tv=\sqrt2v$, then $\sqrt2\norm v=\norm{Tv}\le\norm v$, so $v=0$.
-
-\begin{axexercise}{6A.5}{}
-Over $\R$: $\inner{u+v}{u-v}=\norm u^2-\norm v^2$; so $u+v\perp u-v$ when
-$\norm u=\norm v$, and the diagonals of a rhombus are perpendicular.
-\end{axexercise}
-\solutionhead
-Expand: $\norm u^2-\inner uv+\inner vu-\norm v^2$, and $\inner uv=\inner
-vu$ over $\R$. A rhombus spanned by $u$, $v$ with $\norm u=\norm v$ has
-diagonals $u+v$ and $u-v$.
-
-\begin{axexercise}{6A.6}{}
-$\inner uv=0$ iff $\norm u\le\norm{u+av}$ for all $a\in\F$.
-\end{axexercise}
-\solutionhead
-If $u\perp v$, Pythagoras gives $\norm{u+av}^2=\norm u^2+\abs a^2\norm
-v^2$. Conversely let $v\ne0$ (else nothing to prove) and
-$a=-\inner uv/\norm v^2$. Then
+Let $(T-\sqrt2\,\id)v=0$, that is, $Tv=\sqrt2\,v$. Then
 \[
-  \norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+\abs a^2\norm
-  v^2=\norm u^2-\frac{\abs{\inner uv}^2}{\norm v^2},
+  \sqrt2\norm v=\norm{Tv}\le\norm v,
 \]
-which is $\ge\norm u^2$ only if $\inner uv=0$.
+so $(\sqrt2-1)\norm v\le0$. Since $\sqrt2-1>0$, $\norm v=0$; therefore $v=0$.
+
+\begin{axexercise}{6A.5}{Diagonals of a rhombus}
+Let $V$ be a real inner product space.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\inner{u+v}{u-v}=\norm u^2-\norm v^2$ for all $u,v\in V$.
+  \item Show that if $\norm u=\norm v$, then $u+v$ is orthogonal to $u-v$.
+  \item Use (b) to show that the diagonals of a rhombus are perpendicular.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Expand, and use $\inner uv=\inner vu$, which holds because $V$ is real:
+\[
+  \inner{u+v}{u-v}=\norm u^2-\inner uv+\inner vu-\norm v^2
+  =\norm u^2-\norm v^2 .
+\]
+
+(b) If $\norm u=\norm v$, the right side is $0$.
+
+(c) Let the sides of the rhombus that start at one vertex be the vectors $u$
+and $v$. All the sides have the same length, so $\norm u=\norm v$. The diagonal
+from this vertex is $u+v$, and the other diagonal is $u-v$. By (b) they are
+perpendicular.
+
+\begin{axexercise}{6A.6}{Orthogonality and the norm}
+Let $u,v\in V$. Prove that $\inner uv=0$ if and only if $\norm u\le\norm{u+av}$
+for all $a\in\F$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let $\inner uv=0$. Then $u\perp av$, and by Pythagoras
+(Axler 6.12)
+\[
+  \norm{u+av}^2=\norm u^2+\abs a^2\norm v^2\ge\norm u^2 .
+\]
+
+\emph{``If''.} Let $\norm u\le\norm{u+av}$ for all $a\in\F$. If $v=0$, then
+$\inner uv=0$. Let $v\ne0$. We choose the $a$ that makes $\norm{u+av}$ as small
+as possible, $a=-\inner uv/\norm v^2$. With \eqref{ax6:eq:expand} and
+$\inner u{av}=\conj a\inner uv$,
+\[
+  \norm{u+av}^2=\norm u^2+2\Re\bigl(\conj a\inner uv\bigr)+\abs a^2\norm v^2
+  =\norm u^2-2\frac{\abs{\inner uv}^2}{\norm v^2}
+  +\frac{\abs{\inner uv}^2}{\norm v^2}
+  =\norm u^2-\frac{\abs{\inner uv}^2}{\norm v^2}.
+\]
+By hypothesis this is at least $\norm u^2$. So $\abs{\inner uv}^2\le0$;
+therefore $\inner uv=0$.
 
 \begin{axexercise}{6A.7}{}
-$\norm{au+bv}=\norm{bu+av}$ for all real $a$, $b$ iff $\norm u=\norm v$.
+Let $u,v\in V$. Prove that $\norm{au+bv}=\norm{bu+av}$ for all $a,b\in\R$ if and
+only if $\norm u=\norm v$.
 \end{axexercise}
 \solutionhead
-For real $a$, $b$,
-$\norm{au+bv}^2-\norm{bu+av}^2=(a^2-b^2)(\norm u^2-\norm v^2)$, as the
-cross terms $2ab\Re\inner uv$ cancel. This vanishes for all $a$, $b$ iff
-$\norm u=\norm v$ (take $a=1$, $b=0$).
+For real $a$ and $b$, \eqref{ax6:eq:expand} gives
+\begin{align*}
+  \norm{au+bv}^2&=a^2\norm u^2+2ab\Re\inner uv+b^2\norm v^2,\\
+  \norm{bu+av}^2&=b^2\norm u^2+2ab\Re\inner uv+a^2\norm v^2 .
+\end{align*}
+Subtract: the middle terms cancel, and
+\[
+  \norm{au+bv}^2-\norm{bu+av}^2=(a^2-b^2)\bigl(\norm u^2-\norm v^2\bigr).
+\]
+If $\norm u=\norm v$, the right side is $0$ for all $a,b$, so the two norms are
+equal.
+
+Conversely, if the norms are equal for all $a,b$, take $a=1$ and $b=0$. This
+gives $\norm u=\norm v$.
 
 \begin{axexercise}{6A.8}{}
-If $a^2+b^2+c^2+x^2+y^2\le1$, then $a+b+c+4x+9y\le10$.
+Let $a,b,c,x,y\in\R$ with $a^2+b^2+c^2+x^2+y^2\le1$. Prove that
+$a+b+c+4x+9y\le10$.
 \end{axexercise}
 \solutionhead
-Cauchy--Schwarz in $\R^5$ with $(1,1,1,4,9)$, of norm
-$\sqrt{1+1+1+16+81}=10$.
+The left side is the dot product in $\R^5$ of $p=(a,b,c,x,y)$ and
+$q=(1,1,1,4,9)$. Here $\norm p\le1$ and
+$\norm q=\sqrt{1+1+1+16+81}=\sqrt{100}=10$. By the Cauchy--Schwarz inequality
+(Axler 6.14),
+\[
+  a+b+c+4x+9y=\inner pq\le\norm p\,\norm q\le10 .
+\]
 
 \begin{axexercise}{6A.9}{}
-If $\norm u=\norm v=1$ and $\inner uv=1$, then $u=v$.
+Let $u,v\in V$ with $\norm u=\norm v=1$ and $\inner uv=1$. Prove that $u=v$.
 \end{axexercise}
 \solutionhead
-$\norm{u-v}^2=1-2\Re\inner uv+1=0$.
+By \eqref{ax6:eq:expand} with $-v$ in place of $v$,
+\[
+  \norm{u-v}^2=\norm u^2-2\Re\inner uv+\norm v^2=1-2+1=0 .
+\]
+Therefore $u-v=0$.
 
 \begin{axexercise}{6A.10}{}
-If $\norm u,\norm v\le1$, then $\sqrt{1-\norm u^2}\sqrt{1-\norm v^2}\le
-1-\abs{\inner uv}$.
+Let $u,v\in V$ with $\norm u\le1$ and $\norm v\le1$. Prove that
+$\sqrt{1-\norm u^2}\,\sqrt{1-\norm v^2}\le1-\abs{\inner uv}$.
 \end{axexercise}
 \solutionhead
-Let $s=\norm u$, $t=\norm v$. By Cauchy--Schwarz the right side is at
-least $1-st\ge0$. Both sides being non-negative, it suffices that
-$(1-s^2)(1-t^2)\le(1-st)^2$, that is, $-s^2-t^2\le-2st$, which is
-$(s-t)^2\ge0$.
+Let $s=\norm u$ and $t=\norm v$, so $0\le s,t\le1$. By Cauchy--Schwarz
+$\abs{\inner uv}\le st$, so $1-\abs{\inner uv}\ge1-st$. It is enough to prove
+\[
+  \sqrt{1-s^2}\,\sqrt{1-t^2}\le1-st .
+\]
+Both sides are non-negative, so we may compare their squares:
+\[
+  (1-st)^2-(1-s^2)(1-t^2)=(1-2st+s^2t^2)-(1-s^2-t^2+s^2t^2)
+  =(s-t)^2\ge0 .
+\]
 
-\begin{axexercise}{6A.11}{}
-Write $(1,2)=u+v$ with $u\in\spn(1,3)$ and $v\perp(1,3)$.
+\begin{axexercise}{6A.11}{An orthogonal decomposition}
+Find $u,v\in\R^2$ such that $u$ is a scalar multiple of $(1,3)$, $v$ is
+orthogonal to $(1,3)$, and $(1,2)=u+v$.
 \end{axexercise}
 \solutionhead
-Lemma~\bookref{inner:lem:decomposition}: $u=\frac{\inner{(1,2)}{(1,3)}}
-{10}(1,3)=\bigl(\frac7{10},\frac{21}{10}\bigr)$ and
-$v=\bigl(\frac3{10},-\frac1{10}\bigr)$.
+Use the orthogonal decomposition (Axler 6.13, the book's
+Lemma~\bookref{inner:lem:decomposition}) of $(1,2)$ along $(1,3)$:
+\[
+  u=\frac{\inner{(1,2)}{(1,3)}}{\norm{(1,3)}^2}(1,3)=\frac{1+6}{1+9}(1,3)
+  =\Bigl(\frac7{10},\frac{21}{10}\Bigr),\qquad
+  v=(1,2)-u=\Bigl(\frac3{10},-\frac1{10}\Bigr).
+\]
+Check: $\inner v{(1,3)}=\frac3{10}-\frac3{10}=0$.
 
-\begin{axexercise}{6A.12--6A.13}{}
-For positive $a,b,c,d$: $(a+b+c+d)(\frac1a+\frac1b+\frac1c+\frac1d)\ge
-16$, with equality iff $a=b=c=d$. The square of an average is at most the
-average of the squares.
+\begin{axexercise}{6A.12}{}
+Let $a,b,c,d$ be positive numbers.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $(a+b+c+d)\bigl(\frac1a+\frac1b+\frac1c+\frac1d\bigr)
+        \ge16$.
+  \item For which $a,b,c,d$ is this an equality?
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Cauchy--Schwarz with $(\sqrt a,\dots,\sqrt d)$ and
-$(1/\sqrt a,\dots,1/\sqrt d)$ gives $4^2\le(a+\dots+d)(\frac1a+\dots+
-\frac1d)$. Equality holds iff the vectors are parallel,
-$\sqrt a=\lambda/\sqrt a$ and so on, that is, $a=b=c=d=\lambda$. For
-6A.13 use $(1,\dots,1)$ and $(a_1,\dots,a_n)$:
-$(\sum a_k)^2\le n\sum a_k^2$; divide by $n^2$.
+In $\R^4$ let
+\[
+  p=(\sqrt a,\sqrt b,\sqrt c,\sqrt d),\qquad
+  q=\Bigl(\frac1{\sqrt a},\frac1{\sqrt b},\frac1{\sqrt c},\frac1{\sqrt d}
+  \Bigr).
+\]
+Then $\inner pq=1+1+1+1=4$, $\norm p^2=a+b+c+d$ and
+$\norm q^2=\frac1a+\frac1b+\frac1c+\frac1d$.
 
-\begin{axexercise}{6A.14}{}
-For $v\ne0$, $v/\norm v$ is the unique closest point to $v$ on the unit
-sphere.
+(a) The Cauchy--Schwarz inequality $\inner pq^2\le\norm p^2\norm q^2$ is the
+statement.
+
+(b) There is equality if and only if one of $p,q$ is a multiple of the other
+(Axler 6.14). Since both are non-zero, this means $p=\lambda q$ for some
+$\lambda\in\R$, that is, $\sqrt a=\lambda/\sqrt a$, and the same for $b,c,d$; in
+other words
+\[
+  a=b=c=d=\lambda .
+\]
+Therefore there is equality if and only if $a=b=c=d$.
+
+\begin{axexercise}{6A.13}{Square of an average}
+Let $a_1,\dots,a_n\in\R$. Show that the square of the average of
+$a_1,\dots,a_n$ is at most the average of $a_1^2,\dots,a_n^2$.
 \end{axexercise}
 \solutionhead
-For $\norm u=1$, by Cauchy--Schwarz,
+Apply Cauchy--Schwarz in $\R^n$ to $(a_1,\dots,a_n)$ and $(1,\dots,1)$:
+\[
+  (a_1+\dots+a_n)^2\le(a_1^2+\dots+a_n^2)\cdot n .
+\]
+Divide by $n^2$:
+\[
+  \Bigl(\frac{a_1+\dots+a_n}n\Bigr)^2\le\frac{a_1^2+\dots+a_n^2}n .
+\]
+
+\Needspace{30\baselineskip}
+\begin{axexercise}{6A.14}{The closest point of the unit sphere}
+Let $v\in V$, $v\ne0$. Prove that $v/\norm v$ is the unique closest element to
+$v$ on the unit sphere of $V$: if $u\in V$ and $\norm u=1$, then
+\[
+  \Bigl\|v-\frac v{\norm v}\Bigr\|\le\norm{v-u},
+\]
+with equality only if $u=v/\norm v$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: the inequality.} Let $\norm u=1$. By Cauchy--Schwarz,
+\begin{equation}
+\label{ax6:eq:sphere}
+  \Re\inner vu\le\abs{\inner vu}\le\norm v\norm u=\norm v .
+\end{equation}
+Hence
 \[
   \norm{v-u}^2=\norm v^2-2\Re\inner vu+1\ge\norm v^2-2\norm v+1
-  =(\norm v-1)^2=\Bigl\|v-\frac v{\norm v}\Bigr\|^2.
+  =(\norm v-1)^2 .
 \]
-Equality forces $\Re\inner vu=\norm v\norm u$, so equality in
-Cauchy--Schwarz: $u=cv$, and then $\conj c\norm v^2=\norm v$ gives
-$c=1/\norm v$.
+On the other hand $v-\frac v{\norm v}=\bigl(1-\frac1{\norm v}\bigr)v$ has the
+norm $\bigl|1-\frac1{\norm v}\bigr|\,\norm v=\bigl|\norm v-1\bigr|$. So the
+right side is $\bigl\|v-\frac v{\norm v}\bigr\|^2$ (\cref{ax6:fig:sphere}).
 
-\begin{axexercise}{6A.15--6A.16}{}
-In $\R^2$, $\inner uv=\norm u\norm v\cos\theta$. Why does the definition
-of angle in $\R^n$ need Cauchy--Schwarz?
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.9]
+  \draw[bookaccent,thick] (0,0) circle (1);
+  \draw[thick] (0,0)--(33:1);
+  \draw[bookdef,very thick] (33:1)--(33:2.1);
+  \draw[bookexample,very thick] (98:1)--(33:2.1);
+  \fill (33:1) circle (0.9pt);
+  \node[right=7pt,yshift=-5pt] at (33:1.0) {\small$v/\norm v$};
+  \fill (98:1) circle (0.9pt);
+  \node[above left=0pt] at (98:1) {\small$u$};
+  \fill (33:2.1) circle (0.9pt) node[above right=0pt] {\small$v$};
+  \fill (0,0) circle (0.9pt) node[below left=0pt] {\small$0$};
+\end{tikzpicture}
+\caption{The unit sphere of $\R^2$ (blue) and a vector $v$, drawn as a point,
+with $\norm v>1$. The distance from $v$ to $v/\norm v$ (green) is $\norm v-1$;
+the distance from $v$ to another unit vector $u$ (orange) is larger.}
+\label{ax6:fig:sphere}
+\end{figure}
+
+\emph{Step 2: uniqueness.} Suppose there is equality. Then both inequalities in
+\eqref{ax6:eq:sphere} are equalities. The second one is equality in
+Cauchy--Schwarz, so one of $u$, $v$ is a multiple of the other; as both are
+non-zero, $u=cv$ with $c\in\F$.
+
+The number $\inner vu$ has its real part equal to its absolute value, so it is
+real and non-negative: $\inner vu=\norm v$. Hence
+\[
+  \norm v=\inner v{cv}=\conj c\,\norm v^2,\qquad\text{so}\qquad
+  c=\frac1{\norm v}.
+\]
+Therefore $u=v/\norm v$.
+
+\begin{axexercise}{6A.15}{Angles in the plane}
+Let $u$, $v$ be non-zero vectors in $\R^2$. Prove that
+$\inner uv=\norm u\,\norm v\cos\theta$, where $\theta$ is the angle between $u$
+and $v$, drawn as arrows that start at the origin.
 \end{axexercise}
 \solutionhead
-The law of cosines in the triangle $0,u,v$ gives
+The triangle with the vertices $0$, $u$, $v$ has sides of length $\norm u$,
+$\norm v$ and $\norm{u-v}$, and the angle $\theta$ is opposite to the last one.
+The law of cosines says
 \[
-  \norm{u-v}^2=\norm u^2+\norm v^2-2\norm u\norm v\cos\theta,
+  \norm{u-v}^2=\norm u^2+\norm v^2-2\norm u\,\norm v\cos\theta .
 \]
-while expanding gives $\norm{u-v}^2=\norm u^2+\norm v^2-2\inner uv$.
-For 6A.16: $\arccos$ is defined on $[-1,1]$, and Cauchy--Schwarz is exactly
-$\abs{\inner xy}/(\norm x\norm y)\le1$.
+(If $u$ and $v$ are on one line, the triangle is flat and the formula still
+holds: for $\theta=0$ it says $\norm{u-v}^2=(\norm u-\norm v)^2$, for
+$\theta=\pi$ it says $\norm{u-v}^2=(\norm u+\norm v)^2$.)
+
+Expanding the inner product gives
+\[
+  \norm{u-v}^2=\norm u^2+\norm v^2-2\inner uv .
+\]
+Compare the two formulas: therefore $\inner uv=\norm u\,\norm v\cos\theta$.
+
+\begin{axexercise}{6A.16}{Angles in $\R^n$}
+The angle between two non-zero vectors $x,y\in\R^n$ is defined to be
+\[
+  \arccos\frac{\inner xy}{\norm x\,\norm y}.
+\]
+Explain why the Cauchy--Schwarz inequality is needed to show that this
+definition makes sense.
+\end{axexercise}
+\solutionhead
+The function $\arccos$ is defined only on $[-1,1]$. So we need
+\[
+  -1\le\frac{\inner xy}{\norm x\,\norm y}\le1,\qquad\text{that is,}\qquad
+  \abs{\inner xy}\le\norm x\,\norm y,
+\]
+for all non-zero $x$ and $y$. This is the Cauchy--Schwarz inequality.
 
 \begin{axexercise}{6A.17}{}
-$(\sum a_kb_k)^2\le(\sum ka_k^2)(\sum b_k^2/k)$.
-\end{axexercise}
-\solutionhead
-Cauchy--Schwarz with $(\sqrt k\,a_k)_k$ and $(b_k/\sqrt k)_k$.
-
-\begin{axexercise}{6A.18}{}
-For continuous $f\colon[1,\infty)\to[0,\infty)$:
-$(\int_1^\infty f)^2\le\int_1^\infty x^2f(x)^2\dd x$; when is it an
-equality with both sides finite?
-\end{axexercise}
-\solutionhead
-\emph{Step 1: the inequality.} On $[1,R]$, Cauchy--Schwarz for
-$\inner gh=\int_1^Rgh$ with $g=xf$ and $h=1/x$ gives
-$(\int_1^Rf)^2\le\int_1^Rx^2f^2\cdot(1-\frac1R)$. Let $R\to\infty$; both
-integrands are non-negative.
-
-\emph{Step 2: equality.} Let $A=\int_1^\infty x^2f^2$ and
-$B=\int_1^\infty f$ be finite, $B^2=A$. Then
+Prove that for all real numbers $a_1,\dots,a_n$ and $b_1,\dots,b_n$
 \[
-  \int_1^\infty\Bigl(xf(x)-\frac Bx\Bigr)^2\dd x=A-2B^2+B^2=0,
+  \Bigl(\sum_{k=1}^na_kb_k\Bigr)^2\le\Bigl(\sum_{k=1}^nk\,a_k^2\Bigr)
+  \Bigl(\sum_{k=1}^n\frac{b_k^2}k\Bigr).
 \]
-and the integrand is continuous and non-negative, so $f(x)=B/x^2$.
-Conversely $f=c/x^2$, $c\ge0$, gives $c^2$ on both sides.
-
-\begin{axexercise}{6A.19}{}
-If $\lambda$ is an eigenvalue of $T$ and $A$ its matrix in some basis,
-$\abs\lambda^2\le\sum_{j,k}\abs{A_{jk}}^2$.
 \end{axexercise}
 \solutionhead
-Let $c\in\F^n$ be the coordinates of an eigenvector: $Ac=\lambda c$,
-$c\ne0$. With the standard norm on $\F^n$ and Cauchy--Schwarz in each row,
+Write $a_kb_k=(\sqrt k\,a_k)\bigl(\frac{b_k}{\sqrt k}\bigr)$. The
+Cauchy--Schwarz inequality in $\R^n$ for the vectors
 \[
-  \abs\lambda^2\norm c^2=\norm{Ac}^2=\sum_j\Bigl|\sum_kA_{jk}c_k\Bigr|^2
-  \le\sum_j\Bigl(\sum_k\abs{A_{jk}}^2\Bigr)\norm c^2.
+  \bigl(\sqrt1\,a_1,\dots,\sqrt n\,a_n\bigr)\qquad\text{and}\qquad
+  \Bigl(\frac{b_1}{\sqrt1},\dots,\frac{b_n}{\sqrt n}\Bigr)
 \]
+is the statement, since their squared norms are $\sum_kka_k^2$ and
+$\sum_kb_k^2/k$.
 
-\begin{axexercise}{6A.20}{}
-$\abs{\norm u-\norm v}\le\norm{u-v}$.
+\begin{axexercise}{6A.18}{An inequality for integrals}
+\begin{enumerate}[label=(\alph*)]
+  \item Let $f\colon[1,\infty)\to[0,\infty)$ be continuous. Show that
+        \[
+          \Bigl(\int_1^\infty f\Bigr)^2\le\int_1^\infty x^2f(x)^2\dd x .
+        \]
+  \item For which continuous $f\colon[1,\infty)\to[0,\infty)$ is this an
+        equality with both sides finite?
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$\norm u\le\norm{u-v}+\norm v$, and symmetrically.
-
-\begin{axexercise}{6A.21--6A.22}{}
-Find $\norm v$ if $\norm u=3$, $\norm{u+v}=4$, $\norm{u-v}=6$. Show
-$\norm{u+v}\norm{u-v}\le\norm u^2+\norm v^2$.
-\end{axexercise}
-\solutionhead
-The parallelogram equality
-$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$ gives $52=18+2\norm
-v^2$, so $\norm v=\sqrt{17}$. For 6A.22, $xy\le(x^2+y^2)/2$ and the same
-equality.
-
-\begin{axexercise}{6A.23}{}
-If $\norm{v_k}\le1$, some signs $a_k=\pm1$ give $\norm{\sum a_kv_k}\le
-\sqrt m$.
-\end{axexercise}
-\solutionhead
-Choose the signs one at a time. Given $s=a_1v_1+\dots+a_{k-1}v_{k-1}$,
-pick $a_k$ with $a_k\Re\inner s{v_k}\le0$. Then
-$\norm{s+a_kv_k}^2=\norm s^2+2a_k\Re\inner s{v_k}+\norm{v_k}^2\le\norm
-s^2+1$. By induction $\norm{\sum a_kv_k}^2\le m$.
-
-\begin{axexercise}{6A.24--6A.25}{}
-No inner product on $\R^2$ has norm $\max(\abs x,\abs y)$; one has norm
-$(\abs x^p+\abs y^p)^{1/p}$ iff $p=2$.
-\end{axexercise}
-\solutionhead
-A norm from an inner product satisfies the parallelogram equality. With
-$u=(1,0)$, $v=(0,1)$: for the max, $\norm{u+v}^2+\norm{u-v}^2=2\ne4=
-2\norm u^2+2\norm v^2$. For the $p$-formula the left side is
-$2\cdot2^{2/p}$, which equals $4$ iff $p=2$; and $p=2$ is the usual
-inner product.
-
-\begin{axexercise}{6A.26--6A.27}{}
-The polarisation identities over $\R$ and over $\C$.
-\end{axexercise}
-\solutionhead
-This is the book's Proposition~\bookref{inner:prop:polarisation}. With
-$z=\inner uv$, $\norm{u+wv}^2=\norm u^2+\abs w^2\norm v^2+
-2\Re(\conj wz)$. Over $\R$, $w=\pm1$ gives
-$\norm{u+v}^2-\norm{u-v}^2=4z$. Over $\C$, with $w=i^k$,
-$\sum_{k=0}^3i^k=0$ removes the first two terms and
+(a) Let $R>1$. On the space of continuous real functions on $[1,R]$ use the
+inner product $\inner gh=\int_1^Rgh$. For $g(x)=xf(x)$ and $h(x)=\frac1x$ we
+have $gh=f$, and Cauchy--Schwarz gives
 \[
-  \sum_{k=0}^3i^k\cdot2\Re\bigl(\conj{i^k}z\bigr)
-  =\sum_{k=0}^3\bigl(z+i^{2k}\conj z\bigr)=4z.
+  \Bigl(\int_1^Rf\Bigr)^2\le\int_1^Rx^2f(x)^2\dd x\cdot\int_1^R\frac{\dd x}{x^2}
+  =\int_1^Rx^2f(x)^2\dd x\cdot\Bigl(1-\frac1R\Bigr)
+  \le\int_1^\infty x^2f(x)^2\dd x .
 \]
-Axler's formula is this sum written out.
+If the last integral is infinite, there is nothing to prove. Otherwise let
+$R\to\infty$: since $f\ge0$, $\int_1^Rf$ increases to $\int_1^\infty f$, and the
+inequality follows.
 
-\begin{axexercise}{6A.28}{}
-A norm satisfying the parallelogram equality comes from an inner product.
-\end{axexercise}
-\solutionhead
-\emph{Step 1: the real form.} Set $r(u,v)=\frac14(\norm{u+v}^2-
-\norm{u-v}^2)$. Then $r(u,u)=\norm u^2$, $r(u,v)=r(v,u)$,
-$r(-u,v)=-r(u,v)$ and $r(0,v)=0$.
-
-\emph{Step 2: additivity.} The parallelogram equality for the pairs
-$(u+v,w)$ and $(u-v,w)$, subtracted, reads
-$4r(u+w,v)+4r(u-w,v)=8r(u,v)$. With $w=u$ this gives $r(2u,v)=2r(u,v)$.
-For $x$, $y$ put $u=\frac{x+y}2$, $w=\frac{x-y}2$:
-$r(x,v)+r(y,v)=2r(\frac{x+y}2,v)=r(x+y,v)$.
-
-\emph{Step 3: real homogeneity.} By Step~2, $r(qu,v)=qr(u,v)$ for
-rational $q$. The map $a\mapsto r(au,v)$ is continuous, since
-$\abs{\norm x-\norm y}\le\norm{x-y}$ and $\norm{(a-b)u}=\abs{a-b}\norm u$.
-So $r(au,v)=ar(u,v)$ for real $a$. Over $\R$, $r$ is the inner product.
-
-\emph{Step 4: complex case.} Put $\inner uv=r(u,v)+i\,r(u,iv)$. As
-$\norm{iu\pm iv}=\norm{u\pm v}$, $r(iu,iv)=r(u,v)$; hence
-$r(u,iv)=r(iu,-v)=-r(iu,v)$, and
+(b) Let $A=\int_1^\infty x^2f(x)^2\dd x$ and $B=\int_1^\infty f$ be finite with
+$B^2=A$. Expand the square, and use $\int_1^\infty\frac{\dd x}{x^2}=1$:
 \[
-  \inner{iu}v=r(iu,v)+i\,r(iu,iv)=-r(u,iv)+i\,r(u,v)=i\inner uv.
+  \int_1^\infty\Bigl(xf(x)-\frac Bx\Bigr)^2\dd x
+  =A-2B\int_1^\infty f(x)\dd x+B^2\int_1^\infty\frac{\dd x}{x^2}
+  =A-2B^2+B^2=0 .
 \]
-With Step~3 this gives complex linearity in $u$. Also
-$\inner vu=r(u,v)+i\,r(iu,v)=\conj{\inner uv}$, and $r(u,iu)=r(iu,u)=
--r(u,iu)$ is $0$, so $\inner uu=\norm u^2$.
+The integrand is continuous and non-negative, so it is $0$ everywhere. Hence
+$xf(x)=\frac Bx$, that is, $f(x)=\frac B{x^2}$ with $B\ge0$.
 
-\begin{axexercise}{6A.29}{}
-$\inner{(u_k)}{(v_k)}=\sum_k\inner{u_k}{v_k}$ is an inner product on
-$V_1\times\dots\times V_m$.
+Conversely, let $f(x)=\frac c{x^2}$ with $c\ge0$. Then
+$\bigl(\int_1^\infty f\bigr)^2=c^2$ and
+$\int_1^\infty x^2f(x)^2\dd x=\int_1^\infty\frac{c^2}{x^2}\dd x=c^2$.
+
+Therefore there is equality, with both sides finite, exactly for the functions
+$f(x)=\frac c{x^2}$, $c\ge0$.
+
+\begin{axexercise}{6A.19}{A second bound on the eigenvalues}
+Let $v_1,\dots,v_n$ be a basis of $V$, let $A$ be the matrix of $T\in\Lin(V)$ in
+this basis, and let $\lambda$ be an eigenvalue of $T$. Prove that
+\[
+  \abs\lambda^2\le\sum_{j=1}^n\sum_{k=1}^n\abs{A_{jk}}^2 .
+\]
 \end{axexercise}
 \solutionhead
-Each axiom holds termwise. If $\sum_k\norm{u_k}^2=0$, every $u_k=0$.
+Let $v=c_1v_1+\dots+c_nv_n$ be an eigenvector for $\lambda$. As in
+Exercise~5A.16, comparing the coefficients of $v_j$ in $\lambda v=Tv$ gives
+\[
+  \lambda c_j=\sum_{k=1}^nA_{jk}c_k\qquad(j=1,\dots,n).
+\]
+The Cauchy--Schwarz inequality in $\F^n$, for the vectors
+$(A_{j1},\dots,A_{jn})$ and $(\conj{c_1},\dots,\conj{c_n})$, gives
+\[
+  \abs\lambda^2\abs{c_j}^2=\Bigl|\sum_{k=1}^nA_{jk}c_k\Bigr|^2
+  \le\Bigl(\sum_{k=1}^n\abs{A_{jk}}^2\Bigr)
+  \Bigl(\sum_{k=1}^n\abs{c_k}^2\Bigr).
+\]
+Let $C=\sum_{k=1}^n\abs{c_k}^2$, and add these inequalities for $j=1,\dots,n$:
+\[
+  \abs\lambda^2C\le\Bigl(\sum_{j=1}^n\sum_{k=1}^n\abs{A_{jk}}^2\Bigr)C .
+\]
+Since $v\ne0$, $C>0$; divide by $C$.
 
-\begin{axexercise}{6A.30}{}
-For $V$ real, $\inner{u+iv}{w+ix}_\C=\inner uw+\inner vx+
-(\inner vw-\inner ux)i$ is an inner product on $V_\C$, with
-$\inner uv_\C=\inner uv$ and $\norm{u+iv}_\C^2=\norm u^2+\norm v^2$.
+\begin{axexercise}{6A.20}{Reverse triangle inequality}
+Prove that $\bigl|\norm u-\norm v\bigr|\le\norm{u-v}$ for all $u,v\in V$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: linearity.} The form is real-linear in the first slot.
+By the triangle inequality $\norm u=\norm{(u-v)+v}\le\norm{u-v}+\norm v$, so
+$\norm u-\norm v\le\norm{u-v}$.
+
+Exchange $u$ and $v$: $\norm v-\norm u\le\norm{v-u}=\norm{u-v}$.
+
+The number $\bigl|\norm u-\norm v\bigr|$ is one of the two left sides; therefore
+it is at most $\norm{u-v}$.
+
+\begin{axexercise}{6A.21}{}
+Let $u,v\in V$ with $\norm u=3$, $\norm{u+v}=4$ and $\norm{u-v}=6$. What is
+$\norm v$?
+\end{axexercise}
+\solutionhead
+The parallelogram equality (Axler 6.21) is
+$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$. Here it says
+\[
+  16+36=2\cdot9+2\norm v^2,
+\]
+so $\norm v^2=\frac{52-18}2=17$ and $\norm v=\sqrt{17}$.
+
+\begin{axexercise}{6A.22}{}
+Show that $\norm{u+v}\,\norm{u-v}\le\norm u^2+\norm v^2$ for all $u,v\in V$.
+\end{axexercise}
+\solutionhead
+For real numbers $s$ and $t$, $(s-t)^2\ge0$ gives $st\le\frac12(s^2+t^2)$. Take
+$s=\norm{u+v}$ and $t=\norm{u-v}$, and use the parallelogram equality:
+\[
+  \norm{u+v}\,\norm{u-v}\le\tfrac12\bigl(\norm{u+v}^2+\norm{u-v}^2\bigr)
+  =\norm u^2+\norm v^2 .
+\]
+
+\begin{axexercise}{6A.23}{Choosing signs}
+Let $v_1,\dots,v_m\in V$ with $\norm{v_k}\le1$ for each $k$. Show that there are
+$a_1,\dots,a_m\in\{1,-1\}$ with $\norm{a_1v_1+\dots+a_mv_m}\le\sqrt m$.
+\end{axexercise}
+\solutionhead
+We choose the signs one after the other, so that
+$\norm{a_1v_1+\dots+a_kv_k}^2\le k$ for each $k$.
+
+For $k=1$ take $a_1=1$: $\norm{v_1}^2\le1$.
+
+Suppose that $a_1,\dots,a_{k-1}$ are chosen, and put
+$s=a_1v_1+\dots+a_{k-1}v_{k-1}$, so $\norm s^2\le k-1$. For $a\in\{1,-1\}$, by
+\eqref{ax6:eq:expand},
+\[
+  \norm{s+av_k}^2=\norm s^2+2a\Re\inner s{v_k}+\norm{v_k}^2 .
+\]
+Take $a_k=-1$ if $\Re\inner s{v_k}>0$, and $a_k=1$ otherwise. Then the middle
+term is at most $0$, and
+\[
+  \norm{s+a_kv_k}^2\le\norm s^2+\norm{v_k}^2\le(k-1)+1=k .
+\]
+For $k=m$ this is the statement.
+
+\begin{axexercise}{6A.24}{The maximum norm}
+Prove or give a counterexample: if $\norm\cdot$ is the norm associated with an
+inner product on $\R^2$, then there is $(x,y)\in\R^2$ with
+$\norm{(x,y)}\ne\max\{\abs x,\abs y\}$.
+\end{axexercise}
+\solutionhead
+The statement is true. A norm associated with an inner product satisfies the
+parallelogram equality. We show that $\norm{(x,y)}=\max\{\abs x,\abs y\}$ does
+not.
+
+Let $u=(1,0)$ and $v=(0,1)$. Then $u+v=(1,1)$ and $u-v=(1,-1)$, and the four
+vectors $u$, $v$, $u+v$, $u-v$ all have $\max\{\abs x,\abs y\}=1$. So
+\[
+  \norm{u+v}^2+\norm{u-v}^2=1+1=2,\qquad
+  2\norm u^2+2\norm v^2=4 .
+\]
+Therefore the maximum is not the norm of any inner product.
+
+\begin{axexercise}{6A.25}{}
+Let $p>0$. Prove that there is an inner product on $\R^2$ whose associated norm
+is
+\[
+  \norm{(x,y)}=\bigl(\abs x^p+\abs y^p\bigr)^{1/p}
+\]
+for all $(x,y)\in\R^2$ if and only if $p=2$.
+\end{axexercise}
+\solutionhead
+For $p=2$ the formula is the norm of the usual inner product of $\R^2$.
+
+Conversely, suppose that the formula is the norm of an inner product. Take
+$u=(1,0)$ and $v=(0,1)$. Then
+\[
+  \norm u=\norm v=1,\qquad\norm{u+v}=\norm{u-v}=(1+1)^{1/p}=2^{1/p}.
+\]
+The parallelogram equality says $2\cdot2^{2/p}=2+2$, that is, $2^{2/p}=2$. Hence
+$\frac2p=1$; therefore $p=2$.
+
+\begin{axexercise}{6A.26}{Polarisation, real case}
+Let $V$ be a real inner product space. Prove that
+$\inner uv=\frac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)$ for all $u,v\in V$.
+\end{axexercise}
+\solutionhead
+Since $V$ is real, $\Re\inner uv=\inner uv$. By \eqref{ax6:eq:expand}
+\[
+  \norm{u+v}^2=\norm u^2+2\inner uv+\norm v^2,\qquad
+  \norm{u-v}^2=\norm u^2-2\inner uv+\norm v^2 .
+\]
+Subtract: $\norm{u+v}^2-\norm{u-v}^2=4\inner uv$.
+
+\begin{axexercise}{6A.27}{Polarisation, complex case}
+Let $V$ be a complex inner product space. Prove that for all $u,v\in V$
+\[
+  \inner uv=\frac{\norm{u+v}^2-\norm{u-v}^2+\norm{u+iv}^2\,i-
+  \norm{u-iv}^2\,i}4 .
+\]
+\end{axexercise}
+\solutionhead
+Let $z=\inner uv$. As in the previous exercise, \eqref{ax6:eq:expand} gives
+\[
+  \norm{u+v}^2-\norm{u-v}^2=4\Re z .
+\]
+Replace $v$ by $iv$. Since $\inner u{iv}=\conj i\,\inner uv=-iz$ and
+$\Re(-iz)=\Im z$,
+\[
+  \norm{u+iv}^2-\norm{u-iv}^2=4\Re\inner u{iv}=4\Im z .
+\]
+Therefore the numerator is $4\Re z+4i\Im z=4z$, and the right side is $z$.
+
+Both formulas are the book's Proposition~\bookref{inner:prop:polarisation}.
+
+\begin{axexercise}{6A.28}{Norms that come from an inner product}
+A \emph{norm} on a vector space $U$ is a function
+$\norm\cdot\colon U\to[0,\infty)$ such that $\norm u=0$ if and only if $u=0$,
+$\norm{\alpha u}=\abs\alpha\norm u$ and $\norm{u+v}\le\norm u+\norm v$ for all
+$\alpha\in\F$ and $u,v\in U$. Prove that if a norm satisfies the parallelogram
+equality, then there is an inner product on $U$ with $\norm u=\inner uu^{1/2}$
+for all $u\in U$.
+\end{axexercise}
+\solutionhead
+The polarisation identities say what the inner product must be. We take the real
+one as a definition, and show that it is linear in the first slot; at the end we
+treat the complex case.
+
+\emph{Step 1: definition and first properties.} For $u,v\in U$ let
+\[
+  r(u,v)=\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)\in\R .
+\]
+Since $\norm{-x}=\norm x$, we have
+\[
+  r(u,u)=\norm u^2,\quad r(v,u)=r(u,v),\quad r(0,v)=0,\quad r(-u,v)=-r(u,v).
+\]
+
+\emph{Step 2: $r$ is additive in the first slot.} Write the parallelogram
+equality for the pairs $(u+v,w)$ and $(u-v,w)$:
+\begin{align*}
+  \norm{u+v+w}^2+\norm{u+v-w}^2&=2\norm{u+v}^2+2\norm w^2,\\
+  \norm{u-v+w}^2+\norm{u-v-w}^2&=2\norm{u-v}^2+2\norm w^2 .
+\end{align*}
+Subtract the second line from the first, and group the terms with $u+w$ and with
+$u-w$. The result is $4r(u+w,v)+4r(u-w,v)=8r(u,v)$, that is,
+\[
+  r(u+w,v)+r(u-w,v)=2r(u,v).
+\]
+For $w=u$ this gives $r(2u,v)=2r(u,v)$, because $r(0,v)=0$.
+
+Now let $x,y\in U$, and take $u=\frac12(x+y)$, $w=\frac12(x-y)$. Then $u+w=x$,
+$u-w=y$ and
+\[
+  r(x,v)+r(y,v)=2r\bigl(\tfrac12(x+y),v\bigr)=r(x+y,v).
+\]
+
+\emph{Step 3: $r(au,v)=a\,r(u,v)$ for real $a$.} Fix $u$ and $v$. By Step~2 and
+induction, $r(nu,v)=n\,r(u,v)$ for every integer $n\ge0$, and for negative
+integers by $r(-u,v)=-r(u,v)$. For a rational $q=\frac nm$, with integers $n$
+and $m\ge1$,
+\[
+  m\,r(qu,v)=r(mqu,v)=r(nu,v)=n\,r(u,v),
+\]
+so $r(qu,v)=q\,r(u,v)$.
+
+For real $a$ we use continuity. As in Exercise~6A.20, whose proof uses only the
+triangle inequality,
+\[
+  \bigl|\norm{au\pm v}-\norm{bu\pm v}\bigr|\le\norm{(a-b)u}=\abs{a-b}\,\norm u
+  \qquad(a,b\in\R).
+\]
+So $a\mapsto r(au,v)$ is a continuous function on $\R$. It agrees with
+$a\mapsto a\,r(u,v)$ at every rational $a$; therefore the two functions are
+equal.
+
+\emph{Step 4: the case $\F=\R$.} By Steps 1 to 3, $r$ is linear in the first
+slot and symmetric, and $r(u,u)=\norm u^2$ is positive for $u\ne0$. So $r$ is an
+inner product with the norm $\norm\cdot$.
+
+\emph{Step 5: multiplication by $i$ in $r$.} Let $\F=\C$. Since
+$\norm{i(u\pm v)}=\norm{u\pm v}$, $r(iu,iv)=r(u,v)$. Apply this to $u$ and $iv$:
+\[
+  r(u,iv)=r(iu,i\cdot iv)=r(iu,-v)=-r(iu,v),
+\]
+where the last equality follows from symmetry and Step~1.
+
+\emph{Step 6: the case $\F=\C$.} Define $\inner uv=r(u,v)+i\,r(u,iv)$. We check
+the axioms.
+
+By Steps 2 and 3, $\inner\cdot v$ is additive and real-homogeneous. By Step~5
+\[
+  \inner{iu}v=r(iu,v)+i\,r(iu,iv)=-r(u,iv)+i\,r(u,v)
+  =i\bigl(r(u,v)+i\,r(u,iv)\bigr)=i\inner uv .
+\]
+So $\inner\cdot v$ is linear over $\C$.
+
+By symmetry of $r$ and Step~5,
+\[
+  \inner vu=r(v,u)+i\,r(v,iu)=r(u,v)+i\,r(iu,v)=r(u,v)-i\,r(u,iv)
+  =\conj{\inner uv}.
+\]
+
+Finally, Step~5 with $v=u$ and the symmetry of $r$ give
+$r(u,iu)=-r(iu,u)=-r(u,iu)$, so $r(u,iu)=0$ and $\inner uu=r(u,u)=\norm u^2$.
+This is positive for $u\ne0$.
+
+Therefore $\inner\cdot\cdot$ is an inner product with the norm $\norm\cdot$.
+
+\begin{axexercise}{6A.29}{Product of inner product spaces}
+Let $V_1,\dots,V_m$ be inner product spaces. Show that
+\[
+  \inner{(u_1,\dots,u_m)}{(v_1,\dots,v_m)}
+  =\inner{u_1}{v_1}+\dots+\inner{u_m}{v_m}
+\]
+defines an inner product on $V_1\times\dots\times V_m$.
+\end{axexercise}
+\solutionhead
+Write $u=(u_1,\dots,u_m)$, $v=(v_1,\dots,v_m)$, $w=(w_1,\dots,w_m)$, and let
+$a\in\F$.
+
+\emph{Linearity in the first slot.}
+\[
+  \inner{au+w}v=\sum_{k=1}^m\inner{au_k+w_k}{v_k}
+  =a\sum_{k=1}^m\inner{u_k}{v_k}+\sum_{k=1}^m\inner{w_k}{v_k}
+  =a\inner uv+\inner wv .
+\]
+
+\emph{Conjugate symmetry.}
+$\inner vu=\sum_k\inner{v_k}{u_k}=\sum_k\conj{\inner{u_k}{v_k}}=\conj{\inner
+uv}$.
+
+\emph{Positivity.} $\inner uu=\norm{u_1}^2+\dots+\norm{u_m}^2\ge0$. If this sum
+is $0$, each term is $0$, so each $u_k=0$ and $u=0$.
+
+\begin{axexercise}{6A.30}{Complexification}
+Let $V$ be a real inner product space. For $u,v,w,x\in V$ define
+\[
+  \inner{u+iv}{w+ix}_\C=\inner uw+\inner vx+(\inner vw-\inner ux)i .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\inner\cdot\cdot_\C$ makes $V_\C$ into a complex inner
+        product space.
+  \item Show that $\inner uv_\C=\inner uv$ and
+        $\norm{u+iv}_\C^2=\norm u^2+\norm v^2$ for all $u,v\in V$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) \emph{Step 1: linearity in the first slot.} Fix $w+ix$. The right side of
+the definition is additive in the pair $(u,v)$, and it is multiplied by $a$ if
+$u$ and $v$ are multiplied by $a\in\R$. It remains to look at the factor $i$.
 Since $i(u+iv)=-v+iu$,
+\begin{align*}
+  \inner{-v+iu}{w+ix}_\C&=-\inner vw+\inner ux+(\inner uw+\inner vx)i\\*
+  &=i\bigl(\inner uw+\inner vx+(\inner vw-\inner ux)i\bigr)
+  =i\inner{u+iv}{w+ix}_\C .
+\end{align*}
+So the function is linear over $\C$ in the first slot.
+
+\emph{Step 2: conjugate symmetry.} Exchange the two vectors, and use the
+symmetry of the inner product of the real space $V$:
+\begin{align*}
+  \inner{w+ix}{u+iv}_\C&=\inner wu+\inner xv+(\inner xu-\inner wv)i\\
+  &=\inner uw+\inner vx-(\inner vw-\inner ux)i=\conj{\inner{u+iv}{w+ix}_\C}.
+\end{align*}
+
+\emph{Step 3: positivity.} For $w=u$ and $x=v$ the imaginary part is
+$\inner vu-\inner uv=0$, so
 \[
-  \inner{-v+iu}{w+ix}_\C=-\inner vw+\inner ux+(\inner uw+\inner vx)i
-  =i\inner{u+iv}{w+ix}_\C,
+  \inner{u+iv}{u+iv}_\C=\norm u^2+\norm v^2\ge0,
 \]
-so it is complex-linear.
+and this is $0$ only if $u=v=0$, that is, $u+iv=0$.
 
-\emph{Step 2: conjugate symmetry.} Swapping the arguments exchanges
-$\inner vw-\inner ux$ with $\inner xu-\inner wv=-(\inner vw-\inner ux)$
-and leaves the real part.
+(b) Take $v=0$ and $x=0$ in the definition: $\inner u w_\C=\inner uw$ for
+$u,w\in V$. The second formula was proved in Step~3.
 
-\emph{Step 3: positivity.} $\inner{u+iv}{u+iv}_\C=\norm u^2+\norm v^2+
-(\inner vu-\inner uv)i=\norm u^2+\norm v^2$. With $v=x=0$ the form is
-$\inner uw$.
-
-\begin{axexercise}{6A.31--6A.32}{}
-$\norm{w-\frac12(u+v)}^2=\frac12(\norm{w-u}^2+\norm{w-v}^2)-
-\frac14\norm{u-v}^2$. A set $E$ closed under midpoints has at most one
-point closest to $w$.
+\begin{axexercise}{6A.31}{Distance to a midpoint}
+Let $u,v,w\in V$. Prove that
+\[
+  \Bigl\|w-\tfrac12(u+v)\Bigr\|^2=\frac{\norm{w-u}^2+\norm{w-v}^2}2
+  -\frac{\norm{u-v}^2}4 .
+\]
 \end{axexercise}
 \solutionhead
-With $a=w-u$, $b=w-v$ the identity is $\frac14\norm{a+b}^2=
-\frac12(\norm a^2+\norm b^2)-\frac14\norm{a-b}^2$, the parallelogram
-equality. If $u\ne v$ in $E$ are both at the least distance $d$ from $w$,
-the midpoint is in $E$ and at distance
-$\sqrt{d^2-\frac14\norm{u-v}^2}<d$.
+Let $a=w-u$ and $b=w-v$. Then $a+b=2\bigl(w-\frac12(u+v)\bigr)$ and $a-b=v-u$.
+The parallelogram equality $\norm{a+b}^2=2\norm a^2+2\norm b^2-\norm{a-b}^2$
+becomes
+\[
+  4\,\Bigl\|w-\tfrac12(u+v)\Bigr\|^2=2\norm{w-u}^2+2\norm{w-v}^2-\norm{u-v}^2 .
+\]
+Divide by $4$.
 
-\begin{axexercise}{6A.33}{}
-For differentiable $f,g\colon\R\to\R^n$:
-$\inner fg'=\inner{f'}g+\inner f{g'}$; if $\norm f$ is constant, then
-$f'\perp f$.
+\begin{axexercise}{6A.32}{At most one closest point}
+Let $E\subseteq V$ be such that $\frac12(u+v)\in E$ for all $u,v\in E$, and let
+$w\in V$. Show that there is at most one $u\in E$ with $\norm{w-u}\le\norm{w-x}$
+for all $x\in E$.
 \end{axexercise}
 \solutionhead
-$\inner fg=\sum_kf_kg_k$; apply the product rule to each term. If
-$\norm f^2=c^2$, then $0=(\inner ff)'=2\inner{f'}f$: the velocity of a
-curve on a sphere centred at $0$ is tangent to the sphere, orthogonal to
-the radius.
+Let $u,v\in E$ both have this property. Then $\norm{w-u}\le\norm{w-v}$ and
+$\norm{w-v}\le\norm{w-u}$, so the two distances are equal; call them $d$.
 
-\begin{axexercise}{6A.34}{}
-Apollonius: $a^2+b^2=\frac12c^2+2d^2$.
+The midpoint $\frac12(u+v)$ is in $E$, so its distance from $w$ is at least $d$.
+By Exercise~6A.31,
+\[
+  d^2\le\Bigl\|w-\tfrac12(u+v)\Bigr\|^2=\frac{d^2+d^2}2-\frac{\norm{u-v}^2}4
+  =d^2-\frac{\norm{u-v}^2}4 .
+\]
+So $\norm{u-v}^2\le0$; therefore $u=v$.
+
+\begin{axexercise}{6A.33}{Derivative of an inner product}
+Let $f,g\colon\R\to\R^n$ be differentiable.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\inner{f(t)}{g(t)}'=\inner{f'(t)}{g(t)}+\inner{f(t)}{g'(t)}$.
+  \item Let $c>0$ and $\norm{f(t)}=c$ for every $t\in\R$. Show that
+        $\inner{f'(t)}{f(t)}=0$ for every $t\in\R$.
+  \item Interpret (b) geometrically, for a curve on a sphere of $\R^n$ centred
+        at the origin.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Let $w$ be the vertex opposite the side $[u,v]$ of length $c$, so
-$a=\norm{w-u}$, $b=\norm{w-v}$, $d=\norm{w-\frac12(u+v)}$. 6A.31 gives
-$d^2=\frac12(a^2+b^2)-\frac14c^2$.
+(a) With $f(t)=(f_1(t),\dots,f_n(t))$ and $g(t)=(g_1(t),\dots,g_n(t))$, the
+product rule gives
+\[
+  \Bigl(\sum_{k=1}^nf_k(t)g_k(t)\Bigr)'
+  =\sum_{k=1}^nf_k'(t)g_k(t)+\sum_{k=1}^nf_k(t)g_k'(t),
+\]
+which is the statement.
 
-\begin{axexercise}{6A.35}{}
-For a polynomial $q$ on $\R^n$ there is a harmonic polynomial $p$ equal to
-$q$ on the unit sphere (given: a harmonic function vanishing on the
-sphere is $0$).
+(b) The function $t\mapsto\inner{f(t)}{f(t)}=c^2$ is constant. By (a) with
+$g=f$, and since the inner product of $\R^n$ is symmetric,
+\[
+  0=\inner{f'(t)}{f(t)}+\inner{f(t)}{f'(t)}=2\inner{f'(t)}{f(t)}.
+\]
+
+(c) The curve $f$ lies on the sphere of radius $c$ centred at $0$. The vector
+$f'(t)$ is the tangent vector of the curve at the point $f(t)$. By (b) it is
+perpendicular to the radius from $0$ to $f(t)$. So, whenever its velocity is not
+$0$, a curve on a sphere moves at a right angle to the radius.
+
+\Needspace{23\baselineskip}
+\begin{axexercise}{6A.34}{Apollonius's identity}
+In a triangle with sides of length $a$, $b$ and $c$, let $d$ be the length of
+the segment from the midpoint of the side of length $c$ to the opposite vertex.
+Use inner products to prove that
+\[
+  a^2+b^2=\tfrac12c^2+2d^2 .
+\]
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} Let $m=\deg q$ and $V$ the space of polynomials of degree
-at most $m$, finite-dimensional. $Tr=\Delta\bigl((1-\norm x^2)r\bigr)$
-maps $V$ into $V$: the product has degree at most $m+2$ and $\Delta$
-lowers the degree by $2$.
+Let $u$ and $v$ be the endpoints of the side of length $c$, and let $w$ be the
+opposite vertex (\cref{ax6:fig:apollonius}).
 
-\emph{Step 2: $T$ is injective.} If $Tr=0$, then $(1-\norm x^2)r$ is
-harmonic and vanishes on the sphere, so it is $0$. Then $r(x)=0$ whenever
-$\norm x\ne1$, and by continuity everywhere.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (u) at (0,0); \coordinate (v) at (5,0);
+  \coordinate (w) at (1.6,2.6); \coordinate (m) at (2.5,0);
+  \draw[thick] (u)--(v)--(w)--cycle;
+  \draw[bookexample,very thick] (w)--(m);
+  \foreach \p in {u,v,w,m} \fill (\p) circle (1.5pt);
+  \node[left] at (u) {\small$u$};
+  \node[right] at (v) {\small$v$};
+  \node[above] at (w) {\small$w$};
+  \node[below] at (m) {\small$\frac12(u+v)$};
+  \node[left=2pt] at ($(u)!0.5!(w)$) {\small$a$};
+  \node[above right=0pt] at ($(v)!0.5!(w)$) {\small$b$};
+  \node[below] at ($(m)!0.55!(v)$) {\small$c$};
+  \node[right=1pt,bookexample] at ($(m)!0.5!(w)$) {\small$d$};
+\end{tikzpicture}
+\caption{The triangle of Apollonius's identity: $a$, $b$ and $c$ are the lengths
+of the sides, and $d$ is the length of the median (orange) from $w$ to the
+midpoint of the side from $u$ to $v$, whose length is $c$.}
+\label{ax6:fig:apollonius}
+\end{figure}
 
-\emph{Step 3.} So $T$ is surjective. Choose $r\in V$ with $Tr=-\Delta q$
-and put $p=q+(1-\norm x^2)r$: then $\Delta p=0$, and $p=q$ on the sphere.
+We have
+\[
+  a=\norm{w-u},\quad b=\norm{w-v},\quad c=\norm{u-v},\quad
+  d=\Bigl\|w-\tfrac12(u+v)\Bigr\| .
+\]
+Exercise~6A.31 says $d^2=\frac12(a^2+b^2)-\frac14c^2$. Multiply by $2$:
+\[
+  2d^2=a^2+b^2-\tfrac12c^2 ,
+\]
+which is the statement.
+
+\begin{axexercise}{6A.35}{Harmonic polynomials}
+Let $n$ be a positive integer. The \emph{Laplacian} of a twice differentiable
+real function $p$ on $\R^n$ is
+$\Delta p=\frac{\partial^2p}{\partial x_1^2}+\dots+
+\frac{\partial^2p}{\partial x_n^2}$, and $p$ is \emph{harmonic} if $\Delta p=0$.
+Let $q$ be a polynomial on $\R^n$ (with real coefficients). Prove that there is
+a harmonic polynomial $p$ on $\R^n$ with $p(x)=q(x)$ for every $x\in\R^n$ with
+$\norm x=1$.
+
+You may use the following fact: a harmonic function on $\R^n$ that is $0$ at all
+$x$ with $\norm x=1$ is $0$.
+\end{axexercise}
+\solutionhead
+If $q=0$, take $p=0$. Let $q\ne0$ have degree $m$. We look for $p$ in the form
+\[
+  p=q+(1-\norm x^2)r ,
+\]
+with a polynomial $r$. Such a $p$ is a polynomial that agrees with $q$ on the
+sphere $\norm x=1$. We need $\Delta p=0$, that is,
+\begin{equation}
+\label{ax6:eq:laplacian}
+  \Delta\bigl((1-\norm x^2)r\bigr)=-\Delta q .
+\end{equation}
+
+\emph{Step 1: an operator.} Let $\mathcal V$ be the space of the polynomials on
+$\R^n$ of degree at most $m$. It is spanned by the finitely many monomials
+$x_1^{m_1}\cdots x_n^{m_n}$ with $m_1+\dots+m_n\le m$, so it is
+finite-dimensional. For $r\in\mathcal V$ let
+\[
+  Tr=\Delta\bigl((1-\norm x^2)r\bigr).
+\]
+Since $\norm x^2=x_1^2+\dots+x_n^2$, the product $(1-\norm x^2)r$ is a
+polynomial of degree at most $m+2$. Two differentiations lower the degree by at
+least $2$, so $Tr\in\mathcal V$. Multiplication by $1-\norm x^2$ and $\Delta$
+are linear; hence $T\in\Lin(\mathcal V)$.
+
+\emph{Step 2: $T$ is injective.} Let $Tr=0$. Then $h=(1-\norm x^2)r$ is
+harmonic, and $h(x)=0$ whenever $\norm x=1$. By the fact quoted in the exercise
+$h=0$. So $r(x)=0$ at every $x$ with $\norm x\ne1$. If $\norm x=1$, then $r(x)$
+is the limit of $r(tx)=0$ as $t\to1$, $t<1$. Hence $r=0$.
+
+\emph{Step 3: conclusion.} An injective operator on a finite-dimensional space
+is surjective (Axler 3.65). Since $-\Delta q\in\mathcal V$, there is
+$r\in\mathcal V$ with $Tr=-\Delta q$, which is \eqref{ax6:eq:laplacian}.
+Therefore $p=q+(1-\norm x^2)r$ is a harmonic polynomial with $p(x)=q(x)$ for
+$\norm x=1$.
+
+For example, for $q=x_1^2$ on $\R^2$ we have $\Delta q=2$, and $r=\frac12$
+works: $\Delta\bigl(\frac12(1-x_1^2-x_2^2)\bigr)=-2$. So
+$p=x_1^2+\frac12(1-x_1^2-x_2^2)=\frac12(1+x_1^2-x_2^2)$.
 
 \subsection*{Section 6B}
 
 \begin{axexercise}{6B.1}{}
-If $\norm{\sum a_ke_k}^2=\sum\abs{a_k}^2$ for all scalars, then
-$e_1,\dots,e_m$ is orthonormal.
+Let $e_1,\dots,e_m\in V$ be such that
+$\norm{a_1e_1+\dots+a_me_m}^2=\abs{a_1}^2+\dots+\abs{a_m}^2$ for all
+$a_1,\dots,a_m\in\F$. Show that $e_1,\dots,e_m$ is an orthonormal list.
 \end{axexercise}
 \solutionhead
-Taking a single $a_j=1$ gives $\norm{e_j}=1$. For $j\ne k$ and $t\in\F$,
-$\norm{e_j+te_k}^2=1+\abs t^2+2\Re\bigl(\conj t\inner{e_j}{e_k}\bigr)$
-must equal $1+\abs t^2$. With $t=1$ the real part of $\inner{e_j}{e_k}$
-vanishes; with $t=i$ (over $\C$) the imaginary part does.
+Take $a_j=1$ and all the other coefficients $0$: this gives $\norm{e_j}^2=1$.
 
-\begin{axexercise}{6B.2}{}
-The orthonormal bases of $\R^2$ are $(\cos\theta,\sin\theta),
-(-\sin\theta,\cos\theta)$ and $(\cos\theta,\sin\theta),
-(\sin\theta,-\cos\theta)$.
-\end{axexercise}
-\solutionhead
-Both lists consist of unit vectors with inner product $0$. Conversely, a
-unit vector $e_1$ is $(\cos\theta,\sin\theta)$ for some $\theta$, and
-$e_2$ is a unit vector of the line $e_1^\perp=\spn(-\sin\theta,
-\cos\theta)$: one of $\pm(-\sin\theta,\cos\theta)$.
-
-\begin{axexercise}{6B.3}{}
-For $e_1,\dots,e_m$ orthonormal, $\norm v^2=\sum\abs{\inner v{e_k}}^2$ iff
-$v\in\spn(e_1,\dots,e_m)$.
-\end{axexercise}
-\solutionhead
-Let $U$ be the span. By Theorem~\bookref{inner:thm:complement},
-$v=u+w$ with $u=\sum\inner v{e_k}e_k\in U$ and $w\in U^\perp$, so
-$\norm v^2=\sum\abs{\inner v{e_k}}^2+\norm w^2$. Equality holds iff
-$w=0$, iff $v\in U$.
-
-\begin{axexercise}{6B.4--6B.5}{}
-The functions $\frac1{\sqrt{2\pi}}$, $\frac{\cos kx}{\sqrt\pi}$,
-$\frac{\sin kx}{\sqrt\pi}$ ($1\le k\le n$) are orthonormal in
-$C[-\pi,\pi]$; hence
-$\frac{a_0^2}2+\sum_{k\ge1}(a_k^2+b_k^2)\le\int_{-\pi}^\pi f^2$.
-\end{axexercise}
-\solutionhead
-\emph{Step 1.} For an integer $m$, $\int_{-\pi}^\pi\cos mx\dd x$ is
-$2\pi$ if $m=0$ and $0$ otherwise, and $\int_{-\pi}^\pi\sin mx\dd x=0$.
-
-\emph{Step 2.} The product formulas turn $\cos jx\cos kx$ and
-$\sin jx\sin kx$ into $\frac12(\cos(j-k)x\pm\cos(j+k)x)$, whose integrals
-are $\pi\delta_{jk}$ for $j,k\ge1$; $\sin jx\cos kx$ becomes a sum of
-sines, with integral $0$. With $j=0$ or $k=0$ Step~1 applies directly.
-This gives the orthonormality.
-
-\emph{Step 3.} The inner products of $f$ with the list are $a_0/\sqrt2$,
-$a_k$ and $b_k$. Projecting onto the span $U$ of the list,
-$\norm{P_Uf}\le\norm f$ (Proposition~\bookref{inner:prop:projection}):
+Let $j\ne k$. For $a\in\F$ take the coefficient $1$ for $e_j$, $a$ for $e_k$,
+and $0$ for the others:
 \[
-  \frac{a_0^2}2+\sum_{k=1}^n(a_k^2+b_k^2)\le\int_{-\pi}^\pi f^2.
+  1+\abs a^2=\norm{e_j+ae_k}^2
+  =1+2\Re\bigl(\conj a\inner{e_j}{e_k}\bigr)+\abs a^2 .
 \]
-Let $n\to\infty$.
+So $\Re\bigl(\conj a\inner{e_j}{e_k}\bigr)=0$ for every $a\in\F$. For
+$a=\inner{e_j}{e_k}$ this says $\abs{\inner{e_j}{e_k}}^2=0$; therefore
+$\inner{e_j}{e_k}=0$.
 
-\begin{axexercise}{6B.6}{}
-For an orthonormal basis $e_1,\dots,e_n$: (a) if
-$\norm{e_k-v_k}<1/\sqrt n$ for all $k$, the $v_k$ form a basis; (b) the
-bound $1/\sqrt n$ cannot be replaced by $\le$.
+\begin{axexercise}{6B.2}{Orthonormal bases of the plane}
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\theta\in\R$. Show that
+        \[
+          (\cos\theta,\sin\theta),(-\sin\theta,\cos\theta)\qquad\text{and}\qquad
+          (\cos\theta,\sin\theta),(\sin\theta,-\cos\theta)
+        \]
+        are orthonormal bases of $\R^2$.
+  \item Show that each orthonormal basis of $\R^2$ has one of these two forms.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) Suppose $\sum a_kv_k=0$ with the $a_k$ not all $0$. Then
-$\sum a_ke_k=\sum a_k(e_k-v_k)$, and
+(a) All these vectors have the norm $\sqrt{\cos^2\theta+\sin^2\theta}=1$. The
+inner products are
 \[
-  \Bigl(\sum_k\abs{a_k}^2\Bigr)^{1/2}\le\sum_k\abs{a_k}\norm{e_k-v_k}
-  <\frac1{\sqrt n}\sum_k\abs{a_k}\le\Bigl(\sum_k\abs{a_k}^2\Bigr)^{1/2},
+  -\cos\theta\sin\theta+\sin\theta\cos\theta=0,\qquad
+  \cos\theta\sin\theta-\sin\theta\cos\theta=0 .
 \]
-the last step by Cauchy--Schwarz. So the $n$ vectors are independent.
+So both lists are orthonormal. They have length $2=\dim\R^2$; therefore they are
+bases (Axler 6.28).
 
-(b) $v_k=e_k-\frac1n(e_1+\dots+e_n)$: $\norm{e_k-v_k}=\frac1n\sqrt n=
-\frac1{\sqrt n}$ and $\sum_kv_k=0$.
+(b) Let $e_1,e_2$ be an orthonormal basis of $\R^2$. The vector $e_1$ has norm
+$1$, so $e_1=(\cos\theta,\sin\theta)$ for some $\theta\in\R$. Let
+$f=(-\sin\theta,\cos\theta)$. By (a), $e_1,f$ is an orthonormal basis, so (Axler
+6.30)
+\[
+  e_2=\inner{e_2}{e_1}e_1+\inner{e_2}ff=tf,\qquad t=\inner{e_2}f\in\R .
+\]
+Since $\norm{e_2}=1$, $\abs t=1$. Therefore $e_2=f=(-\sin\theta,\cos\theta)$ or
+$e_2=-f=(\sin\theta,-\cos\theta)$.
+
+\begin{axexercise}{6B.3}{Equality in Bessel's inequality}
+Let $e_1,\dots,e_m$ be an orthonormal list in $V$ and $v\in V$. Prove that
+\[
+  \norm v^2=\abs{\inner v{e_1}}^2+\dots+\abs{\inner v{e_m}}^2
+\]
+if and only if $v\in\spn(e_1,\dots,e_m)$.
+\end{axexercise}
+\solutionhead
+Let $u=\sum_{k=1}^m\inner v{e_k}e_k$ and $w=v-u$, as in the proof of Bessel's
+inequality (Axler 6.26). For each $j$,
+\[
+  \inner w{e_j}=\inner v{e_j}-\sum_{k=1}^m\inner v{e_k}\inner{e_k}{e_j}
+  =\inner v{e_j}-\inner v{e_j}=0 .
+\]
+So $w$ is orthogonal to every vector of $\spn(e_1,\dots,e_m)$, in particular to
+$u$. By Pythagoras and Axler 6.24,
+\[
+  \norm v^2=\norm u^2+\norm w^2=\sum_{k=1}^m\abs{\inner v{e_k}}^2+\norm w^2 .
+\]
+So the equality of the exercise holds if and only if $w=0$. It remains to show
+that $w=0$ if and only if $v\in\spn(e_1,\dots,e_m)$.
+
+If $w=0$, then $v=u\in\spn(e_1,\dots,e_m)$.
+
+If $v\in\spn(e_1,\dots,e_m)$, then $w=v-u$ is in this span too. As $w$ is
+orthogonal to the whole span, $\inner ww=0$ and $w=0$.
+
+\begin{axexercise}{6B.4}{Cosines and sines are orthonormal}
+Let $n$ be a positive integer. Prove that
+\[
+  \frac1{\sqrt{2\pi}},\ \frac{\cos x}{\sqrt\pi},\ \frac{\cos2x}{\sqrt\pi},\dots,
+  \frac{\cos nx}{\sqrt\pi},\ \frac{\sin x}{\sqrt\pi},\ \frac{\sin2x}{\sqrt\pi},
+  \dots,\frac{\sin nx}{\sqrt\pi}
+\]
+is an orthonormal list in the space $C[-\pi,\pi]$ of the continuous real
+functions on $[-\pi,\pi]$, with $\inner fg=\int_{-\pi}^\pi fg$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: two integrals.} For an integer $l\ne0$, $\sin(lx)/l$ is an
+antiderivative of $\cos(lx)$ that vanishes at $\pm\pi$; and $\sin(lx)$ is an odd
+function. So
+\[
+  \int_{-\pi}^\pi\cos(lx)\dd x=\begin{cases}2\pi&\text{if }l=0,\\0&\text{if
+  }l\ne0,
+  \end{cases}\qquad
+  \int_{-\pi}^\pi\sin(lx)\dd x=0\quad\text{for all }l .
+\]
+
+\emph{Step 2: the constant function.} The norm of $\frac1{\sqrt{2\pi}}$ is $1$,
+since $\int_{-\pi}^\pi\frac1{2\pi}\dd x=1$. By Step~1 it is orthogonal to
+$\cos kx$ and $\sin kx$ for $k\ge1$.
+
+\emph{Step 3: products of two functions.} Let $j,k\in\{1,\dots,n\}$. Integrate
+the formulas
+\begin{align*}
+  \cos jx\cos kx&=\tfrac12\bigl(\cos(j-k)x+\cos(j+k)x\bigr),\\
+  \sin jx\sin kx&=\tfrac12\bigl(\cos(j-k)x-\cos(j+k)x\bigr),\\
+  \sin jx\cos kx&=\tfrac12\bigl(\sin(j-k)x+\sin(j+k)x\bigr).
+\end{align*}
+Since $j+k\ne0$, the terms with $\cos(j+k)x$ give $0$. The terms with
+$\cos(j-k)x$ give $\frac12\cdot2\pi=\pi$ if $j=k$, and $0$ if $j\ne k$. The
+sines give $0$. So
+\[
+  \int_{-\pi}^\pi\cos jx\cos kx\dd x=\int_{-\pi}^\pi\sin jx\sin kx\dd x
+  =\begin{cases}\pi&\text{if }j=k,\\0&\text{if }j\ne k,\end{cases}\qquad
+  \int_{-\pi}^\pi\sin jx\cos kx\dd x=0 .
+\]
+After division by $\sqrt\pi\cdot\sqrt\pi=\pi$ these are the relations of an
+orthonormal list.
+
+\begin{axexercise}{6B.5}{Bessel's inequality for Fourier coefficients}
+Let $f\colon[-\pi,\pi]\to\R$ be continuous, and for each integer $k\ge0$ let
+\[
+  a_k=\frac1{\sqrt\pi}\int_{-\pi}^\pi f(x)\cos(kx)\dd x,\qquad
+  b_k=\frac1{\sqrt\pi}\int_{-\pi}^\pi f(x)\sin(kx)\dd x .
+\]
+Prove that
+\[
+  \frac{a_0^2}2+\sum_{k=1}^\infty(a_k^2+b_k^2)\le\int_{-\pi}^\pi f^2 .
+\]
+\end{axexercise}
+\solutionhead
+Let $n\ge1$, and take the orthonormal list of Exercise~6B.4. The inner products
+of $f$ with the functions of the list are
+\[
+  \inner f{\tfrac1{\sqrt{2\pi}}}=\frac1{\sqrt2}\cdot\frac1{\sqrt\pi}\int_{-\pi}^\pi f
+  =\frac{a_0}{\sqrt2},\qquad
+  \inner f{\tfrac{\cos kx}{\sqrt\pi}}=a_k,\qquad
+  \inner f{\tfrac{\sin kx}{\sqrt\pi}}=b_k .
+\]
+Bessel's inequality (Axler 6.26) says
+\[
+  \frac{a_0^2}2+\sum_{k=1}^n(a_k^2+b_k^2)\le\norm f^2=\int_{-\pi}^\pi f^2 .
+\]
+The right side does not depend on $n$. So the partial sums, which are
+non-decreasing, are bounded by $\int_{-\pi}^\pi f^2$; therefore the series
+converges, and the inequality holds for its sum.
+
+\begin{axexercise}{6B.6}{Small perturbation of an orthonormal basis}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$, $n\ge1$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $v_1,\dots,v_n\in V$ with $\norm{e_k-v_k}<\frac1{\sqrt n}$ for each
+        $k$. Prove that $v_1,\dots,v_n$ is a basis of $V$.
+  \item Show that there are $v_1,\dots,v_n\in V$ with
+        $\norm{e_k-v_k}\le\frac1{\sqrt n}$ for each $k$ that are not linearly
+        independent.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) A linearly independent list of length $n=\dim V$ is a basis (Axler 2.38).
+Suppose that the list is dependent: $a_1v_1+\dots+a_nv_n=0$ with the $a_k$ not
+all $0$. Then
+\[
+  \sum_{k=1}^na_ke_k=\sum_{k=1}^na_k(e_k-v_k).
+\]
+The norm of the left side is $\bigl(\sum_k\abs{a_k}^2\bigr)^{1/2}$ (Axler 6.24).
+The triangle inequality for the right side, and then the hypothesis, give
+\[
+  \Bigl(\sum_{k=1}^n\abs{a_k}^2\Bigr)^{1/2}\le\sum_{k=1}^n\abs{a_k}\,\norm{e_k-v_k}
+  <\frac1{\sqrt n}\sum_{k=1}^n\abs{a_k} ;
+\]
+the second inequality is strict because some $a_k$ is not $0$. By
+Cauchy--Schwarz in $\R^n$ for $(\abs{a_1},\dots,\abs{a_n})$ and $(1,\dots,1)$,
+\[
+  \sum_{k=1}^n\abs{a_k}\le\sqrt n\,\Bigl(\sum_{k=1}^n\abs{a_k}^2\Bigr)^{1/2}.
+\]
+Together: $\bigl(\sum_k\abs{a_k}^2\bigr)^{1/2}<\bigl(\sum_k\abs{a_k}^2\bigr)^{1/2}$, a
+contradiction.
+
+(b) Subtract from each $e_k$ the average of the basis vectors:
+\[
+  v_k=e_k-\frac1n(e_1+\dots+e_n).
+\]
+Then $\norm{e_k-v_k}=\frac1n\norm{e_1+\dots+e_n}=\frac1n\sqrt n=\frac1{\sqrt
+n}$. And
+\[
+  v_1+\dots+v_n=(e_1+\dots+e_n)-n\cdot\frac1n(e_1+\dots+e_n)=0,
+\]
+so the list $v_1,\dots,v_n$ is linearly dependent.
 
 \begin{axexercise}{6B.7}{}
-$T$ is upper triangular in $(1,0,0),(1,1,1),(1,1,2)$; find an orthonormal
-basis in which it is upper triangular.
+Let $T\in\Lin(\R^3)$ have an upper-triangular matrix in the basis $(1,0,0)$,
+$(1,1,1)$, $(1,1,2)$. Find an orthonormal basis of $\R^3$ in which $T$ has an
+upper-triangular matrix.
 \end{axexercise}
 \solutionhead
-Gram--Schmidt keeps the spans $\spn(v_1,\dots,v_k)$, so the resulting
-basis works (Proposition~\bookref{triangular:prop:flag}). It gives
-$e_1=(1,0,0)$, then $v_2-e_1=(0,1,1)$ and $e_2=\frac1{\sqrt2}(0,1,1)$,
-then $v_3-e_1-\frac3{\sqrt2}e_2=(0,-\frac12,\frac12)$ and
-$e_3=\frac1{\sqrt2}(0,-1,1)$.
+Let $v_1,v_2,v_3$ be the given basis. Apply the Gram--Schmidt procedure to it,
+with result $e_1,e_2,e_3$. For each $k$,
+$\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ (Axler 6.32), and this subspace is
+invariant under $T$ (Axler 5.39). So the matrix of $T$ in the basis
+$e_1,e_2,e_3$ is upper triangular, again by Axler 5.39.
+
+\emph{Computation.}
+\begin{align*}
+  f_1&=(1,0,0),&e_1&=(1,0,0);\\
+  f_2&=v_2-\inner{v_2}{e_1}e_1=(1,1,1)-(1,0,0)=(0,1,1),&
+  e_2&=\tfrac1{\sqrt2}(0,1,1);\\
+  f_3&=v_3-\inner{v_3}{e_1}e_1-\inner{v_3}{e_2}e_2 .
+\end{align*}
+Here $\inner{v_3}{e_1}=1$ and $\inner{v_3}{e_2}=\frac3{\sqrt2}$, so
+\[
+  f_3=(1,1,2)-(1,0,0)-\tfrac32(0,1,1)=\bigl(0,-\tfrac12,\tfrac12\bigr),\qquad
+  e_3=\tfrac1{\sqrt2}(0,-1,1).
+\]
+The orthonormal basis is $(1,0,0)$, $\frac1{\sqrt2}(0,1,1)$,
+$\frac1{\sqrt2}(0,-1,1)$.
 
 \begin{axexercise}{6B.8}{}
-On $\Poly_2(\R)$ with $\inner pq=\int_0^1pq$: Gram--Schmidt on
-$1,x,x^2$, and the matrix of $D$ in the result.
+On $\Poly_2(\R)$ let $\inner pq=\int_0^1pq$.
+\begin{enumerate}[label=(\alph*)]
+  \item Apply the Gram--Schmidt procedure to the basis $1,x,x^2$.
+  \item Find the matrix of the differentiation operator on $\Poly_2(\R)$ in the
+        orthonormal basis of (a), and verify that it is upper triangular.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-(a) $e_1=1$. $x-\frac12$ has squared norm $\frac1{12}$, so
-$e_2=\sqrt3(2x-1)$. Then $\inner{x^2}{e_1}=\frac13$ and
-$\inner{x^2}{e_2}e_2=x-\frac12$, so $f_3=x^2-x+\frac16$, of squared norm
-$\frac1{180}$, and $e_3=\sqrt5(6x^2-6x+1)$.
+We use $\inner{x^j}{x^k}=\int_0^1x^{j+k}\dd x=\frac1{j+k+1}$.
 
-(b) $De_1=0$, $De_2=2\sqrt3e_1$, and $De_3=6\sqrt5(2x-1)=2\sqrt{15}\,e_2$.
-The matrix
-$\begin{bsmallmatrix}0&2\sqrt3&0\\0&0&2\sqrt{15}\\0&0&0\end{bsmallmatrix}$
-is upper triangular. (Computed and checked symbolically.)
+(a) \emph{First vector.} $f_1=1$ and $\norm1^2=1$, so $e_1=1$.
 
-\begin{axexercise}{6B.9--6B.10, 6B.14}{}
-Gram--Schmidt gives $\inner{v_k}{e_k}>0$, and it is the only orthonormal
-list with $\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ and
-$\inner{v_k}{e_k}>0$. Over $\R$, exactly $2^m$ orthonormal lists have
-these spans.
-\end{axexercise}
-\solutionhead
-\emph{Step 1.} With $f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j$ and
-$e_k=f_k/\norm{f_k}$, $\inner{v_k}{e_k}=\inner{f_k}{e_k}=\norm{f_k}>0$,
-since $e_k\perp e_j$ for $j<k$.
-
-\emph{Step 2.} Let $e'_1,\dots,e'_m$ be orthonormal with the same spans.
-$e'_k$ lies in $\spn(e_1,\dots,e_k)$ and is orthogonal to
-$\spn(e'_1,\dots,e'_{k-1})=\spn(e_1,\dots,e_{k-1})$, so $e'_k=c_ke_k$ with
-$\abs{c_k}=1$.
-
-\emph{Step 3.} If $\inner{v_k}{e'_k}=\conj{c_k}\inner{v_k}{e_k}>0$, then
-$c_k=1$. Over $\R$, the $c_k=\pm1$ are arbitrary and each choice works:
-$2^m$ lists.
-
-\begin{axexercise}{6B.11--6B.12}{}
-Find $q\in\Poly_2(\R)$ with $p(\frac12)=\int_0^1pq$, and $q$ with
-$\int_0^1p(x)\cos(\pi x)\dd x=\int_0^1pq$, for all $p\in\Poly_2(\R)$.
-\end{axexercise}
-\solutionhead
-By Theorem~\bookref{inner:thm:riesz}, $q=\sum_k\varphi(e_k)e_k$ with the
-basis of 6B.8.
-
-For $\varphi(p)=p(\frac12)$: $\varphi(e_1)=1$, $\varphi(e_2)=0$,
-$\varphi(e_3)=-\frac{\sqrt5}2$, so $q=1-\frac52(6x^2-6x+1)=
--15x^2+15x-\frac32$.
-
-For the cosine: $\int_0^1\cos\pi x\dd x=0$, and
-$\int_0^1x\cos\pi x\dd x=-\frac2{\pi^2}$ (by parts), so
-$\varphi(e_2)=-\frac{4\sqrt3}{\pi^2}$. Under $x\mapsto1-x$, $e_3$ is
-unchanged and $\cos\pi x$ changes sign, so $\varphi(e_3)=0$. Hence
-$q=-\frac{12}{\pi^2}(2x-1)=\frac{12-24x}{\pi^2}$. (Both checked by
-computing $\int_0^1pq$ for $p=1,x,x^2$.)
-
-\begin{axexercise}{6B.13}{}
-$v_1,\dots,v_m$ is dependent iff the Gram--Schmidt formula produces some
-$f_k=0$.
-\end{axexercise}
-\solutionhead
-Run the formula while the $f_j$ are non-zero. Up to step $k-1$ it gives
-an orthonormal basis of $U_{k-1}=\spn(v_1,\dots,v_{k-1})$ and
-$f_k=v_k-P_{U_{k-1}}v_k$. So $f_k=0$ iff $v_k\in U_{k-1}$. The list is
-dependent iff some $v_k$ lies in the span of the previous ones, and the
-first such $k$ is the first with $f_k=0$.
-
-\begin{axexercise}{6B.15}{}
-Two inner products with the same orthogonal pairs are proportional.
-\end{axexercise}
-\solutionhead
-\emph{Step 1.} Fix $u\ne0$. For $v\in V$,
-$w=v-\frac{\inner vu_2}{\inner uu_2}u$ is $2$-orthogonal, hence
-$1$-orthogonal, to $u$. So $\inner vu_1=c(u)\inner vu_2$ with
-$c(u)=\norm u_1^2/\norm u_2^2>0$.
-
-\emph{Step 2.} For $u,u'\ne0$, apply Step~1 both ways and conjugate:
-$(c(u)-c(u'))\inner u{u'}_2=0$. So $c(u)=c(u')$ if $\inner u{u'}_2\ne0$.
-If $\inner u{u'}_2=0$ (so $u+u'\ne0$), compare both
-with $u+u'$: $\inner u{u+u'}_2=\norm u_2^2\ne0$ and
-$\inner{u'}{u+u'}_2=\norm{u'}_2^2\ne0$. So $c$ is constant.
-
-\begin{axexercise}{6B.16}{}
-Two inner-product norms on a finite-dimensional space satisfy
-$\norm v_1\le c\norm v_2$.
-\end{axexercise}
-\solutionhead
-Let $e_1,\dots,e_n$ be orthonormal for $\inner\cdot\cdot_2$ and
-$v=\sum a_ke_k$. By the triangle inequality and Cauchy--Schwarz,
+\emph{Second vector.} $f_2=x-\inner x1\,1=x-\frac12$, and
 \[
-  \norm v_1\le\sum_k\abs{a_k}\norm{e_k}_1\le\Bigl(\sum_k\abs{a_k}^2
-  \Bigr)^{1/2}\Bigl(\sum_k\norm{e_k}_1^2\Bigr)^{1/2}=c\norm v_2.
+  \norm{f_2}^2=\int_0^1\bigl(x^2-x+\tfrac14\bigr)\dd x
+  =\tfrac13-\tfrac12+\tfrac14=\tfrac1{12}.
+\]
+So $e_2=\sqrt{12}\,\bigl(x-\frac12\bigr)=\sqrt3\,(2x-1)$.
+
+\emph{Third vector.} $\inner{x^2}{e_1}=\frac13$, and
+$\inner{x^2}{e_2}=\sqrt3\bigl(\frac24-\frac13\bigr)=\frac{\sqrt3}6$, so
+$\inner{x^2}{e_2}e_2=\frac12(2x-1)=x-\frac12$. Hence
+\[
+  f_3=x^2-\tfrac13-\bigl(x-\tfrac12\bigr)=x^2-x+\tfrac16 .
+\]
+To find its norm, expand
+$f_3^2=x^4-2x^3+\frac43x^2-\frac13x+\frac1{36}$ and integrate:
+\[
+  \norm{f_3}^2=\tfrac15-\tfrac12+\tfrac49-\tfrac16+\tfrac1{36}
+  =\tfrac{36-90+80-30+5}{180}=\tfrac1{180}.
+\]
+So $e_3=\sqrt{180}\,f_3=6\sqrt5\,\bigl(x^2-x+\frac16\bigr)=\sqrt5\,(6x^2-6x+1)$.
+
+(b) Let $D$ be the differentiation operator. Then
+\begin{align*}
+  De_1&=0,\\
+  De_2&=2\sqrt3=2\sqrt3\,e_1,\\
+  De_3&=\sqrt5\,(12x-6)=6\sqrt5\,(2x-1)=\frac{6\sqrt5}{\sqrt3}\,e_2
+  =2\sqrt{15}\,e_2 .
+\end{align*}
+So the matrix of $D$ in the basis $e_1,e_2,e_3$ is
+\[
+  \begin{bmatrix}0&2\sqrt3&0\\0&0&2\sqrt{15}\\0&0&0\end{bmatrix},
+\]
+which is upper triangular.
+
+\begin{axexercise}{6B.9}{}
+Let $e_1,\dots,e_m$ be the result of the Gram--Schmidt procedure applied to a
+linearly independent list $v_1,\dots,v_m$ in $V$. Prove that
+$\inner{v_k}{e_k}>0$ for each $k$.
+\end{axexercise}
+\solutionhead
+With $e_j=f_j/\norm{f_j}$, the formula of the procedure (Axler 6.32) reads
+\[
+  v_k=f_k+\sum_{j<k}\frac{\inner{v_k}{f_j}}{\norm{f_j}^2}f_j
+  =\norm{f_k}\,e_k+\sum_{j<k}\inner{v_k}{e_j}e_j .
+\]
+Take the inner product with $e_k$. Since $\inner{e_j}{e_k}=0$ for $j<k$ and
+$\inner{e_k}{e_k}=1$,
+\[
+  \inner{v_k}{e_k}=\norm{f_k}>0 ;
+\]
+$f_k\ne0$ because the list $v_1,\dots,v_m$ is independent.
+
+\begin{axexercise}{6B.10}{Uniqueness of the Gram--Schmidt list}
+Let $v_1,\dots,v_m$ be a linearly independent list in $V$. Explain why the list
+produced by the Gram--Schmidt procedure is the only orthonormal list
+$e_1,\dots,e_m$ in $V$ with $\inner{v_k}{e_k}>0$ and
+$\spn(v_1,\dots,v_k)=\spn(e_1,\dots,e_k)$ for each $k=1,\dots,m$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_m$ be the list produced by the procedure. It has the two
+properties, by Axler 6.32 and Exercise~6B.9.
+
+\emph{Step 1: orthonormal lists with the right spans.} Let $g_1,\dots,g_m$ be
+any orthonormal list with
+\[
+  \spn(g_1,\dots,g_k)=\spn(v_1,\dots,v_k)=\spn(e_1,\dots,e_k)\qquad(k=1,\dots,m).
+\]
+We show that $g_k=c_ke_k$ with $\abs{c_k}=1$. Since $g_k\in\spn(e_1,\dots,e_k)$,
+\[
+  g_k=\sum_{j=1}^k\inner{g_k}{e_j}e_j .
+\]
+For $j<k$, $e_j\in\spn(g_1,\dots,g_{k-1})$ and $g_k$ is orthogonal to this span,
+so $\inner{g_k}{e_j}=0$. Only the term $j=k$ remains: $g_k=c_ke_k$ with
+$c_k=\inner{g_k}{e_k}$. The norms give $\abs{c_k}=1$.
+
+\emph{Step 2: the sign condition.} Suppose moreover that $\inner{v_k}{g_k}>0$
+for each $k$. Then
+\[
+  \inner{v_k}{g_k}=\inner{v_k}{c_ke_k}=\conj{c_k}\inner{v_k}{e_k}
+\]
+with $\inner{v_k}{e_k}>0$. So $\conj{c_k}$ is a positive number of absolute
+value $1$; hence $c_k=1$. Therefore $g_k=e_k$ for each $k$.
+
+\begin{axexercise}{6B.11}{}
+Find $q\in\Poly_2(\R)$ with $p\bigl(\frac12\bigr)=\int_0^1pq$ for every
+$p\in\Poly_2(\R)$.
+\end{axexercise}
+\solutionhead
+With the inner product $\inner pq=\int_0^1pq$, $q$ is the vector that represents
+the linear functional $\varphi(p)=p\bigl(\frac12\bigr)$. By the formula in the
+proof of Riesz's theorem (Axler 6.43), with the orthonormal basis $e_1,e_2,e_3$
+of Exercise~6B.8,
+\[
+  q=\varphi(e_1)e_1+\varphi(e_2)e_2+\varphi(e_3)e_3 .
+\]
+The values are
+\[
+  \varphi(e_1)=1,\qquad\varphi(e_2)=\sqrt3\,(1-1)=0,\qquad
+  \varphi(e_3)=\sqrt5\,\bigl(\tfrac64-3+1\bigr)=-\tfrac{\sqrt5}2 .
+\]
+Therefore
+\[
+  q(x)=1-\tfrac52(6x^2-6x+1)=-15x^2+15x-\tfrac32 .
 \]
 
+\emph{Check on the basis $1,x,x^2$:}
+\begin{align*}
+  \int_0^1q&=-5+\tfrac{15}2-\tfrac32=1,\\
+  \int_0^1xq&=-\tfrac{15}4+5-\tfrac34=\tfrac12,\\
+  \int_0^1x^2q&=-3+\tfrac{15}4-\tfrac12=\tfrac14 .
+\end{align*}
+
+\begin{axexercise}{6B.12}{}
+Find $q\in\Poly_2(\R)$ with $\int_0^1p(x)\cos(\pi x)\dd x=\int_0^1pq$ for every
+$p\in\Poly_2(\R)$.
+\end{axexercise}
+\solutionhead
+Let $\varphi(p)=\int_0^1p(x)\cos(\pi x)\dd x$. As in the previous exercise,
+$q=\varphi(e_1)e_1+\varphi(e_2)e_2+\varphi(e_3)e_3$ with the basis of
+Exercise~6B.8.
+
+\emph{Integrals.} First $\varphi(1)=\bigl[\frac{\sin\pi x}\pi\bigr]_0^1=0$.
+Integrating by parts,
+\begin{align*}
+  \varphi(x)&=\Bigl[x\,\frac{\sin\pi x}\pi\Bigr]_0^1-\frac1\pi\int_0^1\sin\pi
+  x\dd x =0-\frac1\pi\cdot\frac2\pi=-\frac2{\pi^2},\\
+  \varphi(x^2)&=\Bigl[x^2\,\frac{\sin\pi x}\pi\Bigr]_0^1
+  -\frac2\pi\int_0^1x\sin\pi x\dd x=0-\frac2\pi\cdot\frac1\pi=-\frac2{\pi^2},
+\end{align*}
+where $\int_0^1x\sin\pi x\dd x=\bigl[-x\,\frac{\cos\pi x}\pi\bigr]_0^1
++\frac1\pi\int_0^1\cos\pi x\dd x=\frac1\pi$.
+
+\emph{Coefficients.} Since $\varphi$ is linear,
+\begin{align*}
+  \varphi(e_1)&=0,\\
+  \varphi(e_2)&=\sqrt3\,\bigl(2\varphi(x)-\varphi(1)\bigr)
+  =-\frac{4\sqrt3}{\pi^2},\\
+  \varphi(e_3)&=\sqrt5\,\bigl(6\varphi(x^2)-6\varphi(x)+\varphi(1)\bigr)=0 .
+\end{align*}
+
+Therefore
+\[
+  q(x)=-\frac{4\sqrt3}{\pi^2}\cdot\sqrt3\,(2x-1)=\frac{12-24x}{\pi^2}.
+\]
+
+\begin{axexercise}{6B.13}{Gram--Schmidt detects dependence}
+Show that a list $v_1,\dots,v_m$ in $V$ is linearly dependent if and only if the
+Gram--Schmidt formula in Axler 6.32 produces $f_k=0$ for some
+$k\in\{1,\dots,m\}$.
+\end{axexercise}
+\solutionhead
+The formula for $f_k$ divides by $\norm{f_1}^2,\dots,\norm{f_{k-1}}^2$, so the
+computation runs until the first $f_k$ that is $0$, and stops there.
+
+\emph{``Only if''.} Let the list be dependent. By the linear dependence lemma
+(Axler 2.19) some $v_k$ is in $\spn(v_1,\dots,v_{k-1})$; let $k$ be the smallest
+such index (for $k=1$ this means $v_1=0$). Then $v_1,\dots,v_{k-1}$ is
+independent, and the procedure gives an orthonormal basis $e_1,\dots,e_{k-1}$ of
+$\spn(v_1,\dots,v_{k-1})$. Since $v_k$ is in this span,
+$v_k=\sum_{j<k}\inner{v_k}{e_j}e_j$ (Axler 6.30), so
+\[
+  f_k=v_k-\sum_{j<k}\inner{v_k}{e_j}e_j=0 .
+\]
+
+\emph{``If''.} Let $f_k=0$, with $f_1,\dots,f_{k-1}$ not $0$. The formula says
+that $v_k$ is a linear combination of $f_1,\dots,f_{k-1}$. Each $f_j$ is in
+$\spn(v_1,\dots,v_j)$, as one sees from the formula by induction on $j$. So
+$v_k\in\spn(v_1,\dots,v_{k-1})$; therefore the list is dependent.
+
+\begin{axexercise}{6B.14}{}
+Let $V$ be a real inner product space and $v_1,\dots,v_m$ a linearly independent
+list in $V$. Prove that there are exactly $2^m$ orthonormal lists
+$e_1,\dots,e_m$ in $V$ with $\spn(v_1,\dots,v_k)=\spn(e_1,\dots,e_k)$ for all
+$k\in\{1,\dots,m\}$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_m$ be the list given by Gram--Schmidt. By Step~1 of
+Exercise~6B.10, every orthonormal list with these spans is
+\[
+  c_1e_1,\dots,c_me_m\qquad\text{with }\abs{c_k}=1 .
+\]
+Since $\F=\R$, $c_k\in\{1,-1\}$.
+
+Conversely, each choice of signs $c_k\in\{1,-1\}$ gives an orthonormal list with
+the same spans, because $\spn(c_1e_1,\dots,c_ke_k)=\spn(e_1,\dots,e_k)$.
+Different choices give different lists, since $e_k\ne-e_k$.
+
+There are $2^m$ choices of signs; therefore there are exactly $2^m$ lists.
+
+\begin{axexercise}{6B.15}{Inner products with the same orthogonal pairs}
+Let $\inner\cdot\cdot_1$ and $\inner\cdot\cdot_2$ be inner products on $V$ such
+that $\inner uv_1=0$ if and only if $\inner uv_2=0$. Prove that there is a
+positive number $c$ with $\inner uv_1=c\inner uv_2$ for all $u,v\in V$.
+\end{axexercise}
+\solutionhead
+If $V=\{0\}$, take $c=1$. Let $V\ne\{0\}$.
+
+\emph{Step 1: a number $c(u)$ for each $u\ne0$.} Let $u\ne0$ and $v\in V$. The
+decomposition of $v$ along $u$ for the second inner product (Axler 6.13) is
+\[
+  v=\frac{\inner vu_2}{\inner uu_2}u+w\qquad\text{with }\inner wu_2=0 .
+\]
+By hypothesis also $\inner wu_1=0$. Take the first inner product with $u$:
+\[
+  \inner vu_1=c(u)\inner vu_2,\qquad c(u)=\frac{\inner uu_1}{\inner uu_2}>0 .
+\]
+This holds for every $v\in V$.
+
+\emph{Step 2: $c(u)=c(x)$ if $\inner xu_2\ne0$.} Let $u,x\ne0$. Step~1 for $u$
+gives $\inner xu_1=c(u)\inner xu_2$. Step~1 for $x$ gives $\inner
+ux_1=c(x)\inner ux_2$; conjugating, $\inner xu_1=c(x)\inner xu_2$, as $c(x)$ is
+real. Hence
+\[
+  \bigl(c(u)-c(x)\bigr)\inner xu_2=0 ,
+\]
+and $c(u)=c(x)$ if $\inner xu_2\ne0$.
+
+\emph{Step 3: $c(u)=c(x)$ if $\inner xu_2=0$.} Let $y=u+x$. Then
+$\inner yu_2=\inner uu_2\ne0$ and $\inner yx_2=\inner xx_2\ne0$; in particular
+$y\ne0$. By Step~2, $c(y)=c(u)$ and $c(y)=c(x)$.
+
+So $c(u)$ is the same number $c>0$ for all $u\ne0$, and Step~1 says
+$\inner vu_1=c\inner vu_2$ for all $v\in V$ and $u\ne0$. For $u=0$ both sides
+are $0$.
+
+\begin{axexercise}{6B.16}{Two norms on a finite-dimensional space}
+Let $V$ be finite-dimensional, and let $\inner\cdot\cdot_1$,
+$\inner\cdot\cdot_2$ be inner products on $V$ with norms $\norm\cdot_1$ and
+$\norm\cdot_2$. Prove that there is a positive number $c$ with $\norm v_1\le
+c\norm v_2$ for every $v\in V$.
+\end{axexercise}
+\solutionhead
+If $V=\{0\}$, take $c=1$. Otherwise let $e_1,\dots,e_n$ be a basis of $V$ that
+is orthonormal for $\inner\cdot\cdot_2$ (Axler 6.35), and let
+$v=a_1e_1+\dots+a_ne_n$. Then $\norm v_2=\bigl(\sum_k\abs{a_k}^2\bigr)^{1/2}$
+(Axler 6.24).
+
+The triangle inequality for $\norm\cdot_1$, and Cauchy--Schwarz in $\R^n$, give
+\[
+  \norm v_1\le\sum_{k=1}^n\abs{a_k}\,\norm{e_k}_1
+  \le\Bigl(\sum_{k=1}^n\abs{a_k}^2\Bigr)^{1/2}
+  \Bigl(\sum_{k=1}^n\norm{e_k}_1^2\Bigr)^{1/2}=c\norm v_2 ,
+\]
+with $c=\bigl(\sum_{k=1}^n\norm{e_k}_1^2\bigr)^{1/2}>0$, which does not depend
+on $v$.
+
 \begin{axexercise}{6B.17}{}
-Over $\C$, if $1$ is the only eigenvalue of $T$ and $\norm{Tv}\le\norm v$,
-then $T=\id$.
+Let $\F=\C$ and let $V$ be finite-dimensional. Let $T\in\Lin(V)$ be such that
+$1$ is the only eigenvalue of $T$ and $\norm{Tv}\le\norm v$ for all $v\in V$.
+Prove that $T=\id$.
 \end{axexercise}
 \solutionhead
-By Schur (Theorem~\bookref{inner:thm:schur}), $T$ has an upper-triangular
-matrix $A$ in an orthonormal basis, with diagonal entries the eigenvalue
-$1$. Then
-$\norm{Te_k}^2=\sum_j\abs{A_{jk}}^2=1+\sum_{j<k}\abs{A_{jk}}^2\le1$,
-so $A=I$.
+By Schur's theorem (Axler 6.38, the book's Theorem~\bookref{inner:thm:schur})
+there is an orthonormal basis $e_1,\dots,e_n$ of $V$ in which the matrix $A$ of
+$T$ is upper triangular. Its diagonal entries are eigenvalues of $T$ (Axler
+5.41), so $A_{kk}=1$ for each $k$.
 
-\begin{axexercise}{6B.18--6B.19}{}
-For $u_1,\dots,u_m$ independent there is $v$ with $\inner{u_k}v=1$ for all
-$k$. For a basis $v_1,\dots,v_n$ there is a basis $u_1,\dots,u_n$ with
-$\inner{v_j}{u_k}=\delta_{jk}$.
+The $k$-th column of $A$ gives $Te_k=A_{1k}e_1+\dots+A_{k-1,k}e_{k-1}+e_k$. So
+\[
+  1=\norm{e_k}^2\ge\norm{Te_k}^2=\abs{A_{1k}}^2+\dots+\abs{A_{k-1,k}}^2+1 .
+\]
+Hence $A_{jk}=0$ for all $j<k$, and $Te_k=e_k$. This holds for each $k$;
+therefore $T=\id$.
+
+\begin{axexercise}{6B.18}{}
+Let $u_1,\dots,u_m$ be a linearly independent list in $V$. Show that there is
+$v\in V$ with $\inner{u_k}v=1$ for all $k\in\{1,\dots,m\}$.
 \end{axexercise}
 \solutionhead
-Let $U=\spn(u_1,\dots,u_m)$ and $\varphi\in\dual U$ with $\varphi(u_k)=1$
-(Theorem~\bookref{linear-maps:thm:basis-values}). Riesz in $U$ gives
-$v\in U$ with $\varphi(u)=\inner uv$. For 6B.19, represent the dual basis
-$\varphi_k$ (Theorem~\bookref{duality:thm:dual-basis}) as
-$\varphi_k=\inner\cdot{u_k}$. If $\sum c_ku_k=0$, then
-$0=\inner{v_j}{\sum c_ku_k}=\conj{c_j}$, so the $u_k$ form a basis.
+Let $U=\spn(u_1,\dots,u_m)$, a finite-dimensional inner product space with the
+basis $u_1,\dots,u_m$. By the linear map lemma (Axler 3.4) there is a linear
+functional $\varphi$ on $U$ with $\varphi(u_k)=1$ for each $k$.
 
-\begin{axexercise}{6B.20}{}
-Over $\C$, a commuting family has a common upper-triangular orthonormal
-basis.
+By Riesz's theorem in $U$ (Axler 6.42) there is $v\in U$ with $\varphi(u)=\inner
+uv$ for all $u\in U$. Therefore $\inner{u_k}v=\varphi(u_k)=1$ for each $k$.
+
+\begin{axexercise}{6B.19}{Dual basis by inner products}
+Let $v_1,\dots,v_n$ be a basis of $V$. Prove that there is a basis
+$u_1,\dots,u_n$ of $V$ with $\inner{v_j}{u_k}=0$ for $j\ne k$ and
+$\inner{v_j}{u_k}=1$ for $j=k$.
 \end{axexercise}
 \solutionhead
-Take a common upper-triangular basis (5E.9) and apply Gram--Schmidt: the
-spans $\spn(v_1,\dots,v_k)$ are unchanged, and they are what makes a
-matrix upper triangular (Proposition~\bookref{triangular:prop:flag}).
+Let $\varphi_1,\dots,\varphi_n$ be the dual basis of $v_1,\dots,v_n$ (Axler
+3.112): $\varphi_k(v_j)=1$ if $j=k$, and $0$ if $j\ne k$. By Riesz's theorem
+(Axler 6.42) there are $u_1,\dots,u_n\in V$ with
+\[
+  \varphi_k(v)=\inner v{u_k}\qquad\text{for all }v\in V .
+\]
+Then $\inner{v_j}{u_k}=\varphi_k(v_j)$ has the required values.
 
-\begin{axexercise}{6B.21}{}
-Over $\C$, if every eigenvalue satisfies $\abs\lambda<1$, then for each
-$\epsilon>0$ some $m$ has $\norm{T^mv}\le\epsilon\norm v$ for all $v$.
+\emph{The $u_k$ form a basis.} Let $c_1u_1+\dots+c_nu_n=0$. For each $j$,
+\[
+  0=\inner{v_j}{c_1u_1+\dots+c_nu_n}=\sum_{k=1}^n\conj{c_k}\inner{v_j}{u_k}=\conj{c_j},
+\]
+so $c_j=0$. The list $u_1,\dots,u_n$ is independent and has length $n=\dim V$;
+therefore it is a basis.
+
+\begin{axexercise}{6B.20}{Schur's theorem for commuting operators}
+Let $\F=\C$, let $V$ be finite-dimensional, and let $\mathcal E\subseteq\Lin(V)$
+be such that $ST=TS$ for all $S,T\in\mathcal E$. Prove that there is an
+orthonormal basis of $V$ in which every element of $\mathcal E$ has an
+upper-triangular matrix.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} By Schur, in an orthonormal basis $T$ has an
-upper-triangular matrix $A$, and $\norm{Tv}$ is the standard norm of
-$Ac$, $c$ the coordinates of $v$. Let $\rho=\max\abs{A_{kk}}<1$.
+If $V=\{0\}$, the empty basis will do. Let $V\ne\{0\}$. By Exercise~5E.9(b)
+there is a basis $v_1,\dots,v_n$ of $V$ in which every $T\in\mathcal E$ has an
+upper-triangular matrix. Apply Gram--Schmidt to this basis; the result
+$e_1,\dots,e_n$ is an orthonormal basis with
+\[
+  \spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)\qquad(k=1,\dots,n).
+\]
+Let $T\in\mathcal E$. These subspaces are invariant under $T$ by Axler 5.39,
+applied to the basis $v_1,\dots,v_n$. By Axler 5.39, applied to the basis
+$e_1,\dots,e_n$, the matrix of $T$ in the orthonormal basis is upper triangular.
 
-\emph{Step 2: shrink the upper part.} For $0<\delta\le1$ let
-$S=\diag(1,\delta,\dots,\delta^{n-1})$. Then
-$(S^{-1}AS)_{jk}=\delta^{k-j}A_{jk}$, so $S^{-1}AS=D+E$ with $D$ the
-diagonal of $A$ and $\norm E_F\le\delta\norm A_F$ (Frobenius norm). Choose
-$\delta$ with $\delta\norm A_F\le\frac{1-\rho}2$.
-
-\emph{Step 3: a contraction.} With $B=S^{-1}AS$ and $r=\frac{1+\rho}2<1$,
-$\norm{Bx}\le\norm{Dx}+\norm{Ex}\le\rho\norm x+\norm E_F\norm x\le
-r\norm x$ (the middle bound as in 6A.19). So $\norm{B^mx}\le r^m\norm x$.
-
-\emph{Step 4.} $A^m=SB^mS^{-1}$, $\norm{Sx}\le\norm x$ and
-$\norm{S^{-1}x}\le\delta^{1-n}\norm x$. So $\norm{T^mv}\le\delta^{1-n}r^m
-\norm v$; choose $m$ with $\delta^{1-n}r^m\le\epsilon$.
-
-\begin{axexercise}{6B.22}{}
-On $C[-1,1]$ with $\inner fg=\int_{-1}^1fg$, $f\mapsto f(0)$ is not
-$\inner\cdot g$ for any $g$.
+\begin{axexercise}{6B.21}{Powers of an operator with small eigenvalues}
+Let $\F=\C$, let $V$ be finite-dimensional, and let $T\in\Lin(V)$ have only
+eigenvalues of absolute value less than $1$. Let $\epsilon>0$. Prove that there
+is a positive integer $m$ with $\norm{T^mv}\le\epsilon\norm v$ for every $v\in
+V$.
 \end{axexercise}
 \solutionhead
-Suppose it were. With $f=x^2g$, $f(0)=0$, so $\int_{-1}^1x^2g^2=0$. The
-integrand is continuous and non-negative, so $xg(x)=0$, $g=0$ off $0$,
-and $g=0$ by continuity. But then $f=1$ gives $1=\inner1g=0$.
+If $V=\{0\}$, $m=1$ will do. Let $n=\dim V\ge1$. The plan is to pass to an
+upper-triangular matrix, to make the entries above the diagonal small by a
+change of scale, and to see that the new matrix shortens every vector by a fixed
+factor.
 
-\begin{axexercise}{6B.23}{}
-$d(u,v)=\norm{u-v}$ is a metric; it is complete if $\dim V<\infty$; and
-finite-dimensional subspaces are closed.
+\emph{Step 1: matrices.} By Schur's theorem (Axler 6.38) $T$ has an
+upper-triangular matrix $A$ in some orthonormal basis $e_1,\dots,e_n$. If
+$x\in\C^n$ holds the coordinates of $v$, then $\norm v=\norm x$ (Axler 6.24),
+and the coordinates of $T^mv$ are those of $A^mx$. So we must find $m$ with
+$\norm{A^mx}\le\epsilon\norm x$ for all $x\in\C^n$.
+
+The diagonal entries of $A$ are eigenvalues of $T$ (Axler 5.41). Let
+$\rho=\max_k\abs{A_{kk}}$; then $\rho<1$.
+
+For an $n\times n$ matrix $M$ let
+$N(M)=\bigl(\sum_{j,k}\abs{M_{jk}}^2\bigr)^{1/2}$. By Cauchy--Schwarz in each
+row, as in Exercise~6A.19,
+\[
+  \norm{Mx}\le N(M)\norm x\qquad(x\in\C^n).
+\]
+
+\emph{Step 2: a change of scale.} For $0<\delta\le1$ let $S$ be the diagonal
+matrix with the diagonal entries $1,\delta,\delta^2,\dots,\delta^{n-1}$, and let
+$B=S^{-1}AS$. Then
+\[
+  B_{jk}=\delta^{-(j-1)}A_{jk}\,\delta^{k-1}=\delta^{k-j}A_{jk}.
+\]
+So $B$ is upper triangular with the diagonal of $A$, and each entry above the
+diagonal, where $k-j\ge1$, is multiplied by at most $\delta$. Write $B=D+E$,
+with $D$ the diagonal part of $B$. Then $N(E)\le\delta N(A)$. Choose $\delta$ so
+small that
+\[
+  \delta N(A)\le\frac{1-\rho}2 .
+\]
+
+\emph{Step 3: $B$ shortens vectors.} Let
+$r=\rho+\frac{1-\rho}2=\frac{1+\rho}2<1$. For $x\in\C^n$, $\norm{Dx}\le\rho\norm
+x$, because each coordinate is multiplied by a number of absolute value at most
+$\rho$. So
+\[
+  \norm{Bx}\le\norm{Dx}+\norm{Ex}\le\rho\norm x+N(E)\norm x\le r\norm x ,
+\]
+and by induction $\norm{B^mx}\le r^m\norm x$ for every $m\ge1$.
+
+\emph{Step 4: back to $A$.} We have $A=SBS^{-1}$, so $A^m=SB^mS^{-1}$. The
+entries of $S$ are at most $1$ and those of $S^{-1}$ at most $\delta^{-(n-1)}$.
+Hence
+\[
+  \norm{A^mx}\le\norm{B^mS^{-1}x}\le r^m\norm{S^{-1}x}\le
+  r^m\delta^{-(n-1)}\norm x .
+\]
+The number $\delta$ is fixed and $r<1$, so $r^m\delta^{-(n-1)}\to0$ as
+$m\to\infty$. Therefore some $m$ satisfies $r^m\delta^{-(n-1)}\le\epsilon$, and
+then $\norm{T^mv}\le\epsilon\norm v$ for all $v\in V$.
+
+\begin{axexercise}{6B.22}{Riesz's theorem in infinite dimension}
+Let $C[-1,1]$ be the space of the continuous real functions on $[-1,1]$ with
+$\inner fg=\int_{-1}^1fg$, and let $\varphi(f)=f(0)$. Show that there is no
+$g\in C[-1,1]$ with $\varphi(f)=\inner fg$ for every $f\in C[-1,1]$.
 \end{axexercise}
 \solutionhead
-(a) $d(u,v)=0$ iff $u=v$, $d$ is symmetric, and the triangle inequality
-for $d$ is Theorem~\bookref{inner:thm:triangle} applied to
-$(u-w)+(w-v)$.
+Suppose that there is such a $g$. Take $f(x)=x^2g(x)$. Then $f(0)=0$, so
+\[
+  0=\varphi(f)=\int_{-1}^1x^2g(x)^2\dd x .
+\]
+The integrand is continuous and non-negative, so $x^2g(x)^2=0$ for every $x$.
+Hence $g(x)=0$ for $x\ne0$, and $g(0)=0$ by continuity. So $g=0$, and
+$\varphi(f)=\inner f0=0$ for every $f$. But $\varphi(1)=1$ for the constant
+function $1$, a contradiction.
 
-(b) With an orthonormal basis, $v\mapsto(\inner v{e_k})_k$ preserves
-norms (Parseval), so it is an isometry onto $\F^n$ with the Euclidean
-metric. A Cauchy sequence there is Cauchy in each coordinate, as
-$\abs{x_k}\le\norm x$, so it converges coordinatewise, hence in norm.
+\begin{axexercise}{6B.23}{The metric of an inner product space}
+For $u,v\in V$ let $d(u,v)=\norm{u-v}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $d$ is a metric on $V$.
+  \item Show that if $V$ is finite-dimensional, then $d$ is complete (every
+        Cauchy sequence converges).
+  \item Show that every finite-dimensional subspace of $V$ is a closed subset of
+  $V$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) For $u,v,w\in V$:
+\begin{itemize}
+  \item $d(u,v)\ge0$, and $d(u,v)=0$ if and only if $u-v=0$, that is, $u=v$;
+  \item $d(v,u)=\norm{-(u-v)}=\norm{u-v}=d(u,v)$;
+  \item $d(u,v)=\norm{(u-w)+(w-v)}\le\norm{u-w}+\norm{w-v}=d(u,w)+d(w,v)$.
+\end{itemize}
 
-(c) A finite-dimensional subspace $U$ is complete by (b), applied to $U$.
-If $u_j\in U$ and $u_j\to v$, then $(u_j)$ is Cauchy, so it converges in
-$U$; limits are unique, so $v\in U$.
+(b) Let $e_1,\dots,e_n$ be an orthonormal basis of $V$, and let $v_1,v_2,\dots$
+be a Cauchy sequence in $V$. For each $k$, Cauchy--Schwarz gives
+\[
+  \abs{\inner{v_i}{e_k}-\inner{v_j}{e_k}}=\abs{\inner{v_i-v_j}{e_k}}\le\norm{v_i-v_j}.
+\]
+So the $k$-th coordinates $\inner{v_1}{e_k},\inner{v_2}{e_k},\dots$ form a
+Cauchy sequence in $\F$. Since $\R$ and $\C$ are complete, it converges to some
+$a_k\in\F$.
+
+Let $v=a_1e_1+\dots+a_ne_n$. By Axler 6.24,
+\[
+  \norm{v_i-v}^2=\sum_{k=1}^n\abs{\inner{v_i}{e_k}-a_k}^2 .
+\]
+Each of the $n$ terms tends to $0$ as $i\to\infty$; therefore $v_i\to v$.
+
+(c) Let $U$ be a finite-dimensional subspace of $V$, and let $u_1,u_2,\dots$ be
+a sequence in $U$ that converges to some $v\in V$. We must show that $v\in U$.
+
+A convergent sequence is a Cauchy sequence. By (b), applied to the
+finite-dimensional space $U$, the sequence converges to some $u\in U$. A
+sequence in a metric space has at most one limit, so $v=u\in U$. Therefore $U$
+is closed.
 
 \subsection*{Section 6C}
 
 \begin{axexercise}{6C.1}{}
-$\{v_1,\dots,v_m\}^\perp=\spn(v_1,\dots,v_m)^\perp$.
+Let $v_1,\dots,v_m\in V$. Prove that
+$\{v_1,\dots,v_m\}^\perp=\bigl(\spn(v_1,\dots,v_m)\bigr)^\perp$.
 \end{axexercise}
 \solutionhead
-A vector orthogonal to the span is orthogonal to each $v_k$. Conversely,
-if $\inner{v_k}v=0$ for all $k$, then $\inner{\sum a_kv_k}v=\sum
-a_k\inner{v_k}v=0$.
+Each $v_k$ is in the span, so a vector orthogonal to the whole span is
+orthogonal to each $v_k$. This gives the inclusion ``$\supseteq$''.
+
+Conversely, let $v\in\{v_1,\dots,v_m\}^\perp$, that is, $\inner{v_k}v=0$ for
+each $k$. For every element $a_1v_1+\dots+a_mv_m$ of the span,
+\[
+  \inner{a_1v_1+\dots+a_mv_m}v=a_1\inner{v_1}v+\dots+a_m\inner{v_m}v=0 .
+\]
+So $v$ is orthogonal to the span. This gives the inclusion ``$\subseteq$''.
 
 \begin{axexercise}{6C.2}{}
-Gram--Schmidt applied to $u_1,\dots,u_m,v_1,\dots,v_n$, where the $u_k$
-form a basis of $U$, gives orthonormal bases $e_1,\dots,e_m$ of $U$ and
-$f_1,\dots,f_n$ of $U^\perp$.
+Let $U$ be a subspace of $V$ with basis $u_1,\dots,u_m$, and let
+$u_1,\dots,u_m,v_1,\dots,v_n$ be a basis of $V$. Apply the Gram--Schmidt
+procedure to this basis of $V$, with the result $e_1,\dots,e_m,f_1,\dots,f_n$.
+Prove that $e_1,\dots,e_m$ is an orthonormal basis of $U$ and $f_1,\dots,f_n$ an
+orthonormal basis of $U^\perp$.
 \end{axexercise}
 \solutionhead
-Gram--Schmidt keeps the spans, so $\spn(e_1,\dots,e_m)=U$. Each $f_j$ is
-orthogonal to all $e_k$, hence lies in $U^\perp$, which has dimension
-$\dim V-m=n$. An orthonormal list of length $n$ in it is a basis.
+The whole list $e_1,\dots,e_m,f_1,\dots,f_n$ is orthonormal (Axler 6.32), so its
+two parts are orthonormal lists.
+
+\emph{Basis of $U$.} By Axler 6.32,
+$\spn(e_1,\dots,e_m)=\spn(u_1,\dots,u_m)=U$. An orthonormal list is independent;
+therefore $e_1,\dots,e_m$ is an orthonormal basis of $U$.
+
+\emph{Basis of $U^\perp$.} Each $f_j$ is orthogonal to $e_1,\dots,e_m$, hence to
+their span $U$ (Exercise~6C.1). So $f_1,\dots,f_n\in U^\perp$. By Axler 6.51,
+$\dim U^\perp=\dim V-\dim U=(m+n)-m=n$. So $f_1,\dots,f_n$ is an orthonormal
+list in $U^\perp$ of length $\dim U^\perp$; therefore it is an orthonormal basis
+of $U^\perp$ (Axler 6.28).
 
 \begin{axexercise}{6C.3}{}
-Orthonormal bases of $U=\spn((1,2,3,-4),(-5,4,3,2))$ and of $U^\perp$
-in $\R^4$.
+Let $U=\spn\bigl((1,2,3,-4),(-5,4,3,2)\bigr)\subseteq\R^4$. Find an orthonormal
+basis of $U$ and an orthonormal basis of $U^\perp$.
 \end{axexercise}
 \solutionhead
-For $U$: $e_1=\frac1{\sqrt{30}}(1,2,3,-4)$; then $\inner{v_2}{v_1}=4$,
-$v_2-\frac4{30}v_1=\frac1{15}(-77,56,39,38)$ and
-$e_2=\frac1{\sqrt{12030}}(-77,56,39,38)$. For $U^\perp$: the solutions of
-$x_1+2x_2+3x_3-4x_4=0=-5x_1+4x_2+3x_3+2x_4$ are spanned by $(-3,-9,7,0)$
-and $(10,9,0,7)$; Gram--Schmidt gives
+\emph{Basis of $U$.} Let $v_1=(1,2,3,-4)$ and $v_2=(-5,4,3,2)$. Then
+$\norm{v_1}^2=1+4+9+16=30$ and $\inner{v_2}{v_1}=-5+8+9-8=4$. Gram--Schmidt
+gives $f_1=v_1$ and
+\[
+  f_2=v_2-\tfrac4{30}v_1=\tfrac1{15}\bigl(15v_2-2v_1\bigr)=\tfrac1{15}(-77,56,39,38).
+\]
+Since $77^2+56^2+39^2+38^2=5929+3136+1521+1444=12030$, an orthonormal basis of
+$U$ is
+\[
+  \tfrac1{\sqrt{30}}(1,2,3,-4),\qquad\tfrac1{\sqrt{12030}}(-77,56,39,38).
+\]
+
+\emph{Basis of $U^\perp$.} A vector $(x_1,x_2,x_3,x_4)$ is in $U^\perp$ if and
+only if it is orthogonal to $v_1$ and $v_2$ (Exercise~6C.1):
+\[
+  x_1+2x_2+3x_3-4x_4=0,\qquad-5x_1+4x_2+3x_3+2x_4=0 .
+\]
+Add $5$ times the first equation to the second: $14x_2+18x_3-18x_4=0$, so
+$x_2=\frac97(x_4-x_3)$, and then
+\[
+  x_1=-2x_2-3x_3+4x_4=\tfrac17(-3x_3+10x_4).
+\]
+The choices $(x_3,x_4)=(7,0)$ and $(x_3,x_4)=(0,7)$ give the basis
+\[
+  w_1=(-3,-9,7,0),\qquad w_2=(10,9,0,7)
+\]
+of $U^\perp$. Here $\norm{w_1}^2=9+81+49=139$ and
+$\inner{w_2}{w_1}=-30-81=-111$, so
+\[
+  w_2+\tfrac{111}{139}w_1=\tfrac1{139}\bigl(1390-333,\,1251-999,\,777,\,973\bigr)
+  =\tfrac7{139}(151,36,111,139).
+\]
+Since $151^2+36^2+111^2+139^2=22801+1296+12321+19321=55739$, an orthonormal
+basis of $U^\perp$ is
 \[
   \tfrac1{\sqrt{139}}(-3,-9,7,0),\qquad
   \tfrac1{\sqrt{55739}}(151,36,111,139).
 \]
-(Each vector checked orthogonal to the others and to $U$.)
 
 \begin{axexercise}{6C.4}{}
-If $\norm{e_k}=1$ and $\norm v^2=\sum_k\abs{\inner v{e_k}}^2$ for all
-$v$, then $e_1,\dots,e_n$ is an orthonormal basis.
+Let $e_1,\dots,e_n\in V$ with $\norm{e_k}=1$ for each $k$ and
+\[
+  \norm v^2=\abs{\inner v{e_1}}^2+\dots+\abs{\inner v{e_n}}^2\qquad\text{for all
+  }v\in V .
+\]
+Prove that $e_1,\dots,e_n$ is an orthonormal basis of $V$.
 \end{axexercise}
 \solutionhead
-With $v=e_j$: $1=1+\sum_{k\ne j}\abs{\inner{e_j}{e_k}}^2$, so the list is
-orthonormal. By 6B.3 the identity then says that every $v$ lies in its
-span.
+\emph{The list is orthonormal.} Take $v=e_j$. Since $\inner{e_j}{e_j}=1$,
+\[
+  1=\norm{e_j}^2=1+\sum_{k\ne j}\abs{\inner{e_j}{e_k}}^2 .
+\]
+So $\inner{e_j}{e_k}=0$ for all $k\ne j$.
 
-\begin{axexercise}{6C.5--6C.6}{}
-$P_{U^\perp}=\id-P_U$, and $T=TP_{(\Ker T)^\perp}=P_{\Img T}T$.
+\emph{The list spans $V$.} Let $v\in V$. The hypothesis is the equality in
+Exercise~6B.3; by that exercise $v\in\spn(e_1,\dots,e_n)$.
+
+An orthonormal list is independent; therefore $e_1,\dots,e_n$ is an orthonormal
+basis of $V$.
+
+\begin{axexercise}{6C.5}{}
+Let $V$ be finite-dimensional and $U$ a subspace of $V$. Show that
+$P_{U^\perp}=\id-P_U$.
 \end{axexercise}
 \solutionhead
-$v=P_Uv+(v-P_Uv)$ with $v-P_Uv\in U^\perp$ and $P_Uv\in U\subseteq
-(U^\perp)^\perp$; this is the decomposition along $U^\perp\oplus
-(U^\perp)^\perp$, so $P_{U^\perp}v=v-P_Uv$. With $U=(\Ker T)^\perp$:
-$v-P_Uv\in U^\perp=\Ker T$, so $Tv=TP_Uv$. And $P_{\Img T}$ fixes $Tv$.
+Let $v\in V$ and write $v=u+w$ with $u\in U$ and $w\in U^\perp$. Then $P_Uv=u$.
+
+To find $P_{U^\perp}v$ we must write $v$ as a vector of $U^\perp$ plus a vector
+of $(U^\perp)^\perp=U$ (Axler 6.52). This is the same decomposition, read in the
+other order: $v=w+u$. So
+\[
+  P_{U^\perp}v=w=v-u=(\id-P_U)v .
+\]
+
+\begin{axexercise}{6C.6}{}
+Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. Show that
+$T=TP_{(\Ker T)^\perp}=P_{\Img T}T$.
+\end{axexercise}
+\solutionhead
+Let $v\in V$. By Exercise~6C.5 with $U=\Ker T$, $P_{(\Ker T)^\perp}v=v-P_{\Ker
+T}v$. Since $P_{\Ker T}v\in\Ker T$,
+\[
+  TP_{(\Ker T)^\perp}v=Tv-T(P_{\Ker T}v)=Tv .
+\]
+
+The subspace $\Img T$ of $W$ is finite-dimensional, so $P_{\Img T}$ is defined.
+It fixes every vector of $\Img T$ (Axler 6.57(b)), in particular $Tv$: $P_{\Img
+T}Tv=Tv$.
 
 \begin{axexercise}{6C.7}{}
-$P_XP_Y=0$ iff $X\perp Y$.
+Let $X$ and $Y$ be finite-dimensional subspaces of $V$. Prove that $P_XP_Y=0$ if
+and only if $\inner xy=0$ for all $x\in X$ and all $y\in Y$.
 \end{axexercise}
 \solutionhead
-If $X\perp Y$, then $P_Yv\in Y\subseteq X^\perp=\Ker P_X$. Conversely,
-for $y\in Y$, $P_Xy=P_XP_Yy=0$, so $y\in X^\perp$.
+Recall that $\Ker P_X=X^\perp$ and $\Img P_Y=Y$ (Axler 6.57).
 
-\begin{axexercise}{6C.8}{}
-The Riesz vector in $U$ of $u\mapsto\inner uv$ is $P_Uv$.
+The equation $P_XP_Y=0$ says that $P_X$ is $0$ on $\Img P_Y=Y$, that is,
+$Y\subseteq\Ker P_X=X^\perp$. And $Y\subseteq X^\perp$ says that $\inner xy=0$
+for all $x\in X$ and $y\in Y$.
+
+\begin{axexercise}{6C.8}{Riesz's theorem and projections}
+Let $U$ be a finite-dimensional subspace of $V$ and $v\in V$. Let
+$\varphi(u)=\inner uv$ for $u\in U$, and let $w\in U$ be the unique vector with
+$\varphi(u)=\inner uw$ for all $u\in U$ (Axler 6.42). Show that $w=P_Uv$.
 \end{axexercise}
 \solutionhead
-For $u\in U$, $\inner u{P_Uv}=\inner uv-\inner u{v-P_Uv}=\inner uv$, as
-$v-P_Uv\perp U$. The Riesz vector is unique.
+The vector $P_Uv$ is in $U$, and $v-P_Uv\in U^\perp$ (Axler 6.57(f)). So for
+every $u\in U$
+\[
+  \inner u{P_Uv}=\inner uv-\inner u{v-P_Uv}=\inner uv=\varphi(u).
+\]
+Thus $P_Uv$ has the property that defines $w$. Since $w$ is unique, $w=P_Uv$.
 
-\begin{axexercise}{6C.9--6C.10}{}
-If $P^2=P$ and either $\Ker P\perp\Img P$ or $\norm{Pv}\le\norm v$ for all
-$v$, then $P=P_U$ for some $U$.
+\begin{axexercise}{6C.9}{}
+Let $V$ be finite-dimensional, and let $P\in\Lin(V)$ with $P^2=P$ be such that
+every vector of $\Ker P$ is orthogonal to every vector of $\Img P$. Prove that
+there is a subspace $U$ of $V$ with $P=P_U$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: 6C.9.} Let $U=\Img P$. For $v\in V$, $Pv\in U$ and
-$P(v-Pv)=0$, so $v-Pv\in\Ker P\subseteq U^\perp$. By uniqueness of the
-decomposition $V=U\oplus U^\perp$, $P_Uv=Pv$.
+Let $U=\Img P$, and let $v\in V$. Write
+\[
+  v=Pv+(v-Pv).
+\]
+Here $Pv\in U$. Moreover $P(v-Pv)=Pv-P^2v=0$, so $v-Pv\in\Ker P$, and by
+hypothesis $v-Pv\in U^\perp$. So this is the decomposition of $v$ along $U\oplus
+U^\perp$; therefore $P_Uv=Pv$.
 
-\emph{Step 2: 6C.10.} Let $u\in\Img P$ (so $Pu=u$) and $w\in\Ker P$. For
-every $a$, $P(u+aw)=u$, so $\norm u\le\norm{u+aw}$. By 6A.6,
-$\inner uw=0$. So $\Ker P\perp\Img P$, and Step~1 applies.
-
-\begin{axexercise}{6C.11--6C.12}{}
-$U$ is $T$-invariant iff $P_UTP_U=TP_U$; $U$ and $U^\perp$ are both
-invariant iff $P_UT=TP_U$.
+\begin{axexercise}{6C.10}{}
+Let $V$ be finite-dimensional, and let $P\in\Lin(V)$ with $P^2=P$ and
+$\norm{Pv}\le\norm v$ for every $v\in V$. Prove that there is a subspace $U$ of
+$V$ with $P=P_U$.
 \end{axexercise}
 \solutionhead
-6C.11: if $U$ is invariant, $TP_Uv\in U$ is fixed by $P_U$. Conversely
-for $u\in U$, $Tu=TP_Uu=P_UTP_Uu\in U$.
+By Exercise~6C.9 it is enough to show that $\inner uw=0$ for all $u\in\Img P$
+and $w\in\Ker P$.
 
-6C.12: if both are invariant and $v=u+w$, then $TP_Uv=Tu$ and
-$P_UTv=P_U(Tu+Tw)=Tu$. Conversely, $u\in U$ gives $Tu=TP_Uu=P_UTu\in U$,
-and $w\in U^\perp$ gives $P_UTw=TP_Uw=0$, so $Tw\in U^\perp$.
+Let $u=Px\in\Img P$; then $Pu=P^2x=Px=u$. Let $w\in\Ker P$. For every $a\in\F$,
+\[
+  P(u+aw)=Pu+aPw=u,\qquad\text{so}\qquad\norm u=\norm{P(u+aw)}\le\norm{u+aw}.
+\]
+By Exercise~6A.6 this inequality for all $a\in\F$ implies $\inner uw=0$.
 
-\begin{axexercise}{6C.13--6C.14}{}
-Over $\R$, $v\mapsto\varphi_v=\inner\cdot v$ is an isomorphism $V\to V'$
-(without Riesz). Under it, an orthonormal basis is its own dual basis.
+\begin{axexercise}{6C.11}{}
+Let $T\in\Lin(V)$ and let $U$ be a finite-dimensional subspace of $V$. Prove
+that $U$ is invariant under $T$ if and only if $P_UTP_U=TP_U$.
 \end{axexercise}
 \solutionhead
-Over $\R$ the inner product is linear in $v$, so $v\mapsto\varphi_v$ is
-linear. If $\varphi_v=0$ then $\norm v^2=\varphi_v(v)=0$. An injective
-linear map between spaces of the same dimension is an isomorphism. For
-6C.14, $\varphi_{e_k}(e_j)=\inner{e_j}{e_k}=\delta_{jk}$, which is the
-definition of the dual basis.
+\emph{``Only if''.} Let $U$ be invariant under $T$, and $v\in V$. Then $P_Uv\in
+U$, so $TP_Uv\in U$, and $P_U$ fixes this vector: $P_U(TP_Uv)=TP_Uv$.
+
+\emph{``If''.} Let $P_UTP_U=TP_U$, and $u\in U$. Since $u=P_Uu$,
+\[
+  Tu=TP_Uu=P_U(TP_Uu)\in\Img P_U=U .
+\]
+Therefore $U$ is invariant under $T$.
+
+\begin{axexercise}{6C.12}{}
+Let $V$ be finite-dimensional, $T\in\Lin(V)$, and let $U$ be a subspace of $V$.
+Prove that $U$ and $U^\perp$ are both invariant under $T$ if and only if
+$P_UT=TP_U$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let both subspaces be invariant. Let $v=u+w$ with $u\in U$
+and $w\in U^\perp$. Then $Tu\in U$ and $Tw\in U^\perp$, so
+\[
+  P_UTv=P_U(Tu+Tw)=Tu=TP_Uv .
+\]
+
+\emph{``If''.} Let $P_UT=TP_U$.
+
+For $u\in U$, $Tu=TP_Uu=P_UTu\in U$. So $U$ is invariant.
+
+For $w\in U^\perp$, $P_UTw=TP_Uw=T0=0$, so $Tw\in\Ker P_U=U^\perp$. So $U^\perp$
+is invariant.
+
+\begin{axexercise}{6C.13}{Another proof of Riesz's theorem over $\R$}
+Let $\F=\R$ and let $V$ be finite-dimensional. For $v\in V$ let
+$\varphi_v(u)=\inner uv$, $u\in V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $v\mapsto\varphi_v$ is an injective linear map from $V$ to
+  $V'$.
+  \item Use (a) and dimensions to show that $v\mapsto\varphi_v$ is an
+        isomorphism from $V$ onto $V'$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Each $\varphi_v$ is linear, so $\varphi_v\in V'$.
+
+\emph{Linearity in $v$.} Since $\F=\R$, the inner product is linear in the
+second slot too:
+\[
+  \varphi_{av+bw}(u)=\inner u{av+bw}=a\inner uv+b\inner
+  uw=a\varphi_v(u)+b\varphi_w(u)
+\]
+for all $u\in V$, so $\varphi_{av+bw}=a\varphi_v+b\varphi_w$. (Over $\C$ the
+coefficients would be conjugated.)
+
+\emph{Injectivity.} If $\varphi_v=0$, then $\norm v^2=\inner vv=\varphi_v(v)=0$,
+so $v=0$.
+
+(b) $\dim V'=\dim V$ (Axler 3.111). An injective linear map between spaces of
+the same finite dimension is surjective (Axler 3.65). Therefore
+$v\mapsto\varphi_v$ is an isomorphism.
+
+\begin{axexercise}{6C.14}{}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$. Explain why the dual basis
+of $e_1,\dots,e_n$ is $e_1,\dots,e_n$, under the identification of $V'$ with $V$
+given by Riesz's theorem (Axler 6.58).
+\end{axexercise}
+\solutionhead
+The identification sends $v\in V$ to the functional $\varphi_v\in V'$,
+$\varphi_v(u)=\inner uv$. For the basis vectors,
+\[
+  \varphi_{e_k}(e_j)=\inner{e_j}{e_k}=\begin{cases}1&\text{if }j=k,\\0&\text{if
+  }j\ne k.
+  \end{cases}
+\]
+These are the values that define the dual basis (Axler 3.112). So
+$\varphi_{e_1},\dots,\varphi_{e_n}$ is the dual basis of $e_1,\dots,e_n$, and
+$\varphi_{e_k}$ is identified with $e_k$.
+
+This holds for $\F=\R$ and for $\F=\C$. For $\F=\C$ the identification
+$v\mapsto\varphi_v$ is bijective, but only conjugate-linear.
 
 \begin{axexercise}{6C.15}{}
-The point of $U=\spn((1,1,0,0),(1,1,1,2))$ closest to $(1,2,3,4)$.
+In $\R^4$ let $U=\spn\bigl((1,1,0,0),(1,1,1,2)\bigr)$. Find $u\in U$ such that
+$\norm{u-(1,2,3,4)}$ is as small as possible.
 \end{axexercise}
 \solutionhead
-$P_Uv=Ac$ where $A$ has the two spanning vectors as columns and
-$A\tp Ac=A\tp v$ (Theorem~\bookref{inner:thm:least-squares}):
-$\begin{bsmallmatrix}2&2\\2&7\end{bsmallmatrix}c=
-\begin{bsmallmatrix}3\\14\end{bsmallmatrix}$, $c=(-\frac7{10},\frac{11}5)$,
-and $u=(\frac32,\frac32,\frac{11}5,\frac{22}5)$.
+Let $v=(1,2,3,4)$, $u_1=(1,1,0,0)$ and $u_2=(1,1,1,2)$. By Axler 6.61 the vector
+is $u=P_Uv$. It is the vector $u=au_1+bu_2$ of $U$ for which $v-u$ is orthogonal
+to $u_1$ and $u_2$:
+\[
+  a\inner{u_1}{u_1}+b\inner{u_2}{u_1}=\inner v{u_1},\qquad
+  a\inner{u_1}{u_2}+b\inner{u_2}{u_2}=\inner v{u_2}.
+\]
+With the numbers, this is
+\[
+  2a+2b=3,\qquad2a+7b=14 .
+\]
+Subtract: $5b=11$, so $b=\frac{11}5$ and $a=\frac32-\frac{11}5=-\frac7{10}$.
+Therefore
+\[
+  u=-\tfrac7{10}(1,1,0,0)+\tfrac{11}5(1,1,1,2)
+  =\bigl(\tfrac32,\tfrac32,\tfrac{11}5,\tfrac{22}5\bigr).
+\]
+These two equations are the normal equations of the book's
+Theorem~\bookref{inner:thm:least-squares}.
 
-\begin{axexercise}{6C.16}{}
-In $C[-1,1]$, $U=\{f:f(0)=0\}$ has $U^\perp=\{0\}$; so $V=U\oplus
-U^\perp$ and $(U^\perp)^\perp=U$ fail.
+\begin{axexercise}{6C.16}{A subspace whose complement is $\{0\}$}
+Let $C[-1,1]$ be the space of the continuous real functions on $[-1,1]$ with
+$\inner fg=\int_{-1}^1fg$, and let $U=\{f\in C[-1,1]:f(0)=0\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $U^\perp=\{0\}$.
+  \item Show that Axler 6.49 and 6.52 do not hold without the hypothesis of
+        finite dimension.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-If $g\in U^\perp$, then $x^2g\in U$, so $\int x^2g^2=0$ and $g=0$ as in
-6B.22. Then $U\oplus U^\perp=U\ne V$ (the constant $1\notin U$) and
-$(U^\perp)^\perp=V\ne U$.
+(a) Let $g\in U^\perp$. The function $f(x)=x^2g(x)$ is in $U$, so
+\[
+  0=\inner fg=\int_{-1}^1x^2g(x)^2\dd x .
+\]
+As in Exercise~6B.22, $g(x)=0$ for $x\ne0$, and $g(0)=0$ by continuity. So
+$g=0$.
+
+(b) The constant function $1$ is not in $U$, so $U\ne V=C[-1,1]$.
+
+\emph{6.49 fails:} $U\oplus U^\perp=U\oplus\{0\}=U\ne V$.
+
+\emph{6.52 fails:} $(U^\perp)^\perp=\{0\}^\perp=V\ne U$.
 
 \begin{axexercise}{6C.17}{}
-Minimise $\int_0^1\abs{2+3x-p(x)}^2\dd x$ over $p\in\Poly_3(\R)$ with
-$p(0)=p'(0)=0$.
+Find $p\in\Poly_3(\R)$ with $p(0)=0$ and $p'(0)=0$ such that
+$\int_0^1\abs{2+3x-p(x)}^2\dd x$ is as small as possible.
 \end{axexercise}
 \solutionhead
-Such $p$ form $U=\spn(x^2,x^3)$, and the minimiser is the projection of
-$2+3x$ on $U$. With $\inner{x^j}{x^k}=\frac1{j+k+1}$ the normal equations
-are
+On the space $C[0,1]$ of the continuous real functions on $[0,1]$ let $\inner
+fg=\int_0^1fg$, and let $v=2+3x$.
+
+The conditions $p(0)=0$ and $p'(0)=0$ say that the coefficients of $1$ and $x$
+in $p$ are $0$. So the allowed $p$ form the subspace $U=\spn(x^2,x^3)$, and we
+want the point of $U$ closest to $v$. By Axler 6.61 it is $P_Uv$, the
+$p=ax^2+bx^3$ for which $v-p$ is orthogonal to $x^2$ and $x^3$.
+
+Since $\inner{x^j}{x^k}=\frac1{j+k+1}$, these two conditions are
 \[
-  \begin{bmatrix}\frac15&\frac16\\\frac16&\frac17\end{bmatrix}
-  \begin{bmatrix}a\\b\end{bmatrix}=
-  \begin{bmatrix}\frac23+\frac34\\\frac12+\frac35\end{bmatrix},
+  \frac a5+\frac b6=\frac23+\frac34=\frac{17}{12},\qquad
+  \frac a6+\frac b7=\frac24+\frac35=\frac{11}{10}.
 \]
-whose solution gives $p=24x^2-\frac{203}{10}x^3$ (computed exactly).
+Multiply the first equation by $60$ and the second by $210$:
+\[
+  12a+10b=85,\qquad35a+30b=231 .
+\]
+Three times the first equation minus the second gives $a=255-231=24$. Then
+$10b=85-288=-203$. Therefore
+\[
+  p(x)=24x^2-\frac{203}{10}x^3 .
+\]
 
-\begin{axexercise}{6C.18}{}
-The $p\in\Poly_5(\R)$ minimising $\int_{-\pi}^\pi\abs{\sin x-p(x)}^2\dd x$.
+\begin{axexercise}{6C.18}{The best polynomial for the sine}
+Find $p\in\Poly_5(\R)$ that makes $\int_{-\pi}^\pi\abs{\sin x-p(x)}^2\dd x$ as
+small as possible.
 \end{axexercise}
 \solutionhead
-$\sin$ is odd, and odd and even polynomials are orthogonal on
-$[-\pi,\pi]$; so the projection lies in $\spn(x,x^3,x^5)$. Solving the
-$3\times3$ normal equations exactly gives $p=c_1x+c_3x^3+c_5x^5$ with
-\begin{gather*}
-  c_1=\frac{105(1485-153\pi^2+\pi^4)}{8\pi^6},\qquad
-  c_3=-\frac{315(1155-125\pi^2+\pi^4)}{4\pi^8},\\
-  c_5=\frac{693(945-105\pi^2+\pi^4)}{8\pi^{10}},
-\end{gather*}
-numerically $0.987862$, $-0.155271$, $0.00564312$, Axler's 6.65.
+On $C[-\pi,\pi]$ let $\inner fg=\int_{-\pi}^\pi fg$. By Axler 6.61, $p$ is the
+projection of $\sin$ on $U=\Poly_5(\R)$: the $p\in U$ for which $\sin-p$ is
+orthogonal to $1,x,x^2,x^3,x^4,x^5$.
 
-\begin{axexercise}{6C.19--6C.20}{}
-$P_U^\dagger=P_U$; $\Ker T^\dagger=(\Img T)^\perp$ and
-$\Img T^\dagger=(\Ker T)^\perp$.
+\emph{Step 1: only odd powers.} The integral over $[-\pi,\pi]$ of an odd
+function is $0$. We look for $p$ of the form
+\[
+  p(x)=c_1x+c_3x^3+c_5x^5 .
+\]
+Then $\sin-p$ is odd, so it is orthogonal to the even powers $1,x^2,x^4$. It
+remains to choose $c_1,c_3,c_5$ such that $\sin-p$ is orthogonal to $x$, $x^3$
+and $x^5$. Since the projection is unique, such a $p$ is the answer.
+
+\emph{Step 2: integrals.} For $j,k$ odd, $\int_{-\pi}^\pi x^{j+k}\dd x
+=\frac{2\pi^{j+k+1}}{j+k+1}$. Let $I_k=\int_{-\pi}^\pi x^k\sin x\dd x$. For odd
+$k\ge3$, two integrations by parts give
+\[
+  I_k=\bigl[-x^k\cos x\bigr]_{-\pi}^\pi+k\int_{-\pi}^\pi x^{k-1}\cos x\dd x
+  =2\pi^k-k(k-1)I_{k-2},
+\]
+since $\int_{-\pi}^\pi x^{k-1}\cos x\dd x=\bigl[x^{k-1}\sin
+x\bigr]_{-\pi}^\pi-(k-1)I_{k-2}$ and $\sin(\pm\pi)=0$. In the same way
+$I_1=2\pi+\int_{-\pi}^\pi\cos x\dd x=2\pi$. So
+\[
+  I_1=2\pi,\qquad I_3=2\pi^3-6I_1=2\pi^3-12\pi,\qquad
+  I_5=2\pi^5-20I_3=2\pi^5-40\pi^3+240\pi .
+\]
+
+\emph{Step 3: the equations.} Put $a_1=\pi^2c_1$, $a_3=\pi^4c_3$ and
+$a_5=\pi^6c_5$. The condition $\inner px=I_1$ is
+\[
+  \frac{2\pi^3}3c_1+\frac{2\pi^5}5c_3+\frac{2\pi^7}7c_5=2\pi .
+\]
+Divide it by $2\pi$, the condition for $x^3$ by $2\pi^3$ and the one for $x^5$
+by $2\pi^5$. With $t=\frac1{\pi^2}$ we get
+\begin{align*}
+  \tfrac13a_1+\tfrac15a_3+\tfrac17a_5&=1,\\
+  \tfrac15a_1+\tfrac17a_3+\tfrac19a_5&=1-6t,\\
+  \tfrac17a_1+\tfrac19a_3+\tfrac1{11}a_5&=1-20t+120t^2 .
+\end{align*}
+
+\emph{Step 4: the solution.} The inverse of the matrix of this system is
+\[
+  \begin{bmatrix}\frac13&\frac15&\frac17\\[6pt]\frac15&\frac17&\frac19\\[6pt]
+  \frac17&\frac19&\frac1{11}\end{bmatrix}^{-1}
+  =\frac1{64}\begin{bmatrix}3675&-13230&10395\\
+  -13230&56700&-48510\\10395&-48510&43659\end{bmatrix},
+\]
+as one checks by multiplying the two matrices. Multiply this inverse by the
+column of the right sides:
+\[
+  a_1=\tfrac{105}8(1-153t+1485t^2),\quad
+  a_3=-\tfrac{315}4(1-125t+1155t^2),\quad
+  a_5=\tfrac{693}8(1-105t+945t^2).
+\]
+Finally $c_1=a_1/\pi^2$, $c_3=a_3/\pi^4$, $c_5=a_5/\pi^6$ and $t=1/\pi^2$.
+Therefore $p(x)=c_1x+c_3x^3+c_5x^5$ with
+\begin{align*}
+  c_1&=\frac{105(\pi^4-153\pi^2+1485)}{8\pi^6}\approx0.987862,\\
+  c_3&=-\frac{315(\pi^4-125\pi^2+1155)}{4\pi^8}\approx-0.155271,\\
+  c_5&=\frac{693(\pi^4-105\pi^2+945)}{8\pi^{10}}\approx0.00564312 .
+\end{align*}
+These are the numbers of Axler's approximate answer 6.65.
+
+\begin{axexercise}{6C.19}{Pseudo-inverse of a projection}
+Let $V$ be finite-dimensional, and let $P\in\Lin(V)$ be the orthogonal
+projection of $V$ onto some subspace of $V$. Prove that $P^\dagger=P$.
 \end{axexercise}
 \solutionhead
-$T^\dagger=(T|_{(\Ker T)^\perp})^{-1}P_{\Img T}$, where the first factor
-is an isomorphism $\Img T\to(\Ker T)^\perp$. So $\Ker T^\dagger=
-\Ker P_{\Img T}=(\Img T)^\perp$ and $\Img T^\dagger=(\Ker T)^\perp$; see
-also Theorem~\bookref{svd:thm:pinv}. For $T=P_U$: $(\Ker P_U)^\perp=U$,
-$P_U|_U=\id_U$ and $\Img P_U=U$, so $P_U^\dagger=P_U$.
+Let $P=P_U$. By definition (Axler 6.68)
+\[
+  P^\dagger=\bigl(P|_{(\Ker P)^\perp}\bigr)^{-1}P_{\Img P}.
+\]
+By Axler 6.57, $\Img P=U$ and $\Ker P=U^\perp$, so $(\Ker
+P)^\perp=(U^\perp)^\perp=U$ (Axler 6.52). On $U$ the operator $P$ is the
+identity, so $\bigl(P|_U\bigr)^{-1}$ is the identity of $U$. Hence $P^\dagger
+v=P_Uv$ for every $v\in V$; therefore $P^\dagger=P$.
+
+\begin{axexercise}{6C.20}{Kernel and image of the pseudo-inverse}
+Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. Show that
+\[
+  \Ker T^\dagger=(\Img T)^\perp\qquad\text{and}\qquad\Img T^\dagger=(\Ker
+  T)^\perp .
+\]
+\end{axexercise}
+\solutionhead
+By Axler 6.67 the restriction $R=T|_{(\Ker T)^\perp}$ is an isomorphism from
+$(\Ker T)^\perp$ onto $\Img T$, and $T^\dagger w=R^{-1}(P_{\Img T}w)$ for $w\in
+W$.
+
+\emph{Kernel.} Since $R^{-1}$ is injective, $T^\dagger w=0$ if and only if
+$P_{\Img T}w=0$, that is, $w\in(\Img T)^\perp$ (Axler 6.57(e)).
+
+\emph{Image.} As $w$ runs through $W$, $P_{\Img T}w$ runs through all of $\Img
+T$ (Axler 6.57(d)). So $\Img T^\dagger=R^{-1}(\Img T)=(\Ker T)^\perp$.
 
 \begin{axexercise}{6C.21}{}
-$T^\dagger$ for $T(a,b,c)=(a+b+c,2b+3c)$, and the two identities.
+Let $T\in\Lin(\F^3,\F^2)$, $T(a,b,c)=(a+b+c,2b+3c)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Find a formula for $T^\dagger(x,y)$, $(x,y)\in\F^2$.
+  \item Verify that $TT^\dagger=P_{\Img T}$ (Axler 6.69(b)) for this formula.
+  \item Verify that $T^\dagger T=P_{(\Ker T)^\perp}$ (Axler 6.69(c)) for this
+  formula.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$T$ is surjective. $x=T^*(TT^*)^{-1}w$ lies in $\Img T^*$, the span of
-$(1,1,1)$ and $(0,2,3)$ (the entries of the rows), which is $(\Ker T)^\perp$, and $Tx=w$. So
-$T^\dagger w=x$ (Theorem~\bookref{svd:thm:pinv}), which gives
-\[
-  T^\dagger(x,y)=\Bigl(\frac{13x-5y}{14},\frac{3x+y}{14},
-  \frac{-x+2y}7\Bigr).
-\]
-(b) $TT^\dagger=\id=P_{\Img T}$. (c) $\Ker T=\spn(n)$ with $n=(1,-3,2)$,
-and $T^\dagger T=\frac1{14}\begin{bsmallmatrix}13&3&-2\\3&5&6\\
--2&6&10\end{bsmallmatrix}=I-\frac1{14}nn\tp=P_{(\Ker T)^\perp}$.
+\emph{Image and kernel of $T$.} $T(1,0,0)=(1,0)$ and $T(0,1,0)=(1,2)$ are
+independent, so $\Img T=\F^2$ and $P_{\Img T}=\id$. By rank--nullity $\dim\Ker
+T=1$. Since $T(1,-3,2)=(1-3+2,-6+6)=(0,0)$, $\Ker T=\spn(n)$ with $n=(1,-3,2)$.
 
-\begin{axexercise}{6C.22--6C.23}{}
-$TT^\dagger T=T$, $T^\dagger TT^\dagger=T^\dagger$, and
+(a) By definition $T^\dagger(x,y)$ is the vector $(a,b,c)\in(\Ker T)^\perp$ with
+$T(a,b,c)=(x,y)$. So
+\[
+  a+b+c=x,\qquad2b+3c=y,\qquad a-3b+2c=0 .
+\]
+The third equation gives $a=3b-2c$, and then the first one $4b-c=x$, so
+$c=4b-x$. Put this into the second: $14b-3x=y$. Hence
+\[
+  b=\frac{3x+y}{14},\qquad c=4b-x=\frac{-x+2y}7,\qquad
+  a=3b-2c=\frac{13x-5y}{14}.
+\]
+Therefore
+\[
+  T^\dagger(x,y)=\Bigl(\frac{13x-5y}{14},\,\frac{3x+y}{14},\,\frac{-x+2y}7\Bigr).
+\]
+
+(b) The two coordinates of $T\bigl(T^\dagger(x,y)\bigr)$ are
+\[
+  \frac{(13x-5y)+(3x+y)+(-2x+4y)}{14}=x,\qquad
+  \frac{2(3x+y)+3(-2x+4y)}{14}=y .
+\]
+So $TT^\dagger=\id=P_{\Img T}$.
+
+(c) Put $x=a+b+c$ and $y=2b+3c$ in the formula of (a):
+\[
+  T^\dagger T(a,b,c)=\Bigl(\frac{13a+3b-2c}{14},\,\frac{3a+5b+6c}{14},\,
+  \frac{-a+3b+5c}7\Bigr).
+\]
+On the other side, let $v=(a,b,c)$. By Exercise~6C.5 and Axler 6.56, with $\norm
+n^2=14$ and $s=\inner vn=a-3b+2c$,
+\[
+  P_{(\Ker T)^\perp}v=v-\frac s{14}n
+  =\Bigl(a-\frac s{14},\,b+\frac{3s}{14},\,c-\frac{2s}{14}\Bigr).
+\]
+The three coordinates are
+\[
+  \frac{14a-a+3b-2c}{14},\qquad\frac{14b+3a-9b+6c}{14},\qquad
+  \frac{14c-2a+6b-4c}{14},
+\]
+which are those of $T^\dagger T(a,b,c)$. Therefore $T^\dagger T=P_{(\Ker
+T)^\perp}$.
+
+\begin{axexercise}{6C.22}{}
+Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that
+\[
+  TT^\dagger T=T\qquad\text{and}\qquad T^\dagger TT^\dagger=T^\dagger .
+\]
+\end{axexercise}
+\solutionhead
+\emph{First equation.} $TT^\dagger=P_{\Img T}$ (Axler 6.69(b)), so
+$TT^\dagger T=P_{\Img T}T=T$ by Exercise~6C.6.
+
+\emph{Second equation.} By the definition of $T^\dagger$ and $P_{\Img
+T}^2=P_{\Img T}$,
+\[
+  T^\dagger TT^\dagger=T^\dagger P_{\Img T}
+  =\bigl(T|_{(\Ker T)^\perp}\bigr)^{-1}P_{\Img T}P_{\Img T}
+  =\bigl(T|_{(\Ker T)^\perp}\bigr)^{-1}P_{\Img T}=T^\dagger .
+\]
+
+\begin{axexercise}{6C.23}{}
+Let $V$ and $W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that
 $(T^\dagger)^\dagger=T$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $TT^\dagger=P_{\Img T}$ and $T^\dagger T=
-P_{(\Ker T)^\perp}$ (Theorem~\bookref{svd:thm:pinv}). So
-$TT^\dagger T=P_{\Img T}T=T$, and $T^\dagger TT^\dagger=
-P_{(\Ker T)^\perp}T^\dagger=T^\dagger$ by 6C.20.
+The definition of the pseudo-inverse, applied to $T^\dagger\in\Lin(W,V)$, is
+\[
+  (T^\dagger)^\dagger=\bigl(T^\dagger|_{(\Ker
+  T^\dagger)^\perp}\bigr)^{-1}P_{\Img T^\dagger}.
+\]
 
-\emph{Step 2.} By 6C.20, $(\Ker T^\dagger)^\perp=\Img T$ and
-$\Img T^\dagger=(\Ker T)^\perp$. On $\Img T$, $T^\dagger$ is
-$(T|_{(\Ker T)^\perp})^{-1}$, whose inverse is $T|_{(\Ker T)^\perp}$. So
-$(T^\dagger)^\dagger=T|_{(\Ker T)^\perp}P_{(\Ker T)^\perp}=T$ by 6C.6.
+\emph{The projection.} By Exercise~6C.20, $\Img T^\dagger=(\Ker T)^\perp$, so
+$P_{\Img T^\dagger}=P_{(\Ker T)^\perp}$.
+
+\emph{The restriction.} By Exercise~6C.20 and Axler 6.52,
+$(\Ker T^\dagger)^\perp=\bigl((\Img T)^\perp\bigr)^\perp=\Img T$. On $\Img T$
+the projection $P_{\Img T}$ is the identity, so $T^\dagger|_{\Img
+T}=\bigl(T|_{(\Ker T)^\perp}\bigr)^{-1}$. Its inverse is $T|_{(\Ker T)^\perp}$.
+
+Together, and with Exercise~6C.6 for the last step,
+\[
+  (T^\dagger)^\dagger=T|_{(\Ker T)^\perp}\,P_{(\Ker T)^\perp}=TP_{(\Ker
+  T)^\perp}=T .
+\]

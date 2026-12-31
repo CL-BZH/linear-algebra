@@ -3,9 +3,15 @@
 
 % ---------------------------------------------------------------------
 \solution{jordan:exr:two}
-$\chi_A=(t-2)^2$ and $A-2I=\begin{bsmallmatrix}-1&1\\-1&1
-\end{bsmallmatrix}\ne0$, so $\dim\Ker(A-2I)=1$: one Jordan block, $J_2(2)$.
-Take $v=(0,1)\notin\Ker(A-2I)$; then $(A-2I)v=(1,1)$, and $(A-2I)^2v=0$.
+\emph{The form.}
+$\chi_A=(t-2)^2$, and $A-2I=\begin{bsmallmatrix}-1&1\\-1&1
+\end{bsmallmatrix}$ has the kernel $\{x:x_1=x_2\}=\spn\bigl((1,1)\bigr)$, of
+dimension $1$. So there is one Jordan block, and its size is the dimension
+$2$ of the space: the Jordan form is $J_2(2)$.
+
+\emph{A Jordan basis.}
+Take a vector outside $\Ker(A-2I)$, for instance $v=(0,1)$. Then
+$(A-2I)v=(1,1)$, and $(A-2I)^2v=(-1+1,-1+1)=0$.
 In the basis $(1,1),(0,1)$ (the chain from its last vector) the matrix is
 $\begin{bsmallmatrix}2&1\\0&2\end{bsmallmatrix}$; indeed
 $A(0,1)=(1,3)=(1,1)+2(0,1)$.
@@ -51,13 +57,16 @@ are $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$: five classes, with Jordan forms
 $J_4(0)$, $J_3(0)\oplus J_1(0)$, $J_2(0)\oplus J_2(0)$,
 $J_2(0)\oplus J_1(0)\oplus J_1(0)$ and the zero matrix. Each of these
 block diagonal matrices is nilpotent (its $4$th power is $0$), so each
-list occurs, and two of them are similar iff they have the same blocks
+list occurs, and two of them are similar if and only if they have the same
+blocks
 (Corollary~\ref*{book-jordan:cor:similar}).
 
 % ---------------------------------------------------------------------
 \solution{jordan:exr:commutator}
 By Proposition~\ref*{book-jordan:prop:trace},
-$\tr(AB-BA)=\tr AB-\tr BA=0$, while $\tr I=n\ne0$ in $\C$. Over $\F_2$
+$\tr(AB-BA)=\tr(AB)-\tr(BA)=0$, while $\tr I=n\ne0$ in $\C$. So $AB-BA\ne I$.
+
+Over $\F_2$
 with $n=2$, $\tr I=1+1=0$, so the argument gives nothing, and in fact
 $A=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$,
 $B=\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}$ give
@@ -65,10 +74,17 @@ $AB-BA=\begin{bsmallmatrix}1&0\\0&-1\end{bsmallmatrix}=I$, since $-1=1$.
 
 % ---------------------------------------------------------------------
 \solution{jordan:exr:transpose}
+\emph{The kernels.}
 For every $\lambda$ and $k$, $\bigl((A-\lambda I)^k\bigr)\tp=
 (A\tp-\lambda I)^k$ (as $(XY)\tp=Y\tp X\tp$), and a matrix and its
 transpose have the same rank (Theorem~\ref*{book-linear-maps:thm:row-column}).
-By rank--nullity, $\dim\Ker(A-\lambda I)^k=\dim\Ker(A\tp-\lambda I)^k$.
+Therefore, by rank--nullity,
+\[
+  \dim\Ker(A-\lambda I)^k=\dim\Ker(A\tp-\lambda I)^k
+  \qquad(\lambda\in\C,\ k\ge0).
+\]
+
+\emph{The blocks.}
 By the counting formula of Theorem~\ref*{book-jordan:thm:jordan}, $A$ and
 $A\tp$ have the same Jordan blocks (the eigenvalues are the $\lambda$
 with a non-zero kernel), so they are similar
@@ -77,7 +93,7 @@ with a non-zero kernel), so they are similar
 % ---------------------------------------------------------------------
 \solution{jordan:exr:exp}
 \emph{First matrix.} $A=J_2(0)$, so by
-Proposition~\ref*{book-jordan:prop:exp-jordan},
+Proposition~\ref*{book-jordan:prop:exp-jordan}(ii) with $\lambda=0$, $m=2$,
 $e^{sA}=I+sA=\begin{bsmallmatrix}1&s\\0&1\end{bsmallmatrix}$.
 
 \emph{Second matrix.} $A^2=-I$, so $A^{2j}=(-1)^jI$ and

@@ -11,10 +11,10 @@
 \toprule
 Topic & Axler & The book \\
 \midrule
-adjoint & 7.1--7.10 &
+adjoint & 7.1--7.9 &
   Definition~\bookref{normal:def:adjoint},
   Proposition~\bookref{normal:prop:adjoint} \\
-self-adjoint and normal operators & 7.11--7.25 &
+self-adjoint and normal operators & 7.10--7.25 &
   Definition~\bookref{normal:def:normal},
   Propositions~\bookref{normal:prop:self-adjoint},
   \bookref{normal:prop:normal} \\
@@ -25,19 +25,25 @@ spectral theorems & 7.26--7.33 &
 positive operators, square roots & 7.34--7.43 &
   Definition~\bookref{normal:def:positive},
   Theorem~\bookref{normal:thm:positive} \\
-isometries, unitary operators & 7.44--7.57 &
+isometries, unitary operators and matrices & 7.44--7.57 &
   Definition~\bookref{normal:def:isometry},
-  Proposition~\bookref{normal:prop:isometry} \\
+  Propositions~\bookref{normal:prop:isometry},
+  \bookref{normal:prop:unitary-matrices} \\
 QR and Cholesky factorisations & 7.58--7.63 &
-  Theorems~\bookref{inner:thm:qr}, \bookref{normal:thm:cholesky} \\
+  Theorems~\bookref{inner:thm:qr}, \bookref{normal:thm:cholesky};
+  Proposition~\bookref{normal:prop:positive-definite} \\
 singular value decomposition & 7.64--7.81 &
   Definition~\bookref{svd:def:singular-values},
   Theorem~\bookref{svd:thm:svd} \\
-norm of a linear map; best rank-$k$ approximation & 7.82--7.92 &
-  Definition~\bookref{svd:def:norms},
-  Theorems~\bookref{svd:thm:norms}, \bookref{svd:thm:eckart-young} \\
+norm of a linear map & 7.82--7.91 &
+  Definition~\bookref{svd:def:norms}, Theorem~\bookref{svd:thm:norms},
+  Proposition~\bookref{svd:prop:norm-rules} \\
+best approximation of rank at most $k$ & 7.92 &
+  Theorem~\bookref{svd:thm:eckart-young} \\
 polar decomposition & 7.93 & Theorem~\bookref{normal:thm:polar} \\
-ellipsoids, parallelepipeds, volume & 7.95--7.111 &
+images of balls and ellipsoids & 7.95--7.101 &
+  Proposition~\bookref{svd:prop:ellipsoid} \\
+parallelepipeds, volume & 7.102--7.111 &
   Theorem~\bookref{determinants:thm:volume} \\
 \bottomrule
 \end{tabular}
@@ -47,1183 +53,3504 @@ ellipsoids, parallelepipeds, volume & 7.95--7.111 &
 \section{What Axler does differently}
 % =====================================================================
 
-\paragraph{Spectral theorems.} Both texts prove the complex spectral
-theorem from Schur's theorem. For the real one, Axler shows that
-$T^2+bT+c\id$ is invertible when $T$ is self-adjoint and $b^2<4c$ (7.26),
-so that $m_T$ has only linear factors (7.27).
-Lemma~\bookref{normal:lem:real-eigenvalue} is the book's version.
+\paragraph{Spectral theorems.} Both texts prove the complex spectral theorem
+from Schur's theorem: a normal operator with an upper-triangular matrix in an
+orthonormal basis has a diagonal matrix there.
+
+For the real one, both show that $T^2+bT+c\id$ is invertible when $T$ is
+self-adjoint and $b^2<4c$ (Axler 7.26, the book's
+Lemma~\bookref{normal:lem:real-eigenvalue}), so that $m_T$ has only linear
+factors.
+
+Axler then takes an orthonormal basis in which $T$ has an upper-triangular
+matrix (6.37); this matrix equals its transpose, so it is diagonal. The book
+takes one eigenvector and uses induction on the dimension in its orthogonal
+complement.
 
 \paragraph{SVD before polar decomposition.} Axler derives the polar
-decomposition (7.93) from the SVD. The book proves it first
-(Theorem~\bookref{normal:thm:polar}) by extending $Rv\mapsto Tv$ from
-$\Img\sqrt{T^*T}$ to an isometry, and does the SVD in
-Chapter~\bookref{ch:svd}.
+decomposition (7.93) from the singular value decomposition.
 
-\paragraph{Volume.} Axler defines volume through boxes and shows that $T$
-multiplies volume by the product of its singular values (7.111), without
-determinants. The book reaches $\abs{\det T}$ from the determinant
-(Theorem~\bookref{determinants:thm:volume}); the two agree because
-$\abs{\det T}=\sqrt{\det T^*T}=\prod_k\sigma_k$.
+The book proves it first (Theorem~\bookref{normal:thm:polar}): the map
+$\sqrt{T^*T}\,v\mapsto Tv$ is an isometry of $\Img\sqrt{T^*T}$ onto $\Img T$,
+and it is extended to an isometry of $V$. The singular value decomposition comes
+in \bookch{ch:svd}.
 
-\paragraph{Operator norm.} Axler's $\norm T$ is a supremum over the unit
-ball (7.86); the book defines it as a maximum and shows it is $\sigma_1$
-(Theorem~\bookref{svd:thm:norms}).
+\paragraph{Only the positive singular values, or all of them.} In Axler's 7.70
+the lists $e_1,\dots,e_m$ and $f_1,\dots,f_m$ are orthonormal, one vector for
+each \emph{positive} singular value. In the book they are completed to
+orthonormal bases of $V$ and $W$. Axler describes the completion after 7.73.
+
+\paragraph{Volume.} Axler defines volume by means of boxes, in an intuitive
+way, and shows that an invertible $T$ multiplies volume by the product of its
+singular values (7.111), without determinants.
+
+The book has the factor $\abs{\det T}$
+(Theorem~\bookref{determinants:thm:volume}). The two agree: $\det(T^*T)$ is the
+product of the eigenvalues of $T^*T$, which are the squares of the singular
+values $s_1,\dots,s_n$, and $\det(T^*T)=\det T^*\det T=\abs{\det T}^2$. So
+\[
+  \abs{\det T}=s_1s_2\cdots s_n .
+\]
+
+\paragraph{Norm of a linear map.} Axler's $\norm T$ is the maximum of
+$\norm{Tv}$ over the ball $\norm v\le1$ (7.86); the book takes the maximum over
+the sphere $\norm v=1$ (Definition~\bookref{svd:def:norms}). For $V\ne\{0\}$ the
+two numbers are equal (Axler 7.88(b)), and both are the largest singular value.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Conjugate transpose needs orthonormal bases]
-The matrix of $T^*$ is the conjugate transpose of the matrix of $T$ only
-for orthonormal bases (Exercise~7A.14 below).
+\begin{pitfall}[The conjugate transpose needs orthonormal bases]
+The matrix of $T^*$ is the conjugate transpose of the matrix of $T$ if the
+bases are orthonormal (7.9). In other bases it can fail: see Exercise~7A.14.
 \end{pitfall}
 
-\begin{pitfall}[Normal over $\R$]
-A real normal operator need not be diagonalisable (a rotation). The
-real spectral theorem is about self-adjoint operators.
+\begin{pitfall}[Normal operators over $\R$]
+A normal operator on a real space need not have an eigenvalue; the rotation of
+$\R^2$ by a right angle has none (Exercise~7A.11). Over $\R$ the spectral
+theorem is about self-adjoint operators only.
+
+So a proof that starts with ``take an orthonormal basis of eigenvectors of the
+normal operator $T$'' is a proof for $\F=\C$. Exercises~7E.12(b) and 7F.20 are
+stated for both fields, and need another argument.
+\end{pitfall}
+
+\begin{pitfall}[``Positive'' means positive semidefinite]
+A positive operator can have the eigenvalue $0$: the operator $0$ is positive.
+What the book calls positive definite is for Axler ``positive and invertible''
+(7.61).
+\end{pitfall}
+
+\begin{pitfall}[Exercises 7A.13 and 7D.2: small dimensions]
+\emph{Exercise 7A.13.} If $\dim V=1$, every operator on the real space $V$ is
+self-adjoint, and the answer is not the same as for $\dim V\ge2$.
+
+\emph{Exercise 7D.2.} The operator $T=0$ preserves orthogonality. But if $\dim
+V>\dim W$, there is no isometry from $V$ to $W$, because an isometry is
+injective. Then $0$ is not a multiple of an isometry, and the statement fails.
+It is true for $T\ne0$, and for all $T$ if $\dim V\le\dim W$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips in the text]
+\emph{After 7.3}: ``not just a function from $V$ to $W$ but a linear map from
+$V$ to $W$'' is about $T^*$, which goes from $W$ to $V$.
+
+\emph{Proof of 7.13}: in ``$Tu=0$ for every $u\in U$'' read $u\in V$.
+
+\emph{Proof of 7.27}: the second version of the fundamental theorem of algebra
+is 4.13, not 6.69.
+
+\emph{Proof of 7.49}, last paragraph: the columns are in $\F^m$, not in $\F^n$.
+
+\emph{After 7.109}: in ``$\operatorname{volume}(\Omega_1\cup\Omega_1)$'' the
+second set is $\Omega_2$.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-As in Axler's Chapter~7, $V$ and $W$ are non-zero finite-dimensional
-inner product spaces.
+As in Axler's Chapter~7, $\F$ is $\R$ or $\C$, and $V$ and $W$ are non-zero
+finite-dimensional inner product spaces over $\F$.
+
+If $e_1,\dots,e_n$ is an orthonormal basis of $V$ and $T\in\Lin(V)$ has the
+matrix $A$ in this basis, then by Axler 6.30
+\begin{equation}
+\label{ax7:eq:matrix}
+  Te_k=\sum_{j=1}^nA_{jk}e_j,\qquad A_{jk}=\inner{Te_k}{e_j},\qquad
+  \norm{Te_k}^2=\sum_{j=1}^n\abs{A_{jk}}^2 .
+\end{equation}
+The matrix of $T^*$ is the conjugate transpose $A^*$ (Axler 7.9), so
+\begin{equation}
+\label{ax7:eq:adjoint-matrix}
+  T^*e_k=\sum_{j=1}^n\conj{A_{kj}}\,e_j,\qquad
+  \norm{T^*e_k}^2=\sum_{j=1}^n\abs{A_{kj}}^2 .
+\end{equation}
+In words: $\norm{Te_k}$ is computed from column $k$ of $A$, and
+$\norm{T^*e_k}$ from row $k$.
 
 \subsection*{Section 7A}
 
 \begin{axexercise}{7A.1}{}
-The adjoint of $T(z_1,\dots,z_n)=(0,z_1,\dots,z_{n-1})$ on $\F^n$.
+Let $n$ be a positive integer and define $T\in\Lin(\F^n)$ by
+\[
+  T(z_1,\dots,z_n)=(0,z_1,\dots,z_{n-1}).
+\]
+Find a formula for $T^*(z_1,\dots,z_n)$.
 \end{axexercise}
 \solutionhead
-$\inner{Tz}w=\sum_{j=1}^{n-1}z_j\conj{w_{j+1}}$, so
-$T^*(w_1,\dots,w_n)=(w_2,\dots,w_n,0)$.
+Let $z,w\in\F^n$. The coordinate $k+1$ of $Tz$ is $z_k$ for $k=1,\dots,n-1$, and
+the first coordinate is $0$. So
+\[
+  \inner{Tz}w=\sum_{k=1}^{n-1}z_k\,\conj{w_{k+1}}
+  =\inner{(z_1,\dots,z_n)}{(w_2,\dots,w_n,0)} .
+\]
+This holds for all $z$; therefore $T^*(w_1,\dots,w_n)=(w_2,\dots,w_n,0)$. With
+the letter of the exercise,
+\[
+  T^*(z_1,\dots,z_n)=(z_2,\dots,z_n,0).
+\]
+(For $n=1$ both operators are $0$.)
 
 \begin{axexercise}{7A.2}{}
-$T=0$ iff $T^*=0$ iff $T^*T=0$ iff $TT^*=0$.
+Let $T\in\Lin(V,W)$. Prove that the four statements $T=0$, $T^*=0$, $T^*T=0$ and
+$TT^*=0$ are equivalent.
 \end{axexercise}
 \solutionhead
-$(T^*)^*=T$ gives the first equivalence. If $T^*T=0$, then
-$\norm{Tv}^2=\inner{T^*Tv}v=0$. If $TT^*=0$, the same argument gives
+\emph{$T=0$ if and only if $T^*=0$.} Let $T=0$, and let $w\in W$. For $v=T^*w$
+we have $\norm{T^*w}^2=\inner v{T^*w}=\inner{Tv}w=0$, so $T^*w=0$. Hence
 $T^*=0$.
 
-\begin{axexercise}{7A.3}{}
-$\lambda$ is an eigenvalue of $T$ iff $\conj\lambda$ is an eigenvalue of
-$T^*$.
-\end{axexercise}
-\solutionhead
-$(T-\lambda\id)^*=T^*-\conj\lambda\id$, and
-$\Ker S^*=(\Img S)^\perp$ (Proposition~\bookref{normal:prop:adjoint}). So
-$T^*-\conj\lambda\id$ is not injective iff $T-\lambda\id$ is not
-surjective, iff it is not injective.
+If $T^*=0$, what we have just proved, applied to $T^*$, gives $(T^*)^*=0$; and
+$(T^*)^*=T$ (Axler 7.5(c)).
 
-\begin{axexercise}{7A.4}{}
-$U$ is $T$-invariant iff $U^\perp$ is $T^*$-invariant.
-\end{axexercise}
-\solutionhead
-If $T(U)\subseteq U$, $w\in U^\perp$ and $u\in U$, then $\inner u{T^*w}=
-\inner{Tu}w=0$. The converse is this statement for $T^*$ and $U^\perp$,
-since $T^{**}=T$ and $U^{\perp\perp}=U$.
-
-\begin{axexercise}{7A.5}{}
-$\sum_k\norm{Te_k}^2=\sum_j\norm{T^*f_j}^2$ for orthonormal bases
-$(e_k)$, $(f_j)$.
-\end{axexercise}
-\solutionhead
-By Parseval, both sides equal $\sum_{j,k}\abs{\inner{Te_k}{f_j}}^2=
-\sum_{j,k}\abs{\inner{e_k}{T^*f_j}}^2$.
-
-\begin{axexercise}{7A.6--7A.8}{}
-$T$ is injective iff $T^*$ is surjective, and surjective iff $T^*$ is
-injective; $\dim\Ker T^*=\dim\Ker T+\dim W-\dim V$ and
-$\dim\Img T^*=\dim\Img T$; hence row rank equals column rank.
-\end{axexercise}
-\solutionhead
-By Proposition~\bookref{normal:prop:adjoint}, $\Img T^*=(\Ker T)^\perp$
-and $\Ker T^*=(\Img T)^\perp$, which give 7A.6 and
+\emph{$T=0$ if and only if $T^*T=0$.} If $T=0$, then $T^*T=0$. Conversely, let
+$T^*T=0$. For every $v\in V$,
 \[
-  \dim\Img T^*=\dim V-\dim\Ker T=\dim\Img T,\qquad
-  \dim\Ker T^*=\dim W-\dim\Img T.
+  \norm{Tv}^2=\inner{Tv}{Tv}=\inner{T^*Tv}v=0 ,
 \]
-Rank--nullity turns the second into 7A.7(a). For 7A.8, take $T x=Ax$ with
-the standard bases; $T^*$ has matrix $A^*$, whose columns are the
-conjugated rows of $A$. Conjugation preserves linear independence, so the
-row rank of $A$ is the column rank of $A^*$, which is $\dim\Img T^*=
-\dim\Img T$.
+so $Tv=0$. Hence $T=0$.
 
-\begin{axexercise}{7A.9--7A.10}{}
-A product of self-adjoint operators is self-adjoint iff they commute.
-Over $\C$, $T$ is self-adjoint iff $\inner{Tv}v=\inner{T^*v}v$ for all
-$v$.
+\emph{$T^*=0$ if and only if $TT^*=0$.} This is the previous equivalence for the
+map $T^*$, since $(T^*)^*T^*=TT^*$.
+
+\begin{axexercise}{7A.3}{Eigenvalues of the adjoint}
+Let $T\in\Lin(V)$ and $\lambda\in\F$. Prove that $\lambda$ is an eigenvalue of
+$T$ if and only if $\conj\lambda$ is an eigenvalue of $T^*$.
 \end{axexercise}
 \solutionhead
-$(ST)^*=T^*S^*=TS$, which is $ST$ iff they commute. For 7A.10 the
-condition says $\inner{(T-T^*)v}v=0$ for all $v$, which over $\C$ means
-$T-T^*=0$ (Proposition~\bookref{normal:prop:self-adjoint}).
+By Axler 7.5, $(T-\lambda\id)^*=T^*-\conj\lambda\id$.
 
-\begin{axexercise}{7A.11}{}
-$S(w,z)=(-z,w)$: adjoint, normal but not self-adjoint, eigenvalues.
+If $T-\lambda\id$ is invertible, then its adjoint $T^*-\conj\lambda\id$ is
+invertible (Axler 7.5(f)). Conversely, if $T^*-\conj\lambda\id$ is invertible,
+then so is its adjoint, which is $T-\lambda\id$.
+
+So $T-\lambda\id$ is not invertible if and only if $T^*-\conj\lambda\id$ is not
+invertible. By Axler 5.7, these two statements say that $\lambda$ is an
+eigenvalue of $T$, and that $\conj\lambda$ is an eigenvalue of $T^*$.
+
+\begin{axexercise}{7A.4}{Invariant subspaces of the adjoint}
+Let $T\in\Lin(V)$ and let $U$ be a subspace of $V$. Prove that $U$ is invariant
+under $T$ if and only if $U^\perp$ is invariant under $T^*$.
 \end{axexercise}
 \solutionhead
-$\inner{S(a,b)}{(w,z)}=-b\conj w+a\conj z$, so $S^*(w,z)=(z,-w)=-S(w,z)$.
-Then $SS^*=S^*S=-S^2=\id$, and $S^*\ne S$. $S^2=-\id$ forces
-$\lambda^2=-1$: no eigenvalue over $\R$, and $\pm i$ over $\C$ (with
-eigenvectors $(1,\mp i)$).
+\emph{``Only if''.} Let $U$ be invariant under $T$, and $w\in U^\perp$. For
+every $u\in U$ we have $Tu\in U$, so
+\[
+  \inner u{T^*w}=\inner{Tu}w=0 .
+\]
+Hence $T^*w\in U^\perp$; therefore $U^\perp$ is invariant under $T^*$.
 
-\begin{axexercise}{7A.12}{}
-$T$ is normal iff $T=A+B$ with $A$ self-adjoint, $B$ skew and $AB=BA$.
+\emph{``If''.} Let $U^\perp$ be invariant under $T^*$. The first part, applied
+to the operator $T^*$ and the subspace $U^\perp$, says that $(U^\perp)^\perp$ is
+invariant under $(T^*)^*$. But $(U^\perp)^\perp=U$ (Axler 6.52) and $(T^*)^*=T$.
+
+\begin{axexercise}{7A.5}{A sum that does not depend on the basis}
+Let $T\in\Lin(V,W)$, let $e_1,\dots,e_n$ be an orthonormal basis of $V$ and
+$f_1,\dots,f_m$ an orthonormal basis of $W$. Prove that
+\[
+  \norm{Te_1}^2+\dots+\norm{Te_n}^2=\norm{T^*f_1}^2+\dots+\norm{T^*f_m}^2 .
+\]
 \end{axexercise}
 \solutionhead
-Every $T$ is $A+B$ with $A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$, and
-expanding gives $AB-BA=\frac12(T^*T-TT^*)$. So if $T$ is normal, $A$ and
-$B$ commute. Conversely, if $T=A+B$ with these properties, then $T^*=A-B$
-and $TT^*=A^2-B^2=T^*T$.
+By Axler 6.30(b), used in $W$ and in $V$,
+\[
+  \norm{Te_k}^2=\sum_{j=1}^m\abs{\inner{Te_k}{f_j}}^2,\qquad
+  \norm{T^*f_j}^2=\sum_{k=1}^n\abs{\inner{T^*f_j}{e_k}}^2 .
+\]
+Moreover
+$\inner{T^*f_j}{e_k}=\conj{\inner{e_k}{T^*f_j}}=\conj{\inner{Te_k}{f_j}}$, so
+the two numbers $\inner{Te_k}{f_j}$ and $\inner{T^*f_j}{e_k}$ have the same
+absolute value. Hence
+\[
+  \sum_{k=1}^n\norm{Te_k}^2
+  =\sum_{k=1}^n\sum_{j=1}^m\abs{\inner{Te_k}{f_j}}^2
+  =\sum_{j=1}^m\sum_{k=1}^n\abs{\inner{T^*f_j}{e_k}}^2
+  =\sum_{j=1}^m\norm{T^*f_j}^2 .
+\]
 
-\begin{axexercise}{7A.13}{}
-Over $\R$, eigenvalues and minimal polynomial of $\mathcal A(T)=T^*$ on
-$\Lin(V)$.
+The right side does not contain $e_1,\dots,e_n$. Therefore the left side is the
+same for all orthonormal bases of $V$.
+
+\begin{axexercise}{7A.6}{Injective and surjective}
+Let $T\in\Lin(V,W)$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $T$ is injective if and only if $T^*$ is surjective;
+  \item $T$ is surjective if and only if $T^*$ is injective.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$\mathcal A^2=\id$, so $m_{\mathcal A}$ divides $z^2-1$, and the
-eigenvectors for $1$ and $-1$ are the non-zero self-adjoint and skew
-operators. If $\dim V=1$ every operator is self-adjoint: $\mathcal
-A=\id$, eigenvalue $1$, $m_{\mathcal A}=z-1$. If $\dim V\ge2$, in an
-orthonormal basis $E_{12}+E_{21}$ is self-adjoint and $E_{12}-E_{21}$ is
-skew: eigenvalues $\pm1$ and $m_{\mathcal A}=z^2-1$.
+(a) By Axler 7.6(b), $\Img T^*=(\Ker T)^\perp$. So $T^*$ is surjective if and
+only if $(\Ker T)^\perp=V$.
 
-\begin{axexercise}{7A.14}{}
-On $\Poly_2(\R)$ with $\inner pq=\int_0^1pq$, $T(ax^2+bx+c)=bx$ is not
-self-adjoint, though its matrix in $1,x,x^2$ is symmetric.
+If $\Ker T=\{0\}$, then $(\Ker T)^\perp=V$. Conversely, if $(\Ker T)^\perp=V$,
+then $\Ker T=\bigl((\Ker T)^\perp\bigr)^\perp=V^\perp=\{0\}$ (Axler 6.52).
+
+Therefore $T^*$ is surjective if and only if $\Ker T=\{0\}$, that is, if and
+only if $T$ is injective.
+
+(b) Apply (a) to the map $T^*\in\Lin(W,V)$: $T^*$ is injective if and only if
+$(T^*)^*=T$ is surjective.
+
+\begin{axexercise}{7A.7}{Dimensions}
+Let $T\in\Lin(V,W)$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $\dim\Ker T^*=\dim\Ker T+\dim W-\dim V$;
+  \item $\dim\Img T^*=\dim\Img T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$\inner{T1}x=0$ but $\inner1{Tx}=\int_0^1x=\frac12$. There is no
-contradiction: the conjugate-transpose rule holds for orthonormal bases,
-and $1,x,x^2$ is not one.
+(a) By Axler 7.6(a), $\Ker T^*=(\Img T)^\perp$, whose dimension is $\dim
+W-\dim\Img T$ (Axler 6.51). By rank--nullity (Axler 3.21), $\dim\Img T=\dim
+V-\dim\Ker T$. So
+\[
+  \dim\Ker T^*=\dim W-(\dim V-\dim\Ker T)=\dim\Ker T+\dim W-\dim V .
+\]
 
-\begin{axexercise}{7A.15}{}
-For $T$ invertible: $T$ is self-adjoint (normal) iff $T^{-1}$ is.
+(b) By rank--nullity for $T^*\in\Lin(W,V)$, then (a), then rank--nullity for
+$T$,
+\[
+  \dim\Img T^*=\dim W-\dim\Ker T^*=\dim V-\dim\Ker T=\dim\Img T .
+\]
+
+\begin{axexercise}{7A.8}{Row rank equals column rank}
+Let $A$ be an $m\times n$ matrix with entries in $\F$. Use Exercise~7A.7(b) to
+prove that the row rank of $A$ equals the column rank of $A$.
 \end{axexercise}
 \solutionhead
-$(T^{-1})^*=(T^*)^{-1}$. If $T^*=T$, then $(T^{-1})^*=T^{-1}$. If
-$TT^*=T^*T$, inverting both sides gives $(T^*)^{-1}T^{-1}=T^{-1}(T^*)^{-1}$,
-that is, $T^{-1}$ is normal. Apply the same to $T^{-1}$ for the converses.
+Let $T\in\Lin(\F^n,\F^m)$ be the map $x\mapsto Ax$; its matrix in the standard
+bases is $A$. The standard bases are orthonormal, so the matrix of $T^*$ is the
+conjugate transpose $A^*$ (Axler 7.9).
 
-\begin{axexercise}{7A.16--7A.18}{}
-Over $\R$ the self-adjoint operators form a subspace, of dimension
-$n(n+1)/2$; over $\C$ they do not; for $n\ge2$ the normal operators do not.
+\emph{Step 1: column ranks.} The column rank of the matrix of a linear map is
+the dimension of its image (Axler 3.78). With Exercise~7A.7(b),
+\[
+  \text{column rank of }A^*=\dim\Img T^*=\dim\Img T=\text{column rank of }A .
+\]
+
+\emph{Step 2: the column rank of $A^*$ is the row rank of $A$.} The columns of
+$A^*$ are the rows of $A$, written as columns, with conjugated entries.
+Conjugation of all the entries does not change which sublists are linearly
+independent: for rows $r_1,\dots,r_p$ and scalars $c_1,\dots,c_p$,
+\[
+  c_1r_1+\dots+c_pr_p=0\quad\text{if and only if}\quad
+  \conj{c_1}\,\conj{r_1}+\dots+\conj{c_p}\,\conj{r_p}=0 .
+\]
+The dimension of the span of a list is the length of its longest linearly
+independent sublists. So the span of the columns of $A^*$ and the span of the
+rows of $A$ have the same dimension.
+
+By Steps 1 and 2, the row rank of $A$ equals the column rank of $A$.
+
+\begin{axexercise}{7A.9}{Product of self-adjoint operators}
+Prove that the product of two self-adjoint operators on $V$ is self-adjoint if
+and only if the two operators commute.
 \end{axexercise}
 \solutionhead
-Over $\R$, $(S+T)^*=S+T$ and $(aT)^*=aT$; in an orthonormal basis they are
-the symmetric matrices, determined by the entries on and above the
-diagonal: $n(n+1)/2$. Over $\C$, $\id$ is self-adjoint but
-$(i\id)^*=-i\id$. For normal operators, in an orthonormal basis,
-$E_{12}+E_{21}$ and $E_{12}-E_{21}$ are normal, but their sum $2E_{12}$
-is not: $E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}$.
+Let $S,T\in\Lin(V)$ be self-adjoint. By Axler 7.5(d),
+\[
+  (ST)^*=T^*S^*=TS .
+\]
+So $ST$ is self-adjoint, that is, $(ST)^*=ST$, if and only if $TS=ST$.
 
-\begin{axexercise}{7A.19}{}
-If $\norm{T^*v}\le\norm{Tv}$ for all $v$, then $T$ is normal.
+\begin{axexercise}{7A.10}{}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that $T$ is self-adjoint if and only if
+$\inner{Tv}v=\inner{T^*v}v$ for all $v\in V$.
 \end{axexercise}
 \solutionhead
-Let $v$ be a unit vector and extend it to an orthonormal basis
-$e_1=v,e_2,\dots,e_n$. By 7A.5 with $f_j=e_j$,
-$\sum_k\bigl(\norm{Te_k}^2-\norm{T^*e_k}^2\bigr)=0$, and each term is
-$\ge0$, so $\norm{Tv}=\norm{T^*v}$. By homogeneity this holds for all $v$,
-and $T$ is normal (Proposition~\bookref{normal:prop:normal}).
+The condition says that $\inner{(T-T^*)v}v=0$ for all $v\in V$. Since $V$ is a
+complex space, this holds if and only if $T-T^*=0$ (Axler 7.13); that is, if and
+only if $T=T^*$.
 
-\begin{axexercise}{7A.20}{}
-For $P^2=P$: $P$ self-adjoint iff $P$ normal iff $P=P_U$ for some $U$.
+\begin{axexercise}{7A.11}{A rotation}
+Define $S\colon\F^2\to\F^2$ by $S(w,z)=(-z,w)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Find a formula for $S^*$.
+  \item Show that $S$ is normal but not self-adjoint.
+  \item Find all the eigenvalues of $S$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Self-adjoint implies normal. If $P$ is normal, $\Ker P=\Ker P^*=
-(\Img P)^\perp$, so $P=P_U$ with $U=\Img P$ (6C.9). Finally $P_U$ is
-self-adjoint: $\inner{P_Ux}y=\inner{P_Ux}{P_Uy}=\inner x{P_Uy}$, since
-$y-P_Uy\perp U$ and $x-P_Ux\perp U$.
+(a) For $(a,b),(w,z)\in\F^2$,
+\[
+  \inner{S(a,b)}{(w,z)}=\inner{(-b,a)}{(w,z)}=-b\,\conj w+a\,\conj z
+  =\inner{(a,b)}{(z,-w)} .
+\]
+Therefore $S^*(w,z)=(z,-w)$. So $S^*=-S$.
 
-\begin{axexercise}{7A.21}{}
-No inner product on $\Poly_8(\R)$ makes differentiation normal.
+(b) Since $S^*=-S$, both $SS^*$ and $S^*S$ are $-S^2$; so $S$ is normal.
+Moreover $S(1,0)=(0,1)$ and $S^*(1,0)=(0,-1)$, so $S\ne S^*$.
+
+(c) We have $S^2(w,z)=S(-z,w)=(-w,-z)$, so $S^2=-\id$. If $Sv=\lambda v$ with
+$v\ne0$, then $-v=S^2v=\lambda^2v$; hence $\lambda^2=-1$.
+
+\emph{Over $\R$} there is no such $\lambda$: $S$ has no eigenvalue.
+
+\emph{Over $\C$} the only possible eigenvalues are $i$ and $-i$, and both occur:
+\[
+  S(1,-i)=(i,1)=i\,(1,-i),\qquad S(1,i)=(-i,1)=-i\,(1,i).
+\]
+
+\begin{axexercise}{7A.12}{Skew operators}
+An operator $B\in\Lin(V)$ is called \emph{skew} if $B^*=-B$. Let $T\in\Lin(V)$.
+Prove that $T$ is normal if and only if there are commuting operators $A$ and
+$B$ such that $A$ is self-adjoint, $B$ is skew and $T=A+B$.
 \end{axexercise}
 \solutionhead
-For a normal operator $\Ker D^2=\Ker D$ (7A.27), but $\Ker D$ is the
-constants and $\Ker D^2=\Poly_1(\R)$.
+\emph{``Only if''.} Let $T$ be normal, and put
+\[
+  A=\tfrac12(T+T^*),\qquad B=\tfrac12(T-T^*).
+\]
+Then $A+B=T$, $A^*=\frac12(T^*+T)=A$ and $B^*=\frac12(T^*-T)=-B$. It remains to
+show that $A$ and $B$ commute. Expand:
+\begin{align*}
+  4AB&=(T+T^*)(T-T^*)=T^2-TT^*+T^*T-(T^*)^2,\\
+  4BA&=(T-T^*)(T+T^*)=T^2+TT^*-T^*T-(T^*)^2 .
+\end{align*}
+Subtract: $4(AB-BA)=2(T^*T-TT^*)=0$, because $T$ is normal. So $AB=BA$.
 
-\begin{axexercise}{7A.22--7A.23}{}
-A normal, not self-adjoint operator on $\R^3$. If $T$ is normal,
-$\norm v=\norm w=2$, $Tv=3v$, $Tw=4w$, then $\norm{T(v+w)}=10$.
+\emph{``If''.} Let $T=A+B$ with the three properties. Then $T^*=A^*+B^*=A-B$,
+and, since $AB=BA$,
+\begin{align*}
+  TT^*&=(A+B)(A-B)=A^2-AB+BA-B^2=A^2-B^2,\\
+  T^*T&=(A-B)(A+B)=A^2+AB-BA-B^2=A^2-B^2 .
+\end{align*}
+Therefore $T$ is normal.
+
+\begin{axexercise}{7A.13}{Taking adjoints, over $\R$}
+Let $\F=\R$, and define $\mathcal A\in\Lin(\Lin(V))$ by $\mathcal AT=T^*$ for
+$T\in\Lin(V)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Find all the eigenvalues of $\mathcal A$.
+  \item Find the minimal polynomial of $\mathcal A$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$T(x,y,z)=(-y,x,z)$: its matrix is orthogonal, so $TT^*=T^*T=\id$, and it
-is not symmetric. For 7A.23, $v\perp w$
-(Proposition~\bookref{normal:prop:normal}), so
-$\norm{3v+4w}^2=9\cdot4+16\cdot4=100$.
+(Over $\R$ the map $T\mapsto T^*$ is linear, by Axler 7.5(a) and (b).)
 
-\begin{axexercise}{7A.24--7A.25}{}
-If $m_T=\sum_ka_kz^k$, then $m_{T^*}=\sum_k\conj{a_k}z^k$. $T$ is
-diagonalisable iff $T^*$ is.
+(a) Since $(T^*)^*=T$, $\mathcal A^2=\id$. If $\mathcal AT=\lambda T$ with
+$T\ne0$, then $T=\mathcal A^2T=\lambda^2T$; so $\lambda^2=1$ and
+$\lambda\in\{1,-1\}$.
+
+\emph{The number $1$ is an eigenvalue}, since $\id^*=\id$ and $\id\ne0$. The
+eigenvectors for $1$ are the non-zero self-adjoint operators.
+
+\emph{The number $-1$.} Its eigenvectors are the non-zero skew operators,
+$T^*=-T$.
+
+If $\dim V\ge2$, there is one. Let $e_1,\dots,e_n$ be an orthonormal basis, and
+let $R\in\Lin(V)$ with
+\[
+  Re_1=e_2,\qquad Re_2=-e_1,\qquad Re_k=0\ \text{ for }k\ge3 .
+\]
+Its matrix $M$ in this basis has only two non-zero entries, $M_{21}=1$ and
+$M_{12}=-1$. So its transpose is $-M$, and $R^*=-R$.
+
+If $\dim V=1$, every operator on $V$ is a multiple $c\id$ with $c\in\R$, so it
+is self-adjoint. The only skew operator is $0$, and $-1$ is not an eigenvalue.
+
+Therefore the eigenvalues of $\mathcal A$ are $1$ and $-1$ if $\dim V\ge2$, and
+only $1$ if $\dim V=1$.
+
+(b) If $\dim V=1$, then $\mathcal A=\id$, and its minimal polynomial is $z-1$.
+
+If $\dim V\ge2$, both $1$ and $-1$ are zeros of the minimal polynomial (Axler
+5.27), so its degree is at least $2$. The monic polynomial $z^2-1$ has degree
+$2$ and $\mathcal A^2-\id=0$; therefore the minimal polynomial is $z^2-1$.
+
+\begin{axexercise}{7A.14}{A basis that is not orthonormal}
+Consider $\Poly_2(\R)$ with the inner product $\inner pq=\int_0^1pq$, and
+define $T\in\Lin(\Poly_2(\R))$ by $T(ax^2+bx+c)=bx$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T$ is not self-adjoint.
+  \item The matrix of $T$ in the basis $1,x,x^2$ is
+        $\begin{bsmallmatrix}0&0&0\\0&1&0\\0&0&0\end{bsmallmatrix}$. It equals
+        its conjugate transpose, even though $T$ is not self-adjoint. Explain
+        why this is not a contradiction.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$p(T)^*=\conj p(T^*)$, where $\conj p$ has the conjugated coefficients,
-since $(aT^k)^*=\conj a(T^*)^k$. So $p(T)=0$ iff $\conj p(T^*)=0$, and
-$p\mapsto\conj p$ preserves degree and monicity. For 7A.25: $m_T$ has
-distinct linear factors $z-\lambda_j$ iff $m_{T^*}$ has the distinct
-factors $z-\conj{\lambda_j}$.
+(a) We have $T1=0$ and $Tx=x$. So
+\[
+  \inner{T1}x=0,\qquad\inner1{Tx}=\int_0^1x\dd x=\frac12 .
+\]
+The two numbers are different; therefore $T$ is not self-adjoint.
 
-\begin{axexercise}{7A.26}{}
-$Tv=\inner vux$: over $\R$, $T$ is self-adjoint iff $u,x$ is dependent;
-in general $T$ is normal iff $u,x$ is dependent.
+(b) The rule that the matrix of $T^*$ is the conjugate transpose of the matrix
+of $T$ (Axler 7.9) is proved for \emph{orthonormal} bases. The basis $1,x,x^2$
+is not orthonormal: for example $\inner1x=\frac12\ne0$. So the symmetry of this
+matrix says nothing about $T^*$.
+
+\begin{axexercise}{7A.15}{The inverse}
+Let $T\in\Lin(V)$ be invertible. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $T$ is self-adjoint if and only if $T^{-1}$ is self-adjoint;
+  \item $T$ is normal if and only if $T^{-1}$ is normal.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $\inner{Tv}w=\inner vu\inner xw=\inner v{\inner wxu}$, so
-$T^*w=\inner wxu$. Hence $TT^*w=\norm u^2\inner wxx$ and
-$T^*Tw=\norm x^2\inner wuu$.
+By Axler 7.5(f), $(T^{-1})^*=(T^*)^{-1}$.
 
-\emph{Step 2: dependent.} If $u=0$ or $x=0$, $T=0$. If $x=cu$, then
-$T^*w=\conj c\inner wuu$, which is $Tw=c\inner wuu$ when $c$ is real,
-and $TT^*w=\abs c^2\norm u^2\inner wuu=T^*Tw$.
+(a) If $T^*=T$, then $(T^{-1})^*=(T^*)^{-1}=T^{-1}$. So $T^{-1}$ is
+self-adjoint.
 
-\emph{Step 3: independent.} $TT^*x=\norm u^2\norm x^2x$ is a non-zero
-multiple of $x$, while $T^*Tx$ and $T^*x$ are multiples of $u$; and
-$Tu=\norm u^2x$ is not a multiple of $u$ while $T^*u$ is. So $T$ is
-neither normal nor self-adjoint.
+Conversely, if $T^{-1}$ is self-adjoint, what we have just proved, applied to
+$T^{-1}$, says that $(T^{-1})^{-1}=T$ is self-adjoint.
 
-\begin{axexercise}{7A.27--7A.28}{}
-For $T$ normal, $\Ker T^k=\Ker T$ and $\Img T^k=\Img T$; and no
-$(z-\lambda)^2$ divides $m_T$.
+(b) Let $T$ be normal. Take the inverses of both sides of $TT^*=T^*T$:
+\[
+  (T^*)^{-1}T^{-1}=T^{-1}(T^*)^{-1},\qquad\text{that is,}\qquad
+  (T^{-1})^*T^{-1}=T^{-1}(T^{-1})^* .
+\]
+So $T^{-1}$ is normal.
+
+Conversely, if $T^{-1}$ is normal, then so is its inverse $T$.
+
+\begin{axexercise}{7A.16}{Self-adjoint operators over $\R$}
+Let $\F=\R$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that the set of self-adjoint operators on $V$ is a subspace of
+        $\Lin(V)$.
+  \item What is the dimension of this subspace, in terms of $\dim V$?
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-\emph{Step 1: $\Ker T^2=\Ker T$.} If $T^2v=0$, then $Tv\in\Ker T=\Ker T^*$,
-so $\norm{Tv}^2=\inner{T^*Tv}v=0$.
+(a) The operator $0$ is self-adjoint. If $S$ and $T$ are self-adjoint and
+$a\in\R$, then $(S+T)^*=S^*+T^*=S+T$ and $(aT)^*=aT^*=aT$. So the set is a
+subspace.
 
-\emph{Step 2.} By induction, if $T^kv=0$ then $T^{k-1}(Tv)=0$, so
-$Tv\in\Ker T$, so $T^2v=0$ and $Tv=0$. The ranges satisfy
-$\Img T^k\subseteq\Img T$ with equal dimensions (rank--nullity).
+(b) Let $n=\dim V$ and choose an orthonormal basis of $V$. The map $T\mapsto\mat
+T$ is an isomorphism of $\Lin(V)$ onto the space of real $n\times n$ matrices
+(Axler 3.71). By Axler 7.9, $T$ is self-adjoint if and only if $\mat T$ equals
+its transpose. So we look for the dimension of the space of the symmetric real
+$n\times n$ matrices.
 
-\emph{Step 3: 7A.28.} $T-\lambda\id$ is normal. If $m_T=(z-\lambda)^2s$,
-some $v$ has $(T-\lambda\id)s(T)v\ne0$ (the polynomial $(z-\lambda)s$ has
-smaller degree than $m_T$), while $(T-\lambda\id)^2s(T)v=0$: this
-contradicts Step~1 for $T-\lambda\id$.
+Such a matrix $A$ is given by its entries $A_{jk}$ with $j\le k$, which can be
+any real numbers; the others are $A_{kj}=A_{jk}$. There are $n$ entries on the
+diagonal and $\frac{n^2-n}2$ above it. So the dimension is
+\[
+  n+\frac{n^2-n}2=\frac{n(n+1)}2 .
+\]
+For $n=2$, for example, it is $3$: the matrices are
+$\begin{bsmallmatrix}a&b\\b&c\end{bsmallmatrix}$.
 
-\begin{axexercise}{7A.29}{}
-Prove or refute: if $\norm{Te_k}=\norm{T^*e_k}$ for one orthonormal basis,
+\begin{axexercise}{7A.17}{Self-adjoint operators over $\C$}
+Let $\F=\C$. Show that the set of self-adjoint operators on $V$ is not a
+subspace of $\Lin(V)$.
+\end{axexercise}
+\solutionhead
+The set is not closed under multiplication by scalars. The operator $\id$ is
+self-adjoint. But
+\[
+  (i\id)^*=\conj i\,\id=-i\id ,
+\]
+which is not $i\id$, because $V\ne\{0\}$. So $i\id$ is not self-adjoint.
+
+\begin{axexercise}{7A.18}{Normal operators}
+Let $\dim V\ge2$. Show that the set of normal operators on $V$ is not a subspace
+of $\Lin(V)$.
+\end{axexercise}
+\solutionhead
+We give two normal operators whose sum is not normal. Let $e_1,\dots,e_n$ be an
+orthonormal basis of $V$, and define $P,R\in\Lin(V)$ by
+\[
+  Pe_1=e_2,\ \ Pe_2=e_1,\qquad Re_1=e_2,\ \ Re_2=-e_1,\qquad
+  Pe_k=Re_k=0\ \text{ for }k\ge3 .
+\]
+The matrix of $P$ is real and symmetric, so $P$ is self-adjoint, hence normal.
+As in Exercise~7A.13, $R^*=-R$; so $RR^*=-R^2=R^*R$, and $R$ is normal.
+
+Let $N=P+R$. Then $Ne_1=2e_2$ and $Ne_k=0$ for $k\ge2$. The only non-zero entry
+of the matrix of $N$ is $2$, in row $2$ and column $1$. So the only non-zero
+entry of the matrix of $N^*$ is in row $1$ and column $2$, and $N^*e_1=0$. Hence
+\[
+  \norm{Ne_1}=2\ne0=\norm{N^*e_1},
+\]
+and $N$ is not normal (Axler 7.20).
+
+\begin{axexercise}{7A.19}{One inequality is enough}
+Let $T\in\Lin(V)$ with $\norm{T^*v}\le\norm{Tv}$ for every $v\in V$. Prove that
 $T$ is normal.
 \end{axexercise}
 \solutionhead
-False. On $\R^2$ let $A=\begin{bsmallmatrix}1&1\\-1&0\end{bsmallmatrix}$.
-$\norm{Te_k}$ is the norm of column $k$ and $\norm{T^*e_k}$ that of row
-$k$: $\sqrt2,1$ in both cases. But $AA\tp=
-\begin{bsmallmatrix}2&-1\\-1&1\end{bsmallmatrix}\ne
-\begin{bsmallmatrix}2&1\\1&1\end{bsmallmatrix}=A\tp A$.
+By Axler 7.20 it is enough to show that $\norm{T^*v}=\norm{Tv}$ for every $v$.
+We use that the sum of Exercise~7A.5 is the same for $T$ and $T^*$.
+
+\emph{Step 1: unit vectors.} Let $\norm v=1$. Extend $v$ to an orthonormal basis
+$e_1=v,e_2,\dots,e_n$ of $V$ (Axler 6.36). Exercise~7A.5, with $W=V$ and the
+same basis on both sides, gives
+\[
+  \sum_{k=1}^n\bigl(\norm{Te_k}^2-\norm{T^*e_k}^2\bigr)=0 .
+\]
+By hypothesis no term of this sum is negative; so every term is $0$. The first
+one says that $\norm{Tv}=\norm{T^*v}$.
+
+\emph{Step 2: all vectors.} For $v=0$ both norms are $0$. For $v\ne0$ apply
+Step~1 to $v/\norm v$ and multiply by $\norm v$.
+
+\begin{axexercise}{7A.20}{Normal projections}
+Let $P\in\Lin(V)$ with $P^2=P$. Prove that the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $P$ is self-adjoint;
+  \item $P$ is normal;
+  \item there is a subspace $U$ of $V$ with $P=P_U$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+\emph{(a) implies (b).} A self-adjoint operator commutes with its adjoint, which
+is the operator itself.
+
+\emph{(b) implies (c).} Let $P$ be normal. By Axler 7.21(a) and 7.6(a),
+\[
+  \Ker P=\Ker P^*=(\Img P)^\perp .
+\]
+So every vector of $\Ker P$ is orthogonal to every vector of $\Img P$. As
+$P^2=P$, Exercise~6C.9 gives a subspace $U$ with $P=P_U$.
+
+\emph{(c) implies (a).} Let $P=P_U$ and $x,y\in V$. The vectors $x-P_Ux$ and
+$y-P_Uy$ are in $U^\perp$ (Axler 6.57(f)), and $P_Ux,P_Uy\in U$. So
+\begin{align*}
+  \inner{P_Ux}y&=\inner{P_Ux}{P_Uy}+\inner{P_Ux}{y-P_Uy}=\inner{P_Ux}{P_Uy},\\
+  \inner x{P_Uy}&=\inner{P_Ux}{P_Uy}+\inner{x-P_Ux}{P_Uy}=\inner{P_Ux}{P_Uy}.
+\end{align*}
+Hence $\inner{P_Ux}y=\inner x{P_Uy}$ for all $x,y$; therefore $P_U$ is
+self-adjoint.
+
+\begin{axexercise}{7A.21}{Differentiation is never normal}
+Let $D\colon\Poly_8(\R)\to\Poly_8(\R)$ be the differentiation operator $Dp=p'$.
+Prove that there is no inner product on $\Poly_8(\R)$ that makes $D$ a normal
+operator.
+\end{axexercise}
+\solutionhead
+If $D$ were normal for some inner product, then
+\[
+  \Poly_8(\R)=\Ker D\oplus\Img D
+\]
+by Axler 7.21(c), and so $\Ker D\cap\Img D=\{0\}$. But the constant polynomial
+$1$ is in $\Ker D$, and also in $\Img D$, since $1=Dx$. This is a contradiction.
+
+\begin{axexercise}{7A.22}{}
+Give an example of an operator $T\in\Lin(\R^3)$ that is normal but not
+self-adjoint.
+\end{axexercise}
+\solutionhead
+Take the rotation $T(x,y,z)=(-y,x,z)$. For $(x,y,z),(a,b,c)\in\R^3$,
+\[
+  \inner{T(x,y,z)}{(a,b,c)}=-ya+xb+zc=\inner{(x,y,z)}{(b,-a,c)},
+\]
+so $T^*(a,b,c)=(b,-a,c)$. Then
+\begin{align*}
+  TT^*(a,b,c)&=T(b,-a,c)=(a,b,c),\\
+  T^*T(a,b,c)&=T^*(-b,a,c)=(a,b,c).
+\end{align*}
+So $TT^*=T^*T=\id$, and $T$ is normal. But $T(1,0,0)=(0,1,0)$ and
+$T^*(1,0,0)=(0,-1,0)$, so $T$ is not self-adjoint.
+
+\begin{axexercise}{7A.23}{}
+Let $T$ be a normal operator on $V$, and let $v,w\in V$ with $\norm v=\norm
+w=2$, $Tv=3v$ and $Tw=4w$. Show that $\norm{T(v+w)}=10$.
+\end{axexercise}
+\solutionhead
+The vectors $v$ and $w$ are eigenvectors of the normal operator $T$ for the
+distinct eigenvalues $3$ and $4$, so they are orthogonal (Axler 7.22). Then $3v$
+and $4w$ are orthogonal too, and by Pythagoras
+\[
+  \norm{T(v+w)}^2=\norm{3v+4w}^2=9\norm v^2+16\norm w^2=36+64=100 .
+\]
+Therefore $\norm{T(v+w)}=10$.
+
+\begin{axexercise}{7A.24}{Minimal polynomial of the adjoint}
+Let $T\in\Lin(V)$ have the minimal polynomial
+$a_0+a_1z+\dots+a_{m-1}z^{m-1}+z^m$. Prove that the minimal polynomial of $T^*$
+is
+\[
+  \conj{a_0}+\conj{a_1}z+\dots+\conj{a_{m-1}}z^{m-1}+z^m .
+\]
+\end{axexercise}
+\solutionhead
+For a polynomial $p(z)=\sum_kc_kz^k$ write $\tilde p(z)=\sum_k\conj{c_k}z^k$.
+
+\emph{Step 1: $p(S)^*=\tilde p(S^*)$ for every $S\in\Lin(V)$.} By Axler 7.5(d)
+and induction, $(S^k)^*=(S^*)^k$. Then, by 7.5(a), (b) and (e),
+\[
+  p(S)^*=\Bigl(\sum_kc_kS^k\Bigr)^*=\sum_k\conj{c_k}(S^*)^k=\tilde p(S^*).
+\]
+
+\emph{Step 2: conclusion.} Let $p$ be the minimal polynomial of $T$. Then
+$\tilde p$ is monic of the same degree $m$, and $\tilde p(T^*)=p(T)^*=0$.
+
+Let $q\ne0$ be a polynomial with $q(T^*)=0$. By Step~1 for $S=T^*$, $\tilde
+q(T)=q(T^*)^*=0$. Since $\tilde q\ne0$ has the same degree as $q$, and $m$ is
+the least degree of a non-zero polynomial that vanishes at $T$, $\deg q\ge m$.
+
+So $\tilde p$ is a monic polynomial of least degree that vanishes at $T^*$;
+therefore it is the minimal polynomial of $T^*$.
+
+\begin{axexercise}{7A.25}{}
+Let $T\in\Lin(V)$. Prove that $T$ is diagonalisable if and only if $T^*$ is
+diagonalisable.
+\end{axexercise}
+\solutionhead
+It is enough to prove ``only if'': the other direction is this one applied to
+$T^*$, since $(T^*)^*=T$.
+
+Let $T$ be diagonalisable. By Axler 5.62 its minimal polynomial is
+\[
+  p(z)=(z-\lambda_1)\cdots(z-\lambda_m)
+\]
+with distinct $\lambda_1,\dots,\lambda_m\in\F$. By Exercise~7A.24 the minimal
+polynomial of $T^*$ is $\tilde p$, obtained by conjugating the coefficients.
+Conjugation respects sums and products, so
+\[
+  \tilde p(z)=(z-\conj{\lambda_1})\cdots(z-\conj{\lambda_m}).
+\]
+The numbers $\conj{\lambda_1},\dots,\conj{\lambda_m}$ are distinct. By Axler
+5.62 again, $T^*$ is diagonalisable.
+
+\begin{axexercise}{7A.26}{Operators of rank at most one}
+Fix $u,x\in V$ and define $T\in\Lin(V)$ by $Tv=\inner vux$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $V$ be a real vector space. Prove that $T$ is self-adjoint if and
+        only if the list $u,x$ is linearly dependent.
+  \item Prove that $T$ is normal if and only if the list $u,x$ is linearly
+        dependent.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+By Axler 7.3, $T^*w=\inner wxu$. If $u=0$ or $x=0$, then $T=0$, which is
+self-adjoint and normal, and the list $u,x$ is dependent. So we suppose from now
+on that $u\ne0$ and $x\ne0$. Then $u,x$ is dependent if and only if $x$ is a
+multiple of $u$.
+
+(a) \emph{``If''.} Let $x=cu$ with $c\in\R$. Then
+\[
+  Tv=\inner vu\,cu,\qquad T^*v=\inner v{cu}u=c\inner vuu .
+\]
+So $T=T^*$.
+
+\emph{``Only if''.} Let $T=T^*$. Compare the values at $u$:
+\[
+  Tu=\norm u^2x,\qquad T^*u=\inner uxu .
+\]
+Hence $x=\frac{\inner ux}{\norm u^2}\,u$ is a multiple of $u$.
+
+(b) For $v\in V$,
+\[
+  TT^*v=\inner vx\,Tu=\inner vx\norm u^2x,\qquad
+  T^*Tv=\inner vu\,T^*x=\inner vu\norm x^2u .
+\]
+
+\emph{``If''.} Let $x=cu$ with $c\in\F$. Then $\inner vxx=\conj c\inner
+vu\,cu=\abs c^2\inner vuu$ and $\norm x^2=\abs c^2\norm u^2$. So
+\[
+  TT^*v=\abs c^2\norm u^2\inner vuu=T^*Tv ,
+\]
+and $T$ is normal.
+
+\emph{``Only if''.} Let $T$ be normal. For $v=x$, the equality $TT^*x=T^*Tx$ is
+\[
+  \norm x^2\norm u^2x=\inner xu\norm x^2u .
+\]
+Divide by $\norm x^2\norm u^2\ne0$: $x=\frac{\inner xu}{\norm u^2}\,u$ is a
+multiple of $u$.
+
+\begin{axexercise}{7A.27}{Powers of a normal operator}
+Let $T\in\Lin(V)$ be normal. Prove that $\Ker T^k=\Ker T$ and $\Img T^k=\Img T$
+for every positive integer $k$.
+\end{axexercise}
+\solutionhead
+\emph{Kernels.} We use induction on $k$. For $k=1$ there is nothing to prove.
+Suppose that $\Ker T^k=\Ker T$.
+
+If $Tv=0$, then $T^{k+1}v=0$. So $\Ker T\subseteq\Ker T^{k+1}$.
+
+Conversely, let $T^{k+1}v=0$. Then $T^kv$ is in $\Ker T$, and also in $\Img T$.
+By Axler 7.21(c) the sum $\Ker T\oplus\Img T$ is direct, so $T^kv=0$. By the
+induction hypothesis $v\in\Ker T$. Therefore $\Ker T^{k+1}=\Ker T$.
+
+\emph{Images.} We have $\Img T^k\subseteq\Img T$, since $T^kv=T(T^{k-1}v)$. By
+rank--nullity and the first part,
+\[
+  \dim\Img T^k=\dim V-\dim\Ker T^k=\dim V-\dim\Ker T=\dim\Img T .
+\]
+A subspace with the same finite dimension is the whole space; therefore $\Img
+T^k=\Img T$.
+
+\begin{axexercise}{7A.28}{No double zero}
+Let $T\in\Lin(V)$ be normal and $\lambda\in\F$. Prove that the minimal
+polynomial of $T$ is not a polynomial multiple of $(x-\lambda)^2$.
+\end{axexercise}
+\solutionhead
+Suppose that the minimal polynomial is $p(x)=(x-\lambda)^2q(x)$ for some
+polynomial $q$. The operator $N=T-\lambda\id$ is normal (Axler 7.21(d)), and
+$N^2q(T)=p(T)=0$.
+
+So for every $v\in V$ the vector $q(T)v$ is in $\Ker N^2$. By Exercise~7A.27,
+$\Ker N^2=\Ker N$. Hence $Nq(T)v=0$ for every $v$; that is,
+\[
+  (T-\lambda\id)\,q(T)=0 .
+\]
+The polynomial $(x-\lambda)q(x)$ is monic, and its degree is $\deg p-1$. This
+contradicts the minimality of the degree of $p$.
+
+\begin{axexercise}{7A.29}{One orthonormal basis is not enough}
+Prove or give a counterexample: if $T\in\Lin(V)$ and there is an orthonormal
+basis $e_1,\dots,e_n$ of $V$ with $\norm{Te_k}=\norm{T^*e_k}$ for each
+$k=1,\dots,n$, then $T$ is normal.
+\end{axexercise}
+\solutionhead
+The statement is false. On $\F^2$, with the standard basis, let $T$ have the
+matrix
+\[
+  A=\begin{bmatrix}1&1\\-1&0\end{bmatrix},\qquad\text{so that}\qquad
+  A^*=\begin{bmatrix}1&-1\\1&0\end{bmatrix}.
+\]
+Then $Te_1=(1,-1)$, $Te_2=(1,0)$ and $T^*e_1=(1,1)$, $T^*e_2=(-1,0)$. So
+\[
+  \norm{Te_1}=\sqrt2=\norm{T^*e_1},\qquad\norm{Te_2}=1=\norm{T^*e_2}.
+\]
+But
+\[
+  AA^*=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}\ne
+  \begin{bmatrix}2&1\\1&1\end{bmatrix}=A^*A ,
+\]
+so $T$ is not normal.
+
+This agrees with Axler 7.20, where $\norm{Tv}=\norm{T^*v}$ is required for all
+$v$: for $v=(1,1)$, $Tv=(2,-1)$ and $T^*v=(0,1)$ have different norms.
 
 \begin{axexercise}{7A.30}{}
-If $T\in\Lin(\F^3)$ is normal, $T(1,1,1)=(2,2,2)$ and $z\in\Ker T$, then
-$z_1+z_2+z_3=0$.
+Let $T\in\Lin(\F^3)$ be normal with $T(1,1,1)=(2,2,2)$, and let
+$(z_1,z_2,z_3)\in\Ker T$. Prove that $z_1+z_2+z_3=0$.
 \end{axexercise}
 \solutionhead
-$z$ (if non-zero) and $(1,1,1)$ are eigenvectors for the distinct
-eigenvalues $0$ and $2$, hence orthogonal.
+Let $z=(z_1,z_2,z_3)$. If $z=0$, the claim holds. Let $z\ne0$. Then $z$ is an
+eigenvector of $T$ for the eigenvalue $0$, and $(1,1,1)$ is an eigenvector for
+the eigenvalue $2$. By Axler 7.22 they are orthogonal:
+\[
+  0=\inner z{(1,1,1)}=z_1+z_2+z_3 .
+\]
 
-\begin{axexercise}{7A.31}{}
-On the span $V$ of $1,\cos kx,\sin kx$ ($k\le n$) in $C[-\pi,\pi]$:
-$D^*=-D$, and $D^2$ is self-adjoint.
+\begin{axexercise}{7A.31}{Derivatives of trigonometric polynomials}
+Let $n$ be a positive integer. In the space of continuous real-valued functions
+on $[-\pi,\pi]$ with the inner product $\inner fg=\int_{-\pi}^\pi fg$, let
+\[
+  V=\spn(1,\cos x,\cos2x,\dots,\cos nx,\sin x,\sin2x,\dots,\sin nx).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Define $D\in\Lin(V)$ by $Df=f'$. Show that $D^*=-D$. Conclude that $D$
+        is normal but not self-adjoint.
+  \item Define $T\in\Lin(V)$ by $Tf=f''$. Show that $T$ is self-adjoint.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$D$ maps $V$ into $V$. For $f,g\in V$, integration by parts gives
-$\inner{Df}g=[fg]_{-\pi}^\pi-\inner f{Dg}$, and the bracket vanishes as
-$f$, $g$ are $2\pi$-periodic. So $D^*=-D$, which commutes with $D$; $D$
-is normal, and not self-adjoint since $D\ne0$. $(D^2)^*=(D^*)^2=D^2$.
+The derivative of $\cos kx$ is $-k\sin kx$, and that of $\sin kx$ is $k\cos kx$.
+So $D$ maps $V$ into $V$.
 
-\begin{axexercise}{7A.32}{}
-Under $w\mapsto\varphi_w=\inner\cdot w$, $T'$ corresponds to $T^*$:
-$T'(\varphi_w)=\varphi_{T^*w}$.
+(a) Let $f,g\in V$. Integration by parts gives
+\[
+  \inner{Df}g=\int_{-\pi}^\pi f'g=f(\pi)g(\pi)-f(-\pi)g(-\pi)
+  -\int_{-\pi}^\pi fg' .
+\]
+Each function in the list that spans $V$ has the same value at $\pi$ and at
+$-\pi$; so this holds for all functions in $V$, and the difference
+$f(\pi)g(\pi)-f(-\pi)g(-\pi)$ is $0$. Hence $\inner{Df}g=\inner f{-Dg}$ for all
+$f,g\in V$; therefore $D^*=-D$.
+
+Then $DD^*=-D^2=D^*D$, so $D$ is normal. If $D$ were self-adjoint, then
+$D=D^*=-D$ and $D=0$. But $D(\sin x)=\cos x\ne0$. So $D$ is not self-adjoint.
+
+(b) We have $T=D^2$, so $T^*=(D^*)^2=(-D)^2=D^2=T$.
+
+\begin{axexercise}{7A.32}{The adjoint and the dual map}
+Let $T\in\Lin(V,W)$. For $w\in W$ let $\varphi_w\in W'$ be the linear functional
+$\varphi_w(z)=\inner zw$, and for $v\in V$ let $\varphi_v\in V'$ be the linear
+functional $\varphi_v(u)=\inner uv$ (Axler 6.58). Show that
+\[
+  T'(\varphi_w)=\varphi_{T^*w}\qquad\text{for all }w\in W .
+\]
 \end{axexercise}
 \solutionhead
-$T'(\varphi_w)(v)=\varphi_w(Tv)=\inner{Tv}w=\inner v{T^*w}=
-\varphi_{T^*w}(v)$.
+Both sides are linear functionals on $V$. The dual map is defined by
+$T'(\varphi)=\varphi\circ T$ (Axler 3.118). So for every $u\in V$
+\[
+  \bigl(T'(\varphi_w)\bigr)(u)=\varphi_w(Tu)=\inner{Tu}w=\inner u{T^*w}
+  =\varphi_{T^*w}(u).
+\]
+Therefore $T'(\varphi_w)=\varphi_{T^*w}$.
+
+In words: if $w$ is identified with $\varphi_w$, and $v$ with $\varphi_v$, the
+adjoint $T^*\colon W\to V$ becomes the dual map $T'\colon W'\to V'$.
 
 \subsection*{Section 7B}
 
-\begin{axexercise}{7B.1--7B.4}{}
-Over $\C$, a normal $T$ is self-adjoint iff its eigenvalues are real, a
-multiple of $\id$ if it has one eigenvalue, an orthogonal projection iff
-its eigenvalues lie in $\{0,1\}$, and skew iff they are imaginary.
-\end{axexercise}
-\solutionhead
-Take an orthonormal basis of eigenvectors, $Te_k=\lambda_ke_k$
-(Theorem~\bookref{normal:thm:complex-spectral}). Then $T^*e_k=
-\conj{\lambda_k}e_k$. So $T^*=T$ iff all $\lambda_k$ are real, and
-$T^*=-T$ iff all are imaginary. If all $\lambda_k=\lambda$, $T=\lambda\id$.
-If all lie in $\{0,1\}$, $T=P_U$ with $U$ the span of the $e_k$ with
-$\lambda_k=1$, since the others span $U^\perp$. Conversely $P_U^2=P_U$
-forces eigenvalues in $\{0,1\}$.
+Let $\F=\C$ and let $T$ be normal. By the complex spectral theorem (Axler 7.31)
+there are an orthonormal basis $e_1,\dots,e_n$ of $V$ and
+$\lambda_1,\dots,\lambda_n\in\C$ with
+\begin{equation}
+\label{ax7:eq:diagonal}
+  Te_k=\lambda_ke_k,\qquad T^*e_k=\conj{\lambda_k}\,e_k\qquad(k=1,\dots,n);
+\end{equation}
+the second formula is Axler 7.21(e). The matrix of $T$ in this basis is
+diagonal, so the eigenvalues of $T$ are exactly the numbers
+$\lambda_1,\dots,\lambda_n$ (Axler 5.41). For a polynomial $p$ we have
+$p(T)e_k=p(\lambda_k)e_k$.
 
-\begin{axexercise}{7B.5}{}
-Prove or refute: a diagonalisable operator on $\C^3$ is normal.
-\end{axexercise}
-\solutionhead
-False: $\begin{bsmallmatrix}1&1&0\\0&2&0\\0&0&3\end{bsmallmatrix}$ has
-three distinct eigenvalues, but the eigenvectors $e_1$ (for $1$) and
-$(1,1,0)$ (for $2$) are not orthogonal.
+If $T$ is self-adjoint, then \eqref{ax7:eq:diagonal} holds for $\F=\R$ and for
+$\F=\C$, with real $\lambda_k$ (Axler 7.29, 7.31 and 7.12).
 
-\begin{axexercise}{7B.6--7B.7}{}
-Over $\C$, a normal $T$ with $T^9=T^8$ is self-adjoint with $T^2=T$; this
-fails without normality.
-\end{axexercise}
-\solutionhead
-Eigenvalues satisfy $\lambda^9=\lambda^8$, so lie in $\{0,1\}$, and
-7B.3 gives $T=P_U$. Without normality, $T=E_{12}$ on $\C^2$ has
-$T^9=T^8=0$ and $T^2=0\ne T$.
+One step of the proof of 7.31 is used several times below; we state it as a
+lemma, for both fields.
 
-\begin{axexercise}{7B.8}{}
-Over $\C$, $T$ is normal iff every eigenvector of $T$ is one of $T^*$.
-\end{axexercise}
-\solutionhead
-Normal operators have this property
-(Proposition~\bookref{normal:prop:normal}). Conversely induct on
-$\dim V$. Take a unit eigenvector $v$ of $T$; then $T^*v=\mu v$, and
-$U=v^\perp$ is $T$-invariant: for $u\perp v$,
-$\inner{Tu}v=\inner u{T^*v}=\conj\mu\inner uv=0$. An eigenvector $u\in U$
-of $T|_U$ satisfies $T^*u=\mu'u\in U$, so $(T|_U)^*u=P_UT^*u=\mu'u$:
-$T|_U$ has the same property. By induction $U$ has an orthonormal basis
-of eigenvectors; adding $v$ gives one of $V$, and $T$ is normal.
+\begin{lemma}[Normal and triangular implies diagonal]
+\label{ax7:lem:triangular}
+Let $T\in\Lin(V)$ be normal, and let $e_1,\dots,e_n$ be an orthonormal basis of
+$V$ in which the matrix $A$ of $T$ is upper triangular. Then $A$ is diagonal.
+\end{lemma}
 
-\begin{axexercise}{7B.9--7B.12}{}
-Over $\C$: $T$ is normal iff $T^*=p(T)$ for a polynomial $p$; normal
-operators have square roots; self-adjoint operators (over $\R$ or $\C$)
-have cube roots; if $T$ is normal and $ST=TS$, then $ST^*=T^*S$.
-\end{axexercise}
-\solutionhead
-If $T^*=p(T)$, $T^*$ commutes with $T$. For the rest take an orthonormal
-basis of eigenvectors, $Te_k=\lambda_ke_k$, with distinct eigenvalues
-$\mu_1,\dots,\mu_m$.
+\begin{proof}
+We show by induction on $j$ that row $j$ of $A$ is $0$ outside the diagonal.
+Suppose that this holds for the rows $1,\dots,j-1$ (for $j=1$ nothing is
+supposed).
 
-7B.9: by Lagrange interpolation there is $p$ with $p(\mu_j)=\conj{\mu_j}$;
-then $p(T)e_k=\conj{\lambda_k}e_k=T^*e_k$.
-
-7B.10--7B.11: let $Re_k=r_ke_k$ with $r_k^2=\lambda_k$ (any complex square
-root), or with $r_k^3=\lambda_k$ the real cube root of the real
-$\lambda_k$ in the self-adjoint case (real spectral theorem over $\R$).
-
-7B.12: $S$ commutes with $T$, hence with $p(T)=T^*$.
-
-\begin{axexercise}{7B.13}{}
-Prove the complex spectral theorem from Schur's theorem for the commuting
-pair $T$, $T^*$.
-\end{axexercise}
-\solutionhead
-By 6B.20 there is an orthonormal basis in which $T$ and $T^*$ both have
-upper-triangular matrices. The matrix of $T^*$ is the conjugate transpose
-of that of $T$, so the matrix of $T$ is also lower triangular: it is
-diagonal.
-
-\begin{axexercise}{7B.14--7B.15}{}
-Over $\R$ (resp.\ $\C$), $T$ is self-adjoint (resp.\ normal) iff the
-eigenspaces are pairwise orthogonal and their sum is $V$.
-\end{axexercise}
-\solutionhead
-The spectral theorems give an orthonormal basis of eigenvectors; group it
-by eigenvalue. Conversely, orthonormal bases of the pairwise orthogonal
-eigenspaces together form an orthonormal basis of eigenvectors of $V$, in
-which the matrix is diagonal (and real over $\R$ since eigenvalues lie in
-$\F$), hence self-adjoint over $\R$, normal over $\C$.
-
-\begin{axexercise}{7B.16--7B.17}{}
-Over $\C$ (resp.\ $\R$), a family $\mathcal E$ has a common orthonormal
-basis of eigenvectors iff its elements are commuting normal (resp.\
-self-adjoint) operators.
-\end{axexercise}
-\solutionhead
-Diagonal matrices commute, and in an orthonormal basis they give normal
-(and over $\R$ self-adjoint) operators. Conversely induct on $\dim V$, as
-in 5E.2. If some $S\in\mathcal E$ is not scalar, its eigenspaces $E_k$
-are pairwise orthogonal with sum $V$, have smaller dimension, and are
-invariant under each $T\in\mathcal E$. The restrictions $T|_{E_k}$ are
-normal (resp.\ self-adjoint) by 7B.20 (resp.\ 7B.19) and commute. By
-induction each $E_k$ has a common orthonormal basis of eigenvectors; their
-union is one for $V$.
-
-\begin{axexercise}{7B.18}{}
-A real $T$ and $b^2<4c$ with $T^2+bT+c\id$ not invertible.
-\end{axexercise}
-\solutionhead
-The rotation $T(x,y)=(-y,x)$ with $b=0$, $c=1$: $T^2+\id=0$.
-
-\begin{axexercise}{7B.19--7B.20}{}
-If $U$ is invariant under a self-adjoint (resp.\ normal) $T$, then
-$U^\perp$ is invariant, and $T|_U$, $T|_{U^\perp}$ are self-adjoint (resp.\
-normal); for $T$ normal also $T^*(U)\subseteq U$ and $(T|_U)^*=T^*|_U$.
-\end{axexercise}
-\solutionhead
-\emph{Self-adjoint.} $U^\perp$ is $T^*=T$-invariant by 7A.4, and
-$\inner{Tu}{u'}=\inner u{Tu'}$ holds in particular on $U$ and on $U^\perp$.
-
-\emph{Normal, Step 1.} Extend an orthonormal basis of $U$ to one of $V$.
-The matrix of $T$ is $\begin{bsmallmatrix}A&B\\0&C\end{bsmallmatrix}$. For
-the first $m=\dim U$ basis vectors, $\sum_{j\le m}\norm{Te_j}^2=\norm
-A_F^2$ (columns) and $\sum_{j\le m}\norm{T^*e_j}^2=\norm A_F^2+\norm B_F^2$
-(rows). Normality equates them, so $B=0$ and $U^\perp$ is invariant.
-
-\emph{Step 2.} The matrix of $T^*$ is then block diagonal too, so
-$T^*(U)\subseteq U$. For $u,u'\in U$,
-$\inner{Tu}{u'}=\inner u{T^*u'}$ with $T^*u'\in U$: $(T|_U)^*=T^*|_U$.
-Then $T|_U$ commutes with its adjoint; likewise on $U^\perp$.
-
-\begin{axexercise}{7B.21--7B.22}{}
-If $T$ is self-adjoint with eigenvalues exactly $2$ and $3$, then
-$T^2-5T+6\id=0$; not so for an arbitrary $T\in\Lin(\C^3)$.
-\end{axexercise}
-\solutionhead
-$T$ is diagonalisable with eigenvalues $2$, $3$, so
-$m_T=(z-2)(z-3)=z^2-5z+6$. For 7B.22, $T=\begin{bsmallmatrix}2&1&0\\
-0&2&0\\0&0&3\end{bsmallmatrix}$: $(T-2\id)(T-3\id)e_2=(T-2\id)(e_1-e_2)=
--e_1\ne0$.
-
-\begin{axexercise}{7B.23}{}
-If $T$ is self-adjoint, $\norm v=1$ and $\norm{Tv-\lambda v}<\epsilon$,
-some eigenvalue $\lambda'$ has $\abs{\lambda-\lambda'}<\epsilon$.
-\end{axexercise}
-\solutionhead
-With an orthonormal basis of eigenvectors, $Te_k=\lambda_ke_k$, and
-$v=\sum a_ke_k$,
+In column $j$, the entries $A_{ij}$ with $i<j$ are then $0$, and the entries
+with $i>j$ are $0$ because $A$ is upper triangular. So by \eqref{ax7:eq:matrix}
 \[
-  \epsilon^2>\norm{Tv-\lambda v}^2=\sum_k\abs{\lambda_k-\lambda}^2
-  \abs{a_k}^2\ge\min_k\abs{\lambda_k-\lambda}^2\sum_k\abs{a_k}^2
-  =\min_k\abs{\lambda_k-\lambda}^2.
+  \norm{Te_j}^2=\abs{A_{jj}}^2 .
+\]
+In row $j$, the entries $A_{jk}$ with $k<j$ are $0$. So by
+\eqref{ax7:eq:adjoint-matrix}
+\[
+  \norm{T^*e_j}^2=\abs{A_{jj}}^2+\sum_{k>j}\abs{A_{jk}}^2 .
+\]
+Since $T$ is normal, the two norms are equal (Axler 7.20). Therefore $A_{jk}=0$
+for every $k>j$.
+\end{proof}
+
+\begin{axexercise}{7B.1}{Real eigenvalues}
+Prove that a normal operator on a complex inner product space is self-adjoint if
+and only if all its eigenvalues are real.
+\end{axexercise}
+\solutionhead
+Let $T$ be normal, and use the basis of \eqref{ax7:eq:diagonal}. The operators
+$T$ and $T^*$ are equal if and only if they agree on the basis, that is, if and
+only if $\lambda_k=\conj{\lambda_k}$ for every $k$. This says that every
+eigenvalue $\lambda_k$ is real.
+
+\begin{axexercise}{7B.2}{Only one eigenvalue}
+Let $\F=\C$, and let $T\in\Lin(V)$ be normal with only one eigenvalue. Prove
+that $T$ is a scalar multiple of the identity.
+\end{axexercise}
+\solutionhead
+Let $\lambda$ be the only eigenvalue. In \eqref{ax7:eq:diagonal} every
+$\lambda_k$ is an eigenvalue, so $\lambda_k=\lambda$ and $Te_k=\lambda e_k$ for
+every $k$. The operators $T$ and $\lambda\id$ agree on a basis; therefore
+$T=\lambda\id$.
+
+\begin{axexercise}{7B.3}{Eigenvalues $0$ and $1$}
+Let $\F=\C$ and let $T\in\Lin(V)$ be normal. Prove that the set of eigenvalues
+of $T$ is contained in $\{0,1\}$ if and only if there is a subspace $U$ of $V$
+with $T=P_U$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} In \eqref{ax7:eq:diagonal} let every $\lambda_k$ be $0$ or
+$1$, and let $U=\spn(e_k:\lambda_k=1)$. For $v\in V$ we have
+$v=\sum_{k=1}^n\inner v{e_k}e_k$, so
+\[
+  Tv=\sum_{k=1}^n\lambda_k\inner v{e_k}e_k
+  =\sum_{\lambda_k=1}\inner v{e_k}e_k=P_Uv
+\]
+by Axler 6.57(i). Therefore $T=P_U$.
+
+\emph{``If''.} Let $T=P_U$ and $Tv=\lambda v$ with $v\ne0$. Since $P_U^2=P_U$
+(Axler 6.57(g)),
+\[
+  \lambda^2v=T^2v=Tv=\lambda v ,
+\]
+so $\lambda^2=\lambda$; therefore $\lambda\in\{0,1\}$.
+
+\begin{axexercise}{7B.4}{Imaginary eigenvalues}
+Prove that a normal operator on a complex inner product space is skew (it equals
+the negative of its adjoint) if and only if all its eigenvalues are purely
+imaginary (their real part is $0$).
+\end{axexercise}
+\solutionhead
+Let $T$ be normal, with the basis of \eqref{ax7:eq:diagonal}. The equation
+$T^*=-T$ holds if and only if it holds on the basis, that is, if and only if
+$\conj{\lambda_k}=-\lambda_k$ for every $k$.
+
+Since $\lambda_k+\conj{\lambda_k}=2\Re\lambda_k$, this means $\Re\lambda_k=0$
+for every $k$. The numbers $\lambda_k$ are all the eigenvalues of $T$, which
+proves the claim.
+
+\begin{axexercise}{7B.5}{Diagonalisable is not enough}
+Prove or give a counterexample: if $T\in\Lin(\C^3)$ is diagonalisable, then $T$
+is normal (with respect to the usual inner product).
+\end{axexercise}
+\solutionhead
+The statement is false. Let $T(x,y,z)=(x+y,2y,3z)$. Then
+\[
+  T(1,0,0)=(1,0,0),\qquad T(1,1,0)=(2,2,0),\qquad T(0,0,1)=(0,0,3).
+\]
+So $T$ has the three distinct eigenvalues $1,2,3$, and $T$ is diagonalisable
+(Axler 5.58).
+
+The eigenvectors $(1,0,0)$ for $1$ and $(1,1,0)$ for $2$ have the inner product
+$1\ne0$. Eigenvectors of a normal operator for distinct eigenvalues are
+orthogonal (Axler 7.22); therefore $T$ is not normal.
+
+\begin{axexercise}{7B.6}{}
+Let $V$ be a complex inner product space, and let $T\in\Lin(V)$ be a normal
+operator with $T^9=T^8$. Prove that $T$ is self-adjoint and $T^2=T$.
+\end{axexercise}
+\solutionhead
+With the basis of \eqref{ax7:eq:diagonal}, $T^9e_k=T^8e_k$ says
+$\lambda_k^9=\lambda_k^8$, that is, $\lambda_k^8(\lambda_k-1)=0$. So each
+$\lambda_k$ is $0$ or $1$.
+
+These numbers are real, so $T$ is self-adjoint (Exercise~7B.1). Moreover
+$\lambda_k^2=\lambda_k$, so $T^2e_k=Te_k$ for every $k$; therefore $T^2=T$.
+
+\begin{axexercise}{7B.7}{}
+Give an example of an operator $T$ on a complex vector space with $T^9=T^8$ but
+$T^2\ne T$.
+\end{axexercise}
+\solutionhead
+Let $T(w,z)=(z,0)$ on $\C^2$. Then $T^2(w,z)=T(z,0)=(0,0)$. So $T^2=0$, and
+$T^9=T^8=0$. But $T\ne0$, so $T^2\ne T$.
+
+By Exercise~7B.6 this $T$ is not normal.
+
+\begin{axexercise}{7B.8}{Eigenvectors of $T$ and of $T^*$}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that $T$ is normal if and only if every
+eigenvector of $T$ is also an eigenvector of $T^*$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} If $T$ is normal and $Tv=\lambda v$, then
+$T^*v=\conj\lambda v$ (Axler 7.21(e)).
+
+\emph{``If''.} We prove by induction on $n=\dim V$: if every eigenvector of $T$
+is an eigenvector of $T^*$, then $V$ has an orthonormal basis of eigenvectors of
+$T$. By Axler 7.31, $T$ is then normal.
+
+For $n=1$ every non-zero vector is an eigenvector. Let $n\ge2$, and suppose that
+the statement holds in dimension $n-1$.
+
+\emph{Step 1: a first eigenvector.} Since $\F=\C$, $T$ has an eigenvector (Axler
+5.19), and we may choose it with norm $1$: $Te_1=\lambda e_1$. By hypothesis
+$T^*e_1=\mu e_1$ for some $\mu\in\C$.
+
+\emph{Step 2: the complement is invariant under $T$ and $T^*$.} Let
+$U=\{e_1\}^\perp$, a subspace of dimension $n-1$. For $u\in U$,
+\begin{align*}
+  \inner{Tu}{e_1}&=\inner u{T^*e_1}=\conj\mu\inner u{e_1}=0,\\
+  \inner{T^*u}{e_1}&=\inner u{Te_1}=\conj\lambda\inner u{e_1}=0 .
+\end{align*}
+So $Tu\in U$ and $T^*u\in U$.
+
+\emph{Step 3: the restriction has the same property.} For $u,w\in U$ we have
+$\inner{Tu}w=\inner u{T^*w}$ with $T^*w\in U$. So the adjoint of $T|_U$ is
+$T^*|_U$.
+
+Let $u\in U$ be an eigenvector of $T|_U$. It is an eigenvector of $T$, hence of
+$T^*$, and so of $T^*|_U=(T|_U)^*$.
+
+\emph{Step 4: conclusion.} By the induction hypothesis $U$ has an orthonormal
+basis $e_2,\dots,e_n$ of eigenvectors of $T|_U$. These vectors are orthogonal to
+$e_1$. Therefore $e_1,e_2,\dots,e_n$ is an orthonormal basis of $V$ of
+eigenvectors of $T$.
+
+\begin{axexercise}{7B.9}{The adjoint as a polynomial in $T$}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that $T$ is normal if and only if there is
+a polynomial $p\in\Poly(\C)$ with $T^*=p(T)$.
+\end{axexercise}
+\solutionhead
+\emph{``If''.} If $T^*=p(T)$, then $T^*$ commutes with $T$, because $T$ commutes
+with all its powers and with their linear combinations.
+
+\emph{``Only if''.} Let $T$ be normal, with the basis of
+\eqref{ax7:eq:diagonal}, and let $\mu_1,\dots,\mu_m$ be its distinct
+eigenvalues. By Exercise~4.7 (interpolation) there is $p\in\Poly(\C)$ with
+\[
+  p(\mu_j)=\conj{\mu_j}\qquad(j=1,\dots,m).
+\]
+Each $\lambda_k$ is one of the $\mu_j$. So $p(T)e_k=p(\lambda_k)e_k
+=\conj{\lambda_k}e_k=T^*e_k$ for every $k$; therefore $p(T)=T^*$.
+
+\begin{axexercise}{7B.10}{Square roots of normal operators}
+Let $V$ be a complex inner product space. Prove that every normal operator $T$
+on $V$ has a square root, that is, an operator $S\in\Lin(V)$ with $S^2=T$.
+\end{axexercise}
+\solutionhead
+Take the basis of \eqref{ax7:eq:diagonal}. Every complex number has a complex
+square root; choose $r_k\in\C$ with $r_k^2=\lambda_k$ for each $k$. By the
+linear map lemma (Axler 3.4) there is $S\in\Lin(V)$ with $Se_k=r_ke_k$ for every
+$k$. Then
+\[
+  S^2e_k=r_k^2e_k=\lambda_ke_k=Te_k ,
+\]
+and therefore $S^2=T$.
+
+\begin{axexercise}{7B.11}{Cube roots of self-adjoint operators}
+Prove that every self-adjoint operator $T$ on $V$ has a cube root, that is, an
+operator $S\in\Lin(V)$ with $S^3=T$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be an orthonormal basis with $Te_k=\lambda_ke_k$; it exists
+for $\F=\R$ and for $\F=\C$, and the $\lambda_k$ are real. Every real number has
+a real cube root. So let $r_k\in\R$ with $r_k^3=\lambda_k$, and let
+$S\in\Lin(V)$ with $Se_k=r_ke_k$ for every $k$. Then $S^3e_k=r_k^3e_k=Te_k$;
+therefore $S^3=T$.
+
+\begin{axexercise}{7B.12}{Fuglede's theorem}
+Let $V$ be complex and let $T\in\Lin(V)$ be normal. Prove that if $S\in\Lin(V)$
+commutes with $T$, then $S$ commutes with $T^*$.
+\end{axexercise}
+\solutionhead
+By Exercise~7B.9 there is a polynomial $p(z)=\sum_{j=0}^mc_jz^j$ with
+$T^*=p(T)$.
+
+From $ST=TS$ we get $ST^j=T^jS$ for every $j\ge0$, by induction:
+$ST^{j+1}=(ST^j)T=T^jST=T^{j+1}S$. Hence
+\[
+  ST^*=\sum_{j=0}^mc_jST^j=\sum_{j=0}^mc_jT^jS=T^*S .
 \]
 
-\begin{axexercise}{7B.24}{}
-On a vector space $U$ without inner product: over $\R$, $T$ is
-diagonalisable iff some matrix of $T$ is symmetric; over $\C$, iff some
-matrix commutes with its conjugate transpose.
+\begin{axexercise}{7B.13}{Another proof of the complex spectral theorem}
+Let $\F=\C$ and let $T\in\Lin(V)$ be normal. Without the complex spectral
+theorem, use Schur's theorem for commuting operators (Exercise~6B.20 with
+$\mathcal E=\{T,T^*\}$) to prove that $T$ has a diagonal matrix in some
+orthonormal basis of $V$.
 \end{axexercise}
 \solutionhead
-Diagonal matrices have both properties. Conversely, given such a matrix
-in a basis $u_1,\dots,u_n$, define the inner product making this basis
-orthonormal. The matrix of $T^*$ is then the (conjugate) transpose, so $T$
-is self-adjoint (resp.\ normal), and the spectral theorem diagonalises it.
+Since $T$ is normal, the elements of $\mathcal E=\{T,T^*\}$ commute. By
+Exercise~6B.20 there is an orthonormal basis of $V$ in which both $T$ and $T^*$
+have upper-triangular matrices.
 
-\begin{axexercise}{7B.25}{}
-If $Te_k=\lambda_ke_k$ for an orthonormal basis, then
-$T^\dagger e_k=e_k/\lambda_k$ if $\lambda_k\ne0$ and $0$ otherwise.
+Let $A$ be the matrix of $T$ in this basis. The basis is orthonormal, so the
+matrix of $T^*$ is $A^*$ (Axler 7.9). The conjugate transpose of the
+upper-triangular matrix $A^*$ is $A$, so $A$ is lower triangular.
+
+Hence $A$ is upper triangular and lower triangular; therefore $A$ is diagonal.
+
+\begin{axexercise}{7B.14}{Eigenspaces, over $\R$}
+Let $\F=\R$ and $T\in\Lin(V)$, and let $\lambda_1,\dots,\lambda_m$ be the
+distinct eigenvalues of $T$. Prove that $T$ is self-adjoint if and only if
+eigenvectors of $T$ for distinct eigenvalues are always orthogonal and
+\[
+  V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T).
+\]
 \end{axexercise}
 \solutionhead
-$\Ker T=\spn(e_k:\lambda_k=0)$ and $\Img T=\spn(e_k:\lambda_k\ne0)=
-(\Ker T)^\perp$. If $\lambda_k\ne0$, $e_k/\lambda_k\in(\Ker T)^\perp$ is
-sent by $T$ to $e_k=P_{\Img T}e_k$. If $\lambda_k=0$, $e_k\in
-(\Img T)^\perp=\Ker T^\dagger$ (6C.20).
+\emph{``Only if''.} Let $T$ be self-adjoint. Then $T$ is normal, so eigenvectors
+for distinct eigenvalues are orthogonal (Axler 7.22). By the real spectral
+theorem (Axler 7.29) $T$ is diagonalisable; hence $V$ is the direct sum of the
+eigenspaces (Axler 5.55).
+
+\emph{``If''.} Choose an orthonormal basis of each eigenspace (Axler 6.35), and
+put these bases together in one list. Two vectors of the list are orthogonal: in
+the same eigenspace by the choice of its basis, in different eigenspaces by
+hypothesis.
+
+So the list is orthonormal, and it spans the sum of the eigenspaces, which is
+$V$. Hence $V$ has an orthonormal basis of eigenvectors of $T$; therefore $T$ is
+self-adjoint (Axler 7.29).
+
+\begin{axexercise}{7B.15}{Eigenspaces, over $\C$}
+Let $\F=\C$ and $T\in\Lin(V)$, and let $\lambda_1,\dots,\lambda_m$ be the
+distinct eigenvalues of $T$. Prove that $T$ is normal if and only if
+eigenvectors of $T$ for distinct eigenvalues are always orthogonal and
+\[
+  V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T).
+\]
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let $T$ be normal. Eigenvectors for distinct eigenvalues are
+orthogonal (Axler 7.22). By the complex spectral theorem (Axler 7.31) $T$ is
+diagonalisable; hence $V$ is the direct sum of the eigenspaces (Axler 5.55).
+
+\emph{``If''.} As in the second part of Exercise~7B.14, where the field plays no
+role, orthonormal bases of the eigenspaces form together an orthonormal basis of
+$V$ of eigenvectors of $T$. By Axler 7.31, $T$ is normal.
+
+\begin{axexercise}{7B.16}{Commuting normal operators}
+Let $\F=\C$ and $\mathcal E\subseteq\Lin(V)$. Prove that there is an orthonormal
+basis of $V$ in which every element of $\mathcal E$ has a diagonal matrix if and
+only if $S$ and $T$ are commuting normal operators for all $S,T\in\mathcal E$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} If all the elements of $\mathcal E$ have diagonal matrices
+in one orthonormal basis, each of them is normal (Axler 7.31). Diagonal matrices
+commute, so any two elements of $\mathcal E$ commute (Axler 5.74).
+
+\emph{``If''.} Since the elements of $\mathcal E$ commute, Exercise~6B.20 gives
+an orthonormal basis of $V$ in which every element of $\mathcal E$ has an
+upper-triangular matrix. Each element is normal; therefore its matrix in this
+basis is diagonal, by \cref{ax7:lem:triangular}.
+
+\begin{axexercise}{7B.17}{Commuting self-adjoint operators}
+Let $\F=\R$ and $\mathcal E\subseteq\Lin(V)$. Prove that there is an orthonormal
+basis of $V$ in which every element of $\mathcal E$ has a diagonal matrix if and
+only if $S$ and $T$ are commuting self-adjoint operators for all
+$S,T\in\mathcal E$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} If all the elements of $\mathcal E$ have diagonal matrices
+in one orthonormal basis, each of them is self-adjoint (Axler 7.29), and any two
+of them commute, because diagonal matrices commute.
+
+\emph{``If''.} Over $\R$, Exercise~6B.20 is not available. We first find a basis
+that diagonalises all the operators, and then make it orthonormal.
+
+\emph{Step 1: a common basis of eigenvectors.} Every element of $\mathcal E$ is
+diagonalisable, by the real spectral theorem. The elements commute, so by
+Exercise~5E.2 there is a basis $v_1,\dots,v_n$ of $V$ in which every element of
+$\mathcal E$ has a diagonal matrix.
+
+\emph{Step 2: an orthonormal basis.} Apply Gram--Schmidt to $v_1,\dots,v_n$. The
+result is an orthonormal basis $e_1,\dots,e_n$ of $V$ with
+\[
+  \spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)\qquad(k=1,\dots,n).
+\]
+Let $T\in\mathcal E$. These subspaces are invariant under $T$, because they are
+spanned by eigenvectors. So the matrix of $T$ in the basis $e_1,\dots,e_n$ is
+upper triangular (Axler 5.39).
+
+\emph{Step 3: the matrices are diagonal.} A self-adjoint operator is normal;
+therefore, by \cref{ax7:lem:triangular}, the matrix of every $T\in\mathcal E$ in
+the orthonormal basis $e_1,\dots,e_n$ is diagonal.
+
+\begin{axexercise}{7B.18}{A hypothesis that is needed}
+Give an example of a real inner product space $V$, an operator $T\in\Lin(V)$ and
+$b,c\in\R$ with $b^2<4c$ such that $T^2+bT+c\id$ is not invertible.
+\end{axexercise}
+\solutionhead
+Let $T(x,y)=(-y,x)$ on $\R^2$, $b=0$ and $c=1$; here $b^2=0<4=4c$. Then
+$T^2(x,y)=(-x,-y)$, so
+\[
+  T^2+bT+c\id=T^2+\id=0 ,
+\]
+which is not invertible. This does not contradict Axler 7.26, because $T$ is not
+self-adjoint.
+
+\begin{axexercise}{7B.19}{Restrictions of a self-adjoint operator}
+Let $T\in\Lin(V)$ be self-adjoint and let $U$ be a subspace of $V$ that is
+invariant under $T$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $U^\perp$ is invariant under $T$;
+  \item $T|_U\in\Lin(U)$ is self-adjoint;
+  \item $T|_{U^\perp}\in\Lin(U^\perp)$ is self-adjoint.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) By Exercise~7A.4, $U^\perp$ is invariant under $T^*$, and $T^*=T$.
+
+(b) For all $u,w\in U$, $\inner{T|_Uu}w=\inner{Tu}w=\inner u{Tw}=\inner
+u{T|_Uw}$. Therefore $(T|_U)^*=T|_U$.
+
+(c) By (a), $U^\perp$ is a subspace invariant under $T$. Apply (b) to $U^\perp$
+in place of $U$.
+
+\begin{axexercise}{7B.20}{Restrictions of a normal operator}
+Let $T\in\Lin(V)$ be normal and let $U$ be a subspace of $V$ that is invariant
+under $T$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $U^\perp$ is invariant under $T$;
+  \item $U$ is invariant under $T^*$;
+  \item $(T|_U)^*=(T^*)|_U$;
+  \item $T|_U\in\Lin(U)$ and $T|_{U^\perp}\in\Lin(U^\perp)$ are normal
+  operators.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) If $U=\{0\}$, then $U^\perp=V$ is invariant. Let $U\ne\{0\}$, and let
+$e_1,\dots,e_m$ be an orthonormal basis of $U$, extended to an orthonormal basis
+$e_1,\dots,e_n$ of $V$. Let $A$ be the matrix of $T$ in this basis. We compare
+the sums of $\norm{Te_k}^2$ and of $\norm{T^*e_k}^2$ over $k\le m$.
+
+\emph{Columns.} For $k\le m$ the vector $Te_k$ is in $U$, so $A_{jk}=0$ for
+$j>m$. By \eqref{ax7:eq:matrix},
+\[
+  \sum_{k=1}^m\norm{Te_k}^2=\sum_{k=1}^m\sum_{j=1}^m\abs{A_{jk}}^2 .
+\]
+
+\emph{Rows.} By \eqref{ax7:eq:adjoint-matrix},
+\[
+  \sum_{k=1}^m\norm{T^*e_k}^2=\sum_{k=1}^m\sum_{j=1}^m\abs{A_{kj}}^2
+  +\sum_{k=1}^m\sum_{j=m+1}^n\abs{A_{kj}}^2 .
+\]
+
+The first double sum on the right is the double sum of the columns: both add the
+squares of all the entries with the two indices at most $m$. Since $T$ is
+normal, $\norm{Te_k}=\norm{T^*e_k}$ for every $k$ (Axler 7.20). So the last
+double sum is $0$, that is,
+\[
+  A_{kj}=0\qquad\text{for }k\le m<j .
+\]
+This says that $Te_j\in\spn(e_{m+1},\dots,e_n)=U^\perp$ for every $j>m$;
+therefore $U^\perp$ is invariant under $T$.
+
+(b) By (a) and Exercise~7A.4, applied to the subspace $U^\perp$, the subspace
+$(U^\perp)^\perp=U$ is invariant under $T^*$.
+
+(c) Let $u,w\in U$. Then $\inner{T|_Uu}w=\inner{Tu}w=\inner u{T^*w}$, and
+$T^*w\in U$ by (b). So the vector $T^*w$ is the value of $(T|_U)^*$ at $w$;
+therefore $(T|_U)^*=(T^*)|_U$.
+
+(d) By (c), and because $T$ is normal, for $u\in U$
+\[
+  (T|_U)(T|_U)^*u=TT^*u=T^*Tu=(T|_U)^*(T|_U)u .
+\]
+So $T|_U$ is normal. By (a) the subspace $U^\perp$ is also invariant under $T$.
+Hence what we proved for $U$ holds for $U^\perp$, and $T|_{U^\perp}$ is normal.
+
+\begin{axexercise}{7B.21}{}
+Let $T$ be a self-adjoint operator on a finite-dimensional inner product space,
+with $2$ and $3$ as its only eigenvalues. Prove that $T^2-5T+6\id=0$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be an orthonormal basis with $Te_k=\lambda_ke_k$. Each
+$\lambda_k$ is $2$ or $3$. So for every $k$
+\[
+  (T^2-5T+6\id)e_k=(\lambda_k^2-5\lambda_k+6)e_k
+  =(\lambda_k-2)(\lambda_k-3)e_k=0 .
+\]
+Therefore $T^2-5T+6\id=0$.
+
+\begin{axexercise}{7B.22}{}
+Give an example of an operator $T\in\Lin(\C^3)$ such that $2$ and $3$ are the
+only eigenvalues of $T$ and $T^2-5T+6\id\ne0$.
+\end{axexercise}
+\solutionhead
+Let $T(x,y,z)=(2x+y,2y,3z)$. Its matrix in the standard basis is
+\[
+  \begin{bmatrix}2&1&0\\0&2&0\\0&0&3\end{bmatrix},
+\]
+which is upper triangular, so the eigenvalues of $T$ are $2$ and $3$ (Axler
+5.41). For $e_2=(0,1,0)$ we have $(T-2\id)e_2=e_1$, and so
+\[
+  (T^2-5T+6\id)e_2=(T-3\id)(T-2\id)e_2=(T-3\id)e_1=2e_1-3e_1=-e_1\ne0 .
+\]
+
+\begin{axexercise}{7B.23}{Almost an eigenvalue}
+Let $T\in\Lin(V)$ be self-adjoint, $\lambda\in\F$ and $\epsilon>0$. Suppose that
+there is $v\in V$ with $\norm v=1$ and $\norm{Tv-\lambda v}<\epsilon$. Prove
+that $T$ has an eigenvalue $\mu$ with $\abs{\lambda-\mu}<\epsilon$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be an orthonormal basis with $Te_k=\lambda_ke_k$, and write
+$v=\sum_{k=1}^na_ke_k$ with $\sum_{k=1}^n\abs{a_k}^2=1$. Let $d$ be the smallest
+of the numbers $\abs{\lambda_1-\lambda},\dots,\abs{\lambda_n-\lambda}$. Then
+\[
+  \norm{Tv-\lambda v}^2=\Bigl\|\sum_{k=1}^n(\lambda_k-\lambda)a_ke_k\Bigr\|^2
+  =\sum_{k=1}^n\abs{\lambda_k-\lambda}^2\abs{a_k}^2
+  \ge d^2\sum_{k=1}^n\abs{a_k}^2=d^2 .
+\]
+So $d\le\norm{Tv-\lambda v}<\epsilon$. Take for $\mu$ an eigenvalue $\lambda_k$
+with $\abs{\lambda_k-\lambda}=d$.
+
+\begin{axexercise}{7B.24}{Diagonalisability without an inner product}
+Let $U$ be a finite-dimensional vector space and $T\in\Lin(U)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\F=\R$. Prove that $T$ is diagonalisable if and only if there is a
+        basis of $U$ in which the matrix of $T$ equals its transpose.
+  \item Let $\F=\C$. Prove that $T$ is diagonalisable if and only if there is a
+        basis of $U$ in which the matrix of $T$ commutes with its conjugate
+        transpose.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+If $U=\{0\}$, everything is true. Let $U\ne\{0\}$. In both parts ``only if'' is
+quick: a diagonal matrix equals its transpose, and it commutes with its
+conjugate transpose, which is diagonal too.
+
+For ``if'' we choose an inner product that suits the given basis $u_1,\dots,u_n$
+of $U$. Let
+\[
+  \inner{a_1u_1+\dots+a_nu_n}{b_1u_1+\dots+b_nu_n}
+  =a_1\conj{b_1}+\dots+a_n\conj{b_n} .
+\]
+This is an inner product on $U$: it is the usual one of $\F^n$, carried over by
+the coordinates. The basis $u_1,\dots,u_n$ is orthonormal for it. Let $A$ be the
+matrix of $T$ in this basis; the matrix of $T^*$ is then $A^*$ (Axler 7.9).
+
+(a) If $A$ equals its transpose, then $A^*=A$, since the entries are real. So
+$T^*=T$. By the real spectral theorem $T$ is diagonalisable.
+
+(b) If $AA^*=A^*A$, then $TT^*=T^*T$. By the complex spectral theorem $T$ is
+diagonalisable.
+
+\begin{axexercise}{7B.25}{Pseudo-inverse and eigenvectors}
+Let $T\in\Lin(V)$, and let $e_1,\dots,e_n$ be an orthonormal basis of $V$ of
+eigenvectors of $T$, with the eigenvalues $\lambda_1,\dots,\lambda_n$. Show that
+for each $k$ the pseudo-inverse satisfies
+\[
+  T^\dagger e_k=\frac1{\lambda_k}e_k\ \text{ if }\lambda_k\ne0,\qquad
+  T^\dagger e_k=0\ \text{ if }\lambda_k=0 .
+\]
+\end{axexercise}
+\solutionhead
+Recall that $T^\dagger w=\bigl(T|_{(\Ker T)^\perp}\bigr)^{-1}(P_{\Img T}w)$
+(Axler 6.68): $T^\dagger w$ is the vector $v\in(\Ker T)^\perp$ with $Tv=P_{\Img
+T}w$.
+
+\emph{Step 1: kernel and image.} For $v=\sum_ka_ke_k$ we have
+$Tv=\sum_ka_k\lambda_ke_k$. So $Tv=0$ if and only if $a_k=0$ whenever
+$\lambda_k\ne0$. Hence
+\[
+  \Ker T=\spn(e_k:\lambda_k=0),\qquad\Img T=\spn(e_k:\lambda_k\ne0)
+  =(\Ker T)^\perp .
+\]
+
+\emph{Step 2: $\lambda_k\ne0$.} Then $e_k\in\Img T$, so $P_{\Img T}e_k=e_k$. The
+vector $\frac1{\lambda_k}e_k$ is in $(\Ker T)^\perp$, and $T$ sends it to $e_k$.
+Therefore $T^\dagger e_k=\frac1{\lambda_k}e_k$.
+
+\emph{Step 3: $\lambda_k=0$.} Then $e_k\in\Ker T$, which is orthogonal to $\Img
+T$. So $P_{\Img T}e_k=0$; therefore $T^\dagger e_k=0$.
 
 \subsection*{Section 7C}
 
-Two facts are used throughout: a self-adjoint operator is positive iff its
-eigenvalues are $\ge0$, and iff it is $B^*B$ for some $B$
-(Theorem~\bookref{normal:thm:positive}); and for $T$ positive,
-$\inner{Tv}v=\norm{\sqrt Tv}^2$, so $\inner{Tv}v=0$ iff $Tv=0$.
+Let $T\in\Lin(V)$ be positive. By Axler 7.38 there is an orthonormal basis
+$e_1,\dots,e_n$ of $V$ with
+\begin{equation}
+\label{ax7:eq:positive}
+  Te_k=\lambda_ke_k,\quad\lambda_k\ge0,\qquad\text{and then}\qquad
+  \sqrt T\,e_k=\sqrt{\lambda_k}\,e_k .
+\end{equation}
+Indeed the operator $R$ with $Re_k=\sqrt{\lambda_k}\,e_k$ is positive (Axler
+7.38(c)) and $R^2=T$; by the uniqueness of the positive square root (7.39)
+$R=\sqrt T$.
 
 \begin{axexercise}{7C.1}{}
-If $T$ and $-T$ are positive, $T=0$.
+Let $T\in\Lin(V)$. Prove that if both $T$ and $-T$ are positive operators, then
+$T=0$.
 \end{axexercise}
 \solutionhead
-$\inner{Tv}v=0$ for all $v$ and $T$ is self-adjoint, so $T=0$
-(Proposition~\bookref{normal:prop:self-adjoint}).
+For every $v\in V$ we have $\inner{Tv}v\ge0$ and
+$-\inner{Tv}v=\inner{-Tv}v\ge0$. So $\inner{Tv}v=0$ for every $v$. Since $T$ is
+self-adjoint, $T=0$ (Axler 7.16).
 
-\begin{axexercise}{7C.2}{}
-The tridiagonal matrix with $2$ on the diagonal and $-1$ beside it, on
-$\F^4$, is positive and invertible.
-\end{axexercise}
-\solutionhead
-It is self-adjoint, and expanding,
+\begin{axexercise}{7C.2}{A tridiagonal matrix}
+Let $T\in\Lin(\F^4)$ have, in the standard basis, the matrix
 \[
-  \inner{Tx}x=\abs{x_1}^2+\abs{x_1-x_2}^2+\abs{x_2-x_3}^2+
-  \abs{x_3-x_4}^2+\abs{x_4}^2\ge0.
+  \begin{bmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{bmatrix}.
 \]
-If this is $0$, then $x_1=0$ and all $x_k$ are equal, so $x=0$. Hence
-$Tx=0$ forces $x=0$.
-
-\begin{axexercise}{7C.3--7C.4}{}
-The all-ones matrix is positive. For $n>1$ some self-adjoint matrix with
-positive entries is not.
+Show that $T$ is an invertible positive operator.
 \end{axexercise}
 \solutionhead
-$\inner{Jx}x=\abs{x_1+\dots+x_n}^2$. Let $A$ be the all-ones matrix with
-$A_{12}=A_{21}=2$; for $x=e_1-e_2$, $Ax$ has first two coordinates $-1$,
-$1$ and the others $0$, so $\inner{Ax}x=-2$.
+The matrix equals its conjugate transpose, and the standard basis is
+orthonormal; so $T$ is self-adjoint.
 
-\begin{axexercise}{7C.5}{}
-A self-adjoint $T$ is positive iff its matrix in every orthonormal basis
-has non-negative diagonal.
-\end{axexercise}
-\solutionhead
-The diagonal entries are the $\inner{Te_k}{e_k}$. Conversely, a unit
-vector $v$ belongs to some orthonormal basis, so $\inner{Tv}v\ge0$.
-
-\begin{axexercise}{7C.6--7C.7}{}
-A sum of positive operators is positive; if moreover one is invertible,
-so is the sum.
-\end{axexercise}
-\solutionhead
-The sum is self-adjoint with $\inner{(S+T)v}v\ge0$. If $(S+T)v=0$, then
-$\inner{Sv}v+\inner{Tv}v=0$, both terms vanish, so $Sv=0$ and $v=0$ when
-$S$ is invertible.
-
-\begin{axexercise}{7C.8}{}
-$T$ is positive iff $T^\dagger$ is.
-\end{axexercise}
-\solutionhead
-If $T$ is positive, take an orthonormal basis of eigenvectors with
-$\lambda_k\ge0$; by 7B.25, $T^\dagger$ has the same eigenvectors with
-eigenvalues $1/\lambda_k$ or $0$, so it is positive. Conversely apply this
-to $T^\dagger$, using $(T^\dagger)^\dagger=T$ (6C.23).
-
-\begin{axexercise}{7C.9--7C.12}{}
-$S^*TS$ is positive; $Tv=w$, $Tw=v$ force $v=w$; restrictions to
-invariant subspaces and powers of a positive $T$ are positive.
-\end{axexercise}
-\solutionhead
-$(S^*TS)^*=S^*TS$ and $\inner{S^*TSw}w=\inner{TSw}{Sw}\ge0$. If $Tv=w$ and
-$Tw=v$, then $T(v-w)=-(v-w)$, and $-1$ is not an eigenvalue of a positive
-operator. $T|_U$ is self-adjoint (7B.19) with $\inner{Tu}u\ge0$. $T^k$ has
-the eigenvectors of $T$ with eigenvalues $\lambda_k^k\ge0$.
-
-\begin{axexercise}{7C.13--7C.14}{}
-For $T$ self-adjoint, $T-\alpha\id$ (resp.\ $\alpha\id-T$) is positive iff
-$\alpha$ is at most (resp.\ at least) every eigenvalue. For $T$ positive,
-$\sum_{j,k}\inner{Tv_k}{v_j}\ge0$.
-\end{axexercise}
-\solutionhead
-$T-\alpha\id$ is self-adjoint with eigenvalues $\lambda_k-\alpha$; similarly
-$\alpha\id-T$. The sum in 7C.14 is $\inner{Tv}v$ with $v=\sum_kv_k$.
-
-\begin{axexercise}{7C.15}{}
-For $T$ self-adjoint there are positive $A$, $B$ with $T=A-B$,
-$\sqrt{T^*T}=A+B$ and $AB=BA=0$.
-\end{axexercise}
-\solutionhead
-Take $Te_k=\lambda_ke_k$ in an orthonormal basis; let $Ae_k=\lambda_ke_k$
-if $\lambda_k>0$ and $0$ otherwise, $Be_k=-\lambda_ke_k$ if $\lambda_k<0$
-and $0$ otherwise. Both are positive, $T=A-B$, $AB=BA=0$, and $A+B$ is the
-positive operator with eigenvalues $\abs{\lambda_k}$, whose square is
-$T^2=T^*T$; by uniqueness of positive square roots it is $\sqrt{T^*T}$.
-
-\begin{axexercise}{7C.16--7C.17}{}
-For $T$ positive, $\Ker\sqrt T=\Ker T$, $\Img\sqrt T=\Img T$, and
-$\sqrt T=p(T)$ for a real polynomial $p$.
-\end{axexercise}
-\solutionhead
-$\sqrt Tv=0$ implies $Tv=0$, and $Tv=0$ implies
-$\norm{\sqrt Tv}^2=\inner{Tv}v=0$. Then $\Img T\subseteq\Img\sqrt T$ with
-equal dimensions. For $p$, interpolate $p(\mu_j)=\sqrt{\mu_j}$ at the
-distinct eigenvalues.
-
-\begin{axexercise}{7C.18}{}
-For $S$, $T$ positive, $ST$ is positive iff $ST=TS$.
-\end{axexercise}
-\solutionhead
-If $ST$ is positive it is self-adjoint: $ST=(ST)^*=TS$. Conversely, if
-they commute, $ST$ is self-adjoint (7A.9), and $\sqrt S=p(S)$ commutes
-with $T$, so $\inner{STv}v=\inner{\sqrt STv}{\sqrt Sv}=
-\inner{T\sqrt Sv}{\sqrt Sv}\ge0$.
-
-\begin{axexercise}{7C.19}{}
-$\id$ on $\F^2$ has infinitely many self-adjoint square roots.
-\end{axexercise}
-\solutionhead
-The reflections $\begin{bsmallmatrix}\cos\theta&\sin\theta\\\sin\theta&
--\cos\theta\end{bsmallmatrix}$, $0\le\theta<2\pi$, are symmetric, distinct,
-and square to $I$.
-
-\begin{axexercise}{7C.20--7C.21}{}
-$T$ is positive iff $\inner{Te_k}{e_j}=\inner{v_k}{v_j}$ for some vectors
-$v_k$. An operator whose matrix in an orthonormal basis is the Hilbert
-matrix $\bigl(\frac1{j+k-1}\bigr)$ is positive and invertible.
-\end{axexercise}
-\solutionhead
-If $T$ is positive, take $v_k=\sqrt Te_k$. Conversely let $Be_k=v_k$;
-then $\inner{B^*Be_k}{e_j}=\inner{v_k}{v_j}=\inner{Te_k}{e_j}$, so
-$T=B^*B$.
-
-For the Hilbert matrix $H$, which is real symmetric, and
-$v=\sum_kc_ke_k$,
+\emph{A sum of squares.} For $x=(x_1,x_2,x_3,x_4)$,
+\begin{align*}
+  \inner{Tx}x&=(2x_1-x_2)\conj{x_1}+(-x_1+2x_2-x_3)\conj{x_2}\\
+  &\quad+(-x_2+2x_3-x_4)\conj{x_3}+(-x_3+2x_4)\conj{x_4}\\
+  &=2\sum_{k=1}^4\abs{x_k}^2-\sum_{k=1}^3\bigl(x_k\conj{x_{k+1}}
+  +x_{k+1}\conj{x_k}\bigr).
+\end{align*}
+Since
+$\abs{x_k-x_{k+1}}^2=\abs{x_k}^2+\abs{x_{k+1}}^2-x_k\conj{x_{k+1}}
+-x_{k+1}\conj{x_k}$,
 \[
-  \inner{Tv}v=\sum_{j,k}\frac{c_k\conj{c_j}}{j+k-1}
-  =\int_0^1\Bigl|\sum_kc_kx^{k-1}\Bigr|^2\dd x\ge0,
+  \inner{Tx}x=\abs{x_1}^2+\abs{x_1-x_2}^2+\abs{x_2-x_3}^2+\abs{x_3-x_4}^2
+  +\abs{x_4}^2 ;
 \]
-since $\int_0^1x^{k-1}x^{j-1}\dd x=\frac1{j+k-1}$. It vanishes only if the
-polynomial $\sum_kc_kx^{k-1}$ is $0$, that is, $v=0$.
+the squares of $\abs{x_1}$ and $\abs{x_4}$ are added separately, because $x_1$
+and $x_4$ occur in one difference only. So $\inner{Tx}x\ge0$, and $T$ is
+positive.
 
-\begin{axexercise}{7C.22}{}
-If $T$ is positive and the unit vector $u$ maximises $\norm{Tv}$ on the
-unit sphere, $u$ is an eigenvector for the largest eigenvalue.
+\emph{Invertible.} If $Tx=0$, then $\inner{Tx}x=0$, so each of the five squares
+is $0$: $x_1=0$ and $x_1=x_2=x_3=x_4$. Hence $x=0$. So $T$ is injective;
+therefore $T$ is invertible (Axler 3.65).
+
+\begin{axexercise}{7C.3}{The matrix of ones}
+Let $n$ be a positive integer, and let $T\in\Lin(\F^n)$ be the operator whose
+matrix in the standard basis has all its entries equal to $1$. Show that $T$ is
+a positive operator.
 \end{axexercise}
 \solutionhead
-Let $Te_k=\lambda_ke_k$, $\lambda_1\ge\dots\ge\lambda_n\ge0$, and
-$v=\sum a_kv_k$ a unit vector: $\norm{Tv}^2=\sum\lambda_k^2\abs{a_k}^2\le
-\lambda_1^2$, with equality at $e_1$. So $\norm{Tu}^2=\lambda_1^2$, that
-is, $\sum_k(\lambda_1^2-\lambda_k^2)\abs{a_k}^2=0$: $a_k=0$ whenever
-$\lambda_k<\lambda_1$, and $u\in\Eig(\lambda_1,T)$.
+The matrix equals its conjugate transpose, so $T$ is self-adjoint. For
+$x\in\F^n$ let $s=x_1+\dots+x_n$. Then $Tx=(s,\dots,s)$ and
+\[
+  \inner{Tx}x=s\,\conj{x_1}+\dots+s\,\conj{x_n}=s\,\conj s=\abs s^2\ge0 .
+\]
+Therefore $T$ is positive.
 
-\begin{axexercise}{7C.23}{}
-$\inner uv_T=\inner{Tu}v$ is an inner product iff $T$ is positive and
-invertible; every inner product has this form.
+\begin{axexercise}{7C.4}{Positive entries are not enough}
+Let $n>1$ be an integer. Show that there is an $n\times n$ matrix $A$ whose
+entries are all positive numbers, with $A=A^*$, such that the operator on $\F^n$
+with the matrix $A$ in the standard basis is not positive.
 \end{axexercise}
 \solutionhead
-(a) Linearity in $u$ is automatic. Conjugate symmetry,
-$\inner{Tv}u=\inner v{Tu}$ for all $u,v$, says $T$ is self-adjoint;
-then $\inner{Tv}v\ge0$ says $T$ is positive, and
-$\inner{Tv}v=0\Rightarrow v=0$ says $\Ker T=0$.
+Let all the entries of $A$ be $1$, except $A_{12}=A_{21}=2$. Then $A=A^*$. Let
+$T$ be the operator with the matrix $A$, and $x=(1,-1,0,\dots,0)$. The first two
+coordinates of $Tx$ are
+\[
+  1\cdot1+2\cdot(-1)=-1,\qquad2\cdot1+1\cdot(-1)=1 ,
+\]
+and so
+\[
+  \inner{Tx}x=(-1)\cdot1+1\cdot(-1)=-2<0 .
+\]
+Therefore $T$ is not positive.
 
-(b) Let $\inner\cdot\cdot_1$ be an inner product. For fixed $u$,
-$v\mapsto\inner vu_1$ is linear; by Riesz it is $\inner v{Tu}$ for a
-unique $Tu$, and uniqueness makes $T$ linear. Conjugating,
-$\inner uv_1=\inner{Tu}v$, and (a) applies.
-
-\begin{axexercise}{7C.24--7C.25}{}
-For $S$, $T$ positive, $\Ker(S+T)=\Ker S\cap\Ker T$. With $T=D^2$ of
-7A.31, $-T$ is positive.
+\begin{axexercise}{7C.5}{The diagonal in all orthonormal bases}
+Let $T\in\Lin(V)$ be self-adjoint. Prove that $T$ is a positive operator if and
+only if, for every orthonormal basis $e_1,\dots,e_n$ of $V$, all the entries on
+the diagonal of the matrix of $T$ in this basis are non-negative numbers.
 \end{axexercise}
 \solutionhead
-If $(S+T)v=0$, then $\inner{Sv}v+\inner{Tv}v=0$, both vanish, and
-$Sv=Tv=0$. For 7C.25, $D^*=-D$, so $-T=-D^2=D^*D$.
+By \eqref{ax7:eq:matrix} the entries on the diagonal are $\inner{Te_k}{e_k}$,
+$k=1,\dots,n$.
+
+\emph{``Only if''.} If $T$ is positive, $\inner{Te_k}{e_k}\ge0$.
+
+\emph{``If''.} Let $v\in V$. If $v=0$, then $\inner{Tv}v=0$. If $v\ne0$, let
+$e_1=v/\norm v$ and extend $e_1$ to an orthonormal basis of $V$ (Axler 6.36). By
+hypothesis $\inner{Te_1}{e_1}\ge0$, so
+\[
+  \inner{Tv}v=\norm v^2\inner{Te_1}{e_1}\ge0 .
+\]
+Since $T$ is self-adjoint, $T$ is positive.
+
+\begin{axexercise}{7C.6}{}
+Prove that the sum of two positive operators on $V$ is a positive operator.
+\end{axexercise}
+\solutionhead
+Let $S$ and $T$ be positive. Then $(S+T)^*=S^*+T^*=S+T$. For every $v\in V$,
+\[
+  \inner{(S+T)v}v=\inner{Sv}v+\inner{Tv}v\ge0 .
+\]
+Therefore $S+T$ is positive.
+
+\begin{axexercise}{7C.7}{}
+Let $S\in\Lin(V)$ be an invertible positive operator and $T\in\Lin(V)$ a
+positive operator. Prove that $S+T$ is invertible.
+\end{axexercise}
+\solutionhead
+Let $(S+T)v=0$. Then
+\[
+  0=\inner{(S+T)v}v=\inner{Sv}v+\inner{Tv}v .
+\]
+Both terms are non-negative, so both are $0$. From $\inner{Sv}v=0$ we get $Sv=0$
+(Axler 7.43), and $v=0$ because $S$ is invertible. So $S+T$ is injective;
+therefore $S+T$ is invertible (Axler 3.65).
+
+\begin{axexercise}{7C.8}{Pseudo-inverse of a positive operator}
+Let $T\in\Lin(V)$. Prove that $T$ is a positive operator if and only if the
+pseudo-inverse $T^\dagger$ is a positive operator.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let $T$ be positive, with the basis of
+\eqref{ax7:eq:positive}. By Exercise~7B.25, $T^\dagger e_k=\mu_ke_k$ with
+$\mu_k=\frac1{\lambda_k}>0$ if $\lambda_k\ne0$, and $\mu_k=0$ if $\lambda_k=0$.
+So the matrix of $T^\dagger$ in this orthonormal basis is diagonal with
+non-negative entries; therefore $T^\dagger$ is positive (Axler 7.38(c)).
+
+\emph{``If''.} Let $T^\dagger$ be positive. By the first part
+$(T^\dagger)^\dagger$ is positive, and $(T^\dagger)^\dagger=T$
+(Exercise~6C.23).
+
+\begin{axexercise}{7C.9}{}
+Let $T\in\Lin(V)$ be a positive operator and $S\in\Lin(W,V)$. Prove that $S^*TS$
+is a positive operator on $W$.
+\end{axexercise}
+\solutionhead
+The operator $S^*TS$ is self-adjoint: $(S^*TS)^*=S^*T^*(S^*)^*=S^*TS$. For every
+$w\in W$,
+\[
+  \inner{S^*TSw}w=\inner{T(Sw)}{Sw}\ge0 ,
+\]
+because $T$ is positive. Therefore $S^*TS$ is positive.
+
+\begin{axexercise}{7C.10}{}
+Let $T$ be a positive operator on $V$, and let $v,w\in V$ with $Tv=w$ and
+$Tw=v$. Prove that $v=w$.
+\end{axexercise}
+\solutionhead
+We have $T(v-w)=w-v=-(v-w)$. If $v\ne w$, then $-1$ would be an eigenvalue of
+$T$. But the eigenvalues of a positive operator are non-negative (Axler
+7.38(b)). Therefore $v=w$.
+
+\begin{axexercise}{7C.11}{}
+Let $T$ be a positive operator on $V$ and let $U$ be a subspace of $V$ invariant
+under $T$. Prove that $T|_U\in\Lin(U)$ is a positive operator on $U$.
+\end{axexercise}
+\solutionhead
+By Exercise~7B.19(b), $T|_U$ is self-adjoint. For $u\in U$,
+$\inner{T|_Uu}u=\inner{Tu}u\ge0$. Therefore $T|_U$ is positive.
+
+\begin{axexercise}{7C.12}{Powers}
+Let $T\in\Lin(V)$ be a positive operator. Prove that $T^k$ is a positive
+operator for every positive integer $k$.
+\end{axexercise}
+\solutionhead
+In the orthonormal basis of \eqref{ax7:eq:positive}, $T^ke_j=\lambda_j^ke_j$ for
+$j=1,\dots,n$. So the matrix of $T^k$ is diagonal with the non-negative entries
+$\lambda_1^k,\dots,\lambda_n^k$. By Axler 7.38(c), $T^k$ is positive.
+
+\begin{axexercise}{7C.13}{Shifting by a multiple of the identity}
+Let $T\in\Lin(V)$ be self-adjoint and $\alpha\in\R$. Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $T-\alpha\id$ is a positive operator if and only if $\alpha$ is less
+        than or equal to every eigenvalue of $T$;
+  \item $\alpha\id-T$ is a positive operator if and only if $\alpha$ is greater
+        than or equal to every eigenvalue of $T$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be an orthonormal basis with $Te_k=\lambda_ke_k$; the
+eigenvalues of $T$ are the real numbers $\lambda_1,\dots,\lambda_n$. Since
+$\alpha$ is real, $T-\alpha\id$ and $\alpha\id-T$ are self-adjoint. A
+self-adjoint operator is positive if and only if its eigenvalues are
+non-negative (Axler 7.38(b)).
+
+(a) From $(T-\alpha\id)e_k=(\lambda_k-\alpha)e_k$ we see that the eigenvalues of
+$T-\alpha\id$ are $\lambda_1-\alpha,\dots,\lambda_n-\alpha$. So $T-\alpha\id$ is
+positive if and only if $\alpha\le\lambda_k$ for every $k$.
+
+(b) The eigenvalues of $\alpha\id-T$ are
+$\alpha-\lambda_1,\dots,\alpha-\lambda_n$. So $\alpha\id-T$ is positive if and
+only if $\alpha\ge\lambda_k$ for every $k$.
+
+\begin{axexercise}{7C.14}{}
+Let $T$ be a positive operator on $V$ and $v_1,\dots,v_m\in V$. Prove that
+\[
+  \sum_{j=1}^m\sum_{k=1}^m\inner{Tv_k}{v_j}\ge0 .
+\]
+\end{axexercise}
+\solutionhead
+Let $v=v_1+\dots+v_m$. By linearity of $T$ and additivity of the inner product
+in each slot,
+\[
+  \sum_{j=1}^m\sum_{k=1}^m\inner{Tv_k}{v_j}
+  =\inner{\sum_{k=1}^mTv_k}{\sum_{j=1}^mv_j}=\inner{Tv}v\ge0 .
+\]
+
+\begin{axexercise}{7C.15}{Positive and negative part}
+Let $T\in\Lin(V)$ be self-adjoint. Prove that there are positive operators
+$A,B\in\Lin(V)$ with
+\[
+  T=A-B\qquad\text{and}\qquad\sqrt{T^*T}=A+B\qquad\text{and}\qquad AB=BA=0 .
+\]
+\end{axexercise}
+\solutionhead
+The idea is the one for real numbers: $\lambda=\lambda^+-\lambda^-$ and
+$\abs\lambda=\lambda^++\lambda^-$, where $\lambda^+=\max\{\lambda,0\}$ and
+$\lambda^-=\max\{-\lambda,0\}$. At least one of $\lambda^+$, $\lambda^-$ is $0$.
+
+\emph{Step 1: definition.} Let $e_1,\dots,e_n$ be an orthonormal basis with
+$Te_k=\lambda_ke_k$, $\lambda_k\in\R$. Define $A,B\in\Lin(V)$ by
+\[
+  Ae_k=\lambda_k^+e_k,\qquad Be_k=\lambda_k^-e_k\qquad(k=1,\dots,n).
+\]
+By Axler 7.38(c), $A$ and $B$ are positive.
+
+\emph{Step 2: difference and products.} We have
+$(A-B)e_k=(\lambda_k^+-\lambda_k^-)e_k=Te_k$ and
+$ABe_k=BAe_k=\lambda_k^+\lambda_k^-e_k=0$ for every $k$. So $T=A-B$ and
+$AB=BA=0$.
+
+\emph{Step 3: sum.} We have $(A+B)e_k=\abs{\lambda_k}e_k$, so $A+B$ is positive.
+Moreover
+\[
+  (A+B)^2e_k=\lambda_k^2e_k=T^2e_k=T^*Te_k .
+\]
+So $A+B$ is a positive square root of $T^*T$; as there is only one (Axler 7.39),
+$A+B=\sqrt{T^*T}$.
+
+\begin{axexercise}{7C.16}{Kernel and image of the square root}
+Let $T$ be a positive operator on $V$. Prove that $\Ker\sqrt T=\Ker T$ and
+$\Img\sqrt T=\Img T$.
+\end{axexercise}
+\solutionhead
+\emph{Kernels.} If $\sqrt Tv=0$, then $Tv=\sqrt T(\sqrt Tv)=0$. Conversely, let
+$Tv=0$. Since $\sqrt T$ is self-adjoint,
+\[
+  \norm{\sqrt Tv}^2=\inner{\sqrt Tv}{\sqrt Tv}=\inner{\sqrt T\sqrt Tv}v
+  =\inner{Tv}v=0 ,
+\]
+so $\sqrt Tv=0$.
+
+\emph{Images.} From $Tv=\sqrt T(\sqrt Tv)$ we get $\Img T\subseteq\Img\sqrt T$.
+By rank--nullity and the first part,
+\[
+  \dim\Img T=\dim V-\dim\Ker T=\dim V-\dim\Ker\sqrt T=\dim\Img\sqrt T .
+\]
+Therefore $\Img T=\Img\sqrt T$.
+
+\begin{axexercise}{7C.17}{The square root is a polynomial in $T$}
+Let $T\in\Lin(V)$ be a positive operator. Prove that there is a polynomial $p$
+with real coefficients such that $\sqrt T=p(T)$.
+\end{axexercise}
+\solutionhead
+Take the basis of \eqref{ax7:eq:positive}, and let $\mu_1,\dots,\mu_m$ be the
+distinct eigenvalues of $T$; they are real and non-negative. By Exercise~4.7
+(interpolation), used over $\R$, there is $p\in\Poly(\R)$ with
+\[
+  p(\mu_j)=\sqrt{\mu_j}\qquad(j=1,\dots,m).
+\]
+Each $\lambda_k$ is one of the $\mu_j$. So
+$p(T)e_k=p(\lambda_k)e_k=\sqrt{\lambda_k}\,e_k=\sqrt T\,e_k$ for every $k$;
+therefore $p(T)=\sqrt T$.
+
+\begin{axexercise}{7C.18}{Product of positive operators}
+Let $S$ and $T$ be positive operators on $V$. Prove that $ST$ is a positive
+operator if and only if $S$ and $T$ commute.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} If $ST$ is positive, it is self-adjoint. By Exercise~7A.9,
+$S$ and $T$ commute.
+
+\emph{``If''.} Let $ST=TS$. By Exercise~7A.9, $ST$ is self-adjoint.
+
+By Exercise~7C.17, $\sqrt S=p(S)$ for some polynomial $p$. Since $T$ commutes
+with $S$, it commutes with $p(S)$, so $\sqrt ST=T\sqrt S$. Hence for every $v\in
+V$
+\[
+  \inner{STv}v=\inner{\sqrt S\,\sqrt S\,Tv}v=\inner{\sqrt S\,Tv}{\sqrt Sv}
+  =\inner{T(\sqrt Sv)}{\sqrt Sv}\ge0 ,
+\]
+because $T$ is positive. Therefore $ST$ is positive.
+
+\begin{axexercise}{7C.19}{Many square roots of the identity}
+Show that the identity operator on $\F^2$ has infinitely many self-adjoint
+square roots.
+\end{axexercise}
+\solutionhead
+For $\theta\in[0,2\pi)$ let $R_\theta\in\Lin(\F^2)$ have the matrix
+\[
+  \begin{bmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{bmatrix}
+\]
+in the standard basis. The matrix is real and symmetric, so $R_\theta$ is
+self-adjoint. Its square is
+\[
+  \begin{bmatrix}\cos^2\theta+\sin^2\theta&
+  \cos\theta\sin\theta-\sin\theta\cos\theta\\
+  \sin\theta\cos\theta-\cos\theta\sin\theta&\sin^2\theta+\cos^2\theta
+  \end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix},
+\]
+so $R_\theta^2=\id$. Different $\theta\in[0,2\pi)$ give different points
+$R_\theta(1,0)=(\cos\theta,\sin\theta)$ of the unit circle, so the operators
+$R_\theta$ are all different.
+
+For $\F=\R$, $R_\theta$ is a reflection of the plane across a line through the
+origin.
+
+\begin{axexercise}{7C.20}{Matrices of inner products}
+Let $T\in\Lin(V)$ and let $e_1,\dots,e_n$ be an orthonormal basis of $V$. Prove
+that $T$ is a positive operator if and only if there are $v_1,\dots,v_n\in V$
+with
+\[
+  \inner{Te_k}{e_j}=\inner{v_k}{v_j}\qquad\text{for all }j,k=1,\dots,n .
+\]
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let $T$ be positive and $v_k=\sqrt T\,e_k$. Since $\sqrt T$
+is self-adjoint,
+\[
+  \inner{v_k}{v_j}=\inner{\sqrt T\,e_k}{\sqrt T\,e_j}
+  =\inner{\sqrt T\sqrt T\,e_k}{e_j}=\inner{Te_k}{e_j}.
+\]
+
+\emph{``If''.} Let $R\in\Lin(V)$ be the operator with $Re_k=v_k$ for every $k$.
+Then
+\[
+  \inner{R^*Re_k}{e_j}=\inner{Re_k}{Re_j}=\inner{v_k}{v_j}=\inner{Te_k}{e_j}
+\]
+for all $j,k$. So $R^*R$ and $T$ have the same matrix in the basis
+$e_1,\dots,e_n$, and $T=R^*R$. By Axler 7.38(f), $T$ is positive.
+
+\begin{axexercise}{7C.21}{The Hilbert matrix}
+Let $n$ be a positive integer. The $n\times n$ \emph{Hilbert matrix} has the
+entry $\frac1{j+k-1}$ in row $j$ and column $k$. Let $T\in\Lin(V)$ be an
+operator whose matrix in some orthonormal basis of $V$ is the $n\times n$
+Hilbert matrix. Prove that $T$ is a positive invertible operator.
+\end{axexercise}
+\solutionhead
+The Hilbert matrix is real and symmetric, so $T$ is self-adjoint. By Axler 7.61
+it is enough to show that $\inner{Tv}v>0$ for every $v\ne0$.
+
+\emph{Step 1: the entries are integrals.} For $j,k\ge1$,
+\[
+  \int_0^1x^{j-1}x^{k-1}\dd x=\int_0^1x^{j+k-2}\dd x=\frac1{j+k-1}.
+\]
+
+\emph{Step 2: $\inner{Tv}v$ is an integral.} Let $e_1,\dots,e_n$ be the
+orthonormal basis, $v=\sum_{k=1}^nc_ke_k$, and
+\[
+  f(x)=c_1+c_2x+\dots+c_nx^{n-1}.
+\]
+By \eqref{ax7:eq:matrix}, $\inner{Te_k}{e_j}=\frac1{j+k-1}$. So
+\[
+  \inner{Tv}v=\sum_{j=1}^n\sum_{k=1}^n\frac{c_k\conj{c_j}}{j+k-1}
+  =\int_0^1\sum_{j=1}^n\sum_{k=1}^nc_kx^{k-1}\,\conj{c_j}x^{j-1}\dd x
+  =\int_0^1\abs{f(x)}^2\dd x .
+\]
+
+\emph{Step 3: the integral is positive.} Let $v\ne0$. Then $f$ is not the zero
+polynomial, so it has only finitely many zeros. The function $\abs f^2$ is
+continuous, non-negative and not identically $0$ on $[0,1]$; therefore its
+integral is positive.
+
+\begin{axexercise}{7C.22}{The direction of largest stretching}
+Let $T\in\Lin(V)$ be a positive operator, and let $u\in V$ with $\norm u=1$ and
+$\norm{Tu}\ge\norm{Tv}$ for all $v\in V$ with $\norm v=1$. Show that $u$ is an
+eigenvector of $T$ for the largest eigenvalue of $T$.
+\end{axexercise}
+\solutionhead
+Take the basis of \eqref{ax7:eq:positive}, and let $\lambda$ be the largest of
+the numbers $\lambda_1,\dots,\lambda_n\ge0$. Write $u=\sum_{k=1}^na_ke_k$, with
+$\sum_{k=1}^n\abs{a_k}^2=1$. Then
+\[
+  \norm{Tu}^2=\sum_{k=1}^n\lambda_k^2\abs{a_k}^2 .
+\]
+Let $e_j$ be one of the basis vectors with $\lambda_j=\lambda$. By hypothesis
+$\norm{Tu}^2\ge\norm{Te_j}^2=\lambda^2$. Hence
+\[
+  0\ge\lambda^2-\norm{Tu}^2=\sum_{k=1}^n(\lambda^2-\lambda_k^2)\abs{a_k}^2 .
+\]
+No term of the last sum is negative, so every term is $0$. If
+$\lambda_k\ne\lambda$, then $0\le\lambda_k<\lambda$ and
+$\lambda^2-\lambda_k^2>0$; so $a_k=0$.
+
+Thus only basis vectors with $\lambda_k=\lambda$ occur in $u$, and $Tu=\lambda
+u$. As $u\ne0$, it is an eigenvector for $\lambda$.
+
+\begin{axexercise}{7C.23}{All the inner products on $V$}
+For $T\in\Lin(V)$ and $u,v\in V$ let $\inner uv_T=\inner{Tu}v$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $T\in\Lin(V)$. Prove that $\inner\cdot\cdot_T$ is an inner product
+        on $V$ if and only if $T$ is an invertible positive operator (with
+        respect to the original inner product $\inner\cdot\cdot$).
+  \item Prove that every inner product on $V$ is of the form
+        $\inner\cdot\cdot_T$ for some positive invertible operator
+        $T\in\Lin(V)$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) The function $u\mapsto\inner{Tu}v$ is linear for every $T$. We look at the
+two other properties of an inner product.
+
+\emph{Conjugate symmetry} says that $\inner{Tu}v=\conj{\inner{Tv}u}$ for all
+$u,v$. The right side is $\inner u{Tv}$. So conjugate symmetry holds if and only
+if $T$ is self-adjoint.
+
+\emph{Positivity} says that $\inner{Tv}v>0$ for every $v\ne0$. For a
+self-adjoint $T$ this holds if and only if $T$ is positive and invertible (Axler
+7.61).
+
+Therefore $\inner\cdot\cdot_T$ is an inner product if and only if $T$ is an
+invertible positive operator.
+
+(b) Let $\inner\cdot\cdot_1$ be an inner product on $V$.
+
+\emph{Step 1: a map $T$.} Fix $u\in V$. The function $v\mapsto\inner vu_1$ is a
+linear functional on $V$. By Riesz's theorem for the original inner product
+(Axler 6.42) there is a unique vector, which we call $Tu$, with
+\[
+  \inner vu_1=\inner v{Tu}\qquad\text{for all }v\in V .
+\]
+Take conjugates: $\inner uv_1=\inner{Tu}v$ for all $u,v\in V$.
+
+\emph{Step 2: $T$ is linear.} For $u,w\in V$ and $a\in\F$, and for all $v\in V$,
+\[
+  \inner{T(au+w)}v=\inner{au+w}v_1=a\inner uv_1+\inner wv_1
+  =\inner{aTu+Tw}v .
+\]
+So $T(au+w)-(aTu+Tw)$ is orthogonal to every $v\in V$; therefore it is $0$.
+
+\emph{Step 3: conclusion.} We have $T\in\Lin(V)$ and
+$\inner\cdot\cdot_1=\inner\cdot\cdot_T$. Since this is an inner product, (a)
+says that $T$ is positive and invertible.
+
+\begin{axexercise}{7C.24}{}
+Let $S$ and $T$ be positive operators on $V$. Prove that $\Ker(S+T)=\Ker
+S\cap\Ker T$.
+\end{axexercise}
+\solutionhead
+If $Sv=0$ and $Tv=0$, then $(S+T)v=0$.
+
+Conversely, let $(S+T)v=0$. Then $\inner{Sv}v+\inner{Tv}v=0$. Both terms are
+non-negative, so $\inner{Sv}v=0$ and $\inner{Tv}v=0$. By Axler 7.43, $Sv=0$ and
+$Tv=0$; that is, $v\in\Ker S\cap\Ker T$.
+
+\begin{axexercise}{7C.25}{}
+Let $T$ be the second derivative operator of Exercise~7A.31(b). Show that $-T$
+is a positive operator.
+\end{axexercise}
+\solutionhead
+In Exercise~7A.31 we saw that $T=D^2$ and $D^*=-D$. So $-T=-D^2=D^*D$. By Axler
+7.38(f), $-T$ is positive.
+
+In terms of integrals, $\inner{-Tf}f=\norm{Df}^2=\int_{-\pi}^\pi(f')^2\ge0$ for
+$f\in V$.
 
 \subsection*{Section 7D}
 
-\begin{axexercise}{7D.1}{}
-For $\dim V\ge2$, $S$ is an isometry iff it maps every orthonormal pair
-to an orthonormal pair.
+\begin{axexercise}{7D.1}{Orthonormal pairs}
+Let $\dim V\ge2$ and $S\in\Lin(V,W)$. Prove that $S$ is an isometry if and only
+if $Se_1,Se_2$ is an orthonormal list in $W$ for every orthonormal list
+$e_1,e_2$ of length two in $V$.
 \end{axexercise}
 \solutionhead
-Isometries preserve inner products
-(Proposition~\bookref{normal:prop:isometry}). Conversely a unit vector
-$v$ belongs to an orthonormal pair (as $\dim V\ge2$), so $\norm{Sv}=1$;
-by homogeneity $\norm{Sv}=\norm v$ for all $v$.
+\emph{``Only if''.} An isometry preserves inner products (Axler 7.49(c)):
+$\inner{Se_j}{Se_k}=\inner{e_j}{e_k}$. So the image of an orthonormal list is
+orthonormal.
 
-\begin{axexercise}{7D.2}{}
-$T$ is a multiple of an isometry iff it preserves orthogonality.
-\end{axexercise}
-\solutionhead
-$\inner{cSu}{cSv}=\abs c^2\inner uv$ gives one direction. Conversely:
-
-\emph{Step 1.} For orthonormal $e$, $f$: $e+f\perp e-f$, so
-$0=\inner{T(e+f)}{T(e-f)}=\norm{Te}^2-\norm{Tf}^2$, using $Te\perp Tf$.
-
-\emph{Step 2.} So all vectors of an orthonormal basis $e_1,\dots,e_n$ have
-images of one norm $c$, and the $Te_k$ are pairwise orthogonal. If $c=0$,
-$T=0$. Otherwise $T/c$ maps an orthonormal basis to an orthonormal list,
-so it is an isometry.
-
-\begin{axexercise}{7D.3}{}
-Products and inverses of unitary operators are unitary.
-\end{axexercise}
-\solutionhead
-$(S_1S_2)^*S_1S_2=S_2^*S_1^*S_1S_2=\id$; and $S^{-1}=S^*$ satisfies
-$(S^*)^*S^*=SS^*=\id$.
-
-\begin{axexercise}{7D.4}{}
-Over $\C$, for $A$, $B$ self-adjoint, $A+iB$ is unitary iff $AB=BA$ and
-$A^2+B^2=\id$.
-\end{axexercise}
-\solutionhead
-$(A+iB)^*=A-iB$, and with $C=AB-BA$,
+\emph{``If''.} Let $v\in V$. If $v=0$, then $\norm{Sv}=0=\norm v$. If $v\ne0$,
+let $e_1=v/\norm v$. Since $\dim V\ge2$, there is $e_2\in V$ such that $e_1,e_2$
+is orthonormal (Axler 6.36). By hypothesis $\norm{Se_1}=1$, so
 \[
-  (A-iB)(A+iB)=A^2+B^2+iC,\qquad(A+iB)(A-iB)=A^2+B^2-iC.
+  \norm{Sv}=\norm v\,\norm{Se_1}=\norm v .
 \]
-Both equal $\id$ iff $A^2+B^2=\id$ and $C=0$.
+Therefore $S$ is an isometry.
 
-\begin{axexercise}{7D.5}{}
-Equivalent: $S$ is self-adjoint and unitary; $S=2P-\id$ for an orthogonal
-projection $P$; $S$ is $\id$ on some $U$ and $-\id$ on $U^\perp$.
+\begin{axexercise}{7D.2}{Preserving orthogonality}
+Let $T\in\Lin(V,W)$, and suppose that $T\ne0$ or $\dim V\le\dim W$. Prove that
+$T$ is a scalar multiple of an isometry if and only if $T$ preserves
+orthogonality: $\inner{Tu}{Tv}=0$ for all $u,v\in V$ with $\inner uv=0$.
+
+(Axler does not have the hypothesis ``$T\ne0$ or $\dim V\le\dim W$''. Without
+it the statement fails for $T=0$, see the points to watch.)
 \end{axexercise}
 \solutionhead
-(c)$\Rightarrow$(b): $2P_U-\id$ does this. (b)$\Rightarrow$(a): $P$ is
-self-adjoint, so is $S$, and $S^*S=S^2=4P^2-4P+\id=\id$. (a)$\Rightarrow$(c):
-the eigenvalues are real of modulus $1$, so $\pm1$; by the spectral
-theorem $V=\Eig(1,S)\oplus\Eig(-1,S)$ with orthogonal summands; take
-$U=\Eig(1,S)$.
+\emph{``Only if''.} Let $T=cS$ with $c\in\F$ and an isometry $S$. By Axler
+7.49(c), $\inner{Tu}{Tv}=\abs c^2\inner{Su}{Sv}=\abs c^2\inner uv$. This is $0$
+if $\inner uv=0$.
 
-\begin{axexercise}{7D.6--7D.7}{}
-Normal $T_1$, $T_2$ on $\F^3$ with eigenvalues $2,5,7$ are unitarily
-similar; not so on $\F^4$.
+\emph{``If''.} Let $T$ preserve orthogonality, and let $e_1,\dots,e_n$ be an
+orthonormal basis of $V$.
+
+\emph{Step 1: the vectors $Te_1,\dots,Te_n$ have the same norm.} Let $j\ne k$.
+Then
+\[
+  \inner{e_j+e_k}{e_j-e_k}=\norm{e_j}^2-\inner{e_j}{e_k}+\inner{e_k}{e_j}
+  -\norm{e_k}^2=0 .
+\]
+By hypothesis $T(e_j+e_k)\perp T(e_j-e_k)$, and also $Te_j\perp Te_k$. So
+\[
+  0=\inner{Te_j+Te_k}{Te_j-Te_k}=\norm{Te_j}^2-\norm{Te_k}^2 .
+\]
+Let $c\ge0$ be the common norm.
+
+\emph{Step 2: $c>0$.} The list $\frac1cTe_1,\dots,\frac1cTe_n$ is orthonormal.
+By Axler 7.49(d), $S=\frac1cT$ is an isometry, and $T=cS$.
+
+\emph{Step 3: $c=0$.} Then $T=0$, and by hypothesis $\dim V\le\dim W$. So $W$
+has an orthonormal list $g_1,\dots,g_n$, and the linear map $S$ with $Se_k=g_k$
+for every $k$ is an isometry. Therefore $T=0\cdot S$ is a multiple of an
+isometry.
+
+\begin{axexercise}{7D.3}{The unitary operators form a group}
+\begin{enumerate}[label=(\alph*)]
+  \item Show that the product of two unitary operators on $V$ is a unitary
+        operator.
+  \item Show that the inverse of a unitary operator on $V$ is a unitary
+  operator.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Eigenvectors of a normal operator for distinct eigenvalues are
-orthogonal, so there are orthonormal bases with $T_1e_k=\lambda_ke_k$ and
-$T_2f_k=\lambda_kf_k$, $(\lambda_k)=(2,5,7)$. Let $Se_k=f_k$, unitary;
-then $S^*T_2Se_k=\lambda_kS^*f_k=\lambda_ke_k$. On $\F^4$,
-$T_1=\diag(2,2,5,7)$ and $T_2=\diag(2,5,5,7)$ are not even similar
-(5D.10).
+(a) Let $S_1,S_2$ be unitary. Then $S_1S_2$ is invertible, and
+$\norm{S_1S_2v}=\norm{S_2v}=\norm v$ for every $v\in V$. So $S_1S_2$ is unitary.
+
+(b) Let $S$ be unitary. Then $S^{-1}$ is invertible. For $v\in V$ apply
+$\norm{Su}=\norm u$ to $u=S^{-1}v$: $\norm v=\norm{S^{-1}v}$. So $S^{-1}$ is
+unitary.
+
+\begin{axexercise}{7D.4}{Real and imaginary part of a unitary operator}
+Let $\F=\C$ and let $A,B\in\Lin(V)$ be self-adjoint. Show that $A+iB$ is unitary
+if and only if $AB=BA$ and $A^2+B^2=\id$.
+\end{axexercise}
+\solutionhead
+Let $S=A+iB$. Then $S^*=A^*+\conj i\,B^*=A-iB$. Put $C=AB-BA$. Expanding,
+\begin{align*}
+  S^*S&=(A-iB)(A+iB)=A^2+iAB-iBA+B^2=A^2+B^2+iC,\\
+  SS^*&=(A+iB)(A-iB)=A^2-iAB+iBA+B^2=A^2+B^2-iC .
+\end{align*}
+By Axler 7.53(b), $S$ is unitary if and only if $S^*S=SS^*=\id$.
+
+If $C=0$ and $A^2+B^2=\id$, then $S^*S=SS^*=\id$.
+
+Conversely, let $S^*S=SS^*=\id$. Subtract the two lines: $2iC=0$, so $AB=BA$.
+Then the first line says $A^2+B^2=\id$.
+
+\begin{axexercise}{7D.5}{Reflections}
+Let $S\in\Lin(V)$. Prove that the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $S$ is a self-adjoint unitary operator;
+  \item $S=2P-\id$ for some orthogonal projection $P$ on $V$;
+  \item there is a subspace $U$ of $V$ such that $Su=u$ for every $u\in U$ and
+        $Sw=-w$ for every $w\in U^\perp$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+\emph{(a) implies (c).} Let $S$ be self-adjoint and unitary. By the spectral
+theorem there is an orthonormal basis $e_1,\dots,e_n$ of $V$ with
+$Se_k=\lambda_ke_k$ and $\lambda_k\in\R$. As $S$ is unitary, $\abs{\lambda_k}=1$
+(Axler 7.54). So each $\lambda_k$ is $1$ or $-1$.
+
+Let $U=\spn(e_k:\lambda_k=1)$. Then $U^\perp=\spn(e_k:\lambda_k=-1)$. So $S$ is
+the identity on $U$ and $-\id$ on $U^\perp$.
+
+\Needspace{22\baselineskip}
+\emph{(c) implies (b).} Let $P=P_U$, and let $v=u+w$ with $u\in U$ and $w\in
+U^\perp$. Then
+\[
+  (2P-\id)v=2u-(u+w)=u-w=Su+Sw=Sv .
+\]
+
+\cref{ax7:fig:reflection} shows this:
+$S$ keeps the component of $v$
+in $U$ and changes the sign of the component in $U^\perp$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.35]
+  \draw[bookaccent,very thick] (-1.0,-0.5)--(4.2,2.1)
+    node[right=1pt] {\small$U$};
+  \draw[black!55] (-0.6,1.2)--(0.7,-1.4) node[below=1pt] {\small$U^\perp$};
+  \draw[->,>=latex,thick] (0,0)--(1.5,2.0);
+  \node[above left=0pt] at (1.5,2.0) {\small$v=u+w$};
+  \draw[->,>=latex,bookaccent,thick] (0,0)--(2.0,1.0);
+  \node[bookaccent,right=0pt] at (2.2,0.76) {\small$u=Pv$};
+  \draw[->,>=latex,bookexample,thick] (0,0)--(2.5,0.0);
+  \node[bookexample,right=1pt] at (2.5,0.0) {\small$Sv=u-w$};
+  \draw[dashed,black!70] (1.5,2.0)--(2.5,0.0);
+  \fill (0,0) circle (1pt);
+  \node at (-0.24,0.05) {\small$0$};
+\end{tikzpicture}
+\caption{The operator $S=2P-\id$ of Exercise~7D.5 in $\R^2$, where $P$ is the
+orthogonal projection onto the line $U$ (blue). The vector $Sv$ (orange) is the
+mirror image of $v$ (black) across $U$.}
+\label{ax7:fig:reflection}
+\end{figure}
+
+\emph{(b) implies (a).} An orthogonal projection satisfies $P^*=P$
+(Exercise~7A.20) and $P^2=P$. So $S^*=2P^*-\id=S$, and
+\[
+  S^*S=SS^*=S^2=4P^2-4P+\id=\id .
+\]
+Therefore $S$ is self-adjoint and unitary (Axler 7.53(b)).
+
+\begin{axexercise}{7D.6}{Same eigenvalues, three of them}
+Let $T_1,T_2$ be normal operators on $\F^3$, both with the eigenvalues $2,5,7$.
+Prove that there is a unitary operator $S\in\Lin(\F^3)$ with $T_1=S^*T_2S$.
+\end{axexercise}
+\solutionhead
+Let $\lambda_1=2$, $\lambda_2=5$, $\lambda_3=7$. For $k=1,2,3$ choose an
+eigenvector $e_k$ of $T_1$ and an eigenvector $f_k$ of $T_2$, both for
+$\lambda_k$ and of norm $1$.
+
+Eigenvectors of a normal operator for distinct eigenvalues are orthogonal (Axler
+7.22). So $e_1,e_2,e_3$ and $f_1,f_2,f_3$ are orthonormal lists of length $3$,
+that is, orthonormal bases of $\F^3$.
+
+Let $S\in\Lin(\F^3)$ with $Se_k=f_k$ for each $k$. By Axler 7.53(d), $S$ is
+unitary, and $S^*=S^{-1}$. For each $k$,
+\[
+  S^*T_2Se_k=S^{-1}T_2f_k=S^{-1}(\lambda_kf_k)=\lambda_ke_k=T_1e_k .
+\]
+Therefore $T_1=S^*T_2S$.
+
+\begin{axexercise}{7D.7}{Same eigenvalues in dimension four}
+Give an example of two self-adjoint operators $T_1,T_2\in\Lin(\F^4)$ such that
+the eigenvalues of both operators are $2,5,7$, but there is no unitary operator
+$S\in\Lin(\F^4)$ with $T_1=S^*T_2S$. Explain why there is no such $S$.
+\end{axexercise}
+\solutionhead
+Let
+\[
+  T_1(x_1,x_2,x_3,x_4)=(2x_1,2x_2,5x_3,7x_4),\qquad
+  T_2(x_1,x_2,x_3,x_4)=(2x_1,5x_2,5x_3,7x_4).
+\]
+Their matrices in the standard basis are real and diagonal, so both operators
+are self-adjoint, with the eigenvalues $2,5,7$.
+
+Suppose that $T_1=S^*T_2S$ with $S$ unitary. Then $S^*=S^{-1}$, so $ST_1=T_2S$.
+If $T_1v=2v$, then $T_2(Sv)=S(T_1v)=2Sv$. So $S$ maps $\Eig(2,T_1)$ into
+$\Eig(2,T_2)$. As $S$ is injective, it follows that
+\[
+  \dim\Eig(2,T_1)\le\dim\Eig(2,T_2).
+\]
+But the first dimension is $2$ and the second is $1$. This is a contradiction.
 
 \begin{axexercise}{7D.8}{}
-Prove or refute: if $\norm{Se_k}=1$ for an orthonormal basis, $S$ is
-unitary.
+Prove or give a counterexample: if $S\in\Lin(V)$ and there is an orthonormal
+basis $e_1,\dots,e_n$ of $V$ with $\norm{Se_k}=1$ for each $e_k$, then $S$ is a
+unitary operator.
 \end{axexercise}
 \solutionhead
-False: $Se_1=Se_2=e_1$ on $\F^2$ is not injective.
+The statement is false. On $\F^2$ let $S(x,y)=(x+y,0)$. For the standard basis
+$Se_1=Se_2=(1,0)$, which has norm $1$. But $S(1,-1)=(0,0)$, so $S$ is not
+injective, and $S$ is not unitary.
+
+The images of an orthonormal basis under a unitary operator must also be
+orthogonal to each other.
 
 \begin{axexercise}{7D.9}{}
-Over $\C$, if all eigenvalues have modulus $1$ and $\norm{Tv}\le\norm v$,
-then $T$ is unitary.
+Let $\F=\C$ and $T\in\Lin(V)$. Suppose that every eigenvalue of $T$ has absolute
+value $1$ and that $\norm{Tv}\le\norm v$ for every $v\in V$. Prove that $T$ is a
+unitary operator.
 \end{axexercise}
 \solutionhead
-Schur gives an upper-triangular matrix $A$ in an orthonormal basis, with
-$\abs{A_{kk}}=1$. Then $1\ge\norm{Te_k}^2=\sum_{j\le k}\abs{A_{jk}}^2=
-1+\sum_{j<k}\abs{A_{jk}}^2$, so $A$ is diagonal with entries of modulus
-$1$, and $T$ is unitary.
+By Schur's theorem (Axler 6.38) there is an orthonormal basis $e_1,\dots,e_n$ of
+$V$ in which $T$ has an upper-triangular matrix $A$. The diagonal entries
+$A_{kk}$ are eigenvalues of $T$ (Axler 5.41), so $\abs{A_{kk}}=1$.
 
-\begin{axexercise}{7D.10}{}
-Over $\C$, for $T$ self-adjoint with $\norm{Tv}\le\norm v$: $\id-T^2$ is
-positive and $T+i\sqrt{\id-T^2}$ is unitary.
-\end{axexercise}
-\solutionhead
-$\id-T^2$ is self-adjoint and $\inner{(\id-T^2)v}v=\norm v^2-\norm{Tv}^2
-\ge0$. $R=\sqrt{\id-T^2}$ is a polynomial in $T$ (7C.17), so it is
-self-adjoint and commutes with $T$, and $T^2+R^2=\id$; 7D.4 applies.
+By \eqref{ax7:eq:matrix} and the hypothesis, for each $k$
+\[
+  1=\norm{e_k}^2\ge\norm{Te_k}^2=\sum_{j=1}^k\abs{A_{jk}}^2
+  =1+\sum_{j=1}^{k-1}\abs{A_{jk}}^2 .
+\]
+So $A_{jk}=0$ for $j<k$, and $Te_k=A_{kk}e_k$. Hence $e_1,\dots,e_n$ is an
+orthonormal basis of eigenvectors whose eigenvalues have absolute value $1$;
+therefore $T$ is unitary (Axler 7.55).
 
-\begin{axexercise}{7D.11}{}
-$S$ is unitary iff it maps the closed unit ball $B$ onto $B$.
+\begin{axexercise}{7D.10}{Unitary operators with a given real part}
+Let $\F=\C$, and let $T\in\Lin(V)$ be a self-adjoint operator with
+$\norm{Tv}\le\norm v$ for all $v\in V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\id-T^2$ is a positive operator.
+  \item Show that $T+i\sqrt{\id-T^2}$ is a unitary operator.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-A unitary $S$ maps $B$ into $B$, and so does $S^{-1}=S^*$; hence
-$S(B)=B$. Conversely, $S(B)\subseteq B$ gives $\norm{Sv}\le\norm v$.
-$S(B)=B$ makes $S$ surjective (scale), hence invertible, and
-$S^{-1}(B)=B$ gives $\norm{S^{-1}w}\le\norm w$, that is,
-$\norm v\le\norm{Sv}$.
+(a) Since $T$ is self-adjoint, $(\id-T^2)^*=\id-T^2$. For $v\in V$,
+\[
+  \inner{(\id-T^2)v}v=\norm v^2-\inner{Tv}{Tv}=\norm v^2-\norm{Tv}^2\ge0 .
+\]
+Therefore $\id-T^2$ is positive.
+
+(b) Let $R=\sqrt{\id-T^2}$, which is self-adjoint. By Exercise~7C.17,
+$R=p(\id-T^2)$ for some polynomial $p$. So $R$ is a polynomial in $T$, and
+$RT=TR$. Moreover $T^2+R^2=T^2+(\id-T^2)=\id$. By Exercise~7D.4 with $A=T$ and
+$B=R$, the operator $T+iR$ is unitary.
+
+For $\dim V=1$ this is the fact that $t+i\sqrt{1-t^2}$ is on the unit circle if
+$-1\le t\le1$.
+
+\begin{axexercise}{7D.11}{The image of the closed ball}
+Let $S\in\Lin(V)$. Prove that $S$ is a unitary operator if and only if
+\[
+  \{Sv:v\in V\text{ and }\norm v\le1\}=\{v\in V:\norm v\le1\}.
+\]
+\end{axexercise}
+\solutionhead
+Let $K=\{v\in V:\norm v\le1\}$. The condition says that $S(K)=K$.
+
+\emph{``Only if''.} Let $S$ be unitary. If $v\in K$, then $\norm{Sv}=\norm
+v\le1$; so $S(K)\subseteq K$. The operator $S^{-1}$ is unitary too
+(Exercise~7D.3). If $w\in K$, then $v=S^{-1}w\in K$ and $w=Sv\in S(K)$; so
+$K\subseteq S(K)$.
+
+\emph{``If''.} Let $S(K)=K$.
+
+\emph{Step 1: if a linear map $R$ satisfies $R(K)\subseteq K$, then
+$\norm{Rv}\le\norm v$ for all $v$.} For $v=0$ both sides are $0$. For $v\ne0$
+the vector $v/\norm v$ is in $K$, so $\norm{R(v/\norm v)}\le1$; multiply by
+$\norm v$.
+
+\emph{Step 2: $S$ is invertible.} Let $w\in V$, $w\ne0$. Then $w/\norm w\in
+K=S(K)$, so $w/\norm w=Sv$ for some $v$, and $w=S(\norm wv)$. Hence $S$ is
+surjective, and so invertible (Axler 3.65).
+
+\emph{Step 3: conclusion.} By Step~1, $\norm{Sv}\le\norm v$. Apply $S^{-1}$ to
+both sides of $S(K)=K$: $K=S^{-1}(K)$. By Step~1 for $S^{-1}$, $\norm v
+=\norm{S^{-1}(Sv)}\le\norm{Sv}$. So $\norm{Sv}=\norm v$ for all $v$; therefore
+$S$ is unitary.
 
 \begin{axexercise}{7D.12}{}
-Prove or refute: if $S$ is invertible and $\norm{S^{-1}v}=\norm{Sv}$ for
-all $v$, then $S$ is unitary.
+Prove or give a counterexample: if $S\in\Lin(V)$ is invertible and
+$\norm{S^{-1}v}=\norm{Sv}$ for every $v\in V$, then $S$ is unitary.
 \end{axexercise}
 \solutionhead
-False: $S(x,y)=(2y,x/2)$ on $\F^2$ satisfies $S^2=\id$, so $S^{-1}=S$,
-but $\norm{Se_2}=2$.
+The statement is false. On $\F^2$ let $S(x,y)=\bigl(2y,\frac12x\bigr)$. Then
+\[
+  S^2(x,y)=S\bigl(2y,\tfrac12x\bigr)=\bigl(2\cdot\tfrac12x,\
+  \tfrac12\cdot2y\bigr) =(x,y).
+\]
+So $S^{-1}=S$, and $\norm{S^{-1}v}=\norm{Sv}$ for every $v$. But
+$S(0,1)=(2,0)$ has norm $2\ne1$, so $S$ is not unitary.
 
-\begin{axexercise}{7D.13, 7D.17}{}
-For a square matrix, the columns are orthonormal iff the rows are; and
-Axler's 7.57.
+\begin{axexercise}{7D.13}{Rows and columns}
+Explain why the columns of a square matrix of complex numbers form an
+orthonormal list in $\C^n$ if and only if the rows of the matrix form an
+orthonormal list in $\C^n$.
 \end{axexercise}
 \solutionhead
-The entries of $Q^*Q$ are the inner products of the columns, those of
-$QQ^*$ the inner products of the rows. For a square matrix $Q^*Q=I$ iff
-$QQ^*=I$ (a one-sided inverse is an inverse). And $\norm{Qv}=\norm v$ for
-all $v$ iff $Q^*Q=I$ (Proposition~\bookref{normal:prop:isometry}). These
-are the equivalences of 7.57.
+Let $Q$ be an $n\times n$ matrix. For $k=1,\dots,n$ let $c_k\in\C^n$ be the
+vector with the entries of column $k$, and $r_k\in\C^n$ the vector with the
+entries of row $k$. By the definition of the matrix product,
+\begin{align*}
+  (Q^*Q)_{jk}&=\sum_{i=1}^n\conj{Q_{ij}}\,Q_{ik}=\inner{c_k}{c_j},\\
+  (QQ^*)_{jk}&=\sum_{i=1}^nQ_{ji}\,\conj{Q_{ki}}=\inner{r_j}{r_k}.
+\end{align*}
+So $c_1,\dots,c_n$ is orthonormal if and only if $Q^*Q=I$, and $r_1,\dots,r_n$
+is orthonormal if and only if $QQ^*=I$.
+
+For square matrices, $Q^*Q=I$ if and only if $QQ^*=I$ (Axler 3.68, for the
+operators on $\C^n$ with the matrices $Q$ and $Q^*$). This proves the claim.
 
 \begin{axexercise}{7D.14}{}
-For $\dim V\ge2$ and $\norm v=1$, some unitary $S$ has $\inner{Sv}v=b$ iff
-$\abs b\le1$.
+Let $v\in V$ with $\norm v=1$, let $b\in\F$ and $\dim V\ge2$. Prove that there
+is a unitary operator $S\in\Lin(V)$ with $\inner{Sv}v=b$ if and only if $\abs
+b\le1$.
 \end{axexercise}
 \solutionhead
-$\abs{\inner{Sv}v}\le\norm{Sv}\norm v=1$. Conversely take a unit
-$w\perp v$ and the unit vector $u=bv+\sqrt{1-\abs b^2}\,w$. Extend $v$ and
-$u$ to orthonormal bases and let $S$ map the first to the second, with
-$Sv=u$; then $\inner{Sv}v=b$.
+\emph{``Only if''.} By the Cauchy--Schwarz inequality
+$\abs b=\abs{\inner{Sv}v}\le\norm{Sv}\,\norm v=\norm v^2=1$.
 
-\begin{axexercise}{7D.15--7D.16}{}
-If $T$ is unitary and $T-\id$ invertible, $(T+\id)(T-\id)^{-1}$ is skew.
-Over $\C$, if $T$ is self-adjoint, $(T+i\id)(T-i\id)^{-1}$ is unitary
-without eigenvalue $1$.
-\end{axexercise}
-\solutionhead
-Let $A=(T+\id)(T-\id)^{-1}$; its two factors commute. Using $T^*=T^{-1}$,
+\emph{``If''.} Let $\abs b\le1$. We choose a unit vector $u$ with $\inner uv=b$
+and an $S$ with $Sv=u$.
+
+Since $\dim V\ge2$, there is $w\in V$ with $\norm w=1$ and $\inner wv=0$ (Axler
+6.36). Let
 \[
-  A^*=(T^{-1}-\id)^{-1}(T^{-1}+\id)=(\id-T)^{-1}T\,T^{-1}(\id+T)
-  =-(T-\id)^{-1}(T+\id)=-A.
+  u=bv+\sqrt{1-\abs b^2}\;w .
 \]
-Then $(iA)^*=-iA^*=iA$. For 7D.16, take an orthonormal basis with
-$Te_k=\lambda_ke_k$, $\lambda_k$ real: the operator is diagonal with
-entries $(\lambda_k+i)/(\lambda_k-i)$, of modulus $1$ and never $1$.
+By Pythagoras $\norm u^2=\abs b^2+(1-\abs b^2)=1$, and $\inner uv=b$.
 
-\begin{axexercise}{7D.18}{}
-A real symmetric matrix is $Q\Lambda Q^*$ with $Q$ real unitary and
-$\Lambda$ diagonal.
+Extend $v$ and $u$ to orthonormal bases $e_1=v,e_2,\dots,e_n$ and
+$g_1=u,g_2,\dots,g_n$ of $V$, and let $S\in\Lin(V)$ with $Se_k=g_k$ for each
+$k$. By Axler 7.53(d), $S$ is unitary. Moreover $\inner{Sv}v=\inner uv=b$.
+
+\begin{axexercise}{7D.15}{From unitary to skew}
+Let $T$ be a unitary operator on $V$ such that $T-\id$ is invertible.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $(T+\id)(T-\id)^{-1}$ is a skew operator (it equals the
+        negative of its adjoint).
+  \item Prove that if $\F=\C$, then $i(T+\id)(T-\id)^{-1}$ is a self-adjoint
+        operator.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-By the real spectral theorem $\R^n$ has an orthonormal basis of
-eigenvectors of $A$; let $Q$ have them as columns. Then $Q^*Q=I$ and
-$Q^*AQ=Q^{-1}AQ$ is diagonal.
+(a) Let $A=(T+\id)(T-\id)^{-1}$. The operator $T+\id$ commutes with $T-\id$,
+hence with $(T-\id)^{-1}$; so also $A=(T-\id)^{-1}(T+\id)$.
 
-\begin{axexercise}{7D.19}{}
-The discrete Fourier transform $\mathcal F$ is unitary,
-$\mathcal F^{-1}z=\mathcal F(z_n,z_{n-1},\dots,z_1)$ with $z_n=z_0$, and
-$\mathcal F^4=\id$.
-\end{axexercise}
-\solutionhead
-Let $\omega=e^{2\pi i/n}$, so $\mathcal F_{jm}=\omega^{-jm}/\sqrt n$, and
-recall $\sum_{j=0}^{n-1}\zeta^j=0$ for $\zeta^n=1$, $\zeta\ne1$.
-
-(a) The inner product of columns $m$ and $m'$ is
-$\frac1n\sum_j\omega^{j(m'-m)}=\delta_{mm'}$.
-
-(b) Let $(Rz)_m=z_{-m}$, indices mod $n$; this is the vector in the
-statement. Then
+By Axler 7.5, $A^*=\bigl((T-\id)^{-1}\bigr)^*(T+\id)^*=(T^*-\id)^{-1}(T^*+\id)$.
+Since $T$ is unitary, $T^*=T^{-1}$, and
 \[
-  (\mathcal FRz)_j=\frac1{\sqrt n}\sum_mz_{-m}\omega^{-jm}=
-  \frac1{\sqrt n}\sum_mz_m\omega^{jm}=(\mathcal F^*z)_j,
+  T^*-\id=T^{-1}(\id-T),\qquad T^*+\id=T^{-1}(\id+T).
 \]
-and $\mathcal F^*=\mathcal F^{-1}$.
+Hence
+\[
+  A^*=\bigl(T^{-1}(\id-T)\bigr)^{-1}T^{-1}(\id+T)
+  =(\id-T)^{-1}\,T\,T^{-1}(\id+T)=-(T-\id)^{-1}(T+\id)=-A .
+\]
 
-(c) The same computation gives $(R\mathcal Fz)_j=(\mathcal Fz)_{-j}=
-(\mathcal F^*z)_j$. So $R\mathcal F=\mathcal F^{-1}$, $R=\mathcal F^{-2}$,
-and $\mathcal F^4=R^{-2}=\id$ as $R^2=\id$.
+(b) By (a), $(iA)^*=\conj i\,A^*=(-i)(-A)=iA$.
 
-\begin{axexercise}{7D.20}{}
-A square $A$ with independent columns is $A=RQ$ with $R$ lower
-triangular with positive diagonal and $Q$ unitary, uniquely.
+\begin{axexercise}{7D.16}{From self-adjoint to unitary}
+Let $\F=\C$ and let $T\in\Lin(V)$ be self-adjoint. Prove that
+$(T+i\id)(T-i\id)^{-1}$ is a unitary operator and that $1$ is not an eigenvalue
+of this operator.
 \end{axexercise}
 \solutionhead
-$A$ is invertible, so $A^*$ has independent columns:
-$A^*=Q_1R_1$ (Theorem~\bookref{inner:thm:qr}), and $A=R_1^*Q_1^*$. For
-uniqueness, $A=RQ$ gives the QR decomposition $A^*=Q^*R^*$. In a QR
-decomposition of an invertible matrix, the columns $q_k$ of the unitary
-factor are orthonormal with $\spn(q_1,\dots,q_k)=\spn(a_1,\dots,a_k)$ and
-$\inner{a_k}{q_k}=R_{kk}>0$; by 6B.10 they are the Gram--Schmidt vectors,
-and $R=Q^*A$ follows.
+The eigenvalues of $T$ are real (Axler 7.12), so $i$ is not an eigenvalue and
+$T-i\id$ is invertible.
+
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$ with $Te_k=\lambda_ke_k$,
+$\lambda_k\in\R$. Then $(T-i\id)^{-1}e_k=\frac1{\lambda_k-i}e_k$. For
+$B=(T+i\id)(T-i\id)^{-1}$ we get
+\[
+  Be_k=\beta_ke_k,\qquad\beta_k=\frac{\lambda_k+i}{\lambda_k-i}.
+\]
+
+\emph{$B$ is unitary.} As $\lambda_k$ is real,
+$\abs{\lambda_k+i}=\sqrt{\lambda_k^2+1}=\abs{\lambda_k-i}$. So $\abs{\beta_k}=1$
+for every $k$; therefore $B$ is unitary (Axler 7.55).
+
+\emph{$1$ is not an eigenvalue.} The eigenvalues of $B$ are the numbers
+$\beta_1,\dots,\beta_n$. If $\beta_k=1$, then $\lambda_k+i=\lambda_k-i$, that
+is, $2i=0$, which is false.
+
+\begin{axexercise}{7D.17}{Unitary matrices}
+Explain why the characterisation of unitary matrices in Axler 7.57 holds: for an
+$n\times n$ matrix $Q$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $Q$ is unitary, that is, its columns form an orthonormal list in $\F^n$;
+  \item the rows of $Q$ form an orthonormal list in $\F^n$;
+  \item $\norm{Qv}=\norm v$ for every $v\in\F^n$;
+  \item $Q^*Q=QQ^*=I$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $S\in\Lin(\F^n)$ be the operator $v\mapsto Qv$. Its matrix in the standard
+basis is $Q$, and the matrix of $S^*$ is $Q^*$, since the standard basis is
+orthonormal (Axler 7.9). We show that each of the four conditions says that $S$
+is unitary.
+
+(c) says that $S$ is an isometry. An isometry of $\F^n$ into itself is
+injective, hence invertible (Axler 3.65). So (c) holds if and only if $S$ is
+unitary.
+
+(a) holds if and only if $S$ is an isometry, by Axler 7.49(e); that is, if and
+only if $S$ is unitary.
+
+(b) holds if and only if $S$ is unitary, by Axler 7.53(e): an orthonormal list
+of length $n$ in $\F^n$ is an orthonormal basis.
+
+(d) says that $S^*S=SS^*=\id$. By Axler 7.53(b) this holds if and only if $S$ is
+unitary.
+
+\begin{axexercise}{7D.18}{Symmetric real matrices}
+A square matrix is called \emph{symmetric} if it equals its transpose. Prove
+that if $A$ is a symmetric matrix with real entries, then there is a unitary
+matrix $Q$ with real entries such that $Q^*AQ$ is a diagonal matrix.
+\end{axexercise}
+\solutionhead
+Let $A$ be an $n\times n$ matrix, and let $T\in\Lin(\R^n)$ be the operator
+$x\mapsto Ax$. Since $A$ equals its transpose, $T$ is self-adjoint (Axler 7.9).
+By the real spectral theorem (Axler 7.29), $\R^n$ has an orthonormal basis
+$q_1,\dots,q_n$ with $Aq_k=\lambda_kq_k$ and $\lambda_k\in\R$.
+
+Let $Q$ be the matrix whose columns are those of $q_1,\dots,q_n$, and let $D$ be
+the diagonal matrix with the diagonal entries $\lambda_1,\dots,\lambda_n$. The
+matrix $Q$ is real, and it is unitary because $q_1,\dots,q_n$ is orthonormal.
+
+Column $k$ of $AQ$ is the column of $Aq_k=\lambda_kq_k$, which is column $k$ of
+$QD$. So $AQ=QD$. Multiply by $Q^*$ on the left, and use $Q^*Q=I$ (Axler
+7.57(d)):
+\[
+  Q^*AQ=Q^*QD=D .
+\]
+
+\begin{axexercise}{7D.19}{The discrete Fourier transform}
+Let $n$ be a positive integer. In this exercise the coordinates of $z\in\C^n$
+are numbered from $0$: $z=(z_0,z_1,\dots,z_{n-1})$. Define linear functionals
+$\omega_0,\dots,\omega_{n-1}$ on $\C^n$ and the \emph{discrete Fourier
+transform} $\mathcal F\colon\C^n\to\C^n$ by
+\[
+  \omega_j(z)=\frac1{\sqrt n}\sum_{m=0}^{n-1}z_me^{-2\pi ijm/n},\qquad
+  \mathcal Fz=\bigl(\omega_0(z),\dots,\omega_{n-1}(z)\bigr).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\mathcal F$ is a unitary operator on $\C^n$.
+  \item Show that if $z\in\C^n$ and $z_n$ is defined to equal $z_0$, then
+        \[
+          \mathcal F^{-1}(z_0,z_1,\dots,z_{n-1})
+          =\mathcal F(z_n,z_{n-1},\dots,z_1).
+        \]
+  \item Show that $\mathcal F^4=\id$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $\zeta=e^{2\pi i/n}$. Then $\zeta^n=1$ and $\conj{\zeta^j}=\zeta^{-j}$ for
+every integer $j$. The matrix of $\mathcal F$ in the standard basis has the
+entry $\frac1{\sqrt n}\zeta^{-jm}$ in row $j$ and column $m$ ($0\le j,m\le
+n-1$).
+
+(a) We show that the columns are orthonormal; then $\mathcal F$ is an isometry
+(Axler 7.49(e)), hence unitary. The inner product of the columns $m$ and $l$ is
+\[
+  \sum_{j=0}^{n-1}\frac{\zeta^{-jm}}{\sqrt n}\cdot\conj{\frac{\zeta^{-jl}}{\sqrt
+  n}} =\frac1n\sum_{j=0}^{n-1}\zeta^{j(l-m)} .
+\]
+
+If $l=m$, every term is $1$ and the result is $1$.
+
+If $l\ne m$, then $0<\abs{l-m}<n$. So $\xi=\zeta^{l-m}\ne1$, while $\xi^n=1$.
+The geometric sum is $\sum_{j=0}^{n-1}\xi^j=\frac{\xi^n-1}{\xi-1}=0$.
+
+(b) By (a), $\mathcal F^{-1}=\mathcal F^*$, whose matrix is the conjugate
+transpose of that of $\mathcal F$. So the coordinate $j$ of $\mathcal F^{-1}z$
+is
+\[
+  \frac1{\sqrt n}\sum_{m=0}^{n-1}z_m\zeta^{jm} .
+\]
+
+On the other side, let $y=(z_n,z_{n-1},\dots,z_1)$, that is, $y_m=z_{n-m}$ for
+$0\le m\le n-1$. The coordinate $j$ of $\mathcal Fy$ is, with $l=n-m$,
+\[
+  \frac1{\sqrt n}\sum_{m=0}^{n-1}z_{n-m}\zeta^{-jm}
+  =\frac1{\sqrt n}\sum_{l=1}^nz_l\,\zeta^{-j(n-l)}
+  =\frac1{\sqrt n}\sum_{l=1}^nz_l\,\zeta^{jl},
+\]
+because $\zeta^{-jn}=1$. The term $l=n$ is $z_n\zeta^{jn}=z_0$, which is the
+term of index $0$ of the first sum. So the two sums are equal; therefore
+$\mathcal F^{-1}z=\mathcal Fy$.
+
+(c) Let $R\in\Lin(\C^n)$ be the operator with $Rz=(z_n,z_{n-1},\dots,z_1)$,
+where $z_n=z_0$. In coordinates, $(Rz)_0=z_0$ and $(Rz)_m=z_{n-m}$ for $1\le
+m\le n-1$. Applying $R$ twice gives back $z$: $R^2=\id$.
+
+By (b), $\mathcal F^{-1}=\mathcal FR$. Multiply by $\mathcal F^{-1}$ on the
+left: $R=\mathcal F^{-2}$. So $\mathcal F^{-4}=R^2=\id$; therefore $\mathcal
+F^4=\id$.
+
+\begin{axexercise}{7D.20}{Lower triangular times unitary}
+Let $A$ be a square matrix with linearly independent columns. Prove that there
+are unique matrices $R$ and $Q$ such that $R$ is lower triangular with only
+positive numbers on its diagonal, $Q$ is unitary, and $A=RQ$.
+\end{axexercise}
+\solutionhead
+We apply the QR factorisation (Axler 7.58) to $A^*$ and take conjugate
+transposes. The conjugate transpose of a lower-triangular matrix with positive
+diagonal entries is upper triangular with the same positive diagonal entries,
+and the other way round. The conjugate transpose of a unitary matrix is unitary,
+because the condition $Q^*Q=QQ^*=I$ (Axler 7.57(d)) is the same for $Q$ and for
+$Q^*$.
+
+\emph{Existence.} Since its columns are independent, $A$ is invertible, and so
+is $A^*$. So the columns of $A^*$ are linearly independent. Let
+$A^*=Q_1R_1$ be its QR factorisation. Then $A=R_1^*Q_1^*$, and $R=R_1^*$,
+$Q=Q_1^*$ have the required properties.
+
+\emph{Uniqueness.} Let $A=RQ$ with the required properties. Then $A^*=Q^*R^*$
+with $Q^*$ unitary and $R^*$ upper triangular with positive diagonal. By the
+uniqueness in the QR factorisation, $Q^*=Q_1$ and $R^*=R_1$. Therefore $Q=Q_1^*$
+and $R=R_1^*$.
 
 \subsection*{Section 7E}
 
-The singular values of $T\in\Lin(V,W)$ are the square roots of the
-eigenvalues of $T^*T$, with multiplicity, $s_1\ge\dots\ge s_n$, $n=\dim V$.
-The SVD (Theorem~\bookref{svd:thm:svd}) gives orthonormal bases with
-$Te_k=s_kf_k$ for $k\le r=\rank T$ and $Te_k=0$ for $k>r$.
+Let $T\in\Lin(V,W)$ and $n=\dim V$. The singular values $s_1\ge\dots\ge s_n\ge0$
+of $T$ are the square roots of the eigenvalues of the positive operator $T^*T$,
+each repeated as many times as the dimension of its eigenspace (Axler 7.65). By
+the spectral theorem there is an orthonormal basis $e_1,\dots,e_n$ of $V$ with
+\begin{equation}
+\label{ax7:eq:tstart}
+  T^*Te_k=s_k^2e_k\qquad(k=1,\dots,n).
+\end{equation}
+For $v\in V$ we have $\norm{Tv}^2=\inner{T^*Tv}v$. With $v=\sum_k\inner
+v{e_k}e_k$ this gives
+\begin{equation}
+\label{ax7:eq:norm}
+  \norm{Tv}^2=\sum_{k=1}^ns_k^2\,\abs{\inner v{e_k}}^2,\qquad
+  \norm v^2=\sum_{k=1}^n\abs{\inner v{e_k}}^2 .
+\end{equation}
 
-\begin{axexercise}{7E.1--7E.2}{}
-$T=0$ iff all singular values are $0$. For $s>0$: $s$ is a singular value
-iff $Tv=sw$ and $T^*w=sv$ for some non-zero $v$, $w$.
+\begin{axexercise}{7E.1}{}
+Let $T\in\Lin(V,W)$. Show that $T=0$ if and only if all the singular values of
+$T$ are $0$.
 \end{axexercise}
 \solutionhead
-$T^*T$ is diagonalisable, so it is $0$ iff its eigenvalues are, and
-$T^*T=0$ iff $T=0$ (7A.2). For 7E.2: if $T^*Tv=s^2v$, $v\ne0$, put
-$w=Tv/s$; then $T^*w=sv$, and $w\ne0$ as $\norm{Tv}=s\norm v$. Conversely
-$T^*Tv=sT^*w=s^2v$.
+If $T=0$, then $T^*T=0$, whose only eigenvalue is $0$; so all the singular
+values are $0$.
 
-\begin{axexercise}{7E.3}{}
-$T\in\Lin(\C^2)$ with only eigenvalue $0$ and singular values $5$, $0$.
+Conversely, if $s_1=\dots=s_n=0$, then \eqref{ax7:eq:norm} gives $\norm{Tv}^2=0$
+for every $v\in V$; therefore $T=0$.
+
+\begin{axexercise}{7E.2}{Schmidt pairs}
+Let $T\in\Lin(V,W)$ and $s>0$. Prove that $s$ is a singular value of $T$ if and
+only if there are non-zero vectors $v\in V$ and $w\in W$ with
+\[
+  Tv=sw\qquad\text{and}\qquad T^*w=sv .
+\]
 \end{axexercise}
 \solutionhead
-$T(x,y)=(5y,0)$: nilpotent, and $T^*T(x,y)=(0,25y)$ has eigenvalues $25$,
-$0$.
+\emph{``Only if''.} Let $s$ be a singular value. Then $s^2$ is an eigenvalue of
+$T^*T$, so there is $v\ne0$ with $T^*Tv=s^2v$. Let $w=\frac1sTv$. Then $Tv=sw$
+and
+\[
+  T^*w=\frac1sT^*Tv=\frac1ss^2v=sv .
+\]
+Since $sv\ne0$, also $w\ne0$.
 
-\begin{axexercise}{7E.4, 7E.14, 7E.15}{}
-$\{\norm{Tv}:\norm v=1\}=[s_n,s_1]$; hence $s_n\norm v\le\norm{Tv}$, and
-every eigenvalue satisfies $s_n\le\abs\lambda\le s_1$.
+\emph{``If''.} Let $v$, $w$ be as in the statement. Then $T^*Tv=sT^*w=s^2v$ with
+$v\ne0$. So $s^2$ is an eigenvalue of $T^*T$, and its non-negative square root
+$s$ is a singular value of $T$.
+
+\begin{axexercise}{7E.3}{Eigenvalues do not show the singular values}
+Give an example of $T\in\Lin(\C^2)$ such that $0$ is the only eigenvalue of $T$
+and the singular values of $T$ are $5,0$.
 \end{axexercise}
 \solutionhead
-With $T^*Te_k=s_k^2e_k$ in an orthonormal basis and $v=\sum a_ke_k$ a
-unit vector, $\norm{Tv}^2=\inner{T^*Tv}v=\sum s_k^2\abs{a_k}^2$, an average
-of the $s_k^2$ with weights summing to $1$: it lies in $[s_n^2,s_1^2]$.
-Along $v=\cos t\,e_n+\sin t\,e_1$, $t\in[0,\pi/2]$, it takes every value in
-between. Homogeneity gives 7E.14, and $Tv=\lambda v$ with $\norm v=1$
-gives 7E.15.
+Let $T(x,y)=(5y,0)$.
 
-\begin{axexercise}{7E.5--7E.6}{}
-Singular values of $T(x,y)=(-4y,x)$ on $\C^2$, and of $D$ on
-$\Poly_2(\R)$ with $\inner pq=\int_{-1}^1pq$.
+\emph{Eigenvalues.} $T(1,0)=(0,0)$, so $0$ is an eigenvalue. Since
+$T^2(x,y)=T(5y,0)=(0,0)$, an eigenvalue $\lambda$ satisfies $\lambda^2=0$; so
+$0$ is the only one.
+
+\emph{Singular values.} From
+$\inner{T(x,y)}{(a,b)}=5y\,\conj a=\inner{(x,y)}{(0,5a)}$ we read
+$T^*(a,b)=(0,5a)$. So
+\[
+  T^*T(x,y)=T^*(5y,0)=(0,25y).
+\]
+The eigenvalues of $T^*T$ are $25$ and $0$, each with an eigenspace of dimension
+$1$. Therefore the singular values are $5,0$.
+
+\begin{axexercise}{7E.4}{All the stretching factors}
+Let $T\in\Lin(V,W)$, let $s_1$ be the largest and $s_n$ the smallest singular
+value of $T$. Prove that
+\[
+  \{\norm{Tv}:v\in V\text{ and }\norm v=1\}=[s_n,s_1].
+\]
 \end{axexercise}
 \solutionhead
-$T^*(x,y)=(y,-4x)$, so $T^*T(x,y)=(x,16y)$: singular values $4$, $1$.
-For $D$, the orthonormal basis $\frac1{\sqrt2}$, $\sqrt{\frac32}\,x$,
-$\sqrt{\frac58}(3x^2-1)$ gives the matrix
-$A=\begin{bsmallmatrix}0&\sqrt3&0\\0&0&\sqrt{15}\\0&0&0\end{bsmallmatrix}$
-and $A^*A=\diag(0,3,15)$: singular values $\sqrt{15}$, $\sqrt3$, $0$.
-(Computed symbolically.)
+\emph{The left side is contained in $[s_n,s_1]$.} Let $\norm v=1$. In
+\eqref{ax7:eq:norm} replace every $s_k^2$ by the smallest and by the largest
+one:
+\[
+  s_n^2=s_n^2\sum_{k=1}^n\abs{\inner v{e_k}}^2\le\norm{Tv}^2\le
+  s_1^2\sum_{k=1}^n\abs{\inner v{e_k}}^2=s_1^2 .
+\]
 
-\begin{axexercise}{7E.7, 7E.12}{}
-If $T$ is self-adjoint, or normal over $\C$, its singular values are the
-$\abs{\lambda_k}$. They need not square under $T\mapsto T^2$ in general,
-but do for normal $T$.
+\emph{Every $c\in[s_n,s_1]$ occurs.} If $s_n=s_1$, then $c=s_1=\norm{Te_1}$. Let
+$s_n<s_1$, so that $n\ge2$, and put
+\[
+  t=\frac{c^2-s_n^2}{s_1^2-s_n^2}\in[0,1],\qquad
+  v=\sqrt{1-t}\;e_n+\sqrt t\;e_1 .
+\]
+Then $\norm v^2=(1-t)+t=1$, and by \eqref{ax7:eq:norm}
+\[
+  \norm{Tv}^2=(1-t)s_n^2+ts_1^2=s_n^2+t(s_1^2-s_n^2)=c^2 .
+\]
+Therefore $\norm{Tv}=c$.
+
+\begin{axexercise}{7E.5}{}
+Define $T\in\Lin(\C^2)$ by $T(x,y)=(-4y,x)$. Find the singular values of $T$.
 \end{axexercise}
 \solutionhead
-With $Te_k=\lambda_ke_k$ in an orthonormal basis, $T^*e_k=\conj{\lambda_k}
-e_k$ and $T^*Te_k=\abs{\lambda_k}^2e_k$. For normal $T$, $T^2$ is normal
-with eigenvalues $\lambda_k^2$, so its singular values are
-$\abs{\lambda_k}^2$. For $T=E_{12}$ on $\F^2$ the singular values are
-$1,0$ but $T^2=0$.
+From
+\[
+  \inner{T(x,y)}{(a,b)}=-4y\,\conj a+x\,\conj b=\inner{(x,y)}{(b,-4a)}
+\]
+we read $T^*(a,b)=(b,-4a)$. So $T^*T(x,y)=T^*(-4y,x)=(x,16y)$. The eigenvalues
+of $T^*T$ are $16$ and $1$; therefore the singular values of $T$ are $4,1$.
 
-\begin{axexercise}{7E.8}{}
-If $Tv=\sum_{k\le m}s_k\inner v{e_k}f_k$ with orthonormal lists and
-$s_1\ge\dots\ge s_m>0$, then $(f_k)$ is an orthonormal basis of $\Img T$,
-$(e_k)$ one of $(\Ker T)^\perp$, the $s_k$ are the positive singular
-values, $T^*Te_k=s_k^2e_k$, and $TT^*w=\sum s_k^2\inner w{f_k}f_k$.
+(The eigenvalues of $T$ are $2i$ and $-2i$, since $T^2=-4\id$: they do not show
+the numbers $4$ and $1$.)
+
+\begin{axexercise}{7E.6}{Singular values of differentiation}
+Find the singular values of the differentiation operator
+$D\in\Lin(\Poly_2(\R))$, $Dp=p'$, where the inner product on $\Poly_2(\R)$ is
+the one of Axler's Example~6.34, $\inner pq=\int_{-1}^1pq$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $\Img T\subseteq\spn(f_k)$ and $f_k=T(e_k/s_k)$, which
-gives (a). $Tv=0$ iff all $\inner v{e_k}=0$, so $\Ker T=
-\spn(e_k)^\perp$, which gives (b).
+Example~6.34 gives the orthonormal basis
+\[
+  e_1=\sqrt{\tfrac12},\qquad e_2=\sqrt{\tfrac32}\,x,\qquad
+  e_3=\sqrt{\tfrac{45}8}\bigl(x^2-\tfrac13\bigr).
+\]
 
-\emph{Step 2.} $\inner{Tv}w=\sum s_k\inner v{e_k}\inner{f_k}w$ shows
-$T^*w=\sum s_k\inner w{f_k}e_k$. Then $T^*Tv=\sum s_k^2\inner v{e_k}e_k$
-and $TT^*w=\sum s_k^2\inner w{f_k}f_k$.
+\emph{The matrix of $D$.} We have $De_1=0$. Next,
+\[
+  De_2=\sqrt{\tfrac32}=\sqrt3\,\sqrt{\tfrac12}=\sqrt3\,e_1 .
+\]
+Finally
+\[
+  De_3=2\sqrt{\tfrac{45}8}\,x
+  =2\sqrt{\tfrac{45}8}\sqrt{\tfrac23}\;\sqrt{\tfrac32}\,x
+  =\sqrt{15}\,e_2 ,
+\]
+because $4\cdot\frac{45}8\cdot\frac23=15$. So the matrices of $D$ and of $D^*$
+in this orthonormal basis are
+\[
+  A=\begin{bmatrix}0&\sqrt3&0\\0&0&\sqrt{15}\\0&0&0\end{bmatrix},\qquad
+  A^*=\begin{bmatrix}0&0&0\\\sqrt3&0&0\\0&\sqrt{15}&0\end{bmatrix}.
+\]
 
-\emph{Step 3.} So $T^*Te_k=s_k^2e_k$ and $T^*T=0$ on $\spn(e_k)^\perp$:
-the non-zero eigenvalues of $T^*T$ are the $s_k^2$, which gives (c).
+\emph{The operator $D^*D$} has the matrix
+\[
+  A^*A=\begin{bmatrix}0&0&0\\0&3&0\\0&0&15\end{bmatrix}.
+\]
+Its eigenvalues are $15,3,0$; therefore the singular values of $D$ are
+$\sqrt{15},\sqrt3,0$.
 
-\begin{axexercise}{7E.9--7E.10}{}
-$T$ and $T^*$ have the same positive singular values; if $T$ is
-invertible, $T^{-1}$ has singular values $1/s_n,\dots,1/s_1$.
+\begin{axexercise}{7E.7}{Singular values of normal operators}
+Let $T\in\Lin(V)$ be self-adjoint, or let $\F=\C$ and let $T\in\Lin(V)$ be
+normal. Let $\lambda_1,\dots,\lambda_n$ be the eigenvalues of $T$, each repeated
+as many times as the dimension of its eigenspace. Show that the singular values
+of $T$ are $\abs{\lambda_1},\dots,\abs{\lambda_n}$, after these numbers have
+been sorted into decreasing order.
 \end{axexercise}
 \solutionhead
-From the SVD, $T^*w=\sum_{k\le r}s_k\inner w{f_k}e_k$, an expansion of the
-form of 7E.8, so the positive singular values of $T^*$ are the $s_k$. If
-$T$ is invertible, $r=n=\dim W$ and $T^{-1}w=\sum_k s_k^{-1}\inner w{f_k}
-e_k$ (apply $T$ to check); 7E.8 gives the $n$ singular values
-$1/s_k$.
+By the spectral theorem $V$ has an orthonormal basis of eigenvectors of $T$. In
+this basis the matrix of $T$ is diagonal, and each eigenvalue appears on the
+diagonal as many times as the dimension of its eigenspace (Exercise~5D.2). So we
+can number the basis such that $Te_k=\lambda_ke_k$ for $k=1,\dots,n$.
 
-\begin{axexercise}{7E.11}{}
-For an orthonormal basis $(v_k)$: $\sum\norm{Tv_k}^2=\sum s_k^2$, and
-$\sum\inner{Tv_k}{v_k}=\sum s_k$ if $T$ is positive.
+Then $T^*e_k=\conj{\lambda_k}e_k$ (Axler 7.21(e)), and
+\[
+  T^*Te_k=\lambda_kT^*e_k=\abs{\lambda_k}^2e_k .
+\]
+So the matrix of $T^*T$ in this basis is diagonal with the entries
+$\abs{\lambda_1}^2,\dots,\abs{\lambda_n}^2$. By Exercise~5D.2 again, these are
+the eigenvalues of $T^*T$, each repeated as many times as the dimension of its
+eigenspace. Therefore the singular values are the numbers $\abs{\lambda_k}$ in
+decreasing order.
+
+\begin{axexercise}{7E.8}{Reading a singular value decomposition}
+Let $T\in\Lin(V,W)$. Let $s_1\ge s_2\ge\dots\ge s_m>0$, let $e_1,\dots,e_m$ be
+an orthonormal list in $V$ and $f_1,\dots,f_m$ an orthonormal list in $W$ such
+that
+\[
+  Tv=s_1\inner v{e_1}f_1+\dots+s_m\inner v{e_m}f_m\qquad\text{for every }v\in V
+  .
+\]
+Prove:
+\begin{enumerate}[label=(\alph*)]
+  \item $f_1,\dots,f_m$ is an orthonormal basis of $\Img T$;
+  \item $e_1,\dots,e_m$ is an orthonormal basis of $(\Ker T)^\perp$;
+  \item $s_1,\dots,s_m$ are the positive singular values of $T$;
+  \item for $k\in\{1,\dots,m\}$, $e_k$ is an eigenvector of $T^*T$ with the
+        eigenvalue $s_k^2$;
+  \item $TT^*w=s_1^2\inner w{f_1}f_1+\dots+s_m^2\inner w{f_m}f_m$ for all $w\in
+  W$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-By 7A.5 the left side of (a) does not depend on the orthonormal basis;
-in a basis of eigenvectors of $T^*T$ it is $\sum\inner{T^*Te_k}{e_k}=
-\sum s_k^2$. For (b), $\inner{Tv_k}{v_k}=\norm{\sqrt Tv_k}^2$, so (a) for
-$\sqrt T$ gives the sum of the squared singular values of $\sqrt T$,
-that is, of the eigenvalues of $T$ (7E.7), which are the singular values
-of $T$.
+The list $e_1,\dots,e_m$ is orthonormal, so the formula for $v=e_k$ gives
+\begin{equation}
+\label{ax7:eq:svd-value}
+  Te_k=s_kf_k\qquad(k=1,\dots,m).
+\end{equation}
 
-\begin{axexercise}{7E.13}{}
-$T_1$, $T_2\in\Lin(V)$ have the same singular values iff $T_1=S_1T_2S_2$
-with $S_1$, $S_2$ unitary.
+(a) By the formula, $\Img T\subseteq\spn(f_1,\dots,f_m)$. Conversely
+$f_k=T\bigl(\frac1{s_k}e_k\bigr)\in\Img T$ by \eqref{ax7:eq:svd-value}. So
+$f_1,\dots,f_m$ spans $\Img T$; an orthonormal list is independent, so it is a
+basis.
+
+(b) The vectors $f_1,\dots,f_m$ are independent and the $s_k$ are not $0$. So
+$Tv=0$ if and only if $\inner v{e_k}=0$ for every $k$. Hence $\Ker
+T=\bigl(\spn(e_1,\dots,e_m)\bigr)^\perp$, and by Axler 6.52
+\[
+  (\Ker T)^\perp=\spn(e_1,\dots,e_m).
+\]
+
+(d) We first compute $T^*$. For $v\in V$ and $w\in W$,
+\[
+  \inner{Tv}w=\sum_{k=1}^ms_k\inner v{e_k}\inner{f_k}w
+  =\inner v{\sum_{k=1}^ms_k\inner w{f_k}e_k},
+\]
+because $\conj{\inner w{f_k}}=\inner{f_k}w$. Therefore
+\begin{equation}
+\label{ax7:eq:svd-adjoint}
+  T^*w=\sum_{k=1}^ms_k\inner w{f_k}e_k\qquad(w\in W).
+\end{equation}
+(This is Axler 7.77. We do not cite it, because it supposes that $s_1,\dots,s_m$
+are the positive singular values of $T$, which is part (c).) In particular
+$T^*f_k=s_ke_k$. With \eqref{ax7:eq:svd-value},
+\[
+  T^*Te_k=s_kT^*f_k=s_k^2e_k .
+\]
+
+(c) Extend $e_1,\dots,e_m$ to an orthonormal basis $e_1,\dots,e_n$ of $V$. For
+$k>m$ the vector $e_k$ is orthogonal to $e_1,\dots,e_m$, so $Te_k=0$ and
+$T^*Te_k=0$. With (d), the matrix of $T^*T$ in this basis is diagonal, with the
+entries $s_1^2,\dots,s_m^2,0,\dots,0$. By Exercise~5D.2 these are the
+eigenvalues of $T^*T$, each repeated as many times as the dimension of its
+eigenspace. Therefore the singular values of $T$ are $s_1,\dots,s_m$, followed
+by $n-m$ zeros.
+
+(e) Apply $T$ to \eqref{ax7:eq:svd-adjoint}, and use \eqref{ax7:eq:svd-value}:
+\[
+  TT^*w=\sum_{k=1}^ms_k\inner w{f_k}Te_k=\sum_{k=1}^ms_k^2\inner w{f_k}f_k .
+\]
+
+\begin{axexercise}{7E.9}{Singular values of the adjoint}
+Let $T\in\Lin(V,W)$. Show that $T$ and $T^*$ have the same positive singular
+values.
 \end{axexercise}
 \solutionhead
-$(S_1T_2S_2)^*(S_1T_2S_2)=S_2^{-1}(T_2^*T_2)S_2$ has the eigenvalues of
-$T_2^*T_2$. Conversely take SVDs $T_ie^i_k=s_kf^i_k$ with orthonormal
-bases of $V$, and let $S_2e^1_k=e^2_k$, $S_1f^2_k=f^1_k$, both unitary.
-Then $S_1T_2S_2e^1_k=s_kS_1f^2_k=s_kf^1_k=T_1e^1_k$.
+If $T=0$, then $T^*=0$, and neither has a positive singular value. Let $T\ne0$,
+and take a singular value decomposition of $T$ (Axler 7.70):
+\[
+  Tv=\sum_{k=1}^ms_k\inner v{e_k}f_k\qquad(v\in V),
+\]
+where $s_1\ge\dots\ge s_m>0$ are the positive singular values. By Axler 7.77
+\[
+  T^*w=\sum_{k=1}^ms_k\inner w{f_k}e_k\qquad(w\in W).
+\]
+This formula for $T^*$ has the form of Exercise~7E.8, with the orthonormal lists
+$f_1,\dots,f_m$ in $W$ and $e_1,\dots,e_m$ in $V$. By part (c) of that exercise,
+$s_1,\dots,s_m$ are the positive singular values of $T^*$.
 
-\begin{axexercise}{7E.16--7E.17}{}
-$(T^*)^\dagger=(T^\dagger)^*$; $T$ is self-adjoint iff $T^\dagger$ is.
+The number of zeros can be different: $T$ has $\dim V$ singular values and $T^*$
+has $\dim W$.
+
+\begin{axexercise}{7E.10}{Singular values of the inverse}
+Let $T\in\Lin(V,W)$ have the singular values $s_1,\dots,s_n$. Prove that if $T$
+is an invertible linear map, then $T^{-1}$ has the singular values
+\[
+  \frac1{s_n},\dots,\frac1{s_1}.
+\]
 \end{axexercise}
 \solutionhead
-By Definition~\bookref{svd:def:pinv}, $T^\dagger f_k=e_k/s_k$ for $k\le r$
-and $0$ for $k>r$; Theorem~\bookref{svd:thm:pinv} shows this does not
-depend on the SVD chosen. $T^*f_k=s_ke_k$ ($k\le r$) and $T^*f_k=0$
-($k>r$) is an SVD of $T^*$, so $(T^*)^\dagger e_k=f_k/s_k$ for $k\le r$
-and $0$ otherwise. And $T^\dagger w=\sum_{k\le r}s_k^{-1}\inner w{f_k}e_k$
-has adjoint $v\mapsto\sum_{k\le r}s_k^{-1}\inner v{e_k}f_k$ (Step~2 of
-7E.8): the same map. For 7E.17, if $T=T^*$ then
-$T^\dagger=(T^*)^\dagger=(T^\dagger)^*$; conversely apply this to
-$T^\dagger$, as $(T^\dagger)^\dagger=T$.
+Since $T$ is injective, $0$ is not a singular value (Axler 7.68(a)); so $s_k>0$
+for every $k$. A singular value decomposition of $T$ has $n$ terms:
+\[
+  Tv=\sum_{k=1}^ns_k\inner v{e_k}f_k .
+\]
+By Axler 7.78 and $T^\dagger=T^{-1}$ (Axler 6.69(a)),
+\[
+  T^{-1}w=\sum_{k=1}^n\frac1{s_k}\inner w{f_k}e_k\qquad(w\in W).
+\]
+Write this sum from $k=n$ down to $k=1$. The factors are then in decreasing
+order, $\frac1{s_n}\ge\dots\ge\frac1{s_1}>0$, and the formula has the form of
+Exercise~7E.8. By part (c) of that exercise, these $n$ numbers are the positive
+singular values of $T^{-1}$. Since $T^{-1}$ has $\dim W=n$ singular values,
+there are no others.
+
+\begin{axexercise}{7E.11}{Sums over an orthonormal basis}
+Let $T\in\Lin(V,W)$, let $v_1,\dots,v_n$ be an orthonormal basis of $V$, and let
+$s_1,\dots,s_n$ be the singular values of $T$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\norm{Tv_1}^2+\dots+\norm{Tv_n}^2=s_1^2+\dots+s_n^2$.
+  \item Prove that if $W=V$ and $T$ is a positive operator, then
+        \[
+          \inner{Tv_1}{v_1}+\dots+\inner{Tv_n}{v_n}=s_1+\dots+s_n .
+        \]
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) By Exercise~7A.5 the left side is the same for every orthonormal basis of
+$V$. For the basis $e_1,\dots,e_n$ of \eqref{ax7:eq:tstart} we have
+\[
+  \norm{Te_k}^2=\inner{T^*Te_k}{e_k}=s_k^2 ,
+\]
+and the sum is $s_1^2+\dots+s_n^2$.
+
+(b) Let $R=\sqrt T$. Since $R$ is self-adjoint and $R^2=T$,
+\[
+  \inner{Tv_k}{v_k}=\inner{Rv_k}{Rv_k}=\norm{Rv_k}^2 .
+\]
+So the left side is $\sum_k\norm{Rv_k}^2$, which by (a) is the sum of the
+squares of the singular values of $R$.
+
+By Exercise~7E.7, and because the eigenvalues of a positive operator are
+non-negative, the singular values $s_1,\dots,s_n$ of $T$ are its eigenvalues. By
+\eqref{ax7:eq:positive} the eigenvalues of $R$ are
+$\sqrt{s_1},\dots,\sqrt{s_n}$; and these are the singular values of $R$, by
+Exercise~7E.7 again. The sum of their squares is $s_1+\dots+s_n$.
+
+\begin{axexercise}{7E.12}{Singular values of the square}
+\begin{enumerate}[label=(\alph*)]
+  \item Give an example of a finite-dimensional vector space and an operator $T$
+        on it such that the singular values of $T^2$ do not equal the squares of
+        the singular values of $T$.
+  \item Let $T\in\Lin(V)$ be normal. Prove that the singular values of $T^2$
+        equal the squares of the singular values of $T$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Take $T(x,y)=(5y,0)$ on $\C^2$, as in Exercise~7E.3. Its singular values are
+$5,0$, with the squares $25,0$. But $T^2=0$ has the singular values $0,0$.
+
+(b) The field can be $\R$ here, and then $T$ need not have an eigenvector. So we
+use $T^*T$, which is self-adjoint in both cases. Since $T$ commutes with $T^*$,
+\[
+  (T^2)^*T^2=T^*T^*TT=T^*(T^*T)T=T^*(TT^*)T=(T^*T)(T^*T)=(T^*T)^2 .
+\]
+Let $e_1,\dots,e_n$ be the orthonormal basis of \eqref{ax7:eq:tstart}. Then
+$(T^2)^*T^2e_k=(T^*T)^2e_k=s_k^4e_k$ for every $k$. So the eigenvalues of
+$(T^2)^*T^2$, each repeated as many times as the dimension of its eigenspace,
+are $s_1^4,\dots,s_n^4$ (Exercise~5D.2). Therefore the singular values of $T^2$
+are $s_1^2,\dots,s_n^2$.
+
+\begin{axexercise}{7E.13}{Operators with the same singular values}
+Let $T_1,T_2\in\Lin(V)$. Prove that $T_1$ and $T_2$ have the same singular
+values if and only if there are unitary operators $S_1,S_2\in\Lin(V)$ with
+$T_1=S_1T_2S_2$.
+\end{axexercise}
+\solutionhead
+\emph{``If''.} Let $T_1=S_1T_2S_2$. Since $S_1^*S_1=\id$ and $S_2^*=S_2^{-1}$,
+\[
+  T_1^*T_1=S_2^*T_2^*S_1^*S_1T_2S_2=S_2^{-1}(T_2^*T_2)S_2 .
+\]
+So $T_1^*T_1v=\lambda v$ if and only if $T_2^*T_2(S_2v)=\lambda S_2v$. In other
+words, $S_2$ maps $\Eig(\lambda,T_1^*T_1)$ onto $\Eig(\lambda,T_2^*T_2)$, for
+every $\lambda$. So the two operators have the same eigenvalues, with
+eigenspaces of the same dimensions. Therefore $T_1$ and $T_2$ have the same
+singular values.
+
+\emph{``Only if''.} Let $s_1\ge\dots\ge s_n$ be the singular values of both
+operators, and let $m$ of them be positive. Take singular value decompositions
+of $T_1$ and $T_2$, and extend the orthonormal lists to orthonormal bases of
+$V$, as Axler does after 7.73. This gives orthonormal bases $e_1,\dots,e_n$ and
+$f_1,\dots,f_n$, and also $g_1,\dots,g_n$ and $h_1,\dots,h_n$, with
+\[
+  T_1e_k=s_kf_k,\qquad T_2g_k=s_kh_k\qquad(k=1,\dots,n);
+\]
+for $k>m$ both sides are $0$.
+
+Let $S_2,S_1\in\Lin(V)$ with $S_2e_k=g_k$ and $S_1h_k=f_k$ for each $k$. They
+map an orthonormal basis to an orthonormal basis, so they are unitary (Axler
+7.53(d)). For each $k$,
+\[
+  S_1T_2S_2e_k=S_1T_2g_k=s_kS_1h_k=s_kf_k=T_1e_k .
+\]
+Therefore $T_1=S_1T_2S_2$.
+
+\begin{axexercise}{7E.14}{A lower bound for $\norm{Tv}$}
+Let $T\in\Lin(V,W)$ and let $s_n$ be the smallest singular value of $T$. Prove
+that $s_n\norm v\le\norm{Tv}$ for every $v\in V$.
+\end{axexercise}
+\solutionhead
+By \eqref{ax7:eq:norm} and $s_k\ge s_n$ for every $k$,
+\[
+  \norm{Tv}^2=\sum_{k=1}^ns_k^2\abs{\inner v{e_k}}^2
+  \ge s_n^2\sum_{k=1}^n\abs{\inner v{e_k}}^2=s_n^2\norm v^2 .
+\]
+Take square roots.
+
+\begin{axexercise}{7E.15}{Eigenvalues between singular values}
+Let $T\in\Lin(V)$ have the singular values $s_1\ge\dots\ge s_n$. Prove that if
+$\lambda$ is an eigenvalue of $T$, then $s_1\ge\abs\lambda\ge s_n$.
+\end{axexercise}
+\solutionhead
+Let $Tv=\lambda v$ with $\norm v=1$. Then $\norm{Tv}=\abs\lambda$. By
+Exercise~7E.4, $\norm{Tv}\in[s_n,s_1]$; therefore $s_n\le\abs\lambda\le s_1$.
+
+\begin{axexercise}{7E.16}{Pseudo-inverse of the adjoint}
+Let $T\in\Lin(V,W)$. Prove that $(T^*)^\dagger=(T^\dagger)^*$.
+\end{axexercise}
+\solutionhead
+If $T=0$, all the maps in the statement are $0$. Let $T\ne0$, with a singular
+value decomposition $Tv=\sum_{k=1}^ms_k\inner v{e_k}f_k$. By Axler 7.77 and
+7.78,
+\[
+  T^*w=\sum_{k=1}^ms_k\inner w{f_k}e_k,\qquad
+  T^\dagger w=\sum_{k=1}^m\frac1{s_k}\inner w{f_k}e_k\qquad(w\in W).
+\]
+
+\emph{The left side.} By Exercise~7E.9, $s_1,\dots,s_m$ are also the positive
+singular values of $T^*$. So the formula for $T^*$ is a singular value
+decomposition of $T^*$, and Axler 7.78, applied to $T^*$, gives
+\[
+  (T^*)^\dagger v=\sum_{k=1}^m\frac1{s_k}\inner v{e_k}f_k\qquad(v\in V).
+\]
+
+\emph{The right side.} For $v\in V$ and $w\in W$,
+\[
+  \inner{T^\dagger w}v=\sum_{k=1}^m\frac1{s_k}\inner w{f_k}\inner{e_k}v
+  =\inner w{\sum_{k=1}^m\frac1{s_k}\inner v{e_k}f_k},
+\]
+since $\inner{e_k}v=\conj{\inner v{e_k}}$. So $(T^\dagger)^*v$ is given by the
+same sum; therefore $(T^\dagger)^*=(T^*)^\dagger$.
+
+\begin{axexercise}{7E.17}{}
+Let $T\in\Lin(V)$. Prove that $T$ is self-adjoint if and only if $T^\dagger$ is
+self-adjoint.
+\end{axexercise}
+\solutionhead
+If $T^*=T$, then $(T^\dagger)^*=(T^*)^\dagger=T^\dagger$ by Exercise~7E.16. So
+$T^\dagger$ is self-adjoint.
+
+Conversely, let $T^\dagger$ be self-adjoint. By the first part
+$(T^\dagger)^\dagger$ is self-adjoint, and $(T^\dagger)^\dagger=T$
+(Exercise~6C.23).
 
 \subsection*{Section 7F}
 
-Recall $\norm T=s_1$, $\norm{Tv}\le\norm T\norm v$, and (7F.2 below)
-$\norm T=\max\abs\lambda$ for $T$ self-adjoint, or normal over $\C$. For
-$A$ self-adjoint, also $\norm A=\max_{\norm v=1}\abs{\inner{Av}v}$: in an
-orthonormal basis of eigenvectors, $\inner{Av}v=\sum\lambda_k\abs{a_k}^2$.
+We use the facts that Axler proves in 7.87 and 7.88: $\norm T$ is the largest
+singular value $s_1$ of $T$; it is the maximum of $\norm{Tv}$ over the unit
+vectors $v$; and $\norm{Tv}\le\norm T\,\norm v$ for every $v$. We also use
+\eqref{ax7:eq:tstart} and \eqref{ax7:eq:norm}.
 
-\begin{axexercise}{7F.1, 7F.5, 7F.7, 7F.23}{}
-$\abs{\norm S-\norm T}\le\norm{S-T}$; $\norm{ST}\le\norm S\norm T$;
-$d(S,T)=\norm{S-T}$ is a metric; each $T$ is uniformly continuous.
+\begin{axexercise}{7F.1}{Reverse triangle inequality}
+Prove that if $S,T\in\Lin(V,W)$, then $\bigl|\norm S-\norm
+T\bigr|\le\norm{S-T}$.
 \end{axexercise}
 \solutionhead
-$\norm{(S+T)v}\le\norm{Sv}+\norm{Tv}$ gives $\norm{S+T}\le\norm S+\norm
-T$, hence the reverse triangle inequality and the triangle inequality for
-$d$; $\norm T=0$ iff $T=0$, and $\norm{-T}=\norm T$. Next,
-$\norm{STv}\le\norm S\norm{Tv}\le\norm S\norm T\norm v$. Finally
-$\norm{Tu-Tv}\le\norm T\norm{u-v}$.
+By the triangle inequality (Axler 7.87(d)),
+$\norm S=\norm{(S-T)+T}\le\norm{S-T}+\norm T$. So
+\[
+  \norm S-\norm T\le\norm{S-T}.
+\]
+Exchange $S$ and $T$, and use $\norm{T-S}=\norm{S-T}$ (Axler 7.87(c)):
+\[
+  \norm T-\norm S\le\norm{S-T}.
+\]
+The number $\bigl|\norm S-\norm T\bigr|$ is one of the two left sides; therefore
+it is at most $\norm{S-T}$.
 
-\begin{axexercise}{7F.2--7F.4}{}
-$\norm T=\max\abs\lambda$ if $T$ is self-adjoint, or normal over $\C$.
-$\norm{Tv}=\norm T\norm v$ iff $T^*Tv=\norm T^2v$, and then $u\perp v$
-implies $Tu\perp Tv$.
+\begin{axexercise}{7F.2}{Norm of a normal operator}
+Let $T\in\Lin(V)$ be self-adjoint, or let $\F=\C$ and let $T\in\Lin(V)$ be
+normal. Prove that
+\[
+  \norm T=\max\{\abs\lambda:\lambda\text{ is an eigenvalue of }T\}.
+\]
 \end{axexercise}
 \solutionhead
-For 7F.2 the singular values are the $\abs{\lambda_k}$ (7E.7). For 7F.3,
-with $T^*Te_k=s_k^2e_k$ and $v=\sum a_ke_k$, $\norm{Tv}^2=\sum s_k^2
-\abs{a_k}^2$ equals $s_1^2\sum\abs{a_k}^2$ iff $a_k=0$ whenever $s_k<s_1$,
-that is, iff $v\in\Eig(s_1^2,T^*T)$. Then
-$\inner{Tu}{Tv}=\inner u{T^*Tv}=\norm T^2\inner uv=0$.
+By Axler 7.88(a), $\norm T$ is the largest singular value of $T$. By
+Exercise~7E.7 the singular values of $T$ are the absolute values of its
+eigenvalues. Therefore $\norm T$ is the largest of these absolute values.
+
+\begin{axexercise}{7F.3}{Where the norm is reached}
+Let $T\in\Lin(V,W)$ and $v\in V$. Prove that $\norm{Tv}=\norm T\,\norm v$ if and
+only if $T^*Tv=\norm T^2v$.
+\end{axexercise}
+\solutionhead
+\emph{``If''.} Let $T^*Tv=\norm T^2v$. Then
+\[
+  \norm{Tv}^2=\inner{T^*Tv}v=\norm T^2\norm v^2 .
+\]
+
+\emph{``Only if''.} Let $\norm{Tv}=\norm T\,\norm v$, that is,
+$\norm{Tv}^2=s_1^2\norm v^2$. By \eqref{ax7:eq:norm},
+\[
+  0=s_1^2\norm v^2-\norm{Tv}^2
+  =\sum_{k=1}^n(s_1^2-s_k^2)\abs{\inner v{e_k}}^2 .
+\]
+No term is negative, so every term is $0$. Hence $s_k^2\inner v{e_k}=s_1^2\inner
+v{e_k}$ for every $k$: either $s_k=s_1$, or $\inner v{e_k}=0$. Therefore
+\[
+  T^*Tv=\sum_{k=1}^n\inner v{e_k}s_k^2e_k=s_1^2\sum_{k=1}^n\inner v{e_k}e_k
+  =\norm T^2v .
+\]
+
+\begin{axexercise}{7F.4}{}
+Let $T\in\Lin(V,W)$ and $v\in V$ with $\norm{Tv}=\norm T\,\norm v$. Prove that
+if $u\in V$ and $\inner uv=0$, then $\inner{Tu}{Tv}=0$.
+\end{axexercise}
+\solutionhead
+By Exercise~7F.3, $T^*Tv=\norm T^2v$. So
+\[
+  \inner{Tu}{Tv}=\inner u{T^*Tv}=\norm T^2\inner uv=0 .
+\]
+
+\begin{axexercise}{7F.5}{Norm of a product}
+Let $U$ be a finite-dimensional inner product space, $T\in\Lin(V,U)$ and
+$S\in\Lin(U,W)$. Prove that $\norm{ST}\le\norm S\,\norm T$.
+\end{axexercise}
+\solutionhead
+For every $v\in V$,
+\[
+  \norm{STv}\le\norm S\,\norm{Tv}\le\norm S\,\norm T\,\norm v .
+\]
+The number $\norm{ST}$ is the smallest $c$ with $\norm{STv}\le c\norm v$ for all
+$v$ (Axler 7.88(c)); therefore $\norm{ST}\le\norm S\,\norm T$.
 
 \begin{axexercise}{7F.6}{}
-Prove or refute: $\norm{ST}=\norm{TS}$.
+Prove or give a counterexample: if $S,T\in\Lin(V)$, then $\norm{ST}=\norm{TS}$.
 \end{axexercise}
 \solutionhead
-False: $S=E_{12}$, $T=E_{11}$ give $ST=0$ and $TS=E_{12}$, of norm $1$.
-
-\begin{axexercise}{7F.8--7F.10}{}
-If $\norm{\id-T}<1$, or $\norm{S-T}<1/\norm{S^{-1}}$ with $S$ invertible,
-then $T$ is invertible. Every $T$ has invertible $S$ with
-$0<\norm{T-S}<\epsilon$; if $\dim V>1$ and $T$ is not invertible, also
-non-invertible such $S$.
-\end{axexercise}
-\solutionhead
-7F.8: if $Tv=0$, $\norm v=\norm{(\id-T)v}\le\norm{\id-T}\norm v$ forces
-$v=0$. For (b), $T=S\bigl(\id-S^{-1}(S-T)\bigr)$ and
-$\norm{S^{-1}(S-T)}\le\norm{S^{-1}}\norm{S-T}<1$.
-
-7F.9: only finitely many $\lambda$ are eigenvalues; take
-$0<\abs\lambda<\epsilon$ not one, and $S=T-\lambda\id$.
-
-7F.10: take a unit $u\in\Ker T$ and a unit $w\perp u$, and
-$Sv=Tv+\frac\epsilon2\inner vww$. Then $Su=0$ and
-$\norm{S-T}=\frac\epsilon2$.
-
-\begin{axexercise}{7F.11}{}
-Over $\C$, diagonalisable operators come arbitrarily close to $T$.
-\end{axexercise}
-\solutionhead
-By Schur, $T$ has an upper-triangular matrix in an orthonormal basis,
-with diagonal $a_1,\dots,a_n$. Choose $d_1,\dots,d_n$ one at a time with
-$0<\abs{d_k}<\epsilon$ and $a_k+d_k$ different from the earlier
-$a_j+d_j$. Let $D$ be diagonal with entries $d_k$ in this basis; then
-$\norm D=\max\abs{d_k}\in(0,\epsilon)$ (7F.2), and $S=T+D$ is upper
-triangular with $n$ distinct eigenvalues, hence diagonalisable.
-
-\begin{axexercise}{7F.12--7F.13}{}
-For $T$ positive, $\norm{\sqrt T}=\sqrt{\norm T}$. For $S$, $T$ positive,
-$\norm{S-T}\le\max(\norm S,\norm T)\le\norm{S+T}$.
-\end{axexercise}
-\solutionhead
-$\sqrt T$ has eigenvalues $\sqrt{\lambda_k}$; use 7F.2. For 7F.13, with
-$v$ a unit vector, $0\le\inner{Sv}v\le\norm S$ and likewise for $T$, so
-$\abs{\inner{(S-T)v}v}\le\max(\norm S,\norm T)$, and the left inequality
-follows from the formula $\norm A=\max_{\norm v=1}\abs{\inner{Av}v}$
-for self-adjoint $A$ (recalled at the start of Section~7F), applied to
-$A=S-T$. And
-$\norm{S+T}\ge\inner{(S+T)v}v\ge\inner{Sv}v$, whose maximum is $\norm S$.
-
-\begin{axexercise}{7F.14}{}
-If $\norm{P_U-P_W}<1$, then $\dim U=\dim W$.
-\end{axexercise}
-\solutionhead
-If $\dim U>\dim W$, then $\dim U+\dim W^\perp>\dim V$, so some unit
-$u\in U\cap W^\perp$ exists, and $(P_U-P_W)u=u$ has norm $1$. By symmetry
-$\dim U<\dim W$ is impossible too.
-
-\begin{axexercise}{7F.15}{}
-Polar decomposition of $T(z_1,z_2,z_3)=(z_3,2z_1,3z_2)$.
-\end{axexercise}
-\solutionhead
-$Te_1=2e_2$, $Te_2=3e_3$, $Te_3=e_1$: the images are orthogonal, so
-$T^*Te_1=4e_1$, $T^*Te_2=9e_2$, $T^*Te_3=e_3$ and
-$\sqrt{T^*T}=\diag(2,3,1)$. Then $S=T(\sqrt{T^*T})^{-1}$ is
-$S(z_1,z_2,z_3)=(z_3,z_1,z_2)$, a permutation, hence unitary.
-
-\begin{axexercise}{7F.16}{}
-For $S$ positive invertible there is $\delta>0$ such that every
-self-adjoint $T$ with $\norm{S-T}<\delta$ is positive.
-\end{axexercise}
-\solutionhead
-Let $\delta$ be the least eigenvalue of $S$, so $\inner{Sv}v\ge\delta\norm
-v^2$. Then $\inner{Tv}v\ge\inner{Sv}v-\norm{S-T}\norm v^2\ge0$.
-
-\begin{axexercise}{7F.17}{}
-$\norm{\varphi_u}=\norm u$ for $\varphi_u=\inner\cdot u$.
-\end{axexercise}
-\solutionhead
-Cauchy--Schwarz gives $\le$, and $v=u$ gives equality.
-
-\begin{axexercise}{7F.18}{}
-For an orthonormal basis, $\max\norm{Te_k}\le\norm T\le(\sum\norm
-{Te_k}^2)^{1/2}$, with equality on the right iff $\dim\Img T\le1$.
-\end{axexercise}
-\solutionhead
-The left inequality is clear. For $v=\sum a_ke_k$, the triangle
-inequality and Cauchy--Schwarz give $\norm{Tv}\le\sum\abs{a_k}
-\norm{Te_k}\le\norm v(\sum\norm{Te_k}^2)^{1/2}$. The right side is
-$(\sum s_k^2)^{1/2}$ (7E.11) and $\norm T=s_1$; they agree iff
-$s_2=\dots=s_n=0$, iff $\rank T\le1$.
-
-\begin{axexercise}{7F.19--7F.20}{}
-$\norm{T^*T}=\norm T^2$; for $T$ normal, $\norm{T^k}=\norm T^k$.
-\end{axexercise}
-\solutionhead
-$T^*T$ is positive with eigenvalues $s_k^2$, so $\norm{T^*T}=s_1^2$. For
-a positive $A$, $\norm{A^k}=\norm A^k$ (eigenvalues). If $T$ is normal,
-$(T^k)^*T^k=(T^*T)^k$, so $\norm{T^k}^2=\norm{(T^*T)^k}=\norm{T^*T}^k=
-\norm T^{2k}$. This works over $\R$ as well.
-
-\begin{axexercise}{7F.21}{}
-For $\dim V,\dim W>1$ the operator norm does not come from an inner
-product.
-\end{axexercise}
-\solutionhead
-Take orthonormal $e_1,e_2\in V$, $f_1,f_2\in W$, $S=\inner\cdot{e_1}f_1$
-and $T=\inner\cdot{e_2}f_2$. $S\pm T$ maps $e_1\mapsto f_1$,
-$e_2\mapsto\pm f_2$ and kills $\spn(e_1,e_2)^\perp$, so all four norms
-are $1$, and $\norm{S+T}^2+\norm{S-T}^2=2\ne4$: the parallelogram
-equality fails.
-
-\begin{axexercise}{7F.22}{}
-$\min\{\norm{T|_U}:\dim U=k\}=s_{n-k+1}$.
-\end{axexercise}
-\solutionhead
-Let $T^*Te_j=s_j^2e_j$. On $U=\spn(e_{n-k+1},\dots,e_n)$,
+The statement is false. On $\F^2$ let $S(x,y)=(y,0)$ and $T(x,y)=(x,0)$. Then
 \[
-  \norm{Tu}^2=\sum_{j>n-k}s_j^2\abs{a_j}^2\le s_{n-k+1}^2\norm u^2,
+  ST(x,y)=S(x,0)=(0,0),\qquad TS(x,y)=T(y,0)=(y,0).
 \]
-with
-equality at $e_{n-k+1}$. For any $U$ of dimension $k$,
-$U\cap\spn(e_1,\dots,e_{n-k+1})$ contains a unit $u$ (dimensions add to
-$n+1$), and $\norm{Tu}^2=\sum_{j\le n-k+1}s_j^2\abs{a_j}^2\ge
-s_{n-k+1}^2$.
+So $ST=0$ and $\norm{ST}=0$, but $TS\ne0$ and $\norm{TS}\ne0$.
 
-\begin{axexercise}{7F.24}{}
-For $T$ invertible, $\norm{T^{-1}}=\norm T^{-1}$ iff $T/\norm T$ is
-unitary.
+\begin{axexercise}{7F.7}{A metric on $\Lin(V,W)$}
+Show that $d(S,T)=\norm{S-T}$ for $S,T\in\Lin(V,W)$ defines a metric $d$ on
+$\Lin(V,W)$.
 \end{axexercise}
 \solutionhead
-$\norm{T^{-1}}=1/s_n$ (7E.10), so the condition is $s_n=s_1$: all singular
-values of $T/s_1$ equal $1$, that is, $(T/s_1)^*(T/s_1)=\id$.
+Let $R,S,T\in\Lin(V,W)$. We verify the properties of a metric with Axler 7.87.
+\begin{itemize}
+  \item $d(S,T)=\norm{S-T}\ge0$, by 7.87(a).
+  \item $d(S,T)=0$ if and only if $S-T=0$, by 7.87(b); that is, if and only if
+        $S=T$.
+  \item $d(T,S)=\norm{(-1)(S-T)}=\norm{S-T}=d(S,T)$, by 7.87(c).
+  \item $d(R,T)=\norm{(R-S)+(S-T)}\le\norm{R-S}+\norm{S-T}=d(R,S)+d(S,T)$, by
+        7.87(d).
+\end{itemize}
+
+\begin{axexercise}{7F.8}{Near an invertible operator}
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that if $T\in\Lin(V)$ and $\norm{\id-T}<1$, then $T$ is
+  invertible.
+  \item Let $S\in\Lin(V)$ be invertible. Prove that if $T\in\Lin(V)$ and
+        $\norm{S-T}<1/\norm{S^{-1}}$, then $T$ is invertible.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $Tv=0$. Then $v=(\id-T)v$, so $\norm v\le\norm{\id-T}\,\norm v$, that
+is,
+\[
+  (1-\norm{\id-T})\norm v\le0 .
+\]
+The first factor is positive, so $\norm v=0$. Hence $T$ is injective; therefore
+$T$ is invertible (Axler 3.65).
+
+(b) Since $\id-S^{-1}T=S^{-1}(S-T)$, Exercise~7F.5 gives
+\[
+  \norm{\id-S^{-1}T}\le\norm{S^{-1}}\,\norm{S-T}<1 .
+\]
+By (a), $S^{-1}T$ is invertible. Therefore $T=S(S^{-1}T)$ is invertible.
+
+\begin{axexercise}{7F.9}{Invertible operators are everywhere}
+Let $T\in\Lin(V)$. Prove that for every $\epsilon>0$ there is an invertible
+operator $S\in\Lin(V)$ with $0<\norm{T-S}<\epsilon$.
+\end{axexercise}
+\solutionhead
+The operator $T$ has at most $\dim V$ eigenvalues (Axler 5.12). So among the
+infinitely many real numbers $\lambda$ with $0<\lambda<\epsilon$ there is one
+that is not an eigenvalue of $T$.
+
+Let $S=T-\lambda\id$. Then $S$ is invertible (Axler 5.7), and
+$\norm{T-S}=\norm{\lambda\id}=\lambda\in(0,\epsilon)$.
+
+\begin{axexercise}{7F.10}{Non-invertible neighbours}
+Let $\dim V>1$ and let $T\in\Lin(V)$ be not invertible. Prove that for every
+$\epsilon>0$ there is $S\in\Lin(V)$ with $0<\norm{T-S}<\epsilon$ that is not
+invertible.
+\end{axexercise}
+\solutionhead
+We change $T$ a little, but not on a vector of its kernel. Since $T$ is not
+injective, there is $u\in\Ker T$ with $\norm u=1$. Since $\dim V>1$, there is
+$w\in V$ with $\norm w=1$ and $\inner uw=0$ (Axler 6.36). Let
+\[
+  Sv=Tv+\frac\epsilon2\inner vww\qquad(v\in V).
+\]
+
+\emph{$S$ is not invertible}, because $Su=Tu+\frac\epsilon2\inner uww=0$.
+
+\emph{The distance.} For $\norm v=1$, Cauchy--Schwarz gives
+\[
+  \norm{(S-T)v}=\frac\epsilon2\abs{\inner vw}\norm w\le\frac\epsilon2 ,
+\]
+with equality for $v=w$. So $\norm{T-S}=\frac\epsilon2$, which is in
+$(0,\epsilon)$.
+
+(For $\dim V=1$ the statement is false: only the operator $0$ is not
+invertible.)
+
+\begin{axexercise}{7F.11}{Diagonalisable operators are everywhere, over $\C$}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that for every $\epsilon>0$ there is a
+diagonalisable operator $S\in\Lin(V)$ with $0<\norm{T-S}<\epsilon$.
+\end{axexercise}
+\solutionhead
+The idea is to make the diagonal entries of a triangular matrix of $T$ distinct.
+
+\emph{Step 1: a triangular matrix.} By Schur's theorem (Axler 6.38) there is an
+orthonormal basis $e_1,\dots,e_n$ of $V$ in which the matrix $A$ of $T$ is upper
+triangular. Let $a_k=A_{kk}$.
+
+\emph{Step 2: distinct diagonal entries.} Choose real numbers $d_1,\dots,d_n$
+one after the other, with $0<d_k<\epsilon$ and $a_k+d_k\ne a_j+d_j$ for all
+$j<k$. This is possible, because at each step only finitely many values of $d_k$
+are forbidden.
+
+\emph{Step 3: the operator.} Let $D\in\Lin(V)$ with $De_k=d_ke_k$, and $S=T+D$.
+The matrix of $S$ is upper triangular with the $n$ distinct diagonal entries
+$a_k+d_k$. These are eigenvalues of $S$ (Axler 5.41). So $S$ has $n=\dim V$
+distinct eigenvalues; therefore $S$ is diagonalisable (Axler 5.58).
+
+\emph{Step 4: the distance.} The operator $D$ is self-adjoint with the
+eigenvalues $d_1,\dots,d_n$. By Exercise~7F.2, $\norm{T-S}=\norm
+D=\max\{d_1,\dots,d_n\}$, which is in $(0,\epsilon)$.
+
+\begin{axexercise}{7F.12}{Norm of the square root}
+Let $T\in\Lin(V)$ be a positive operator. Show that $\norm{\sqrt T}=\sqrt{\norm
+T}$.
+\end{axexercise}
+\solutionhead
+Let $\lambda_1,\dots,\lambda_n\ge0$ be as in \eqref{ax7:eq:positive}, and let
+$\lambda$ be the largest of them. The eigenvalues of $T$ are the $\lambda_k$,
+and those of $\sqrt T$ are the $\sqrt{\lambda_k}$. Both operators are
+self-adjoint, so by Exercise~7F.2 $\norm T=\lambda$ and $\norm{\sqrt
+T}=\sqrt\lambda$.
+
+\begin{axexercise}{7F.13}{Sum and difference of positive operators}
+Let $S,T\in\Lin(V)$ be positive operators. Show that
+\[
+  \norm{S-T}\le\max\{\norm S,\norm T\}\le\norm{S+T}.
+\]
+\end{axexercise}
+\solutionhead
+\emph{Left inequality.} The operator $S-T$ is self-adjoint. By Exercise~7F.2 it
+has an eigenvalue $\lambda$ with $\abs\lambda=\norm{S-T}$. Let $v$ be an
+eigenvector for $\lambda$ with $\norm v=1$. Then
+\[
+  \lambda=\inner{(S-T)v}v=a-b,\qquad a=\inner{Sv}v\ge0,\quad b=\inner{Tv}v\ge0 .
+\]
+By Cauchy--Schwarz $a\le\norm{Sv}\le\norm S$ and $b\le\norm{Tv}\le\norm T$. For
+non-negative numbers, $\abs{a-b}\le\max\{a,b\}$. Therefore
+\[
+  \norm{S-T}=\abs{a-b}\le\max\{\norm S,\norm T\}.
+\]
+
+\emph{Right inequality.} Since $S$ is positive, $\norm S$ is an eigenvalue of
+$S$ (Exercise~7F.2). Let $Sv=\norm Sv$ with $\norm v=1$. Then
+\[
+  \norm{S+T}\ge\norm{(S+T)v}\ge\inner{(S+T)v}v=\norm S+\inner{Tv}v\ge\norm S ,
+\]
+where the second inequality is Cauchy--Schwarz. Exchange the roles of $S$ and
+$T$: $\norm{S+T}\ge\norm T$.
+
+\begin{axexercise}{7F.14}{Projections that are close}
+Let $U$ and $W$ be subspaces of $V$ with $\norm{P_U-P_W}<1$. Prove that $\dim
+U=\dim W$.
+\end{axexercise}
+\solutionhead
+Suppose that $\dim U\ne\dim W$. We may assume that $\dim U>\dim W$; otherwise
+exchange $U$ and $W$, which does not change $\norm{P_U-P_W}$. We look for a unit
+vector $u$ with $P_Uu=u$ and $P_Wu=0$.
+
+By Axler 2.43 and 6.51,
+\begin{align*}
+  \dim(U\cap W^\perp)&=\dim U+\dim W^\perp-\dim(U+W^\perp)\\
+  &\ge\dim U+(\dim V-\dim W)-\dim V=\dim U-\dim W>0 .
+\end{align*}
+So there is $u\in U\cap W^\perp$ with $\norm u=1$. For this vector
+$(P_U-P_W)u=u-0=u$, and hence $\norm{P_U-P_W}\ge\norm u=1$. This contradicts the
+hypothesis.
+
+\begin{axexercise}{7F.15}{A polar decomposition}
+Define $T\in\Lin(\F^3)$ by $T(z_1,z_2,z_3)=(z_3,2z_1,3z_2)$. Find (explicitly) a
+unitary operator $S\in\Lin(\F^3)$ with $T=S\sqrt{T^*T}$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: $T^*T$.} From
+\[
+  \inner{T(z_1,z_2,z_3)}{(w_1,w_2,w_3)}
+  =z_3\conj{w_1}+2z_1\conj{w_2}+3z_2\conj{w_3}
+\]
+we read $T^*(w_1,w_2,w_3)=(2w_2,3w_3,w_1)$. So
+\[
+  T^*T(z_1,z_2,z_3)=T^*(z_3,2z_1,3z_2)=(4z_1,9z_2,z_3).
+\]
+
+\emph{Step 2: the square root.} The operator $R(z_1,z_2,z_3)=(2z_1,3z_2,z_3)$ is
+positive and $R^2=T^*T$. So $R=\sqrt{T^*T}$ (Axler 7.39).
+
+\emph{Step 3: $S$.} We need $S(2z_1,3z_2,z_3)=(z_3,2z_1,3z_2)$ for all $z$. This
+holds for
+\[
+  S(z_1,z_2,z_3)=(z_3,z_1,z_2).
+\]
+This $S$ only changes the order of the coordinates, so $\norm{Sz}=\norm z$, and
+$S$ is unitary. Therefore $T=S\sqrt{T^*T}$ with this $S$.
+
+\begin{axexercise}{7F.16}{Near a positive invertible operator}
+Let $S\in\Lin(V)$ be a positive invertible operator. Prove that there is
+$\delta>0$ such that $T$ is a positive operator for every self-adjoint operator
+$T\in\Lin(V)$ with $\norm{S-T}<\delta$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be an orthonormal basis with $Se_k=\lambda_ke_k$. The
+$\lambda_k$ are non-negative, and none is $0$ because $S$ is invertible. Let
+$\delta>0$ be the smallest of them.
+
+For $v\in V$,
+\[
+  \inner{Sv}v=\sum_{k=1}^n\lambda_k\abs{\inner v{e_k}}^2\ge\delta\norm v^2 .
+\]
+Let $T$ be self-adjoint with $\norm{S-T}<\delta$. By Cauchy--Schwarz the real
+number $\inner{(S-T)v}v$ is at most $\norm{S-T}\,\norm v^2\le\delta\norm v^2$.
+So
+\[
+  \inner{Tv}v=\inner{Sv}v-\inner{(S-T)v}v\ge\delta\norm v^2-\delta\norm v^2=0 .
+\]
+Therefore $T$ is positive.
+
+\begin{axexercise}{7F.17}{Norm of a functional}
+Let $u\in V$ and let $\varphi_u$ be the linear functional $\varphi_u(v)=\inner
+vu$ on $V$. Prove that $\norm{\varphi_u}=\norm u$. (Here $\F$ is an inner
+product space with $\inner\alpha\beta=\alpha\conj\beta$.)
+\end{axexercise}
+\solutionhead
+In $\F$ the norm of a scalar is its absolute value. For every $v\in V$, by
+Cauchy--Schwarz,
+\[
+  \abs{\varphi_u(v)}=\abs{\inner vu}\le\norm u\,\norm v .
+\]
+So $\norm{\varphi_u}\le\norm u$ (Axler 7.88(c)).
+
+If $u=0$, then $\varphi_u=0$ and both norms are $0$. If $u\ne0$, take $v=u/\norm
+u$, which has norm $1$: $\varphi_u(v)=\norm u^2/\norm u=\norm u$. So
+$\norm{\varphi_u}\ge\norm u$. Therefore $\norm{\varphi_u}=\norm u$.
+
+\begin{axexercise}{7F.18}{Bounds for the norm from an orthonormal basis}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$ and $T\in\Lin(V,W)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that
+        \[
+          \max\{\norm{Te_1},\dots,\norm{Te_n}\}\le\norm T\le
+          \bigl(\norm{Te_1}^2+\dots+\norm{Te_n}^2\bigr)^{1/2}.
+        \]
+  \item Prove that
+        $\norm T=\bigl(\norm{Te_1}^2+\dots+\norm{Te_n}^2\bigr)^{1/2}$ if and
+        only if $\dim\Img T\le1$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Here $e_1,\dots,e_n$ is any orthonormal basis, not the one of
+\eqref{ax7:eq:tstart}. Let $s_1\ge\dots\ge s_n$ be the singular values of $T$.
+By Exercise~7E.11(a),
+\[
+  \norm{Te_1}^2+\dots+\norm{Te_n}^2=s_1^2+\dots+s_n^2,\qquad\text{and}\qquad
+  \norm T=s_1 .
+\]
+
+(a) Each $e_k$ is a unit vector, so $\norm{Te_k}\le\norm T$; this is the left
+inequality. The right one is $s_1\le(s_1^2+\dots+s_n^2)^{1/2}$.
+
+(b) There is equality if and only if $s_2^2+\dots+s_n^2=0$, that is, if and only
+if $s_2=\dots=s_n=0$. This says that at most one singular value is positive. The
+number of positive singular values is $\dim\Img T$ (Axler 7.68(b)). Therefore
+there is equality if and only if $\dim\Img T\le1$.
+
+\begin{axexercise}{7F.19}{}
+Prove that if $T\in\Lin(V,W)$, then $\norm{T^*T}=\norm T^2$.
+\end{axexercise}
+\solutionhead
+The operator $T^*T$ is positive with the eigenvalues $s_1^2\ge\dots\ge s_n^2$,
+where $s_1,\dots,s_n$ are the singular values of $T$. By Exercise~7F.2,
+$\norm{T^*T}=s_1^2=\norm T^2$.
+
+\begin{axexercise}{7F.20}{Powers of a normal operator}
+Let $T\in\Lin(V)$ be normal. Prove that $\norm{T^k}=\norm T^k$ for every
+positive integer $k$.
+\end{axexercise}
+\solutionhead
+The field can be $\R$, so we work with the self-adjoint operator $T^*T$ and not
+with eigenvectors of $T$.
+
+Since $T$ and $T^*$ commute, $(T^k)^*T^k=(T^*)^kT^k=(T^*T)^k$. With the basis of
+\eqref{ax7:eq:tstart},
+\[
+  (T^*T)^ke_j=s_j^{2k}e_j\qquad(j=1,\dots,n).
+\]
+So $(T^*T)^k$ is a positive operator whose largest eigenvalue is $s_1^{2k}$. By
+Exercise~7F.19 for $T^k$, and Exercise~7F.2,
+\[
+  \norm{T^k}^2=\norm{(T^k)^*T^k}=\norm{(T^*T)^k}=s_1^{2k}=\norm T^{2k}.
+\]
+Therefore $\norm{T^k}=\norm T^k$.
+
+\begin{axexercise}{7F.21}{This norm does not come from an inner product}
+Let $\dim V>1$ and $\dim W>1$. Prove that there is no inner product on
+$\Lin(V,W)$ with
+\[
+  \max\{\norm{Tv}:v\in V\text{ and }\norm v\le1\}=\sqrt{\inner TT}
+\]
+for all $T\in\Lin(V,W)$.
+\end{axexercise}
+\solutionhead
+A norm that comes from an inner product satisfies the parallelogram equality
+(Axler 6.21). We give $S$ and $T$ for which this equality fails.
+
+Let $e_1,e_2$ be an orthonormal list in $V$ and $f_1,f_2$ an orthonormal list in
+$W$, and let
+\[
+  Sv=\inner v{e_1}f_1,\qquad Tv=\inner v{e_2}f_2\qquad(v\in V).
+\]
+
+\emph{The norms of $S$ and $T$.} We have $\norm{Sv}=\abs{\inner v{e_1}}\le\norm
+v$, with equality for $v=e_1$; so $\norm S=1$. In the same way
+$\norm{Tv}=\abs{\inner v{e_2}}\le\norm v$, with equality for $v=e_2$; so $\norm
+T=1$.
+
+\emph{The norms of $S+T$ and $S-T$.} By Pythagoras and Bessel's inequality
+(Axler 6.26),
+\[
+  \norm{(S\pm T)v}^2=\norm{\inner v{e_1}f_1\pm\inner v{e_2}f_2}^2
+  =\abs{\inner v{e_1}}^2+\abs{\inner v{e_2}}^2\le\norm v^2 ,
+\]
+with equality for $v=e_1$. So $\norm{S+T}=\norm{S-T}=1$.
+
+Now $\norm{S+T}^2+\norm{S-T}^2=2$, but $2\norm S^2+2\norm T^2=4$. The
+parallelogram equality fails; therefore the norm does not come from an inner
+product.
+
+\begin{axexercise}{7F.22}{The smallest restriction}
+Let $T\in\Lin(V,W)$, $n=\dim V$, and let $s_1\ge\dots\ge s_n$ be the singular
+values of $T$. Prove that if $1\le k\le n$, then
+\[
+  \min\{\norm{T|_U}:U\text{ is a subspace of }V\text{ with }\dim
+  U=k\}=s_{n-k+1}.
+\]
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_n$ be the orthonormal basis of \eqref{ax7:eq:tstart}. There are
+$k$ singular values from $s_{n-k+1}$ to $s_n$.
+
+\emph{Step 1: a subspace with $\norm{T|_U}=s_{n-k+1}$.} Let
+$U=\spn(e_{n-k+1},\dots,e_n)$, of dimension $k$. For $u\in U$, by
+\eqref{ax7:eq:norm},
+\[
+  \norm{Tu}^2=\sum_{j=n-k+1}^ns_j^2\abs{\inner u{e_j}}^2
+  \le s_{n-k+1}^2\norm u^2 ,
+\]
+with equality for $u=e_{n-k+1}$. So $\norm{T|_U}=s_{n-k+1}$.
+
+\emph{Step 2: no subspace gives less.} Let $U$ be any subspace with $\dim U=k$.
+Let $X$ be the span of $e_1,\dots,e_{n-k+1}$. By Axler 2.43,
+\[
+  \dim(U\cap X)=\dim U+\dim X-\dim(U+X)\ge k+(n-k+1)-n=1 .
+\]
+So there is $u\in U\cap X$ with $\norm u=1$. By \eqref{ax7:eq:norm},
+\[
+  \norm{T|_U}^2\ge\norm{Tu}^2=\sum_{j=1}^{n-k+1}s_j^2\abs{\inner u{e_j}}^2
+  \ge s_{n-k+1}^2\sum_{j=1}^{n-k+1}\abs{\inner u{e_j}}^2=s_{n-k+1}^2 .
+\]
+Therefore the minimum exists and equals $s_{n-k+1}$.
+
+For $k=n$ the only subspace is $V$, and the statement is $\norm T=s_1$. For
+$k=1$ it says that the smallest value of $\norm{Tu}$ over the unit vectors is
+$s_n$, as in Exercise~7E.4.
+
+\begin{axexercise}{7F.23}{Uniform continuity}
+Let $T\in\Lin(V,W)$. Show that $T$ is uniformly continuous with respect to the
+metrics on $V$ and $W$ that arise from the norms on those spaces
+(Exercise~6B.23).
+\end{axexercise}
+\solutionhead
+Let $\epsilon>0$, and let $\delta=\frac\epsilon{\norm T+1}>0$. If $u,v\in V$ and
+$\norm{u-v}<\delta$, then
+\[
+  \norm{Tu-Tv}=\norm{T(u-v)}\le\norm T\,\norm{u-v}\le\norm T\,\delta<\epsilon .
+\]
+The number $\delta$ does not depend on $u$ and $v$; therefore $T$ is uniformly
+continuous.
+
+\begin{axexercise}{7F.24}{When the inverse has the inverse norm}
+Let $T\in\Lin(V)$ be invertible. Prove that $\norm{T^{-1}}=\norm T^{-1}$ if and
+only if $\dfrac T{\norm T}$ is a unitary operator.
+\end{axexercise}
+\solutionhead
+Let $s_1\ge\dots\ge s_n>0$ be the singular values of $T$. Then $\norm T=s_1$. By
+Exercise~7E.10 the largest singular value of $T^{-1}$ is $\frac1{s_n}$, so
+$\norm{T^{-1}}=\frac1{s_n}$. Hence $\norm{T^{-1}}=\norm T^{-1}$ if and only if
+$s_n=s_1$, that is, if and only if all the singular values of $T$ are equal to
+$s_1$.
+
+Let $S=\frac1{s_1}T$. Then $S^*S=\frac1{s_1^2}T^*T$, so the singular values of
+$S$ are $\frac{s_1}{s_1},\dots,\frac{s_n}{s_1}$. They are all $1$ if and only if
+$s_1=\dots=s_n$.
+
+By Axler 7.69, all the singular values of $S$ are $1$ if and only if $S$ is an
+isometry. Since $S$ is invertible, this means that $S=T/\norm T$ is unitary.
 
 \begin{axexercise}{7F.25}{}
-For $Tv=\inner vux$ with $u\ne0$:
-$\sqrt{T^*T}v=\frac{\norm x}{\norm u}\inner vuu$.
+Fix $u,x\in V$ with $u\ne0$, and define $T\in\Lin(V)$ by $Tv=\inner vux$. Prove
+that
+\[
+  \sqrt{T^*T}\,v=\frac{\norm x}{\norm u}\inner vuu\qquad\text{for every }v\in V
+  .
+\]
 \end{axexercise}
 \solutionhead
-$T^*Tv=\norm x^2\inner vuu$ (7A.26). The operator $R$ on the right is
-self-adjoint with $\inner{Rv}v=\frac{\norm x}{\norm u}\abs{\inner vu}^2
-\ge0$, and $R^2v=\frac{\norm x^2}{\norm u^2}\inner vu\norm u^2u=T^*Tv$.
-The positive square root is unique.
+By Axler 7.3, $T^*w=\inner wxu$. So
+\[
+  T^*Tv=\inner vu\,T^*x=\norm x^2\inner vuu .
+\]
+Let $c=\frac{\norm x}{\norm u}\ge0$ and $Rv=c\inner vuu$. We show that $R$ is a
+positive square root of $T^*T$.
 
-\begin{axexercise}{7F.26}{}
-$T$ is invertible iff exactly one unitary $S$ has $T=S\sqrt{T^*T}$.
-\end{axexercise}
-\solutionhead
-Let $R=\sqrt{T^*T}$; $\Ker R=\Ker T$ (7C.16 and
-$\Ker T^*T=\Ker T$). If $T$ is invertible, so is $R$, and
-$S=TR^{-1}$ is forced. If not, take a polar decomposition $T=SR$
-(Theorem~\bookref{normal:thm:polar}) and a unit $u\in\Ker R$; then
-$S'=S(\id-2\inner\cdot uu)$ is unitary, $S'R=SR$ since
-$\inner{Rv}u=\inner v{Ru}=0$, and $S'u=-Su\ne Su$.
+\emph{$R$ is positive.} By Axler 7.3 with $x=cu$, $R^*w=\inner w{cu}u=c\inner
+wuu=Rw$. So $R$ is self-adjoint. Moreover
+$\inner{Rv}v=c\inner vu\inner uv=c\abs{\inner vu}^2\ge0$.
 
-\begin{axexercise}{7F.27}{}
-With an SVD $Tv=\sum s_k\inner v{e_k}f_k$, $Sv=\sum\inner v{e_k}f_k$ is a
-unitary operator closest to $T$, at distance $\max\abs{s_k-1}$.
-\end{axexercise}
-\solutionhead
-$S$ maps an orthonormal basis to one. $(T-S)v=\sum(s_k-1)\inner v{e_k}
-f_k$ has singular values $\abs{s_k-1}$ (7E.8 applied to the non-zero
-terms), so $\norm{T-S}=\max\abs{s_k-1}$. For $E$ unitary,
-$\norm{T-E}\ge\abs{\norm{Te_k}-\norm{Ee_k}}=\abs{s_k-1}$ for each $k$.
+\emph{$R^2=T^*T$.} We have
+\[
+  R^2v=c\inner vu\,Ru=c\inner vu\,c\norm u^2u=\norm x^2\inner vuu=T^*Tv .
+\]
+The positive square root is unique (Axler 7.39); therefore $R=\sqrt{T^*T}$.
 
-\begin{axexercise}{7F.28--7F.30}{}
-$T=\sqrt{TT^*}\,S$ for a unitary $S$; $TT^*=ST^*TS^*$ for a unitary $S$,
-so $T$ and $T^*$ have the same singular values; if $T=SR$ with $S$
-unitary and $R$ positive, then $R=\sqrt{T^*T}$.
+\begin{axexercise}{7F.26}{When the unitary factor is unique}
+Let $T\in\Lin(V)$. Prove that $T$ is invertible if and only if there is a unique
+unitary operator $S\in\Lin(V)$ with $T=S\sqrt{T^*T}$.
 \end{axexercise}
 \solutionhead
-Apply the polar decomposition to $T^*$: $T^*=S_1\sqrt{TT^*}$; take
-adjoints, $T=\sqrt{TT^*}S_1^*$. From $T=S\sqrt{T^*T}$,
-$TT^*=S\sqrt{T^*T}\sqrt{T^*T}S^*=ST^*TS^*$: $TT^*$ and $T^*T$ have the
-same eigenvalues, and these give the singular values of $T^*$ and $T$.
-For 7F.30, $T^*T=RS^*SR=R^2$, and positive square roots are unique.
+Let $R=\sqrt{T^*T}$. A unitary $S$ with $T=SR$ exists for every $T$ (Axler
+7.93). By Exercise~7C.16 and Axler 7.64(b),
+\[
+  \Ker R=\Ker T^*T=\Ker T .
+\]
 
-\begin{axexercise}{7F.31}{}
-Over $\C$, a normal $T$ has a polar decomposition $T=S\sqrt{T^*T}$ with
-$S$ and $\sqrt{T^*T}$ diagonal in one orthonormal basis.
-\end{axexercise}
-\solutionhead
-With $Te_k=\lambda_ke_k$, $\sqrt{T^*T}e_k=\abs{\lambda_k}e_k$. Let
-$Se_k=\frac{\lambda_k}{\abs{\lambda_k}}e_k$ if $\lambda_k\ne0$ and
-$Se_k=e_k$ otherwise.
+\emph{``Only if''.} Let $T$ be invertible. Then $\Ker R=\{0\}$, so $R$ is
+invertible, and $T=SR$ gives $S=TR^{-1}$. So $S$ is unique.
 
-\begin{axexercise}{7F.32}{}
-For $T\ne0$ with positive singular values $s_1,\dots,s_m$, some
-orthonormal basis of $(\Ker T)^\perp$ has
-$T\bigl(E(\frac{e_1}{s_1},\dots,\frac{e_m}{s_m})\bigr)$ equal to the
-open unit ball of $\Img T$.
+\emph{``If''.} We show that $S$ is not unique if $T$ is not invertible. Then
+there is $u\in\Ker R$ with $\norm u=1$. Let $T=SR$ with $S$ unitary, let $P$ be
+the orthogonal projection onto $\spn(u)$, and
+\[
+  \tilde S=S(\id-2P).
+\]
+The operator $2P-\id$ is unitary (Exercise~7D.5), so $\id-2P$ is unitary, and so
+is the product $\tilde S$ (Exercise~7D.3).
+
+Since $R$ is self-adjoint and $Ru=0$, for every $v\in V$
+\[
+  PRv=\inner{Rv}uu=\inner v{Ru}u=0 .
+\]
+So $\tilde SR=SR-2SPR=SR=T$. But $\tilde Su=S(u-2u)=-Su\ne Su$, because
+$Su\ne0$. So $S$ and $\tilde S$ are two different unitary operators with the
+required property.
+
+\begin{axexercise}{7F.27}{The closest unitary operator}
+Let $T\in\Lin(V)$ have the singular values $s_1,\dots,s_n$, and let
+$e_1,\dots,e_n$ and $f_1,\dots,f_n$ be orthonormal bases of $V$ with
+\[
+  Tv=s_1\inner v{e_1}f_1+\dots+s_n\inner v{e_n}f_n\qquad\text{for all }v\in V .
+\]
+Define $S\in\Lin(V)$ by $Sv=\inner v{e_1}f_1+\dots+\inner v{e_n}f_n$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $S$ is unitary and
+        $\norm{T-S}=\max\{\abs{s_1-1},\dots,\abs{s_n-1}\}$.
+  \item Show that if $E\in\Lin(V)$ is unitary, then $\norm{T-E}\ge\norm{T-S}$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-Take an SVD $Tv=\sum_{k\le m}s_k\inner v{e_k}f_k$; the $e_k$ are an
-orthonormal basis of $(\Ker T)^\perp$ (7E.8). The ellipsoid is
-$\{v\in(\Ker T)^\perp:\sum s_k^2\abs{\inner v{e_k}}^2<1\}$, and
-$\norm{Tv}^2=\sum s_k^2\abs{\inner v{e_k}}^2$. Since $T$ maps
-$(\Ker T)^\perp$ bijectively onto $\Img T$, it maps the ellipsoid onto
-$\{w\in\Img T:\norm w<1\}$.
+Let $M=\max\{\abs{s_1-1},\dots,\abs{s_n-1}\}$.
+
+(a) We have $Se_k=f_k$ for each $k$. So $S$ maps an orthonormal basis to an
+orthonormal basis, and $S$ is unitary (Axler 7.53(d)).
+
+For $v\in V$, $(T-S)v=\sum_{k=1}^n(s_k-1)\inner v{e_k}f_k$. The list
+$f_1,\dots,f_n$ is orthonormal, so
+\[
+  \norm{(T-S)v}^2=\sum_{k=1}^n\abs{s_k-1}^2\abs{\inner v{e_k}}^2
+  \le M^2\sum_{k=1}^n\abs{\inner v{e_k}}^2=M^2\norm v^2 .
+\]
+There is equality for $v=e_j$, where $j$ is an index with $\abs{s_j-1}=M$.
+Therefore $\norm{T-S}=M$.
+
+(b) Let $E$ be unitary. For every $k$, by the reverse triangle inequality,
+\[
+  \norm{T-E}\ge\norm{Te_k-Ee_k}\ge\bigl|\norm{Te_k}-\norm{Ee_k}\bigr|
+  =\abs{s_k-1},
+\]
+since $\norm{Te_k}=\norm{s_kf_k}=s_k$ and $\norm{Ee_k}=1$. So $\norm{T-E}\ge
+M=\norm{T-S}$.
+
+\begin{axexercise}{7F.28}{Polar decomposition on the other side}
+Let $T\in\Lin(V)$. Prove that there is a unitary operator $S\in\Lin(V)$ with
+$T=\sqrt{TT^*}\,S$.
+\end{axexercise}
+\solutionhead
+Apply the polar decomposition (Axler 7.93) to $T^*$. Since $(T^*)^*T^*=TT^*$,
+there is a unitary $S_1\in\Lin(V)$ with
+\[
+  T^*=S_1\sqrt{TT^*} .
+\]
+Take adjoints. The operator $\sqrt{TT^*}$ is self-adjoint, so
+\[
+  T=\sqrt{TT^*}\,S_1^* .
+\]
+The adjoint $S=S_1^*$ of a unitary operator is unitary (Axler 7.53(f)).
+
+\begin{axexercise}{7F.29}{$TT^*$ and $T^*T$}
+Let $T\in\Lin(V)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Use the polar decomposition to show that there is a unitary operator
+        $S\in\Lin(V)$ with $TT^*=ST^*TS^*$.
+  \item Show how (a) implies that $T$ and $T^*$ have the same singular values.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $T=SR$ with $S$ unitary and $R=\sqrt{T^*T}$ (Axler 7.93). Since $R^*=R$
+and $R^2=T^*T$,
+\[
+  TT^*=SR(SR)^*=SRR^*S^*=SR^2S^*=ST^*TS^* .
+\]
+
+(b) Since $S^*=S^{-1}$, (a) says $TT^*S=S\,T^*T$. So $T^*Tv=\lambda v$ if and
+only if $TT^*(Sv)=\lambda Sv$. Hence $S$ maps $\Eig(\lambda,T^*T)$ onto
+$\Eig(\lambda,TT^*)$ for every $\lambda$, and the two operators have the same
+eigenvalues, with eigenspaces of the same dimensions.
+
+The singular values of $T$ are the square roots of the eigenvalues of $T^*T$,
+and those of $T^*$ are the square roots of the eigenvalues of $(T^*)^*T^*=TT^*$.
+Therefore $T$ and $T^*$ have the same singular values.
+
+\begin{axexercise}{7F.30}{The positive factor is unique}
+Let $T\in\Lin(V)$, let $S\in\Lin(V)$ be a unitary operator and $R\in\Lin(V)$ a
+positive operator with $T=SR$. Prove that $R=\sqrt{T^*T}$.
+\end{axexercise}
+\solutionhead
+Since $S^*S=\id$ and $R^*=R$,
+\[
+  T^*T=(SR)^*SR=R^*S^*SR=R^2 .
+\]
+So $R$ is a positive square root of $T^*T$. There is only one (Axler 7.39);
+therefore $R=\sqrt{T^*T}$.
+
+\begin{axexercise}{7F.31}{Polar decomposition of a normal operator}
+Let $\F=\C$ and let $T\in\Lin(V)$ be normal. Prove that there is a unitary
+operator $S\in\Lin(V)$ with $T=S\sqrt{T^*T}$ such that $S$ and $\sqrt{T^*T}$
+both have diagonal matrices in the same orthonormal basis of $V$.
+\end{axexercise}
+\solutionhead
+Take the orthonormal basis of \eqref{ax7:eq:diagonal}: $Te_k=\lambda_ke_k$ and
+$T^*e_k=\conj{\lambda_k}e_k$. Then $T^*Te_k=\abs{\lambda_k}^2e_k$, so
+$\sqrt{T^*T}\,e_k=\abs{\lambda_k}e_k$ by \eqref{ax7:eq:positive}.
+
+Define $S\in\Lin(V)$ by $Se_k=c_ke_k$ with
+\[
+  c_k=\frac{\lambda_k}{\abs{\lambda_k}}\ \text{ if }\lambda_k\ne0,\qquad
+  c_k=1\ \text{ if }\lambda_k=0 .
+\]
+Then $\abs{c_k}=1$ for every $k$, so $S$ is unitary (Axler 7.55). In both cases
+$c_k\abs{\lambda_k}=\lambda_k$, so
+\[
+  S\sqrt{T^*T}\,e_k=\abs{\lambda_k}c_ke_k=\lambda_ke_k=Te_k .
+\]
+Therefore $T=S\sqrt{T^*T}$, and both factors have diagonal matrices in the basis
+$e_1,\dots,e_n$.
+
+\Needspace{27\baselineskip}
+\begin{axexercise}{7F.32}{An ellipsoid that becomes a ball}
+Let $T\in\Lin(V,W)$, $T\ne0$, and let $s_1,\dots,s_m$ be the positive singular
+values of $T$. Show that there is an orthonormal basis $e_1,\dots,e_m$ of $(\Ker
+T)^\perp$ such that
+\[
+  T\Bigl(E\Bigl(\frac{e_1}{s_1},\dots,\frac{e_m}{s_m}\Bigr)\Bigr)
+\]
+equals the ball in $\Img T$ of radius $1$ centred at $0$.
+\end{axexercise}
+\solutionhead
+Take a singular value decomposition $Tv=\sum_{k=1}^ms_k\inner v{e_k}f_k$. By
+Exercise~7E.8(b), $e_1,\dots,e_m$ is an orthonormal basis of $(\Ker T)^\perp$.
+Let $E$ be the ellipsoid of the statement, a subset of $(\Ker T)^\perp$
+(\cref{ax7:fig:ellipsoid}).
+
+\begin{figure}[H]
+\begin{tikzpicture}[scale=1.35,baseline=(current bounding box.south)]
+  \useasboundingbox (-1.65,-1.95) rectangle (1.65,1.75);
+  \draw[->,black!50] (-1.4,0)--(1.4,0);
+  \draw[->,black!50] (0,-1.5)--(0,1.6);
+  \fill[bookaccent,fill opacity=0.12] (0,0) ellipse (0.5 and 1.25);
+  \draw[bookaccent,thick] (0,0) ellipse (0.5 and 1.25);
+  \draw[->,>=latex,bookexample,very thick] (0,0)--(0.5,0);
+  \draw[->,>=latex,bookdef,very thick] (0,0)--(0,1.25);
+  \node[bookexample] at (0.86,0.24) {\small$e_1/s_1$};
+  \node[bookdef] at (0.5,1.36) {\small$e_2/s_2$};
+  \node[bookaccent] at (-0.72,-0.75) {\small$E$};
+  \node at (0,-1.8) {\small in $(\Ker T)^\perp$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[scale=1.35,baseline=(current bounding box.south)]
+  \useasboundingbox (-0.9,-1.95) rectangle (0.9,1.75);
+  \draw[->,>=latex,thick] (-0.7,0)--(0.7,0) node[midway,above] {\small$T$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[scale=1.35,baseline=(current bounding box.south)]
+  \useasboundingbox (-1.65,-1.95) rectangle (1.65,1.75);
+  \draw[->,black!50] (-1.4,0)--(1.45,0);
+  \draw[->,black!50] (0,-1.5)--(0,1.6);
+  \fill[bookaccent,fill opacity=0.12] (0,0) circle (1);
+  \draw[bookaccent,thick] (0,0) circle (1);
+  \draw[->,>=latex,bookexample,very thick] (0,0)--(1,0);
+  \draw[->,>=latex,bookdef,very thick] (0,0)--(0,1);
+  \node[bookexample] at (1.22,0.2) {\small$f_1$};
+  \node[bookdef] at (0.24,1.16) {\small$f_2$};
+  \node[bookaccent] at (-1.02,-0.8) {\small$T(E)$};
+  \node at (0,-1.8) {\small in $\Img T$};
+\end{tikzpicture}
+\caption{Exercise~7F.32 for $m=2$, $s_1=2$ and $s_2=0.8$. Left: the ellipse $E$
+with the principal axes $e_1/s_1$ (orange) and $e_2/s_2$ (green), of lengths
+$0.5$ and $1.25$. Right: its image under $T$ is the disc of radius $1$, and $T$
+sends the two axes to the unit vectors $f_1$ and $f_2$.}
+\label{ax7:fig:ellipsoid}
+\end{figure}
+
+By the definition of an ellipsoid (Axler 7.96), a vector $v\in(\Ker T)^\perp$ is
+in $E$ if and only if
+\[
+  \sum_{k=1}^m\frac{\abs{\inner v{e_k}}^2}{(1/s_k)^2}
+  =\sum_{k=1}^ms_k^2\abs{\inner v{e_k}}^2<1 .
+\]
+Since $f_1,\dots,f_m$ is orthonormal, the last sum is $\norm{Tv}^2$. So
+\begin{equation}
+\label{ax7:eq:ellipsoid}
+  E=\{v\in(\Ker T)^\perp:\norm{Tv}<1\}.
+\end{equation}
+
+\emph{$T(E)$ is contained in the ball.} If $v\in E$, then $Tv\in\Img T$ and
+$\norm{Tv}<1$.
+
+\emph{The ball is contained in $T(E)$.} Let $w\in\Img T$ with $\norm w<1$. The
+map $T$ sends $(\Ker T)^\perp$ onto $\Img T$ (Axler 6.67). So $w=Tv$ for some
+$v\in(\Ker T)^\perp$, and $\norm{Tv}=\norm w<1$. By \eqref{ax7:eq:ellipsoid},
+$v\in E$; so $w\in T(E)$.
+
+Therefore $T(E)$ is the ball in $\Img T$ of radius $1$ centred at $0$.

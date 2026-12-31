@@ -80,9 +80,9 @@ $N_{1:2}=(5,7)$ in the first row of the second slice, and $N_{12:}=(3,7)$ is a
 tube.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.6,y={(0cm,1cm)},x={(1cm,0cm)},
-    z={(0.55cm,0.4cm)}]
+\noindent
+\begin{tikzpicture}[scale=0.75,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(0.55cm,0.4cm)},baseline={(0,0)}]
   % a 3 x 4 x 2 array: i down (3), j right (4), k depth (2)
   \foreach \k in {1,0} {
     \foreach \i in {0,1,2} {
@@ -98,12 +98,14 @@ tube.
     -- cycle;
   \foreach \i in {0,1,2} {\draw[blue!50!black] (1,-\i,0) rectangle
     ++(1,-1,0);}
-  \draw[->,thick] (-0.6,0,0) -- (-0.6,-3.2,0) node[left] {$i$};
-  \draw[->,thick] (0,1.3,0) -- (4.2,1.3,0) node[above] {$j$};
+  \draw[->,thick] (-0.6,0,0) -- (-0.6,-3.2,0) node[below] {$i$};
+  \draw[->,thick] (0,1.3,0) -- (4.2,1.3,0) node[right] {$j$};
   \draw[->,thick] (4.4,0,0) -- (4.4,0,1.8) node[right] {$k$};
   \node[red!70!black] at (1.5,-3.8,0) {fibre $T_{:,2,1}$};
-  % unfolding
-  \begin{scope}[xshift=8.5cm]
+\end{tikzpicture}\hfill
+% unfolding
+\begin{tikzpicture}[scale=0.75,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(0.55cm,0.4cm)},baseline={(0,0)}]
     \foreach \k in {0,1} {
       \foreach \i in {0,1,2} {
         \foreach \j in {0,1,2,3} {
@@ -120,10 +122,10 @@ tube.
     \node at (2,0.7,0) {$k=1$};
     \node at (6,0.7,0) {$k=2$};
     \node at (4,-3.8,0) {unfolding $T_{(1)}\in\R^{3\times8}$};
-  \end{scope}
 \end{tikzpicture}
-\caption{Left: a tensor $T\in\R^{3\times4\times2}$ as an array; the
-highlighted column is the mode-$1$ fibre $T_{:,2,1}$ ($j=2$, $k=1$).
+\caption{Left: a tensor $T\in\R^{3\times4\times2}$ as an array, with the
+slice $k=1$ (darker blue) in front of the slice $k=2$ (lighter blue); the
+red column is the mode-$1$ fibre $T_{:,2,1}$ ($j=2$, $k=1$).
 Right: the mode-$1$ unfolding $T_{(1)}$ places the two $3\times4$ slices
 $k=1,2$ side by side; its columns are those of all the mode-$1$ fibres
 (\cref{computation:def:unfolding}).}
@@ -434,19 +436,19 @@ three.
     \end{scope}}
   \cpbox{0}{3}{4}{2}
   \node[below] at (2,-3,0) {$T$};
-  \node at (5.7,-1.2,0) {$=$};
-  \cpterm{8.0}{1}
-  \node at (14.6,-1.2,0) {$+$};
-  \cpterm{16.6}{2}
-  \node at (23.6,-1.2,0) {$+\ \cdots\ +$};
-  \cpterm{27.9}{r}
+  \node at (6.3,-1.2,0) {$=$};
+  \cpterm{8.7}{1}
+  \node at (15.4,-1.2,0) {$+$};
+  \cpterm{17.8}{2}
+  \node at (25.2,-1.2,0) {$+\ \cdots\ +$};
+  \cpterm{29.3}{r}
 \end{tikzpicture}
 \caption{A CP decomposition of $T\in\R^{3\times4\times2}$ with $r$ terms
 (\cref{computation:def:cp}), drawn with mode~$1$ vertical, mode~$2$
 horizontal and mode~$3$ in depth. Each term $a_l\otimes b_l\otimes c_l$
 (here $a_l=a^{(1)}_l$, $b_l=a^{(2)}_l$, $c_l=a^{(3)}_l$) is the tensor with
-entries $(a_l)_i(b_l)_j(c_l)_k$; its three vectors
-are drawn along the three edges of the box that meet at the corner
+entries $(a_l)_i(b_l)_j(c_l)_k$; its three vectors $a_l$ (red), $b_l$ (green)
+and $c_l$ (orange) are drawn along the three edges of the box that meet at the corner
 $(1,1,1)$. The rank of $T$ is the least number of terms.}
 \label{computation:fig:cp}
 \end{figure}
@@ -511,7 +513,8 @@ $N_{ijk}=i+2(j-1)+4(k-1)$ gives a shorter decomposition: with $u=(1,1)$,
 \[
   N=(1,2)\otimes u\otimes u+u\otimes(0,2)\otimes u+u\otimes u\otimes(0,4),
 \]
-so $\rank N\le3$.
+so $\rank N\le3$. In fact $\rank N=3$, as shown after
+\cref{computation:ex:border}.
 
 \begin{pitfall}[Pitfall: tensor rank is not the rank of an unfolding]
 For a matrix $A$ the lower bound of \cref{computation:prop:bounds} is an
@@ -598,11 +601,37 @@ the ill-posedness of the best low-rank approximation problem}, SIAM J.\ Matrix
 Anal.\ Appl.\ 2008.
 \end{example}
 
-For matrices this cannot happen: by the Eckart--Young theorem
+The matrices of rank at most $r$, on the contrary, form a closed set: by the
+Eckart--Young theorem
 (\cref{svd:thm:eckart-young}) a best approximation of rank at most $r$
 always exists, and its distance to a matrix of rank larger than $r$ is
 $\bigl(\sum_{i>r}\sigma_i^2\bigr)^{1/2}>0$; so a matrix of rank larger
 than $r$ is not a limit of matrices of rank at most $r$.
+
+The \emph{border rank} of a tensor $T$ is the smallest $r$ such that $T$ is a
+limit of tensors of rank at most $r$. The border rank of $T$ is at most
+$\rank T$, and can be smaller: the border rank of $W$ is $2$, whereas
+$\rank W=3$.
+
+Indeed, $W$ is a limit of tensors of rank at most $2$ by
+\cref{computation:ex:border}. And $W$ is not a limit of tensors of rank at most
+$1$: if $T_m\to W$ with $\rank T_m\le1$, then the matrices $(T_m)_{(1)}$ have rank at most $1$ and tend to
+$W_{(1)}$; since the matrices of rank at most $1$ form a closed set,
+$\rank W_{(1)}\le1$. But $\rank W_{(1)}=2$ (\cref{computation:exr:border}).
+
+\Cref{computation:lem:two-terms} also gives the rank of the tensor $N$ of
+\cref{computation:sec:arrays}. Its frontal slices are linearly independent, and
+for $s,t\in\R$
+\[
+  \det(s\,N_{::1}+t\,N_{::2})
+  =\begin{vmatrix}s+5t&3s+7t\\2s+6t&4s+8t\end{vmatrix}
+  =(4s^2+28st+40t^2)-(6s^2+32st+42t^2)=-2(s+t)^2 .
+\]
+So a matrix of rank $1$ in the span of the slices has $t=-s$, that is, it is a
+multiple of $N_{::2}-N_{::1}=\begin{bsmallmatrix}4&4\\4&4\end{bsmallmatrix}$, and
+no two such matrices are independent. By \cref{computation:lem:two-terms}, $N$ is
+not a sum of two pure tensors; nor is $N$ a pure tensor, since its slices are not
+proportional. With the decomposition into three terms found above, $\rank N=3$.
 
 \begin{example}[The rank depends on the field]
 \label{computation:ex:field}
@@ -652,9 +681,12 @@ useful for identifying latent factors.
 
 In practice a CP decomposition with a chosen $r$ is fitted by
 \emph{alternating least squares}: with all factors fixed but one, the
-problem $\min\norm{T-\sum_la^{(1)}_l\otimes\dots\otimes a^{(k)}_l}_F$ is a
-linear least-squares problem in that factor (\cref{inner:thm:least-squares}),
-solved in turn for each mode. The error never increases, but the method can
+problem of minimising
+\[
+  \Bigl\|\,T-\sum_{l=1}^ra^{(1)}_l\otimes\dots\otimes a^{(k)}_l\Bigr\|_F
+\]
+is a linear least-squares problem in that factor
+(\cref{inner:thm:least-squares}), solved in turn for each mode. The error never increases, but the method can
 stop far from the smallest error, and by \cref{computation:ex:border} a
 smallest error need not be attained.
 
@@ -716,7 +748,7 @@ terms of the pure tensors built from these vectors
   % U_3: 3 x 2, in depth, above the core
   \filldraw[fill=orange!30,draw=orange!70!black] (13.2,1.6,0)
     -- (15.2,1.6,0) -- (15.2,1.6,3) -- (13.2,1.6,3) -- cycle;
-  \node[right] at (15.4,1.6,1.5) {$U_3$};
+  \node[right] at (16.2,1.6,1.5) {$U_3$};
 \end{tikzpicture}
 \caption{A Tucker decomposition $T=G\times_1U_1\times_2U_2\times_3U_3$
 of $T\in\R^{4\times5\times3}$ (blue) with a core
@@ -877,8 +909,14 @@ the query and key positions \texttt{q}, \texttt{k} and the coordinate
 contraction of a weight tensor of
 order four with patches of the input. Compressing such a layer by a CP or
 Tucker decomposition of its weight tensor replaces one large contraction
-by a chain of small ones (\cref{computation:ex:order}); tensor-train
-decompositions do the same for very high order. In statistics, for some models with $r$ hidden components (topic models,
+by a chain of small ones (\cref{computation:ex:order}; for CP, Lebedev et al.,
+\emph{Speeding-up convolutional neural networks using fine-tuned
+CP-decomposition}, 2015). Tensor-train decompositions, which write a tensor of
+high order as a chain of contractions of tensors of order at most three, serve the same
+purpose (Oseledets, \emph{Tensor-train decomposition}, SIAM J.\ Sci.\ Comput.\
+2011).
+
+In statistics, for some models with $r$ hidden components (topic models,
 mixtures of spherical Gaussians), a tensor computed from the moments of order
 at most three is a sum of $r$ symmetric rank-one terms; when its CP
 decomposition is unique, it identifies the components (method of moments,
@@ -889,8 +927,9 @@ J.\ Mach.\ Learn.\ Res.\ 2014).
 
 \begin{sources}
 \textbf{Johnston.} 3.1 (the Kronecker product and vectorisation), 3.2
-(multilinear transformations as arrays, standard matrices), 3.3 (tensor
-rank), 3.A (matrix-valued linear maps). \textbf{Axler} and
+(multilinear transformations and their standard arrays), 3.3.3 (tensor
+rank, bounds by flattenings, that is unfoldings, border rank, dependence on the
+field), 3.A (matrix-valued linear maps). \textbf{Axler} and
 \textbf{Greub} do not treat computational aspects. Kolda and Bader,
 \emph{Tensor decompositions and applications} (SIAM Review 51, 2009), is
 the standard survey of unfoldings, CP, Tucker and HOSVD, with the

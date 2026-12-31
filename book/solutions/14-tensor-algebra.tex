@@ -3,29 +3,55 @@
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:dims}
-$\Sym^2\R^3$: $e_1e_1$, $e_1e_2$, $e_1e_3$, $e_2e_2$, $e_2e_3$, $e_3e_3$,
-one for each sorted list $i_1\le i_2$ of indices in $\{1,2,3\}$:
-$6=\binom42$.
-$\Sym^3\R^2$: $e_1e_1e_1$, $e_1e_1e_2$, $e_1e_2e_2$, $e_2e_2e_2$:
-$4=\binom43$. As tensors, for instance, $e_1e_1=e_1\otimes e_1$,
-$e_1e_2=\frac12(e_1\otimes e_2+e_2\otimes e_1)$ and
-$e_1e_1e_2=\frac13(e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+
-e_2\otimes e_1\otimes e_1)$. The formula of
-Theorem~\ref*{book-tensor-algebra:thm:sym-basis} gives
-$\binom{n+k-1}k=\binom{3+2-1}2=\binom42=6$ for $n=3$, $k=2$, and
-$\binom{2+3-1}3=\binom43=4$ for $n=2$, $k=3$.
+By Theorem~\ref*{book-tensor-algebra:thm:sym-basis}, a basis of $\Sym^kV$ is
+given by the products $e_{i_1}\cdots e_{i_k}=\mathcal S(e_{i_1}\otimes\dots
+\otimes e_{i_k})$, one for each sorted list $i_1\le\dots\le i_k$, and the
+dimension is $\binom{n+k-1}k$.
+
+\emph{$\Sym^2\R^3$.} The sorted lists of two indices in $\{1,2,3\}$ give
+\[
+  e_1e_1,\quad e_1e_2,\quad e_1e_3,\quad e_2e_2,\quad e_2e_3,\quad e_3e_3 ,
+\]
+six vectors, and $\binom{3+2-1}2=\binom42=6$. As tensors, for instance,
+$e_1e_1=e_1\otimes e_1$ and
+$e_1e_2=\frac12(e_1\otimes e_2+e_2\otimes e_1)$.
+
+\emph{$\Sym^4\R^2$.} The sorted lists of four indices in $\{1,2\}$ give
+\[
+  e_1e_1e_1e_1,\quad e_1e_1e_1e_2,\quad e_1e_1e_2e_2,\quad e_1e_2e_2e_2,\quad
+  e_2e_2e_2e_2 ,
+\]
+five vectors, and $\binom{2+4-1}4=\binom54=5$.
+
+\emph{The vector $e_1e_1e_2e_2$.} The list $(1,1,2,2)$ has
+$\frac{4!}{2!\,2!}=6$ rearrangements: $(1,1,2,2)$, $(1,2,1,2)$, $(1,2,2,1)$,
+$(2,1,1,2)$, $(2,1,2,1)$, $(2,2,1,1)$. Each appears with the coefficient
+$\frac16$ in $\mathcal S(e_1\otimes e_1\otimes e_2\otimes e_2)$:
+\begin{align*}
+  e_1e_1e_2e_2=\tfrac16\bigl(
+   &e_1\otimes e_1\otimes e_2\otimes e_2+e_1\otimes e_2\otimes e_1\otimes e_2
+   +e_1\otimes e_2\otimes e_2\otimes e_1\\
+   {}+{}&e_2\otimes e_1\otimes e_1\otimes e_2
+   +e_2\otimes e_1\otimes e_2\otimes e_1
+   +e_2\otimes e_2\otimes e_1\otimes e_1\bigr) .
+\end{align*}
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:two-three}
 (a) Let $P=P_{(2,1)}$, so $P^2=P_{(2,1)(2,1)}=P_{\id}=\id$
 (Proposition~\ref*{book-tensor-algebra:prop:action}). For $k=2$ the only
 permutations are $\id$ and $(2,1)$, so $t$ is symmetric if and only if
-$Pt=t$. Every
-$t$ is $t=\frac12(t+Pt)+\frac12(t-Pt)$. The first term is in $\Sym^2V$:
-$P(t+Pt)=Pt+P^2t=Pt+t$. The second is in $A$:
-$P(t-Pt)=Pt-P^2t=Pt-t=-(t-Pt)$. So $\Tens^2V=\Sym^2V+A$. If $t$ is in
-both subspaces, $t=Pt=-t$, so $2t=0$ and $t=0$ (as $2\ne0$): the sum is
-direct.
+$Pt=t$.
+
+\emph{The sum is $\Tens^2V$.} Every $t\in\Tens^2V$ is
+\[
+  t=\tfrac12(t+Pt)+\tfrac12(t-Pt) .
+\]
+The first term is in $\Sym^2V$, because $P(t+Pt)=Pt+P^2t=Pt+t$. The second is
+in $A$, because $P(t-Pt)=Pt-P^2t=Pt-t=-(t-Pt)$.
+
+\emph{The sum is direct.} If $t$ is in both subspaces, then $t=Pt=-t$, so
+$2t=0$, and $t=0$ because $2\ne0$ in $\F$.
 
 (b) \emph{Symmetric tensors.} By
 Proposition~\ref*{book-tensor-algebra:prop:any-field}, over any field
@@ -54,43 +80,74 @@ dimension $4<8=\dim\Tens^3V$. Therefore they do not span $\Tens^3V$.
 Write $\widetilde B=[\tilde\beta_{ij}]$ and $\widetilde A=[\tilde T^i{}_j]$ for
 the matrices of the components in the new basis.
 
-For $p=0$, $q=2$ there are two lower indices, each with a factor $P$:
-$\tilde\beta_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}$. Since $P^k{}_i$ is the
-entry $(k,i)$ of $P$, that is, the entry $(i,k)$ of $P\tp$, this is
-$\sum_{k,l}(P\tp)_{ik}\,B_{kl}\,P_{lj}=(P\tp BP)_{ij}$, so
-$\widetilde B=P\tp BP$, the congruence of
+\emph{The bilinear form.} For $p=0$, $q=2$ there are two lower indices, each
+with a factor $P$. Since $P^k{}_i$ is the entry $(k,i)$ of $P$, that is, the
+entry $(i,k)$ of $P\tp$,
+\[
+  \tilde\beta_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\,\beta_{kl}
+  =\sum_{k,l}(P\tp)_{ik}\,B_{kl}\,P_{lj}=(P\tp BP)_{ij} .
+\]
+So $\widetilde B=P\tp BP$, the congruence of
 Proposition~\ref*{book-forms:prop:matrix}.
 
-For $p=q=1$ there is one upper
-index, with a factor $Q=P^{-1}$, and one lower index, with a factor $P$:
-$\tilde T^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=\sum_{k,l}Q_{ik}\,A_{kl}\,
-P_{lj}=(QAP)_{ij}$, so $\widetilde A=P^{-1}AP$,
-the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
+\emph{The operator.} For $p=q=1$ there is one upper index, with a factor
+$Q=P^{-1}$, and one lower index, with a factor $P$:
+\[
+  \tilde T^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_j\,T^k{}_l
+  =\sum_{k,l}Q_{ik}\,A_{kl}\,P_{lj}=(QAP)_{ij} .
+\]
+So $\widetilde A=P^{-1}AP$, the similarity of
+Theorem~\ref*{book-linear-maps:thm:change}.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:kernel}
-Write $x_j=\sum_ix_{j,i}e_i$ and $y_j=\sum_iy_{j,i}e_i$. By multilinearity,
-$x_1\otimes\dots\otimes x_d=\sum_{i_1,\dots,i_d}x_{1,i_1}\cdots x_{d,i_d}\,
-e_{i_1}\otimes\dots\otimes e_{i_d}$, and likewise for the $y_j$. As the
-basis is orthonormal, the inner product of two tensors is the sum, over
-the lists $(i_1,\dots,i_d)$, of the products of their coefficients; the
-sum over lists of a product of $d$ factors, the $j$-th depending only on
-$i_j$, is the product of the $d$ sums:
+\emph{The coefficients.} Write $x_j=\sum_ix_{j,i}e_i$ and
+$y_j=\sum_iy_{j,i}e_i$. By multilinearity,
+\begin{align*}
+  x_1\otimes\dots\otimes x_d&=\sum_{i_1,\dots,i_d}x_{1,i_1}\cdots x_{d,i_d}\,
+  e_{i_1}\otimes\dots\otimes e_{i_d},\\
+  y_1\otimes\dots\otimes y_d&=\sum_{i_1,\dots,i_d}y_{1,i_1}\cdots y_{d,i_d}\,
+  e_{i_1}\otimes\dots\otimes e_{i_d} .
+\end{align*}
+
+\emph{The inner product.} As the basis is orthonormal, the inner product of
+two tensors is the sum, over the lists $(i_1,\dots,i_d)$, of the products of
+their coefficients. For $d=2$,
 \[
-  \sum_{i_1,\dots,i_d}\prod_jx_{j,i_j}y_{j,i_j}=\prod_j\Bigl(\sum_i
+  \sum_{i_1,i_2}x_{1,i_1}y_{1,i_1}\,x_{2,i_2}y_{2,i_2}
+  =\Bigl(\sum_{i_1}x_{1,i_1}y_{1,i_1}\Bigr)
+   \Bigl(\sum_{i_2}x_{2,i_2}y_{2,i_2}\Bigr)
+  =(x_1\tp y_1)(x_2\tp y_2) .
+\]
+For every $d$ the $j$-th factor depends only on $i_j$, so multiplying out the
+product of the $d$ sums gives in the same way
+\[
+  \inner{x_1\otimes\dots\otimes x_d}{y_1\otimes\dots\otimes y_d}
+  =\sum_{i_1,\dots,i_d}\prod_jx_{j,i_j}y_{j,i_j}=\prod_j\Bigl(\sum_i
   x_{j,i}y_{j,i}\Bigr)=\prod_j(x_j\tp y_j).
 \]
-With all $x_j=x$ and $y_j=y$, $\inner{x^{\otimes d}}{y^{\otimes d}}=
-(x\tp y)^d$.
+
+\emph{Equal factors.} With all $x_j=x$ and $y_j=y$,
+$\inner{x^{\otimes d}}{y^{\otimes d}}=(x\tp y)^d$.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:cubic}
 As in the proof of Theorem~\ref*{book-tensor-algebra:thm:polarisation},
 the coefficient of $x^\alpha$ in $p_\beta$ is $N_\alpha$ times the common
-value of $\beta$ on the rearrangements of $\alpha$. For $x_1^3$,
-$N_{(1,1,1)}=1$, so $\beta(e_1,e_1,e_1)=1$. For $x_1x_2^2$,
-$N_{(1,2,2)}=3$ and the coefficient is $3$, so $\beta(e_1,e_2,e_2)=
-\beta(e_2,e_1,e_2)=\beta(e_2,e_2,e_1)=1$. The monomials $x_1^2x_2$ and
-$x_2^3$ do not occur, so $\beta=0$ on the rearrangements of $(1,1,2)$ and
-on $(2,2,2)$. Check:
-$p_\beta(x)=\sum\beta(e_i,e_j,e_k)x_ix_jx_k=x_1^3+3x_1x_2^2$.
+value of $\beta$ on the rearrangements of $\alpha$, where $N_\alpha$ is the
+number of rearrangements of the sorted list $\alpha$.
+\begin{itemize}
+  \item For $x_1^3$, the coefficient is $1$ and $N_{(1,1,1)}=1$, so
+        $\beta(e_1,e_1,e_1)=1$.
+  \item For $x_1x_2^2$, the coefficient is $3$ and $N_{(1,2,2)}=3$, so
+        $\beta(e_1,e_2,e_2)=\beta(e_2,e_1,e_2)=\beta(e_2,e_2,e_1)=\frac33=1$.
+  \item The monomials $x_1^2x_2$ and $x_2^3$ do not occur, so $\beta$ takes the
+        value $0$ on the three rearrangements of $(e_1,e_1,e_2)$ and on
+        $(e_2,e_2,e_2)$.
+\end{itemize}
+
+By trilinearity, for $x,y,z\in\R^2$,
+\[
+  \beta(x,y,z)=x_1y_1z_1+x_1y_2z_2+x_2y_1z_2+x_2y_2z_1 .
+\]
+Check: $p_\beta(x)=\beta(x,x,x)=x_1^3+3x_1x_2^2=p(x)$.

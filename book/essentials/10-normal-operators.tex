@@ -1,9 +1,10 @@
 % Essentials of Chapter 10: Operators on Inner Product Spaces
 \esschapter{ch:normal}{Operators on Inner Product Spaces}{The adjoint
 $T^*$ moves $T$ across the inner product, and its matrix in orthonormal
-bases is the conjugate transpose. An operator has an orthonormal basis of
-eigenvectors iff it is normal (over $\C$) or self-adjoint (over $\R$): the
-spectral theorems, $A=QDQ^*$. Positive operators are those with
+bases is the conjugate transpose. The space has an orthonormal basis of
+eigenvectors of an operator iff the operator is normal (over $\C$) or
+self-adjoint (over $\R$): the
+spectral theorems, $A=QDQ^*$. Positive operators are the self-adjoint ones with
 non-negative eigenvalues, the $B^*B$, and have unique positive square roots;
 positive definite matrices are $LL^*$ (Cholesky). Isometries preserve inner
 products, and every operator is an isometry times a positive operator (polar
@@ -24,7 +25,7 @@ $S,T\in\Lin(V,W)$, $a\in\K$ and $R\in\Lin(W,U)$. Then $T^*$ is linear;
 $(S+T)^*=S^*+T^*$, $(aT)^*=\conj aT^*$, $(T^*)^*=T$, $(RT)^*=T^*R^*$. In
 orthonormal bases of $V$ and $W$, the matrix of $T^*$ is the conjugate
 transpose of that of $T$, $(A^*)_{jk}=\conj{A_{kj}}$. And $\Ker T^*=(\Img
-T)^\perp$, $\Img T^*=(\Ker T)^\perp$.
+T)^\perp$, $\Img T^*=(\Ker T)^\perp$; $T$ and $T^*$ have the same rank.
 \end{essthm}
 
 \begin{essdef}[3]{Self-adjoint and normal operators}{normal:def:normal}
@@ -72,8 +73,8 @@ diagonal.
 \begin{essthm}[3]{Real spectral theorem}{normal:thm:real-spectral}
 Let $V$ be a finite-dimensional real inner product space and $T\in\Lin(V)$.
 $V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is self-adjoint.
-Equivalently, a real matrix $A$ is symmetric iff $A=QDQ\tp$ with $Q$
-orthogonal ($Q\tp Q=I$) and $D$ diagonal.
+Equivalently, a real matrix $A$ is symmetric iff $A=QDQ\tp$ with $Q$ real
+orthogonal ($Q\tp Q=I$) and $D$ real diagonal.
 \end{essthm}
 
 \begin{essproof}[3]{An eigenvector, then its orthogonal complement}{normal:thm:real-spectral}
@@ -83,7 +84,7 @@ real diagonal, hence equal to its transpose, the matrix of $T^*$.
 \emph{Step 1.} For $V\ne\{0\}$, a real self-adjoint operator has an
 eigenvalue: its minimal polynomial is a product of real linear factors
 (\bk{normal:lem:real-eigenvalue}). \emph{Step 2.} For a unit eigenvector
-$e_1$, $U=e_1^\perp$ is invariant: $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda
+$e_1$, $U=\spn(e_1)^\perp$ is invariant: $\inner{Tu}{e_1}=\inner u{Te_1}=\lambda
 \inner u{e_1}=0$. \emph{Step 3.} $T|_U$ is self-adjoint; induction on the
 dimension gives the rest of the basis.
 \end{essproof}
@@ -103,7 +104,8 @@ $Aq_k=\mu_kq_k$.
   \item For a real symmetric matrix $A$, find the eigenvalues, which are real,
         and an orthonormal basis of each eigenspace (Gram--Schmidt inside an
         eigenspace if needed); different eigenspaces are already orthogonal.
-  \item Put these vectors as columns of $Q$, and the eigenvalues in $D$:
+  \item Let the columns of $Q$ be those of these vectors, and put the
+        eigenvalues, in the same order, on the diagonal of $D$:
         $A=QDQ\tp$, with $Q^{-1}=Q\tp$.
   \item Example: $\begin{bsmallmatrix}2&1&1\\1&2&1\\1&1&2\end{bsmallmatrix}$
         has eigenvalue $4$ on $(1,1,1)$ and $1$ on the plane
@@ -115,7 +117,7 @@ $Aq_k=\mu_kq_k$.
 \begin{tight}
   \item Over $\R$, normal is not enough: the rotation by $\frac\pi2$ of
         $\R^2$ is normal (it is orthogonal) but has no real eigenvalue, so
-        no orthonormal basis of real eigenvectors.
+        $\R^2$ has no basis of eigenvectors of it.
   \item Differentiation on $\spn(1,\cos t,\sin t,\cos2t,\sin2t)$, with
         $\inner fg=\int_{-\pi}^\pi fg$, satisfies $D^*=-D$: it is normal but
         not self-adjoint (\exr{normal:exr:derivative}).
@@ -140,6 +142,16 @@ an orthonormal basis of eigenvectors, take the square roots of the
 eigenvalues.
 \end{essthm}
 
+\begin{essthm}[2]{Positive definite operators}{normal:prop:positive-definite}
+Let $T\in\Lin(V)$ be a positive operator on a finite-dimensional inner product
+space $V$ over $\K$. The following are equivalent: $T$ is positive definite;
+all the eigenvalues of $T$ are $>0$; $T$ is invertible. Then $\sqrt T$ is
+positive definite too.
+
+For $B\in\Lin(V,W)$, with $W$ another such space, $B^*B$ is positive, and
+positive definite iff $B$ is injective (\bk{normal:prop:bstarb}).
+\end{essthm}
+
 \begin{essthm}[2]{Cholesky factorisation}{normal:thm:cholesky}
 A matrix $A\in\K^{n\times n}$ is positive definite iff $A=LL^*$ with $L$
 lower triangular with positive diagonal entries; $L$ is then unique.
@@ -159,9 +171,11 @@ Let $V$, $W$ be finite-dimensional inner product spaces over $\K$. For
 $S\in\Lin(V,W)$ the following are equivalent: $S$ is an isometry;
 $\inner{Su}{Sv}=\inner uv$ for all $u,v$; $S^*S=\id$; $S$ maps some, or every,
 orthonormal basis of $V$ to an orthonormal list. For an operator $S\in\Lin(V)$
-they are also equivalent to $SS^*=\id$; the columns of a unitary matrix form
-an orthonormal basis; a unitary operator is normal, with eigenvalues of
-modulus $1$. The orthogonal $2\times2$ real matrices are the rotations
+they are also equivalent to $SS^*=\id$; the columns of a unitary $n\times n$
+matrix are those of an orthonormal basis of $\K^n$; a unitary operator is
+normal, with eigenvalues of
+modulus $1$. The orthogonal $2\times2$ real matrices
+(\bk{normal:prop:orthogonal-plane}) are the rotations
 $\begin{bsmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
 \end{bsmallmatrix}$ and the reflections
 $\begin{bsmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
@@ -171,7 +185,9 @@ $\begin{bsmallmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta
 \begin{essthm}[3]{Polar decomposition}{normal:thm:polar}
 Let $V$ be a finite-dimensional inner product space over $\K$. For every
 $T\in\Lin(V)$ there is a unitary $S\in\Lin(V)$ with $T=S\sqrt{T^*T}$, where
-$\sqrt{T^*T}$ is the positive square root of $T^*T$.
+$\sqrt{T^*T}$ is the positive square root of $T^*T$. The positive factor is
+unique: if $T=SR$ with $S$ unitary and $R$ positive, then $R=\sqrt{T^*T}$. The
+unitary factor is unique iff $T$ is invertible, and then $S=TR^{-1}$.
 \inwords{every operator is a stretching along orthogonal axes followed by an
 isometry, as $z=e^{i\theta}\abs z$.}
 \end{essthm}

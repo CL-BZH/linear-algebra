@@ -1,232 +1,717 @@
 % Essentials of Chapter 13: Tensor Products
-\esschapter{ch:tensor}{Tensor Products}{The tensor product $V\otimes W$ turns
-bilinear maps on $V\times W$ into linear maps: every bilinear map on $V\times
-W$ comes from exactly one linear map on $V\otimes W$. It exists and is unique
-up to a unique isomorphism. In finite dimension it has the basis $v_i\otimes
-w_j$, so its dimension is $\dim V\cdot\dim W$. Concretely $\F^m\otimes\F^n$ is
-the space of $m\times n$ matrices, pure tensors being the matrices of rank at
-most one; $\dual V\otimes W\cong\Lin(V,W)$;
-tensor products of maps are Kronecker products of matrices; and the trace is
-the contraction $\varphi\otimes v\mapsto\varphi(v)$.}
+\esschapter{ch:tensor}{Tensor Products}{Every bilinear map on $V\times W$ comes
+from exactly one linear map on the tensor product $V\otimes W$. The space
+$V\otimes W$ exists, and it is unique up to a unique isomorphism. In finite
+dimension the tensors $v_i\otimes w_j$ of basis vectors form a basis, so the
+dimension is $\dim V\cdot\dim W$. The space $\F^m\otimes\F^n$ is a copy of the
+space of $m\times n$ matrices, in which the pure tensors are the matrices of
+rank at most one, and $\dual V\otimes W\cong\Lin(V,W)$. Tensor products of maps
+have the Kronecker products as matrices, and the trace is the contraction
+$\varphi\otimes v\mapsto\varphi(v)$.}
+
+\esssection{Multilinear maps}
+
+\begin{essdef}[3]{Multilinear map}{tensor:def:multilinear}
+Let $k\ge1$ and let $V_1,\dots,V_k$ and $U$ be vector spaces over a field $\F$.
+A map $\beta\colon V_1\times\dots\times V_k\to U$ is \emph{multilinear}, or
+\emph{$k$-linear}, if it is linear in each argument when the others are fixed.
+For $k=2$ it is called \emph{bilinear}.
+
+So a map $\beta\colon V\times W\to U$ is bilinear when, for all $v,x\in V$,
+$w,y\in W$ and $a\in\F$,
+\begin{gather*}
+  \beta(v+x,w)=\beta(v,w)+\beta(x,w),\qquad
+  \beta(v,w+y)=\beta(v,w)+\beta(v,y),\\
+  \beta(av,w)=a\,\beta(v,w)=\beta(v,aw).
+\end{gather*}
+\end{essdef}
+
+\begin{essthm}[2]{Expanding a bilinear map}{tensor:eq:double-sum}
+Let $U$, $V$, $W$ be vector spaces over a field $\F$ and $\beta\colon V\times
+W\to U$ a bilinear map. For finite sums with $a_i,b_j\in\F$, $v_i\in V$ and
+$w_j\in W$,
+\[
+  \beta\Bigl(\sum_ia_iv_i,\sum_jb_jw_j\Bigr)
+  =\sum_{i,j}a_ib_j\,\beta(v_i,w_j).
+\]
+In particular $\beta(0,w)=0$ and $\beta(v,0)=0$ for all $v\in V$ and $w\in W$.
+
+\emph{Example.} If $\beta$ is bilinear on $\F^2\times\F^2$, then
+\[
+  \beta\bigl((1,2),(3,-1)\bigr)
+  =3\,\beta(e_1,e_1)-\beta(e_1,e_2)+6\,\beta(e_2,e_1)-2\,\beta(e_2,e_2) .
+\]
+\end{essthm}
+
+\begin{essex}[2]{Multilinear maps}{tensor:ex:bilinear}
+Let $\F$ be a field. These maps are bilinear:
+\begin{itemize}
+  \item the matrix products $(A,x)\mapsto Ax$ and $(A,B)\mapsto AB$;
+  \item the evaluation $\dual V\times V\to\F$, $(\varphi,v)\mapsto\varphi(v)$,
+        where $\dual V$ is the space of the linear forms on a vector space
+        $V$;
+  \item the \emph{outer product} $\F^m\times\F^n\to\Fmn mn$,
+        $(x,y)\mapsto xy\tp$, the matrix with the entries $x_iy_j$;
+  \item the product $(p,q)\mapsto pq$ of polynomials.
+\end{itemize}
+The determinant of an $n\times n$ matrix, as a function of its $n$ columns, is
+$n$-linear.
+\end{essex}
+
+\begin{esspitfall}
+\emph{Bilinear is not linear.} The product $V\times W$ of two vector spaces is a
+vector space, but a non-zero bilinear map on $V\times W$ is not linear on it. If
+$\beta$ is both, then
+$\beta(v,w)=\beta\bigl((v,0)+(0,w)\bigr)=\beta(v,0)+\beta(0,w)=0$ for all $v$
+and $w$.
+
+For $\mu(x,y)=xy$ on $\R\times\R$, $\mu\bigl((1,0)+(0,1)\bigr)=\mu(1,1)=1$,
+whereas $\mu(1,0)+\mu(0,1)=0$. A scalar comes out twice:
+$\mu(2,2)=4=2^2\mu(1,1)$.
+\end{esspitfall}
 
 \esssection{The universal property}
 
-\begin{essdef}[3]{Multilinear map}{tensor:def:multilinear}
-Let $V_1,\dots,V_k$ and $U$ be vector spaces over $\F$. A map $\beta\colon
-V_1\times\dots\times V_k\to U$ is multilinear ($k$-linear; bilinear for $k=2$)
-if it is linear in each argument when the others are fixed. Examples: the
-matrix product, evaluation $(\varphi,v)\mapsto \varphi(v)$, the outer product
-$(x,y)\mapsto xy\tp$, the determinant as a function of the columns
-(\bk{tensor:ex:bilinear}).
-\end{essdef}
-
 \begin{essdef}[3]{Tensor product}{tensor:def:tensor-product}
-A tensor product of two vector spaces $V$ and $W$ over $\F$ is a vector space
-$X$ over $\F$ with a bilinear map $\tau\colon V\times W\to X$ such that, for
-every vector space $U$ and every bilinear $\beta\colon V\times W\to U$, there
-is exactly one linear $\tilde\beta\colon X\to U$ with
-$\tilde\beta\circ\tau=\beta$. One writes $X=V\otimes W$ and
-$\tau(v,w)=v\otimes w$, a pure tensor.
+Let $V$ and $W$ be vector spaces over a field $\F$. A \emph{tensor product} of
+$V$ and $W$ is a vector space $X$ over $\F$ with a bilinear map $\tau\colon
+V\times W\to X$ that has the following \emph{universal property}.
+
+For every vector space $U$ over $\F$ and every bilinear map $\beta\colon V\times
+W\to U$, there is exactly one linear map $\tilde\beta\colon X\to U$ with
+\[
+  \tilde\beta\circ\tau=\beta .
+\]
+One writes $X=V\otimes W$ and $\tau(v,w)=v\otimes w$. So
+$\tilde\beta(v\otimes w)=\beta(v,w)$ for all $v\in V$ and $w\in W$.
 \end{essdef}
 
-\begin{essthm}[3]{Existence and uniqueness}{tensor:thm:unique}
-A tensor product of two vector spaces $V$ and $W$ over $\F$ exists, and it is
-spanned by the pure tensors (\bk{tensor:thm:exists}). If $(X,\tau)$ and
-$(Y,\eta)$ are tensor products of $V$ and $W$, there is exactly one linear
-$\phi\colon X\to Y$ with $\phi\circ\tau=\eta$, and it is an isomorphism.
+\begin{essthm}[2]{Existence of the tensor product}{tensor:thm:exists}
+Any two vector spaces $V$ and $W$ over a field have a tensor product
+$V\otimes W$. It is spanned by its \emph{pure tensors} $v\otimes w$, $v\in V$,
+$w\in W$.
+
+\inwords{every element of $V\otimes W$, called a tensor, is a finite sum of pure
+tensors.}
 \end{essthm}
 
-\begin{essproof}[2]{Two universal properties give inverse maps}{tensor:thm:unique}
-Let $(X,\tau)$ and $(Y,\eta)$ be tensor products of $V$ and $W$.
+\begin{essproof}[1]{Divide a very large space by the
+relations}{tensor:thm:exists}
+Let $V$ and $W$ be vector spaces over a field $\F$. We construct a vector space
+$X$ with a bilinear map $\tau\colon V\times W\to X$ that has the universal
+property.
 
-\emph{Step 1.} The universal
-property of $X$ applied to $\eta$ gives a linear $\phi$ with
-$\phi\tau=\eta$, and that of $Y$ applied to $\tau$ gives a linear $\psi$ with
-$\psi\eta=\tau$.
+\emph{Step 1: the free space.} Let $F$ be the space of the functions $V\times
+W\to\F$ that vanish outside a finite set. The functions $\delta_{(v,w)}$, equal
+to $1$ at $(v,w)$ and to $0$ elsewhere, form a basis of $F$.
 
-\emph{Step 2.}
-$\psi\phi\tau=\psi\eta=\tau=\id_X\circ\tau$, so $\psi\phi=\id_X$ by the
-uniqueness in the universal property of $X$; and
-$\phi\psi\eta=\phi\tau=\eta=\id_Y\circ\eta$, so $\phi\psi=\id_Y$ by the
-uniqueness in that of $Y$.
+\emph{Step 2: the relations.} Let $R$ be the span of all the vectors
+\[
+  \delta_{(v+x,w)}-\delta_{(v,w)}-\delta_{(x,w)},\quad
+  \delta_{(v,w+y)}-\delta_{(v,w)}-\delta_{(v,y)},\quad
+  \delta_{(av,w)}-a\delta_{(v,w)},\quad\delta_{(v,aw)}-a\delta_{(v,w)} .
+\]
+Put $X=F/R$ and $\tau(v,w)=\delta_{(v,w)}+R$. These vectors become $0$ in the
+quotient, so $\tau$ is bilinear.
 
-For existence, the book takes the quotient of the space with
-basis $V\times W$ by the relations of bilinearity.
+\emph{Step 3: the universal property.} Let $\beta\colon V\times W\to U$ be
+bilinear. The linear map $B\colon F\to U$ with $B(\delta_{(v,w)})=\beta(v,w)$
+vanishes on $R$. By the universal property of the quotient, $B$ gives a linear
+map $\tilde\beta\colon F/R\to U$ with $\tilde\beta(\tau(v,w))=\beta(v,w)$.
+
+\emph{Step 4: uniqueness of $\tilde\beta$.} The vectors $\tau(v,w)$ span $F/R$,
+and a linear map is determined by its values on a spanning set.
 \end{essproof}
 
-\begin{essmethod}[3]{work with $V\otimes W$}
-\begin{steps}
-  \item Let $V$, $W$ be finite-dimensional vector spaces over $\F$. To define
-        a linear map on $V\otimes W$, give a bilinear map on $V\times W$: the
-        universal property does the rest.
-  \item To check that two linear maps on $V\otimes W$ agree, check them on
-        pure tensors, or on the basis $v_i\otimes w_j$ built from bases
-        $(v_i)$ of $V$ and $(w_j)$ of $W$.
-  \item Do not use the construction of $V\otimes W$ in proofs.
-\end{steps}
-\end{essmethod}
-
-\esssection{Bases and models}
-
-\begin{essthm}[3]{Basis of a tensor product}{tensor:thm:basis}
-Let $V$, $W$ be finite-dimensional vector spaces over $\F$. If $v_1,\dots,v_m$
-is a basis of $V$ and $w_1,\dots,w_n$ a basis of $W$, the $mn$ tensors
-$v_i\otimes w_j$ form a basis of $V\otimes W$. So $\dim(V\otimes W)=\dim V\dim
-W$, and every $t\in V\otimes W$ is uniquely $\sum_{i,j}c_{ij} v_i\otimes w_j$.
+\begin{essthm}[2]{Uniqueness of the tensor product}{tensor:thm:unique}
+Let $V$ and $W$ be vector spaces over a field. If a vector space $X$ with
+$\tau\colon V\times W\to X$ and a vector space $Y$ with $\eta\colon V\times W\to
+Y$ are two tensor products of $V$ and $W$, there is exactly one linear map
+\[
+  \phi\colon X\to Y\qquad\text{with}\qquad\phi\circ\tau=\eta ,
+\]
+and $\phi$ is an isomorphism.
 \end{essthm}
 
-\begin{essproof}[3]{Dual bases detect the coefficients}{tensor:thm:basis}
-The setting is that of \bk{tensor:thm:basis}. \emph{Step 1.} Pure tensors
-span, and $v\otimes w=\sum_{i,j}a_ib_jv_i\otimes w_j$ by bilinearity.
-\emph{Step 2.} For dual bases $\varphi_k$, $\psi_l$, the bilinear map
-$(v,w)\mapsto\varphi_k(v)\psi_l(w)$ induces a linear form $\theta_{kl}$ with
-$\theta_{kl}(v_i\otimes w_j)=\delta_{ik}\delta_{jl}$; applied to a relation,
-it gives $c_{kl}=0$.
+\begin{essproof}[2]{Two universal properties give inverse
+maps}{tensor:thm:unique}
+Let $X$ with $\tau$ and $Y$ with $\eta$ be two tensor products of the vector
+spaces $V$ and $W$. We show that the linear map $\phi\colon X\to Y$ with
+$\phi\circ\tau=\eta$ is an isomorphism.
+
+\emph{Step 1: the maps.} The universal property of $X$, applied to the bilinear
+map $\eta$, gives exactly one linear map $\phi\colon X\to Y$ with
+$\phi\circ\tau=\eta$. That of $Y$, applied to $\tau$, gives a linear map
+$\psi\colon Y\to X$ with $\psi\circ\eta=\tau$.
+
+\emph{Step 2: $\psi\phi=\id_X$.} Both $\psi\phi$ and $\id_X$ are linear maps
+$\chi\colon X\to X$ with $\chi\circ\tau=\tau$, because
+$\psi\circ\phi\circ\tau=\psi\circ\eta=\tau$. The universal property of $X$ says
+that there is only one such map.
+
+\emph{Step 3: $\phi\psi=\id_Y$.} Both are linear maps $\chi\colon Y\to Y$ with
+$\chi\circ\eta=\eta$, because $\phi\circ\psi\circ\eta=\phi\circ\tau=\eta$. The
+universal property of $Y$ says that there is only one such map.
 \end{essproof}
 
-\begin{essthm}[3]{Matrix model and rank}{tensor:cor:matrix-model}
-The outer product $x\otimes y\mapsto xy\tp$ induces an isomorphism
-$\F^m\otimes\F^n\to\Fmn mn$, sending $e_i\otimes e_j$ to $E_{ij}$. For
-finite-dimensional vector spaces $V$, $W$ over $\F$, the rank of $t\in
-V\otimes W$, the least number of pure tensors with sum $t$
-(\bk{tensor:def:rank}), is the rank of its coefficient matrix $[c_{ij}]$,
-where $t=\sum c_{ij}v_i\otimes w_j$ in bases $(v_i)$ of $V$ and $(w_j)$ of
-$W$; so $t$ is pure if and only if that rank is at most $1$
-(\bk{tensor:prop:rank}).
+\begin{essthm}[2]{Computing with pure tensors}{tensor:sec:universal}
+Let $V$ and $W$ be vector spaces over a field $\F$. For $v,x\in V$, $w,y\in W$
+and $a\in\F$,
+\begin{gather*}
+  (v+x)\otimes w=v\otimes w+x\otimes w,\qquad
+  v\otimes(w+y)=v\otimes w+v\otimes y,\\
+  (av)\otimes w=a(v\otimes w)=v\otimes(aw),\qquad
+  0\otimes w=0=v\otimes0 .
+\end{gather*}
+\emph{Example.} In $\F^2\otimes\F^2$, multiply out and keep the order of the
+factors:
+\[
+  (e_1+2e_2)\otimes(3e_1-e_2)
+  =3\,e_1\otimes e_1-e_1\otimes e_2+6\,e_2\otimes e_1-2\,e_2\otimes e_2 .
+\]
 \end{essthm}
 
-\begin{essex}[2]{A tensor that is not pure}{}
-$e_1\otimes e_1+e_2\otimes e_2\in\F^2\otimes\F^2$ has coefficient matrix $I_2$,
-of rank $2$: it is not of the form $v\otimes w$ (\exr{tensor:exr:not-pure}).
-In $V\otimes W$, for finite-dimensional vector spaces $V$, $W$ over $\F$,
-$v\otimes w=0$ if and only if $v=0$ or $w=0$ (\exr{tensor:exr:zero}).
+\begin{essex}[1]{A tensor product of $\F^2$ and $\F^2$}{tensor:ex:square}
+Let $\F$ be a field. The space $\Fmn22$ with the outer product
+$\tau(x,y)=xy\tp$ is a tensor product of $\F^2$ and $\F^2$. For a bilinear map
+$\beta$ on $\F^2\times\F^2$, the linear map with
+$\tilde\beta(xy\tp)=\beta(x,y)$ is
+\[
+  \tilde\beta(C)=\sum_{i,j=1}^2C_{ij}\,\beta(e_i,e_j) .
+\]
+For the dot product $\beta(x,y)=x_1y_1+x_2y_2$ this is
+$\tilde\beta(C)=C_{11}+C_{22}=\tr C$. For the determinant
+$\beta(x,y)=x_1y_2-x_2y_1$ it is $\tilde\beta(C)=C_{12}-C_{21}$.
 \end{essex}
 
-\begin{essthm}[3]{Linear maps and bilinear forms as tensors}{tensor:thm:hom}
-Let $V$, $W$ be finite-dimensional vector spaces over $\F$. The linear map
-$\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with $\Phi(\varphi\otimes
-w)(v)=\varphi(v)w$ is an isomorphism. If $(\varphi_i)$ is the dual basis of a
-basis of $V$ and $(w_j)$ a basis of $W$, it sends $\sum c_{ij}\varphi_i\otimes
-w_j$ to the map with matrix $[c_{ij}]\tp$, and the non-zero pure tensors to
-the maps of rank one.
+\begin{essmethod}[2]{define and compare linear maps on $V\otimes W$}
+Let $U$, $V$ and $W$ be vector spaces over a field.
+\begin{steps}
+  \item \emph{To define a linear map $V\otimes W\to U$}, write the value on
+        $v\otimes w$ and check that the formula is bilinear in $(v,w)$. The
+        universal property gives the linear map, and there is only one.
+  \item \emph{To show that two linear maps on $V\otimes W$ are equal}, compare
+        their values on the pure tensors $v\otimes w$: these span $V\otimes W$.
+        If $V$ and $W$ have bases $(v_i)$ and $(w_j)$, the tensors
+        $v_i\otimes w_j$ are enough.
+  \item Use the universal property, not the construction of $V\otimes W$.
+\end{steps}
+\emph{Example.} The formula $\varphi(v)\,w$ is bilinear in $(\varphi,w)$. So
+there is a linear map $\Phi\colon\dual V\otimes W\to\Lin(V,W)$ with
+$\Phi(\varphi\otimes w)(v)=\varphi(v)\,w$, where $\dual V$ is the space of the
+linear forms on $V$.
+\end{essmethod}
 
-Also $\dual V\otimes\dual W\cong\dual{(V\otimes W)}$, where
-$\varphi\otimes\psi$ corresponds to the linear form with
-$v\otimes w\mapsto\varphi(v)\psi(w)$; and $\dual{(V\otimes W)}$ is isomorphic
-to the space of bilinear forms on $V\times W$, where a linear form $\theta$
-corresponds to $(v,w)\mapsto\theta(v\otimes w)$ (\bk{tensor:thm:dual}).
+\begin{esspitfall}
+\emph{A formula on pure tensors must be checked.} The same pure tensor can be
+written in several ways, for instance $(2v)\otimes w=v\otimes(2w)$. A rule
+``$v\otimes w\mapsto\dots$'' defines a linear map on $V\otimes W$ when its right
+side is bilinear in $(v,w)$.
+
+\emph{$V\otimes W$ is not $V\times W$.} In $V\times W$ the pairs $(2v,w)$ and
+$(v,2w)$ are different as soon as $v\ne0$ or $w\ne0$; in $V\otimes W$ a scalar
+moves from one factor to the other. In finite dimension
+$\dim(V\times W)=\dim V+\dim W$, whereas $\dim(V\otimes W)=\dim V\cdot\dim W$:
+for $V=W=\F^3$, $6$ against $9$.
+\end{esspitfall}
+
+\esssection{Bases, matrices and rank}
+
+\begin{essthm}[3]{Basis of a tensor product}{tensor:thm:basis}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field $\F$. If
+$v_1,\dots,v_m$ is a basis of $V$ and $w_1,\dots,w_n$ a basis of $W$, the $mn$
+tensors $v_i\otimes w_j$ form a basis of $V\otimes W$.
+
+Therefore
+\[
+  \dim(V\otimes W)=\dim V\cdot\dim W ,
+\]
+and every $t\in V\otimes W$ is $t=\sum_{i,j}c_{ij}\,v_i\otimes w_j$ with unique
+coefficients $c_{ij}\in\F$.
 \end{essthm}
 
-\esssection{Maps, Kronecker products and the trace}
+\begin{essproof}[2]{Linear forms read off the coefficients}{tensor:thm:basis}
+Let $v_1,\dots,v_m$ be a basis of $V$ and $w_1,\dots,w_n$ a basis of $W$. We
+show that the tensors $v_i\otimes w_j$ form a basis of $V\otimes W$.
+
+\emph{Spanning.} The pure tensors span $V\otimes W$. For $v=\sum_ia_iv_i$ and
+$w=\sum_jb_jw_j$, bilinearity gives
+$v\otimes w=\sum_{i,j}a_ib_j\,v_i\otimes w_j$.
+
+\emph{Independence.} Let $(\varphi_k)$ and $(\psi_l)$ be the dual bases of
+$(v_i)$ and $(w_j)$. The map $(v,w)\mapsto\varphi_k(v)\psi_l(w)$ is bilinear.
+Hence, by the universal property, there is a linear form $\theta_{kl}$ on
+$V\otimes W$ with $\theta_{kl}(v\otimes w)=\varphi_k(v)\psi_l(w)$. It takes the
+value $1$ on $v_k\otimes w_l$ and $0$ on the other $v_i\otimes w_j$.
+
+Suppose that $\sum_{i,j}c_{ij}\,v_i\otimes w_j=0$. Applying $\theta_{kl}$ gives
+$c_{kl}=0$. This holds for all $k$ and $l$.
+\end{essproof}
+
+\begin{essthm}[2]{The matrix model}{tensor:cor:matrix-model}
+Let $\F$ be a field. The linear map
+\[
+  \F^m\otimes\F^n\to\Fmn mn\qquad\text{with}\qquad x\otimes y\mapsto xy\tp
+\]
+is an isomorphism. It sends $e_i\otimes e_j$ to the matrix unit $E_{ij}$, and
+$\sum_{i,j}c_{ij}\,e_i\otimes e_j$ to the matrix $[c_{ij}]$.
+
+\emph{Example.} The tensor $(e_1+2e_2)\otimes(3e_1-e_2)$ corresponds to
+\[
+  \begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}3&-1\end{bmatrix}
+  =\begin{bmatrix}3&-1\\6&-2\end{bmatrix} .
+\]
+\end{essthm}
+
+\begin{essdef}[2]{Rank of a tensor}{tensor:def:rank}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field. The
+\emph{rank} of a tensor $t\in V\otimes W$ is the smallest integer $r\ge0$ such
+that $t$ is a sum of $r$ pure tensors $v\otimes w$.
+
+The tensor $0$ has rank $0$, and the non-zero pure tensors are the tensors of
+rank $1$.
+\end{essdef}
+
+\begin{essthm}[3]{The rank is the rank of a matrix}{tensor:prop:rank}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field, with bases
+$(v_i)$ and $(w_j)$. The rank of a tensor of $V\otimes W$, the least number of
+pure tensors with this sum, is the rank of its coefficient matrix:
+\[
+  \text{the rank of }\ t=\sum_{i,j}c_{ij}\,v_i\otimes w_j\ \text{ is }\
+  \rank\,[c_{ij}] .
+\]
+In particular, $t$ is pure if and only if $\rank\,[c_{ij}]\le1$.
+
+\emph{Example.} The tensor $e_1\otimes e_1+e_2\otimes e_2\in\F^2\otimes\F^2$ has
+the coefficient matrix $I_2$, of rank $2$. It is not pure.
+\end{essthm}
+
+\begin{essmethod}[2]{write a tensor with the least number of terms}
+Let $t=\sum_{i,j}c_{ij}\,v_i\otimes w_j$ in bases $v_1,\dots,v_m$ of $V$ and
+$w_1,\dots,w_n$ of $W$, and let $C=[c_{ij}]$.
+\begin{steps}
+  \item Find $r=\rank C$. The least number of terms is $r$
+        (\bk{tensor:prop:rank}).
+  \item Factorise $C=BD$ with $B\in\Fmn mr$ and $D\in\Fmn rn$. For example,
+        take for the rows of $D$ some rows of $C$ that form a basis of its row
+        space; row $i$ of $B$ then says how row $i$ of $C$ is combined from
+        them.
+  \item Then $t=x_1\otimes y_1+\dots+x_r\otimes y_r$ with
+        $x_k=\sum_iB_{ik}v_i$ and $y_k=\sum_jD_{kj}w_j$.
+\end{steps}
+\emph{Example} (\bk{tensor:ex:decompose}). In $\R^3\otimes\R^3$ let $t$ have the
+coefficient matrix
+\[
+  C=\begin{bmatrix}1&2&3\\4&5&6\\7&8&9\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&1\\-1&2\end{bmatrix}
+   \begin{bmatrix}1&2&3\\4&5&6\end{bmatrix} .
+\]
+The third row is twice the second minus the first, so $t$ has rank $2$:
+\[
+  t=(e_1-e_3)\otimes(1,2,3)+(e_2+2e_3)\otimes(4,5,6) .
+\]
+\end{essmethod}
+
+\begin{essthm}[2]{Zero and equal pure tensors}{tensor:exr:zero}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field $\F$, let
+$v,x\in V$ and $w,y\in W$.
+\begin{enumerate}
+  \item $v\otimes w=0$ if and only if $v=0$ or $w=0$.
+  \item If $v\otimes w=x\otimes y\ne0$, there is a scalar $c\ne0$ with $x=cv$
+        and $y=c^{-1}w$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essex}[1]{Functions with separated variables}{tensor:ex:separated}
+Let $\Poly_1(\R)$ be the space of the real polynomials of degree at most $1$,
+and let $z$ be the polynomial $z(s)=s$. There is an injective linear map $\Psi$
+from $\Poly_1(\R)\otimes\Poly_1(\R)$ to the functions $\R^2\to\R$ with
+\[
+  \Psi(p\otimes q)(s,t)=p(s)\,q(t) .
+\]
+The function $1+s+t+st=(1+s)(1+t)$ is the image of the pure tensor
+$(1+z)\otimes(1+z)$.
+
+The function $s+t$ is the image of $z\otimes1+1\otimes z$. This tensor has the
+matrix $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ in the basis $1$, $z$, so its rank
+is $2$. Hence $s+t$ is not a product $p(s)q(t)$ with $p,q\in\Poly_1(\R)$.
+\end{essex}
+
+\begin{esspitfall}
+\emph{A tensor need not be pure.} The pure tensors span $V\otimes W$, but they
+do not form a subspace: $e_1\otimes e_1$ and $e_2\otimes e_2$ are pure in
+$\F^2\otimes\F^2$, and their sum is not.
+
+\emph{A pure tensor does not determine its factors:}
+$v\otimes w=(cv)\otimes(c^{-1}w)$ for every scalar $c\ne0$.
+
+\emph{A decomposition with the least number of terms is not unique.} For example
+\[
+  e_1\otimes e_1+e_2\otimes e_2
+  =(e_1+e_2)\otimes e_1+e_2\otimes(e_2-e_1) .
+\]
+Only the number of terms, the rank, is determined by the tensor.
+\end{esspitfall}
+
+\esssection{Linear maps and bilinear forms as tensors}
+
+\begin{essthm}[3]{$\dual V\otimes W\cong\Lin(V,W)$}{tensor:thm:hom}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field $\F$, and
+$\dual V$ the space of the linear forms on $V$. The linear map
+\[
+  \Phi\colon\dual V\otimes W\to\Lin(V,W)\qquad\text{with}\qquad
+  \Phi(\varphi\otimes w)(v)=\varphi(v)\,w
+\]
+is an isomorphism.
+
+Let $(\varphi_i)$ be the dual basis of a basis $(v_i)$ of $V$, and $(w_j)$ a
+basis of $W$. Then $\Phi$ sends $\sum_{i,j}c_{ij}\,\varphi_i\otimes w_j$ to the
+map with the matrix $[c_{ij}]\tp$ in the bases $(v_i)$ and $(w_j)$.
+
+The maps of rank one are the images of the non-zero pure tensors. More
+generally, a tensor $t$ and the map $\Phi(t)$ have the same rank.
+\end{essthm}
+
+\begin{essex}[2]{A map of rank one}{tensor:thm:hom}
+On $\R^2$ let $\varphi(x)=x_1+2x_2$ and $w=(2,1)$. The tensor $\varphi\otimes w$
+gives the map
+\[
+  x\mapsto\varphi(x)\,w=(2x_1+4x_2,\;x_1+2x_2),\qquad
+  \text{with the matrix}\qquad
+  \begin{bmatrix}2\\1\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}
+  =\begin{bmatrix}2&4\\1&2\end{bmatrix} .
+\]
+The map measures $x$ by the number $\varphi(x)$, then takes that multiple of the
+fixed vector $w$. Its image is $\spn(w)$, and its kernel is $\Ker\varphi$.
+\end{essex}
+
+\begin{esspitfall}
+\emph{$\dual V\otimes V\cong\Lin(V)$ needs a finite dimension.} The map $\Phi$
+with $\Phi(\varphi\otimes v)(x)=\varphi(x)\,v$ exists for every vector space
+$V$. But a tensor is a finite sum of pure tensors, so $\Phi$ sends it to an
+operator of finite rank. If $V$ is infinite-dimensional, the identity $\id_V$ is
+not in the image of $\Phi$.
+\end{esspitfall}
+
+\begin{essthm}[2]{Duals and bilinear forms}{tensor:thm:dual}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field $\F$. Write
+$\dual V$ for the space of the linear forms on $V$, and $\Bil(V\times W)$ for
+that of the bilinear forms on $V\times W$. Then
+\[
+  \dual V\otimes\dual W\;\cong\;\dual{(V\otimes W)}\;\cong\;\Bil(V\times W) .
+\]
+The first isomorphism sends $\varphi\otimes\psi$ to the linear form with
+$v\otimes w\mapsto\varphi(v)\psi(w)$.
+
+The second one sends a linear form $\theta$ to the bilinear form
+$(v,w)\mapsto\theta(v\otimes w)$.
+
+\emph{Example.} The dot product on $\R^2$ is the bilinear form of
+$\varphi_1\otimes\varphi_1+\varphi_2\otimes\varphi_2$, where
+$\varphi_i(x)=x_i$.
+\end{essthm}
+
+\esssection{Tensor products of maps and Kronecker products}
 
 \begin{essthm}[3]{Tensor product of maps}{tensor:prop:maps}
-Let $V_0$, $V$, $V_1$, $W_0$, $W$, $W_1$ be finite-dimensional vector spaces
-over $\F$. For $S\in\Lin(V,V_1)$ and $T\in\Lin(W,W_1)$ there is a unique linear
-$S\otimes T\colon V\otimes W\to V_1\otimes W_1$ with $(S\otimes T)(v\otimes
-w)=Sv\otimes Tw$ for all $v\in V$, $w\in W$. For $P\in\Lin(V_0,V)$ and
-$Q\in\Lin(W_0,W)$, $(S\otimes T)(P\otimes Q)=SP\otimes TQ$, and
-$\id\otimes\id=\id$.
-
-If $S$ and $T$ are isomorphisms, so is $S\otimes T$, with inverse
-$S^{-1}\otimes T^{-1}$. The map $(S,T)\mapsto S\otimes T$ is bilinear, and the
-maps $S\otimes T$ span $\Lin(V\otimes W,V_1\otimes W_1)$, but in general not
-every linear map is one of them (\bk{tensor:cor:maps}).
+Let $V$, $V_1$, $W$, $W_1$ be finite-dimensional vector spaces over a field. For
+$S\in\Lin(V,V_1)$ and $T\in\Lin(W,W_1)$ there is exactly one linear map
+$S\otimes T\colon V\otimes W\to V_1\otimes W_1$ with
+\[
+  (S\otimes T)(v\otimes w)=Sv\otimes Tw\qquad\text{for all }v\in V,\ w\in W .
+\]
+These maps are composed factor by factor. If $P\in\Lin(V_0,V)$ and
+$Q\in\Lin(W_0,W)$, with $V_0$ and $W_0$ finite-dimensional, then
+\[
+  (S\otimes T)(P\otimes Q)=SP\otimes TQ,\qquad
+  \id_V\otimes\id_W=\id_{V\otimes W} .
+\]
 \end{essthm}
 
-\begin{essthm}[2]{Kronecker product}{tensor:prop:kronecker}
-For $A\in\Fmn pm$ and $B\in\Fmn qn$, $A\otimes B\in\Fmn{pq}{mn}$ is the block
-matrix whose block in position $(i,k)$ is $A_{ik}B$
-(\bk{tensor:def:kronecker}). If linear maps $S$, $T$
-between finite-dimensional vector spaces over $\F$ have matrices $A$, $B$ in
-bases $(v_k)$, $(w_l)$ of their domains and $(x_i)$, $(y_j)$ of their
-codomains, then $S\otimes T$ has the matrix $A\otimes B$ in the bases
-$v_k\otimes w_l$ and $x_i\otimes y_j$ ordered lexicographically.
-
-Hence $(A\otimes
-B)(C\otimes D)=AC\otimes BD$ whenever the products are defined, and $(A\otimes
-B)\tp=A\tp\otimes B\tp$; for square $A$, $B$, $\tr(A\otimes B)=\tr A\,\tr B$,
-and $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$ when both are invertible.
-
-With
-$\operatorname{vec}X$ the vector of the entries of $X$ read column after
-column,
-$\operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X$ for $A\in\Fmn
-pm$, $X\in\Fmn mn$ and $B\in\Fmn nq$ (\bk{tensor:prop:vec}).
+\begin{essthm}[1]{Inverse, sums and span of the maps $S\otimes
+T$}{tensor:cor:maps}
+Let $V$, $V_1$, $W$, $W_1$ be finite-dimensional vector spaces over a field. For
+$S\in\Lin(V,V_1)$ and $T\in\Lin(W,W_1)$, let $S\otimes T$ be the linear map with
+$(S\otimes T)(v\otimes w)=Sv\otimes Tw$.
+\begin{enumerate}
+  \item If $S$ and $T$ are isomorphisms, so is $S\otimes T$, and
+        $(S\otimes T)^{-1}=S^{-1}\otimes T^{-1}$.
+  \item The map $(S,T)\mapsto S\otimes T$ is bilinear.
+  \item The maps $S\otimes T$ span $\Lin(V\otimes W,V_1\otimes W_1)$.
+\end{enumerate}
 \end{essthm}
 
-\begin{essthm}[2]{Basis-free trace}{tensor:prop:trace}
-Let $V$ be a finite-dimensional vector space over $\F$. The contraction
-$c\colon\dual V\otimes V\to\F$, $c(\varphi\otimes v)=\varphi(v)$, is linear,
-and $\tr T=c(\Phi^{-1}(T))$ for every $T\in\Lin(V)$, where $\Phi\colon\dual
-V\otimes V\to\Lin(V)$ is the isomorphism with $\Phi(\varphi\otimes
-v)(u)=\varphi(u)v$.
+\begin{esspitfall}
+\emph{A linear map on $V\otimes W$ need not be of the form $S\otimes T$.} On
+$\F^2\otimes\F^2$ let $\sigma$ be the swap, the linear map with
+$\sigma(e_i\otimes e_j)=e_j\otimes e_i$.
+
+If $\sigma=S\otimes T$, then $Se_1\otimes Te_1=e_1\otimes e_1$ and
+$Se_1\otimes Te_2=e_2\otimes e_1$. The first equation makes $Se_1$ a non-zero
+multiple of $e_1$, the second a non-zero multiple of $e_2$: a contradiction.
+\end{esspitfall}
+
+\begin{essdef}[2]{Kronecker product}{tensor:def:kronecker}
+Let $\F$ be a field. The \emph{Kronecker product} of $A\in\Fmn pm$ and
+$B\in\Fmn qn$ is the block matrix
+\[
+  A\otimes B=\begin{bmatrix}A_{11}B&\cdots&A_{1m}B\\\vdots&&\vdots\\
+  A_{p1}B&\cdots&A_{pm}B\end{bmatrix}\in\Fmn{pq}{mn} .
+\]
+\emph{Example} (\bk{tensor:ex:kronecker}). For
+$A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and
+$B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$,
+\[
+  A\otimes B=\begin{bmatrix}1\cdot B&2\cdot B\\3\cdot B&4\cdot B\end{bmatrix}
+  =\begin{bmatrix}0&1&0&2\\1&0&2&0\\0&3&0&4\\3&0&4&0\end{bmatrix} .
+\]
+\end{essdef}
+
+\begin{essthm}[2]{The matrix of $S\otimes T$}{tensor:prop:kronecker}
+Let $V$, $V_1$, $W$, $W_1$ be finite-dimensional vector spaces over a field. Let
+$S\in\Lin(V,V_1)$ have the matrix $A$ in bases $(v_k)$ of $V$ and $(x_i)$ of
+$V_1$, and let $T\in\Lin(W,W_1)$ have the matrix $B$ in bases $(w_l)$ of $W$ and
+$(y_j)$ of $W_1$.
+
+Then the map $S\otimes T$, with $(S\otimes T)(v\otimes w)=Sv\otimes Tw$, has as
+matrix the Kronecker product $A\otimes B$, the block matrix with the blocks
+$A_{ik}B$. The bases are $(v_k\otimes w_l)$ and $(x_i\otimes y_j)$, both in
+lexicographic order: $v_1\otimes w_1$, $v_1\otimes w_2$, \dots,
+$v_2\otimes w_1$, \dots
+
+The entry in the row of $x_i\otimes y_j$ and the column of $v_k\otimes w_l$ is
+$A_{ik}B_{jl}$.
+\end{essthm}
+
+\begin{essthm}[2]{Rules for the Kronecker product}{tensor:prop:kronecker}
+Let $A$, $B$, $C$, $D$ be matrices over a field, and let $A\otimes B$ be the
+block matrix with the blocks $A_{ik}B$.
+\begin{enumerate}
+  \item $(A\otimes B)(C\otimes D)=AC\otimes BD$ whenever $AC$ and $BD$ are
+        defined.
+  \item $(A\otimes B)\tp=A\tp\otimes B\tp$.
+  \item $\tr(A\otimes B)=\tr A\cdot\tr B$ for square $A$ and $B$.
+  \item If $A$ and $B$ are invertible, so is $A\otimes B$, and
+        $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essthm}[2]{Vectorisation}{tensor:prop:vec}
+Let $\F$ be a field. For $X\in\Fmn mn$ let $\operatorname{vec}X\in\F^{mn}$ be
+the vector of the entries of $X$, read column after column. For $A\in\Fmn pm$
+and $B\in\Fmn nq$,
+\[
+  \operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X ,
+\]
+where $B\tp\otimes A$ is the block matrix with the blocks $(B\tp)_{lk}A$.
+
+\emph{Example} (\bk{tensor:ex:vec}). For
+$A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$,
+$X=\begin{bmatrix}1&3\\2&4\end{bmatrix}$ and
+$B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, we have
+$\operatorname{vec}X=(1,2,3,4)$ and
+\[
+  AXB=\begin{bmatrix}11&5\\4&2\end{bmatrix},\qquad
+  (B\tp\otimes A)\operatorname{vec}X
+  =\begin{bmatrix}0&0&1&2\\0&0&0&1\\1&2&0&0\\0&1&0&0\end{bmatrix}
+   \begin{bmatrix}1\\2\\3\\4\end{bmatrix}
+  =\begin{bmatrix}11\\4\\5\\2\end{bmatrix} .
+\]
+\end{essthm}
+
+\begin{essmethod}[1]{solve a Sylvester equation $AX+XB=C$}
+Let $A\in\Fmn mm$, $B\in\Fmn nn$ and $C\in\Fmn mn$ over a field $\F$; the
+unknown is $X\in\Fmn mn$. Here $\operatorname{vec}$ lists the entries of a
+matrix column after column, and $\otimes$ is the Kronecker product.
+\begin{steps}
+  \item Write $\operatorname{vec}(AX)=(I_n\otimes A)\operatorname{vec}X$ and
+        $\operatorname{vec}(XB)=(B\tp\otimes I_m)\operatorname{vec}X$
+        (\bk{tensor:prop:vec}).
+  \item Solve the system of $mn$ linear equations
+        \[
+          (I_n\otimes A+B\tp\otimes I_m)\operatorname{vec}X
+          =\operatorname{vec}C .
+        \]
+  \item Put the entries of the solution back into a matrix, column after column.
+\end{steps}
+\emph{Example} (\exr{tensor:exr:sylvester}). For $A=B=\diag(1,2)$ and
+$C=\begin{bmatrix}2&3\\3&8\end{bmatrix}$, the matrix of the system is
+$\diag(2,3,3,4)$ and $\operatorname{vec}C=(2,3,3,8)$. So
+$\operatorname{vec}X=(1,1,1,2)$, that is,
+$X=\begin{bmatrix}1&1\\1&2\end{bmatrix}$.
+\end{essmethod}
+
+\begin{esspitfall}
+\emph{The Kronecker product depends on the order.} For
+$A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and
+$B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, the first row of $A\otimes B$ is
+$\begin{bmatrix}0&1&0&2\end{bmatrix}$ and that of $B\otimes A$ is
+$\begin{bmatrix}0&0&1&2\end{bmatrix}$.
+
+\emph{Columns first or rows first.} The formula
+$\operatorname{vec}(AXB)=(B\tp\otimes A)\operatorname{vec}X$ is for the entries
+read column after column. If they are read row after row, the default layout in
+NumPy and PyTorch, the matrix is $A\otimes B\tp$.
+\end{esspitfall}
+
+\esssection{The trace as a contraction}
+
+\begin{essdef}[2]{Contraction}{tensor:def:contraction}
+Let $V$ be a finite-dimensional vector space over a field $\F$, and $\dual V$
+the space of the linear forms on $V$. The \emph{contraction} is the linear form
+\[
+  c\colon\dual V\otimes V\to\F\qquad\text{with}\qquad
+  c(\varphi\otimes v)=\varphi(v) .
+\]
+It exists because $\varphi(v)$ is bilinear in $(\varphi,v)$. No basis is used.
+\end{essdef}
+
+\begin{essthm}[2]{The trace without a basis}{tensor:prop:trace}
+Let $V$ be a finite-dimensional vector space over a field $\F$. Let
+$\Phi\colon\dual V\otimes V\to\Lin(V)$ be the isomorphism with
+$\Phi(\varphi\otimes v)(x)=\varphi(x)\,v$, and $c$ the linear form on
+$\dual V\otimes V$ with $c(\varphi\otimes v)=\varphi(v)$. For every
+$T\in\Lin(V)$,
+\[
+  \tr T=c\bigl(\Phi^{-1}(T)\bigr) .
+\]
+In particular, the operator $x\mapsto\varphi(x)\,v$ has the trace $\varphi(v)$.
+
+\emph{Example.} Let $\varphi_i(x)=x_i$ on $\F^2$. The operator with the matrix
+$\begin{bmatrix}1&2\\3&4\end{bmatrix}$ comes from the tensor
+\[
+  \varphi_1\otimes e_1+3\,\varphi_1\otimes e_2+2\,\varphi_2\otimes e_1
+  +4\,\varphi_2\otimes e_2 ,
+\]
+whose contraction is $1+0+0+4=5$.
 \end{essthm}
 
 \esssection{Several factors}
 
-\begin{essthm}[3]{Several factors}{tensor:thm:several}
-A tensor product $V_1\otimes\dots\otimes V_k$ of finite-dimensional vector
-spaces over $\F$ turns $k$-linear maps on $V_1\times\dots\times V_k$ into
-linear maps, in the same way (\bk{tensor:def:several}). It exists, is spanned
-by the pure tensors $v_1\otimes\dots\otimes v_k$, and is unique up to a unique
-isomorphism; the tensors $v^{(1)}_{i_1}\otimes\dots\otimes v^{(k)}_{i_k}$ of
-basis vectors, for a basis $(v^{(j)}_i)_i$ of each $V_j$, form a basis, so
-$\dim=\prod_j\dim V_j$. Moreover, for finite-dimensional vector spaces $U$,
-$V$, $W$ over $\F$, $(U\otimes V)\otimes W\cong U\otimes V\otimes W\cong
-U\otimes(V\otimes W)$, $V\otimes W\cong W\otimes V$ and $\F\otimes V\cong V$,
-without a choice of bases (\bk{tensor:prop:associative}).
+\begin{essdef}[2]{Tensor product of several spaces}{tensor:def:several}
+Let $k\ge1$ and let $V_1,\dots,V_k$ be vector spaces over a field $\F$. A
+\emph{tensor product} of $V_1,\dots,V_k$ is a vector space
+$V_1\otimes\dots\otimes V_k$ with a $k$-linear map
+\[
+  (v_1,\dots,v_k)\mapsto v_1\otimes\dots\otimes v_k
+\]
+such that, for every vector space $U$ and every $k$-linear map $\beta\colon
+V_1\times\dots\times V_k\to U$, there is exactly one linear map $\tilde\beta
+\colon V_1\otimes\dots\otimes V_k\to U$ with
+$\tilde\beta(v_1\otimes\dots\otimes v_k)=\beta(v_1,\dots,v_k)$ for all
+$v_j\in V_j$.
+\end{essdef}
 
-The $k$-linear forms on
-$V_1\times\dots\times V_k$ correspond to the linear forms on
-$V_1\otimes\dots\otimes V_k$, and the space of these is isomorphic to
-$\dual{V_1}\otimes\dots\otimes\dual{V_k}$.
+\begin{essthm}[2]{Existence and basis for several
+factors}{tensor:thm:several}
+Let $V_1,\dots,V_k$ be finite-dimensional vector spaces over a field.
+\begin{enumerate}
+  \item A tensor product $V_1\otimes\dots\otimes V_k$ exists. It is unique up to
+        a unique isomorphism, and it is spanned by the pure tensors
+        $v_1\otimes\dots\otimes v_k$.
+  \item Choose a basis of each $V_j$. The tensors $v_1\otimes\dots\otimes v_k$,
+        where each $v_j$ is a vector of the basis of $V_j$, form a basis of
+        $V_1\otimes\dots\otimes V_k$. So
+        \[
+          \dim(V_1\otimes\dots\otimes V_k)=\dim V_1\cdots\dim V_k .
+        \]
+\end{enumerate}
+\emph{Example.} $\F^2\otimes\F^2\otimes\F^2$ has dimension $8$. A tensor
+$\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$ is given by a $2\times2\times2$ array
+of numbers $t_{ijk}$. The pure tensor $a\otimes b\otimes c$ has
+$t_{ijk}=a_ib_jc_k$.
+\end{essthm}
+
+\begin{essthm}[2]{A multilinear map is determined on basis
+vectors}{tensor:thm:several}
+Let $V_1,\dots,V_k$ be finite-dimensional vector spaces over a field, each with
+a basis, and let $U$ be a vector space over the same field. A $k$-linear map
+$V_1\times\dots\times V_k\to U$ is determined by its values on the lists
+$(v_1,\dots,v_k)$ in which each $v_j$ is a vector of the basis of $V_j$.
+
+These values can be chosen freely in $U$.
+\end{essthm}
+
+\begin{essthm}[1]{Maps and duals for several factors}{tensor:thm:several}
+Let $V_1,\dots,V_k$ and $W_1,\dots,W_k$ be finite-dimensional vector spaces over
+a field $\F$, and $S_j\in\Lin(V_j,W_j)$ for $j=1,\dots,k$.
+\begin{enumerate}
+  \item There is exactly one linear map $S_1\otimes\dots\otimes S_k$ from
+        $V_1\otimes\dots\otimes V_k$ to $W_1\otimes\dots\otimes W_k$ that sends
+        $v_1\otimes\dots\otimes v_k$ to $S_1v_1\otimes\dots\otimes S_kv_k$. Its
+        matrix is the Kronecker product of the matrices of $S_1,\dots,S_k$.
+  \item The $k$-linear forms on $V_1\times\dots\times V_k$ correspond to the
+        linear forms $\theta$ on $V_1\otimes\dots\otimes V_k$, by
+        $(v_1,\dots,v_k)\mapsto\theta(v_1\otimes\dots\otimes v_k)$.
+  \item $\dual{V_1}\otimes\dots\otimes\dual{V_k}
+        \cong\dual{(V_1\otimes\dots\otimes V_k)}$, where
+        $\varphi^1\otimes\dots\otimes\varphi^k$ corresponds to the linear form
+        with $v_1\otimes\dots\otimes v_k\mapsto\varphi^1(v_1)\cdots
+        \varphi^k(v_k)$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essthm}[2]{Associativity and
+commutativity}{tensor:prop:associative}
+Let $U$, $V$, $W$ be finite-dimensional vector spaces over a field $\F$. There
+are isomorphisms, defined without a choice of bases:
+\begin{enumerate}
+  \item $(U\otimes V)\otimes W\cong U\otimes V\otimes W\cong
+        U\otimes(V\otimes W)$, with
+        $(u\otimes v)\otimes w\mapsto u\otimes v\otimes w\mapsto
+        u\otimes(v\otimes w)$;
+  \item $V\otimes W\cong W\otimes V$, with $v\otimes w\mapsto w\otimes v$;
+  \item $\F\otimes V\cong V$, with $a\otimes v\mapsto av$.
+\end{enumerate}
+Each of them is the only linear map with these values.
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item A tensor need not be pure: the tensor product $V\otimes W$ of two
-        vector spaces is spanned by the $v\otimes w$, but in general it is not
-        the set of them; $e_1\otimes e_1+e_2\otimes e_2\in\F^2\otimes\F^2$ is
-        not pure.
-  \item A pure tensor $v\otimes w\in V\otimes W$ does not determine $v$ and
-        $w$: $v\otimes w=(cv)\otimes (c^{-1}w)$ for every $c\ne0$
-        (\exr{tensor:exr:zero}).
-  \item The order of the factors matters: in $\F^2\otimes\F^2$,
-        $e_1\otimes e_2\ne e_2\otimes e_1$ (two different basis vectors),
-        and for matrices $A\otimes B\ne B\otimes A$ in general, for
-        instance for $A=\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$
-        and $B=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$
-        (\bk{tensor:ex:kronecker}).
-\end{tight}
+\emph{The order of the factors matters.} For $V=W$ the isomorphism $v\otimes
+w\mapsto w\otimes v$ is an operator on $V\otimes V$, not the identity in
+general. In $\F^2\otimes\F^2$, $e_1\otimes e_2$ and $e_2\otimes e_1$ are two
+different vectors of a basis; as matrices they are $E_{12}$ and $E_{21}$.
+
+For non-zero $v$ and $w$ in a finite-dimensional space, $v\otimes w=w\otimes v$
+if and only if $w$ is a multiple of $v$.
 \end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{tensor:exr:factor}: a tensor of $\F^2\otimes\F^2$ is expanded,
-        factored when its coefficient matrix has rank $1$, and written with
-        two terms when that rank is $2$ (\stars{2}).
+\begin{itemize}
+  \item \exr{tensor:exr:factor}: in $\F^2\otimes\F^2$, the tensor with the
+        coefficient matrix $\begin{bmatrix}1&2\\3&6\end{bmatrix}$ is
+        $(e_1+3e_2)\otimes(e_1+2e_2)$; the one with
+        $\begin{bmatrix}1&2\\3&5\end{bmatrix}$ has rank $2$ and is
+        $e_1\otimes(e_1+2e_2)+e_2\otimes(3e_1+5e_2)$ (\stars{2}).
   \item \exr{tensor:exr:not-pure}: $e_1\otimes e_1+e_2\otimes
-        e_2\in\F^2\otimes\F^2$ is not pure, shown without matrices
-        (\stars{3}).
-  \item \exr{tensor:exr:zero}: in $V\otimes W$, for finite-dimensional vector
-        spaces $V$, $W$, $v\otimes w=0$ if and only if $v=0$ or $w=0$; and if
+        e_2\in\F^2\otimes\F^2$ is not of the form $v\otimes w$; this follows
+        from the coordinates, without matrices (\stars{3}).
+  \item \exr{tensor:exr:zero}: for finite-dimensional $V$ and $W$,
+        $v\otimes w=0$ if and only if $v=0$ or $w=0$; if
         $v\otimes w=x\otimes y\ne0$, then $x=cv$ and $y=c^{-1}w$ for a scalar
         $c\ne0$ (\stars{2}).
-  \item \exr{tensor:exr:eigen}: for $A\in\C^{m\times m}$ and $B\in\C^{n\times
-        n}$, the eigenvalues of $A\otimes B$ are the
-        products $\lambda_i\mu_j$, and $\det(A\otimes B)=(\det A)^n(\det
-        B)^m$ (\stars{2}).
+  \item \exr{tensor:exr:eigen}: if $A\in\C^{m\times m}$ has the eigenvalues
+        $\lambda_1,\dots,\lambda_m$ and $B\in\C^{n\times n}$ the eigenvalues
+        $\mu_1,\dots,\mu_n$, with multiplicity, those of $A\otimes B$ are the
+        products $\lambda_i\mu_j$, and
+        $\det(A\otimes B)=(\det A)^n(\det B)^m$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
   \item \exr{tensor:exr:sylvester}: by vectorisation, $AX+XA=C$ with
-        $A=\diag(1,2)$, $C=\begin{bsmallmatrix}2&3\\3&8\end{bsmallmatrix}$
-        has the solution $X=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$
+        $A=\diag(1,2)$ and $C=\begin{bmatrix}2&3\\3&8\end{bmatrix}$ has the
+        solution $X=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ (\stars{1}).
+  \item \exr{tensor:exr:dims}: for $\dim V=m$ and $\dim W=n$, the spaces
+        $\Lin(V,W)$, $\dual V\otimes W$, $\dual{(V\otimes W)}$ and the space of
+        the bilinear forms on $V\times W$ all have the dimension $mn$
         (\stars{1}).
-  \item \exr{tensor:exr:dims}: for finite-dimensional vector spaces $V$, $W$,
-        the dimensions of $\Lin(V,W)$, $\dual V\otimes W$, the bilinear forms
-        on $V\times W$ and $\dual{(V\otimes W)}$ agree (\stars{1}).
-  \item \exr{tensor:exr:trace}: $\tr(ST)=\tr(TS)$ for $S\in\Lin(W,V)$ and
-        $T\in\Lin(V,W)$, with $V$, $W$ finite-dimensional vector spaces, from
-        the basis-free trace (\stars{2}).
-\end{tight}
+  \item \exr{tensor:exr:trace}: for finite-dimensional $V$ and $W$,
+        $S\in\Lin(W,V)$ and $T\in\Lin(V,W)$, $\tr(ST)=\tr(TS)$; it is enough to
+        check it on maps of rank one, because both sides are bilinear in $(S,T)$
+        (\stars{2}).
+\end{itemize}
 \end{essexercises}

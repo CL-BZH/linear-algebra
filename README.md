@@ -60,20 +60,20 @@ dash means that the textbook does not treat the topic.
 
 | | Chapter | Axler | Johnston | Roman | Greub |
 |---|---|---|---|---|---|
-| 1 | Vector Spaces | 1A–1C | 1.1 | 1 | — |
+| 1 | Vector Spaces | 1A–1C | 1.1, 1.B | 1 | — |
 | 2 | Bases and Dimension | 2A–2C | 1.1–1.2 | 1 | — |
 | 3 | Linear Maps and Matrices | 3A–3D | 1.2–1.3 | 2 | — |
 | 4 | Quotients and Duality | 3E–3F | 1.3, 1.B | 3 | — |
-| 5 | Determinants | 9B–9C | — | — | 5 |
+| 5 | Determinants | 9B–9C | A.1.5 | — | 7 |
 | 6 | Eigenvalues and the Minimal Polynomial | 4, 5A–5B | — | 7–8 | — |
-| 7 | Triangular and Diagonal Forms | 5C–5E | 2.1 | 8 | — |
-| 8 | The Jordan Form | 8A–8D | 2.4 | 7 | — |
-| 9 | Inner Product Spaces | 6A–6C | 1.4, 1.C, 1.D | 9 | — |
-| 10 | Operators on Inner Product Spaces | 7A–7D | 2.1–2.2, 2.B | 10 | — |
-| 11 | The Singular Value Decomposition | 7E–7F | 2.3, 2.C | 17 | — |
-| 12 | Bilinear and Quadratic Forms | 9A | 2.A | 11 | — |
+| 7 | Triangular and Diagonal Forms | 5C–5E | 2.1, 2.4, A.1.7 | 7–8 | — |
+| 8 | The Jordan Form | 8A–8D | 2.4, 1.A, 2.D | 7–8 | — |
+| 9 | Inner Product Spaces | 6A–6C, 7D | 1.3–1.4, 1.B–1.D, 2.1, 2.C | 9 | — |
+| 10 | Operators on Inner Product Spaces | 7A–7D, 7F | 1.4, 1.D, 2.1–2.2, 2.B | 10 | — |
+| 11 | The Singular Value Decomposition | 6C, 7E–7F | 2.3, 2.C | 17 | — |
+| 12 | Bilinear and Quadratic Forms | 9A | 1.3, 2.A, 2.B | 11 | — |
 | 13 | Tensor Products | 9D | 3.1–3.3 | 14 | 1 |
-| 14 | The Tensor Algebra | — | 3.2, 3.B | 14 | 3–4, 9 |
+| 14 | The Tensor Algebra | — | 3.1–3.2, 3.B | 14 | 3–4, 9 |
 | 15 | The Exterior Algebra | 9B–9C | 3.3 | — | 5–6 |
 | 16 | Tensors in Coordinates | — | 3.1, 3.A | — | — |
 

@@ -135,6 +135,9 @@ In this chapter $\F$ is $\R$ or $\C$, $V$ is a vector space over $\F$, and
 $\id$ is the identity operator (Axler's $I$). Finite dimension is stated where
 it is assumed.
 
+In a product $Ax$ of a matrix and a vector $x\in\F^n$, the letter $x$ stands for
+the column of $x$ in the standard basis.
+
 \subsection*{Section 5A}
 
 \begin{axexercise}{5A.1}{}
@@ -1649,7 +1652,8 @@ and let $q$ be a monic polynomial that divides $p$. Then $q$ is a product of
 factors $z-\lambda$ with $\lambda\in\F$; if the $\lambda_k$ are distinct, these
 factors are distinct.}
 
-Indeed, let $p=qs$. Factor $q$ and $s$ over $\C$ (Axler 4.13). Together their
+Indeed, let $p=qs$; as $p$ and $q$ are monic, so is $s$. Factor $q$ and $s$ over
+$\C$ (Axler 4.13; if one of them is constant, it is $1$, the empty product). Together their
 factors form a factorisation of $p$, and by uniqueness they are the
 $z-\lambda_k$, up to the order. So $q$ is the product of some of the
 $z-\lambda_k$. The book proves this for every field in
@@ -2547,7 +2551,11 @@ diagonal matrix if and only if every pair of elements of $\mathcal E$ commutes.
 \emph{``Only if''.} Diagonal matrices of the same size commute, and operators
 commute if their matrices in one basis commute (Axler 5.74).
 
-\emph{``If''.} We use induction on $n=\dim V$. If $n=0$ or $n=1$, every matrix
+\emph{``If''.} The space $V$ is finite-dimensional, since it has a diagonalisable
+operator. (If $\mathcal E=\emptyset$ there is no operator to diagonalise, and
+any basis of a finite-dimensional $V$ will do.)
+
+We use induction on $n=\dim V$. If $n=0$ or $n=1$, every matrix
 of an operator on $V$ is diagonal. Let $n\ge2$, and suppose that the statement
 holds for spaces of dimension less than $n$. Let the elements of $\mathcal E$
 commute.

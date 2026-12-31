@@ -202,10 +202,12 @@ its matrix depends on the basis.
 
 Check of the formula for $u=b_1+b_2=(2,1)$ and $v=b_2=(1,1)$, whose
 coordinates in the basis $(b_1,b_2)$ are $1,1$ and $0,1$:
-$\begin{bsmallmatrix}1&1\end{bsmallmatrix}
-\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}
-\begin{bsmallmatrix}0\\1\end{bsmallmatrix}=1+2=3$, and
-$u\dotp v=2\cdot1+1\cdot1=3$.
+\[
+  \begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}1&1\\1&2\end{bmatrix}
+  \begin{bmatrix}0\\1\end{bmatrix}
+  =\begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}
+  =1+2=3,\qquad u\dotp v=2\cdot1+1\cdot1=3.
+\]
 
 \begin{definition}[Congruence]
 \label{forms:def:congruence}
@@ -619,7 +621,7 @@ values, for instance $q(1,-1)=-2$.
 to those of a positive definite form (left).
 
 \begin{figure}[H]
-\centering
+\noindent
 \begin{tikzpicture}[scale=0.9,>=Stealth]
   % left: q = 3x^2+2xy+2y^2, A=(3 1;1 2), eigenvalues l1,l2 with
   % eigenvectors (1,l-3)/norm; level set q = 1 and q = 4
@@ -627,46 +629,44 @@ to those of a positive definite form (left).
   \pgfmathsetmacro{\lb}{(5-sqrt(5))/2}
   \pgfmathsetmacro{\na}{sqrt(1+(\la-3)^2)}
   \pgfmathsetmacro{\nb}{sqrt(1+(\lb-3)^2)}
-  \begin{scope}
-    \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
-    \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
-    \foreach \c/\col in {1/blue!70!black,4/blue!40} {
-      \draw[thick,\col,domain=0:360,samples=100,smooth,variable=\t] plot
-        ({sqrt(\c)*(cos(\t)/sqrt(\la)/\na+sin(\t)/sqrt(\lb)/\nb)},
-         {sqrt(\c)*(cos(\t)/sqrt(\la)*(\la-3)/\na
-          +sin(\t)/sqrt(\lb)*(\lb-3)/\nb)});
-    }
-    \draw[dashed,red!70!black] ({-2/\na},{-2*(\la-3)/\na})
-      -- ({2/\na},{2*(\la-3)/\na});
-    \draw[dashed,red!70!black] ({-1.6/\nb},{-1.6*(\lb-3)/\nb})
-      -- ({1.6/\nb},{1.6*(\lb-3)/\nb});
-    \node at (0,-2.7) {$3x_1^2+2x_1x_2+2x_2^2$: signature $(2,0,0)$};
-  \end{scope}
+  \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
+  \foreach \c/\col in {1/blue!70!black,4/blue!40} {
+    \draw[thick,\col,domain=0:360,samples=100,smooth,variable=\t] plot
+      ({sqrt(\c)*(cos(\t)/sqrt(\la)/\na+sin(\t)/sqrt(\lb)/\nb)},
+       {sqrt(\c)*(cos(\t)/sqrt(\la)*(\la-3)/\na
+        +sin(\t)/sqrt(\lb)*(\lb-3)/\nb)});
+  }
+  \draw[dashed,red!70!black] ({-1.6/\na},{-1.6*(\la-3)/\na})
+    -- ({1.6/\na},{1.6*(\la-3)/\na});
+  \draw[dashed,red!70!black] ({-2.1/\nb},{-2.1*(\lb-3)/\nb})
+    -- ({2.1/\nb},{2.1*(\lb-3)/\nb});
+  \node at (0,-2.7) {$3x_1^2+2x_1x_2+2x_2^2$: signature $(2,0,0)$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.9,>=Stealth]
   % right: q = x^2+4xy+y^2, eigenvalues 3 on (1,1), -1 on (1,-1);
   % q = 3s^2 - t^2 with s,t coordinates along (1,1)/sqrt2,(1,-1)/sqrt2
-  \begin{scope}[xshift=9.6cm]
-    \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
-    \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
-    \foreach \sg in {1,-1} {
-      % q = 1: s = sg*cosh(u)/sqrt3, t = sinh(u)
-      \draw[thick,blue!70!black,domain=-1.35:1.35,samples=50,smooth,
-        variable=\u] plot
-        ({(\sg*cosh(\u)/sqrt(3)+sinh(\u))/sqrt(2)},
-         {(\sg*cosh(\u)/sqrt(3)-sinh(\u))/sqrt(2)});
-      % q = -1: t = sg*cosh(u), s = sinh(u)/sqrt3
-      \draw[thick,orange!80!black,domain=-1.15:1.15,samples=50,smooth,
-        variable=\u] plot
-        ({(sinh(\u)/sqrt(3)+\sg*cosh(\u))/sqrt(2)},
-         {(sinh(\u)/sqrt(3)-\sg*cosh(\u))/sqrt(2)});
-    }
-    % asymptotes x2 = (-2 + sqrt3) x1 and x2 = (-2 - sqrt3) x1
-    \draw[dashed,gray] (-2,{-2*(-2+sqrt(3))}) -- (2,{2*(-2+sqrt(3))});
-    \draw[dashed,gray] ({2.2/(2+sqrt(3))},-2.2)
-      -- ({-2.2/(2+sqrt(3))},2.2);
-    \draw[dashed,red!70!black] (-1.7,-1.7) -- (1.7,1.7);
-    \draw[dashed,red!70!black] (-1.7,1.7) -- (1.7,-1.7);
-    \node at (0,-2.7) {$x_1^2+4x_1x_2+x_2^2$: signature $(1,1,0)$};
-  \end{scope}
+  \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
+  \foreach \sg in {1,-1} {
+    % q = 1: s = sg*cosh(u)/sqrt3, t = sinh(u)
+    \draw[thick,blue!70!black,domain=-1.35:1.35,samples=50,smooth,
+      variable=\u] plot
+      ({(\sg*cosh(\u)/sqrt(3)+sinh(\u))/sqrt(2)},
+       {(\sg*cosh(\u)/sqrt(3)-sinh(\u))/sqrt(2)});
+    % q = -1: t = sg*cosh(u), s = sinh(u)/sqrt3
+    \draw[thick,orange!80!black,domain=-1.15:1.15,samples=50,smooth,
+      variable=\u] plot
+      ({(sinh(\u)/sqrt(3)+\sg*cosh(\u))/sqrt(2)},
+       {(sinh(\u)/sqrt(3)-\sg*cosh(\u))/sqrt(2)});
+  }
+  % asymptotes x2 = (-2 + sqrt3) x1 and x2 = (-2 - sqrt3) x1
+  \draw[dashed,gray] (-2,{-2*(-2+sqrt(3))}) -- (2,{2*(-2+sqrt(3))});
+  \draw[dashed,gray] ({2.2/(2+sqrt(3))},-2.2)
+    -- ({-2.2/(2+sqrt(3))},2.2);
+  \draw[dashed,red!70!black] (-1.7,-1.7) -- (1.7,1.7);
+  \draw[dashed,red!70!black] (-1.7,1.7) -- (1.7,-1.7);
+  \node at (0,-2.7) {$x_1^2+4x_1x_2+x_2^2$: signature $(1,1,0)$};
 \end{tikzpicture}
 \caption{Level sets of two quadratic forms on $\R^2$, with the eigenvector
 directions of their symmetric matrices (red, dashed). Left: positive
@@ -676,7 +676,7 @@ Right: $q$ takes both signs,
 eigenvalues $3$ on $(1,1)$ and $-1$ on $(1,-1)$; the level sets $q=1$
 (blue) and $q=-1$ (orange) are hyperbolas, whose asymptotes form the level
 set $q=0$, the
-lines $x_2=(-2\pm\sqrt3)x_1$ (grey). All curves are drawn
+lines $x_2=(-2\pm\sqrt3)x_1$ (grey, dashed). All curves are drawn
 from the parametrisations $q=\lambda_1s^2+\lambda_2t^2$ in eigenvector
 coordinates.}
 \label{forms:fig:conics}

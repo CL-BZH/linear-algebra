@@ -7,33 +7,45 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.40\linewidth}p{0.40\linewidth}@{}}
+\begin{tabular}{@{}lL{0.40\linewidth}L{0.40\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-3A & linear maps, the linear map lemma (3.4), $\Lin(V,W)$, products &
+3A & linear maps (3.1), the linear map lemma (3.4), $\Lin(V,W)$ and products
+  of linear maps (3.5--3.8) &
   Section~\bookref{linear-maps:sec:linear-maps},
   Theorem~\bookref{linear-maps:thm:basis-values},
   Proposition~\bookref{linear-maps:prop:operations} \\
-3B & null space and range, the fundamental theorem of linear maps
-  (3.21), linear systems &
+3B & null space and range (3.11--3.18), the fundamental theorem of linear
+  maps (3.21), linear systems (3.26, 3.28) &
   Section~\bookref{linear-maps:sec:kernel-image},
   Theorem~\bookref{linear-maps:thm:rank-nullity},
   Corollary~\bookref{linear-maps:cor:rank-nullity} \\
-3C & matrices, products, column rank equals row rank (3.57) &
-  Section~\bookref{linear-maps:sec:matrices},
-  Theorem~\bookref{linear-maps:thm:composite},
-  Theorem~\bookref{linear-maps:thm:row-column} \\
-3D & invertibility, isomorphisms, $\Lin(V,W)\cong\F^{m,n}$, change of
-  basis &
+3C & matrix of a linear map (3.31), products (3.41, 3.43), column rank
+  equals row rank (3.57) &
+  Sections~\bookref{linear-maps:sec:matrices},
+  \bookref{linear-maps:sec:rank},
+  Theorems~\bookref{linear-maps:thm:composite},
+  \bookref{linear-maps:thm:row-column} \\
+3D & invertibility (3.63, 3.65), isomorphisms (3.70),
+  $\Lin(V,W)$ and $\F^{m,n}$ (3.71), change of basis (3.84) &
   Sections~\bookref{linear-maps:sec:invertibility},
-  \bookref{linear-maps:sec:change-basis} \\
-3E & products and quotients of vector spaces &
+  \bookref{linear-maps:sec:change-basis},
+  Theorems~\bookref{linear-maps:thm:operator-invertible},
+  \bookref{linear-maps:thm:iso-dim},
+  \bookref{linear-maps:thm:L-matrices},
+  \bookref{linear-maps:thm:change} \\
+3E & products (3.87--3.94) and quotients (3.99--3.107) of vector spaces &
   Sections~\bookref{duality:sec:products},
-  \bookref{duality:sec:quotients} \\
-3F & duality: dual space, dual map, annihilators, matrix of the dual map
-  &
-  Sections~\bookref{duality:sec:dual}--\bookref{duality:sec:four} \\
+  \bookref{duality:sec:quotients},
+  Theorem~\bookref{duality:thm:first-iso} \\
+3F & dual space and dual basis (3.110--3.116), dual map (3.118),
+  annihilators (3.121--3.127), null space and range of the dual map
+  (3.128--3.131), its matrix (3.132) &
+  Sections~\bookref{duality:sec:dual}--\bookref{duality:sec:four},
+  Theorems~\bookref{duality:thm:annihilator-dim},
+  \bookref{duality:thm:transpose-matrix},
+  \bookref{duality:thm:transpose-kernel} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -44,1132 +56,2957 @@ Section & Topic & The book \\
 
 \paragraph{Names.} Axler's ``fundamental theorem of linear maps'' (3.21)
 is the book's rank--nullity theorem
-(Theorem~\bookref{linear-maps:thm:rank-nullity}); his ``linear map
+(Theorem~\bookref{linear-maps:thm:rank-nullity}). His ``linear map
 lemma'' (3.4) is Theorem~\bookref{linear-maps:thm:basis-values}. He writes
-$\operatorname{null}T$ and $\operatorname{range}T$.
+$\nul T$ and $\rng T$ for the kernel and the image.
 
-\paragraph{No row reduction.} Axler does not use row reduction; he
-proves that column rank equals row rank (3.57) by the factorisation
-$A=CR$, the argument used in the book
-(Theorem~\bookref{linear-maps:thm:row-column}). The book adds Gauss--Jordan
-elimination (Theorem~\bookref{linear-maps:thm:gauss-jordan}) and reads
-bases of the kernel and the image from the reduced form.
+\paragraph{No row reduction.} Axler mentions Gaussian elimination but does not
+treat it. The book adds Gauss--Jordan elimination
+(Theorem~\bookref{linear-maps:thm:gauss-jordan}), and reads bases of the kernel
+and of the image from the reduced form
+(Theorem~\bookref{linear-maps:thm:read-off}).
+
+\paragraph{Row rank and column rank.} Axler proves that they are equal (3.57)
+by the factorisation $A=CR$, where the columns of $C$ are a basis of the span
+of the columns of $A$. The book uses the same argument
+(Theorem~\bookref{linear-maps:thm:row-column}). Axler gives a second proof
+with the dual map (3.133).
 
 \paragraph{Duality.} Axler's $V'$ and $T'$ are the book's $\dual V$ and
-$T\tp$; his annihilator $U^0$ is the book's $\ann U$. Axler proves the
-statements about $T'$ by dimension counts, as the book does.
+$T\tp$. The annihilator is $U^0$ in both books. For the dimension of $U^0$,
+Axler applies the fundamental theorem to the dual of the inclusion map (3.125);
+the book extends a basis of $U$ and takes the dual basis
+(Theorem~\bookref{duality:thm:annihilator-dim}). Axler describes this second
+proof before 3.125 and leaves it to the reader.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Finite dimension is assumed only where said]
-Several exercises (3B.19, 3B.20, 3B.25) assume only that $W$ is
-finite-dimensional; $V$ may then be infinite-dimensional. The solutions
-below take care of this.
+\begin{pitfall}[Finite dimension is assumed only where it is said]
+In 3B.19, 3B.20, 3B.25, 3D.6 and 3F.16 Axler assumes only that $W$ is
+finite-dimensional; in 3B.26 and 3D.7, for instance, only that $V$ is. The other
+space may be infinite-dimensional, and the solutions below take care of this.
+\end{pitfall}
+
+\begin{pitfall}[Two meanings of the prime]
+For a vector space $V'$ is the dual space, and for a linear map $T'$ is the dual
+map; for a polynomial $p'$ is the derivative. Axler says so before 3.119, where
+both occur. In the solutions of this chapter a prime has no other meaning.
+\end{pitfall}
+
+\begin{pitfall}[A misprint in the proof of 3.124]
+On p.~110, the zero linear functional applied to a vector of $U$ is said to be
+``the zero vector in $V$''. It is the number $0\in\F$: a linear functional on
+$V$ has its values in $\F$.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+As in the last chapter, ``independent'' and ``dependent'' mean linearly
+independent and linearly dependent. To define a linear map on a
+finite-dimensional space we give its values on a basis; by the linear map lemma
+(Axler 3.4) there is exactly one linear map with these values. In particular two
+linear maps that agree on a basis are equal.
+
 \subsection*{Section 3A}
 
-\begin{axexercise}{3A.1}{}
-$T(x,y,z)=(2x-4y+3z+b,\ 6x+cxyz)$ is linear iff $b=c=0$.
+\begin{axexercise}{3A.1}{A map $\R^3\to\R^2$}
+Let $b,c\in\R$ and define $T\colon\R^3\to\R^2$ by
+\[
+  T(x,y,z)=(2x-4y+3z+b,\ 6x+cxyz).
+\]
+Show that $T$ is linear if and only if $b=c=0$.
 \end{axexercise}
 \solutionhead
-If $b=c=0$, $T$ is given by a matrix, hence linear. Conversely, a linear map
-sends $0$ to $0$, and $T(0)=(b,0)$, so $b=0$. Homogeneity at $(1,1,1)$:
-the second coordinate of $T(2,2,2)$ is $12+8c$, and that of $2T(1,1,1)$ is
-$12+2c$; so $6c=0$.
+\emph{If $b=c=0$}, then $T(x,y,z)=(2x-4y+3z,\ 6x+0y+0z)$. This has the form of
+the maps from $\F^n$ to $\F^m$ in Axler 3.3, which are linear.
 
-\begin{axexercise}{3A.2}{}
-$Tp=\bigl(3p(4)+5p'(6)+bp(1)p(2),\ \int_{-1}^2x^3p(x)\dd x+c\sin p(0)\bigr)$
-is linear iff $b=c=0$.
-\end{axexercise}
-\solutionhead
-If $b=c=0$ each coordinate is a combination of evaluations, a derivative
-at a point and an integral, which are linear. Conversely, take the
-constant $p=1$: the first coordinate of $T(2p)$ is $6+4b$, that of $2Tp$ is
-$6+2b$, so $b=0$. Take the constant $p=\frac\pi2$ and let
-$I=\int_{-1}^2x^3\dd x$: the second coordinate of $Tp$ is $\frac\pi2I+c$
-and that of $T(2p)$ is $\pi I+c\sin\pi=\pi I$; linearity requires
-$\pi I=\pi I+2c$, so $c=0$.
+\emph{If $T$ is linear}, then $T(0,0,0)=(0,0)$ (Axler 3.10). But
+$T(0,0,0)=(b,0)$, so $b=0$.
 
-\begin{axexercise}{3A.3}{}
-Every $T\in\Lin(\F^n,\F^m)$ is $x\mapsto Ax$ for a matrix $A$.
-\end{axexercise}
-\solutionhead
-Let $A_{jk}$ be the $j$-th coordinate of $Te_k$. Then
-$T(x)=T(\sum_kx_ke_k)=\sum_kx_kTe_k$, whose $j$-th coordinate is
-$\sum_kA_{jk}x_k$.
+By homogeneity, $T(2,2,2)=2T(1,1,1)$. The second coordinates are
+\[
+  6\cdot2+c\cdot8=12+8c\qquad\text{and}\qquad2(6+c)=12+2c .
+\]
+So $12+8c=12+2c$, that is $6c=0$, and $c=0$.
 
-\begin{axexercise}{3A.4}{}
-If $Tv_1,\dots,Tv_m$ is independent, so is $v_1,\dots,v_m$.
+\begin{axexercise}{3A.2}{A map $\Poly(\R)\to\R^2$}
+Let $b,c\in\R$ and define $T\colon\Poly(\R)\to\R^2$ by
+\[
+  Tp=\Bigl(3p(4)+5p'(6)+b\,p(1)p(2),\ \int_{-1}^2x^3p(x)\dd x
+  +c\sin p(0)\Bigr).
+\]
+Show that $T$ is linear if and only if $b=c=0$.
 \end{axexercise}
 \solutionhead
-If $\sum a_kv_k=0$, then $\sum a_kTv_k=T(0)=0$, so all $a_k=0$.
+\emph{If $b=c=0$.} The maps
+\[
+  p\mapsto p(4),\qquad p\mapsto p'(6),\qquad
+  p\mapsto\int_{-1}^2x^3p(x)\dd x
+\]
+from $\Poly(\R)$ to $\R$ are linear, by the definition of the sum of two
+functions and the rules for derivatives and integrals. Each coordinate of $T$ is
+a linear combination of them; so $T$ is linear.
 
-\begin{axexercise}{3A.5--3A.6}{}
-$\Lin(V,W)$ is a vector space, and products of linear maps are
-associative, have identities and are distributive.
-\end{axexercise}
-\solutionhead
-This is Proposition~\bookref{linear-maps:prop:operations} of the book. In
-brief: $\Lin(V,W)$ is a subspace of the space $W^V$ of all maps
-(Exercise~1B.7), since the zero map is linear and sums and multiples of
-linear maps are linear; associativity and identities hold for all maps;
-$(S_1+S_2)T=S_1T+S_2T$ holds pointwise, and $S(T_1+T_2)=ST_1+ST_2$ uses the
-linearity of $S$.
+\emph{If $T$ is linear.} We use $T(2p)=2\,Tp$ for two constant polynomials.
 
-\begin{axexercise}{3A.7}{}
-If $\dim V=1$, every $T\in\Lin(V)$ is multiplication by a scalar.
-\end{axexercise}
-\solutionhead
-Let $v_0$ span $V$. Then $Tv_0=\lambda v_0$ for some $\lambda$, and for
-$v=cv_0$, $Tv=cTv_0=\lambda v$.
+Let $p=1$. Then $2p$ is the constant $2$. The first coordinates of $T(2p)$ and
+$2\,Tp$ are
+\[
+  3\cdot2+b\cdot2\cdot2=6+4b\qquad\text{and}\qquad2(3+b)=6+2b .
+\]
+They are equal, so $b=0$.
 
-\begin{axexercise}{3A.8}{}
-A homogeneous but not linear $\varphi\colon\R^2\to\R$.
-\end{axexercise}
-\solutionhead
-$\varphi(x,y)=(x^3+y^3)^{1/3}$ (real cube root). Then
-$\varphi(a(x,y))=(a^3(x^3+y^3))^{1/3}=a\varphi(x,y)$, but
-$\varphi(1,0)+\varphi(0,1)=2\ne2^{1/3}=\varphi(1,1)$.
+Let $p$ be the constant $\frac\pi2$, and let $I=\int_{-1}^2x^3\dd x=\frac{15}4$.
+The second coordinates of $T(2p)$ and $2\,Tp$ are
+\[
+  \pi I+c\sin\pi=\pi I\qquad\text{and}\qquad
+  2\Bigl(\frac\pi2I+c\sin\frac\pi2\Bigr)=\pi I+2c .
+\]
+They are equal, so $c=0$.
 
-\begin{axexercise}{3A.9}{}
-An additive but not linear $\varphi\colon\C\to\C$.
+\begin{axexercise}{3A.3}{Linear maps from $\F^n$ to $\F^m$}
+Let $T\in\Lin(\F^n,\F^m)$. Show that there are scalars $A_{j,k}\in\F$, for
+$j=1,\dots,m$ and $k=1,\dots,n$, such that for every $(x_1,\dots,x_n)\in\F^n$
+\[
+  T(x_1,\dots,x_n)
+  =(A_{1,1}x_1+\dots+A_{1,n}x_n,\ \dots,\ A_{m,1}x_1+\dots+A_{m,n}x_n).
+\]
 \end{axexercise}
 \solutionhead
-$\varphi(z)=\conj z$: additive, but $\varphi(i\cdot1)=-i\ne i=i\varphi(1)$.
+Let $e_1,\dots,e_n$ be the standard basis of $\F^n$, and let $A_{j,k}$ be the
+$j$-th coordinate of $Te_k$, so that $Te_k=(A_{1,k},\dots,A_{m,k})$.
 
-\begin{axexercise}{3A.10}{}
-For $q\in\Poly(\R)$, is $p\mapsto q\circ p$ linear?
-\end{axexercise}
-\solutionhead
-Not in general: for $q(x)=x^2$, $T(2\cdot1)=4$ while $2T(1)=2$. (It is
-linear exactly when $q(x)=cx$.)
+Let $x=(x_1,\dots,x_n)$. Then $x=x_1e_1+\dots+x_ne_n$, and by linearity
+\[
+  Tx=x_1\,Te_1+\dots+x_n\,Te_n .
+\]
+The $j$-th coordinate of the right side is
+$x_1A_{j,1}+\dots+x_nA_{j,n}$, as required.
 
-\begin{axexercise}{3A.11}{}
-$T\in\Lin(V)$ commutes with every $S$ iff $T$ is a multiple of $\id$.
+\begin{axexercise}{3A.4}{Independent images}
+Let $T\in\Lin(V,W)$ and let $v_1,\dots,v_m$ be a list in $V$ such that
+$Tv_1,\dots,Tv_m$ is independent in $W$. Prove that $v_1,\dots,v_m$ is
+independent.
 \end{axexercise}
 \solutionhead
-Multiples of $\id$ commute with everything. Conversely, let $T$ commute
-with every $S$, and let $v\ne0$. Extend $v$ to a basis $v=v_1,\dots,v_n$
-and let $S$ be defined by $Sv_1=v_1$, $Sv_k=0$ for $k\ge2$; its range is
-$\spn(v)$. Then $Tv=TSv=STv\in\spn(v)$: $Tv=\lambda_vv$. If $v,w$ are
-independent, $\lambda_{v+w}(v+w)=T(v+w)=\lambda_vv+\lambda_ww$ gives
-$\lambda_v=\lambda_{v+w}=\lambda_w$; if $w=cv\ne0$, $Tw=c\lambda_vv=
-\lambda_vw$. So all $\lambda_v$ are equal, and $T=\lambda\id$.
+Suppose $a_1v_1+\dots+a_mv_m=0$. Apply $T$:
+\[
+  a_1\,Tv_1+\dots+a_m\,Tv_m=T(0)=0 .
+\]
+As $Tv_1,\dots,Tv_m$ is independent, $a_1=\dots=a_m=0$.
 
-\begin{axexercise}{3A.12}{}
-If $U\ne V$ and $0\ne S\in\Lin(U,W)$, extending $S$ by $0$ outside $U$ is
-not linear.
+\begin{axexercise}{3A.5}{$\Lin(V,W)$ is a vector space}
+Prove that $\Lin(V,W)$, with the operations of Axler 3.5, is a vector space.
 \end{axexercise}
 \solutionhead
-Choose $u\in U$ with $Su\ne0$ and $v\in V\setminus U$. Then $v+u\notin U$
-(otherwise $v=(v+u)-u\in U$), so $T(v+u)=0$, while $Tv+Tu=0+Su\ne0$.
+The set $W^V$ of all functions from $V$ to $W$ is a vector space (1B.7), with
+the same operations. So it is enough to show that $\Lin(V,W)$ is a subspace of
+$W^V$.
 
-\begin{axexercise}{3A.13}{}
-If $V$ is finite-dimensional, every $S\in\Lin(U,W)$ on a subspace $U$
-extends to $V$.
-\end{axexercise}
-\solutionhead
-Extend a basis $u_1,\dots,u_m$ of $U$ to a basis of $V$, and define $T$ by
-$Tu_i=Su_i$ and $T=0$ on the added vectors (3.4). Then $T$ and $S$ agree on
-a basis of $U$, hence on $U$.
+The zero function is linear. Let $S,T\in\Lin(V,W)$, $\lambda\in\F$, and let
+$u,v\in V$ and $a\in\F$. Then
+\begin{align*}
+  (S+T)(u+v)&=S(u+v)+T(u+v)=Su+Sv+Tu+Tv=(S+T)u+(S+T)v,\\
+  (S+T)(av)&=S(av)+T(av)=a\,Sv+a\,Tv=a\,(S+T)v,\\
+  (\lambda T)(u+v)&=\lambda(Tu+Tv)=\lambda\,Tu+\lambda\,Tv
+    =(\lambda T)u+(\lambda T)v,\\
+  (\lambda T)(av)&=\lambda(a\,Tv)=a(\lambda\,Tv)=a\,(\lambda T)v .
+\end{align*}
+So $S+T$ and $\lambda T$ are linear; hence, by Axler 1.34, $\Lin(V,W)$ is a
+subspace of $W^V$.
 
-\begin{axexercise}{3A.14}{}
-If $\dim V>0$ and $W$ is infinite-dimensional, $\Lin(V,W)$ is
-infinite-dimensional.
-\end{axexercise}
-\solutionhead
-By 2A.17 there are $w_1,w_2,\dots\in W$ with $w_1,\dots,w_m$ independent
-for every $m$. Fix a basis $v_1,\dots,v_n$ of $V$ ($n\ge1$) and let $T_k$
-send $v_1$ to $w_k$ and the other $v_j$ to $0$. If $\sum_{k\le m}a_kT_k=0$,
-applying it to $v_1$ gives $\sum a_kw_k=0$, so all $a_k=0$. Hence
-$T_1,\dots,T_m$ is independent for every $m$, and 2A.17 applies.
+\begin{axexercise}{3A.6}{Products of linear maps}
+Prove the properties of Axler 3.8, whenever the products make sense:
 
-\begin{axexercise}{3A.15}{}
-If $v_1,\dots,v_m$ is dependent and $W\ne\{0\}$, some values $w_k$ cannot
-be prescribed.
-\end{axexercise}
-\solutionhead
-Take a relation $\sum a_kv_k=0$ with $a_j\ne0$, a vector $w\ne0$, and put
-$w_j=w$, $w_k=0$ for $k\ne j$. A linear $T$ with $Tv_k=w_k$ would give
-$0=T(\sum a_kv_k)=a_jw\ne0$.
+(a) $(T_1T_2)T_3=T_1(T_2T_3)$;
 
-\begin{axexercise}{3A.16}{}
-If $\dim V>1$, some $S,T\in\Lin(V)$ do not commute.
+(b) $T\,\id=\id\,T=T$;
+
+(c) $(S_1+S_2)T=S_1T+S_2T$ and $S(T_1+T_2)=ST_1+ST_2$.
 \end{axexercise}
 \solutionhead
-With a basis $v_1,\dots,v_n$, $n\ge2$, let $Sv_1=v_1$, $Sv_k=0$ ($k\ge2$),
-and $Tv_1=v_2$, $Tv_k=0$ ($k\ge2$). Then $STv_1=Sv_2=0$ but $TSv_1=Tv_1=v_2$.
+Two maps are equal when they have the same value at every vector $u$ of their
+domain.
+
+(a) Both sides send $u$ to $T_1(T_2(T_3u))$.
+
+(b) $(T\,\id)u=T(\id(u))=Tu$ and $(\id\,T)u=\id(Tu)=Tu$.
+
+(c) By the definition of a sum of maps,
+\[
+  \bigl((S_1+S_2)T\bigr)u=(S_1+S_2)(Tu)=S_1(Tu)+S_2(Tu)=(S_1T+S_2T)u .
+\]
+For the second law, the linearity of $S$ is needed:
+\[
+  \bigl(S(T_1+T_2)\bigr)u=S(T_1u+T_2u)=S(T_1u)+S(T_2u)=(ST_1+ST_2)u .
+\]
+(3A.5 and 3A.6 are Proposition~\bookref{linear-maps:prop:operations} of the
+book.)
+
+\begin{axexercise}{3A.7}{Operators in dimension one}
+Let $\dim V=1$ and $T\in\Lin(V)$. Prove that there is $\lambda\in\F$ with
+$Tv=\lambda v$ for all $v\in V$.
+\end{axexercise}
+\solutionhead
+Let $v_1$ be a basis of $V$. As $Tv_1\in V=\spn(v_1)$, there is $\lambda\in\F$
+with $Tv_1=\lambda v_1$. Every $v\in V$ is $cv_1$ for some $c\in\F$, so
+\[
+  Tv=c\,Tv_1=c\lambda v_1=\lambda(cv_1)=\lambda v .
+\]
+
+\begin{axexercise}{3A.8}{Homogeneous but not additive}
+Give a function $\varphi\colon\R^2\to\R$ with $\varphi(av)=a\varphi(v)$ for all
+$a\in\R$ and $v\in\R^2$ that is not linear.
+\end{axexercise}
+\solutionhead
+Let $\varphi(x,y)=\sqrt[3]{x^3+y^3}$, with the real cube root. For $a\in\R$,
+\[
+  \varphi(ax,ay)=\sqrt[3]{a^3(x^3+y^3)}=a\sqrt[3]{x^3+y^3}=a\varphi(x,y).
+\]
+But $\varphi$ is not additive:
+\[
+  \varphi(1,0)+\varphi(0,1)=1+1=2,\qquad
+  \varphi(1,1)=\sqrt[3]2\ne2 .
+\]
+
+\begin{axexercise}{3A.9}{Additive but not homogeneous}
+Give a function $\varphi\colon\C\to\C$ with
+$\varphi(w+z)=\varphi(w)+\varphi(z)$ for all $w,z\in\C$ that is not linear, $\C$
+being a complex vector space.
+\end{axexercise}
+\solutionhead
+Let $\varphi(z)=\conj z$. Then $\conj{w+z}=\conj w+\conj z$, so $\varphi$ is
+additive. It is not homogeneous for complex scalars:
+\[
+  \varphi(i\cdot1)=\conj i=-i,\qquad i\,\varphi(1)=i\ne-i .
+\]
+
+\begin{axexercise}{3A.10}{Composition on the other side}
+Prove or give a counterexample: if $q\in\Poly(\R)$ and
+$T\colon\Poly(\R)\to\Poly(\R)$ is defined by $Tp=q\circ p$, then $T$ is linear.
+\end{axexercise}
+\solutionhead
+False. Let $q(x)=x^2$, so that $Tp=p^2$. For the constant polynomial $1$,
+\[
+  T(2\cdot1)=2^2=4,\qquad2\,T(1)=2 .
+\]
+
+The map $T$ is linear only for the polynomials $q(x)=cx$ with $c\in\R$. Indeed,
+if $T$ is linear, then $q(a)=T(a\cdot1)=a\,T(1)=a\,q(1)$ for every $a\in\R$, so
+$q(x)=cx$ with $c=q(1)$. Conversely, if $q(x)=cx$, then $Tp=cp$, which is linear
+in $p$.
+
+\begin{axexercise}{3A.11}{Operators that commute with all operators}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ is a scalar
+multiple of the identity if and only if $ST=TS$ for every $S\in\Lin(V)$.
+\end{axexercise}
+\solutionhead
+If $T=\lambda\,\id$, then $STv=S(\lambda v)=\lambda Sv=TSv$ for every
+$S\in\Lin(V)$ and $v\in V$.
+
+Conversely, let $T$ commute with every $S\in\Lin(V)$. If $V=\{0\}$, then
+$T=0=0\,\id$. Let $V\ne\{0\}$.
+
+\emph{Step 1: $Tv\in\spn(v)$ for every $v\in V$.} This is true for $v=0$. Let
+$v\ne0$. Extend $v$ to a basis $v,v_2,\dots,v_n$ of $V$, and let $S\in\Lin(V)$
+be the map with
+\[
+  Sv=v,\qquad Sv_2=\dots=Sv_n=0 .
+\]
+All values of $S$ are in $\spn(v)$. Hence $Tv=T(Sv)=S(Tv)\in\spn(v)$.
+
+\emph{Step 2: the scalar does not depend on the vector.} We state this as a
+lemma, because 3D.19 needs it too. With \cref{ax3:lem:scalar}, the proof is
+complete.
+
+\begin{lemma}[Every vector is sent to a multiple of itself]
+\label{ax3:lem:scalar}
+Let $T\in\Lin(V)$ be such that $Tv\in\spn(v)$ for every $v\in V$. Then
+$T=\lambda\,\id$ for some $\lambda\in\F$.
+\end{lemma}
+
+\begin{proof}
+If $V=\{0\}$, take $\lambda=0$. Otherwise fix a vector $w\ne0$ and let
+$Tw=\lambda w$. Let $v\in V$; we show that $Tv=\lambda v$.
+
+\emph{Case 1: $v=cw$ for some $c\in\F$.} Then $Tv=c\,Tw=c\lambda w=\lambda v$.
+
+\emph{Case 2: $v$ is not a multiple of $w$.} Then $w$ is not a multiple of $v$
+either (if $w=cv$, then $c\ne0$ and $v=\frac1cw$), so $v,w$ is independent
+(2A.4). By hypothesis there are $\alpha,\beta\in\F$ with $Tv=\alpha v$ and
+$T(v+w)=\beta(v+w)$. Then
+\[
+  \beta v+\beta w=T(v+w)=Tv+Tw=\alpha v+\lambda w .
+\]
+By independence $\beta=\alpha$ and $\beta=\lambda$; so $\alpha=\lambda$ and
+$Tv=\lambda v$.
+\end{proof}
+
+\begin{axexercise}{3A.12}{Extending by zero}
+Let $U$ be a subspace of $V$ with $U\ne V$, and let $S\in\Lin(U,W)$ with
+$S\ne0$. Define $T\colon V\to W$ by $Tv=Sv$ for $v\in U$ and $Tv=0$ for
+$v\notin U$. Prove that $T$ is not linear.
+\end{axexercise}
+\solutionhead
+Choose $u\in U$ with $Su\ne0$, and $v\in V$ with $v\notin U$. Then $u+v\notin
+U$, because otherwise $v=(u+v)-u\in U$. So
+\[
+  T(u+v)=0,\qquad\text{but}\qquad Tu+Tv=Su+0\ne0 .
+\]
+Hence $T$ is not additive.
+
+\begin{axexercise}{3A.13}{Extending a linear map}
+Let $V$ be finite-dimensional, $U$ a subspace of $V$ and $S\in\Lin(U,W)$. Prove
+that there is $T\in\Lin(V,W)$ with $Tu=Su$ for all $u\in U$.
+\end{axexercise}
+\solutionhead
+Let $u_1,\dots,u_m$ be a basis of $U$. Extend it to a basis
+$u_1,\dots,u_m,v_1,\dots,v_n$ of $V$ (Axler 2.32), and let $T\in\Lin(V,W)$ be
+the map with
+\[
+  Tu_i=Su_i\quad(i=1,\dots,m),\qquad Tv_j=0\quad(j=1,\dots,n).
+\]
+For $u=a_1u_1+\dots+a_mu_m\in U$,
+\[
+  Tu=a_1\,Su_1+\dots+a_m\,Su_m=Su .
+\]
+
+\begin{axexercise}{3A.14}{Maps into an infinite-dimensional space}
+Let $V$ be finite-dimensional with $\dim V>0$ and let $W$ be
+infinite-dimensional. Prove that $\Lin(V,W)$ is infinite-dimensional.
+\end{axexercise}
+\solutionhead
+By 2A.17 there is a sequence $w_1,w_2,\dots$ in $W$ such that $w_1,\dots,w_m$ is
+independent for every $m$. Let $v_1,\dots,v_n$ be a basis of $V$, with $n\ge1$.
+For each $k$ let $T_k\in\Lin(V,W)$ be the map with
+\[
+  T_kv_1=w_k,\qquad T_kv_2=\dots=T_kv_n=0 .
+\]
+
+Let $m$ be a positive integer and suppose $a_1T_1+\dots+a_mT_m=0$. Apply both
+sides to $v_1$: $a_1w_1+\dots+a_mw_m=0$. So $a_1=\dots=a_m=0$.
+
+Thus $T_1,\dots,T_m$ is independent for every $m$; therefore, by 2A.17,
+$\Lin(V,W)$ is infinite-dimensional.
+
+\begin{axexercise}{3A.15}{Values that cannot be prescribed}
+Let $v_1,\dots,v_m$ be a dependent list in $V$ and let $W\ne\{0\}$. Prove that
+there are $w_1,\dots,w_m\in W$ such that no $T\in\Lin(V,W)$ satisfies $Tv_k=w_k$
+for every $k$.
+\end{axexercise}
+\solutionhead
+Let $a_1v_1+\dots+a_mv_m=0$ with $a_j\ne0$ for some $j$, and let $w\in W$ be a
+non-zero vector. Choose
+\[
+  w_j=w\qquad\text{and}\qquad w_k=0\ \text{ for }k\ne j .
+\]
+If $T\in\Lin(V,W)$ satisfied $Tv_k=w_k$ for every $k$, then
+\[
+  0=T(a_1v_1+\dots+a_mv_m)=a_1w_1+\dots+a_mw_m=a_jw\ne0,
+\]
+a contradiction.
+
+\begin{axexercise}{3A.16}{Two operators that do not commute}
+Let $V$ be finite-dimensional with $\dim V>1$. Prove that there are
+$S,T\in\Lin(V)$ with $ST\ne TS$.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n$ be a basis of $V$, with $n\ge2$. Let $S,T\in\Lin(V)$ be the
+maps with
+\[
+  Sv_1=v_1,\quad Sv_k=0\ (k\ge2),\qquad
+  Tv_1=v_2,\quad Tv_k=0\ (k\ge2).
+\]
+Then
+\[
+  (ST)v_1=Sv_2=0,\qquad(TS)v_1=Tv_1=v_2\ne0 .
+\]
 
 \begin{axexercise}{3A.17}{Two-sided ideals}
-The only two-sided ideals of $\Lin(V)$ are $\{0\}$ and $\Lin(V)$.
+A subspace $\mathcal E$ of $\Lin(V)$ is a \emph{two-sided ideal} if
+$TE\in\mathcal E$ and $ET\in\mathcal E$ for all $E\in\mathcal E$ and
+$T\in\Lin(V)$. Let $V$ be finite-dimensional. Show that the only two-sided
+ideals of $\Lin(V)$ are $\{0\}$ and $\Lin(V)$.
 \end{axexercise}
 \solutionhead
-Let $\mathcal E\ne\{0\}$ be an ideal, $E\in\mathcal E$ non-zero, and $v$
-with $w=Ev\ne0$. Fix a basis $v_1,\dots,v_n$ and let $E_{jk}$ be the map
-sending $v_k$ to $v_j$ and the other basis vectors to $0$. Let $T$ send
-$v_k$ to $v$ and the other basis vectors to $0$, and let $S$ send $w$ to
-$v_j$ and vanish on a complement of $\spn(w)$. Then $SET$ sends $v_k$ to
-$SEv=Sw=v_j$ and every other $v_i$ to $0$: $SET=E_{jk}$. As $\mathcal E$ is
-an ideal, $E_{jk}\in\mathcal E$ for all $j,k$. The $E_{jk}$ span
-$\Lin(V)$ (their matrices are the matrix units), so $\mathcal E=\Lin(V)$.
+$\{0\}$ and $\Lin(V)$ are two-sided ideals. Let $\mathcal E\ne\{0\}$ be a
+two-sided ideal; we show that $\mathcal E=\Lin(V)$.
+
+\emph{Step 1: simple operators that span $\Lin(V)$.} Let $v_1,\dots,v_n$ be a
+basis of $V$. For $j,k\in\{1,\dots,n\}$ let $E_{j,k}\in\Lin(V)$ be the map with
+\[
+  E_{j,k}v_k=v_j,\qquad E_{j,k}v_i=0\ \text{ for }i\ne k .
+\]
+Let $T\in\Lin(V)$ and write $Tv_k=\sum_{j=1}^nA_{j,k}v_j$ for each $k$. The
+maps $T$ and $\sum_{j,k}A_{j,k}E_{j,k}$ have the same value at every $v_k$, so
+they are equal. Hence the $E_{j,k}$ span $\Lin(V)$.
+
+\emph{Step 2: every $E_{j,k}$ is in $\mathcal E$.} Choose $E\in\mathcal E$ with
+$E\ne0$, and $v\in V$ with $w=Ev\ne0$. Let $T\in\Lin(V)$ be the map with
+\[
+  Tv_k=v,\qquad Tv_i=0\ \text{ for }i\ne k .
+\]
+Extend $w$ to a basis of $V$, and let $S\in\Lin(V)$ be the map with $Sw=v_j$
+that is $0$ on the other vectors of this basis. Then
+\[
+  (SET)v_k=S(Ev)=Sw=v_j,\qquad(SET)v_i=0\ \text{ for }i\ne k,
+\]
+so $SET=E_{j,k}$. As $\mathcal E$ is a two-sided ideal, $ET\in\mathcal E$ and
+$S(ET)\in\mathcal E$; that is $E_{j,k}\in\mathcal E$.
+
+\emph{Conclusion.} The subspace $\mathcal E$ contains all $E_{j,k}$, hence their
+span; therefore, by Step~1, $\mathcal E=\Lin(V)$.
 
 \subsection*{Section 3B}
 
-\begin{axexercise}{3B.1}{}
-A linear map with $\dim\operatorname{null}T=3$ and
-$\dim\operatorname{range}T=2$.
+\begin{axexercise}{3B.1}{Dimensions $3$ and $2$}
+Give a linear map $T$ with $\dim\nul T=3$ and $\dim\rng T=2$.
 \end{axexercise}
 \solutionhead
-$T\colon\F^5\to\F^2$, $T(x)=(x_1,x_2)$.
+Let $T\colon\F^5\to\F^2$, $T(x_1,x_2,x_3,x_4,x_5)=(x_1,x_2)$. Its range is
+$\F^2$. Its null space is $\{(0,0,x_3,x_4,x_5)\}$, with the basis $e_3,e_4,e_5$.
 
-\begin{axexercise}{3B.2}{}
-If $\operatorname{range}S\subseteq\operatorname{null}T$, then
-$(ST)^2=0$.
+\begin{axexercise}{3B.2}{Range inside a null space}
+Let $S,T\in\Lin(V)$ with $\rng S\subseteq\nul T$. Prove that $(ST)^2=0$.
 \end{axexercise}
 \solutionhead
-$TS=0$, so $(ST)^2=S(TS)T=0$.
+For every $v\in V$, $Sv\in\rng S\subseteq\nul T$, so $T(Sv)=0$. Hence $TS=0$,
+and
+\[
+  (ST)^2=STST=S(TS)T=0 .
+\]
 
-\begin{axexercise}{3B.3}{}
-For $T(z)=z_1v_1+\dots+z_mv_m$: which properties of $T$ correspond to
-spanning and to independence?
-\end{axexercise}
-\solutionhead
-(a) $v_1,\dots,v_m$ spans $V$ iff $T$ is surjective (the range is the
-span). (b) The list is independent iff $T$ is injective (the null space
-is the set of coefficient lists of linear relations).
+\begin{axexercise}{3B.3}{Lists as linear maps}
+Let $v_1,\dots,v_m$ be a list in $V$ and define $T\in\Lin(\F^m,V)$ by
+$T(z_1,\dots,z_m)=z_1v_1+\dots+z_mv_m$.
 
-\begin{axexercise}{3B.4}{}
-$\{T\in\Lin(\R^5,\R^4):\dim\operatorname{null}T>2\}$ is not a subspace.
-\end{axexercise}
-\solutionhead
-$T_1(x)=(x_1,x_2,0,0)$ and $T_2(x)=(0,0,x_3,x_4)$ have null spaces of
-dimension $3$, but $T_1+T_2$ has null space $\spn(e_5)$, of dimension $1$.
+(a) Which property of $T$ corresponds to $v_1,\dots,v_m$ spanning $V$?
 
-\begin{axexercise}{3B.5--3B.6}{}
-Some $T\in\Lin(\R^4)$ has $\operatorname{range}T=\operatorname{null}T$; no
-$T\in\Lin(\R^5)$ does.
+(b) Which property of $T$ corresponds to $v_1,\dots,v_m$ being independent?
 \end{axexercise}
 \solutionhead
-$T(x)=(x_3,x_4,0,0)$ has range and null space both equal to
-$\spn(e_1,e_2)$. On $\R^5$, equality would give
-$5=\dim\operatorname{null}T+\dim\operatorname{range}T=2\dim
-\operatorname{null}T$, which is impossible.
+(a) $T$ is surjective. Indeed, $\rng T$ is the set of all combinations of
+$v_1,\dots,v_m$, that is $\spn(v_1,\dots,v_m)$. So the list spans $V$ if and
+only if $\rng T=V$.
 
-\begin{axexercise}{3B.7--3B.8}{}
-If $2\le\dim V\le\dim W$, the non-injective maps do not form a subspace;
-if $\dim V\ge\dim W\ge2$, the non-surjective maps do not.
-\end{axexercise}
-\solutionhead
-Let $v_1,\dots,v_n$ and $w_1,\dots,w_m$ be bases.
-(7) $T_1$: $v_1\mapsto0$, $v_k\mapsto w_k$ ($k\ge2$); $T_2$: $v_1\mapsto
-w_1$, $v_k\mapsto0$ ($k\ge2$). Both kill a non-zero vector ($v_1$, resp.\
-$v_2$), but $T_1+T_2$ sends the basis to the independent list
-$w_1,\dots,w_n$ and is injective.
-(8) $T_1$: $v_1\mapsto w_1$, others $\mapsto0$; $T_2$: $v_k\mapsto w_k$
-for $2\le k\le m$, others $\mapsto0$. Their ranges $\spn(w_1)$ and
-$\spn(w_2,\dots,w_m)$ are not $W$, but $T_1+T_2$ has range $W$.
+(b) $T$ is injective. Indeed, $(z_1,\dots,z_m)\in\nul T$ if and only if
+$z_1v_1+\dots+z_mv_m=0$. So the list is independent if and only if
+$\nul T=\{0\}$, that is, if and only if $T$ is injective (Axler 3.15).
 
-\begin{axexercise}{3B.9--3B.10}{}
-An injective map sends independent lists to independent lists; any map
-sends a spanning list of $V$ to a spanning list of its range.
+\begin{axexercise}{3B.4}{Large null spaces}
+Show that $\{T\in\Lin(\R^5,\R^4):\dim\nul T>2\}$ is not a subspace of
+$\Lin(\R^5,\R^4)$.
 \end{axexercise}
 \solutionhead
-If $\sum a_kTv_k=0$ then $T(\sum a_kv_k)=0$, so $\sum a_kv_k=0$ and all
-$a_k=0$. And $Tv=T(\sum a_kv_k)=\sum a_kTv_k$.
+Let
+\[
+  T_1(x_1,\dots,x_5)=(x_1,x_2,0,0),\qquad T_2(x_1,\dots,x_5)=(0,0,x_3,x_4).
+\]
+The null space of $T_1$ has the basis $e_3,e_4,e_5$, that of $T_2$ the basis
+$e_1,e_2,e_5$. So $T_1$ and $T_2$ are in the set.
 
-\begin{axexercise}{3B.11}{}
-There is $U$ with $U\cap\operatorname{null}T=\{0\}$ and
-$\operatorname{range}T=T(U)$.
-\end{axexercise}
-\solutionhead
-Take a complement: $V=\operatorname{null}T\oplus U$ (2.33). For
-$v=x+u$, $Tv=Tu$, so $T(U)=\operatorname{range}T$.
+Their sum is $(T_1+T_2)(x_1,\dots,x_5)=(x_1,x_2,x_3,x_4)$. Its null space is
+$\spn(e_5)$, of dimension $1$; so $T_1+T_2$ is not in the set, which is
+therefore not closed under addition.
 
-\begin{axexercise}{3B.12--3B.14}{}
-(12) $T\colon\F^4\to\F^2$ with null space $\{x_1=5x_2,\ x_3=7x_4\}$ is
-surjective. (13) $T\colon\R^8\to\R^5$ with three-dimensional null space is
-surjective. (14) No $T\colon\F^5\to\F^2$ has null space
-$\{x_1=3x_2,\ x_3=x_4=x_5\}$.
-\end{axexercise}
-\solutionhead
-Rank--nullity in each case. (12) The null space has basis $(5,1,0,0)$,
-$(0,0,7,1)$, so $\dim\operatorname{range}T=4-2=2=\dim\F^2$. (13)
-$\dim\operatorname{range}T=8-3=5$. (14) That space has basis
-$(3,1,0,0,0)$, $(0,0,1,1,1)$, of dimension $2$, which would give a range
-of dimension $3>2$.
+\begin{axexercise}{3B.5--3B.6}{Range equal to null space}
+(5) Give $T\in\Lin(\R^4)$ with $\rng T=\nul T$.
 
-\begin{axexercise}{3B.15}{}
-If some $T\in\Lin(V)$ has finite-dimensional null space and range, $V$ is
-finite-dimensional.
+(6) Prove that no $T\in\Lin(\R^5)$ has $\rng T=\nul T$.
 \end{axexercise}
 \solutionhead
-Let $u_1,\dots,u_k$ be a basis of $\operatorname{null}T$ and choose
-$v_1,\dots,v_r$ with $Tv_1,\dots,Tv_r$ a basis of the range. For $v\in V$,
-$Tv=\sum c_jTv_j$, so $v-\sum c_jv_j\in\operatorname{null}T$. Hence the
-$u_i$ and $v_j$ span $V$.
+(5) Let $T(x_1,x_2,x_3,x_4)=(x_3,x_4,0,0)$. The range is $\{(a,b,0,0)\}$. The
+null space is the set of the vectors with $x_3=x_4=0$, which is the same
+subspace.
 
-\begin{axexercise}{3B.16--3B.18}{}
-For finite-dimensional $V$, $W$: an injective map $V\to W$ exists iff
-$\dim V\le\dim W$; a surjective one iff $\dim V\ge\dim W$; a map with null
-space $U$ iff $\dim U\ge\dim V-\dim W$.
-\end{axexercise}
-\solutionhead
-The ``only if'' parts are rank--nullity:
-$\dim V=\dim\operatorname{null}T+\dim\operatorname{range}T$, with
-$\dim\operatorname{range}T\le\dim W$. For the ``if'' parts, let
-$v_1,\dots,v_n$, $w_1,\dots,w_m$ be bases. If $n\le m$, $v_k\mapsto w_k$ is
-injective; if $n\ge m$, $v_k\mapsto w_k$ ($k\le m$), $v_k\mapsto0$
-($k>m$), is surjective. For (18), extend a basis $u_1,\dots,u_l$ of $U$ to
-a basis $u_1,\dots,u_l,x_1,\dots,x_r$ of $V$, where $r=n-l\le m$, and let
-$T$ kill the $u_i$ and send $x_j$ to $w_j$; then
-$\operatorname{null}T=U$, as in the book's
-Exercise~\bookref{linear-maps:exr:prescribed}.
+(6) If $\rng T=\nul T$, then the fundamental theorem of linear maps (Axler 3.21)
+gives
+\[
+  5=\dim\nul T+\dim\rng T=2\dim\nul T,
+\]
+which is impossible, because $5$ is odd.
 
-\begin{axexercise}{3B.19--3B.20}{}
-For $W$ finite-dimensional: $T$ is injective iff $ST=\id_V$ for some
-$S$; surjective iff $TS=\id_W$ for some $S$.
+\begin{axexercise}{3B.7}{Maps that are not injective}
+Let $V$ and $W$ be finite-dimensional with $2\le\dim V\le\dim W$. Show that
+$\{T\in\Lin(V,W):T\text{ is not injective}\}$ is not a subspace of $\Lin(V,W)$.
 \end{axexercise}
 \solutionhead
-If $ST=\id_V$, $T$ is injective; if $TS=\id_W$, every $w=T(Sw)$ is in the
-range. (19) If $T$ is injective, $T\colon V\to\operatorname{range}T$ is a
-bijection onto a subspace of $W$, so $V$ is finite-dimensional, and the
-book's Exercise~\bookref{linear-maps:exr:one-sided}(a) applies: send
-$Tv_k\mapsto v_k$ for a basis $(v_k)$ of $V$ and $0$ on a complement of
-the range. (20) If $T$ is surjective, choose $v_j$ with $Tv_j=w_j$ for a
-basis $(w_j)$ of $W$, and let $Sw_j=v_j$; then $TS$ and $\id_W$ agree on a
-basis. This needs no finiteness of $V$.
+Let $v_1,\dots,v_n$ be a basis of $V$ and $w_1,\dots,w_m$ a basis of $W$, so
+that $2\le n\le m$. Let $T_1,T_2\in\Lin(V,W)$ be the maps with
+\begin{align*}
+  T_1v_1&=0,&T_1v_k&=w_k\quad(k=2,\dots,n),\\
+  T_2v_1&=w_1,&T_2v_k&=0\quad(k=2,\dots,n).
+\end{align*}
+They are not injective: $T_1v_1=0$ and $T_2v_2=0$.
 
-\begin{axexercise}{3B.21}{}
-$\dim\{v:Tv\in U\}=\dim\operatorname{null}T+\dim(U\cap
-\operatorname{range}T)$.
-\end{axexercise}
-\solutionhead
-$V_U=\{v:Tv\in U\}$ contains $0$ and is closed under the operations, as
-$U$ is. The restriction $T|_{V_U}$ has null space $\operatorname{null}T$
-(contained in $V_U$, since $0\in U$) and range $U\cap\operatorname{range}T$
-(a vector of $U\cap\operatorname{range}T$ is some $Tv$, and then
-$v\in V_U$). Apply rank--nullity to $T|_{V_U}$.
+But $(T_1+T_2)v_k=w_k$ for $k=1,\dots,n$, so
+\[
+  (T_1+T_2)(a_1v_1+\dots+a_nv_n)=a_1w_1+\dots+a_nw_n .
+\]
+This is $0$ only if all $a_k$ are $0$. So $T_1+T_2$ is injective, and the set
+is not closed under addition.
 
-\begin{axexercise}{3B.22--3B.23}{}
-$\dim\operatorname{null}ST\le\dim\operatorname{null}S+\dim
-\operatorname{null}T$ and $\dim\operatorname{range}ST\le\min(\dim
-\operatorname{range}S,\dim\operatorname{range}T)$.
+\begin{axexercise}{3B.8}{Maps that are not surjective}
+Let $V$ and $W$ be finite-dimensional with $\dim V\ge\dim W\ge2$. Show that
+$\{T\in\Lin(V,W):T\text{ is not surjective}\}$ is not a subspace of $\Lin(V,W)$.
 \end{axexercise}
 \solutionhead
-(22) $\operatorname{null}ST=\{u:Tu\in\operatorname{null}S\}$, so by 3B.21,
-its dimension is $\dim\operatorname{null}T+\dim(\operatorname{null}S\cap
-\operatorname{range}T)\le\dim\operatorname{null}T+\dim\operatorname{null}
-S$. (23) The book's Exercise~\bookref{linear-maps:exr:rank-product}:
-$\operatorname{range}ST\subseteq\operatorname{range}S$, and
-$\operatorname{range}ST=S(\operatorname{range}T)$ has dimension at most
-$\dim\operatorname{range}T$ (3B.10).
+Let $v_1,\dots,v_n$ be a basis of $V$ and $w_1,\dots,w_m$ a basis of $W$, so
+that $n\ge m\ge2$. Let $T_1,T_2\in\Lin(V,W)$ be the maps with
+\begin{align*}
+  T_1v_1&=w_1,&T_1v_k&=0\quad(k\ne1),\\
+  T_2v_k&=w_k\quad(k=2,\dots,m),&T_2v_k&=0\quad(k=1\text{ and }k>m).
+\end{align*}
+The ranges are $\spn(w_1)$ and $\spn(w_2,\dots,w_m)$, of dimensions $1$ and
+$m-1$. Both are smaller than $m$, so $T_1$ and $T_2$ are not surjective.
 
-\begin{axexercise}{3B.24}{}
-(a) If $\dim V=5$ and $ST=0$, then $\dim\operatorname{range}TS\le2$.
-(b) An example with equality.
-\end{axexercise}
-\solutionhead
-(a) $ST=0$ means $\operatorname{range}T\subseteq\operatorname{null}S$, so
-$r_T\le5-r_S$, where $r$ denotes the rank. By 3B.23,
-$\dim\operatorname{range}TS\le\min(r_T,r_S)$, and two non-negative
-integers with sum at most $5$ have minimum at most $2$.
-(b) On $\F^5$ let $Te_3=e_1$, $Te_4=e_2$, $T=0$ on $e_1,e_2,e_5$; and
-$Se_3=e_3$, $Se_4=e_4$, $S=0$ on $e_1,e_2,e_5$. Then $S$ kills
-$\operatorname{range}T=\spn(e_1,e_2)$, so $ST=0$, while $TS$ sends $e_3,e_4$
-to $e_1,e_2$: rank $2$.
+But $(T_1+T_2)v_k=w_k$ for $k=1,\dots,m$. So the range of $T_1+T_2$ contains the
+basis of $W$, and $T_1+T_2$ is surjective. The set is not closed under addition.
 
-\begin{axexercise}{3B.25--3B.26}{Factorisations}
-(25) For $W$ finite-dimensional: $\operatorname{null}S\subseteq
-\operatorname{null}T$ iff $T=ES$ for some $E\in\Lin(W)$. (26) For $V$
-finite-dimensional: $\operatorname{range}S\subseteq\operatorname{range}T$
-iff $S=TE$ for some $E\in\Lin(V)$.
+\begin{axexercise}{3B.9}{Injective maps keep independence}
+Let $T\in\Lin(V,W)$ be injective and $v_1,\dots,v_n$ independent in $V$. Prove
+that $Tv_1,\dots,Tv_n$ is independent in $W$.
 \end{axexercise}
 \solutionhead
-The ``if'' parts are clear. (25) Define $E$ on $\operatorname{range}S$ by
-$E(Sv)=Tv$: well defined, because $Sv=Sv'$ implies $v-v'\in
-\operatorname{null}S\subseteq\operatorname{null}T$; linear; then extend it
-to $W$ by $0$ on a complement of $\operatorname{range}S$ (3A.13). Then
-$ES=T$. (26) For a basis $v_1,\dots,v_n$ of $V$, $Sv_k\in
-\operatorname{range}T$: choose $u_k$ with $Tu_k=Sv_k$ and let $Ev_k=u_k$.
-Then $TE$ and $S$ agree on a basis.
+Suppose $a_1\,Tv_1+\dots+a_n\,Tv_n=0$. Then $T(a_1v_1+\dots+a_nv_n)=0$, so
+$a_1v_1+\dots+a_nv_n\in\nul T=\{0\}$ (Axler 3.15). As $v_1,\dots,v_n$ is
+independent, all $a_k$ are $0$.
 
-\begin{axexercise}{3B.27}{}
-If $P^2=P$, then $V=\operatorname{null}P\oplus\operatorname{range}P$.
+\begin{axexercise}{3B.10}{Images of a spanning list}
+Let $v_1,\dots,v_n$ span $V$ and $T\in\Lin(V,W)$. Show that $Tv_1,\dots,Tv_n$
+spans $\rng T$.
 \end{axexercise}
 \solutionhead
-$v=(v-Pv)+Pv$ with $P(v-Pv)=Pv-P^2v=0$. If $v=Pw$ is also in
-$\operatorname{null}P$, then $0=Pv=P^2w=Pw=v$. (Compare the book's
-Exercise~\bookref{triangular:exr:projection}; the argument here needs no
-finite dimension.)
+The vectors $Tv_1,\dots,Tv_n$ are in $\rng T$. Let $w\in\rng T$. Then $w=Tv$
+for some $v\in V$, and $v=a_1v_1+\dots+a_nv_n$ for some scalars $a_k$. So
+\[
+  w=a_1\,Tv_1+\dots+a_n\,Tv_n .
+\]
 
-\begin{axexercise}{3B.28--3B.29}{}
-(28) If $\deg Dp=\deg p-1$ for every non-constant $p$, then $D$ is
-surjective on $\Poly(\R)$. (29) Every $p$ is $5q''+3q'$ for some $q$.
+\begin{axexercise}{3B.11}{A subspace that gives the whole range}
+Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that there is a
+subspace $U$ of $V$ with
+\[
+  U\cap\nul T=\{0\}\qquad\text{and}\qquad\rng T=\{Tu:u\in U\}.
+\]
 \end{axexercise}
 \solutionhead
-(28) We show by induction on $m\ge0$ that $\Poly_m(\R)\subseteq
-\operatorname{range}D$. $Dx$ is a non-zero constant, so its multiples give
-all constants. Assume $\Poly_{m-1}(\R)\subseteq\operatorname{range}D$ and
-let $\deg q=m$; $Dx^{m+1}$ has degree $m$, with leading coefficient
-$a\ne0$, so $q-\frac caDx^{m+1}$ (with $c$ the leading coefficient of $q$)
-has degree less than $m$ and lies in the range; hence so does $q$.
-(29) $q\mapsto5q''+3q'$ is linear, and for $\deg q=k\ge1$ the term $3q'$
-has degree $k-1$ while $5q''$ has degree at most $k-2$; apply (28).
+By Axler 2.33 there is a subspace $U$ of $V$ with $V=\nul T\oplus U$. The sum is
+direct, so $U\cap\nul T=\{0\}$ (Axler 1.46).
 
-\begin{axexercise}{3B.30}{}
-If $\varphi\ne0$ is a linear form and $\varphi(u)\ne0$, then
-$V=\operatorname{null}\varphi\oplus\spn(u)$.
-\end{axexercise}
-\solutionhead
-$v=\bigl(v-\frac{\varphi(v)}{\varphi(u)}u\bigr)+\frac{\varphi(v)}{\varphi(u)}
-u$, with the first term in the null space. If $au\in\operatorname{null}
-\varphi$, $a\varphi(u)=0$, so $a=0$.
+Every $Tu$ with $u\in U$ is in $\rng T$. Conversely, let $w=Tv\in\rng T$. Write
+$v=x+u$ with $x\in\nul T$ and $u\in U$. Then
+\[
+  w=Tx+Tu=0+Tu=Tu .
+\]
+So $\rng T=\{Tu:u\in U\}$.
 
-\begin{axexercise}{3B.31}{}
-There is $T$ with $\operatorname{null}T=X$ and $\operatorname{range}T=Y$
-iff $\dim X+\dim Y=\dim V$.
-\end{axexercise}
-\solutionhead
-``Only if'' is rank--nullity. ``If'': extend a basis
-$x_1,\dots,x_l$ of $X$ to a basis of $V$ by vectors $v_1,\dots,v_r$;
-then $r=\dim Y$. With a basis $y_1,\dots,y_r$ of $Y$, let $Tx_i=0$ and
-$Tv_j=y_j$. The range is $Y$, and $T(\sum a_ix_i+\sum b_jv_j)=\sum b_jy_j=0$
-iff all $b_j=0$, so the null space is $X$.
+\Needspace{20\baselineskip}
+\Cref{ax3:fig:complement} shows an example, $T\colon\R^2\to\R$,
+$T(x,y)=2x-y$. The null space is the line $y=2x$, and $U$ is the $x$-axis. The
+vector $v=(\frac52,1)$ is $(\frac12,1)+(2,0)$, and $Tv=5-1=4=T(2,0)$.
 
-\begin{axexercise}{3B.32}{}
-If $\dim V>1$ and $\varphi\colon\Lin(V)\to\F$ is linear with
-$\varphi(ST)=\varphi(S)\varphi(T)$, then $\varphi=0$.
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[blue!70!black,very thick] (-1.2,0) -- (4.2,0) node[right] {$U$};
+  \draw[red!70!black,very thick] (-0.6,-1.2) -- (1.3,2.6)
+    node[left=2pt] {$\nul T$};
+  \draw[dashed] (1.5,-1) -- (3.2,2.4) node[right] {$T=4$};
+  \draw[dotted,thick] (0.5,1) -- (2.5,1);
+  \draw[->,very thick] (0,0) -- (2.5,1);
+  \node[right] at (2.55,0.95) {$v$};
+  \fill[red!70!black] (0.5,1) circle (1.8pt)
+    node[left] {$(\frac12,1)$};
+  \fill[blue!70!black] (2,0) circle (1.8pt)
+    node[below right] {$u=(2,0)$};
+  \fill (0,0) circle (1.4pt) node[below right] {$0$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \draw[->] (-1.2,0) -- (5.4,0) node[below] {$\R$};
+  \draw (0,0.1) -- (0,-0.1) node[below] {$0$};
+  \fill (4,0) circle (1.8pt) node[above] {$Tv=Tu=4$};
+  \path (0,-1.9);
+\end{tikzpicture}
+\caption{The map $T(x,y)=2x-y$ of 3B.11. Left: the null space (red), a
+complement $U$ of it (blue), and the line (dashed) through $v$ parallel to the
+null space, on which $T$ has the value $4$. This line meets $U$ in $u$. Right:
+the common value of $T$ at $v$ and at $u$.}
+\label{ax3:fig:complement}
+\end{figure}
+
+\begin{axexercise}{3B.12}{A map from $\F^4$ to $\F^2$}
+Let $T$ be a linear map from $\F^4$ to $\F^2$ with
+$\nul T=\{(x_1,x_2,x_3,x_4)\in\F^4:x_1=5x_2\text{ and }x_3=7x_4\}$. Prove that
+$T$ is surjective.
 \end{axexercise}
 \solutionhead
-$\operatorname{null}\varphi$ is a two-sided ideal: if $\varphi(E)=0$,
-then $\varphi(TE)=\varphi(T)\varphi(E)=0$ and likewise $\varphi(ET)=0$. If
-$\varphi\ne0$, its null space has dimension $n^2-1\ge3$ (with $n=\dim
-V\ge2$), so it is neither $\{0\}$ nor $\Lin(V)$, contradicting 3A.17.
+A vector of $\nul T$ is $(5x_2,x_2,7x_4,x_4)=x_2(5,1,0,0)+x_4(0,0,7,1)$. So the
+list $(5,1,0,0),(0,0,7,1)$ spans $\nul T$. It is independent, since neither
+vector is a multiple of the other. Hence $\dim\nul T=2$, and by Axler 3.21
+\[
+  \dim\rng T=4-2=2=\dim\F^2 .
+\]
+Therefore, by Axler 2.39, $\rng T=\F^2$.
+
+\begin{axexercise}{3B.13}{A map from $\R^8$ to $\R^5$}
+Let $U$ be a three-dimensional subspace of $\R^8$ and $T$ a linear map from
+$\R^8$ to $\R^5$ with $\nul T=U$. Prove that $T$ is surjective.
+\end{axexercise}
+\solutionhead
+By Axler 3.21, $\dim\rng T=8-3=5=\dim\R^5$. So $\rng T=\R^5$ (Axler 2.39).
+
+\begin{axexercise}{3B.14}{An impossible null space}
+Prove that no linear map from $\F^5$ to $\F^2$ has the null space
+$\{(x_1,x_2,x_3,x_4,x_5)\in\F^5:x_1=3x_2\text{ and }x_3=x_4=x_5\}$.
+\end{axexercise}
+\solutionhead
+A vector of this subspace is
+$(3x_2,x_2,x_3,x_3,x_3)=x_2(3,1,0,0,0)+x_3(0,0,1,1,1)$. The two vectors
+$(3,1,0,0,0)$ and $(0,0,1,1,1)$ span it, and neither is a multiple of the
+other; so its dimension is $2$.
+
+A linear map $T\colon\F^5\to\F^2$ with this null space would have
+$\dim\rng T=5-2=3$. But $\rng T$ is a subspace of $\F^2$, of dimension at most
+$2$.
+
+\paragraph{A lemma for 3B.15 and later exercises.} The proof of the fundamental
+theorem of linear maps starts from a basis of $\nul T$ and extends it. Often it
+is better to start from a basis of $\rng T$.
+
+\begin{lemma}[Bases of the null space and of the range together]
+\label{ax3:lem:null-range}
+Let $T\in\Lin(V,W)$ have a finite-dimensional null space and a
+finite-dimensional range. Let $u_1,\dots,u_k$ be a basis of $\nul T$, and let
+$v_1,\dots,v_r\in V$ be such that $Tv_1,\dots,Tv_r$ is a basis of $\rng T$. Then
+\[
+  u_1,\dots,u_k,v_1,\dots,v_r
+\]
+is a basis of $V$.
+\end{lemma}
+
+\begin{proof}
+\emph{It spans $V$.} Let $v\in V$. As $Tv\in\rng T$, there are scalars $c_j$
+with $Tv=c_1\,Tv_1+\dots+c_r\,Tv_r$. Then
+\[
+  T(v-c_1v_1-\dots-c_rv_r)=0 ,
+\]
+so $v-c_1v_1-\dots-c_rv_r$ is in $\nul T$ and is a combination of
+$u_1,\dots,u_k$. Hence $v$ is a combination of the list.
+
+\emph{It is independent.} Suppose
+$a_1u_1+\dots+a_ku_k+b_1v_1+\dots+b_rv_r=0$. Apply $T$; the vectors $u_i$ are
+sent to $0$, so $b_1\,Tv_1+\dots+b_r\,Tv_r=0$, and all $b_j=0$. What remains is
+$a_1u_1+\dots+a_ku_k=0$, so all $a_i=0$.
+\end{proof}
+
+\begin{axexercise}{3B.15}{Finite-dimensional null space and range}
+Suppose there is a linear map on $V$ whose null space and range are both
+finite-dimensional. Prove that $V$ is finite-dimensional.
+\end{axexercise}
+\solutionhead
+Let $T$ be this map. Choose a basis $u_1,\dots,u_k$ of $\nul T$ and a basis
+$w_1,\dots,w_r$ of $\rng T$, and for each $j$ a vector $v_j\in V$ with
+$Tv_j=w_j$. By \cref{ax3:lem:null-range}, $u_1,\dots,u_k,v_1,\dots,v_r$ is a
+basis of $V$. So $V$ is spanned by a list.
+
+\begin{axexercise}{3B.16}{When is there an injective map?}
+Let $V$ and $W$ be finite-dimensional. Prove that there is an injective linear
+map from $V$ to $W$ if and only if $\dim V\le\dim W$.
+\end{axexercise}
+\solutionhead
+If $\dim V>\dim W$, no linear map from $V$ to $W$ is injective (Axler 3.22).
+
+Conversely, let $n=\dim V\le m=\dim W$, and let $v_1,\dots,v_n$ and
+$w_1,\dots,w_m$ be bases of $V$ and $W$. Let $T\in\Lin(V,W)$ be the map with
+$Tv_k=w_k$ for $k=1,\dots,n$. If
+\[
+  T(a_1v_1+\dots+a_nv_n)=a_1w_1+\dots+a_nw_n=0,
+\]
+then all $a_k=0$. So $\nul T=\{0\}$, and $T$ is injective.
+
+\begin{axexercise}{3B.17}{When is there a surjective map?}
+Let $V$ and $W$ be finite-dimensional. Prove that there is a surjective linear
+map from $V$ onto $W$ if and only if $\dim V\ge\dim W$.
+\end{axexercise}
+\solutionhead
+If $\dim V<\dim W$, no linear map from $V$ to $W$ is surjective (Axler 3.24).
+
+Conversely, let $n=\dim V\ge m=\dim W$, and let $v_1,\dots,v_n$ and
+$w_1,\dots,w_m$ be bases of $V$ and $W$. Let $T\in\Lin(V,W)$ be the map with
+\[
+  Tv_k=w_k\ \text{ for }k\le m,\qquad Tv_k=0\ \text{ for }k>m .
+\]
+Its range contains $w_1,\dots,w_m$, which span $W$; so $T$ is surjective.
+
+\begin{axexercise}{3B.18}{A prescribed null space}
+Let $V$ and $W$ be finite-dimensional and let $U$ be a subspace of $V$. Prove
+that there is $T\in\Lin(V,W)$ with $\nul T=U$ if and only if
+$\dim U\ge\dim V-\dim W$.
+\end{axexercise}
+\solutionhead
+\emph{If $\nul T=U$}, then by Axler 3.21
+\[
+  \dim U=\dim V-\dim\rng T\ge\dim V-\dim W .
+\]
+
+\emph{Conversely}, let $\dim U\ge\dim V-\dim W$. Extend a
+basis $u_1,\dots,u_l$ of $U$ to a basis
+\[
+  u_1,\dots,u_l,x_1,\dots,x_r
+\]
+of $V$. Then
+\[
+  r=\dim V-\dim U\le\dim W ,
+\]
+so $W$ contains an independent list $w_1,\dots,w_r$ (the first $r$ vectors of a
+basis). Let $T\in\Lin(V,W)$ be the map with $Tu_i=0$ and $Tx_j=w_j$. Then
+\[
+  T(a_1u_1+\dots+a_lu_l+b_1x_1+\dots+b_rx_r)=b_1w_1+\dots+b_rw_r .
+\]
+This is $0$ if and only if all $b_j$ are $0$, that is, if and only if the
+vector is in $\spn(u_1,\dots,u_l)=U$. Hence $\nul T=U$.
+
+\begin{axexercise}{3B.19}{Injective maps and left inverses}
+Let $W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that $T$ is injective
+if and only if there is $S\in\Lin(W,V)$ such that $ST$ is the identity operator
+on $V$.
+\end{axexercise}
+\solutionhead
+\emph{If $ST=\id$} and $Tv=0$, then $v=S(Tv)=S(0)=0$. So $\nul T=\{0\}$ and $T$
+is injective.
+
+\emph{Conversely, let $T$ be injective.} The range of $T$ is a subspace of the
+finite-dimensional space $W$. Let $w_1,\dots,w_r$ be a basis of $\rng T$,
+extended to a basis $w_1,\dots,w_r,y_1,\dots,y_s$ of $W$. For each $k$ choose
+$v_k\in V$ with $Tv_k=w_k$. Let $S\in\Lin(W,V)$ be the map with
+\[
+  Sw_k=v_k,\qquad Sy_j=0 .
+\]
+
+Let $v\in V$. Write $Tv=c_1w_1+\dots+c_rw_r=T(c_1v_1+\dots+c_rv_r)$. As $T$ is
+injective, $v=c_1v_1+\dots+c_rv_r$. So
+\[
+  S(Tv)=c_1v_1+\dots+c_rv_r=v .
+\]
+Hence $ST$ is the identity operator on $V$.
+
+\begin{axexercise}{3B.20}{Surjective maps and right inverses}
+Let $W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that $T$ is surjective
+if and only if there is $S\in\Lin(W,V)$ such that $TS$ is the identity operator
+on $W$.
+\end{axexercise}
+\solutionhead
+\emph{If $TS=\id$}, then every $w\in W$ is $T(Sw)$, a vector of $\rng T$. So
+$T$ is surjective.
+
+\emph{Conversely, let $T$ be surjective.} Let $w_1,\dots,w_m$ be a basis of
+$W$, and for each $k$ choose $v_k\in V$ with $Tv_k=w_k$. Let $S\in\Lin(W,V)$ be
+the map with $Sw_k=v_k$. Then
+\[
+  (TS)w_k=Tv_k=w_k\qquad(k=1,\dots,m).
+\]
+So $TS$ and $\id$ agree on a basis of $W$; hence $TS=\id$.
+
+\begin{axexercise}{3B.21}{The dimension of a preimage}
+Let $V$ be finite-dimensional, $T\in\Lin(V,W)$ and $U$ a subspace of $W$. Prove
+that $\{v\in V:Tv\in U\}$ is a subspace of $V$ and that
+\[
+  \dim\{v\in V:Tv\in U\}=\dim\nul T+\dim(U\cap\rng T).
+\]
+\end{axexercise}
+\solutionhead
+Let $X=\{v\in V:Tv\in U\}$.
+
+\emph{$X$ is a subspace.} We have $T0=0\in U$, so $0\in X$. If $v,w\in X$ and
+$a\in\F$, then $T(v+w)=Tv+Tw\in U$ and $T(av)=a\,Tv\in U$, so $v+w\in X$ and
+$av\in X$.
+
+\emph{The dimension.} Let $R\colon X\to W$, $Rv=Tv$, be the restriction of $T$
+to $X$. By Axler 3.21, $\dim X=\dim\nul R+\dim\rng R$.
+
+The null space of $R$ is $\nul T$: a vector $v$ with $Tv=0$ is in $X$, because
+$0\in U$.
+
+The range of $R$ is $U\cap\rng T$. By the definition of $X$, every $Rv$ is in
+$U$ and in $\rng T$. Conversely, a vector of $U\cap\rng T$ is $Tv$ for some
+$v\in V$, and $Tv\in U$ says that $v\in X$.
+
+The formula follows.
+
+\begin{axexercise}{3B.22}{The null space of a product}
+Let $U$ and $V$ be finite-dimensional, $S\in\Lin(V,W)$ and $T\in\Lin(U,V)$.
+Prove that
+\[
+  \dim\nul ST\le\dim\nul S+\dim\nul T .
+\]
+\end{axexercise}
+\solutionhead
+We have $\nul ST=\{u\in U:Tu\in\nul S\}$. Apply 3B.21 to the map $T\colon U\to
+V$ and the subspace $\nul S$ of $V$:
+\[
+  \dim\nul ST=\dim\nul T+\dim(\nul S\cap\rng T)\le\dim\nul T+\dim\nul S .
+\]
+
+\begin{axexercise}{3B.23}{The range of a product}
+Let $U$ and $V$ be finite-dimensional, $S\in\Lin(V,W)$ and $T\in\Lin(U,V)$.
+Prove that
+\[
+  \dim\rng ST\le\min\{\dim\rng S,\ \dim\rng T\}.
+\]
+\end{axexercise}
+\solutionhead
+\emph{The bound by $\dim\rng S$.} Every $(ST)u=S(Tu)$ is in $\rng S$. So
+$\rng ST\subseteq\rng S$, and $\dim\rng ST\le\dim\rng S$ (Axler 2.37).
+
+\emph{The bound by $\dim\rng T$.} Let $R\colon\rng T\to W$, $Rv=Sv$, be the
+restriction of $S$ to $\rng T$. Its range is $\{S(Tu):u\in U\}=\rng ST$. By
+Axler 3.21,
+\[
+  \dim\rng ST=\dim\rng T-\dim\nul R\le\dim\rng T .
+\]
+(This is the book's Exercise~\bookref{linear-maps:exr:rank-product}.)
+
+\begin{axexercise}{3B.24}{A product equal to zero}
+(a) Let $\dim V=5$ and $S,T\in\Lin(V)$ with $ST=0$. Prove that $\dim\rng
+TS\le2$.
+
+(b) Give $S,T\in\Lin(\F^5)$ with $ST=0$ and $\dim\rng TS=2$.
+\end{axexercise}
+\solutionhead
+(a) As $S(Tv)=0$ for every $v$, we have $\rng T\subseteq\nul S$. So
+\[
+  \dim\rng T\le\dim\nul S=5-\dim\rng S,\qquad\text{that is}\qquad
+  \dim\rng S+\dim\rng T\le5 .
+\]
+Hence at least one of the integers $\dim\rng S$, $\dim\rng T$ is at most $2$. By
+3B.23, applied to the product $TS$, $\dim\rng TS$ is at most the smaller of the
+two; so $\dim\rng TS\le2$.
+
+(b) Let $S,T\in\Lin(\F^5)$ be the maps with
+\[
+\begin{array}{c|ccccc}
+  &e_1&e_2&e_3&e_4&e_5\\\hline
+  S&0&0&e_3&e_4&0\\
+  T&0&0&e_1&e_2&0
+\end{array}
+\]
+The values of $T$ on the basis are $0$, $e_1$, $e_2$, and $S$ sends all three
+to $0$; so $ST=0$. On the other side
+\[
+  TSe_3=Te_3=e_1,\qquad TSe_4=Te_4=e_2,\qquad TSe_1=TSe_2=TSe_5=0 ,
+\]
+so $\rng TS=\spn(e_1,e_2)$, of dimension $2$.
+
+\begin{axexercise}{3B.25}{Factoring on the left}
+Let $W$ be finite-dimensional and $S,T\in\Lin(V,W)$. Prove that
+$\nul S\subseteq\nul T$ if and only if there is $E\in\Lin(W)$ with $T=ES$.
+\end{axexercise}
+\solutionhead
+\emph{If $T=ES$} and $Sv=0$, then $Tv=E(Sv)=E(0)=0$. So $\nul S\subseteq\nul T$.
+
+\emph{Conversely, let $\nul S\subseteq\nul T$.} We want $E(Sv)=Tv$, so we begin
+with the subspace $\rng S$ of $W$. Define
+\[
+  E_0\colon\rng S\to W,\qquad E_0(Sv)=Tv .
+\]
+
+This is well defined: if $Sv=Su$, then $v-u\in\nul S\subseteq\nul T$, so
+$Tv=Tu$.
+
+It is linear: for $v,u\in V$ and $a\in\F$,
+\begin{gather*}
+  E_0(Sv+Su)=E_0(S(v+u))=T(v+u)=Tv+Tu=E_0(Sv)+E_0(Su),\\
+  E_0(a\,Sv)=E_0(S(av))=T(av)=a\,Tv=a\,E_0(Sv).
+\end{gather*}
+
+As $W$ is finite-dimensional, $E_0$ extends to a map $E\in\Lin(W)$ (3A.13). Then
+$E(Sv)=E_0(Sv)=Tv$ for every $v\in V$, that is $ES=T$.
+
+\begin{axexercise}{3B.26}{Factoring on the right}
+Let $V$ be finite-dimensional and $S,T\in\Lin(V,W)$. Prove that
+$\rng S\subseteq\rng T$ if and only if there is $E\in\Lin(V)$ with $S=TE$.
+\end{axexercise}
+\solutionhead
+\emph{If $S=TE$}, then every $Sv=T(Ev)$ is in $\rng T$.
+
+\emph{Conversely, let $\rng S\subseteq\rng T$.} Let $v_1,\dots,v_n$ be a basis
+of $V$. Each $Sv_k$ is in $\rng T$; choose $u_k\in V$ with $Tu_k=Sv_k$. Let
+$E\in\Lin(V)$ be the map with $Ev_k=u_k$. Then $(TE)v_k=Tu_k=Sv_k$ for every
+$k$. So $TE$ and $S$ agree on a basis; hence $TE=S$.
+
+\begin{axexercise}{3B.27}{Projections}
+Let $P\in\Lin(V)$ with $P^2=P$. Prove that $V=\nul P\oplus\rng P$.
+\end{axexercise}
+\solutionhead
+\emph{The sum is $V$.} For $v\in V$,
+\[
+  v=(v-Pv)+Pv,\qquad P(v-Pv)=Pv-P^2v=Pv-Pv=0,
+\]
+so $v-Pv\in\nul P$ and $Pv\in\rng P$.
+
+\emph{The intersection is $\{0\}$.} Let $v\in\nul P\cap\rng P$. Then $v=Pu$ for
+some $u\in V$, and
+\[
+  v=Pu=P^2u=P(Pu)=Pv=0 .
+\]
+
+Hence $V=\nul P\oplus\rng P$ (Axler 1.46). The dimension of $V$ was not used,
+so $V$ may be infinite-dimensional. (Compare the book's
+Exercise~\bookref{triangular:exr:projection}.)
+
+\begin{axexercise}{3B.28}{A map that lowers the degree by one}
+Let $D\in\Lin(\Poly(\R))$ be such that $\deg Dp=(\deg p)-1$ for every
+non-constant $p\in\Poly(\R)$. Prove that $D$ is surjective.
+\end{axexercise}
+\solutionhead
+We show by induction on $m\ge0$ that $\Poly_m(\R)\subseteq\rng D$. Every
+polynomial is in some $\Poly_m(\R)$, so this proves that $\rng D=\Poly(\R)$.
+
+\emph{$m=0$.} The polynomial $x$ has degree $1$, so $Dx$ has degree $0$: it is a
+constant $a\ne0$. For every $c\in\R$ the constant $c$ is $D\bigl(\frac
+cax\bigr)$.
+
+\emph{From $m-1$ to $m$, for $m\ge1$.} Suppose $\Poly_{m-1}(\R)\subseteq\rng
+D$, and let $q\in\Poly_m(\R)$. Let $c$ be the coefficient of $x^m$ in $q$. The
+polynomial $D(x^{m+1})$ has degree $m$; let $a\ne0$ be its coefficient of
+$x^m$. In
+\[
+  r=q-\frac caD(x^{m+1})
+\]
+the coefficient of $x^m$ is $c-\frac caa=0$, so $r\in\Poly_{m-1}(\R)$, and by
+the induction hypothesis $r=Dp$ for some $p$. Hence
+\[
+  q=Dp+\frac caD(x^{m+1})=D\Bigl(p+\frac cax^{m+1}\Bigr)\in\rng D .
+\]
+
+\begin{axexercise}{3B.29}{A differential equation for polynomials}
+Let $p\in\Poly(\R)$. Prove that there is $q\in\Poly(\R)$ with $5q''+3q'=p$.
+\end{axexercise}
+\solutionhead
+Let $D\in\Lin(\Poly(\R))$, $Dq=5q''+3q'$. Let $q$ have degree $k\ge1$. Then
+$3q'$ has degree $k-1$. The polynomial $5q''$ is $0$ or has degree $k-2$. So
+$Dq$ has degree $k-1$.
+
+By 3B.28, $D$ is surjective; so there is $q$ with $Dq=p$.
+
+\begin{axexercise}{3B.30}{A linear functional splits the space}
+Let $\varphi\in\Lin(V,\F)$ and let $u\in V$ with $u\notin\nul\varphi$. Prove
+that $V=\nul\varphi\oplus\{au:a\in\F\}$.
+\end{axexercise}
+\solutionhead
+We have $\varphi(u)\ne0$. For $v\in V$,
+\[
+  v=\Bigl(v-\frac{\varphi(v)}{\varphi(u)}u\Bigr)
+  +\frac{\varphi(v)}{\varphi(u)}u .
+\]
+The first vector is in $\nul\varphi$, since
+$\varphi(v)-\frac{\varphi(v)}{\varphi(u)}\varphi(u)=0$, and the second is a
+multiple of $u$. So $V$ is the sum of the two subspaces.
+
+If $au\in\nul\varphi$, then $a\varphi(u)=0$, so $a=0$ and $au=0$. So the
+intersection is $\{0\}$, and the sum is direct (Axler 1.46).
+
+\begin{axexercise}{3B.31}{Prescribed null space and range}
+Let $V$ be finite-dimensional, $X$ a subspace of $V$ and $Y$ a
+finite-dimensional subspace of $W$. Prove that there is $T\in\Lin(V,W)$ with
+$\nul T=X$ and $\rng T=Y$ if and only if $\dim X+\dim Y=\dim V$.
+\end{axexercise}
+\solutionhead
+If $T$ exists, the equality of the dimensions is Axler 3.21.
+
+Conversely, let $\dim X+\dim Y=\dim V$. Extend a
+basis $x_1,\dots,x_l$ of $X$ to a basis
+\[
+  x_1,\dots,x_l,v_1,\dots,v_r
+\]
+of $V$. Then $r=\dim V-\dim X=\dim Y$,
+so $Y$ has a basis $y_1,\dots,y_r$ of the same length. Let $T\in\Lin(V,W)$ be
+the map with $Tx_i=0$ and $Tv_j=y_j$. For all scalars,
+\[
+  T(a_1x_1+\dots+a_lx_l+b_1v_1+\dots+b_rv_r)=b_1y_1+\dots+b_ry_r .
+\]
+
+The right sides are all the vectors of $Y$, so $\rng T=Y$.
+
+The right side is $0$ if and only if all $b_j$ are $0$, that is, if and only if
+the vector is in $\spn(x_1,\dots,x_l)=X$. So $\nul T=X$.
+
+\begin{axexercise}{3B.32}{Multiplicative linear functionals}
+Let $V$ be finite-dimensional with $\dim V>1$, and let
+$\varphi\colon\Lin(V)\to\F$ be a linear map with
+$\varphi(ST)=\varphi(S)\varphi(T)$ for all $S,T\in\Lin(V)$. Show that
+$\varphi=0$.
+\end{axexercise}
+\solutionhead
+\emph{$\nul\varphi$ is a two-sided ideal of $\Lin(V)$ (3A.17).} It is a
+subspace. If $E\in\nul\varphi$ and $T\in\Lin(V)$, then
+\[
+  \varphi(TE)=\varphi(T)\varphi(E)=0,\qquad
+  \varphi(ET)=\varphi(E)\varphi(T)=0 .
+\]
+So by 3A.17, $\nul\varphi$ is $\{0\}$ or $\Lin(V)$.
+
+\emph{$\nul\varphi$ is not $\{0\}$.} By 3A.16 there are $S,T\in\Lin(V)$ with
+$ST\ne TS$. Then $ST-TS\ne0$, but
+\[
+  \varphi(ST-TS)=\varphi(S)\varphi(T)-\varphi(T)\varphi(S)=0 .
+\]
+
+Hence $\nul\varphi=\Lin(V)$, that is $\varphi=0$.
 
 \begin{axexercise}{3B.33}{Complexification of a map}
-$T_\C(u+iv)=Tu+iTv$ is complex linear; it is injective iff $T$ is, and
-surjective iff $T$ is.
+Let $V,W$ be real vector spaces and $T\in\Lin(V,W)$. Define
+$T_\C\colon V_\C\to W_\C$ by $T_\C(u+iv)=Tu+i\,Tv$ for $u,v\in V$ (1B.8).
+
+(a) Show that $T_\C$ is a linear map between complex vector spaces.
+
+(b) Show that $T_\C$ is injective if and only if $T$ is injective.
+
+(c) Show that $\rng T_\C=W_\C$ if and only if $\rng T=W$.
 \end{axexercise}
 \solutionhead
-(a) Additivity is clear. For $a,b\in\R$,
-$(a+bi)(u+iv)=(au-bv)+i(av+bu)$, so
-$T_\C\bigl((a+bi)(u+iv)\bigr)=(aTu-bTv)+i(aTv+bTu)=(a+bi)(Tu+iTv)$.
-(b) $T_\C(u+iv)=0$ iff $Tu=0$ and $Tv=0$, so $\operatorname{null}T_\C=\{0\}$
-iff $\operatorname{null}T=\{0\}$. (c) $\operatorname{range}T_\C=
-\{Tu+iTv\}$ consists of the $x+iy$ with $x,y\in\operatorname{range}T$; it
-is $W_\C$ iff $\operatorname{range}T=W$.
+(a) \emph{Additivity.} For $u_1,v_1,u_2,v_2\in V$,
+\begin{align*}
+  T_\C\bigl((u_1+iv_1)+(u_2+iv_2)\bigr)
+  &=T(u_1+u_2)+i\,T(v_1+v_2)\\
+  &=(Tu_1+i\,Tv_1)+(Tu_2+i\,Tv_2).
+\end{align*}
+
+\emph{Homogeneity.} For $a,b\in\R$ and $u,v\in V$,
+\begin{align*}
+  T_\C\bigl((a+bi)(u+iv)\bigr)
+  &=T_\C\bigl((au-bv)+i(av+bu)\bigr)\\
+  &=(a\,Tu-b\,Tv)+i(a\,Tv+b\,Tu)\\
+  &=(a+bi)(Tu+i\,Tv)=(a+bi)\,T_\C(u+iv).
+\end{align*}
+
+(b) We have $T_\C(u+iv)=0$ if and only if $Tu=0$ and $Tv=0$. So
+\[
+  \nul T_\C=\{u+iv:u,v\in\nul T\} .
+\]
+This is $\{0\}$ if and only if $\nul T=\{0\}$. Now use Axler 3.15 for both maps.
+
+(c) In the same way
+\[
+  \rng T_\C=\{Tu+i\,Tv:u,v\in V\}=\{x+iy:x,y\in\rng T\}.
+\]
+If $\rng T=W$, this is $W_\C$. If $\rng T_\C=W_\C$, then for every $x\in W$ the
+vector $x+i0$ is in $\rng T_\C$, so $x\in\rng T$; hence $\rng T=W$.
 
 \subsection*{Section 3C}
 
-\begin{axexercise}{3C.1}{}
-In every pair of bases, $\mat T$ has at least $\dim\operatorname{range}T$
-non-zero entries.
-\end{axexercise}
-\solutionhead
-The columns of $\mat T$ are the coordinate columns of the $Tv_k$, which
-span $\operatorname{range}T$; through the coordinate isomorphism, the
-non-zero columns span a space of dimension $r=\dim\operatorname{range}T$.
-So there are at least $r$ non-zero columns, each with a non-zero entry.
+In this section the spaces $\F^{n,1}$ and $\F^{1,n}$ of columns and rows are
+vector spaces of matrices. As in Axler 3.44, $A_{\cdot,k}$ is column $k$ and
+$A_{j,\cdot}$ is row $j$ of a matrix $A$.
 
-\begin{axexercise}{3C.2}{}
-$\dim\operatorname{range}T=1$ iff some bases make all entries of $\mat T$
-equal to $1$.
+\begin{axexercise}{3C.1}{The number of non-zero entries}
+Let $V,W$ be finite-dimensional and $T\in\Lin(V,W)$. Show that with respect to
+each choice of bases of $V$ and $W$, the matrix of $T$ has at least $\dim\rng
+T$ non-zero entries.
 \end{axexercise}
 \solutionhead
-If all entries are $1$, every $Tv_k$ equals the vector $w_0$ with all
-coordinates $1$, and the range is $\spn(w_0)$, of dimension $1$.
-Conversely, let $\operatorname{range}T=\spn(w_0)$, $w_0\ne0$.
-\emph{Basis of $V$.} Choose $v_1$ with $Tv_1=w_0$ and a basis
-$z_2,\dots,z_n$ of $\operatorname{null}T$ (dimension $n-1$). Then
-$v_1,z_2,\dots,z_n$ is a basis ($v_1\notin\operatorname{null}T$; 2A.13 and
-a count), and so is $v_1,v_1+z_2,\dots,v_1+z_n$ (it spans the same
-space); every vector of it is sent to $w_0$. \emph{Basis of $W$.} Extend
-$w_0$ to a basis $w_0,y_2,\dots,y_m$ and put $w_1=w_0-y_2-\dots-y_m$,
-$w_j=y_j$ for $j\ge2$; this list spans the same space, so it is a basis,
-and $w_0=w_1+\dots+w_m$ has all coordinates $1$.
+Let $v_1,\dots,v_n$ be the basis of $V$, and let $s$ be the number of the
+columns of $\mat T$ that are not zero columns. Each of these columns has a
+non-zero entry, so $\mat T$ has at least $s$ non-zero entries.
 
-\begin{axexercise}{3C.3}{}
-$\mat{S+T}=\mat S+\mat T$ and $\mat{\lambda T}=\lambda\mat T$.
-\end{axexercise}
-\solutionhead
-Column $k$ of $\mat{S+T}$ is the coordinate column of
-$(S+T)v_k=Sv_k+Tv_k$, the sum of the coordinate columns of $Sv_k$ and $Tv_k$,
-since taking coordinates is linear. Likewise for $\lambda T$.
+Column $k$ contains the coefficients of $Tv_k$ in the basis of $W$. So $Tv_k=0$
+if and only if column $k$ is zero.
 
-\begin{axexercise}{3C.4}{}
-Bases in which differentiation $\Poly_3(\R)\to\Poly_2(\R)$ has matrix
-$[I_3\mid0]$.
-\end{axexercise}
-\solutionhead
-Take $x,\frac{x^2}2,\frac{x^3}3,1$ in $\Poly_3(\R)$ and $1,x,x^2$ in
-$\Poly_2(\R)$: $D$ sends them to $1$, $x$, $x^2$, $0$.
+By 3B.10, $Tv_1,\dots,Tv_n$ spans $\rng T$. Leave out the vectors that are $0$:
+the remaining $s$ vectors still span $\rng T$. So $\dim\rng T\le s$ (Axler
+2.22), and $\mat T$ has at least $\dim\rng T$ non-zero entries.
 
-\begin{axexercise}{3C.5}{}
-Some bases make $\mat T$ zero except for $1$'s at positions $(k,k)$,
-$k\le\dim\operatorname{range}T$.
+\begin{axexercise}{3C.2}{A matrix of ones}
+Let $V,W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that $\dim\rng T=1$
+if and only if there are bases of $V$ and $W$ with respect to which all entries
+of $\mat T$ are $1$.
 \end{axexercise}
 \solutionhead
-Choose $v_1,\dots,v_r$ such that $Tv_1,\dots,Tv_r$ is a basis of the
-range, and a basis $u_1,\dots,u_s$ of $\operatorname{null}T$. As in the
-proof of rank--nullity, $v_1,\dots,v_r,u_1,\dots,u_s$ is a basis of $V$
-(it spans, by the argument of 3B.15, and has length $\dim V$). Put
-$w_k=Tv_k$ for $k\le r$ and extend to a basis of $W$. Then $Tv_k=w_k$ for
-$k\le r$ and $Tu_i=0$.
+\emph{If all entries are $1$.} Let $v_1,\dots,v_n$ and $w_1,\dots,w_m$ be the
+bases. Every $Tv_k$ is the vector $w=w_1+\dots+w_m$, which is not $0$. By 3B.10,
+$\rng T=\spn(w)$, of dimension $1$. (Here $m,n\ge1$: the matrix has entries.)
 
-\begin{axexercise}{3C.6}{}
-Given a basis of $V$, there is a basis of $W$ in which the first column
-of $\mat T$ is $0$ except possibly a $1$ at the top.
-\end{axexercise}
-\solutionhead
-If $Tv_1=0$, any basis of $W$ works. Otherwise extend $w_1=Tv_1$ to a
-basis of $W$.
+\emph{If $\dim\rng T=1$.} Let $w$ be a basis of $\rng T$. We choose a basis of
+$V$ whose vectors are all sent to $w$, and a basis of $W$ in which $w$ has the
+coefficients $1,\dots,1$.
 
-\begin{axexercise}{3C.7}{}
-Given a basis of $W$, there is a basis of $V$ in which the first row of
-$\mat T$ is $0$ except possibly a $1$ at the left.
-\end{axexercise}
-\solutionhead
-Let $\varphi(v)$ be the first coordinate of $Tv$ in the given basis; it is
-a linear form on $V$, and row $1$ of $\mat T$ lists $\varphi(v_1),\dots,
-\varphi(v_m)$. If $\varphi=0$ any basis works. Otherwise
-$\operatorname{null}\varphi$ has dimension $m-1$; take a basis
-$v_2,\dots,v_m$ of it and $v_1$ with $\varphi(v_1)=1$. Then
-$v_1\notin\spn(v_2,\dots,v_m)$, so the list is a basis, and row $1$ is
-$\begin{bsmallmatrix}1&0&\cdots&0\end{bsmallmatrix}$.
+\emph{Step 1: the basis of $V$.} Choose $v_1\in V$ with $Tv_1=w$, and let
+$z_2,\dots,z_n$ be a basis of $\nul T$. By \cref{ax3:lem:null-range}, the list
+$z_2,\dots,z_n,v_1$ is a basis of $V$. Consider
+\[
+  v_1,\ v_1+z_2,\ \dots,\ v_1+z_n .
+\]
+Its span contains $v_1$ and every $z_k=(v_1+z_k)-v_1$, so it is $V$. Its length
+is $n=\dim V$; therefore, by Axler 2.42, it is a basis of $V$. Moreover
+$T(v_1+z_k)=w+0=w$.
 
-\begin{axexercise}{3C.8--3C.9}{Rows}
-Row $j$ of $AB$ is (row $j$ of $A$)$\,B$, and $aB=\sum_ra_rB_{r,\cdot}$ for a
-row $a$.
-\end{axexercise}
-\solutionhead
-$(AB)_{jk}=\sum_rA_{jr}B_{rk}$, which is entry $k$ of the product of the
-row $A_{j,\cdot}$ with $B$. For a row $a$, entry $k$ of $aB$ is
-$\sum_ra_rB_{rk}$, which is entry $k$ of $\sum_ra_rB_{r,\cdot}$.
+\emph{Step 2: the basis of $W$.} Extend $w$ to a basis $w,y_2,\dots,y_m$ of $W$
+and let
+\[
+  w_1=w-y_2-\dots-y_m,\qquad w_j=y_j\quad(j=2,\dots,m).
+\]
+The span of $w_1,\dots,w_m$ contains $y_2,\dots,y_m$ and $w=w_1+y_2+\dots+y_m$.
+So the list spans $W$, has length $m=\dim W$, and is a basis of $W$.
 
-\begin{axexercise}{3C.10}{}
-$2\times2$ matrices with $AB\ne BA$.
-\end{axexercise}
-\solutionhead
-$A=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$,
-$B=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$: $AB=B$ and $BA=0$.
+\emph{Step 3: the matrix.} Every vector $v$ of the basis of Step~1 has
+$Tv=w=w_1+w_2+\dots+w_m$. So every column of $\mat T$ has all its entries equal
+to $1$.
 
-\begin{axexercise}{3C.11--3C.13}{}
-Distributivity and associativity of matrix products; the entries of
-$A^3$.
-\end{axexercise}
-\solutionhead
-If $A$ is $m\times n$ and $B,C$ are $n\times p$, then $AB$, $AC$ are
-$m\times p$ and can be added, and
-$\sum_rA_{jr}(B_{rk}+C_{rk})=\sum_rA_{jr}B_{rk}+\sum_rA_{jr}C_{rk}$; the
-other law is the same. For associativity, if $(AB)C$ makes sense, the
-sizes are $m\times n$, $n\times p$, $p\times q$, so $BC$ and $A(BC)$ make
-sense; matrices are the matrices of the maps $x\mapsto Ax$ in the standard
-bases, products of matrices are matrices of composites, and composition
-is associative (the book's Theorem~\bookref{linear-maps:thm:composite}),
-which is the ``matrix-free'' proof Artin's remark asks for. For $A^3$:
-$(A(AA))_{jk}=\sum_pA_{jp}(AA)_{pk}=\sum_p\sum_rA_{jp}A_{pr}A_{rk}$.
+\begin{axexercise}{3C.3}{Sums and multiples}
+Let $v_1,\dots,v_n$ be a basis of $V$ and $w_1,\dots,w_m$ a basis of $W$. Let
+$S,T\in\Lin(V,W)$ and $\lambda\in\F$. Show that
 
-\begin{axexercise}{3C.14--3C.15}{Transposes}
-$A\mapsto A\tp$ is linear, and $(AC)\tp=C\tp A\tp$.
-\end{axexercise}
-\solutionhead
-$((A+B)\tp)_{kj}=A_{jk}+B_{jk}$ and $((\lambda A)\tp)_{kj}=\lambda A_{jk}$.
-The entry $(k,j)$ of $(AC)\tp$ is $(AC)_{jk}=\sum_rA_{jr}C_{rk}=
-\sum_r(C\tp)_{kr}(A\tp)_{rj}$, the entry $(k,j)$ of $C\tp A\tp$.
+(a) $\mat{S+T}=\mat S+\mat T$;
 
-\begin{axexercise}{3C.16}{}
-$A\ne0$ has rank $1$ iff $A_{jk}=c_jd_k$.
+(b) $\mat{\lambda T}=\lambda\mat T$.
 \end{axexercise}
 \solutionhead
-This is the book's Proposition~\bookref{linear-maps:prop:rank-one} ($A=cd\tp$):
-if $A_{jk}=c_jd_k$, every column is a multiple of $c$; conversely, if the
-column space is $\spn(c)$, column $k$ is $d_kc$.
+Let $A=\mat T$ and $C=\mat S$. By definition, for each $k$,
+\[
+  Tv_k=\sum_{j=1}^mA_{j,k}w_j,\qquad Sv_k=\sum_{j=1}^mC_{j,k}w_j .
+\]
 
-\begin{axexercise}{3C.17}{}
-For $T\in\Lin(V)$ and bases $(u_k)$, $(v_k)$, the following are
-equivalent: $T$ injective; the columns of $\mat T$ independent; they span
-$\F^{n,1}$; the rows span $\F^{1,n}$; the rows are independent.
+(a) $(S+T)v_k=Sv_k+Tv_k=\sum_{j=1}^m(C_{j,k}+A_{j,k})w_j$. So the entry in row
+$j$, column $k$, of $\mat{S+T}$ is $C_{j,k}+A_{j,k}$.
+
+(b) $(\lambda T)v_k=\lambda\,Tv_k=\sum_{j=1}^m\lambda A_{j,k}w_j$. So the entry
+in row $j$, column $k$, of $\mat{\lambda T}$ is $\lambda A_{j,k}$.
+
+\begin{axexercise}{3C.4}{A simple matrix for differentiation}
+Let $D\in\Lin(\Poly_3(\R),\Poly_2(\R))$, $Dp=p'$. Find a basis of $\Poly_3(\R)$
+and a basis of $\Poly_2(\R)$ such that
+\[
+  \mat D=\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{bmatrix}.
+\]
 \end{axexercise}
 \solutionhead
-Let $A=\mat T$. Through the coordinate isomorphisms, $T$ corresponds to
-$x\mapsto Ax$ on $\F^{n,1}$, so $T$ is injective iff $Ax=0$ only for $x=0$,
-iff the columns are independent ($Ax=\sum x_kA_{\cdot k}$). $n$ vectors in
-the $n$-dimensional $\F^{n,1}$ are independent iff they span (2.38, 2.42);
-so the column rank is $n$ in both cases. The row rank equals the column
-rank (3.57), so the rows span $\F^{1,n}$ iff the column rank is $n$; and
-again $n$ rows span iff they are independent.
+Take the bases
+\[
+  x,\ \frac{x^2}2,\ \frac{x^3}3,\ 1\ \text{ of }\Poly_3(\R),\qquad
+  1,\ x,\ x^2\ \text{ of }\Poly_2(\R).
+\]
+The first list consists of non-zero multiples of the standard basis vectors, in
+another order, so it is a basis. The derivatives are
+\[
+  Dx=1,\qquad D\frac{x^2}2=x,\qquad D\frac{x^3}3=x^2,\qquad D1=0 .
+\]
+The coefficients of these polynomials in the basis $1,x,x^2$ are the columns of
+the required matrix.
+
+\begin{axexercise}{3C.5}{The simplest matrix of a linear map}
+Let $V,W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that there are bases
+of $V$ and $W$ with respect to which all entries of $\mat T$ are $0$, except
+that the entry in row $k$, column $k$, is $1$ for $1\le k\le\dim\rng T$.
+\end{axexercise}
+\solutionhead
+Let $r=\dim\rng T$, let $w_1,\dots,w_r$ be a basis of $\rng T$, and choose
+$v_1,\dots,v_r\in V$ with $Tv_k=w_k$. Let $u_1,\dots,u_s$ be a basis of $\nul
+T$.
+
+By \cref{ax3:lem:null-range}, the list $v_1,\dots,v_r,u_1,\dots,u_s$ is a basis
+of $V$. Extend $w_1,\dots,w_r$ to a basis $w_1,\dots,w_m$ of $W$. Then
+\[
+  Tv_k=w_k\quad(k=1,\dots,r),\qquad Tu_i=0\quad(i=1,\dots,s).
+\]
+So column $k$ of $\mat T$ has a $1$ in row $k$ and zeros elsewhere for $k\le
+r$, and the other columns are zero.
+
+\begin{axexercise}{3C.6}{When the basis of $V$ is given}
+Let $v_1,\dots,v_m$ be a basis of $V$, let $W$ be finite-dimensional and
+$T\in\Lin(V,W)$. Prove that there is a basis $w_1,\dots,w_n$ of $W$ such that
+all entries in the first column of $\mat T$ are $0$, except possibly a $1$ in
+the first row.
+\end{axexercise}
+\solutionhead
+If $Tv_1=0$, the first column is zero for every basis of $W$.
+
+If $Tv_1\ne0$, let $w_1=Tv_1$ and extend it to a basis $w_1,\dots,w_n$ of $W$.
+Then $Tv_1=1w_1+0w_2+\dots+0w_n$, so the first column has a $1$ in the first
+row and zeros elsewhere.
+
+\begin{axexercise}{3C.7}{When the basis of $W$ is given}
+Let $w_1,\dots,w_n$ be a basis of $W$, let $V$ be finite-dimensional and
+$T\in\Lin(V,W)$. Prove that there is a basis $v_1,\dots,v_m$ of $V$ such that
+all entries in the first row of $\mat T$ are $0$, except possibly a $1$ in the
+first column.
+\end{axexercise}
+\solutionhead
+For $v\in V$ let $\varphi(v)\in\F$ be the coefficient of $w_1$ in the
+expression of $Tv$ in the basis $w_1,\dots,w_n$. The map $\varphi\colon V\to\F$
+is linear, because $T$ is linear and the coefficients of a sum and of a
+multiple are the sums and the multiples of the coefficients. For every basis
+$v_1,\dots,v_m$ of $V$ the first row of $\mat T$ is
+\[
+  \begin{bmatrix}\varphi(v_1)&\varphi(v_2)&\cdots&\varphi(v_m)\end{bmatrix}.
+\]
+
+If $\varphi=0$, the first row is zero for every basis of $V$.
+
+If $\varphi\ne0$, choose $u\in V$ with $\varphi(u)\ne0$ and let
+$v_1=\frac1{\varphi(u)}u$, so that $\varphi(v_1)=1$. By 3B.30,
+$V=\nul\varphi\oplus\spn(v_1)$. Let $v_2,\dots,v_m$ be a basis of
+$\nul\varphi$. By 2B.10 (and because the order plays no role for a basis),
+$v_1,v_2,\dots,v_m$ is a basis of $V$. The first row of $\mat T$ is then
+$\begin{bmatrix}1&0&\cdots&0\end{bmatrix}$.
+
+\begin{axexercise}{3C.8}{Rows of a product}
+Let $A$ be an $m\times n$ matrix and $B$ an $n\times p$ matrix. Prove that
+$(AB)_{j,\cdot}=A_{j,\cdot}B$ for $1\le j\le m$.
+\end{axexercise}
+\solutionhead
+Both sides are $1\times p$ matrices. The entry in column $k$ of
+$(AB)_{j,\cdot}$ is
+\[
+  (AB)_{j,k}=\sum_{r=1}^nA_{j,r}B_{r,k} .
+\]
+The $1\times n$ matrix $A_{j,\cdot}$ has the entry $A_{j,r}$ in column $r$. So,
+by the definition of the product, the entry in column $k$ of $A_{j,\cdot}B$ is
+the same sum.
+
+\begin{axexercise}{3C.9}{A row times a matrix}
+Let $a=\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$ be a $1\times n$ matrix and $B$ an
+$n\times p$ matrix. Prove that
+\[
+  aB=a_1B_{1,\cdot}+\dots+a_nB_{n,\cdot} .
+\]
+\end{axexercise}
+\solutionhead
+Both sides are $1\times p$ matrices. The entry in column $k$ of $aB$ is
+$a_1B_{1,k}+\dots+a_nB_{n,k}$, by the definition of the product. This is also
+the entry in column $k$ of the right side, since $B_{r,\cdot}$ has the entry
+$B_{r,k}$ there.
+
+\begin{axexercise}{3C.10}{Two matrices that do not commute}
+Give $2\times2$ matrices $A$ and $B$ with $AB\ne BA$.
+\end{axexercise}
+\solutionhead
+Let $A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ and
+$B=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. Then
+\[
+  AB=\begin{bmatrix}0&1\\0&0\end{bmatrix},\qquad
+  BA=\begin{bmatrix}0&0\\0&0\end{bmatrix}.
+\]
+
+\begin{axexercise}{3C.11}{Distributive laws for matrices}
+Let $A,B,C,D,E,F$ be matrices whose sizes are such that $A(B+C)$ and $(D+E)F$
+make sense. Explain why $AB+AC$ and $DF+EF$ make sense, and prove that
+\[
+  A(B+C)=AB+AC\qquad\text{and}\qquad(D+E)F=DF+EF .
+\]
+\end{axexercise}
+\solutionhead
+\emph{First law.} The sum $B+C$ makes sense only if $B$ and $C$ have the same
+size, say $n\times p$, and the product $A(B+C)$ only if $A$ has $n$ columns,
+say $A$ is $m\times n$. Then $AB$ and $AC$ are both $m\times p$ matrices, and
+can be added. The entry in row $j$, column $k$, is
+\[
+  \sum_{r=1}^nA_{j,r}(B_{r,k}+C_{r,k})
+  =\sum_{r=1}^nA_{j,r}B_{r,k}+\sum_{r=1}^nA_{j,r}C_{r,k} .
+\]
+The left side is the entry of $A(B+C)$, the right side that of $AB+AC$.
+
+\emph{Second law.} Here $D$ and $E$ have the same size $m\times n$, and $F$ is
+$n\times p$. So $DF$ and $EF$ are both $m\times p$ matrices. The entry in row
+$j$, column $k$, is
+\[
+  \sum_{r=1}^n(D_{j,r}+E_{j,r})F_{r,k}
+  =\sum_{r=1}^nD_{j,r}F_{r,k}+\sum_{r=1}^nE_{j,r}F_{r,k} .
+\]
+
+\begin{axexercise}{3C.12}{Matrix multiplication is associative}
+Let $A,B,C$ be matrices whose sizes are such that $(AB)C$ makes sense. Explain
+why $A(BC)$ makes sense and prove that $(AB)C=A(BC)$. Axler asks for a proof
+that uses maps in place of matrices.
+\end{axexercise}
+\solutionhead
+\emph{The sizes.} As $AB$ makes sense, $A$ is $m\times n$ and $B$ is $n\times
+p$ for some $m,n,p$, and $AB$ is $m\times p$. As $(AB)C$ makes sense, $C$ is
+$p\times q$ for some $q$. So $BC$ is an $n\times q$ matrix, and $A(BC)$ makes
+sense.
+
+\emph{The equality.} For an $m\times n$ matrix $A$ let
+\[
+  T_A\colon\F^{n,1}\to\F^{m,1},\qquad T_Ax=Ax .
+\]
+By 3C.11 and the definition of the product, $T_A$ is linear. The standard basis
+of $\F^{n,1}$ consists of the columns $e_1,\dots,e_n$ of the identity matrix,
+and $Ae_k=A_{\cdot,k}$. So the matrix of $T_A$ in the standard bases is $A$.
+
+By Axler 3.43, the matrix of a product of linear maps is the product of their
+matrices. So
+\[
+  (AB)C=\mat{(T_AT_B)T_C}\qquad\text{and}\qquad A(BC)=\mat{T_A(T_BT_C)}.
+\]
+The composition of maps is associative (3A.6), so the two maps on the right are
+equal; hence $(AB)C=A(BC)$.
+
+\begin{axexercise}{3C.13}{The entries of a cube}
+Let $A$ be an $n\times n$ matrix and $1\le j,k\le n$. Show that the entry in
+row $j$, column $k$, of $A^3=AAA$ is
+$\displaystyle\sum_{p=1}^n\sum_{r=1}^nA_{j,p}A_{p,r}A_{r,k}$.
+\end{axexercise}
+\solutionhead
+By 3C.12 the product $AAA$ can be computed as $A(AA)$. So
+\[
+  (A^3)_{j,k}=\sum_{p=1}^nA_{j,p}(AA)_{p,k}
+  =\sum_{p=1}^nA_{j,p}\sum_{r=1}^nA_{p,r}A_{r,k}
+  =\sum_{p=1}^n\sum_{r=1}^nA_{j,p}A_{p,r}A_{r,k} .
+\]
+
+\begin{axexercise}{3C.14}{The transpose is linear}
+Let $m$ and $n$ be positive integers. Prove that $A\mapsto A\tp$ is a linear
+map from $\F^{m,n}$ to $\F^{n,m}$.
+\end{axexercise}
+\solutionhead
+Let $A,B\in\F^{m,n}$ and $\lambda\in\F$. For $1\le k\le n$ and $1\le j\le m$,
+\begin{gather*}
+  \bigl((A+B)\tp\bigr)_{k,j}=(A+B)_{j,k}=A_{j,k}+B_{j,k}
+  =(A\tp)_{k,j}+(B\tp)_{k,j},\\
+  \bigl((\lambda A)\tp\bigr)_{k,j}=\lambda A_{j,k}=\lambda(A\tp)_{k,j} .
+\end{gather*}
+So $(A+B)\tp=A\tp+B\tp$ and $(\lambda A)\tp=\lambda A\tp$.
+
+\begin{axexercise}{3C.15}{The transpose of a product}
+Let $A$ be an $m\times n$ matrix and $C$ an $n\times p$ matrix. Prove that
+$(AC)\tp=C\tp A\tp$.
+\end{axexercise}
+\solutionhead
+Both sides are $p\times m$ matrices. For $1\le k\le p$ and $1\le j\le m$,
+\[
+  \bigl((AC)\tp\bigr)_{k,j}=(AC)_{j,k}=\sum_{r=1}^nA_{j,r}C_{r,k}
+  =\sum_{r=1}^n(C\tp)_{k,r}(A\tp)_{r,j}=(C\tp A\tp)_{k,j} .
+\]
+
+\begin{axexercise}{3C.16}{Matrices of rank one}
+Let $A$ be an $m\times n$ matrix with $A\ne0$. Prove that the rank of $A$ is
+$1$ if and only if there are $(c_1,\dots,c_m)\in\F^m$ and
+$(d_1,\dots,d_n)\in\F^n$ with $A_{j,k}=c_jd_k$ for all $j$ and $k$.
+\end{axexercise}
+\solutionhead
+The rank of $A$ is the dimension of the span of its columns.
+
+\emph{If $A_{j,k}=c_jd_k$ for all $j,k$.} Let $c\in\F^{m,1}$ be the column with
+the entries $c_1,\dots,c_m$. Then $A_{\cdot,k}=d_kc$ for every $k$. So the span
+of the columns is contained in $\spn(c)$, and the rank is at most $1$. As
+$A\ne0$, some column is not zero, so the rank is not $0$. Hence it is $1$.
+
+\emph{If the rank is $1$.} Let the column $c$, with the entries
+$c_1,\dots,c_m$, be a basis of the span of the columns of $A$. Each column of
+$A$ is a multiple of $c$, say $A_{\cdot,k}=d_kc$ with $d_k\in\F$. The entry in
+row $j$ of this equality is $A_{j,k}=c_jd_k$. (See also the book's
+Proposition~\bookref{linear-maps:prop:rank-one}.)
+
+\begin{axexercise}{3C.17}{Injective operators and their matrices}
+Let $T\in\Lin(V)$, let $u_1,\dots,u_n$ and $v_1,\dots,v_n$ be bases of $V$, and
+let $\mat T=\mat{T,(u_1,\dots,u_n),(v_1,\dots,v_n)}$. Prove that the following
+are equivalent:
+
+(a) $T$ is injective;
+
+(b) the columns of $\mat T$ are independent in $\F^{n,1}$;
+
+(c) the columns of $\mat T$ span $\F^{n,1}$;
+
+(d) the rows of $\mat T$ span $\F^{1,n}$;
+
+(e) the rows of $\mat T$ are independent in $\F^{1,n}$.
+\end{axexercise}
+\solutionhead
+Let $A=\mat T$, so that $Tu_k=\sum_{j=1}^nA_{j,k}v_j$.
+
+\emph{(a) and (b) are equivalent.} Let $x_1,\dots,x_n\in\F$. Then
+\[
+  T(x_1u_1+\dots+x_nu_n)=\sum_{k=1}^nx_k\sum_{j=1}^nA_{j,k}v_j
+  =\sum_{j=1}^n\Bigl(\sum_{k=1}^nA_{j,k}x_k\Bigr)v_j .
+\]
+As $v_1,\dots,v_n$ is independent, this is $0$ if and only if
+$\sum_kA_{j,k}x_k=0$ for every $j$, that is, if and only if
+\[
+  x_1A_{\cdot,1}+\dots+x_nA_{\cdot,n}=0 .
+\]
+So $\nul T=\{0\}$ if and only if the only combination of the columns equal to
+$0$ has the coefficients $0,\dots,0$, that is, if and only if the columns are
+independent.
+
+\emph{(b) and (c) are equivalent.} The $n$ columns are a list of length
+$n=\dim\F^{n,1}$. Such a list is independent if and only if it is a basis
+(Axler 2.38), and it spans if and only if it is a basis (Axler 2.42).
+
+\emph{(d) and (e) are equivalent}, by the same two results: the $n$ rows are a
+list of length $n=\dim\F^{1,n}$.
+
+\emph{(c) and (d) are equivalent.} By Axler 2.39, the columns span $\F^{n,1}$
+if and only if the column rank of $A$ is $n$, and the rows span $\F^{1,n}$ if
+and only if the row rank of $A$ is $n$. The two ranks are equal (Axler 3.57).
 
 \subsection*{Section 3D}
 
-\begin{axexercise}{3D.1--3D.2}{}
-$(T^{-1})^{-1}=T$, and $(ST)^{-1}=T^{-1}S^{-1}$.
+\begin{axexercise}{3D.1}{The inverse of the inverse}
+Let $T\in\Lin(V,W)$ be invertible. Show that $T^{-1}$ is invertible and
+$(T^{-1})^{-1}=T$.
 \end{axexercise}
 \solutionhead
-$TT^{-1}=\id$ and $T^{-1}T=\id$ say that $T$ is an inverse of $T^{-1}$.
-And $(ST)(T^{-1}S^{-1})=S(TT^{-1})S^{-1}=\id$, $(T^{-1}S^{-1})(ST)=\id$
-likewise.
+By definition $T^{-1}T=\id$ on $V$ and $TT^{-1}=\id$ on $W$. These two
+equalities also say that $T$ is an inverse of $T^{-1}$. So $T^{-1}$ is
+invertible; as the inverse is unique (Axler 3.60), $(T^{-1})^{-1}=T$.
 
-\begin{axexercise}{3D.3}{}
-For $T\in\Lin(V)$, $V$ finite-dimensional: $T$ invertible iff it maps
-every basis to a basis, iff it maps some basis to a basis.
+\begin{axexercise}{3D.2}{The inverse of a product}
+Let $T\in\Lin(U,V)$ and $S\in\Lin(V,W)$ be invertible. Prove that
+$ST\in\Lin(U,W)$ is invertible and $(ST)^{-1}=T^{-1}S^{-1}$.
 \end{axexercise}
 \solutionhead
-An invertible $T$ maps independent lists to independent lists (injective,
-3B.9) and spanning lists to spanning lists of its range $V$ (3B.10). If
-$Tv_1,\dots,Tv_n$ is a basis for some basis $(v_k)$, then $T$ is
-surjective, hence invertible (Axler 3.65; the book's
-Theorem~\bookref{linear-maps:thm:operator-invertible}).
+We check the two conditions of Axler 3.59:
+\begin{align*}
+  (ST)(T^{-1}S^{-1})&=S(TT^{-1})S^{-1}=SS^{-1}=\id\ \text{ on }W,\\
+  (T^{-1}S^{-1})(ST)&=T^{-1}(S^{-1}S)T=T^{-1}T=\id\ \text{ on }U .
+\end{align*}
 
-\begin{axexercise}{3D.4}{}
-If $\dim V>1$, the non-invertible operators do not form a subspace.
+\begin{axexercise}{3D.3}{Invertible operators and bases}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that the following are
+equivalent:
+
+(a) $T$ is invertible;
+
+(b) $Tv_1,\dots,Tv_n$ is a basis of $V$ for every basis $v_1,\dots,v_n$ of $V$;
+
+(c) $Tv_1,\dots,Tv_n$ is a basis of $V$ for some basis $v_1,\dots,v_n$ of $V$.
 \end{axexercise}
 \solutionhead
-With a basis $v_1,\dots,v_n$, $n\ge2$, let $Pv_1=v_1$ and $Pv_k=0$ for
-$k\ge2$. Then $P$ and $\id-P$ are not invertible ($P$ kills $v_2$, $\id-P$
-kills $v_1$), but their sum $\id$ is.
+\emph{(a) implies (b).} Let $T$ be invertible and $v_1,\dots,v_n$ a basis of
+$V$. As $T$ is injective, $Tv_1,\dots,Tv_n$ is independent (3B.9). As $T$ is
+surjective, the list spans $\rng T=V$ (3B.10). So it is a basis of $V$.
 
-\begin{axexercise}{3D.5}{}
-$S\in\Lin(U,V)$ extends to an invertible operator on $V$ iff $S$ is
-injective.
-\end{axexercise}
-\solutionhead
-A restriction of an injective map is injective. Conversely, let $S$ be
-injective, $u_1,\dots,u_m$ a basis of $U$, extended by $x_1,\dots,x_r$ to a
-basis of $V$. The list $Su_1,\dots,Su_m$ is independent (3B.9); extend it by
-$y_1,\dots,y_r$ to a basis of $V$ (the same number $r=n-m$). Let $Tu_i=
-Su_i$, $Tx_j=y_j$: $T$ maps a basis to a basis, so it is invertible (3D.3),
-and it extends $S$.
+\emph{(b) implies (c)}, because $V$ has a basis (Axler 2.31).
 
-\begin{axexercise}{3D.6--3D.7}{}
-(6) For $W$ finite-dimensional, $\operatorname{null}S=\operatorname{null}T$
-iff $S=ET$ with $E\in\Lin(W)$ invertible. (7) For $V$ finite-dimensional,
-$\operatorname{range}S=\operatorname{range}T$ iff $S=TE$ with $E\in\Lin(V)$
+\emph{(c) implies (a).} The range of $T$ contains the basis $Tv_1,\dots,Tv_n$
+of $V$; so $\rng T=V$, and $T$ is surjective. Therefore, by Axler 3.65 (the
+book's Theorem~\bookref{linear-maps:thm:operator-invertible}), $T$ is
 invertible.
+
+\begin{axexercise}{3D.4}{Operators that are not invertible}
+Let $V$ be finite-dimensional with $\dim V>1$. Prove that the set of the
+operators on $V$ that are not invertible is not a subspace of $\Lin(V)$.
 \end{axexercise}
 \solutionhead
-The ``if'' parts: $ETv=0$ iff $Tv=0$; and $\operatorname{range}TE=
-\operatorname{range}T$ because $E$ is surjective.
+Let $v_1,\dots,v_n$ be a basis of $V$, with $n\ge2$. Let $P\in\Lin(V)$ be the
+map with $Pv_1=v_1$ and $Pv_k=0$ for $k\ge2$. Then
+\[
+  Pv_2=0\qquad\text{and}\qquad(\id-P)v_1=v_1-v_1=0,
+\]
+so $P$ and $\id-P$ are not injective, hence not invertible. Their sum is $\id$,
+which is invertible. So the set is not closed under addition.
 
-(6) Define $E_0\colon\operatorname{range}T\to\operatorname{range}S$ by
-$E_0(Tv)=Sv$: well defined and injective because
-$\operatorname{null}T=\operatorname{null}S$, linear and surjective. So the
-two ranges have the same dimension $r$, and their complements in $W$ the
-same dimension $\dim W-r$. Let $E$ be $E_0$ on $\operatorname{range}T$ and
-an isomorphism from a complement of $\operatorname{range}T$ onto a
-complement of $\operatorname{range}S$. Then $E$ maps a basis to a basis,
-so it is invertible, and $ET=S$.
-
-(7) Choose $v_1,\dots,v_r$ with $Sv_1,\dots,Sv_r$ a basis of the range, and
-a basis $u_1,\dots,u_k$ of $\operatorname{null}S$; together they form a
-basis of $V$ (3C.5). As $\operatorname{range}T=\operatorname{range}S$,
-choose $v_j'$ with $Tv_j'=Sv_j$, and a basis $u_1',\dots,u_k'$ of
-$\operatorname{null}T$ (which has dimension $\dim V-r=k$); these form a
-basis of $V$ too. Let $Ev_j=v_j'$, $Eu_i=u_i'$: $E$ is invertible, and
-$TE$ agrees with $S$ on the basis.
-
-\begin{axexercise}{3D.8}{}
-$S=E_2TE_1$ with $E_1$, $E_2$ invertible iff $\dim\operatorname{null}S=
-\dim\operatorname{null}T$.
+\begin{axexercise}{3D.5}{Extending to an invertible operator}
+Let $V$ be finite-dimensional, $U$ a subspace of $V$ and $S\in\Lin(U,V)$. Prove
+that there is an invertible $T\in\Lin(V)$ with $Tu=Su$ for every $u\in U$ if
+and only if $S$ is injective.
 \end{axexercise}
 \solutionhead
-If $S=E_2TE_1$, then $\operatorname{null}S=E_1^{-1}(\operatorname{null}T)$
-has the dimension of $\operatorname{null}T$. Conversely, the two maps have
-the same rank $r$. By 3C.5 there are bases $(v_k)$, $(w_k)$ with $Sv_k=w_k$
-for $k\le r$ and $Sv_k=0$ otherwise, and bases $(v_k')$, $(w_k')$ with the
-same property for $T$. Let $E_1v_k=v_k'$ and $E_2w_k'=w_k$. Then
-$E_2TE_1v_k=E_2Tv_k'$, which is $E_2w_k'=w_k$ for $k\le r$ and $0$
-otherwise: it equals $Sv_k$.
+\emph{If $T$ exists} and $Su=0$ for some $u\in U$, then $Tu=0$, so $u=0$
+because $T$ is injective. So $S$ is injective.
 
-\begin{axexercise}{3D.9}{}
-If $T\colon V\to W$ is surjective, $T|_U$ is an isomorphism onto $W$ for
-some subspace $U$.
+\emph{Conversely, let $S$ be injective.} Let
+$u_1,\dots,u_m$ be a basis of $U$, and extend it to a basis
+\[
+  u_1,\dots,u_m,x_1,\dots,x_r
+\]
+of $V$. By 3B.9,
+$Su_1,\dots,Su_m$ is independent in $V$; extend it to a basis of $V$. All bases
+of $V$ have the same length $m+r$, so $r$ vectors are added:
+\[
+  Su_1,\dots,Su_m,y_1,\dots,y_r .
+\]
+Let $T\in\Lin(V)$ be the map with $Tu_i=Su_i$ and $Tx_j=y_j$. It sends a basis
+to a basis, so it is invertible (3D.3). The maps $T$ and $S$ agree on the basis
+$u_1,\dots,u_m$ of $U$; hence $Tu=Su$ for every $u\in U$.
+
+\begin{axexercise}{3D.6}{Equal null spaces}
+Let $W$ be finite-dimensional and $S,T\in\Lin(V,W)$. Prove that $\nul S=\nul T$
+if and only if there is an invertible $E\in\Lin(W)$ with $S=ET$.
 \end{axexercise}
 \solutionhead
-Take a complement $U$ of $\operatorname{null}T$ (2.33). By 3B.11,
-$T(U)=W$, and $T|_U$ is injective since $U\cap\operatorname{null}T=\{0\}$.
+\emph{If $S=ET$ with $E$ invertible}, then $Sv=E(Tv)=0$ if and only if $Tv=0$,
+because $E$ is injective. So $\nul S=\nul T$.
 
-\begin{axexercise}{3D.10}{}
-$\mathcal E=\{T:U\subseteq\operatorname{null}T\}$ is a subspace; find its
-dimension.
+\emph{Conversely, let $\nul S=\nul T$.} We want $E(Tv)=Sv$.
+
+\emph{Step 1: a map on $\rng T$.} By the solution of 3B.25 (with $T$ and $S$
+exchanged),
+\[
+  E_0\colon\rng T\to W,\qquad E_0(Tv)=Sv,
+\]
+is a well-defined linear map, because $\nul T\subseteq\nul S$. It is injective:
+if $E_0(Tv)=Sv=0$, then $v\in\nul S=\nul T$, so $Tv=0$.
+
+\emph{Step 2: extension to $W$.} The space $\rng T$ is a subspace of the
+finite-dimensional space $W$, and $E_0\in\Lin(\rng T,W)$ is injective. By 3D.5
+there is an invertible $E\in\Lin(W)$ that agrees with $E_0$ on $\rng T$.
+
+For every $v\in V$, $E(Tv)=E_0(Tv)=Sv$; hence $ET=S$.
+
+\begin{axexercise}{3D.7}{Equal ranges}
+Let $V$ be finite-dimensional and $S,T\in\Lin(V,W)$. Prove that $\rng S=\rng T$
+if and only if there is an invertible $E\in\Lin(V)$ with $S=TE$.
 \end{axexercise}
 \solutionhead
-(a) The zero map is in $\mathcal E$, and sums and multiples of maps
-vanishing on $U$ vanish on $U$. (b) $\Phi(T)=T|_U$ is linear from
-$\Lin(V,W)$ to $\Lin(U,W)$, with null space $\mathcal E$, and it is
-surjective by 3A.13. By rank--nullity,
-$\dim\mathcal E=\dim V\dim W-\dim U\dim W=(\dim V-\dim U)\dim W$.
+\emph{If $S=TE$ with $E$ invertible}, then $E$ is surjective, so
+\[
+  \rng S=\{T(Ev):v\in V\}=\{Tu:u\in V\}=\rng T .
+\]
 
-\begin{axexercise}{3D.11--3D.14}{}
-For $V$ finite-dimensional: (11) $ST$ is invertible iff $S$ and $T$ are.
-(12) If $STU=\id$, then $T$ is invertible with $T^{-1}=US$. (13) This
-fails in infinite dimension. (14) If $RST$ is surjective, is $S$
-injective?
+\emph{Conversely, let $\rng S=\rng T$.} Let $w_1,\dots,w_r$ be a basis of this
+subspace, and for each $j$ choose $v_j\in V$ and $y_j\in V$ with
+\[
+  Sv_j=w_j,\qquad Ty_j=w_j .
+\]
+By Axler 3.21 both null spaces have the dimension $k=\dim V-r$. Let
+$u_1,\dots,u_k$ be a basis of $\nul S$ and $x_1,\dots,x_k$ a basis of $\nul T$.
+
+By \cref{ax3:lem:null-range}, applied to $S$ and to $T$, both
+\[
+  v_1,\dots,v_r,u_1,\dots,u_k\qquad\text{and}\qquad
+  y_1,\dots,y_r,x_1,\dots,x_k
+\]
+are bases of $V$. Let $E\in\Lin(V)$ be the map with $Ev_j=y_j$ and $Eu_i=x_i$.
+It sends a basis to a basis, so it is invertible (3D.3). Moreover
+\[
+  TEv_j=Ty_j=w_j=Sv_j,\qquad TEu_i=Tx_i=0=Su_i .
+\]
+So $TE$ and $S$ agree on a basis of $V$; hence $TE=S$.
+
+\begin{axexercise}{3D.8}{Null spaces of equal dimension}
+Let $V$ and $W$ be finite-dimensional and $S,T\in\Lin(V,W)$. Prove that there
+are invertible $E_1\in\Lin(V)$ and $E_2\in\Lin(W)$ with $S=E_2TE_1$ if and only
+if $\dim\nul S=\dim\nul T$.
 \end{axexercise}
 \solutionhead
-We use that an operator on a finite-dimensional space is invertible iff
-injective iff surjective (the book's
-Theorem~\bookref{linear-maps:thm:operator-invertible}).
-(11) If $ST$ is invertible, it is surjective, so $S$ is; and injective, so
-$T$ is. The converse is 3D.2.
-(12) $S(TU)=\id$ makes $S$ surjective, hence invertible, and $(ST)U=\id$
-makes $U$ injective, hence invertible. Then $T=S^{-1}U^{-1}$ is invertible
-with $T^{-1}=US$.
-(13) On $\F^\infty$, with the shifts $L$, $R$ of the book
-(Example~\bookref{linear-maps:ex:linear}), $\id\cdot L\cdot R=\id$ but
-$L$ is not invertible (not injective).
-(14) Yes: $R$ is surjective, hence invertible, so $ST=R^{-1}(RST)$ is
-surjective; then $S$ is surjective, hence invertible, hence injective.
+\emph{If $S=E_2TE_1$.} As $E_2$ is injective, $Sv=0$ if and only if
+$T(E_1v)=0$, that is, if and only if $E_1v\in\nul T$. So the restriction of
+$E_1$ to $\nul S$ is a linear map from $\nul S$ to $\nul T$. It is injective
+because $E_1$ is. It is surjective: for $x\in\nul T$ the vector $v=E_1^{-1}x$
+is in $\nul S$, and $E_1v=x$. So $\nul S$ and $\nul T$ are isomorphic, and have
+the same dimension (Axler 3.70).
 
-\begin{axexercise}{3D.15}{}
-If $Tv_1,\dots,Tv_m$ spans $V$, so does $v_1,\dots,v_m$.
+\emph{Conversely, let $\dim\nul S=\dim\nul T$.} By Axler 3.21, $S$ and $T$ also
+have ranges of the same dimension $r$. Let $n=\dim V$ and $m=\dim W$. By 3C.5
+there are bases $v_1,\dots,v_n$ of $V$ and $w_1,\dots,w_m$ of $W$ with
+\[
+  Sv_k=w_k\ \text{ for }k\le r,\qquad Sv_k=0\ \text{ for }k>r,
+\]
+and bases $x_1,\dots,x_n$ of $V$ and $y_1,\dots,y_m$ of $W$ with
+\[
+  Tx_k=y_k\ \text{ for }k\le r,\qquad Tx_k=0\ \text{ for }k>r .
+\]
+Let $E_1\in\Lin(V)$ be the map with $E_1v_k=x_k$, and $E_2\in\Lin(W)$ the map
+with $E_2y_j=w_j$. They send bases to bases, so they are invertible (3D.3). Then
+\begin{align*}
+  E_2TE_1v_k&=E_2Tx_k=E_2y_k=w_k=Sv_k&&\text{for }k\le r,\\
+  E_2TE_1v_k&=E_2Tx_k=E_20=0=Sv_k&&\text{for }k>r .
+\end{align*}
+So $E_2TE_1=S$.
+
+\begin{axexercise}{3D.9}{A subspace isomorphic to the target}
+Let $V$ be finite-dimensional and let $T\in\Lin(V,W)$ be surjective. Prove that
+there is a subspace $U$ of $V$ such that the restriction $T|_U$ is an
+isomorphism of $U$ onto $W$.
 \end{axexercise}
 \solutionhead
-$V$ is spanned by a finite list, so it is finite-dimensional, and $T$ is
-surjective, hence invertible. The list $v_k=T^{-1}(Tv_k)$ is the image of a
-spanning list under the surjective $T^{-1}$, so it spans $V$ (3B.10).
+By 3B.11 there is a subspace $U$ of $V$ with $U\cap\nul T=\{0\}$ and
+$\{Tu:u\in U\}=\rng T=W$.
 
-\begin{axexercise}{3D.16}{}
-Every $T\in\Lin(\F^{n,1},\F^{m,1})$ is $x\mapsto Ax$.
+The map $T|_U\colon U\to W$ is surjective by the second property. If $u\in U$
+and $T|_Uu=Tu=0$, then $u\in U\cap\nul T=\{0\}$; so $T|_U$ is injective. Hence,
+by Axler 3.63, $T|_U$ is an isomorphism.
+
+\begin{axexercise}{3D.10}{Maps that vanish on a subspace}
+Let $V$ and $W$ be finite-dimensional, $U$ a subspace of $V$ and
+$\mathcal E=\{T\in\Lin(V,W):U\subseteq\nul T\}$.
+
+(a) Show that $\mathcal E$ is a subspace of $\Lin(V,W)$.
+
+(b) Find a formula for $\dim\mathcal E$ in terms of $\dim V$, $\dim W$ and
+$\dim U$.
 \end{axexercise}
 \solutionhead
-As in 3A.3: let $A$ have columns $Te_1,\dots,Te_n$; then
-$Tx=\sum x_kTe_k=Ax$.
+(a) The condition $U\subseteq\nul T$ says that $Tu=0$ for every $u\in U$. The
+zero map satisfies it. If $S,T\in\mathcal E$ and $\lambda\in\F$, then for every
+$u\in U$
+\[
+  (S+T)u=Su+Tu=0,\qquad(\lambda T)u=\lambda\,Tu=0 .
+\]
 
-\begin{axexercise}{3D.17}{}
-For $\mathcal A(T)=ST$ on $\Lin(V)$: $\dim\operatorname{null}\mathcal A=
-(\dim V)(\dim\operatorname{null}S)$ and $\dim\operatorname{range}
-\mathcal A=(\dim V)(\dim\operatorname{range}S)$.
+(b) Let $\Phi\colon\Lin(V,W)\to\Lin(U,W)$, $\Phi(T)=T|_U$. This map is linear,
+since $(S+T)|_U=S|_U+T|_U$ and $(\lambda T)|_U=\lambda T|_U$.
+
+Its null space is the set of the maps that are $0$ on $U$, that is $\mathcal E$.
+
+It is surjective, because every $S\in\Lin(U,W)$ is the restriction of a map in
+$\Lin(V,W)$ (3A.13).
+
+By Axler 3.21 and 3.72,
+\[
+  \dim\mathcal E=\dim\Lin(V,W)-\dim\Lin(U,W)
+  =(\dim V-\dim U)(\dim W).
+\]
+
+\begin{axexercise}{3D.11}{Products of operators}
+Let $V$ be finite-dimensional and $S,T\in\Lin(V)$. Prove that $ST$ is
+invertible if and only if $S$ and $T$ are both invertible.
 \end{axexercise}
 \solutionhead
-(a) $ST=0$ iff $\operatorname{range}T\subseteq\operatorname{null}S$, so
-$\operatorname{null}\mathcal A$ is the set of operators with values in
-$\operatorname{null}S$, which is isomorphic to $\Lin(V,\operatorname{null}
-S)$, of dimension $\dim V\cdot\dim\operatorname{null}S$ (3.40).
-(b) By rank--nullity for $\mathcal A$, with $n=\dim V$,
-$\dim\operatorname{range}\mathcal A=n^2-n\dim\operatorname{null}S=
-n\dim\operatorname{range}S$.
+If $S$ and $T$ are invertible, then $ST$ is invertible (3D.2).
 
-\begin{axexercise}{3D.18}{}
-$V\cong\Lin(\F,V)$.
+Conversely, let $ST$ be invertible.
+
+\emph{$T$ is invertible.} If $Tv=0$, then $(ST)v=0$, so $v=0$. Hence $T$ is
+injective, and therefore invertible (Axler 3.65).
+
+\emph{$S$ is invertible.} Every $w\in V$ is $(ST)v=S(Tv)$ for some $v\in V$.
+Hence $S$ is surjective, and therefore invertible (Axler 3.65).
+
+\begin{axexercise}{3D.12}{The factor in the middle}
+Let $V$ be finite-dimensional and $S,T,U\in\Lin(V)$ with $STU=\id$. Show that
+$T$ is invertible and $T^{-1}=US$.
 \end{axexercise}
 \solutionhead
-$T\mapsto T(1)$ is linear, injective ($T(a)=aT(1)$ is determined by
-$T(1)$) and surjective ($v$ is the image of $a\mapsto av$).
+The operator $S(TU)=\id$ is invertible, so $S$ and $TU$ are invertible (3D.11).
+As $TU$ is invertible, $T$ and $U$ are invertible (3D.11).
 
-\begin{axexercise}{3D.19}{}
-$T$ has the same matrix in every basis iff $T$ is a multiple of $\id$.
+Multiply $STU=\id$ by $S^{-1}$ on the left and by $U^{-1}$ on the right:
+$T=S^{-1}U^{-1}$. By 3D.1 and 3D.2,
+\[
+  T^{-1}=(S^{-1}U^{-1})^{-1}=(U^{-1})^{-1}(S^{-1})^{-1}=US .
+\]
+
+\begin{axexercise}{3D.13}{Infinite dimension}
+Show that the result of 3D.12 can fail when $V$ is not finite-dimensional.
 \end{axexercise}
 \solutionhead
-The matrix of $\lambda\id$ is $\lambda I$ in every basis. Conversely, let
-$v\ne0$ and extend it to a basis $v=v_1,\dots,v_n$, with
-$Tv_1=\sum_ja_jv_j$. In the basis $2v_1,v_2,\dots,v_n$,
-$T(2v_1)=a_1(2v_1)+\sum_{j\ge2}2a_jv_j$, so the entries of the first column
-become $a_1,2a_2,\dots,2a_n$. Equality of the matrices gives $a_j=2a_j$, so
-$a_j=0$ for $j\ge2$: $Tv\in\spn(v)$. As every $v\ne0$ is an eigenvector,
-$T$ is a multiple of $\id$ (end of the solution of 3A.11).
+Let $V=\F^\infty$, let $S=\id$, and let $T$ and $U$ be the backward and the
+forward shift:
+\[
+  T(x_1,x_2,x_3,\dots)=(x_2,x_3,x_4,\dots),\qquad
+  U(x_1,x_2,x_3,\dots)=(0,x_1,x_2,\dots).
+\]
+Both are linear. We have
+$TU(x_1,x_2,\dots)=T(0,x_1,x_2,\dots)=(x_1,x_2,\dots)$, so $STU=\id$.
 
-\begin{axexercise}{3D.20}{}
-Every $q\in\Poly(\R)$ is $(x^2+x)p''+2xp'+p(3)$ for some $p$.
+But $T(1,0,0,\dots)=0$, so $T$ is not injective, and not invertible.
+
+\begin{axexercise}{3D.14}{A surjective product of three operators}
+Prove or give a counterexample: if $V$ is finite-dimensional and
+$R,S,T\in\Lin(V)$ are such that $RST$ is surjective, then $S$ is injective.
 \end{axexercise}
 \solutionhead
-Let $Tp=(x^2+x)p''+2xp'+p(3)$; it is linear and maps $\Poly_m(\R)$ into
-itself. If $p$ has degree $k\ge1$ and leading coefficient $a$, the
-coefficient of $x^k$ in $Tp$ is $ak(k-1)+2ak=ak(k+1)\ne0$ (the constant
-$p(3)$ does not matter for $k\ge1$); if $p=a$ is constant, $Tp=a$. So
-$Tp\ne0$ for $p\ne0$: $T$ is injective on $\Poly_m(\R)$, hence surjective.
-Take $m=\deg q$.
+True. By Axler 3.65, the surjective operator $RST=R(ST)$ is invertible. By
+3D.11, $ST$ is invertible, and by 3D.11 again $S$ is invertible. So $S$ is
+injective.
 
-\begin{axexercise}{3D.21}{}
-A square homogeneous system has only the trivial solution iff every
-inhomogeneous system with the same matrix has a solution.
+\begin{axexercise}{3D.15}{Images that span}
+Let $T\in\Lin(V)$ and let $v_1,\dots,v_m$ be a list in $V$ such that
+$Tv_1,\dots,Tv_m$ spans $V$. Prove that $v_1,\dots,v_m$ spans $V$.
 \end{axexercise}
 \solutionhead
-For $x\mapsto Ax$ on $\F^n$: (a) says injective, (b) says surjective, and
-these are equivalent for operators on a finite-dimensional space.
+A list spans $V$, so $V$ is finite-dimensional. The range of $T$ contains
+$Tv_1,\dots,Tv_m$, so it is $V$, and $T$ is surjective. Therefore $T$ is
+invertible (Axler 3.65).
 
-\begin{axexercise}{3D.22--3D.24}{}
-(22) $\mat T$ is invertible iff $T$ is. (23) If $Tv_k=u_k$, then
-$\mat{T,(v_k)}=\mat{\id,(u_k),(v_k)}$. (24) $AB=I$ implies $BA=I$ for
-square matrices.
+The operator $T^{-1}$ is surjective, and $T^{-1}(Tv_k)=v_k$. By 3B.10 the images
+$v_1,\dots,v_m$ of the spanning list $Tv_1,\dots,Tv_m$ span $\rng T^{-1}=V$.
+
+\begin{axexercise}{3D.16}{Linear maps between spaces of columns}
+Let $T\in\Lin(\F^{n,1},\F^{m,1})$. Prove that there is an $m\times n$ matrix
+$A$ with $Tx=Ax$ for every $x\in\F^{n,1}$.
 \end{axexercise}
 \solutionhead
-(22) If $T$ is invertible, $\mat{T^{-1}}\mat T=\mat{\id}=I$ and likewise in
-the other order. If $\mat T$ has an inverse $B$, let $S$ be the operator
-with matrix $B$; then $\mat{ST}=I=\mat{\id}$, so $ST=\id$, and $T$ is
-invertible. (23) Column $k$ of both matrices is the coordinate column, in
-the basis $(v_j)$, of $u_k$. (24) $T_AT_B=\id$ makes $T_B$ injective, hence
-invertible, and then $T_A=T_B^{-1}$; so $BA=I$ (the book's
-Definition~\bookref{linear-maps:def:invertible-matrix}).
+Let $e_1,\dots,e_n$ be the standard basis of $\F^{n,1}$, and let $A$ be the
+matrix with the columns $A_{\cdot,k}=Te_k$. Let $x\in\F^{n,1}$ have the entries
+$x_1,\dots,x_n$. Then $x=x_1e_1+\dots+x_ne_n$, and
+\[
+  Tx=x_1\,Te_1+\dots+x_n\,Te_n=x_1A_{\cdot,1}+\dots+x_nA_{\cdot,n}=Ax,
+\]
+where the last equality is Axler 3.50.
+
+\begin{axexercise}{3D.17}{Multiplication by an operator}
+Let $V$ be finite-dimensional and $S\in\Lin(V)$. Define $\mathcal
+A\in\Lin(\Lin(V))$ by $\mathcal A(T)=ST$.
+
+(a) Show that $\dim\nul\mathcal A=(\dim V)(\dim\nul S)$.
+
+(b) Show that $\dim\rng\mathcal A=(\dim V)(\dim\rng S)$.
+\end{axexercise}
+\solutionhead
+(a) We have $ST=0$ if and only if $S(Tv)=0$ for every $v\in V$, that is, if and
+only if $\rng T\subseteq\nul S$. So $\nul\mathcal A$ is the set of the
+operators on $V$ whose values are all in $\nul S$.
+
+Such an operator is the same thing as a linear map from $V$ to $\nul S$. More
+precisely, the map that sends $R\in\Lin(V,\nul S)$ to the operator $v\mapsto
+Rv$ on $V$ is an isomorphism from $\Lin(V,\nul S)$ onto $\nul\mathcal A$. By
+Axler 3.70 and 3.72,
+\[
+  \dim\nul\mathcal A=\dim\Lin(V,\nul S)=(\dim V)(\dim\nul S).
+\]
+
+(b) By Axler 3.21 for $\mathcal A$, then (a), then Axler 3.21 for $S$,
+\begin{align*}
+  \dim\rng\mathcal A&=\dim\Lin(V)-\dim\nul\mathcal A\\
+  &=(\dim V)^2-(\dim V)(\dim\nul S)\\
+  &=(\dim V)(\dim V-\dim\nul S)=(\dim V)(\dim\rng S).
+\end{align*}
+
+\begin{axexercise}{3D.18}{Vectors as linear maps}
+Show that $V$ and $\Lin(\F,V)$ are isomorphic vector spaces.
+\end{axexercise}
+\solutionhead
+Let $\Phi\colon\Lin(\F,V)\to V$, $\Phi(T)=T(1)$. It is linear, since
+$(S+T)(1)=S(1)+T(1)$ and $(\lambda T)(1)=\lambda\,T(1)$.
+
+\emph{Injective.} If $T(1)=0$, then $T(a)=a\,T(1)=0$ for every $a\in\F$, so
+$T=0$.
+
+\emph{Surjective.} For $v\in V$ the map $T\colon\F\to V$, $T(a)=av$, is linear
+and $T(1)=v$.
+
+So $\Phi$ is an isomorphism (Axler 3.63).
+
+\begin{axexercise}{3D.19}{The same matrix in every basis}
+Let $V$ be finite-dimensional and $T\in\Lin(V)$. Prove that $T$ has the same
+matrix with respect to every basis of $V$ if and only if $T$ is a scalar
+multiple of the identity operator.
+\end{axexercise}
+\solutionhead
+\emph{If $T=\lambda\,\id$}, then $Tv_k=\lambda v_k$ for every vector of every
+basis. So the matrix of $T$ in every basis is $\lambda I$, where $I$ is the
+identity matrix.
+
+\emph{Conversely, let $T$ have the same matrix in every basis.} We show that
+$Tv\in\spn(v)$ for every $v\in V$; then \cref{ax3:lem:scalar} gives
+$T=\lambda\,\id$.
+
+For $v=0$ this is true. Let $v\ne0$. Extend $v$ to a basis $v,v_2,\dots,v_n$ of
+$V$, and write
+\[
+  Tv=a_1v+a_2v_2+\dots+a_nv_n .
+\]
+The first column of the matrix of $T$ in this basis has the entries
+$a_1,a_2,\dots,a_n$.
+
+The list $2v,v_2,\dots,v_n$ is also a basis of $V$ (it spans $V$ and has length
+$n$), and
+\[
+  T(2v)=2a_1v+2a_2v_2+\dots+2a_nv_n=a_1(2v)+2a_2v_2+\dots+2a_nv_n .
+\]
+So in this basis the first column has the entries $a_1,2a_2,\dots,2a_n$. The
+two matrices are equal; so $a_j=2a_j$, that is $a_j=0$, for $j\ge2$. Hence
+$Tv=a_1v\in\spn(v)$.
+
+\begin{axexercise}{3D.20}{Another differential equation for polynomials}
+Let $q\in\Poly(\R)$. Prove that there is $p\in\Poly(\R)$ with
+\[
+  q(x)=(x^2+x)p''(x)+2xp'(x)+p(3)\qquad\text{for all }x\in\R .
+\]
+\end{axexercise}
+\solutionhead
+Let $m\ge0$ be an integer with $q\in\Poly_m(\R)$. For $p\in\Poly_m(\R)$ let
+$Tp$ be the polynomial
+\[
+  (Tp)(x)=(x^2+x)p''(x)+2xp'(x)+p(3).
+\]
+
+\emph{$T$ is an operator on $\Poly_m(\R)$.} It is linear. If $p$ has degree at
+most $m$, then $p''$ is $0$ or has degree at most $m-2$, and $p'$ is $0$ or has
+degree at most $m-1$; so $Tp$ has degree at most $m$.
+
+\emph{$T$ is injective.} Let $p\in\Poly_m(\R)$ with $p\ne0$; we show that
+$Tp\ne0$. Let $k$ be the degree of $p$ and $a\ne0$ its coefficient of $x^k$.
+
+If $k=0$, then $p$ is the constant $a$ and $Tp=p(3)=a\ne0$.
+
+If $k\ge1$, the coefficient of $x^k$ in $(x^2+x)p''$ is $k(k-1)a$, that in
+$2xp'$ is $2ka$, and the constant $p(3)$ does not contribute. So the
+coefficient of $x^k$ in $Tp$ is
+\[
+  k(k-1)a+2ka=k(k+1)a\ne0 .
+\]
+
+\emph{Conclusion.} The space $\Poly_m(\R)$ is finite-dimensional, so the
+injective operator $T$ is surjective (Axler 3.65). Hence there is
+$p\in\Poly_m(\R)$ with $Tp=q$.
+
+\begin{axexercise}{3D.21}{Square linear systems}
+Let $n$ be a positive integer and $A_{j,k}\in\F$ for $j,k=1,\dots,n$. Prove
+that the following are equivalent:
+
+(a) $x_1=\dots=x_n=0$ is the only solution of the homogeneous system
+$\sum_{k=1}^nA_{j,k}x_k=0$ $(j=1,\dots,n)$;
+
+(b) for all $c_1,\dots,c_n\in\F$ the system
+$\sum_{k=1}^nA_{j,k}x_k=c_j$ $(j=1,\dots,n)$ has a solution.
+\end{axexercise}
+\solutionhead
+Let $T\in\Lin(\F^n)$ be the operator
+\[
+  T(x_1,\dots,x_n)
+  =\Bigl(\sum_{k=1}^nA_{1,k}x_k,\ \dots,\ \sum_{k=1}^nA_{n,k}x_k\Bigr).
+\]
+The systems of (a) and (b) are $Tx=0$ and $Tx=(c_1,\dots,c_n)$.
+
+So (a) says that $\nul T=\{0\}$, that is, $T$ is injective; and (b) says that
+$T$ is surjective. For an operator on the finite-dimensional space $\F^n$ these
+two properties are equivalent (Axler 3.65).
+
+\begin{axexercise}{3D.22}{Invertible matrices}
+Let $T\in\Lin(V)$ and let $v_1,\dots,v_n$ be a basis of $V$. Prove that
+$\mat{T,(v_1,\dots,v_n)}$ is invertible if and only if $T$ is invertible.
+\end{axexercise}
+\solutionhead
+All matrices are with respect to the basis $v_1,\dots,v_n$. We use
+$\mat{ST}=\mat S\mat T$ (Axler 3.43) and $\mat{\id}=I$.
+
+\emph{If $T$ is invertible}, then
+\[
+  \mat{T^{-1}}\mat T=\mat{T^{-1}T}=I,\qquad
+  \mat T\mat{T^{-1}}=\mat{TT^{-1}}=I .
+\]
+So $\mat T$ is invertible (and its inverse is $\mat{T^{-1}}$, which is Axler
+3.86).
+
+\emph{If $\mat T$ is invertible}, let $B$ be its inverse. By Axler 3.71 there is
+$S\in\Lin(V)$ with $\mat S=B$. Then
+\[
+  \mat{ST}=B\,\mat T=I=\mat{\id},\qquad\mat{TS}=\mat T\,B=I=\mat{\id}.
+\]
+Two operators with the same matrix are equal (Axler 3.71), so $ST=\id$ and
+$TS=\id$. Hence $T$ is invertible.
+
+\begin{axexercise}{3D.23}{An operator that sends one basis to another}
+Let $u_1,\dots,u_n$ and $v_1,\dots,v_n$ be bases of $V$ and let $T\in\Lin(V)$
+be such that $Tv_k=u_k$ for every $k$. Prove that
+\[
+  \mat{T,(v_1,\dots,v_n)}=\mat{\id,(u_1,\dots,u_n),(v_1,\dots,v_n)} .
+\]
+\end{axexercise}
+\solutionhead
+Column $k$ of the matrix on the left contains the coefficients of $Tv_k=u_k$ in
+the basis $v_1,\dots,v_n$. Column $k$ of the matrix on the right contains the
+coefficients of $\id(u_k)=u_k$ in the basis $v_1,\dots,v_n$. So the two matrices
+have the same columns.
+
+\begin{axexercise}{3D.24}{A one-sided inverse is an inverse}
+Let $A$ and $B$ be square matrices of the same size with $AB=I$. Prove that
+$BA=I$.
+\end{axexercise}
+\solutionhead
+Let $n$ be the size, and let $S,T\in\Lin(\F^n)$ be the operators whose matrices
+in the standard basis are $A$ and $B$ (Axler 3.71). Then
+\[
+  \mat{ST}=AB=I=\mat{\id},
+\]
+so $ST=\id$. By Axler 3.68, $TS=\id$. Hence $BA=\mat{TS}=I$. (This is the book's
+Proposition~\bookref{linear-maps:prop:matrix-inverse}.)
 
 \subsection*{Section 3E}
 
 \begin{axexercise}{3E.1}{Graphs}
-A function $T\colon V\to W$ is linear iff its graph is a subspace of
-$V\times W$.
+Let $T$ be a function from $V$ to $W$. Its \emph{graph} is
+$G=\{(v,Tv):v\in V\}\subseteq V\times W$. Prove that $T$ is a linear map if and
+only if $G$ is a subspace of $V\times W$.
 \end{axexercise}
 \solutionhead
-If $T$ is linear, the graph is the image of the linear map
-$v\mapsto(v,Tv)$, hence a subspace. Conversely, if the graph is a
-subspace, $(v,Tv)+(w,Tw)=(v+w,Tv+Tw)$ lies in it; but the only element of
-the graph with first entry $v+w$ is $(v+w,T(v+w))$, so
-$T(v+w)=Tv+Tw$. Likewise $\lambda(v,Tv)=(\lambda v,\lambda Tv)$ gives
-$T(\lambda v)=\lambda Tv$.
+\emph{If $T$ is linear.} Then $(0,0)=(0,T0)\in G$. For $u,v\in V$ and
+$\lambda\in\F$,
+\begin{gather*}
+  (u,Tu)+(v,Tv)=(u+v,\,Tu+Tv)=(u+v,\,T(u+v))\in G,\\
+  \lambda(v,Tv)=(\lambda v,\,\lambda\,Tv)=(\lambda v,\,T(\lambda v))\in G .
+\end{gather*}
+So $G$ is a subspace.
 
-\begin{axexercise}{3E.2}{}
-If $V_1\times\dots\times V_m$ is finite-dimensional, so is each $V_k$.
+\emph{If $G$ is a subspace.} For each $v\in V$ the graph contains exactly one
+element with first entry $v$, namely $(v,Tv)$.
+
+Let $u,v\in V$. The sum $(u,Tu)+(v,Tv)=(u+v,\,Tu+Tv)$ is in $G$. Its first
+entry is $u+v$, so its second entry is $T(u+v)$, that is
+\[
+  T(u+v)=Tu+Tv .
+\]
+Let $\lambda\in\F$. The multiple $\lambda(v,Tv)=(\lambda v,\,\lambda\,Tv)$ is
+in $G$. Its first entry is $\lambda v$, so $T(\lambda v)=\lambda\,Tv$. Hence
+$T$ is linear.
+
+\begin{axexercise}{3E.2}{Factors of a finite-dimensional product}
+Let $V_1,\dots,V_m$ be vector spaces such that $V_1\times\dots\times V_m$ is
+finite-dimensional. Prove that every $V_k$ is finite-dimensional.
 \end{axexercise}
 \solutionhead
-The map $\iota_k$ putting $v$ in position $k$ and $0$ elsewhere is
-injective and linear, so $V_k$ is isomorphic to a subspace of the product,
-which is finite-dimensional (2.25).
+Let $\pi_k\colon V_1\times\dots\times V_m\to V_k$, $\pi_k(v_1,\dots,v_m)=v_k$.
+This map is linear. It is surjective, since $v\in V_k$ is the image of the list
+with $v$ in position $k$ and $0$ in the other positions.
 
-\begin{axexercise}{3E.3--3E.5}{}
-$\Lin(V_1\times\dots\times V_m,W)\cong\prod_k\Lin(V_k,W)$,
-$\Lin(V,W_1\times\dots\times W_m)\cong\prod_k\Lin(V,W_k)$, and
-$V^m\cong\Lin(\F^m,V)$.
+The domain of $\pi_k$ is finite-dimensional, so $\rng\pi_k=V_k$ is
+finite-dimensional (Axler 3.21).
+
+\begin{axexercise}{3E.3}{Maps out of a product}
+Let $V_1,\dots,V_m$ and $W$ be vector spaces. Prove that
+$\Lin(V_1\times\dots\times V_m,W)$ and
+$\Lin(V_1,W)\times\dots\times\Lin(V_m,W)$ are isomorphic.
 \end{axexercise}
 \solutionhead
-(3) $T\mapsto(T\iota_1,\dots,T\iota_m)$ is linear, with inverse
-$(S_1,\dots,S_m)\mapsto\bigl((v_1,\dots,v_m)\mapsto\sum_kS_kv_k\bigr)$: the
-composite in one order gives $T(\sum_k\iota_kv_k)=T(v_1,\dots,v_m)$, in
-the other $S_k$ back. (4) $T\mapsto(\pi_1T,\dots,\pi_mT)$, with $\pi_k$ the
-$k$-th coordinate map, has inverse $(S_k)_k\mapsto(v\mapsto(S_1v,\dots,
-S_mv))$. (5) $T\mapsto(Te_1,\dots,Te_m)$ has inverse
-$(v_k)_k\mapsto(x\mapsto\sum x_kv_k)$, by the linear map lemma.
+For $v\in V_k$ let $\iota_kv\in V_1\times\dots\times V_m$ be the list with $v$
+in position $k$ and $0$ in the other positions. The map $\iota_k$ is linear, and
+\begin{equation}\label{ax3:eq:iota}
+  (v_1,\dots,v_m)=\iota_1v_1+\dots+\iota_mv_m .
+\end{equation}
 
-\begin{axexercise}{3E.6}{}
-If $v+U=x+W$, then $U=W$.
+A linear map on the product is determined by what it does in each position. So
+we define
+\[
+  \Phi(T)=(T\iota_1,\dots,T\iota_m)\qquad
+  \text{for }T\in\Lin(V_1\times\dots\times V_m,W).
+\]
+Each $T\iota_k$ is in $\Lin(V_k,W)$, and $\Phi$ is linear by the distributive
+law (3A.6) and $(\lambda T)\iota_k=\lambda(T\iota_k)$.
+
+\emph{$\Phi$ is injective.} If $T\iota_k=0$ for every $k$, then by
+\eqref{ax3:eq:iota} $T(v_1,\dots,v_m)=T\iota_1v_1+\dots+T\iota_mv_m=0$ for all
+$v_1,\dots,v_m$, so $T=0$.
+
+\emph{$\Phi$ is surjective.} Let $S_k\in\Lin(V_k,W)$ for $k=1,\dots,m$, and
+define
+\[
+  T(v_1,\dots,v_m)=S_1v_1+\dots+S_mv_m .
+\]
+This map is linear. In $T(\iota_kv)$ only the $k$-th term is not $0$, so
+$T(\iota_kv)=S_kv$. Hence $\Phi(T)=(S_1,\dots,S_m)$.
+
+So $\Phi$ is an isomorphism.
+
+\begin{axexercise}{3E.4}{Maps into a product}
+Let $V$ and $W_1,\dots,W_m$ be vector spaces. Prove that
+$\Lin(V,W_1\times\dots\times W_m)$ and
+$\Lin(V,W_1)\times\dots\times\Lin(V,W_m)$ are isomorphic.
 \end{axexercise}
 \solutionhead
-$v=v+0\in x+W$, so $v-x\in W$. For $u\in U$, $v+u\in x+W$, so
-$v+u-x\in W$, and subtracting $v-x$ gives $u\in W$. So $U\subseteq W$, and
-by symmetry $W\subseteq U$.
+Let $\pi_k\colon W_1\times\dots\times W_m\to W_k$, $\pi_k(w_1,\dots,w_m)=w_k$,
+a linear map. Define
+\[
+  \Psi(T)=(\pi_1T,\dots,\pi_mT)\qquad
+  \text{for }T\in\Lin(V,W_1\times\dots\times W_m).
+\]
+Each $\pi_kT$ is in $\Lin(V,W_k)$, and $\Psi$ is linear by the distributive law
+(3A.6) and $\pi_k(\lambda T)=\lambda(\pi_kT)$.
 
-\begin{axexercise}{3E.7}{}
-The translates of $U=\{2x+3y+5z=0\}$ are the sets $\{2x+3y+5z=c\}$.
+\emph{$\Psi$ is injective.} We have $Tv=(\pi_1Tv,\dots,\pi_mTv)$. If $\pi_kT=0$
+for every $k$, then $Tv=0$ for every $v$, so $T=0$.
+
+\emph{$\Psi$ is surjective.} Let $S_k\in\Lin(V,W_k)$ for $k=1,\dots,m$, and
+define $Tv=(S_1v,\dots,S_mv)$. This map is linear, and $\pi_kT=S_k$. Hence
+$\Psi(T)=(S_1,\dots,S_m)$.
+
+So $\Psi$ is an isomorphism.
+
+\begin{axexercise}{3E.5}{Lists of vectors as linear maps}
+For a positive integer $m$ let $V^m=V\times\dots\times V$ ($m$ factors). Prove
+that $V^m$ and $\Lin(\F^m,V)$ are isomorphic.
 \end{axexercise}
 \solutionhead
-Let $\varphi(x,y,z)=2x+3y+5z$, so $U=\operatorname{null}\varphi$. For any
-$v$, $w\in v+U$ iff $\varphi(w-v)=0$ iff $\varphi(w)=\varphi(v)$; so
-$v+U=\{\varphi=\varphi(v)\}$. Conversely, $\{\varphi=c\}=v+U$ for
-$v=(c/2,0,0)$.
+Let $e_1,\dots,e_m$ be the standard basis of $\F^m$. Define
+\[
+  \Phi\colon\Lin(\F^m,V)\to V^m,\qquad\Phi(T)=(Te_1,\dots,Te_m).
+\]
+It is linear: $(S+T)e_k=Se_k+Te_k$ and $(\lambda T)e_k=\lambda\,Te_k$.
 
-\begin{axexercise}{3E.8}{}
-$\{x:Tx=c\}$ is empty or a translate of $\operatorname{null}T$; hence so
-is the solution set of a linear system.
+By the linear map lemma (Axler 3.4), for every list $v_1,\dots,v_m$ in $V$
+there is exactly one $T\in\Lin(\F^m,V)$ with $Te_k=v_k$ for every $k$, that is,
+with $\Phi(T)=(v_1,\dots,v_m)$. So $\Phi$ is bijective, and it is an
+isomorphism (Axler 3.63).
+
+\begin{axexercise}{3E.6}{Equal translates}
+Let $v,x\in V$ and let $U,W$ be subspaces of $V$ with $v+U=x+W$. Prove that
+$U=W$.
 \end{axexercise}
 \solutionhead
-(a) If $Tx_0=c$, then $Tx=c$ iff $T(x-x_0)=0$, so the set is
-$x_0+\operatorname{null}T$. (b) A system is $Ax=c$, that is $T_Ax=c$.
+As $0\in U$, $v=v+0\in v+U=x+W$. So $v-x\in W$.
 
-\begin{axexercise}{3E.9}{Affine subsets}
-A non-empty $A\subseteq V$ is a translate of a subspace iff
-$\lambda v+(1-\lambda)w\in A$ for all $v,w\in A$, $\lambda\in\F$.
+Let $u\in U$. Then $v+u\in x+W$, so $v+u-x\in W$. Therefore
+\[
+  u=(v+u-x)-(v-x)\in W .
+\]
+Hence $U\subseteq W$.
+
+The hypothesis does not change when $v,U$ and $x,W$ are exchanged. So also
+$W\subseteq U$, and $U=W$.
+
+\begin{axexercise}{3E.7}{Parallel planes}
+Let $U=\{(x,y,z)\in\R^3:2x+3y+5z=0\}$ and $A\subseteq\R^3$. Prove that $A$ is a
+translate of $U$ if and only if there is $c\in\R$ with
+$A=\{(x,y,z)\in\R^3:2x+3y+5z=c\}$.
 \end{axexercise}
 \solutionhead
-If $A=a+U$: $\lambda(a+u)+(1-\lambda)(a+u')=a+\lambda u+(1-\lambda)u'\in
-A$. Conversely, fix $a\in A$ and let $U=\{x-a:x\in A\}$; then $A=a+U$, and
-we show that $U$ is a subspace. It contains $0$. For $x\in A$ and
-$\lambda\in\F$, $\lambda(x-a)=(\lambda x+(1-\lambda)a)-a\in U$. For
-$x,y\in A$, $\frac12x+\frac12y\in A$, so $\frac{x+y}2-a\in U$, and by the
-previous step $2(\frac{x+y}2-a)=(x-a)+(y-a)\in U$. (This uses $2\ne0$,
-true for $\F=\R,\C$.)
+Let $\varphi\colon\R^3\to\R$, $\varphi(x,y,z)=2x+3y+5z$, a linear functional.
+Then $U=\nul\varphi$. For $v,w\in\R^3$ we have $w\in v+U$ if and only if
+$w-v\in U$, that is $\varphi(w)=\varphi(v)$. So
+\[
+  v+U=\{w\in\R^3:\varphi(w)=\varphi(v)\}.
+\]
 
-\begin{axexercise}{3E.10}{}
-$(v+U_1)\cap(w+U_2)$ is empty or a translate of a subspace.
+If $A=v+U$, then $A$ has the required form with $c=\varphi(v)$.
+
+Conversely, let $A=\{w:\varphi(w)=c\}$, and let $v=(\frac c2,0,0)$. Then
+$\varphi(v)=c$, so $A=v+U$.
+
+\begin{axexercise}{3E.8}{Solution sets}
+(a) Let $T\in\Lin(V,W)$ and $c\in W$. Prove that $\{x\in V:Tx=c\}$ is empty or
+a translate of $\nul T$.
+
+(b) Explain why the set of solutions of a system of linear equations such as
+Axler 3.27 is empty or a translate of a subspace of $\F^n$.
 \end{axexercise}
 \solutionhead
-If $a$ is in the intersection, then $v+U_1=a+U_1$ and $w+U_2=a+U_2$
-(Axler 3.101), and the intersection is $a+(U_1\cap U_2)$.
+(a) Suppose the set is not empty, and let $x_0\in V$ with $Tx_0=c$. For $x\in
+V$, $Tx=c$ if and only if $T(x-x_0)=0$, that is $x-x_0\in\nul T$. So
+\[
+  \{x\in V:Tx=c\}=x_0+\nul T .
+\]
 
-\begin{axexercise}{3E.11}{}
-The finitely supported sequences $U$ form a subspace of $\F^\infty$, and
+(b) The system 3.27 is the equation $Tx=(c_1,\dots,c_m)$, where
+$T\in\Lin(\F^n,\F^m)$ is the map of Axler 3.25. By (a), its set of solutions is
+empty or a translate of the subspace $\nul T$ of $\F^n$, the set of solutions
+of the homogeneous system.
+
+\begin{axexercise}{3E.9}{Sets that contain the line through any two points}
+Prove that a non-empty subset $A$ of $V$ is a translate of a subspace of $V$ if
+and only if $\lambda v+(1-\lambda)w\in A$ for all $v,w\in A$ and all
+$\lambda\in\F$.
+\end{axexercise}
+\solutionhead
+\emph{If $A=a+U$ with a subspace $U$.} Let $v=a+u$ and $w=a+z$ with $u,z\in U$.
+Then
+\[
+  \lambda v+(1-\lambda)w=a+\bigl(\lambda u+(1-\lambda)z\bigr)\in a+U .
+\]
+
+\emph{Conversely}, suppose $A$ has the property. Fix $a\in A$ and let
+$U=\{x-a:x\in A\}$, so that $A=a+U$. We show that $U$ is a subspace.
+
+\emph{Zero.} $0=a-a\in U$.
+
+\emph{Multiples.} Let $x\in A$ and $\lambda\in\F$. Then
+\[
+  \lambda(x-a)=\bigl(\lambda x+(1-\lambda)a\bigr)-a\in U,
+\]
+since $\lambda x+(1-\lambda)a\in A$.
+
+\emph{Sums.} Let $x,y\in A$. With $\lambda=\frac12$, the vector
+$\frac12x+\frac12y$ is in $A$, so $\frac12x+\frac12y-a\in U$. By the previous
+step its double is in $U$:
+\[
+  2\bigl(\tfrac12x+\tfrac12y-a\bigr)=(x-a)+(y-a)\in U .
+\]
+
+The last step uses $2\ne0$ in $\F$. Over $\F_2$ the statement is false: there
+$\lambda$ is $0$ or $1$, so every non-empty subset has the property, for example
+$\{(0,0),(1,0),(0,1)\}\subseteq\F_2^2$, which is not a translate of a subspace.
+
+\begin{axexercise}{3E.10}{Intersection of two translates}
+Let $A_1=v+U_1$ and $A_2=w+U_2$ with $v,w\in V$ and subspaces $U_1,U_2$ of $V$.
+Prove that $A_1\cap A_2$ is empty or a translate of a subspace of $V$.
+\end{axexercise}
+\solutionhead
+Suppose $A_1\cap A_2\ne\emptyset$ and let $a\in A_1\cap A_2$. As $a\in v+U_1$
+and $a\in a+U_1$, the translates $v+U_1$ and $a+U_1$ have a common element; so
+they are equal (Axler 3.101). In the same way $w+U_2=a+U_2$.
+
+Hence $x\in A_1\cap A_2$ if and only if $x-a\in U_1$ and $x-a\in U_2$. So
+\[
+  A_1\cap A_2=a+(U_1\cap U_2),
+\]
+a translate of the subspace $U_1\cap U_2$.
+
+\begin{axexercise}{3E.11}{Sequences with finitely many non-zero terms}
+Let $U$ be the set of the sequences $(x_1,x_2,\dots)\in\F^\infty$ with
+$x_k\ne0$ for only finitely many $k$.
+
+(a) Show that $U$ is a subspace of $\F^\infty$.
+
+(b) Prove that $\F^\infty/U$ is infinite-dimensional.
+\end{axexercise}
+\solutionhead
+(a) The zero sequence is in $U$. Let $x,y\in U$ and $a\in\F$. There is an $N$
+with $x_k=y_k=0$ for all $k>N$. Then $x_k+y_k=0$ and $ax_k=0$ for all $k>N$; so
+$x+y\in U$ and $ax\in U$.
+
+(b) We give a sequence in $\F^\infty/U$ as in 2A.17. Every positive integer is
+in exactly one way $2^{k-1}j$ with a positive integer $k$ and an odd positive
+integer $j$. So the sets
+\[
+  N_k=\{2^{k-1}j:j\text{ odd}\}\qquad(k=1,2,\dots)
+\]
+are infinite, and no two of them have a common element. Let $s_k\in\F^\infty$
+be the sequence whose terms are $1$ at the positions in $N_k$ and $0$ at the
+others:
+\[
+  s_1=(1,0,1,0,1,0,\dots),\qquad s_2=(0,1,0,0,0,1,\dots),\qquad\dots
+\]
+
+Let $m$ be a positive integer and suppose
+$a_1(s_1+U)+\dots+a_m(s_m+U)=0$ in $\F^\infty/U$. This means that
+$a_1s_1+\dots+a_ms_m\in U$. This sequence has the term $a_k$ at each of the
+infinitely many positions in $N_k$. As it is in $U$, $a_k=0$.
+
+So $s_1+U,\dots,s_m+U$ is independent for every $m$; therefore, by 2A.17,
 $\F^\infty/U$ is infinite-dimensional.
-\end{axexercise}
-\solutionhead
-(a) The book's Exercise~\bookref{vector-spaces:exr:sequences}(c).
-(b) Split $\N$ into infinitely many disjoint infinite sets $N_1,N_2,\dots$
-(for instance $N_k=\{2^{k-1}j:j\text{ odd}\}$), and let $x^{(k)}$ be the
-sequence equal to $1$ on $N_k$ and $0$ elsewhere. If
-$\sum_{k\le m}a_kx^{(k)}\in U$, this sequence equals $a_k$ on the infinite
-set $N_k$, so $a_k=0$. Hence $x^{(1)}+U,\dots,x^{(m)}+U$ is independent
-for every $m$, and 2A.17 applies.
 
-\begin{axexercise}{3E.12}{Affine hulls}
-$A=\{\sum\lambda_kv_k:\sum\lambda_k=1\}$ is a translate of a subspace, of
-dimension less than $m$, contained in every translate that contains the
-$v_k$.
-\end{axexercise}
-\solutionhead
-(a, c) If $\sum\lambda_k=1$, then
-$\sum\lambda_kv_k=v_1+\sum_{k\ge2}\lambda_k(v_k-v_1)$, and conversely
-$v_1+\sum_{k\ge2}\mu_k(v_k-v_1)$ has this form with $\lambda_1=1-\sum\mu_k$.
-So $A=v_1+\spn(v_2-v_1,\dots,v_m-v_1)$, a translate of a subspace of
-dimension at most $m-1$.
-(b) If $B=b+W$ contains the $v_k$, then $B=v_1+W$ and $v_k-v_1\in W$, so
-$A\subseteq v_1+W=B$.
+\begin{axexercise}{3E.12}{The smallest translate that contains given vectors}
+Let $v_1,\dots,v_m\in V$, $m\ge1$, and
+\[
+  A=\{\lambda_1v_1+\dots+\lambda_mv_m:\lambda_1,\dots,\lambda_m\in\F
+  \text{ and }\lambda_1+\dots+\lambda_m=1\}.
+\]
 
-\begin{axexercise}{3E.13--3E.15, 3E.18}{Quotients and complements}
-(14) If $V=U\oplus W$ and $(w_k)$ is a basis of $W$, then $(w_k+U)$ is a
-basis of $V/U$. (15) If $(v_k+U)$ is a basis of $V/U$ and $(u_j)$ a basis
-of $U$, then $v_1,\dots,v_m,u_1,\dots,u_n$ is a basis of $V$. (13, 18) If
-$V/U$ is finite-dimensional, then $V\cong U\times(V/U)$; a finite-dimensional
-$W$ with $V=U+W$ has $\dim W\ge\dim V/U$; and some $W$ has
-$V=U\oplus W$ with $\dim W=\dim V/U$.
-\end{axexercise}
-\solutionhead
-(14) $\pi|_W\colon W\to V/U$ is injective ($W\cap U=\{0\}$) and surjective
-($v=u+w$ gives $v+U=w+U$), so it maps a basis to a basis.
-(15) Spanning: $v+U=\sum a_k(v_k+U)$ gives $v-\sum a_kv_k\in U$, a
-combination of the $u_j$. Independence: if $\sum a_kv_k+\sum b_ju_j=0$,
-applying $\pi$ gives $\sum a_k(v_k+U)=0$, so all $a_k=0$, then all
-$b_j=0$.
-(18a) If $V=U+W$, then $\pi|_W$ is surjective, so $\dim W\ge\dim V/U$.
-(18b, 13) Choose $v_k$ with $(v_k+U)$ a basis of $V/U$ and let
-$W=\spn(v_1,\dots,v_m)$. The proof of (15) shows that $V=U+W$ and
-$U\cap W=\{0\}$ (a vector $\sum a_kv_k\in U$ has all $a_k=0$), and that
-$v_1,\dots,v_m$ is independent, so $\dim W=m$. Then $V=U\oplus W\cong
-U\times W$ (Axler 3.93), and $W\cong V/U$ through $\pi|_W$; so $V\cong
-U\times(V/U)$.
+(a) Prove that $A$ is a translate of a subspace of $V$.
 
-\begin{axexercise}{3E.16--3E.17}{Hyperplanes}
-(16) If $\varphi\ne0$ is a linear form, $\dim V/\operatorname{null}
-\varphi=1$. (17) If $\dim V/U=1$, then $U=\operatorname{null}\varphi$ for
-some linear form $\varphi$.
-\end{axexercise}
-\solutionhead
-(16) $\operatorname{range}\varphi=\F$, and $V/\operatorname{null}\varphi
-\cong\operatorname{range}\varphi$ (3.107; the book's
-Theorem~\bookref{duality:thm:first-iso}). (17) Choose an isomorphism
-$\psi\colon V/U\to\F$ and let $\varphi=\psi\circ\pi$; its null space is
-$\operatorname{null}\pi=U$.
+(b) Prove that if $B$ is a translate of a subspace of $V$ and $v_1,\dots,v_m\in
+B$, then $A\subseteq B$.
 
-\begin{axexercise}{3E.19}{}
-$T=S\circ\pi$ for some $S\in\Lin(V/U,W)$ iff $U\subseteq
-\operatorname{null}T$.
+(c) Prove that $A$ is a translate of a subspace of $V$ of dimension less than
+$m$.
 \end{axexercise}
 \solutionhead
-If $T=S\pi$, $T$ vanishes on $\operatorname{null}\pi=U$. The converse is
-the universal property of the quotient, the book's
-Theorem~\bookref{duality:thm:universal}: $S(v+U)=Tv$ is well defined
-because $v+U=v'+U$ implies $v-v'\in U\subseteq\operatorname{null}T$.
+(a) and (c). We show that
+\[
+  A=v_1+U,\qquad U=\spn(v_2-v_1,\dots,v_m-v_1).
+\]
+The subspace $U$ is spanned by $m-1$ vectors, so $\dim U\le m-1<m$.
+
+\emph{$A\subseteq v_1+U$.} Let $\lambda_1+\dots+\lambda_m=1$. Then
+$\lambda_1=1-\lambda_2-\dots-\lambda_m$, and
+\[
+  \lambda_1v_1+\dots+\lambda_mv_m
+  =v_1+\lambda_2(v_2-v_1)+\dots+\lambda_m(v_m-v_1)\in v_1+U .
+\]
+
+\emph{$v_1+U\subseteq A$.} A vector of $v_1+U$ is
+$v_1+c_2(v_2-v_1)+\dots+c_m(v_m-v_1)$ with $c_2,\dots,c_m\in\F$. It is equal to
+$\lambda_1v_1+c_2v_2+\dots+c_mv_m$ with $\lambda_1=1-c_2-\dots-c_m$, and
+$\lambda_1+c_2+\dots+c_m=1$.
+
+(b) Let $B=b+W$ with a subspace $W$. As $v_1\in B$, $B=v_1+W$ (Axler 3.101).
+For every $k$, $v_k\in v_1+W$, so $v_k-v_1\in W$. Hence $U\subseteq W$ and
+\[
+  A=v_1+U\subseteq v_1+W=B .
+\]
+
+\Needspace{17\baselineskip}
+\Cref{ax3:fig:affine} shows the case $m=2$ in $\R^2$: $A$ is the line through
+$v_1$ and $v_2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \draw[->,gray] (-1.4,0) -- (4.9,0);
+  \draw[->,gray] (0,-1) -- (0,2.9);
+  \draw[blue!70!black,very thick] (-1.2,2.6) -- (4.5,-0.25)
+    node[below right] {$A=v_1+U$};
+  \draw[green!50!black,thick] (-1.3,0.65) -- (1.9,-0.95)
+    node[right] {$U=\spn(v_2-v_1)$};
+  \draw[->,thick] (0,0) -- (1,1.5);
+  \draw[->,thick] (0,0) -- (3,0.5);
+  \fill (1,1.5) circle (1.7pt) node[above right] {$v_1$};
+  \fill (3,0.5) circle (1.7pt) node[above right] {$v_2$};
+  \fill[red!70!black] (2,1) circle (1.7pt)
+    node[above right] {$\frac12v_1+\frac12v_2$};
+  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+\end{tikzpicture}
+\caption{The set $A$ of 3E.12 for $v_1=(1,\frac32)$ and $v_2=(3,\frac12)$ in
+$\R^2$ (blue). It is the translate by $v_1$ of the line $U$ (green). The red
+point has $\lambda_1=\lambda_2=\frac12$.}
+\label{ax3:fig:affine}
+\end{figure}
+
+\begin{axexercise}{3E.13}{A space from a subspace and a quotient}
+Let $U$ be a subspace of $V$ such that $V/U$ is finite-dimensional. Prove that
+$V$ is isomorphic to $U\times(V/U)$.
+\end{axexercise}
+\solutionhead
+Let $v_1+U,\dots,v_m+U$ be a basis of $V/U$. Every element of $V/U$ is in
+exactly one way $a_1(v_1+U)+\dots+a_m(v_m+U)$. So we can define
+\[
+  \Phi\colon U\times(V/U)\to V,\qquad
+  \Phi\bigl(u,\ a_1(v_1+U)+\dots+a_m(v_m+U)\bigr)=u+a_1v_1+\dots+a_mv_m .
+\]
+The coefficients $a_k$ of a sum and of a multiple are the sums and the
+multiples of the coefficients; so $\Phi$ is linear.
+
+\emph{Injective.} Suppose $u+a_1v_1+\dots+a_mv_m=0$. Then
+$a_1v_1+\dots+a_mv_m=-u\in U$, so $a_1(v_1+U)+\dots+a_m(v_m+U)=0$ in $V/U$, and
+all $a_k=0$. Then $u=0$.
+
+\emph{Surjective.} Let $v\in V$. There are scalars with
+$v+U=a_1(v_1+U)+\dots+a_m(v_m+U)$, that is $v+U=(a_1v_1+\dots+a_mv_m)+U$. By
+Axler 3.101, $u=v-(a_1v_1+\dots+a_mv_m)$ is in $U$. So $v$ is the value of
+$\Phi$ at $(u,\,v+U)$.
+
+Hence $\Phi$ is an isomorphism.
+
+\begin{axexercise}{3E.14}{A basis of the quotient from a complement}
+Let $U,W$ be subspaces of $V$ with $V=U\oplus W$ and let $w_1,\dots,w_m$ be a
+basis of $W$. Prove that $w_1+U,\dots,w_m+U$ is a basis of $V/U$.
+\end{axexercise}
+\solutionhead
+\emph{It spans $V/U$.} An element of $V/U$ is $v+U$ with $v\in V$. Write
+$v=u+w$ with $u\in U$ and $w=a_1w_1+\dots+a_mw_m\in W$. As $v-w=u\in U$,
+\[
+  v+U=w+U=a_1(w_1+U)+\dots+a_m(w_m+U).
+\]
+
+\emph{It is independent.} Suppose $a_1(w_1+U)+\dots+a_m(w_m+U)=0$. Then
+$a_1w_1+\dots+a_mw_m\in U$. This vector is also in $W$, and $U\cap W=\{0\}$; so
+it is $0$, and all $a_k=0$ because $w_1,\dots,w_m$ is independent.
+
+\begin{axexercise}{3E.15}{A basis of $V$ from a basis of the quotient}
+Let $U$ be a subspace of $V$, let $v_1+U,\dots,v_m+U$ be a basis of $V/U$ and
+$u_1,\dots,u_n$ a basis of $U$. Prove that $v_1,\dots,v_m,u_1,\dots,u_n$ is a
+basis of $V$.
+\end{axexercise}
+\solutionhead
+Let $\pi\colon V\to V/U$, $\pi(v)=v+U$, be the quotient map. Its null space is
+$U$, with the basis $u_1,\dots,u_n$. Its range is $V/U$, with the basis
+$\pi(v_1),\dots,\pi(v_m)$. Therefore, by \cref{ax3:lem:null-range} applied to
+$\pi$, the list $u_1,\dots,u_n,v_1,\dots,v_m$ is a basis of $V$, and so is
+$v_1,\dots,v_m,u_1,\dots,u_n$.
+
+\begin{axexercise}{3E.16}{The quotient by a null space of a functional}
+Let $\varphi\in\Lin(V,\F)$ with $\varphi\ne0$. Prove that $\dim
+V/(\nul\varphi)=1$.
+\end{axexercise}
+\solutionhead
+By Axler 3.107(d), $V/(\nul\varphi)$ is isomorphic to $\rng\varphi$. As
+$\varphi\ne0$, $\rng\varphi$ is a subspace of $\F$ different from $\{0\}$.
+Since $\dim\F=1$, it is $\F$. So $\dim V/(\nul\varphi)=\dim\F=1$.
+
+\begin{axexercise}{3E.17}{Subspaces of codimension one}
+Let $U$ be a subspace of $V$ with $\dim V/U=1$. Prove that there is
+$\varphi\in\Lin(V,\F)$ with $\nul\varphi=U$.
+\end{axexercise}
+\solutionhead
+The spaces $V/U$ and $\F$ have the same dimension, so there is an isomorphism
+$\psi\colon V/U\to\F$ (Axler 3.70). Let $\varphi=\psi\circ\pi$, where
+$\pi\colon V\to V/U$ is the quotient map.
+
+As $\psi$ is injective, $\varphi(v)=\psi(\pi(v))=0$ if and only if $\pi(v)=0$,
+that is, if and only if $v\in U$. So $\nul\varphi=U$.
+
+\begin{axexercise}{3E.18}{Complements when the quotient is finite-dimensional}
+Let $U$ be a subspace of $V$ such that $V/U$ is finite-dimensional.
+
+(a) Show that if $W$ is a finite-dimensional subspace of $V$ with $V=U+W$, then
+$\dim W\ge\dim V/U$.
+
+(b) Prove that there is a finite-dimensional subspace $W$ of $V$ with $\dim
+W=\dim V/U$ and $V=U\oplus W$.
+\end{axexercise}
+\solutionhead
+(a) Let $R\colon W\to V/U$, $Rw=w+U$, be the restriction of the quotient map.
+It is surjective: for $v\in V$ write $v=u+w$ with $u\in U$ and $w\in W$; then
+$v+U=w+U=Rw$. By Axler 3.21,
+\[
+  \dim W=\dim\nul R+\dim\rng R\ge\dim\rng R=\dim V/U .
+\]
+
+(b) Let $v_1+U,\dots,v_m+U$ be a basis of $V/U$, and let
+$W=\spn(v_1,\dots,v_m)$.
+
+\emph{A combination $w=a_1v_1+\dots+a_mv_m$ that is in $U$ has all $a_k=0$.}
+Indeed, then $a_1(v_1+U)+\dots+a_m(v_m+U)=w+U=0$ in $V/U$, and the list
+$v_1+U,\dots,v_m+U$ is independent.
+
+This has two consequences. First, $v_1,\dots,v_m$ is independent, because $0\in
+U$; so $\dim W=m=\dim V/U$. Second, $U\cap W=\{0\}$.
+
+\emph{$V=U+W$.} Let $v\in V$ and write $v+U=a_1(v_1+U)+\dots+a_m(v_m+U)$. With
+$w=a_1v_1+\dots+a_mv_m\in W$ this is $v+U=w+U$, so $v-w\in U$ and $v=(v-w)+w\in
+U+W$.
+
+Hence $V=U\oplus W$ (Axler 1.46).
+
+\begin{axexercise}{3E.19}{Maps that factor through a quotient}
+Let $T\in\Lin(V,W)$, let $U$ be a subspace of $V$ and $\pi$ the quotient map
+from $V$ onto $V/U$. Prove that there is $S\in\Lin(V/U,W)$ with $T=S\circ\pi$
+if and only if $U\subseteq\nul T$.
+\end{axexercise}
+\solutionhead
+\emph{If $T=S\circ\pi$} and $u\in U$, then $\pi(u)=0$, so $Tu=S(0)=0$. Hence
+$U\subseteq\nul T$.
+
+\emph{Conversely, let $U\subseteq\nul T$.} Define $S\colon V/U\to W$ by
+\[
+  S(v+U)=Tv .
+\]
+
+This is well defined: if $v+U=w+U$, then $v-w\in U\subseteq\nul T$ (Axler
+3.101), so $Tv=Tw$.
+
+It is linear: for $v,w\in V$ and $\lambda\in\F$,
+\begin{gather*}
+  S\bigl((v+U)+(w+U)\bigr)=S\bigl((v+w)+U\bigr)=T(v+w)=S(v+U)+S(w+U),\\
+  S\bigl(\lambda(v+U)\bigr)=S(\lambda v+U)=T(\lambda v)=\lambda\,S(v+U).
+\end{gather*}
+
+Finally $S(\pi(v))=S(v+U)=Tv$ for every $v\in V$, so $T=S\circ\pi$. (This is
+the book's Theorem~\bookref{duality:thm:universal}.)
 
 \subsection*{Section 3F}
 
-\begin{axexercise}{3F.1--3F.2}{}
-A linear functional is surjective or zero. Three linear functionals on
-$\R^{[0,1]}$.
+Several exercises need a linear functional that is $0$ on a subspace and not
+$0$ at a given vector outside it.
+
+\begin{lemma}[Separating a vector from a subspace]
+\label{ax3:lem:separate}
+Let $V$ be finite-dimensional, $U$ a subspace of $V$ and $v\in V$ with $v\notin
+U$. Then there is $\varphi\in U^0$ with $\varphi(v)=1$.
+\end{lemma}
+
+\begin{proof}
+Let $u_1,\dots,u_m$ be a basis of $U$. As $v\notin\spn(u_1,\dots,u_m)$, the list
+$u_1,\dots,u_m,v$ is independent (2A.13). Extend it to a basis of $V$, and let
+$\varphi\in V'$ be the functional with $\varphi(v)=1$ that is $0$ on all other
+vectors of this basis. Then $\varphi(u_i)=0$ for every $i$, so $\varphi(u)=0$
+for every $u\in U$.
+\end{proof}
+
+\begin{axexercise}{3F.1}{The range of a linear functional}
+Explain why every linear functional is surjective or is the zero map.
 \end{axexercise}
 \solutionhead
-The range of $\varphi$ is a subspace of $\F$, so it is $\{0\}$ or $\F$.
-On the space of all functions $[0,1]\to\R$: $f\mapsto f(0)$, $f\mapsto
-f(\frac12)$ and $f\mapsto f(0)+f(1)$. (Integrals are not defined on all
-functions.)
+Let $\varphi\in V'$. Its range is a subspace of $\F$. As $\dim\F=1$, the
+dimension of $\rng\varphi$ is $0$ or $1$. If it is $0$, then
+$\rng\varphi=\{0\}$ and $\varphi=0$. If it is $1$, then $\rng\varphi=\F$ (Axler
+2.39) and $\varphi$ is surjective.
 
-\begin{axexercise}{3F.3--3F.4}{}
-If $v\ne0$, some $\varphi$ has $\varphi(v)=1$. If $U\ne V$, some
-$\varphi\ne0$ vanishes on $U$.
+\begin{axexercise}{3F.2}{Functionals on $\R^{[0,1]}$}
+Give three distinct examples of linear functionals on $\R^{[0,1]}$.
 \end{axexercise}
 \solutionhead
-Extend $v$ to a basis and take the first vector of the dual basis. For
-$U\ne V$, $\dim\ann U=\dim V-\dim U>0$ (Axler 3.125; the book's
-Theorem~\bookref{duality:thm:annihilator-dim}).
+For $f\in\R^{[0,1]}$ let
+\[
+  \varphi_1(f)=f(0),\qquad\varphi_2(f)=f(\tfrac12),\qquad
+  \varphi_3(f)=f(0)+f(1).
+\]
+They are linear by the definition of the operations on functions: for instance
+$\varphi_1(f+g)=(f+g)(0)=f(0)+g(0)$ and $\varphi_1(cf)=c\,f(0)$.
 
-\begin{axexercise}{3F.5}{}
-The coordinates $\varphi_k(v)$ of $Tv$ in a basis of $\operatorname{range}T$
-are linear functionals.
+They are distinct: on the constant function $1$ their values are $1$, $1$, $2$,
+and on the function $x\mapsto x$ they are $0$, $\frac12$, $1$.
+
+The integral $f\mapsto\int_0^1f$ is not an example, because it is not defined
+for all functions $f\colon[0,1]\to\R$.
+
+\begin{axexercise}{3F.3}{A functional that is not zero at a given vector}
+Let $V$ be finite-dimensional and $v\in V$ with $v\ne0$. Prove that there is
+$\varphi\in V'$ with $\varphi(v)=1$.
 \end{axexercise}
 \solutionhead
-$\varphi_k=\psi_k\circ T$, where $\psi_k$ is the $k$-th vector of the dual
-basis of $w_1,\dots,w_m$ in $(\operatorname{range}T)'$; a composite of
-linear maps is linear.
+This is \cref{ax3:lem:separate} for the subspace $U=\{0\}$, which does not
+contain $v$.
 
-\begin{axexercise}{3F.6--3F.7}{}
-$\operatorname{null}\varphi\subseteq\operatorname{null}\beta$ iff
-$\beta=c\varphi$. $(V_1\times\dots\times V_m)'\cong V_1'\times\dots\times
-V_m'$.
+\begin{axexercise}{3F.4}{A functional that vanishes on a subspace}
+Let $V$ be finite-dimensional and $U$ a subspace of $V$ with $U\ne V$. Prove
+that there is $\varphi\in V'$ with $\varphi\ne0$ and $\varphi(u)=0$ for every
+$u\in U$.
 \end{axexercise}
 \solutionhead
-The first is the book's Exercise~\bookref{duality:exr:proportional}; the
-second is 3E.3 with $W=\F$.
+Choose $v\in V$ with $v\notin U$. The functional $\varphi$ of
+\cref{ax3:lem:separate} is $0$ on $U$, and it is not the zero functional,
+because $\varphi(v)=1$.
 
-\begin{axexercise}{3F.8}{}
-$\Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v))$ and $\Lambda(a)=\sum a_kv_k$
-are inverse to each other.
+\begin{axexercise}{3F.5}{Coordinates in the range}
+Let $T\in\Lin(V,W)$ and let $w_1,\dots,w_m$ be a basis of $\rng T$. So for each
+$v\in V$ there are unique scalars $\varphi_1(v),\dots,\varphi_m(v)$ with
+\[
+  Tv=\varphi_1(v)w_1+\dots+\varphi_m(v)w_m .
+\]
+Show that each of the functions $\varphi_1,\dots,\varphi_m\colon V\to\F$ is a
+linear functional on $V$.
 \end{axexercise}
 \solutionhead
-$\Gamma\Lambda(a)=(\varphi_j(\sum_ka_kv_k))_j=(a_j)_j$ since
-$\varphi_j(v_k)=\delta_{jk}$, and $\Lambda\Gamma(v)=\sum\varphi_k(v)v_k=v$
-(Axler 3.114).
+Let $u,v\in V$ and $\lambda\in\F$. By the linearity of $T$,
+\begin{align*}
+  T(u+v)=Tu+Tv
+  &=\bigl(\varphi_1(u)+\varphi_1(v)\bigr)w_1+\dots
+  +\bigl(\varphi_m(u)+\varphi_m(v)\bigr)w_m,\\
+  T(\lambda v)=\lambda\,Tv
+  &=\lambda\varphi_1(v)w_1+\dots+\lambda\varphi_m(v)w_m .
+\end{align*}
+The coefficients in a basis are unique, so
+$\varphi_k(u+v)=\varphi_k(u)+\varphi_k(v)$ and
+$\varphi_k(\lambda v)=\lambda\varphi_k(v)$ for every $k$.
 
-\begin{axexercise}{3F.9--3F.10}{Taylor coefficients}
-The dual basis of $1,x,\dots,x^m$ is $p\mapsto p^{(k)}(0)/k!$; the
-dual basis of $1,(x-5),\dots,(x-5)^m$ is $p\mapsto p^{(k)}(5)/k!$.
+\begin{axexercise}{3F.6}{Nested null spaces}
+Let $\varphi,\beta\in V'$. Prove that $\nul\varphi\subseteq\nul\beta$ if and
+only if there is $c\in\F$ with $\beta=c\varphi$.
 \end{axexercise}
 \solutionhead
-The $k$-th derivative of $(x-a)^j$ is $0$ if $k>j$, and
-$\frac{j!}{(j-k)!}(x-a)^{j-k}$ if $k\le j$; at $x=a$ it is non-zero only
-for $j=k$, where it equals $k!$. So $p\mapsto p^{(k)}(a)/k!$ takes the value
-$\delta_{jk}$ on $(x-a)^j$; these functionals are linear, so they are the
-dual basis. For $a=5$ the list $1,\dots,(x-5)^m$ is a basis by 2C.9
-(degrees $0,\dots,m$).
+\emph{If $\beta=c\varphi$} and $\varphi(v)=0$, then $\beta(v)=c\cdot0=0$.
 
-\begin{axexercise}{3F.11--3F.13}{}
-$\psi=\sum\psi(v_k)\varphi_k$; $(S+T)'=S'+T'$, $(\lambda T)'=\lambda T'$,
-$\id'=\id$.
+\emph{Conversely, let $\nul\varphi\subseteq\nul\beta$.} If $\varphi=0$, then
+$\nul\beta\supseteq\nul\varphi=V$, so $\beta=0=0\varphi$.
+
+If $\varphi\ne0$, choose $u\in V$ with $\varphi(u)\ne0$ and let
+$x=\frac1{\varphi(u)}u$, so that $\varphi(x)=1$. For every $v\in V$,
+\[
+  \varphi\bigl(v-\varphi(v)x\bigr)=\varphi(v)-\varphi(v)\cdot1=0 .
+\]
+So $v-\varphi(v)x\in\nul\varphi\subseteq\nul\beta$, that is
+$\beta(v)=\varphi(v)\beta(x)$. Hence $\beta=c\varphi$ with $c=\beta(x)$. (This
+is the book's Exercise~\bookref{duality:exr:proportional}.)
+
+\begin{axexercise}{3F.7}{The dual of a product}
+Let $V_1,\dots,V_m$ be vector spaces. Prove that $(V_1\times\dots\times V_m)'$
+and $V_1'\times\dots\times V_m'$ are isomorphic.
 \end{axexercise}
 \solutionhead
-Both sides of the first identity take the value $\psi(v_j)$ at $v_j$, so
-they agree on a basis. For the dual maps, evaluate on $\varphi$:
-$\varphi\circ(S+T)=\varphi\circ S+\varphi\circ T$,
-$\varphi\circ(\lambda T)=\lambda(\varphi\circ T)$ and $\varphi\circ\id=
-\varphi$.
+This is 3E.3 with $W=\F$. The isomorphism found there sends
+$\varphi\in(V_1\times\dots\times V_m)'$ to
+$(\varphi\circ\iota_1,\dots,\varphi\circ\iota_m)$, where $\iota_kv$ is the list
+with $v$ in position $k$ and $0$ elsewhere.
 
-\begin{axexercise}{3F.14}{}
-For $T(x,y,z)=(4x+5y+6z,7x+8y+9z)$, describe $T'(\varphi_1)$ and
-$T'(\varphi_2)$.
+\begin{axexercise}{3F.8}{Coordinates and combinations}
+Let $v_1,\dots,v_n$ be a basis of $V$ and $\varphi_1,\dots,\varphi_n$ its dual
+basis. Define $\Gamma\colon V\to\F^n$ and $\Lambda\colon\F^n\to V$ by
+\[
+  \Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v)),\qquad
+  \Lambda(a_1,\dots,a_n)=a_1v_1+\dots+a_nv_n .
+\]
+Explain why $\Gamma$ and $\Lambda$ are inverses of each other.
 \end{axexercise}
 \solutionhead
-$T'(\varphi_1)=\varphi_1\circ T$ is $(x,y,z)\mapsto4x+5y+6z$, that is
-$4\psi_1+5\psi_2+6\psi_3$; likewise $T'(\varphi_2)=7\psi_1+8\psi_2+9\psi_3$.
-The coefficients are the rows of the matrix of $T$, as Axler 3.132
-predicts.
+For $v\in V$, by Axler 3.114,
+\[
+  \Lambda(\Gamma(v))=\varphi_1(v)v_1+\dots+\varphi_n(v)v_n=v .
+\]
+For $(a_1,\dots,a_n)\in\F^n$ the $j$-th coordinate of
+$\Gamma(\Lambda(a_1,\dots,a_n))$ is
+\[
+  \varphi_j(a_1v_1+\dots+a_nv_n)=a_1\varphi_j(v_1)+\dots+a_n\varphi_j(v_n)=a_j,
+\]
+because $\varphi_j(v_j)=1$ and $\varphi_j(v_k)=0$ for $k\ne j$. So
+$\Lambda\Gamma=\id$ on $V$ and $\Gamma\Lambda=\id$ on $\F^n$.
 
-\begin{axexercise}{3F.15}{}
-For $(Tp)(x)=x^2p(x)+p''(x)$: describe $T'(\varphi)$ for $\varphi(p)=
-p'(4)$, and compute $(T'(\varphi))(x^3)$ for $\varphi(p)=\int_0^1p$.
+\begin{axexercise}{3F.9}{The dual basis of the powers of $x$}
+Let $m$ be a positive integer. Show that the dual basis of the basis
+$1,x,\dots,x^m$ of $\Poly_m(\R)$ is $\varphi_0,\varphi_1,\dots,\varphi_m$, where
+$\varphi_k(p)=\dfrac{p^{(k)}(0)}{k!}$ and $p^{(k)}$ is the $k$-th derivative of
+$p$.
 \end{axexercise}
 \solutionhead
-(a) $(T'\varphi)(p)=(x^2p+p'')'(4)=8p(4)+16p'(4)+p'''(4)$. (b)
-$(T'\varphi)(x^3)=\int_0^1(x^5+6x)\dd x=\frac16+3=\frac{19}6$.
+We compute for any $a\in\R$, because the next exercise needs $a=5$. For
+$j,k\ge0$ the $k$-th derivative of $(x-a)^j$ is
+\[
+  j(j-1)\cdots(j-k+1)(x-a)^{j-k}\ \text{ if }k\le j,\qquad
+  0\ \text{ if }k>j .
+\]
+At $x=a$ it is $0$ if $k<j$, because of the factor $(x-a)^{j-k}$; it is $0$ if
+$k>j$; and it is $j(j-1)\cdots1=k!$ if $k=j$. So
+\begin{equation}\label{ax3:eq:taylor}
+  \frac1{k!}\cdot\bigl(k\text{-th derivative of }(x-a)^j\text{ at }a\bigr)
+  =\begin{cases}1&\text{if }j=k,\\0&\text{if }j\ne k.\end{cases}
+\end{equation}
 
-\begin{axexercise}{3F.16--3F.18}{}
-For finite-dimensional spaces: $T'=0$ iff $T=0$; $T$ is invertible iff
-$T'$ is; $T\mapsto T'$ is an isomorphism $\Lin(V,W)\to\Lin(W',V')$.
+The functions $\varphi_k$ are linear functionals on $\Poly_m(\R)$, since the
+derivative of a sum is the sum of the derivatives, and similarly for a
+multiple. By \eqref{ax3:eq:taylor} with $a=0$, $\varphi_k(x^k)=1$ and
+$\varphi_k(x^j)=0$ for $j\ne k$. These are the conditions that define the dual
+basis (Axler 3.112).
+
+\begin{axexercise}{3F.10}{The dual basis of the powers of $x-5$}
+Let $m$ be a positive integer.
+
+(a) Show that $1,x-5,\dots,(x-5)^m$ is a basis of $\Poly_m(\R)$.
+
+(b) What is its dual basis?
 \end{axexercise}
 \solutionhead
-(16) If $Tv\ne0$, choose $\varphi\in W'$ with $\varphi(Tv)=1$ (3F.3); then
-$(T'\varphi)(v)=1$. (17) If $T$ is invertible, $(T^{-1})'T'=(TT^{-1})'=\id$
-and $T'(T^{-1})'=\id$. Conversely, if $T'$ is invertible it is injective,
-so $T$ is surjective, and surjective, so $T$ is injective (Axler 3.129,
-3.131; the book's Theorem~\bookref{duality:thm:transpose-kernel}).
-(18) The map is linear (3F.12) and injective (3F.16), and both spaces have
-dimension $\dim V\dim W$.
+(a) The polynomial $(x-5)^k$ has degree $k$ for $k=0,\dots,m$. So the list is a
+basis by 2C.9.
 
-\begin{axexercise}{3F.19--3F.22}{Annihilators}
-$\ann U=\{\varphi:U\subseteq\operatorname{null}\varphi\}$; $U=\{v:
-\varphi(v)=0\ \forall\varphi\in\ann U\}$; $\ann W\subseteq\ann U$ iff
-$U\subseteq W$; $\ann{(U+W)}=\ann U\cap\ann W$ and $\ann{(U\cap W)}=\ann
-U+\ann W$.
+(b) The dual basis is $\psi_0,\dots,\psi_m$ with
+\[
+  \psi_k(p)=\frac{p^{(k)}(5)}{k!} .
+\]
+Indeed, these are linear functionals, and by \eqref{ax3:eq:taylor} with $a=5$,
+$\psi_k((x-5)^k)=1$ and $\psi_k((x-5)^j)=0$ for $j\ne k$.
+
+\begin{axexercise}{3F.11}{Coordinates in the dual basis}
+Let $v_1,\dots,v_n$ be a basis of $V$, $\varphi_1,\dots,\varphi_n$ its dual
+basis and $\psi\in V'$. Prove that
+$\psi=\psi(v_1)\varphi_1+\dots+\psi(v_n)\varphi_n$.
 \end{axexercise}
 \solutionhead
-(19) is the definition. (20) is the book's
-Corollary~\bookref{duality:cor:cut-out}. (21) If $U\subseteq W$, a form
-vanishing on $W$ vanishes on $U$. If $u\in U\setminus W$, extend a basis of
-$W$, followed by $u$, to a basis of $V$, and take the dual basis vector
-of $u$: it lies in $\ann W$ but not in $\ann U$. The equality version
-follows. (22) is the book's
-Exercise~\bookref{duality:exr:sum-intersection}.
+At the basis vector $v_k$ the right side has the value
+\[
+  \psi(v_1)\varphi_1(v_k)+\dots+\psi(v_n)\varphi_n(v_k)=\psi(v_k).
+\]
+So the two linear functionals agree on a basis of $V$; hence they are equal.
 
-\begin{axexercise}{3F.26}{}
-A subspace $\Omega$ of $V'$ is the annihilator of
-$N=\{v:\varphi(v)=0\ \forall\varphi\in\Omega\}$.
+\begin{axexercise}{3F.12}{The dual map is linear in the map}
+Let $S,T\in\Lin(V,W)$ and $\lambda\in\F$. Prove that
+
+(a) $(S+T)'=S'+T'$;
+
+(b) $(\lambda T)'=\lambda T'$.
 \end{axexercise}
 \solutionhead
-Clearly $\Omega\subseteq\ann N$. Let $\varphi_1,\dots,\varphi_r$ be a basis
-of $\Omega$ and $\Gamma(v)=(\varphi_1(v),\dots,\varphi_r(v))$, so
-$N=\operatorname{null}\Gamma$. $\Gamma$ is surjective: otherwise its range
-is a proper subspace of $\F^r$, annihilated by a non-zero form
-$y\mapsto\sum c_ky_k$ (3F.4), and then $\sum c_k\varphi_k(v)=0$ for all
-$v$, a relation among the $\varphi_k$. So $\dim N=\dim V-r$, and
-$\dim\ann N=r=\dim\Omega$: the inclusion is an equality.
+Let $\varphi\in W'$ and $v\in V$.
 
-\begin{axexercise}{3F.23}{}
-$\spn(\varphi_1,\dots,\varphi_m)=\ann{\bigl(\bigcap\operatorname{null}
-\varphi_k\bigr)}=\{\varphi:\bigcap\operatorname{null}\varphi_k\subseteq
-\operatorname{null}\varphi\}$.
+(a) By the definition of the dual map and the linearity of $\varphi$,
+\[
+  \bigl((S+T)'(\varphi)\bigr)(v)=\varphi(Sv+Tv)=\varphi(Sv)+\varphi(Tv)
+  =\bigl(S'(\varphi)+T'(\varphi)\bigr)(v).
+\]
+This is true for all $v$, so $(S+T)'(\varphi)=S'(\varphi)+T'(\varphi)$; and
+this is true for all $\varphi$, so $(S+T)'=S'+T'$.
+
+(b) In the same way
+$\bigl((\lambda T)'(\varphi)\bigr)(v)=\varphi(\lambda\,Tv)=\lambda\varphi(Tv)
+=\bigl(\lambda T'(\varphi)\bigr)(v)$.
+
+\begin{axexercise}{3F.13}{The dual of the identity}
+Show that the dual map of the identity operator on $V$ is the identity operator
+on $V'$.
 \end{axexercise}
 \solutionhead
-The last two sets are equal by 3F.19. Let $\Omega$ be the span; the set
-of vectors killed by all of $\Omega$ is $N=\bigcap\operatorname{null}
-\varphi_k$, and 3F.26 gives $\Omega=\ann N$.
+For every $\varphi\in V'$, $\id'(\varphi)=\varphi\circ\id=\varphi$.
 
-\begin{axexercise}{3F.24--3F.25}{}
-For $\Gamma(\varphi)=(\varphi(v_1),\dots,\varphi(v_m))$ on $V'$: the $v_k$
-span $V$ iff $\Gamma$ is injective, and are independent iff $\Gamma$ is
-surjective. For $\Gamma(v)=(\varphi_1(v),\dots,\varphi_m(v))$ on $V$: the
-$\varphi_k$ span $V'$ iff $\Gamma$ is injective, and are independent iff
+\begin{axexercise}{3F.14}{A dual map in coordinates}
+Define $T\colon\R^3\to\R^2$ by $T(x,y,z)=(4x+5y+6z,\ 7x+8y+9z)$. Let
+$\varphi_1,\varphi_2$ be the dual basis of the standard basis of $\R^2$ and
+$\psi_1,\psi_2,\psi_3$ that of the standard basis of $\R^3$.
+
+(a) Describe the linear functionals $T'(\varphi_1)$ and $T'(\varphi_2)$.
+
+(b) Write $T'(\varphi_1)$ and $T'(\varphi_2)$ as linear combinations of
+$\psi_1,\psi_2,\psi_3$.
+\end{axexercise}
+\solutionhead
+(a) The functional $\varphi_j$ takes the $j$-th coordinate (Axler 3.113). So
+$T'(\varphi_1)=\varphi_1\circ T$ and $T'(\varphi_2)=\varphi_2\circ T$ are the
+functionals on $\R^3$ with
+\[
+  \bigl(T'(\varphi_1)\bigr)(x,y,z)=4x+5y+6z,\qquad
+  \bigl(T'(\varphi_2)\bigr)(x,y,z)=7x+8y+9z .
+\]
+
+(b) As $\psi_1(x,y,z)=x$, $\psi_2(x,y,z)=y$ and $\psi_3(x,y,z)=z$,
+\[
+  T'(\varphi_1)=4\psi_1+5\psi_2+6\psi_3,\qquad
+  T'(\varphi_2)=7\psi_1+8\psi_2+9\psi_3 .
+\]
+
+The matrices of $T$ and $T'$ in these bases are
+\[
+  \mat T=\begin{bmatrix}4&5&6\\7&8&9\end{bmatrix},\qquad
+  \mat{T'}=\begin{bmatrix}4&7\\5&8\\6&9\end{bmatrix},
+\]
+transposes of each other, as Axler 3.132 says.
+
+\begin{axexercise}{3F.15}{Dual of a map on polynomials}
+Define $T\colon\Poly(\R)\to\Poly(\R)$ by $(Tp)(x)=x^2p(x)+p''(x)$.
+
+(a) Let $\varphi\in\Poly(\R)'$, $\varphi(p)=p'(4)$. Describe the linear
+functional $T'(\varphi)$ on $\Poly(\R)$.
+
+(b) Let $\varphi\in\Poly(\R)'$, $\varphi(p)=\int_0^1p$. Evaluate
+$(T'(\varphi))(x^3)$.
+\end{axexercise}
+\solutionhead
+(a) The derivative of $x^2p(x)+p''(x)$ is $2xp(x)+x^2p'(x)+p'''(x)$. So for
+every $p\in\Poly(\R)$
+\[
+  \bigl(T'(\varphi)\bigr)(p)=\varphi(Tp)=(Tp)'(4)=8p(4)+16p'(4)+p'''(4).
+\]
+
+(b) For $p(x)=x^3$ we have $p''(x)=6x$, so $(Tp)(x)=x^5+6x$, and
+\[
+  \bigl(T'(\varphi)\bigr)(x^3)=\int_0^1(x^5+6x)\dd x=\frac16+3=\frac{19}6 .
+\]
+
+\begin{axexercise}{3F.16}{When is the dual map zero?}
+Let $W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that $T'=0$ if and
+only if $T=0$.
+\end{axexercise}
+\solutionhead
+If $T=0$, then $T'(\varphi)=\varphi\circ T=0$ for every $\varphi\in W'$.
+
+If $T\ne0$, there is $v\in V$ with $Tv\ne0$. The space $W$ is
+finite-dimensional, so by 3F.3 there is $\varphi\in W'$ with $\varphi(Tv)=1$.
+Then $(T'(\varphi))(v)=\varphi(Tv)=1$, so $T'(\varphi)\ne0$ and $T'\ne0$.
+
+\begin{axexercise}{3F.17}{When is the dual map invertible?}
+Let $V$ and $W$ be finite-dimensional and $T\in\Lin(V,W)$. Prove that $T$ is
+invertible if and only if $T'\in\Lin(W',V')$ is invertible.
+\end{axexercise}
+\solutionhead
+A linear map is invertible if and only if it is injective and surjective (Axler
+3.63).
+
+By Axler 3.129, $T$ is surjective if and only if $T'$ is injective. By Axler
+3.131, $T$ is injective if and only if $T'$ is surjective. So $T$ is injective
+and surjective if and only if $T'$ is.
+
+\begin{axexercise}{3F.18}{The map that takes $T$ to $T'$}
+Let $V$ and $W$ be finite-dimensional. Prove that the map that takes
+$T\in\Lin(V,W)$ to $T'\in\Lin(W',V')$ is an isomorphism of $\Lin(V,W)$ onto
+$\Lin(W',V')$.
+\end{axexercise}
+\solutionhead
+The map is linear by 3F.12. Its null space is $\{0\}$ by 3F.16, so it is
+injective. The two spaces have the same dimension: by Axler 3.72 and 3.111,
+\[
+  \dim\Lin(W',V')=(\dim W')(\dim V')=(\dim W)(\dim V)=\dim\Lin(V,W).
+\]
+Therefore, by Axler 3.65, the map is an isomorphism.
+
+\begin{axexercise}{3F.19}{Another description of the annihilator}
+Let $U\subseteq V$. Explain why $U^0=\{\varphi\in V':U\subseteq\nul\varphi\}$.
+\end{axexercise}
+\solutionhead
+Let $\varphi\in V'$. By definition, $\varphi\in U^0$ if and only if
+$\varphi(u)=0$ for every $u\in U$, that is, if and only if every $u\in U$ is in
+$\nul\varphi$. This says $U\subseteq\nul\varphi$.
+
+\begin{axexercise}{3F.20}{A subspace from its annihilator}
+Let $V$ be finite-dimensional and $U$ a subspace of $V$. Show that
+$U=\{v\in V:\varphi(v)=0\text{ for every }\varphi\in U^0\}$.
+\end{axexercise}
+\solutionhead
+Let $X$ be the set on the right side.
+
+If $u\in U$ and $\varphi\in U^0$, then $\varphi(u)=0$. So $U\subseteq X$.
+
+If $v\notin U$, then by \cref{ax3:lem:separate} there is $\varphi\in U^0$ with
+$\varphi(v)=1$, so $v\notin X$. Hence $X\subseteq U$. (This is the book's
+Corollary~\bookref{duality:cor:cut-out}.)
+
+\begin{axexercise}{3F.21}{Annihilators reverse inclusions}
+Let $V$ be finite-dimensional and $U,W$ subspaces of $V$. Prove that
+
+(a) $W^0\subseteq U^0$ if and only if $U\subseteq W$;
+
+(b) $W^0=U^0$ if and only if $U=W$.
+\end{axexercise}
+\solutionhead
+(a) \emph{If $U\subseteq W$}, a functional that is $0$ on $W$ is $0$ on $U$; so
+$W^0\subseteq U^0$.
+
+\emph{If $U\not\subseteq W$}, choose $u\in U$ with $u\notin W$. By
+\cref{ax3:lem:separate} there is $\varphi\in W^0$ with $\varphi(u)=1$. As $u\in
+U$, $\varphi\notin U^0$. So $W^0\not\subseteq U^0$.
+
+(b) If $U=W$, the annihilators are equal. If $W^0=U^0$, then $W^0\subseteq U^0$
+and $U^0\subseteq W^0$; by (a), $U\subseteq W$ and $W\subseteq U$, so $U=W$.
+
+\begin{axexercise}{3F.22}{Annihilators of sums and intersections}
+Let $V$ be finite-dimensional and $U,W$ subspaces of $V$. Show that
+
+(a) $(U+W)^0=U^0\cap W^0$;
+
+(b) $(U\cap W)^0=U^0+W^0$.
+\end{axexercise}
+\solutionhead
+(a) If $\varphi$ is $0$ on $U+W$, it is $0$ on $U$ and on $W$, which are
+contained in $U+W$. Conversely, if $\varphi$ is $0$ on $U$ and on $W$, then
+$\varphi(u+w)=\varphi(u)+\varphi(w)=0$ for all $u\in U$ and $w\in W$.
+
+(b) \emph{One inclusion.} Let $\varphi\in U^0$ and $\psi\in W^0$. For $v\in
+U\cap W$, $(\varphi+\psi)(v)=0+0=0$. So $U^0+W^0\subseteq(U\cap W)^0$.
+
+\emph{Equal dimensions.} We use Axler 2.43 in $V'$, then (a), then Axler 3.125
+for $U$, $W$ and $U+W$, and finally 2.43 in $V$:
+\begin{align*}
+  \dim(U^0+W^0)&=\dim U^0+\dim W^0-\dim(U^0\cap W^0)\\
+  &=\dim U^0+\dim W^0-\dim(U+W)^0\\
+  &=(\dim V-\dim U)+(\dim V-\dim W)-\bigl(\dim V-\dim(U+W)\bigr)\\
+  &=\dim V-\bigl(\dim U+\dim W-\dim(U+W)\bigr)\\
+  &=\dim V-\dim(U\cap W)=\dim(U\cap W)^0 .
+\end{align*}
+Therefore, by Axler 2.39, $U^0+W^0=(U\cap W)^0$.
+
+\paragraph{The idea for 3F.23 to 3F.26.} A list $\varphi_1,\dots,\varphi_m$ in
+$V'$ gives a map $\Gamma\colon V\to\F^m$, and a list $v_1,\dots,v_m$ in $V$
+gives a map $\Lambda\colon\F^m\to V$. Their dual maps answer the questions, by
+Axler 3.129--3.131. We need the functionals on $\F^m$: they are the functions
+\[
+  (y_1,\dots,y_m)\mapsto c_1y_1+\dots+c_my_m
+\]
+with $c_1,\dots,c_m\in\F$, and $c_k$ is the value at $e_k$ (Axler 3.113 and
+3F.11).
+
+\begin{axexercise}{3F.23}{The span of functionals and their common zeros}
+Let $V$ be finite-dimensional and $\varphi_1,\dots,\varphi_m\in V'$. Prove that
+the following three sets are equal:
+
+(a) $\spn(\varphi_1,\dots,\varphi_m)$;
+
+(b) $\bigl((\nul\varphi_1)\cap\dots\cap(\nul\varphi_m)\bigr)^0$;
+
+(c) $\{\varphi\in
+V':(\nul\varphi_1)\cap\dots\cap(\nul\varphi_m)\subseteq\nul\varphi\}$.
+\end{axexercise}
+\solutionhead
+The sets (b) and (c) are equal by 3F.19.
+
+For (a) and (b), let $\Gamma\in\Lin(V,\F^m)$,
+$\Gamma(v)=(\varphi_1(v),\dots,\varphi_m(v))$. Then
+\[
+  \nul\Gamma=(\nul\varphi_1)\cap\dots\cap(\nul\varphi_m).
+\]
+
+Let $\eta\in(\F^m)'$, $\eta(y_1,\dots,y_m)=c_1y_1+\dots+c_my_m$. Then
+\[
+  \Gamma'(\eta)=\eta\circ\Gamma=c_1\varphi_1+\dots+c_m\varphi_m .
+\]
+As $\eta$ runs through $(\F^m)'$, the scalars $c_1,\dots,c_m$ are arbitrary. So
+$\rng\Gamma'=\spn(\varphi_1,\dots,\varphi_m)$.
+
+By Axler 3.130(b), $\rng\Gamma'=(\nul\Gamma)^0$. This says that (a) and (b) are
+equal.
+
+\begin{axexercise}{3F.24}{Lists of vectors tested by functionals}
+Let $V$ be finite-dimensional and $v_1,\dots,v_m\in V$. Define
+$\Gamma\in\Lin(V',\F^m)$ by $\Gamma(\varphi)=(\varphi(v_1),\dots,\varphi(v_m))$.
+
+(a) Prove that $v_1,\dots,v_m$ spans $V$ if and only if $\Gamma$ is injective.
+
+(b) Prove that $v_1,\dots,v_m$ is independent if and only if $\Gamma$ is
+surjective.
+\end{axexercise}
+\solutionhead
+Let $\Lambda\in\Lin(\F^m,V)$, $\Lambda(c_1,\dots,c_m)=c_1v_1+\dots+c_mv_m$. By
+3B.3 the list spans $V$ if and only if $\Lambda$ is surjective, and it is
+independent if and only if $\Lambda$ is injective.
+
+\emph{The link between $\Gamma$ and $\Lambda'$.} For $\varphi\in V'$,
+\[
+  \bigl(\Lambda'(\varphi)\bigr)(c_1,\dots,c_m)
+  =\varphi(c_1v_1+\dots+c_mv_m)=c_1\varphi(v_1)+\dots+c_m\varphi(v_m).
+\]
+So $\Gamma(\varphi)$ is the list of the coefficients of the functional
+$\Lambda'(\varphi)$. The map $\kappa\colon(\F^m)'\to\F^m$ that sends a
+functional to the list of its coefficients is an isomorphism, and
+$\Gamma=\kappa\Lambda'$. So $\Gamma$ is injective if and only if $\Lambda'$ is,
+and surjective if and only if $\Lambda'$ is.
+
+(a) By Axler 3.129, $\Lambda$ is surjective if and only if $\Lambda'$ is
+injective, that is, if and only if $\Gamma$ is injective.
+
+(b) By Axler 3.131, $\Lambda$ is injective if and only if $\Lambda'$ is
+surjective, that is, if and only if $\Gamma$ is surjective.
+
+\begin{axexercise}{3F.25}{Lists of functionals tested by vectors}
+Let $V$ be finite-dimensional and $\varphi_1,\dots,\varphi_m\in V'$. Define
+$\Gamma\in\Lin(V,\F^m)$ by $\Gamma(v)=(\varphi_1(v),\dots,\varphi_m(v))$.
+
+(a) Prove that $\varphi_1,\dots,\varphi_m$ spans $V'$ if and only if $\Gamma$
+is injective.
+
+(b) Prove that $\varphi_1,\dots,\varphi_m$ is independent if and only if
 $\Gamma$ is surjective.
 \end{axexercise}
 \solutionhead
-(24) $\Gamma(\varphi)=0$ iff $\varphi\in\ann{\spn(v_1,\dots,v_m)}$, which is
-$\{0\}$ iff the span is $V$ (3.127). If the $v_k$ are independent, extend
-them to a basis; the dual basis vectors $\varphi_k$ satisfy
-$\Gamma(\varphi_k)=e_k$, so $\Gamma$ is surjective. If $\sum a_kv_k=0$
-non-trivially, every $\Gamma(\varphi)$ satisfies $\sum a_ky_k=0$, so
-$\Gamma$ is not surjective.
-(25) $\operatorname{null}\Gamma=\bigcap\operatorname{null}\varphi_k$; by
-3F.23 it is $\{0\}$ iff $\spn(\varphi_k)=\ann{\{0\}}=V'$. The argument of
-3F.26 shows that independent $\varphi_k$ give a surjective $\Gamma$; and if
-$\Gamma$ is surjective and $\sum c_k\varphi_k=0$, then $\sum c_ky_k=0$ for
-every $y\in\F^m$, so $c=0$.
+In the solution of 3F.23 we computed the dual map of $\Gamma$: the functional
+with the coefficients $c_1,\dots,c_m$ is sent to
+$c_1\varphi_1+\dots+c_m\varphi_m$.
 
-\begin{axexercise}{3F.27--3F.29}{}
-(27) If $T\in\Lin(\Poly_5(\R))$ has $\operatorname{null}T'=\spn(\varphi)$
-with $\varphi(p)=p(8)$, then $\operatorname{range}T=\{p:p(8)=0\}$. (28)
-Independent $\varphi_1,\dots,\varphi_m$ have $\dim\bigcap
-\operatorname{null}\varphi_k=\dim V-m$. (29) If $\operatorname{null}T'=
-\spn(\varphi)$ then $\operatorname{range}T=\operatorname{null}\varphi$;
-if $\operatorname{range}T'=\spn(\psi)$ then $\operatorname{null}T=
-\operatorname{null}\psi$.
+(a) So $\rng\Gamma'=\spn(\varphi_1,\dots,\varphi_m)$, and the list spans $V'$
+if and only if $\Gamma'$ is surjective. By Axler 3.131, this is the case if and
+only if $\Gamma$ is injective.
+
+(b) The null space of $\Gamma'$ is $\{0\}$ if and only if
+$c_1\varphi_1+\dots+c_m\varphi_m=0$ only for $c_1=\dots=c_m=0$. So the list is
+independent if and only if $\Gamma'$ is injective. By Axler 3.129, this is the
+case if and only if $\Gamma$ is surjective.
+
+\begin{axexercise}{3F.26}{Every subspace of the dual is an annihilator}
+Let $V$ be finite-dimensional and $\Omega$ a subspace of $V'$. Prove that
+\[
+  \Omega=\{v\in V:\varphi(v)=0\text{ for every }\varphi\in\Omega\}^0 .
+\]
 \end{axexercise}
 \solutionhead
-(29) $\operatorname{null}T'=\ann{(\operatorname{range}T)}$ (Axler 3.128),
-so $\ann{(\operatorname{range}T)}=\spn(\varphi)$, and by 3F.20
-$\operatorname{range}T$ is the set killed by $\spn(\varphi)$, which is
-$\operatorname{null}\varphi$. Likewise $\operatorname{range}T'=
-\ann{(\operatorname{null}T)}$ (3.130) gives $\operatorname{null}T=
-\operatorname{null}\psi$. (27) is the first case. (28) $\Gamma$ of 3F.25 is
-surjective, and $\dim\operatorname{null}\Gamma=\dim V-m$.
+Let $N=\{v\in V:\varphi(v)=0\text{ for every }\varphi\in\Omega\}$. The space
+$V'$ is finite-dimensional, so $\Omega$ is spanned by a list
+$\varphi_1,\dots,\varphi_m$.
 
-\begin{axexercise}{3F.30}{}
-Every basis of $V'$ is the dual basis of some basis of $V$.
+If $\varphi_1(v)=\dots=\varphi_m(v)=0$, then every combination of the
+$\varphi_k$ is $0$ at $v$. So
+\[
+  N=(\nul\varphi_1)\cap\dots\cap(\nul\varphi_m).
+\]
+By 3F.23, $N^0=\spn(\varphi_1,\dots,\varphi_m)=\Omega$. (If $\Omega=\{0\}$,
+take the list with the only vector $0$; then $N=V$ and $N^0=\{0\}$.)
+
+\begin{axexercise}{3F.27}{A range from a null space of the dual map}
+Let $T\in\Lin(\Poly_5(\R))$ with $\nul T'=\spn(\varphi)$, where $\varphi$ is
+the functional $\varphi(p)=p(8)$ on $\Poly_5(\R)$. Prove that $\rng
+T=\{p\in\Poly_5(\R):p(8)=0\}$.
 \end{axexercise}
 \solutionhead
-$\Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v))$ is injective and surjective
-by 3F.25. Let $v_j=\Gamma^{-1}(e_j)$; then $\varphi_k(v_j)=\delta_{kj}$,
-and the $v_j$ form a basis (image of a basis under an isomorphism), whose
-dual basis is $(\varphi_k)$.
+By Axler 3.128(a), $(\rng T)^0=\nul T'=\spn(\varphi)$. By 3F.20, $\rng T$ is
+the set of the $p\in\Poly_5(\R)$ at which every functional of $(\rng T)^0$ is
+$0$. These functionals are the multiples $c\varphi$ of $\varphi$. So
+\[
+  \rng T=\{p\in\Poly_5(\R):\varphi(p)=0\}=\{p\in\Poly_5(\R):p(8)=0\}.
+\]
 
-\begin{axexercise}{3F.31}{}
-For the inclusion $i\colon U\to V$: $\operatorname{null}i'=\ann U$,
-$\operatorname{range}i'=U'$, and $V'/\ann U\cong U'$.
+\begin{axexercise}{3F.28}{The common zeros of independent functionals}
+Let $V$ be finite-dimensional and $\varphi_1,\dots,\varphi_m$ an independent
+list in $V'$. Prove that
+\[
+  \dim\bigl((\nul\varphi_1)\cap\dots\cap(\nul\varphi_m)\bigr)=(\dim V)-m .
+\]
 \end{axexercise}
 \solutionhead
-$i'(\varphi)=\varphi|_U$, which is $0$ iff $\varphi\in\ann U$. Every
-$\psi\in U'$ extends to $V$ (3A.13), so $i'$ is surjective. The first
-isomorphism theorem gives $V'/\ann U\cong U'$.
+Let $\Gamma$ be the map of 3F.25. Its null space is the intersection on the
+left side. As the list is independent, $\Gamma$ is surjective (3F.25(b)), so
+$\dim\rng\Gamma=\dim\F^m=m$. By Axler 3.21,
+\[
+  \dim\nul\Gamma=\dim V-\dim\rng\Gamma=\dim V-m .
+\]
+
+\begin{axexercise}{3F.29}{Dual maps with a one-dimensional null space or range}
+Let $V$ and $W$ be finite-dimensional and $T\in\Lin(V,W)$.
+
+(a) Prove that if $\varphi\in W'$ and $\nul T'=\spn(\varphi)$, then $\rng
+T=\nul\varphi$.
+
+(b) Prove that if $\psi\in V'$ and $\rng T'=\spn(\psi)$, then $\nul T=\nul\psi$.
+\end{axexercise}
+\solutionhead
+Both parts use 3F.20: a subspace is the set of the vectors at which all
+functionals of its annihilator are $0$. If the annihilator is $\spn(\varphi)$,
+this set is $\nul\varphi$, because every multiple of $\varphi$ is $0$ where
+$\varphi$ is $0$.
+
+(a) By Axler 3.128(a), $(\rng T)^0=\nul T'=\spn(\varphi)$. Hence $\rng
+T=\nul\varphi$.
+
+(b) By Axler 3.130(b), $(\nul T)^0=\rng T'=\spn(\psi)$. Hence $\nul T=\nul\psi$.
+
+\begin{axexercise}{3F.30}{Every basis of the dual is a dual basis}
+Let $V$ be finite-dimensional and $\varphi_1,\dots,\varphi_n$ a basis of $V'$.
+Show that there is a basis of $V$ whose dual basis is
+$\varphi_1,\dots,\varphi_n$.
+\end{axexercise}
+\solutionhead
+Let $\Gamma\colon V\to\F^n$, $\Gamma(v)=(\varphi_1(v),\dots,\varphi_n(v))$. The
+list $\varphi_1,\dots,\varphi_n$ spans $V'$ and is independent; so by 3F.25,
+$\Gamma$ is injective and surjective, that is, invertible.
+
+Let $e_1,\dots,e_n$ be the standard basis of $\F^n$ and $v_j=\Gamma^{-1}(e_j)$.
+The map $\Gamma^{-1}$ is injective and surjective, so $v_1,\dots,v_n$ is a
+basis of $V$ (3B.9, 3B.10).
+
+The equality $\Gamma(v_j)=e_j$ says that $\varphi_k(v_j)$ is $1$ for $k=j$ and
+$0$ for $k\ne j$. So $\varphi_1,\dots,\varphi_n$ is the dual basis of
+$v_1,\dots,v_n$. (This is the book's
+Corollary~\bookref{duality:cor:predual-basis}.)
+
+\begin{axexercise}{3F.31}{The dual of an inclusion}
+Let $U$ be a subspace of $V$ and $i\colon U\to V$, $i(u)=u$, the inclusion map,
+so that $i'\in\Lin(V',U')$.
+
+(a) Show that $\nul i'=U^0$.
+
+(b) Prove that if $V$ is finite-dimensional, then $\rng i'=U'$.
+
+(c) Prove that if $V$ is finite-dimensional, then the map $\widetilde{i'}$ that
+Axler 3.106 associates with $i'$ is an isomorphism from $V'/U^0$ onto $U'$.
+\end{axexercise}
+\solutionhead
+For $\varphi\in V'$ and $u\in U$, $(i'(\varphi))(u)=\varphi(i(u))=\varphi(u)$.
+So $i'(\varphi)$ is the restriction $\varphi|_U$ of $\varphi$ to $U$.
+
+(a) $i'(\varphi)=0$ if and only if $\varphi(u)=0$ for every $u\in U$, that is
+$\varphi\in U^0$.
+
+(b) Let $\psi\in U'$. By 3A.13 with $W=\F$ there is $\varphi\in V'$ with
+$\varphi(u)=\psi(u)$ for every $u\in U$. So $\psi=i'(\varphi)$.
+
+(c) By Axler 3.107, the map $\widetilde{i'}$, which sends
+$\varphi+\nul i'$ to $i'(\varphi)$, is an
+isomorphism from $V'/(\nul i')$ onto $\rng i'$. By (a) and (b), these spaces
+are $V'/U^0$ and $U'$.
 
 \begin{axexercise}{3F.32}{The double dual}
-$\Lambda v(\varphi)=\varphi(v)$ is linear, $T''\Lambda=\Lambda T$, and
-$\Lambda$ is an isomorphism in finite dimension.
-\end{axexercise}
-\solutionhead
-This is the book's Theorem~\bookref{duality:thm:double-dual}, except
-naturality: $(T''\Lambda v)(\varphi)=(\Lambda v)(T'\varphi)=
-(T'\varphi)(v)=\varphi(Tv)=(\Lambda Tv)(\varphi)$.
+The \emph{double dual space} of $V$ is $V''=(V')'$. Define $\Lambda\colon V\to
+V''$ by $(\Lambda v)(\varphi)=\varphi(v)$ for $v\in V$ and $\varphi\in V'$.
 
-\begin{axexercise}{3F.33}{}
-$\pi'\colon(V/U)'\to V'$ is an isomorphism onto $\ann U$.
+(a) Show that $\Lambda$ is a linear map from $V$ to $V''$.
+
+(b) Show that if $T\in\Lin(V)$, then $T''\circ\Lambda=\Lambda\circ T$, where
+$T''=(T')'$.
+
+(c) Show that if $V$ is finite-dimensional, then $\Lambda$ is an isomorphism
+from $V$ onto $V''$.
 \end{axexercise}
 \solutionhead
-$\pi'(\psi)=\psi\circ\pi$. If it is $0$, then $\psi=0$ because $\pi$ is
-surjective. Its values vanish on $U$; conversely every $\varphi\in\ann U$
-factors as $\psi\circ\pi$ (3E.19). No finite dimension is needed.
+(a) First, $\Lambda v\in V''$: it is a linear function of $\varphi$, because
+\[
+  (\Lambda v)(\varphi+\psi)=(\varphi+\psi)(v)=(\Lambda v)(\varphi)+(\Lambda
+  v)(\psi),\qquad (\Lambda v)(a\varphi)=a\varphi(v)=a(\Lambda v)(\varphi).
+\]
+Second, $\Lambda$ is linear: for $u,v\in V$, $a\in\F$ and every $\varphi\in V'$,
+\begin{gather*}
+  \bigl(\Lambda(u+v)\bigr)(\varphi)=\varphi(u+v)=\varphi(u)+\varphi(v)
+  =(\Lambda u+\Lambda v)(\varphi),\\
+  \bigl(\Lambda(av)\bigr)(\varphi)=\varphi(av)=a\varphi(v)=(a\,\Lambda
+  v)(\varphi).
+\end{gather*}
+
+(b) Let $v\in V$ and $\varphi\in V'$. By the definition of the dual map of
+$T'\in\Lin(V')$, $T''(\Lambda v)=(\Lambda v)\circ T'$. So
+\[
+  \bigl(T''(\Lambda v)\bigr)(\varphi)=(\Lambda v)\bigl(T'(\varphi)\bigr)
+  =\bigl(T'(\varphi)\bigr)(v)=\varphi(Tv)=\bigl(\Lambda(Tv)\bigr)(\varphi).
+\]
+This is true for every $\varphi$ and every $v$; hence
+$T''\circ\Lambda=\Lambda\circ T$.
+
+(c) \emph{$\Lambda$ is injective.} If $\Lambda v=0$, then $\varphi(v)=0$ for
+every $\varphi\in V'$. By 3F.3, $v=0$.
+
+\emph{The dimensions are equal.} By Axler 3.111 for $V'$ and for $V$,
+$\dim V''=\dim V'=\dim V$.
+
+Therefore, by Axler 3.65, $\Lambda$ is an isomorphism. (See the book's
+Theorem~\bookref{duality:thm:double-dual}.)
+
+\begin{axexercise}{3F.33}{The dual of a quotient}
+Let $U$ be a subspace of $V$ and $\pi\colon V\to V/U$ the quotient map, so that
+$\pi'\in\Lin((V/U)',V')$.
+
+(a) Show that $\pi'$ is injective.
+
+(b) Show that $\rng\pi'=U^0$.
+
+(c) Conclude that $\pi'$ is an isomorphism from $(V/U)'$ onto $U^0$.
+\end{axexercise}
+\solutionhead
+For $\psi\in(V/U)'$ we have $\pi'(\psi)=\psi\circ\pi$. No space is assumed to be
+finite-dimensional.
+
+(a) Suppose $\psi\circ\pi=0$. Every element of $V/U$ is $\pi(v)$ for some $v\in
+V$, and $\psi(\pi(v))=0$. So $\psi=0$; hence $\nul\pi'=\{0\}$.
+
+(b) By 3E.19 with $W=\F$, a functional $\varphi\in V'$ is $\psi\circ\pi$ for
+some $\psi\in(V/U)'$ if and only if $U\subseteq\nul\varphi$. By 3F.19 this means
+$\varphi\in U^0$. So $\rng\pi'=U^0$.
+
+(c) By (a) and (b), $\pi'$ is injective, and it is surjective as a map from
+$(V/U)'$ to $U^0$. So it is an isomorphism (Axler 3.63).

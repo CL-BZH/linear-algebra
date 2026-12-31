@@ -390,8 +390,9 @@ evaluation of \cref{eigen:prop:evaluation}.
 Operators and bilinear forms on $V$ are both described by an $n\times n$
 matrix, but they are different objects: under a change of basis, the first
 matrix becomes $P^{-1}AP$ and the second $P\tp BP$. The tensors that
-correspond to them say why. An operator is made of vectors and forms, a
-bilinear form of two forms. So we now take tensor products of copies of $V$
+correspond to them say why. An operator is a sum of products of a vector and
+a form, a bilinear form is a sum of products of two forms. So we now take tensor
+products of copies of $V$
 \emph{and} of copies of $\dual V$.
 
 \begin{definition}[Tensor of type $(p,q)$]
@@ -707,14 +708,17 @@ $\varphi(\tilde e_1)=\varphi(2e_1)=2$.
 \end{tikzpicture}
 \caption{The vector $v=(2,1)$ and the linear form $\varphi(x)=x_1$ (level
 lines $\varphi=-1,0,1,2,3$, blue, each marked with its value). Left, in the
-basis $e_1,e_2$: the component of $v$ along $e_1$ is $2$ and $\varphi(e_1)=1$. Right, with the
+basis $e_1,e_2$: the component of $v$ along $e_1$ is $2$ and $\varphi(e_1)=1$.
+Right, with the
 first basis vector doubled ($\tilde e_1=2e_1$): the component of $v$ along it
-is halved to $1$ (contravariant), while the component $\varphi(\tilde e_1)$ of the form is doubled to $2$
+is halved to $1$ (contravariant), while the component $\varphi(\tilde e_1)$ of
+the form is doubled to $2$
 (covariant). The pairing $\varphi(v)=2$ does not change.}
 \label{tensor-algebra:fig:co}
 \end{figure}
 
-The number $\varphi(v)$ is the same in both bases: $1\cdot2+0\cdot1=2=2\cdot1+0\cdot1$. This is general:
+The number $\varphi(v)$ is the same in both bases:
+$1\cdot2+0\cdot1=2=2\cdot1+0\cdot1$. This is general:
 \[
   \sum_j\tilde\varphi_j\,\tilde v^{\,j}
   =\sum_{j,k,l}P^l{}_jQ^j{}_k\,\varphi_lv^k
@@ -1004,7 +1008,8 @@ the red line of the tensors that change sign under the exchange
 \label{tensor-algebra:fig:symmetriser}
 \end{figure}
 
-How many symmetric tensors are there? The symmetriser gives the same result for
+What is the dimension of $\Sym^kV$? When $k!\ne0$ in $\F$, the symmetriser
+gives the same result for
 two basis tensors whose indices are the same up to order, for instance
 $e_1\otimes e_1\otimes e_2$ and $e_1\otimes e_2\otimes e_1$. So one basis
 tensor for each \emph{sorted} list of indices is enough.
@@ -1059,7 +1064,8 @@ $c=2!\,1!=2$ and $N=3$, as computed above.
 rearrangement, so $\mathcal S(e_I)$ and $\mathcal S(e_K)$ involve
 disjoint sets of basis tensors.
 
-Suppose $\sum_Ia_I\,\mathcal S(e_I)=0$, the sum over sorted lists. The coefficient of the basis tensor $e_I$
+Suppose $\sum_Ia_I\,\mathcal S(e_I)=0$, the sum over sorted lists. The
+coefficient of the basis tensor $e_I$
 itself, for a sorted $I$, in this sum is $a_I\,c/k!$, with $c/k!\ne0$;
 since the $e_J$ are linearly independent, $a_I=0$.
 
@@ -1170,7 +1176,8 @@ by \cref{duality:thm:universal}, there is a linear map
 $\hat\beta\colon\SymP^kV\to U$ with $\hat\beta\circ\pi=\tilde\beta$,
 that is, $\hat\beta(v_1\cdots v_k)=\beta(v_1,\dots,v_k)$.
 
-\emph{The map $\hat\beta$ is unique}, because the elements $v_1\cdots v_k$, images
+\emph{The map $\hat\beta$ is unique}, because the elements $v_1\cdots v_k$,
+images
 under the surjective map $\pi$ of the pure tensors, span $\SymP^kV$.
 
 (ii) \emph{$R\subseteq\Ker\mathcal S$.} For every generator,
@@ -1322,7 +1329,8 @@ $\Tens^kV$.
 \begin{proof}
 Let $\sigma\in\perm_k$ be the permutation with $\sigma(1)=2$, $\sigma(2)=3$,
 $\sigma(3)=1$ that fixes the other numbers. It has the two inversions $(1,3)$
-and $(2,3)$, so $\sgn(\sigma)=1$. Therefore $P_\sigma t=t$ for the tensors $t$ of
+and $(2,3)$, so $\sgn(\sigma)=1$. Therefore $P_\sigma t=t$ for the tensors $t$
+of
 both kinds, and then for every sum of such tensors.
 
 But $\Tens^kV$ contains a tensor that $P_\sigma$ changes. Let
@@ -1509,8 +1517,8 @@ trilinear form with
 and $0$ on the other lists of basis vectors. Check:
 $\beta(v,v,v)=\frac13(x_1x_1x_2+x_1x_2x_1+x_2x_1x_1)=x_1^2x_2$.
 
-The form can also be recovered from the values of $p_\beta$, without
-coordinates. For $k=2$,
+When $k!\ne0$ in $\F$, the form can also be recovered from the values of
+$p_\beta$, without coordinates. For $k=2$,
 $2\beta(v,w)=p_\beta(v+w)-p_\beta(v)-p_\beta(w)$. For $k$ arguments, one takes
 the values of $p_\beta$ at the sums of some of them, with alternating signs.
 
@@ -1610,7 +1618,8 @@ $x_1^2x_2$ found above, with the values $\frac26=\frac13$.
 \begin{mlthread}
 The homogeneous polynomial kernel $\kappa(x,y)=(x\tp y)^d$ of support vector
 machines is an inner product of symmetric tensors:
-$(x\tp y)^d=\inner{x^{\otimes d}}{y^{\otimes d}}$ for the inner product of $(\R^n)^{\otimes d}$ that makes
+$(x\tp y)^d=\inner{x^{\otimes d}}{y^{\otimes d}}$ for the inner product of
+$(\R^n)^{\otimes d}$ that makes
 the basis $e_{i_1}\otimes\dots\otimes e_{i_d}$ orthonormal
 (\cref{tensor-algebra:exr:kernel}). The feature map $x\mapsto x^{\otimes d}$
 takes its values in $\Sym^d\R^n$, of dimension $\binom{n+d-1}d$; with the

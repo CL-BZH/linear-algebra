@@ -37,8 +37,8 @@ The same holds for a basis of any vector space, finite sums being used
 For vector spaces $V$, $W$ over $\F$ and $T\in\Lin(V,W)$, $\Ker T=\{v\in
 V:Tv=0\}$ is a subspace of $V$ and $\Img T=\{Tv:v\in V\}$ is a subspace of
 $W$. $T$ is injective if and only if $\Ker T=\{0\}$
-(\bk{linear-maps:prop:kernel-subspace}). The rank of $T$ is $\dim\Img T$, its
-nullity $\dim\Ker T$ (\bk{linear-maps:def:rank}).
+(\bk{linear-maps:prop:kernel-subspace}). The rank of $T$ is $\dim\Img T$ and its
+nullity $\dim\Ker T$, when these spaces are finite-dimensional (\bk{linear-maps:def:rank}).
 \end{essdef}
 
 \begin{essthm}[3]{Rank--nullity}{linear-maps:thm:rank-nullity}
@@ -61,7 +61,7 @@ $u_i$, and independence in the basis of $V$ gives all $c_j=0$.
 \begin{essthm}[3]{Consequences of rank--nullity}{linear-maps:cor:rank-nullity}
 Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
 $T\in\Lin(V,W)$. If $\dim V>\dim W$, $T$ is not injective; if $\dim V<\dim W$,
-$T$ is not surjective; if $\dim V=\dim W$, $T$ is injective iff it is
+$T$ is not surjective; if $\dim V=\dim W$, $T$ is injective if and only if it is
 surjective. A homogeneous system of $m$ linear equations in $n>m$ unknowns has
 a non-zero solution.
 \end{essthm}
@@ -89,8 +89,8 @@ matrix product is associative and distributive.
 \begin{essthm}[3]{Isomorphisms}{linear-maps:prop:bijective}
 Let $V$, $W$ be vector spaces over $\F$. A map $T\in\Lin(V,W)$ is invertible,
 or an isomorphism, if some $S\in\Lin(W,V)$ has $ST=\id_V$ and $TS=\id_W$; this
-$S=T^{-1}$ is unique. $T$ is invertible iff it is bijective. Two
-finite-dimensional spaces over $\F$ are isomorphic iff they have the same
+$S=T^{-1}$ is unique. $T$ is invertible if and only if it is bijective. Two
+finite-dimensional spaces over $\F$ are isomorphic if and only if they have the same
 dimension; a basis of $V$, $\dim V=n$, gives the coordinate isomorphism
 $V\to\F^n$ (\bk{linear-maps:thm:iso-dim}). If $\dim V=n$ and $\dim W=m$, with
 bases fixed, $T\mapsto\mat T$ is an isomorphism $\Lin(V,W)\to\Fmn mn$, so
@@ -121,31 +121,31 @@ $S=T^{-1}$. For square matrices, $AB=I_n$ implies $BA=I_n$
 \esssection{Change of basis}
 
 \begin{essdef}[3]{Change-of-basis matrix}{linear-maps:def:change}
-For bases $\mathcal B$, $\mathcal B'$ of a finite-dimensional vector space
-$V$, the change-of-basis matrix from $\mathcal B'$ to $\mathcal B$ is
-$P=\mat{\id;\mathcal B',\mathcal B}$: its $k$-th column holds the coordinates
-in $\mathcal B$ of the $k$-th vector of $\mathcal B'$. It is invertible, with
-inverse $\mat{\id;\mathcal B,\mathcal B'}$ (\bk{linear-maps:thm:composite}),
-and $\coord v{\mathcal B}=P\coord v{\mathcal B'}$
+For bases $\mathcal B$, $\widetilde{\mathcal B}$ of a finite-dimensional vector space
+$V$, the change-of-basis matrix from $\widetilde{\mathcal B}$ to $\mathcal B$ is
+$P=\mat{\id;\widetilde{\mathcal B},\mathcal B}$: its $k$-th column holds the coordinates
+in $\mathcal B$ of the $k$-th vector of $\widetilde{\mathcal B}$. It is invertible, with
+inverse $\mat{\id;\mathcal B,\widetilde{\mathcal B}}$ (\bk{linear-maps:thm:composite}),
+and $\coord v{\mathcal B}=P\coord v{\widetilde{\mathcal B}}$
 (\bk{linear-maps:prop:coordinates}).
 \end{essdef}
 
 \begin{essthm}[3]{Change of basis}{linear-maps:thm:change}
 Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
-$T\in\Lin(V,W)$, let $\mathcal B$, $\mathcal B'$ be bases of $V$ and $\mathcal
-C$, $\mathcal C'$ bases of $W$, with $P=\mat{\id_V;\mathcal B',\mathcal B}$
-and $Q=\mat{\id_W;\mathcal C',\mathcal C}$. Then
+$T\in\Lin(V,W)$, let $\mathcal B$, $\widetilde{\mathcal B}$ be bases of $V$ and $\mathcal
+C$, $\widetilde{\mathcal C}$ bases of $W$, with $P=\mat{\id_V;\widetilde{\mathcal B},\mathcal B}$
+and $Q=\mat{\id_W;\widetilde{\mathcal C},\mathcal C}$. Then
 \[
-  \mat{T;\mathcal B',\mathcal C'}=Q^{-1}\mat{T;\mathcal B,\mathcal C}P,
+  \mat{T;\widetilde{\mathcal B},\widetilde{\mathcal C}}=Q^{-1}\mat{T;\mathcal B,\mathcal C}P,
 \]
-and for an operator, $\mat{T;\mathcal B'}=P^{-1}\mat{T;\mathcal B}P$. The
+and for an operator, $\mat{T;\widetilde{\mathcal B}}=P^{-1}\mat{T;\mathcal B}P$. The
 proof writes $T=\id_W\circ T\circ\id_V$ and takes the matrix of the
 composite.
 \end{essthm}
 
 \begin{essdef}[3]{Similar matrices}{linear-maps:def:similar}
-$A,A'\in\Fmn nn$ are similar if $A'=P^{-1}AP$ for some invertible $P\in\Fmn nn$.
-Similarity is an equivalence relation, and two matrices are similar iff they
+$A,B\in\Fmn nn$ are similar if $B=P^{-1}AP$ for some invertible $P\in\Fmn nn$.
+Similarity is an equivalence relation, and two matrices are similar if and only if they
 are the matrices of one operator on $\F^n$ in two bases
 (\bk{linear-maps:prop:similar}).
 \end{essdef}
@@ -154,23 +154,26 @@ are the matrices of one operator on $\F^n$ in two bases
 Over $\R$, $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ maps $b_1=(1,1)$
 to $3b_1$
 and $b_2=(1,-1)$ to $b_2$. With $P=\begin{bsmallmatrix}1&1\\1&-1
-\end{bsmallmatrix}$, whose columns are $b_1,b_2$, $P^{-1}AP=\begin{bsmallmatrix}
+\end{bsmallmatrix}$, whose columns are those of $b_1,b_2$, $P^{-1}AP=\begin{bsmallmatrix}
 3&0\\0&1\end{bsmallmatrix}$.
 \end{essex}
 
 \esssection{Rank and elimination}
 
 \begin{essthm}[3]{Row rank equals column rank}{linear-maps:thm:row-column}
-For $A\in\Fmn mn$, the dimension of the span of the rows equals that of the
-span of the columns; this is the rank of $A$, and $\rank A=\rank A\tp$. A
-matrix has rank $1$ iff it is $uv\tp$ with non-zero vectors $u\in\F^m$,
+For $A\in\Fmn mn$, the dimension of the row space (the span in $\F^n$ of the
+vectors with the entries of the rows of $A$) equals that of the column space
+(the span in $\F^m$ of the vectors with the entries of the columns), $\Img T_A$;
+this is the rank of $A$, and $\rank A=\rank A\tp$. A
+matrix has rank $1$ if and only if it is $uv\tp$ with non-zero vectors $u\in\F^m$,
 $v\in\F^n$ (\bk{linear-maps:prop:rank-one}).
 \end{essthm}
 
 \begin{essproof}[2]{Factor $A=BC$ through the column space}{linear-maps:thm:row-column}
 The setting is that of \bk{linear-maps:thm:row-column}.
 \emph{Step 1.} With $r$ the column rank, write each column of $A$ in a basis
-$c_1,\dots,c_r$ of the column space: $A=BC$ with $B\in\Fmn mr$ (columns $c_j$)
+$c_1,\dots,c_r$ of the column space: $A=BC$ with $B\in\Fmn mr$ (whose columns
+are those of the $c_j$)
 and $C\in\Fmn rn$. \emph{Step 2.} Every row of $A$ is a combination of the
 $r$ rows of $C$, so the row rank is at most $r$. \emph{Step 3.} Apply this to
 $A\tp$ for the other inequality.
@@ -199,8 +202,8 @@ is a product of elementary matrices (\bk{linear-maps:cor:elementary-product}).
   \item Row reduce $A\in\Fmn mn$ to a reduced row echelon form $R=EA$; let the
         pivots be in columns $p_1<\dots<p_r$. Then $\rank A=r$
         (\bk{linear-maps:thm:read-off}).
-  \item A basis of the image of $T_A\colon x\mapsto Ax$: the columns
-        $p_1,\dots,p_r$ of $A$, not of $R$.
+  \item A basis of the image of $T_A\colon x\mapsto Ax$: the vectors
+        given by the columns $p_1,\dots,p_r$ of $A$, not of $R$.
   \item A basis of $\Ker T_A$: for each non-pivot column $q$, the vector with
         $1$ in position $q$, $-R_{iq}$ in position $p_i$, $0$ elsewhere.
   \item Check that $\dim\Ker T_A+\rank A=n$, the number of columns.
@@ -237,7 +240,7 @@ basis $(1,2,1),(1,3,2)$, and $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$.
         ST\le\min(\rank S,\rank T)$, with $\rank ST=\rank T$ for injective $S$
         (\stars{3}).
   \item \exr{linear-maps:exr:one-sided}: for $V$, $W$ finite-dimensional,
-        $T\in\Lin(V,W)$ is injective iff a left inverse exists, surjective iff
+        $T\in\Lin(V,W)$ is injective if and only if a left inverse exists, surjective if and only if
         a right inverse exists; for the shifts, $LR=\id\ne RL$ (\stars{2}).
   \item \exr{linear-maps:exr:prescribed}: every subspace of a
         finite-dimensional $V$ is the kernel of an operator, and the image of

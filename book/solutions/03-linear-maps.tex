@@ -33,8 +33,8 @@ row~3:
 $R$ is in reduced form, with pivots in columns $1$ and $3$; so
 $\rank A=2$. By Theorem~\ref*{book-linear-maps:thm:read-off}:
 \begin{itemize}
-  \item $\Img T_A$ has basis $(1,2,1)$, $(0,1,1)$, the columns $1$ and
-        $3$ of $A$;
+  \item $\Img T_A$ has basis $(1,2,1)$, $(0,1,1)$, read in the columns
+        $1$ and $3$ of $A$;
   \item the non-pivot columns are $q=2$ and $q=4$. For $q=2$:
         $x^{(2)}=(-R_{12},1,-R_{22},0)=(-2,1,0,0)$. For $q=4$:
         $x^{(4)}=(-R_{14},0,-R_{24},1)=(-1,0,-2,1)$. These form a basis of
@@ -87,17 +87,17 @@ image under $S$ of the vector $Tu\in V$, so $\Img ST\subseteq\Img S$, and
 $\rank ST\le\rank S$
 (Proposition~\ref*{book-dimension:prop:subspace-dim}).
 
-\emph{$\rank ST\le\rank T$.} Let $S'\colon\Img T\to W$, $S'v=Sv$, be the
+\emph{$\rank ST\le\rank T$.} Let $S_0\colon\Img T\to W$, $S_0v=Sv$, be the
 restriction of $S$ to the subspace $\Img T$ of $V$; it is linear. Its
-image is $\{S(Tu):u\in U\}=\Img ST$. By rank--nullity for $S'$, whose
+image is $\{S(Tu):u\in U\}=\Img ST$. By rank--nullity for $S_0$, whose
 domain $\Img T$ is finite-dimensional,
 \[
-  \rank T=\dim\Img T=\dim\Ker S'+\dim\Img S'=\dim\Ker S'+\rank ST
+  \rank T=\dim\Img T=\dim\Ker S_0+\dim\Img S_0=\dim\Ker S_0+\rank ST
   \ \ge\ \rank ST .
 \]
 
-\emph{Equality.} If $S$ is injective, so is its restriction $S'$; then
-$\Ker S'=\{0\}$, and the displayed formula gives $\rank ST=\rank T$.
+\emph{Equality.} If $S$ is injective, so is its restriction $S_0$; then
+$\Ker S_0=\{0\}$, and the displayed formula gives $\rank ST=\rank T$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:one-sided}
@@ -129,8 +129,9 @@ Let $u_1,\dots,u_k$ be a basis of $U$, extended to a basis
 $u_1,\dots,u_k,v_1,\dots,v_r$ of $V$.
 
 \emph{Kernel $U$.} Define $T$ by $Tu_i=0$ and $Tv_j=v_j$. Then
-$T(\sum a_iu_i+\sum b_jv_j)=\sum b_jv_j$, which is $0$ iff all $b_j=0$
-(the $v_j$ are independent), iff the vector is in $U$. So $\Ker T=U$.
+$T(\sum a_iu_i+\sum b_jv_j)=\sum b_jv_j$, which is $0$ if and only if all
+$b_j=0$ (the $v_j$ are independent), that is, if and only if the vector is in
+$U$. So $\Ker T=U$.
 
 \emph{Image $U$.} Define $T$ by $Tu_i=u_i$ and $Tv_j=0$. Then
 $T(\sum a_iu_i+\sum b_jv_j)=\sum a_iu_i$, so $\Img T$ is the set of all
@@ -138,12 +139,12 @@ combinations of $u_1,\dots,u_k$, that is $\Img T=U$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:similar}
-(a) Let $A'=P^{-1}AP$ with $P$ invertible. $T_P$ is surjective, so
+(a) Let $B=P^{-1}AP$ with $P$ invertible. $T_P$ is surjective, so
 $\Img(T_AT_P)=\{A(Px):x\in\F^n\}=\{Ay:y\in\F^n\}=\Img T_A$, and $AP$
 has the rank of $A$. $T_{P^{-1}}$ is injective, so
 $\rank P^{-1}(AP)=\rank AP$ by
 Exercise~\ref*{book-linear-maps:exr:rank-product}. Hence
-$\rank P^{-1}AP=\rank A$.
+$\rank B=\rank P^{-1}AP=\rank A$.
 
 (b) For every invertible $P$, $P^{-1}I_2P=P^{-1}P=I_2$: the only matrix
 similar to $I_2$ is $I_2$ itself. The matrix

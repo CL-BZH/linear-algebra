@@ -11,26 +11,28 @@
 \toprule
 Topic & Axler & The book \\
 \midrule
-null spaces of powers & 8.1--8.4 & Lemma~\bookref{jordan:lem:powers} \\
-generalised eigenvectors & 8.8--8.13 &
+null spaces of powers & 8.1--8.6 & Lemma~\bookref{jordan:lem:powers} \\
+generalised eigenvectors and eigenspaces & 8.8--8.13, 8.19--8.21 &
   Definition~\bookref{jordan:def:generalised} \\
 nilpotent operators & 8.14--8.18 &
   Definition~\bookref{jordan:def:nilpotent},
   Lemma~\bookref{jordan:lem:nilpotent} \\
-generalised eigenspace decomposition & 8.19--8.22, 8.37 &
+generalised eigenspace decomposition & 8.22 &
   Lemma~\bookref{jordan:lem:bezout},
   Theorem~\bookref{jordan:thm:decomposition} \\
-multiplicity, characteristic polynomial, Cayley--Hamilton & 8.23--8.31 &
+multiplicity, characteristic polynomial, Cayley--Hamilton & 8.23--8.34 &
   Definitions~\bookref{eigen:def:characteristic},
   \bookref{triangular:def:multiplicity};
   Theorem~\bookref{triangular:thm:cayley-hamilton} \\
+block diagonal matrices & 8.35--8.38 &
+  Proposition~\bookref{triangular:prop:blocks} \\
 square roots of invertible operators & 8.39--8.41 & not in the book \\
-Jordan form & 8.44--8.46 &
-  Theorems~\bookref{jordan:thm:nilpotent}, \bookref{jordan:thm:jordan};
-  Proposition~\bookref{jordan:prop:block-count} \\
+Jordan form & 8.42--8.46 &
+  Definition~\bookref{jordan:def:chain};
+  Theorems~\bookref{jordan:thm:nilpotent}, \bookref{jordan:thm:jordan} \\
 trace & 8.47--8.57 &
-  Definition~\bookref{jordan:def:trace},
-  Proposition~\bookref{jordan:prop:trace},
+  Definitions~\bookref{jordan:def:trace}, \bookref{jordan:def:trace-operator};
+  Propositions~\bookref{jordan:prop:trace},
   \bookref{jordan:prop:trace-eigen} \\
 \bottomrule
 \end{tabular}
@@ -40,589 +42,1743 @@ trace & 8.47--8.57 &
 \section{What Axler does differently}
 % =====================================================================
 
-\paragraph{The characteristic polynomial without determinants.} Over $\C$
-Axler defines it as $\prod(z-\lambda)^{d_\lambda}$, where $d_\lambda=\dim
-G(\lambda,T)$ is the multiplicity (8.23, 8.26), and proves Cayley--Hamilton
-from the decomposition (8.29). The book defines $\chi_T=\det(t\id-T)$, proves
-Cayley--Hamilton over every field
-(Theorem~\bookref{triangular:thm:cayley-hamilton}), and shows that
-$\dim\GEig(\lambda,T)$ is the algebraic multiplicity
-(Theorem~\bookref{jordan:thm:decomposition}). The two definitions give
-the same polynomial.
+\paragraph{The characteristic polynomial without determinants.} For $\F=\C$
+Axler defines the multiplicity of an eigenvalue $\lambda$ as
+$\dim\GEig(\lambda,T)$ (8.23), and the characteristic polynomial as
+\[
+  (z-\lambda_1)^{d_1}\cdots(z-\lambda_m)^{d_m},
+\]
+where $\lambda_1,\dots,\lambda_m$ are the distinct eigenvalues and
+$d_1,\dots,d_m$ their multiplicities (8.26). From the decomposition
+into generalised eigenspaces he deduces the Cayley--Hamilton theorem (8.29).
 
-\paragraph{The decomposition.} Axler proves $V=\bigoplus G(\lambda_k,T)$
-by induction on $\dim V$, splitting $V=\Ker(T-\lambda\id)^n\oplus
-\Img(T-\lambda\id)^n$ (8.4). The book builds the projections onto the
-summands as polynomials in $T$ from a B\'ezout identity
-(Lemma~\bookref{jordan:lem:bezout}).
+The book defines $\chi_T=\det(t\id-T)$ and proves Cayley--Hamilton over every
+field (Theorem~\bookref{triangular:thm:cayley-hamilton}). It then shows that
+$\dim\GEig(\lambda,T)$ is the algebraic multiplicity of $\lambda$
+(Theorem~\bookref{jordan:thm:decomposition}). So the two definitions give the
+same polynomial.
 
-\paragraph{Uniqueness of the Jordan form.} Axler proves existence (8.46)
-and leaves the number of blocks to Exercise~8C.13. The book also shows
-that the block sizes are determined by $T$
-(Proposition~\bookref{jordan:prop:block-count}).
+\paragraph{The decomposition.} Axler finds a basis of generalised eigenvectors
+(8.9) by induction on $\dim V$, from the splitting
+\[
+  V=\Ker(T-\lambda\id)^n\oplus\Img(T-\lambda\id)^n,\qquad n=\dim V .
+\]
 
-\paragraph{Square roots and exponentials.} Axler shows that invertible
-complex operators have square roots (8.41), from the Taylor polynomial of
-$\sqrt{1+x}$. The book has instead the matrix exponential
-(Section~\bookref{jordan:sec:exponential}), built on the same idea of a
-polynomial in a nilpotent operator.
+The book builds the projections onto the summands as polynomials in $T$, from a
+B\'ezout identity (Lemma~\bookref{jordan:lem:bezout}). It needs only that the
+minimal polynomial splits into factors of degree $1$, over any field.
+
+\paragraph{Uniqueness of the Jordan form.} Axler proves that a Jordan basis
+exists (8.46). For a nilpotent operator, his Exercise~8C.13 shows that the
+number of blocks depends only on the operator.
+
+The book shows more: the number of blocks of each size is determined by $T$
+(Proposition~\bookref{jordan:prop:block-count},
+Theorem~\bookref{jordan:thm:jordan}).
+
+\paragraph{Square roots and exponentials.} Axler shows that every invertible
+operator on a complex space has a square root (8.41), starting from the Taylor
+series of $\sqrt{1+x}$. The book has the matrix exponential instead
+(Section~\bookref{jordan:sec:exponential}). Both use that a power series in a
+nilpotent operator is a finite sum.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Two facts used below]
-(F1) For every $S\in\Lin(V)$, $V=\Ker S^n\oplus\Img S^n$ (Axler 8.4). If
-$v=S^nu$ and $S^nv=0$, then $S^{2n}u=0$, so $S^nu=0$ by
-Lemma~\bookref{jordan:lem:powers}; the dimensions add up to $n$.
-
-(F2) Over any field, the sum of the $G(\lambda,T)$ over distinct
-eigenvalues is direct (Axler 8.13). Their sum $W$ is invariant, and
-$m_{T|_W}$ divides $\prod(z-\lambda_i)^n$, so
-Theorem~\bookref{jordan:thm:decomposition} applies to $T|_W$; its
-generalised eigenspaces are the $G(\lambda_i,T)$.
+\begin{pitfall}[Generalised eigenvectors over $\R$]
+Over $\R$ the generalised eigenspaces need not fill $V$. They do if and only if
+the minimal polynomial is a product of factors $z-\lambda$ with $\lambda\in\R$
+(Exercises~8A.11 and~8B.8).
 \end{pitfall}
 
-\begin{pitfall}[Generalised eigenvectors over $\R$]
-Over $\R$ the generalised eigenspaces need not fill $V$; they do iff $m_T$
-splits (Exercises~8A.11 and~8B.8).
+\begin{pitfall}[A Jordan basis is listed from the last vector of a chain]
+With the $1$'s \emph{above} the diagonal, a block of size $k$ belongs to vectors
+$u_1,\dots,u_k$ with $(T-\lambda\id)u_1=0$ and $(T-\lambda\id)u_j=u_{j-1}$. So
+the eigenvector comes first: the basis is $T^{k-1}v,\dots,Tv,v$ for a nilpotent
+$T$, not $v,Tv,\dots$
+\end{pitfall}
+
+\begin{pitfall}[Two operator norms]
+The norm that comes from $\inner ST=\tr(T^*S)$ in Exercise~8D.12 is not the norm
+$\norm T$ of Axler 7.86. For $T=\id$ on $\F^n$ the first one is $\sqrt n$, the
+second one $1$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips in the text]
+\emph{Exercise 8A.12}: ``every vector in $V$ is a generalised eigenvector'' must
+be read as every \emph{non-zero} vector. By definition (8.8) the vector $0$ is
+not a generalised eigenvector.
+
+\emph{Proof of 8.41}: that $T-\lambda_k\id$ is nilpotent on $\GEig(\lambda_k,T)$
+is part (b) of 8.22, not part (c).
+
+\emph{Exercise 8B.10}: $e_1,\dots,e_n$ is an orthonormal basis of $V$, not ``of
+$T$''.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-Here $V$ is finite-dimensional and non-zero, $n=\dim V$, and
-$G(\lambda,T)=\GEig(\lambda,T)$.
+As in Axler's Chapter~8, $\F$ is $\R$ or $\C$, and $V$ is a non-zero
+finite-dimensional vector space over $\F$. We write $n=\dim V$, except where an
+exercise uses the letter $n$ for something else.
+
+Two facts about the powers of an operator are used several times. Axler's 8.1
+and 8.2 say that the kernels of $T^0,T^1,T^2,\dots$ increase, and that they are
+all equal from the first place on where two consecutive ones are equal.
+
+\begin{lemma}[Kernels that still grow]
+\label{ax8:lem:strict}
+Let $T\in\Lin(V)$ and $m\ge0$ with $\Ker T^m\ne\Ker T^{m+1}$. Then
+$\dim\Ker T^k\ge k$ for $k=0,1,\dots,m+1$.
+\end{lemma}
+
+\begin{proof}
+Let $0\le j\le m$. If $\Ker T^j=\Ker T^{j+1}$, then by Axler 8.2 all the later
+kernels are equal, and $\Ker T^m=\Ker T^{m+1}$, against the hypothesis. So
+\[
+  \Ker T^0\subsetneq\Ker T^1\subsetneq\dots\subsetneq\Ker T^{m+1}.
+\]
+At each step the dimension grows by at least $1$, and it starts from
+$\dim\Ker T^0=\dim\{0\}=0$. Therefore $\dim\Ker T^k\ge k$.
+\end{proof}
+
+\begin{lemma}[Splitting along a power]
+\label{ax8:lem:split}
+Let $T\in\Lin(V)$ and $m\ge0$ with $\Ker T^m=\Ker T^{m+1}$. Then $V=\Ker
+T^m\oplus\Img T^m$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in\Ker T^m\cap\Img T^m$, and write $v=T^mu$. Then $T^{2m}u=T^mv=0$. By
+Axler 8.2, $\Ker T^{2m}=\Ker T^m$. So $T^mu=0$, that is, $v=0$. Hence the sum
+$\Ker T^m+\Img T^m$ is direct (Axler 1.46).
+
+By rank--nullity its dimension is $\dim\Ker T^m+\dim\Img T^m=\dim V$; therefore
+it is all of $V$.
+\end{proof}
 
 \subsection*{Section 8A}
 
 \begin{axexercise}{8A.1}{}
-If $\dim\Ker T^4=8$ and $\dim\Ker T^6=9$, then $\dim\Ker T^m=9$ for all
-$m\ge5$.
+Let $T\in\Lin(V)$ with $\dim\Ker T^4=8$ and $\dim\Ker T^6=9$. Prove that
+$\dim\Ker T^m=9$ for all integers $m\ge5$.
 \end{axexercise}
 \solutionhead
-$8\le\dim\Ker T^5\le9$. If it were $8$, then $\Ker T^4=\Ker T^5$ and the
-kernels would be constant from $4$ on
-(Lemma~\bookref{jordan:lem:powers}), contradicting $\dim\Ker T^6=9$. So
-$\Ker T^5=\Ker T^6$, and the kernels are constant from $5$ on.
+By Axler 8.1, $\Ker T^4\subseteq\Ker T^5\subseteq\Ker T^6$. So $\dim\Ker T^5$ is
+$8$ or $9$.
 
-\begin{axexercise}{8A.2}{}
-If $T^{m-1}v\ne0$ and $T^mv=0$, then $v,Tv,\dots,T^{m-1}v$ are
+Suppose that it is $8$. Then $\Ker T^4=\Ker T^5$ (Axler 2.39), and by 8.2 also
+$\Ker T^6=\Ker T^4$. This contradicts $\dim\Ker T^6=9\ne8$.
+
+So $\dim\Ker T^5=9$, and $\Ker T^5=\Ker T^6$. By Axler 8.2, $\Ker T^m=\Ker T^5$
+for all $m\ge5$; therefore $\dim\Ker T^m=9$.
+
+\begin{axexercise}{8A.2}{A chain is independent}
+Let $T\in\Lin(V)$, let $m$ be a positive integer and $v\in V$ with
+$T^{m-1}v\ne0$ and $T^mv=0$. Prove that $v,Tv,T^2v,\dots,T^{m-1}v$ is linearly
 independent.
 \end{axexercise}
 \solutionhead
-Let $\sum a_kT^kv=0$ with some $a_k\ne0$, and $j$ the least such $k$.
-Applying $T^{m-1-j}$ kills every term but $a_jT^{m-1}v$, so $a_j=0$: a
-contradiction.
+Let $a_0v+a_1Tv+\dots+a_{m-1}T^{m-1}v=0$, and suppose that not all the $a_k$ are
+$0$. Let $j$ be the smallest index with $a_j\ne0$, so that
+\[
+  a_jT^jv+a_{j+1}T^{j+1}v+\dots+a_{m-1}T^{m-1}v=0 .
+\]
+Apply $T^{m-1-j}$. The first term becomes $a_jT^{m-1}v$. The others contain
+$T^mv$ or higher powers, which are $0$. So $a_jT^{m-1}v=0$. As $T^{m-1}v\ne0$,
+$a_j=0$, a contradiction.
 
 \begin{axexercise}{8A.3}{}
-$V=\Ker T\oplus\Img T$ iff $\Ker T^2=\Ker T$.
+Let $T\in\Lin(V)$. Prove that $V=\Ker T\oplus\Img T$ if and only if $\Ker
+T^2=\Ker T$.
 \end{axexercise}
 \solutionhead
-If the sum is direct and $T^2v=0$, then $Tv\in\Ker T\cap\Img T=\{0\}$.
-Conversely, if $v=Tu$ and $Tv=0$, then $T^2u=0$, so $Tu=0$: the
-intersection is $\{0\}$, and 5D.4 gives $V=\Ker T\oplus\Img T$.
+\emph{``Only if''.} Let $V=\Ker T\oplus\Img T$. Always $\Ker T\subseteq\Ker
+T^2$. Let $v\in\Ker T^2$. Then $T(Tv)=0$, so $Tv\in\Ker T\cap\Img T=\{0\}$.
+Hence $v\in\Ker T$.
+
+\emph{``If''.} This is \cref{ax8:lem:split} for $m=1$.
 
 \begin{axexercise}{8A.4}{}
-If $(z-\lambda)^m$ divides $m_T$, then $\dim\Ker(T-\lambda\id)^m\ge m$.
+Let $T\in\Lin(V)$ and $\lambda\in\F$, and let $m$ be a positive integer such
+that the minimal polynomial of $T$ is a polynomial multiple of $(z-\lambda)^m$.
+Prove that $\dim\Ker(T-\lambda\id)^m\ge m$.
 \end{axexercise}
 \solutionhead
-Let $S=T-\lambda\id$ and $m_T=(z-\lambda)^mq$. The polynomial
-$(z-\lambda)^{m-1}q$ has smaller degree than $m_T$, so some $v$ has
-$S^{m-1}w\ne0$ for $w=q(T)v$, while $S^mw=m_T(T)v=0$. By 8A.2,
-$w,Sw,\dots,S^{m-1}w$ are independent, and they lie in $\Ker S^m$.
+Let $S=T-\lambda\id$ and write the minimal polynomial as
+$p(z)=(z-\lambda)^mq(z)$.
+
+The polynomial $(z-\lambda)^{m-1}q(z)$ is not $0$ and has a smaller degree than
+$p$. So $S^{m-1}q(T)\ne0$, and there is $v\in V$ with $S^{m-1}q(T)v\ne0$. Let
+$w=q(T)v$. Then
+\[
+  S^{m-1}w\ne0,\qquad S^mw=p(T)v=0 .
+\]
+By Exercise~8A.2 the list $w,Sw,\dots,S^{m-1}w$ is linearly independent. Its $m$
+vectors are in $\Ker S^m$, because $S^m(S^jw)=S^j(S^mw)=0$. Therefore $\dim\Ker
+S^m\ge m$.
 
 \begin{axexercise}{8A.5}{}
-$\dim\Ker T^m\le m\dim\Ker T$.
+Let $T\in\Lin(V)$ and let $m$ be a positive integer. Prove that $\dim\Ker
+T^m\le m\dim\Ker T$.
 \end{axexercise}
 \solutionhead
-In general $\dim\Ker(ST)\le\dim\Ker S+\dim\Ker T$: $T$ maps $\Ker(ST)$
-into $\Ker S$ with kernel $\Ker T$, and rank--nullity applies. Induct with
-$T^m=T\cdot T^{m-1}$.
+We use induction on $m$. For $m=1$ there is equality. Let $m\ge2$, and suppose
+that $\dim\Ker T^{m-1}\le(m-1)\dim\Ker T$.
 
-\begin{axexercise}{8A.6--8A.9}{}
-The ranges $\Img T^k$ decrease; once two consecutive ones agree they stay
-equal; they agree from $k=n$ on; and $\Ker T^m=\Ker T^{m+1}$ iff
-$\Img T^m=\Img T^{m+1}$.
+A vector $v$ is in $\Ker T^m$ if and only if $Tv\in\Ker T^{m-1}$. So by
+Exercise~3B.21, for the subspace $U=\Ker T^{m-1}$,
+\[
+  \dim\Ker T^m=\dim\{v\in V:Tv\in U\}=\dim\Ker T+\dim(U\cap\Img T).
+\]
+The last dimension is at most $\dim U\le(m-1)\dim\Ker T$. Therefore $\dim\Ker
+T^m\le m\dim\Ker T$.
+
+\begin{axexercise}{8A.6}{The images of the powers decrease}
+Let $T\in\Lin(V)$. Show that
+\[
+  V=\Img T^0\supseteq\Img T^1\supseteq\dots\supseteq\Img T^k\supseteq\Img
+  T^{k+1}\supseteq\cdots .
+\]
 \end{axexercise}
 \solutionhead
-$T^{k+1}v=T^k(Tv)$, so $\Img T^{k+1}\subseteq\Img T^k$. If
-$\Img T^k=\Img T^m$ for some $k\ge m$, then
-$\Img T^{k+1}=T(\Img T^k)=T(\Img T^m)=\Img T^{m+1}=\Img T^m$. For 8A.9,
-rank--nullity says the kernels have equal dimension iff the ranges do,
-and nested spaces of equal dimension are equal. 8A.8 follows from 8A.9
-and Lemma~\bookref{jordan:lem:powers}.
+Since $T^0=\id$, $\Img T^0=V$. Let $k\ge0$ and $w\in\Img T^{k+1}$. Then
+$w=T^{k+1}v=T^k(Tv)$ for some $v\in V$, so $w\in\Img T^k$. Therefore $\Img
+T^{k+1}\subseteq\Img T^k$.
+
+\begin{axexercise}{8A.7}{}
+Let $T\in\Lin(V)$ and let $m$ be a non-negative integer with $\Img T^m=\Img
+T^{m+1}$. Prove that $\Img T^k=\Img T^m$ for all $k>m$.
+\end{axexercise}
+\solutionhead
+We use that $\Img T^{k+1}=T(\Img T^k)$ for every $k\ge0$: both sides are the set
+of all $T(T^kv)$, $v\in V$.
+
+For $k=m+1$ the claim is the hypothesis. Suppose that $\Img T^k=\Img T^m$ for
+some $k>m$. Then
+\[
+  \Img T^{k+1}=T(\Img T^k)=T(\Img T^m)=\Img T^{m+1}=\Img T^m .
+\]
+By induction the claim holds for all $k>m$.
+
+\begin{axexercise}{8A.8}{}
+Let $T\in\Lin(V)$ and $n=\dim V$. Prove that $\Img T^n=\Img T^{n+1}=\Img
+T^{n+2}=\cdots$.
+\end{axexercise}
+\solutionhead
+By Axler 8.3, $\Ker T^n=\Ker T^{n+1}$. So by rank--nullity
+\[
+  \dim\Img T^{n+1}=n-\dim\Ker T^{n+1}=n-\dim\Ker T^n=\dim\Img T^n .
+\]
+Moreover $\Img T^{n+1}\subseteq\Img T^n$ (Exercise~8A.6). Hence the two images
+are equal (Axler 2.39). By Exercise~8A.7 with $m=n$, all the later images are
+equal to $\Img T^n$ too.
+
+\begin{axexercise}{8A.9}{Kernels and images stop together}
+Let $T\in\Lin(V)$ and let $m$ be a non-negative integer. Prove that $\Ker
+T^m=\Ker T^{m+1}$ if and only if $\Img T^m=\Img T^{m+1}$.
+\end{axexercise}
+\solutionhead
+By rank--nullity, $\dim\Ker T^m=\dim\Ker T^{m+1}$ if and only if $\dim\Img
+T^m=\dim\Img T^{m+1}$.
+
+Since $\Ker T^m\subseteq\Ker T^{m+1}$, these kernels are equal if and only if
+their dimensions are equal (Axler 2.39). Since $\Img T^{m+1}\subseteq\Img T^m$,
+the images are equal if and only if their dimensions are equal. The three
+equivalences together give the claim.
 
 \begin{axexercise}{8A.10}{}
-Generalised eigenvectors of $T(w,z)=(z,0)$ on $\C^2$.
+Define $T\in\Lin(\C^2)$ by $T(w,z)=(z,0)$. Find all the generalised eigenvectors
+of $T$.
 \end{axexercise}
 \solutionhead
-$T^2=0$ and $0$ is the only eigenvalue: every non-zero vector is a
-generalised eigenvector for $0$.
+We have $T^2(w,z)=T(z,0)=(0,0)$. So $T$ is nilpotent, and $0$ is its only
+eigenvalue (Axler 8.17). Moreover $T^2v=0$ for every $v\in\C^2$. Therefore the
+generalised eigenvectors of $T$ are all the non-zero vectors of $\C^2$, and they
+correspond to the eigenvalue $0$.
 
-\begin{axexercise}{8A.11}{}
-$V$ has a basis of generalised eigenvectors iff $m_T$ is a product of
-factors $z-\lambda$, $\lambda\in\F$.
+(The eigenvectors are only the vectors $(w,0)$ with $w\ne0$.)
+
+\begin{axexercise}{8A.11}{A basis of generalised eigenvectors}
+Let $T\in\Lin(V)$. Prove that there is a basis of $V$ consisting of generalised
+eigenvectors of $T$ if and only if the minimal polynomial of $T$ equals
+$(z-\lambda_1)\cdots(z-\lambda_m)$ for some $\lambda_1,\dots,\lambda_m\in\F$.
 \end{axexercise}
 \solutionhead
-If $m_T$ splits, Theorem~\bookref{jordan:thm:decomposition} gives such a
-basis. Conversely let the basis vectors belong to the eigenvalues
-$\lambda_1,\dots,\lambda_m$. Then $p=\prod_j(z-\lambda_j)^n$ kills each
-basis vector, so $p(T)=0$ and $m_T\mid p$. Over $\C$, $m_T$ factors into
-$z-\mu$ with each $\mu$ a root of $p$, that is, some $\lambda_j$; so the
-factors are real when $\F=\R$.
+We use twice that a monic divisor of a product of factors $z-\lambda$ with
+$\lambda\in\F$ is again such a product (``Divisors of a polynomial that
+splits'', p.~\pageref{ax5:par:split}).
 
-\begin{axexercise}{8A.12}{}
-If every non-zero vector is a generalised eigenvector, some
-$T-\lambda\id$ is nilpotent.
+\emph{``Only if''.} Let $v_1,\dots,v_n$ be a basis of generalised eigenvectors,
+and let $v_k$ correspond to the eigenvalue $\mu_k\in\F$. Then
+$(T-\mu_k\id)^nv_k=0$ (Axler 8.20). Let
+\[
+  q(z)=(z-\mu_1)^n\cdots(z-\mu_n)^n .
+\]
+The factors of $q(T)$ commute, so $q(T)v_k=0$ for every $k$, and $q(T)=0$. Hence
+$q$ is a multiple of the minimal polynomial (Axler 5.29); therefore the minimal
+polynomial is a product of factors $z-\lambda$ with $\lambda\in\F$.
+
+\emph{``If''.} We use induction on $n=\dim V$, as in Axler's proof of 8.9. For
+$n=1$ every non-zero vector is an eigenvector. Let $n>1$, suppose that the
+statement holds for smaller dimensions, and let the minimal polynomial of $T$ be
+$p(z)=(z-\lambda_1)\cdots(z-\lambda_m)$.
+
+\emph{Step 1: splitting.} The number $\lambda=\lambda_1$ is an eigenvalue of $T$
+(Axler 5.27). By Axler 8.4 for the operator $T-\lambda\id$,
+\[
+  V=K\oplus R,\qquad K=\Ker(T-\lambda\id)^n,\quad R=\Img(T-\lambda\id)^n .
+\]
+Here $K\ne\{0\}$, so $\dim R<n$. All the non-zero vectors of $K$ are generalised
+eigenvectors. If $R=\{0\}$, any basis of $K=V$ will do. Let $R\ne\{0\}$.
+
+\emph{Step 2: the operator on $R$.} The subspace $R$ is invariant under $T$
+(Axler 5.18), and $p$ is a multiple of the minimal polynomial of $T|_R$ (Axler
+5.31). So the minimal polynomial of $T|_R$ is a product of factors
+$z-\lambda_k$. By the induction hypothesis $R$ has a basis of generalised
+eigenvectors of $T|_R$, which are generalised eigenvectors of $T$.
+
+\emph{Step 3: conclusion.} This basis of $R$ and a basis of $K$ form together a
+basis of $V$ of generalised eigenvectors of $T$.
+
+\begin{axexercise}{8A.12}{Only generalised eigenvectors}
+Let $T\in\Lin(V)$ be such that every non-zero vector in $V$ is a generalised
+eigenvector of $T$. Prove that there is $\lambda\in\F$ such that $T-\lambda\id$
+is nilpotent.
 \end{axexercise}
 \solutionhead
-If $u\in G(\lambda,T)$ and $w\in G(\mu,T)$ are non-zero with
-$\lambda\ne\mu$, then $u+w\in G(\nu,T)$ for some $\nu$. If
-$\nu\notin\{\lambda,\mu\}$, $(u+w)-u-w=0$ contradicts (F2); if $\nu=
-\lambda$, then $w=(u+w)-u\in G(\lambda,T)\cap G(\mu,T)=\{0\}$; likewise
-for $\mu$. So there is one $\lambda$, $V=G(\lambda,T)=\Ker(T-\lambda\id)^n$.
+\emph{Step 1: there is only one eigenvalue.} Suppose that $T$ has two
+eigenvalues $\alpha\ne\beta$, with eigenvectors $u$ for $\alpha$ and $w$ for
+$\beta$. They are independent, so $u+w\ne0$. By hypothesis $u+w$ is a
+generalised eigenvector for some eigenvalue $\gamma$.
 
-\begin{axexercise}{8A.13--8A.14}{}
-If $ST$ is nilpotent, so is $TS$. A non-zero nilpotent operator is not
+If $\gamma\ne\alpha$ and $\gamma\ne\beta$, then $u,w,u+w$ are generalised
+eigenvectors for three distinct eigenvalues, so they are linearly independent
+(Axler 8.12). But $(u+w)-u-w=0$.
+
+If $\gamma=\alpha$, then $u$ and $u+w$ are in the subspace $\GEig(\alpha,T)$, so
+$w=(u+w)-u$ is too. Then $w$ is a generalised eigenvector for $\alpha$ and for
+$\beta$, against Axler 8.11.
+
+If $\gamma=\beta$, then $u=(u+w)-w\in\GEig(\beta,T)$, and $u$ is a generalised
+eigenvector for $\alpha$ and for $\beta$, against 8.11 again.
+
+So all the generalised eigenvectors correspond to one eigenvalue $\lambda$.
+(There is one, since $V\ne\{0\}$.)
+
+\emph{Step 2: conclusion.} By hypothesis every non-zero vector is in
+$\GEig(\lambda,T)$, which is $\Ker(T-\lambda\id)^n$ (Axler 8.20). So
+$(T-\lambda\id)^n=0$; therefore $T-\lambda\id$ is nilpotent.
+
+\begin{axexercise}{8A.13}{}
+Let $S,T\in\Lin(V)$ be such that $ST$ is nilpotent. Prove that $TS$ is
+nilpotent.
+\end{axexercise}
+\solutionhead
+Let $k$ be a positive integer with $(ST)^k=0$. Then
+\[
+  (TS)^{k+1}=\underbrace{(TS)(TS)\cdots(TS)}_{k+1\text{ factors}}
+  =T\,\underbrace{(ST)\cdots(ST)}_{k\text{ factors}}\,S=T(ST)^kS=0 .
+\]
+Therefore $TS$ is nilpotent.
+
+\begin{axexercise}{8A.14}{}
+Let $T\in\Lin(V)$ be nilpotent and $T\ne0$. Prove that $T$ is not
 diagonalisable.
 \end{axexercise}
 \solutionhead
-$(TS)^{k+1}=T(ST)^kS$. A nilpotent $T$ has only the eigenvalue $0$
-($Tv=\lambda v$ gives $0=T^kv=\lambda^kv$); if diagonalisable it is $0$.
+Suppose that $T$ is diagonalisable. Then $V$ has a basis of eigenvectors of $T$.
+The only eigenvalue of a nilpotent operator is $0$ (Axler 8.17). So $T$ sends
+every vector of this basis to $0$, and $T=0$. This contradicts $T\ne0$.
 
-\begin{axexercise}{8A.15}{}
-Over $\C$, $T$ is diagonalisable iff every generalised eigenvector is an
+\begin{axexercise}{8A.15}{Diagonalisable operators over $\C$}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that $T$ is diagonalisable if and only if
+every generalised eigenvector of $T$ is an eigenvector of $T$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} (This part holds for $\F=\R$ too.) Let $T$ be
+diagonalisable, with the distinct eigenvalues $\lambda_1,\dots,\lambda_q$. Then
+$V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_q,T)$ (Axler 5.55).
+
+Let $v$ be a generalised eigenvector for the eigenvalue $\lambda$. Write
+$v=v_1+\dots+v_q$ with $v_j\in\Eig(\lambda_j,T)$. Since
+$(T-\lambda\id)v_j=(\lambda_j-\lambda)v_j$,
+\[
+  0=(T-\lambda\id)^nv=\sum_{j=1}^q(\lambda_j-\lambda)^nv_j .
+\]
+The sum of the eigenspaces is direct, so $(\lambda_j-\lambda)^nv_j=0$ for every
+$j$. Hence $v_j=0$ whenever $\lambda_j\ne\lambda$, and $v$ is the component
+$v_j$ with $\lambda_j=\lambda$. Therefore $v\in\Eig(\lambda,T)$, and $v$ is an
 eigenvector.
-\end{axexercise}
-\solutionhead
-If $T$ is diagonalisable, $(T-\lambda\id)^k$ acts on $\Eig(\mu,T)$ as
-$(\mu-\lambda)^k$, so its kernel is $\Eig(\lambda,T)$. Conversely
-$V=\bigoplus G(\lambda_j,T)=\bigoplus\Eig(\lambda_j,T)$.
 
-\begin{axexercise}{8A.16}{}
-(a) Nilpotent $S$, $T$ with $S+T$ and $ST$ not nilpotent. (b) If they
-commute, $S+T$ and $ST$ are nilpotent.
-\end{axexercise}
-\solutionhead
-(a) $S=E_{12}$, $T=E_{21}$: $S+T$ is invertible and $ST=E_{11}$ is a
-non-zero projection. (b) With $S^n=T^n=0$, each term
-$\binom{2n}jS^jT^{2n-j}$ of $(S+T)^{2n}$ has $j\ge n$ or $2n-j\ge n$; and
-$(ST)^n=S^nT^n$.
+\emph{``If''.} By Axler 8.9 there is a basis of $V$ consisting of generalised
+eigenvectors of $T$. By hypothesis they are eigenvectors; therefore $T$ is
+diagonalisable.
 
-\begin{axexercise}{8A.17--8A.18}{}
-If $T^m=0$, then $(\id-T)^{-1}=\id+T+\dots+T^{m-1}$. A nilpotent $T$
-satisfies $T^{1+\dim\Img T}=0$.
+\begin{axexercise}{8A.16}{Sums and products of nilpotent operators}
+\begin{enumerate}[label=(\alph*)]
+  \item Give an example of nilpotent operators $S,T$ on the same vector space
+        such that neither $S+T$ nor $ST$ is nilpotent.
+  \item Let $S,T\in\Lin(V)$ be nilpotent with $ST=TS$. Prove that $S+T$ and $ST$
+        are nilpotent.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$(\id-T)(\id+\dots+T^{m-1})=\id-T^m$; the formula is the geometric series
-$1/(1-x)=\sum x^k$, which terminates. For 8A.18, $m_T$ is a power of $z$
-of degree at most $1+\dim\Img T$ (5B.21).
+(a) On $\F^2$ let $S(x,y)=(y,0)$ and $T(x,y)=(0,x)$. Then $S^2=0$ and $T^2=0$.
+
+The sum is $(S+T)(x,y)=(y,x)$, so $(S+T)^2=\id$. Every even power of $S+T$ is
+$\id\ne0$; so no power of $S+T$ is $0$.
+
+The product is $ST(x,y)=S(0,x)=(x,0)$, so $(ST)^2=ST$. Every power of $ST$ is
+$ST\ne0$.
+
+(b) Let $S^a=0$ and $T^b=0$ with positive integers $a,b$. Since $S$ and $T$
+commute, the binomial formula holds:
+\[
+  (S+T)^{a+b}=\sum_{j=0}^{a+b}\binom{a+b}jS^jT^{a+b-j}.
+\]
+If $j\ge a$, then $S^j=0$. If $j<a$, then $a+b-j>b$ and $T^{a+b-j}=0$. So every
+term is $0$; therefore $(S+T)^{a+b}=0$.
+
+Moreover $(ST)^a=S^aT^a=0$, again because $S$ and $T$ commute.
+
+\begin{axexercise}{8A.17}{A finite geometric series}
+Let $T\in\Lin(V)$ be nilpotent and let $m$ be a positive integer with $T^m=0$.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\id-T$ is invertible and that
+        $(\id-T)^{-1}=\id+T+\dots+T^{m-1}$.
+  \item Explain how you would guess the formula above.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+(a) Let $S=\id+T+\dots+T^{m-1}$. The terms cancel in pairs:
+\[
+  (\id-T)S=(\id+T+\dots+T^{m-1})-(T+T^2+\dots+T^m)=\id-T^m=\id .
+\]
+Since $S$ is a polynomial in $T$, it commutes with $\id-T$, so also
+$S(\id-T)=\id$. Therefore $\id-T$ is invertible with the inverse $S$.
+
+(b) For a number $x$ with $\abs x<1$ the geometric series is
+$\frac1{1-x}=1+x+x^2+\cdots$. Put $T$ in place of $x$. The series stops, because
+$T^k=0$ for $k\ge m$, and this suggests the formula.
+
+\begin{axexercise}{8A.18}{}
+Let $T\in\Lin(V)$ be nilpotent. Prove that $T^{1+\dim\Img T}=0$.
+\end{axexercise}
+\solutionhead
+The minimal polynomial of the nilpotent operator $T$ is $z^m$ for some positive
+integer $m$ (Axler 8.18). By Exercise~5B.21 its degree is at most $1+\dim\Img
+T$. So $m\le1+\dim\Img T$, and $T^m=0$; therefore $T^{1+\dim\Img T}=0$.
 
 \begin{axexercise}{8A.19}{}
-If $T$ is not nilpotent, $V=\Ker T^{n-1}\oplus\Img T^{n-1}$.
+Let $T\in\Lin(V)$ be not nilpotent, and $n=\dim V$. Show that $V=\Ker
+T^{n-1}\oplus\Img T^{n-1}$.
 \end{axexercise}
 \solutionhead
-If $\Ker T^{n-1}\ne\Ker T^n$, the dimensions $0=d_0<d_1<\dots<d_n$ increase
-strictly (Lemma~\bookref{jordan:lem:powers}), so $d_n=n$ and $T$ is
-nilpotent. Hence $\Ker T^{n-1}=\Ker T^n=\Ker T^{2n-2}$, and the argument
-of (F1) with $n-1$ in place of $n$ applies.
+By \cref{ax8:lem:split} it is enough to show that $\Ker T^{n-1}=\Ker T^n$.
+
+Suppose that these kernels are different. By \cref{ax8:lem:strict} with $m=n-1$,
+$\dim\Ker T^n\ge n$. So $\Ker T^n=V$, that is, $T^n=0$, and $T$ is nilpotent.
+This contradicts the hypothesis.
 
 \begin{axexercise}{8A.20}{}
-A normal nilpotent operator is $0$.
+Let $V$ be an inner product space and let $T\in\Lin(V)$ be normal and nilpotent.
+Prove that $T=0$.
 \end{axexercise}
 \solutionhead
-$\Ker T=\Ker T^n=V$ (7A.27).
+Let $T^k=0$ with a positive integer $k$. By Exercise~7A.27, $\Ker T=\Ker T^k=V$;
+therefore $T=0$.
 
-\begin{axexercise}{8A.21--8A.22}{}
-If $\Ker T^{n-1}\ne\Ker T^n$, then $T$ is nilpotent and $\dim\Ker T^k=k$.
-If $T\in\Lin(\C^5)$ has $\Img T^4\ne\Img T^5$, $T$ is nilpotent.
+\begin{axexercise}{8A.21}{The slowest growth}
+Let $n=\dim V$, and let $T\in\Lin(V)$ with $\Ker T^{n-1}\ne\Ker T^n$. Prove that
+$T$ is nilpotent and that $\dim\Ker T^k=k$ for every integer $k$ with $0\le k\le
+n$.
 \end{axexercise}
 \solutionhead
-As in 8A.19 the $d_k$ increase strictly up to $d_n\le n$, so $d_k=k$.
-For 8A.22, $\Ker T^4\ne\Ker T^5$ by 8A.9.
+Let $d_k=\dim\Ker T^k$. By \cref{ax8:lem:strict} with $m=n-1$, $d_k\ge k$ for
+$0\le k\le n$. In particular $d_n\ge n$, so $\Ker T^n=V$ and $T$ is nilpotent.
 
-\begin{axexercise}{8A.23}{}
-A real operator with $0$ as only eigenvalue that is not nilpotent.
-\end{axexercise}
-\solutionhead
-$T(x,y,z)=(-y,x,0)$ on $\R^3$: $Te_3=0$, the rotation on the plane has no
-real eigenvalue, and $T^2=-\id$ on that plane.
+For the other inequality, the proof of the lemma shows that $d_0<d_1<\dots<d_n$.
+Going down from $d_n=n$ to $d_k$, the dimension decreases by at least $1$ in
+each of the $n-k$ steps, so $d_k\le n-(n-k)=k$. Therefore $d_k=k$.
 
-\begin{axexercise}{8A.24}{}
-Bases making the operators of Axler's 8.15 strictly upper triangular.
+\begin{axexercise}{8A.22}{}
+Let $T\in\Lin(\C^5)$ with $\Img T^4\ne\Img T^5$. Prove that $T$ is nilpotent.
 \end{axexercise}
 \solutionhead
-In each, a basis with $Tv_k\in\spn(v_1,\dots,v_{k-1})$.
-(a) $e_3,e_4,e_1,e_2$. (b) $(3,1,2)$, $(1,0,1)$, $(1,0,0)$: the first is in
-the kernel, the second is sent to $-(3,1,2)$, and the third to
-$(-3,-7,4)=-7(3,1,2)+18(1,0,1)$. (c) $1,x,\dots,x^m$.
+By Exercise~8A.9 with $m=4$, $\Ker T^4\ne\Ker T^5$. Since $\dim\C^5=5$,
+Exercise~8A.21 says that $T$ is nilpotent.
+
+\begin{axexercise}{8A.23}{Only the eigenvalue $0$, but not nilpotent}
+Give an example of an operator $T$ on a finite-dimensional real vector space
+such that $0$ is the only eigenvalue of $T$ but $T$ is not nilpotent.
+\end{axexercise}
+\solutionhead
+On $\R^3$ let $T(x,y,z)=(-y,x,0)$: a rotation by a right angle in the plane of
+the first two coordinates, and $0$ on the third axis.
+
+\emph{Eigenvalues.} $T(0,0,1)=0$, so $0$ is an eigenvalue. Let $T(x,y,z)=\lambda
+(x,y,z)$ with $\lambda\in\R$, $\lambda\ne0$. Then $\lambda z=0$, so $z=0$.
+Moreover $-y=\lambda x$ and $x=\lambda y$, so $-y=\lambda^2y$ and
+$(1+\lambda^2)y=0$. Hence $y=0$ and $x=0$. So no $\lambda\ne0$ is an eigenvalue.
+
+\emph{Not nilpotent.} $T^2(1,0,0)=T(0,1,0)=(-1,0,0)$. So
+$T^{2k}(1,0,0)=((-1)^k,0,0)\ne0$ for every $k$, and no power of $T$ is $0$.
+
+\begin{axexercise}{8A.24}{Triangular matrices with zeros on the diagonal}
+For each nilpotent operator of Axler's Example~8.15, find a basis of the space
+in which all the entries of the matrix of the operator on and below the diagonal
+are $0$. The operators are
+\begin{enumerate}[label=(\alph*)]
+  \item $T(z_1,z_2,z_3,z_4)=(0,0,z_1,z_2)$ on $\F^4$;
+  \item the operator on $\F^3$ whose matrix in the standard basis is
+        $\begin{bmatrix}-3&9&0\\-7&9&6\\4&0&-6\end{bmatrix}$;
+  \item the differentiation operator on $\Poly_m(\R)$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+We need a basis $v_1,\dots,v_n$ with $Tv_1=0$ and
+$Tv_k\in\spn(v_1,\dots,v_{k-1})$ for $k\ge2$. We write $e_1,e_2,\dots$ for the
+standard basis.
+
+(a) Here $Te_1=e_3$, $Te_2=e_4$, $Te_3=Te_4=0$. Take the basis
+$e_3,e_4,e_1,e_2$. The matrix is
+\[
+  \begin{bmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{bmatrix}.
+\]
+
+(b) \emph{A vector of the kernel.} The rows give $-3x+9y=0$ and $4x-6z=0$, so
+$x=3y$ and $z=2y$; the second row is then $-21y+9y+12y=0$. So take
+$v_1=(3,1,2)$.
+
+\emph{A vector sent to a multiple of $v_1$.} Let $v_2=(1,0,1)$. Then
+\[
+  Tv_2=(-3,\,-7+6,\,4-6)=(-3,-1,-2)=-v_1 .
+\]
+
+\emph{A third vector.} Let $v_3=(1,0,0)$. The list $v_1,v_2,v_3$ is independent:
+$av_1+bv_2+cv_3=0$ gives $a=0$ from the second coordinate, then $b=0$ from the
+third, then $c=0$. Moreover
+\[
+  Tv_3=(-3,-7,4)=-7(3,1,2)+18(1,0,1)=-7v_1+18v_2 .
+\]
+In the basis $v_1,v_2,v_3$ the matrix is
+\[
+  \begin{bmatrix}0&-1&-7\\0&0&18\\0&0&0\end{bmatrix}.
+\]
+
+(c) Take the basis $1,x,\dots,x^m$. Then $D1=0$ and $Dx^k=kx^{k-1}$ for $k\ge1$.
+So the only non-zero entries of the matrix are $1,2,\dots,m$, just above the
+diagonal.
 
 \begin{axexercise}{8A.25}{}
-In an inner product space, a nilpotent $T$ is strictly upper triangular
-in some orthonormal basis.
+Let $V$ be an inner product space and let $T\in\Lin(V)$ be nilpotent. Show that
+there is an orthonormal basis of $V$ in which all the entries of the matrix of
+$T$ on and below the diagonal are $0$.
 \end{axexercise}
 \solutionhead
-$m_T=z^k$ splits, so $T$ is upper triangular in some basis
-(Theorem~\bookref{triangular:thm:triangularisation}); Gram--Schmidt keeps
-the flag. The diagonal entries are eigenvalues
-(Lemma~\bookref{triangular:lem:diagonal}), hence $0$.
+By Axler 8.18 the minimal polynomial of $T$ is $z^m$, a product of factors
+$z-\lambda$ with $\lambda=0$. By Axler 6.37 there is an orthonormal basis of $V$
+in which the matrix of $T$ is upper triangular.
+
+The entries on the diagonal of this matrix are eigenvalues of $T$ (Axler 5.41),
+and $0$ is the only eigenvalue (8.17). Therefore the entries on the diagonal are
+$0$ too.
 
 \subsection*{Section 8B}
 
 \begin{axexercise}{8B.1}{}
-Generalised eigenspaces of $T(w,z)=(-z,w)$ on $\C^2$.
+Define $T\in\Lin(\C^2)$ by $T(w,z)=(-z,w)$. Find the generalised eigenspaces for
+the distinct eigenvalues of $T$.
 \end{axexercise}
 \solutionhead
-The eigenvalues are $\pm i$ (7A.11); two distinct eigenvalues in dimension
-$2$ leave room for one dimension each, so $G(i,T)=\Eig(i,T)=\spn(1,-i)$
-and $G(-i,T)=\spn(1,i)$.
+By Exercise~7A.11 the eigenvalues of $T$ are $i$ and $-i$, with the eigenvectors
+$(1,-i)$ and $(1,i)$.
 
-\begin{axexercise}{8B.2--8B.3}{}
-$G(\lambda,T)=G(1/\lambda,T^{-1})$ for $\lambda\ne0$; $T$ and $S^{-1}TS$
-have the same eigenvalues with the same multiplicities.
+By Axler 8.22, $\C^2=\GEig(i,T)\oplus\GEig(-i,T)$. Both spaces are non-zero, so
+both have dimension $1$. Each contains the eigenvector above; therefore
+\[
+  \GEig(i,T)=\spn\bigl((1,-i)\bigr),\qquad\GEig(-i,T)=\spn\bigl((1,i)\bigr).
+\]
+
+\begin{axexercise}{8B.2}{Generalised eigenspaces of the inverse}
+Let $T\in\Lin(V)$ be invertible. Prove that
+$\GEig(\lambda,T)=\GEig\bigl(\tfrac1\lambda,T^{-1}\bigr)$ for every
+$\lambda\in\F$ with $\lambda\ne0$.
 \end{axexercise}
 \solutionhead
-$T^{-1}-\lambda^{-1}\id=-\lambda^{-1}T^{-1}(T-\lambda\id)$, and the factors
-commute, so $(T^{-1}-\lambda^{-1}\id)^n=(-\lambda)^{-n}T^{-n}
-(T-\lambda\id)^n$ has the same kernel as $(T-\lambda\id)^n$. Similarly
-$(S^{-1}TS-\lambda\id)^n=S^{-1}(T-\lambda\id)^nS$, so
-$G(\lambda,S^{-1}TS)=S^{-1}G(\lambda,T)$.
+We compare $T^{-1}-\frac1\lambda\id$ with $T-\lambda\id$:
+\[
+  -\frac1\lambda T^{-1}(T-\lambda\id)=-\frac1\lambda\id+T^{-1}
+  =T^{-1}-\frac1\lambda\id .
+\]
+The operators $T^{-1}$ and $T-\lambda\id$ commute. So with $n=\dim V$
+\[
+  \Bigl(T^{-1}-\frac1\lambda\id\Bigr)^n
+  =\Bigl(-\frac1\lambda\Bigr)^nT^{-n}(T-\lambda\id)^n .
+\]
+The operator $\bigl(-\frac1\lambda\bigr)^nT^{-n}$ is invertible, so the two
+sides have the same kernel as $(T-\lambda\id)^n$. By Axler 8.20 these kernels
+are $\GEig\bigl(\frac1\lambda,T^{-1}\bigr)$ and $\GEig(\lambda,T)$.
 
-\begin{axexercise}{8B.4--8B.5}{}
-If $\Ker T^{n-2}\ne\Ker T^{n-1}$, $T$ has at most two eigenvalues. If $3$
-and $8$ are eigenvalues, $V=\Ker T^{n-2}\oplus\Img T^{n-2}$.
+\begin{axexercise}{8B.3}{Similar operators}
+Let $T\in\Lin(V)$, and let $S\in\Lin(V)$ be invertible. Prove that $T$ and
+$S^{-1}TS$ have the same eigenvalues with the same multiplicities.
 \end{axexercise}
 \solutionhead
-If $\Ker T^{n-2}\ne\Ker T^{n-1}$, the dimensions increase strictly up to
-$d_{n-1}\ge n-1$, so $\dim G(0,T)\ge n-1$, and by (F2) at most one more
-eigenvalue fits. In 8B.5 there are two non-zero eigenvalues, so this
-cannot happen: $\Ker T^{n-2}=\Ker T^{n-1}$, the kernels are constant from
-$n-2$ on, and the argument of (F1) with $n-2$ gives the direct sum.
+Let $\lambda\in\F$ and $n=\dim V$. We have
+$S^{-1}TS-\lambda\id=S^{-1}(T-\lambda\id)S$. In a power of the right side the
+inner factors $SS^{-1}$ cancel, so
+\[
+  (S^{-1}TS-\lambda\id)^n=S^{-1}(T-\lambda\id)^nS .
+\]
+Hence $v\in\GEig(\lambda,S^{-1}TS)$ if and only if $(T-\lambda\id)^nSv=0$, that
+is, if and only if $Sv\in\GEig(\lambda,T)$. So the invertible operator $S$ maps
+$\GEig(\lambda,S^{-1}TS)$ onto $\GEig(\lambda,T)$, and
+\[
+  \dim\GEig(\lambda,S^{-1}TS)=\dim\GEig(\lambda,T).
+\]
 
-\begin{axexercise}{8B.6, 8B.18}{}
-For an eigenvalue $\lambda$, these agree: (a) the exponent $k$ of
-$z-\lambda$ in $m_T$; (b) the least $m$ with $(T-\lambda\id)^m=0$ on
-$G(\lambda,T)$; (c) the least $m$ with $\Ker(T-\lambda\id)^m=
-\Ker(T-\lambda\id)^{m+1}$; (d) the same with ranges.
+A number $\lambda$ is an eigenvalue of an operator if and only if its
+generalised eigenspace is not $\{0\}$: if $(T-\lambda\id)^n$ is not injective,
+then $T-\lambda\id$ is not injective. So the two operators have the same
+eigenvalues, and by the equality above the same multiplicities.
+
+\begin{axexercise}{8B.4}{}
+Let $n=\dim V\ge2$, and let $T\in\Lin(V)$ with $\Ker T^{n-2}\ne\Ker T^{n-1}$.
+Prove that $T$ has at most two distinct eigenvalues.
 \end{axexercise}
 \solutionhead
-Let $S=T-\lambda\id$, $G=\Ker S^n$, $R=\Img S^n$, so $V=G\oplus R$ (F1),
-both invariant, and $S|_R$ is injective. Write $m_T=(z-\lambda)^kq$ with
-$q(\lambda)\ne0$, and let $j$ be the number in (b).
+By \cref{ax8:lem:strict} with $m=n-2$, $\dim\Ker T^{n-1}\ge n-1\ge1$. So $0$ is
+an eigenvalue of $T$, and
+\[
+  \dim\GEig(0,T)\ge\dim\Ker T^{n-1}\ge n-1 .
+\]
+The sum of the generalised eigenspaces for distinct eigenvalues is direct, by
+Axler 8.12 and 1.45 (over $\R$ as over $\C$). So the sum of their dimensions is
+at most $n$, and at most $1$ is left for the eigenvalues other than $0$. Each
+generalised eigenspace has dimension at least $1$; therefore there is at most
+one eigenvalue other than $0$.
 
-\emph{Step 1: $j\le k$.} $m_T(T)=0$ on $G$, and $q(T)$ is injective on
-$G$ ($S$ is nilpotent there and $q(T)=q(\lambda)\id+S\cdot(\dots)$), so
-$S^k=0$ on $G$.
+\begin{axexercise}{8B.5}{}
+Let $T\in\Lin(V)$ have the eigenvalues $3$ and $8$, and let $n=\dim V$. Prove
+that $V=\Ker T^{n-2}\oplus\Img T^{n-2}$.
+\end{axexercise}
+\solutionhead
+Since $T$ has two distinct eigenvalues, $n\ge2$. By \cref{ax8:lem:split} it is
+enough to show that $\Ker T^{n-2}=\Ker T^{n-1}$.
 
-\emph{Step 2: $k\le j$.} On $R$, $0=m_T(T)=S^kq(T)$ with $S$ invertible, so
-$q(T)=0$ on $R$. Then $(z-\lambda)^jq$ kills $G$ and $R$, hence $V$.
+Suppose that these kernels are different. As in the solution of Exercise~8B.4,
+$0$ is then an eigenvalue of $T$. So $T$ has the three distinct eigenvalues
+$0,3,8$, which contradicts the result of that exercise.
 
-\emph{Step 3: (b)$=$(c)$=$(d).} The kernels $\Ker S^m$ increase strictly
-and then stay constant, equal to $G$ (Lemma~\bookref{jordan:lem:powers});
-the first $m$ with $\Ker S^m=\Ker S^{m+1}$ is the first with
-$\Ker S^m=G$, which is (b). (d) is (c) by 8A.9.
+\begin{axexercise}{8B.6}{The exponents in the minimal polynomial}
+Let $T\in\Lin(V)$ and let $\lambda$ be an eigenvalue of $T$. Explain why the
+exponent of $z-\lambda$ in the factorisation of the minimal polynomial of $T$ is
+the smallest positive integer $m$ such that
+$(T-\lambda\id)^m|_{\GEig(\lambda,T)}=0$.
+\end{axexercise}
+\solutionhead
+Let $S=T-\lambda\id$ and $n=\dim V$. Write the minimal polynomial as
+$p(z)=(z-\lambda)^kq(z)$ with $q(\lambda)\ne0$; so $k$ is the exponent, and
+$k\ge1$ because $\lambda$ is an eigenvalue. Let $m$ be the smallest positive
+integer with $S^m=0$ on $\GEig(\lambda,T)$.
+
+By Axler 8.4 for the operator $S$, and 8.20,
+\[
+  V=G\oplus R,\qquad G=\Ker S^n=\GEig(\lambda,T),\quad R=\Img S^n .
+\]
+Both subspaces are invariant under $T$ (Axler 5.18).
+
+\emph{Step 1: $q(T)$ is injective on $G$.} The polynomial $q(z)-q(\lambda)$
+vanishes at $\lambda$, so $q(z)=q(\lambda)+(z-\lambda)r(z)$ for some polynomial
+$r$, and
+\[
+  q(T)=q(\lambda)\id+r(T)S .
+\]
+Let $v\in G$, $v\ne0$, and suppose that $q(T)v=0$. Let $j$ be the smallest
+positive integer with $S^jv=0$. Apply $S^{j-1}$ to $q(T)v=0$:
+\[
+  0=q(\lambda)S^{j-1}v+r(T)S^jv=q(\lambda)S^{j-1}v .
+\]
+Both factors on the right are non-zero, a contradiction.
+
+\emph{Step 2: $m\le k$.} Let $v\in G$. Then $q(T)S^kv=p(T)v=0$, and $S^kv\in G$.
+By Step~1, $S^kv=0$. So $S^k=0$ on $G$, and $m\le k$.
+
+\emph{Step 3: $k\le m$.} The operator $S$ is injective on $R$, because $\Ker
+S\cap R\subseteq G\cap R=\{0\}$. So $S^k$ is injective on $R$ too. For $v\in R$
+we have $S^kq(T)v=p(T)v=0$ with $q(T)v\in R$; hence $q(T)v=0$.
+
+Let $h(z)=(z-\lambda)^mq(z)$. Then $h(T)=0$ on $G$, because $S^m=0$ there, and
+$h(T)=0$ on $R$, because $q(T)=0$ there. So $h(T)=0$, and $\deg h\ge\deg p$ by
+the minimality of $p$. This says that $m\ge k$.
+
+Therefore $m=k$.
 
 \begin{axexercise}{8B.7}{}
-If $\lambda$ has multiplicity $d$, then $G(\lambda,T)=
-\Ker(T-\lambda\id)^d$.
+Let $T\in\Lin(V)$ and let $\lambda$ be an eigenvalue of $T$ with multiplicity
+$d$. Prove that $\GEig(\lambda,T)=\Ker(T-\lambda\id)^d$.
 \end{axexercise}
 \solutionhead
-$T-\lambda\id$ is nilpotent on $G(\lambda,T)$, of dimension $d$, so its
-$d$-th power is $0$ there. Hence $G(\lambda,T)\subseteq
-\Ker(T-\lambda\id)^d\subseteq\Ker(T-\lambda\id)^n=G(\lambda,T)$.
+Let $n=\dim V$. Then $d=\dim\GEig(\lambda,T)\le n$, so by Axler 8.1 and 8.20
+\[
+  \Ker(T-\lambda\id)^d\subseteq\Ker(T-\lambda\id)^n=\GEig(\lambda,T).
+\]
 
-\begin{axexercise}{8B.8}{}
-$V=\bigoplus_kG(\lambda_k,T)$ iff $m_T=\prod_k(z-\lambda_k)^{m_k}$.
+Conversely, the restriction of $T-\lambda\id$ to $\GEig(\lambda,T)$ is
+nilpotent: its power $n$ is $0$. The space $\GEig(\lambda,T)$ has dimension $d$,
+so already the power $d$ of this restriction is $0$ (Axler 8.16). Hence
+$\GEig(\lambda,T)\subseteq\Ker(T-\lambda\id)^d$.
+
+\begin{axexercise}{8B.8}{When the generalised eigenspaces fill the space}
+Let $T\in\Lin(V)$ and let $\lambda_1,\dots,\lambda_m$ be the distinct
+eigenvalues of $T$. Prove that
+\[
+  V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_m,T)
+\]
+if and only if the minimal polynomial of $T$ equals
+$(z-\lambda_1)^{k_1}\cdots(z-\lambda_m)^{k_m}$ for some positive integers
+$k_1,\dots,k_m$.
 \end{axexercise}
 \solutionhead
-If $m_T$ has this form, Theorem~\bookref{jordan:thm:decomposition}
-applies. Conversely, a basis of generalised eigenvectors exists, so $m_T$
-splits (8A.11), and its roots are the eigenvalues.
+\emph{``Only if''.} Let $V$ be this direct sum. Bases of the subspaces
+$\GEig(\lambda_k,T)$ form together a basis of $V$ of generalised eigenvectors.
+By Exercise~8A.11 the minimal polynomial is a product of factors $z-\mu$ with
+$\mu\in\F$.
 
-\begin{axexercise}{8B.9}{}
-Over $\C$, $T=D+N$ with $D$ diagonalisable, $N$ nilpotent and $DN=ND$.
+The zeros of the minimal polynomial are the eigenvalues of $T$ (Axler 5.27). So
+each $\mu$ is one of the $\lambda_k$, and each $\lambda_k$ occurs. Collect the
+equal factors: the minimal polynomial has the form of the statement.
+
+\emph{``If''.} Let the minimal polynomial have this form. By Exercise~8A.11, $V$
+has a basis of generalised eigenvectors of $T$. So $V$ is the sum of the
+subspaces $\GEig(\lambda_k,T)$. The sum is direct by Axler 8.12 and 1.45.
+
+\begin{axexercise}{8B.9}{Diagonalisable plus nilpotent}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that there are $D,N\in\Lin(V)$ such that
+$T=D+N$, the operator $D$ is diagonalisable, $N$ is nilpotent, and $DN=ND$.
 \end{axexercise}
 \solutionhead
-Let $D=\lambda_k\id$ on $G(\lambda_k,T)$ and $N=T-D$, which is
-$T-\lambda_k\id$ there, nilpotent. $D$ is a scalar on each $T$-invariant
-summand, so it commutes with $T$, hence with $N$. This is the Dunford
-decomposition of the book (Corollary~\bookref{jordan:cor:dunford}), which
-also shows that $D$ and $N$ are polynomials in $T$ and that the pair is
-unique.
+Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues of $T$ and
+$G_k=\GEig(\lambda_k,T)$. By Axler 8.22, $V=G_1\oplus\dots\oplus G_m$. So we may
+define $D\in\Lin(V)$ by
+\[
+  D(u_1+\dots+u_m)=\lambda_1u_1+\dots+\lambda_mu_m\qquad(u_k\in G_k),
+\]
+and we put $N=T-D$.
 
-\begin{axexercise}{8B.10}{}
-Over $\C$, $\sum\abs{\lambda_k}^2\le\sum\norm{Te_k}^2$ (eigenvalues with
-multiplicity, any orthonormal basis).
+\emph{$D$ is diagonalisable}: bases of $G_1,\dots,G_m$ form together a basis of
+$V$ of eigenvectors of $D$.
+
+\emph{$N$ is nilpotent.} On $G_k$ the operator $N$ is $T-\lambda_k\id$. So $N$
+maps $G_k$ into $G_k$, and $N^n=0$ on $G_k$ for $n=\dim V$ (Axler 8.20). This
+holds for every $k$; therefore $N^n=0$.
+
+\emph{$D$ and $N$ commute.} Let $u\in G_k$. Then $Nu\in G_k$, so
+$DNu=\lambda_kNu=N(\lambda_ku)=NDu$. The spaces $G_k$ span $V$; therefore
+$DN=ND$.
+
+The book also proves that $D$ and $N$ are polynomials in $T$ and that the pair
+$D,N$ is unique (the Dunford decomposition,
+Corollary~\bookref{jordan:cor:dunford}).
+
+\begin{axexercise}{8B.10}{Schur's inequality}
+Let $V$ be a complex inner product space, $e_1,\dots,e_n$ an orthonormal basis
+of $V$, and $T\in\Lin(V)$. Let $\lambda_1,\dots,\lambda_n$ be the eigenvalues of
+$T$, each included as many times as its multiplicity. Prove that
+\[
+  \abs{\lambda_1}^2+\dots+\abs{\lambda_n}^2\le\norm{Te_1}^2+\dots+\norm{Te_n}^2
+  .
+\]
 \end{axexercise}
 \solutionhead
-By Schur, some orthonormal basis gives an upper-triangular $A$, whose
-diagonal lists the eigenvalues with multiplicity ($\chi_T=
-\prod(t-A_{kk})$). The right side does not depend on the orthonormal
-basis (7A.5), and equals $\sum_{j,k}\abs{A_{jk}}^2\ge\sum\abs{A_{kk}}^2$.
+By Schur's theorem (Axler 6.38) there is an orthonormal basis $f_1,\dots,f_n$ of
+$V$ in which the matrix $A$ of $T$ is upper triangular. Each eigenvalue appears
+on the diagonal of $A$ as many times as its multiplicity (Axler 8.31). So
+\[
+  \sum_{k=1}^n\abs{\lambda_k}^2=\sum_{k=1}^n\abs{A_{kk}}^2
+  \le\sum_{k=1}^n\sum_{j=1}^n\abs{A_{jk}}^2=\sum_{k=1}^n\norm{Tf_k}^2 ,
+\]
+since $Tf_k=\sum_jA_{jk}f_j$ and $f_1,\dots,f_n$ is orthonormal. By
+Exercise~7A.5 the last sum is the same for all orthonormal bases of $V$;
+therefore it is $\sum_k\norm{Te_k}^2$.
 
-\begin{axexercise}{8B.11--8B.16}{}
-Operators on $\C^4$ (and $\C^6$) with prescribed characteristic and
-minimal polynomials.
+\Needspace{12\baselineskip}
+\paragraph{Exercises 8B.11 to 8B.16.} In these exercises $e_1,e_2,\dots$ is the
+standard basis. The characteristic polynomial is read from an upper-triangular
+matrix: the multiplicity of an eigenvalue is the number of times that it appears
+on the diagonal (Axler 8.31).
+
+For the minimal polynomial $p$ we use three facts: the zeros of $p$ are the
+eigenvalues (5.27), the characteristic polynomial is a multiple of $p$ (8.30),
+and every polynomial $q$ with $q(T)=0$ is a multiple of $p$ (5.29).
+
+\begin{axexercise}{8B.11}{}
+Give an example of an operator on $\C^4$ whose characteristic polynomial equals
+$(z-7)^2(z-8)^2$.
 \end{axexercise}
 \solutionhead
-With $J_k(\lambda)$ the Jordan block and $\oplus$ for block-diagonal
-matrices, $\chi$ is the product of $(z-\text{diagonal entry})$ and $m$ is
-the product over $\lambda$ of $(z-\lambda)^{\text{largest block}}$:
-\begin{itemize}
-  \item 8B.11: $\diag(7,7,8,8)$;
-  \item 8B.12: $(1)\oplus J_2(5)\oplus(5)$;
-  \item 8B.13: $(0)\oplus J_2(1)\oplus(3)$;
-  \item 8B.14: $\diag(0,1,1,3)$;
-  \item 8B.15: the shift is $J_4(0)$ (up to reordering the basis):
-        $\chi=m=z^4$;
-  \item 8B.16: chains $e_1\mapsto e_2\mapsto e_3\mapsto0$,
-        $e_4\mapsto e_5\mapsto0$, $e_6\mapsto0$: $\chi=z^6$, $m=z^3$.
-\end{itemize}
+Let $T(z_1,z_2,z_3,z_4)=(7z_1,7z_2,8z_3,8z_4)$. Its matrix in the standard basis
+is diagonal, with the entries $7,7,8,8$. So the eigenvalues are $7$ and $8$,
+both with multiplicity $2$.
 
-\begin{axexercise}{8B.17, 8B.19}{}
-Over $\C$, if $P^2=P$, then $\chi_P=z^m(z-1)^n$ with $m=\dim\Ker P$,
-$n=\dim\Img P$. If $S$ is unitary, the constant term of $\chi_S$ has
-modulus $1$.
+\begin{axexercise}{8B.12}{}
+Give an example of an operator on $\C^4$ whose characteristic polynomial equals
+$(z-1)(z-5)^3$ and whose minimal polynomial equals $(z-1)(z-5)^2$.
 \end{axexercise}
 \solutionhead
-$V=\Ker P\oplus\Img P$ and $P$ is $0$ on the first and $\id$ on the
-second. The constant term of $\chi_S$ is $(-1)^n\prod\lambda_k$, and
-$\abs{\lambda_k}=1$.
+Let $T(z_1,z_2,z_3,z_4)=(z_1,\,5z_2+z_3,\,5z_3,\,5z_4)$, with the matrix
+\[
+  \begin{bmatrix}1&0&0&0\\0&5&1&0\\0&0&5&0\\0&0&0&5\end{bmatrix}.
+\]
 
-\begin{axexercise}{8B.20}{}
-Over $\C$, if $V=V_1\oplus\dots\oplus V_m$ with invariant summands, then
-$\chi_T=\prod_k\chi_{T|_{V_k}}$.
+\emph{Characteristic polynomial.} The diagonal entries are $1,5,5,5$, so it is
+$(z-1)(z-5)^3$.
+
+\emph{Minimal polynomial.} We have $(T-\id)e_1=0$ and
+\[
+  (T-5\id)e_2=0,\qquad(T-5\id)e_3=e_2,\qquad(T-5\id)e_4=0 .
+\]
+So $(T-\id)(T-5\id)^2$ sends each $e_k$ to $0$, and the minimal polynomial $p$
+divides $(z-1)(z-5)^2$. Both $1$ and $5$ are zeros of $p$. So $p$ is
+$(z-1)(z-5)$ or $(z-1)(z-5)^2$.
+
+The first one is excluded, because $(T-\id)(T-5\id)e_3=(T-\id)e_2=4e_2\ne0$.
+Therefore $p(z)=(z-1)(z-5)^2$.
+
+\begin{axexercise}{8B.13}{}
+Give an example of an operator on $\C^4$ whose characteristic and minimal
+polynomials both equal $z(z-1)^2(z-3)$.
 \end{axexercise}
 \solutionhead
-Write $v=\sum v_k$. Since $(T-\lambda\id)^n$ preserves each $V_k$,
-$v\in G(\lambda,T)$ iff each $v_k\in G(\lambda,T|_{V_k})$ (the kernels
-inside $V_k$ have stabilised by the power $\dim V_k\le n$). So the
-multiplicities add, and the polynomials multiply. (With the book's
-definition: the matrix is block diagonal, and the determinant of a block
-diagonal matrix is the product.)
+Let $T(z_1,z_2,z_3,z_4)=(0,\,z_2+z_3,\,z_3,\,3z_4)$, with the matrix
+\[
+  \begin{bmatrix}0&0&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&3\end{bmatrix}.
+\]
 
-\begin{axexercise}{8B.21}{}
-For monic $p\mid q$ with the same roots there is $T\in\Lin(\C^{\deg q})$
-with $\chi_T=q$ and $m_T=p$.
+\emph{Characteristic polynomial.} The diagonal entries are $0,1,1,3$, so it is
+$z(z-1)^2(z-3)$.
+
+\emph{Minimal polynomial.} It divides $z(z-1)^2(z-3)$ and has the zeros $0,1,3$.
+So it is $z(z-1)(z-3)$ or $z(z-1)^2(z-3)$. The first one is excluded:
+$(T-\id)e_3=e_2$ and $Te_2=e_2$, so
+\[
+  T(T-3\id)(T-\id)e_3=T(T-3\id)e_2=T(-2e_2)=-2e_2\ne0 .
+\]
+Therefore the minimal polynomial is $z(z-1)^2(z-3)$.
+
+\begin{axexercise}{8B.14}{}
+Give an example of an operator on $\C^4$ whose characteristic polynomial equals
+$z(z-1)^2(z-3)$ and whose minimal polynomial equals $z(z-1)(z-3)$.
 \end{axexercise}
 \solutionhead
-Write $p=\prod(z-\lambda_j)^{a_j}$, $q=\prod(z-\lambda_j)^{b_j}$ with
-$1\le a_j\le b_j$, and let $T=\bigoplus_j\bigl(J_{a_j}(\lambda_j)\oplus
-\lambda_jI_{b_j-a_j}\bigr)$. Its diagonal gives $\chi_T=q$. On the $j$-th
-group $T$ is annihilated by $(z-\lambda_j)^{a_j}$ and by no lower power,
-and different $\lambda_j$ give coprime factors, so $m_T=p$.
+Let $T(z_1,z_2,z_3,z_4)=(0,z_2,z_3,3z_4)$. Its matrix is diagonal with the
+entries $0,1,1,3$, so the characteristic polynomial is $z(z-1)^2(z-3)$.
 
-\begin{axexercise}{8B.22}{}
-Block-diagonal matrices multiply blockwise.
+Each $e_k$ is an eigenvector for $0$, $1$ or $3$, so $T(T-\id)(T-3\id)e_k=0$ for
+every $k$. Hence the minimal polynomial divides $z(z-1)(z-3)$. It has the three
+zeros $0,1,3$; therefore it is $z(z-1)(z-3)$.
+
+\begin{axexercise}{8B.15}{}
+Let $T$ be the operator on $\C^4$ defined by
+$T(z_1,z_2,z_3,z_4)=(0,z_1,z_2,z_3)$. Find the characteristic polynomial and the
+minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-Block $(j,k)$ of $AB$ is $\sum_iA_{ji}B_{ik}$, where $A_{ji}=0$ unless
-$i=j$ and $B_{jk}=0$ unless $j=k$.
+We have $Te_1=e_2$, $Te_2=e_3$, $Te_3=e_4$, $Te_4=0$. So $T^4=0$, and
+$T^3e_1=e_4\ne0$.
 
-\begin{axexercise}{8B.23}{}
-For $\F=\R$: $u+iv\in G(\lambda,T_\C)$ iff $u-iv\in G(\conj\lambda,T_\C)$;
-$\lambda$ and $\conj\lambda$ have the same multiplicity; if $\dim V$ is
-odd, $T_\C$, hence $T$, has a real eigenvalue.
+\emph{Characteristic polynomial.} $T$ is nilpotent, so its only eigenvalue is
+$0$ (Axler 8.17). The multiplicities add up to $4$ (Axler 8.25); therefore the
+characteristic polynomial is $z^4$.
+
+\emph{Minimal polynomial.} It is $z^m$, where $m$ is the smallest positive
+integer with $T^m=0$ (Axler 8.18). Therefore it is $z^4$.
+
+\begin{axexercise}{8B.16}{}
+Let $T$ be the operator on $\C^6$ defined by
+\[
+  T(z_1,z_2,z_3,z_4,z_5,z_6)=(0,z_1,z_2,0,z_4,0).
+\]
+Find the characteristic polynomial and the minimal polynomial of $T$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} The conjugation $J(u+iv)=u-iv$ commutes with $T_\C$ and
-satisfies $J(\lambda w)=\conj\lambda Jw$, so
-$J(T_\C-\lambda\id)^nw=(T_\C-\conj\lambda\id)^nJw$.
+We have $Te_1=e_2$, $Te_2=e_3$, $Te_3=0$; $Te_4=e_5$, $Te_5=0$; and $Te_6=0$. So
+$T^3=0$, and $T^2e_1=e_3\ne0$.
 
-\emph{Step 2.} $J$ maps $G(\lambda,T_\C)$ into $G(\conj\lambda,T_\C)$ and
-preserves linear independence (if $\sum c_kJw_k=0$, then
-$J\sum\conj{c_k}w_k=0$). By symmetry the dimensions are equal.
+Hence $T$ is nilpotent, and $0$ is its only eigenvalue. Its multiplicity is $6$,
+by Axler 8.25; therefore the characteristic polynomial is $z^6$.
 
-\emph{Step 3.} The multiplicities sum to $\dim V$ (over $\C$). Non-real
-eigenvalues come in pairs with equal multiplicities, so if $\dim V$ is
-odd some eigenvalue is real; it is an eigenvalue of $T$ by 5A.17.
+The minimal polynomial is $z^m$ for the smallest $m$ with $T^m=0$; therefore it
+is $z^3$.
+
+\begin{axexercise}{8B.17}{}
+Let $\F=\C$, and let $P\in\Lin(V)$ with $P^2=P$. Prove that the characteristic
+polynomial of $P$ is $z^m(z-1)^n$, where $m=\dim\Ker P$ and $n=\dim\Img P$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: $V=\Ker P\oplus\Img P$.} For $v\in V$ we have $v=(v-Pv)+Pv$, and
+$P(v-Pv)=Pv-P^2v=0$. So $V=\Ker P+\Img P$. If $w\in\Ker P\cap\Img P$, write
+$w=Pu$; then $w=Pu=P^2u=Pw=0$.
+
+\emph{Step 2: a diagonal matrix.} For $w=Pu\in\Img P$ we have $Pw=P^2u=w$. Take
+a basis of $\Ker P$ followed by a basis of $\Img P$. In this basis of $V$ the
+matrix of $P$ is diagonal, with $m$ entries $0$ followed by $n$ entries $1$.
+
+By Axler 8.31 the eigenvalue $0$ has the multiplicity $m$ and the eigenvalue $1$
+has the multiplicity $n$. (If $m=0$ or $n=0$, the number is not an eigenvalue
+and the factor is $1$.) Therefore the characteristic polynomial is $z^m(z-1)^n$.
+
+\begin{axexercise}{8B.18}{Four equal numbers}
+Let $T\in\Lin(V)$ and let $\lambda$ be an eigenvalue of $T$. Explain why the
+following four numbers equal each other.
+\begin{enumerate}[label=(\alph*)]
+  \item The exponent of $z-\lambda$ in the factorisation of the minimal
+        polynomial of $T$.
+  \item The smallest positive integer $m$ such that
+        $(T-\lambda\id)^m|_{\GEig(\lambda,T)}=0$.
+  \item The smallest positive integer $m$ such that
+        $\Ker(T-\lambda\id)^m=\Ker(T-\lambda\id)^{m+1}$.
+  \item The smallest positive integer $m$ such that
+        $\Img(T-\lambda\id)^m=\Img(T-\lambda\id)^{m+1}$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $S=T-\lambda\id$, $n=\dim V$ and $G=\GEig(\lambda,T)=\Ker S^n$.
+
+\emph{(a) equals (b).} This is Exercise~8B.6.
+
+\emph{(b) equals (c).} We show that for every positive integer $m$ the condition
+``$S^m=0$ on $G$'' is equivalent to ``$\Ker S^m=\Ker S^{m+1}$''. Then the
+smallest $m$ is the same.
+
+By the definition of $G$, $\Ker S^m\subseteq G$ for every $m$. Hence $S^m=0$ on
+$G$ if and only if $\Ker S^m=G$.
+
+If $\Ker S^m=G$, then $G=\Ker S^m\subseteq\Ker S^{m+1}\subseteq G$, so $\Ker
+S^m=\Ker S^{m+1}$. Conversely, if $\Ker S^m=\Ker S^{m+1}$, then by Axler 8.2
+$\Ker S^m=\Ker S^k$ for all $k\ge m$. For $k=m+n$ this kernel is $\Ker S^n=G$,
+by 8.3. So $\Ker S^m=G$.
+
+\emph{(c) equals (d).} By Exercise~8A.9 the conditions $\Ker S^m=\Ker S^{m+1}$
+and $\Img S^m=\Img S^{m+1}$ are equivalent for every $m$.
+
+\begin{axexercise}{8B.19}{}
+Let $\F=\C$, and let $S\in\Lin(V)$ be a unitary operator on an inner product
+space $V$. Prove that the constant term in the characteristic polynomial of $S$
+has absolute value $1$.
+\end{axexercise}
+\solutionhead
+Let $\lambda_1,\dots,\lambda_n$ be the eigenvalues of $S$, each included as many
+times as its multiplicity. The characteristic polynomial is
+$(z-\lambda_1)\cdots(z-\lambda_n)$. Its constant term is the value at $z=0$,
+which is
+\[
+  (-\lambda_1)\cdots(-\lambda_n)=(-1)^n\lambda_1\cdots\lambda_n .
+\]
+Every eigenvalue of a unitary operator has absolute value $1$ (Axler 7.54).
+Therefore the constant term has absolute value $1$.
+
+\begin{axexercise}{8B.20}{Invariant summands}
+Let $\F=\C$, let $V_1,\dots,V_m$ be non-zero subspaces of $V$ with
+$V=V_1\oplus\dots\oplus V_m$, and let $T\in\Lin(V)$ be such that each $V_k$ is
+invariant under $T$. Let $p_k$ be the characteristic polynomial of $T|_{V_k}$.
+Prove that the characteristic polynomial of $T$ equals $p_1\cdots p_m$.
+\end{axexercise}
+\solutionhead
+For $\lambda\in\C$ let $d(\lambda)=\dim\GEig(\lambda,T)$ and
+$d_k(\lambda)=\dim\GEig(\lambda,T|_{V_k})$. These numbers are the
+multiplicities, and they are $0$ if $\lambda$ is not an eigenvalue.
+
+\emph{Step 1: $\GEig(\lambda,T)=\GEig(\lambda,T|_{V_1})\oplus\dots\oplus
+\GEig(\lambda,T|_{V_m})$.} Let $n=\dim V$ and $v=v_1+\dots+v_m$ with $v_k\in
+V_k$. Then
+\[
+  (T-\lambda\id)^nv=(T-\lambda\id)^nv_1+\dots+(T-\lambda\id)^nv_m ,
+\]
+and the term with index $k$ is in $V_k$, because $V_k$ is invariant. The sum of
+the $V_k$ is direct. So $(T-\lambda\id)^nv=0$ if and only if
+$(T-\lambda\id)^nv_k=0$ for every $k$.
+
+Since $n\ge\dim V_k$, the last condition says that
+$v_k\in\GEig(\lambda,T|_{V_k})$ (Axler 8.3 and 8.20, on the space $V_k$). This
+proves the claim.
+
+\emph{Step 2: conclusion.} By Step~1,
+$d(\lambda)=d_1(\lambda)+\dots+d_m(\lambda)$. Let $\lambda$ run through the
+distinct eigenvalues of $T$; by Step~1 every eigenvalue of a $T|_{V_k}$ is among
+them. The characteristic polynomial of $T$ is
+\[
+  \prod_\lambda(z-\lambda)^{d(\lambda)}
+  =\prod_{k=1}^m\ \prod_\lambda(z-\lambda)^{d_k(\lambda)}=p_1(z)\cdots p_m(z).
+\]
+
+\begin{axexercise}{8B.21}{Prescribed polynomials}
+Let $p,q\in\Poly(\C)$ be monic non-constant polynomials with the same zeros, and
+let $q$ be a polynomial multiple of $p$. Prove that there is $T\in\Lin(\C^{\deg
+q})$ such that the characteristic polynomial of $T$ is $q$ and the minimal
+polynomial of $T$ is $p$.
+\end{axexercise}
+\solutionhead
+(We have excluded $p=q=1$, for which $\C^{\deg q}=\{0\}$.)
+
+Let $\lambda_1,\dots,\lambda_r$ be the distinct zeros. By Axler 4.13
+\[
+  p(z)=\prod_{j=1}^r(z-\lambda_j)^{a_j},\qquad
+  q(z)=\prod_{j=1}^r(z-\lambda_j)^{b_j}, \qquad1\le a_j\le b_j ;
+\]
+$a_j\le b_j$ because $q$ is a multiple of $p$. Here $b_1+\dots+b_r=\deg q$.
+
+\emph{Step 1: the operator.} Divide the standard basis of $\C^{\deg q}$ into $r$
+consecutive groups, the group $j$ having $b_j$ vectors $u_1,\dots,u_{b_j}$, and
+let $V_j$ be the span of the group $j$. Define $T$ on the group $j$ by
+\[
+  Tu_1=\lambda_ju_1,\qquad Tu_i=\lambda_ju_i+u_{i-1}\ (2\le i\le a_j),\qquad
+  Tu_i=\lambda_ju_i\ (a_j<i\le b_j).
+\]
+So $V_j$ is invariant under $T$. For $a_j=3$ and $b_j=4$ the matrix of
+$T|_{V_j}$ is
+\[
+  \begin{bmatrix}\lambda_j&1&0&0\\0&\lambda_j&1&0\\0&0&\lambda_j&0\\
+  0&0&0&\lambda_j\end{bmatrix}.
+\]
+
+\emph{Step 2: the characteristic polynomial is $q$.} The matrix of $T$ in the
+standard basis is upper triangular, and $\lambda_j$ appears $b_j$ times on its
+diagonal (Axler 8.31).
+
+\emph{Step 3: $p(T)=0$.} On $V_j$ let $N_j=(T-\lambda_j\id)|_{V_j}$. It sends
+$u_i$ to $u_{i-1}$ for $2\le i\le a_j$, and the other vectors of the group to
+$0$. So
+\[
+  N_j^{a_j}=0,\qquad N_j^{a_j-1}u_{a_j}=u_1\ne0 .
+\]
+The factor $(T-\lambda_j\id)^{a_j}$ of $p(T)$ is $0$ on $V_j$, for each $j$. The
+factors commute; hence $p(T)=0$ on every $V_j$, and so on $\C^{\deg q}$.
+
+\emph{Step 4: the minimal polynomial is $p$.} By Step~3 it divides $p$, so it is
+$\prod_j(z-\lambda_j)^{c_j}$ with $c_j\le a_j$. By Exercise~8B.6,
+$(T-\lambda_j\id)^{c_j}=0$ on $\GEig(\lambda_j,T)$, which contains $V_j$. By
+Step~3 the power $a_j-1$ of $T-\lambda_j\id$ is not $0$ on $V_j$; so $c_j\ge
+a_j$. Therefore $c_j=a_j$ for each $j$.
+
+\begin{axexercise}{8B.22}{Product of block diagonal matrices}
+Let $A$ and $B$ be block diagonal matrices of the form
+\[
+  A=\begin{bmatrix}A_1&&0\\&\ddots&\\0&&A_m\end{bmatrix},\qquad
+  B=\begin{bmatrix}B_1&&0\\&\ddots&\\0&&B_m\end{bmatrix},
+\]
+where $A_k$ and $B_k$ are square matrices of the same size for each
+$k=1,\dots,m$. Show that $AB$ is a block diagonal matrix of the form
+\[
+  AB=\begin{bmatrix}A_1B_1&&0\\&\ddots&\\0&&A_mB_m\end{bmatrix}.
+\]
+\end{axexercise}
+\solutionhead
+The blocks divide the indices $1,\dots,n$ of the rows and columns into $m$
+consecutive groups; the group $k$ belongs to $A_k$ and $B_k$. The groups are the
+same for $A$ and $B$, because the blocks have the same sizes. An entry $A_{rt}$
+or $B_{rt}$ is $0$ if $r$ and $t$ are in different groups.
+
+Let $r$ be in the group $j$ and $s$ in the group $k$. By definition
+\[
+  (AB)_{rs}=\sum_{t=1}^nA_{rt}B_{ts}.
+\]
+A term can be non-zero only if $t$ is in the group $j$ and in the group $k$.
+
+If $j\ne k$, there is no such $t$, and $(AB)_{rs}=0$.
+
+If $j=k$, only the indices $t$ of the group $k$ remain, and the sum is the entry
+of $A_kB_k$ in the position of $(r,s)$ inside the block. Therefore $AB$ has the
+blocks $A_1B_1,\dots,A_mB_m$ on the diagonal and $0$ elsewhere.
+
+\begin{axexercise}{8B.23}{Non-real eigenvalues come in pairs}
+Let $\F=\R$, $T\in\Lin(V)$ and $\lambda\in\C$. ($T_\C$ is the complexification
+of $T$, see Exercise~3B.33.)
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $u+iv\in\GEig(\lambda,T_\C)$ if and only if
+        $u-iv\in\GEig(\conj\lambda,T_\C)$.
+  \item Show that the multiplicity of $\lambda$ as an eigenvalue of $T_\C$
+        equals the multiplicity of $\conj\lambda$ as an eigenvalue of $T_\C$.
+  \item Use (b) and the sum of the multiplicities (8.25) to show that if $\dim
+        V$ is an odd number, then $T_\C$ has a real eigenvalue.
+  \item Use (c) and Exercise~5A.17 to show that if $\dim V$ is an odd number,
+        then $T$ has an eigenvalue.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+Let $J\colon V_\C\to V_\C$ be the conjugation, $J(u+iv)=u-iv$ for $u,v\in V$. It
+is additive, $J(Jw)=w$, and $J(\mu w)=\conj\mu\,Jw$ for $\mu\in\C$ and $w\in
+V_\C$.
+
+Moreover $J$ commutes with $T_\C$: by the definition of $T_\C$,
+\[
+  J\bigl(T_\C(u+iv)\bigr)=J(Tu+iTv)=Tu-iTv=T_\C(u-iv)=T_\C\bigl(J(u+iv)\bigr).
+\]
+Let $n=\dim V$. This is also $\dim V_\C$, because a basis of $V$ is a basis of
+$V_\C$ (Exercise~2B.11).
+
+(a) For $w\in V_\C$ we have $J(T_\C w-\lambda w)=T_\C Jw-\conj\lambda Jw$. Use
+this $n$ times:
+\[
+  J\bigl((T_\C-\lambda\id)^nw\bigr)=(T_\C-\conj\lambda\id)^nJw .
+\]
+Since $Jx=0$ only for $x=0$, the left side is $0$ if and only if
+$(T_\C-\lambda\id)^nw=0$. So $w\in\GEig(\lambda,T_\C)$ if and only if
+$Jw\in\GEig(\conj\lambda,T_\C)$. For $w=u+iv$ this is the claim.
+
+(b) Let $w_1,\dots,w_d$ be a basis of $\GEig(\lambda,T_\C)$. By (a) the vectors
+$Jw_1,\dots,Jw_d$ are in $\GEig(\conj\lambda,T_\C)$. They are independent: if
+$c_1Jw_1+\dots+c_dJw_d=0$, apply $J$ to get
+$\conj{c_1}w_1+\dots+\conj{c_d}w_d=0$, so all the $c_k$ are $0$. Hence
+\[
+  \dim\GEig(\conj\lambda,T_\C)\ge\dim\GEig(\lambda,T_\C).
+\]
+With $\conj\lambda$ in place of $\lambda$ we get the opposite inequality.
+Therefore the two multiplicities are equal.
+
+(c) Suppose that $T_\C$ has no real eigenvalue. Then its eigenvalues form pairs
+$\{\lambda,\conj\lambda\}$ with $\lambda\ne\conj\lambda$, and the two members of
+a pair have the same multiplicity. So the sum of all the multiplicities is even.
+By Axler 8.25 this sum is $\dim V_\C=\dim V$, which is odd. This is a
+contradiction.
+
+(d) By (c), $T_\C$ has a real eigenvalue. By Exercise~5A.17 it is an eigenvalue
+of $T$.
 
 \subsection*{Section 8C}
 
-\begin{axexercise}{8C.1}{}
-$T(z_1,z_2,z_3)=(z_2,z_3,0)$ has no square root.
+\begin{axexercise}{8C.1}{An operator without a square root}
+Let $T\in\Lin(\C^3)$ be defined by $T(z_1,z_2,z_3)=(z_2,z_3,0)$. Prove that $T$
+does not have a square root.
 \end{axexercise}
 \solutionhead
-If $R^2=T$, then $R^6=T^3=0$, so $R$ is nilpotent on $\C^3$ and $R^3=0$
-(Lemma~\bookref{jordan:lem:nilpotent}). Then $T^2=R^4=0$, but
-$T^2e_3=e_1$.
+We have $T^2(z_1,z_2,z_3)=(z_3,0,0)$ and $T^3=0$.
 
-\begin{axexercise}{8C.2}{}
-$T(x)=(2x_2,3x_3,-x_4,4x_5,0)$ is nilpotent; find a square root of
-$\id+T$.
+Suppose that $R\in\Lin(\C^3)$ satisfies $R^2=T$. Then $R^6=T^3=0$, so $R$ is
+nilpotent. The space has dimension $3$, so already $R^3=0$ (Axler 8.16). Hence
+$T^2=R^4=0$. But $T^2(0,0,1)=(1,0,0)\ne0$. This is a contradiction.
+
+\begin{axexercise}{8C.2}{A square root of $\id+T$}
+Define $T\in\Lin(\F^5)$ by $T(x_1,x_2,x_3,x_4,x_5)=(2x_2,3x_3,-x_4,4x_5,0)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $T$ is nilpotent.
+  \item Find a square root of $\id+T$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$T$ is strictly upper triangular, so $T^5=0$. The Taylor polynomial of
-$\sqrt{1+x}$ satisfies $(1+\frac x2-\frac{x^2}8+\frac{x^3}{16}-
-\frac{5x^4}{128})^2\equiv1+x$ modulo $x^5$, so
-$R=\id+\frac12T-\frac18T^2+\frac1{16}T^3-\frac5{128}T^4$ has
-$R^2=\id+T$. Explicitly
+(a) Compute the powers of $T$ one after the other:
+\begin{align*}
+  T^2(x_1,\dots,x_5)&=(6x_3,\,-3x_4,\,-4x_5,\,0,\,0),\\
+  T^3(x_1,\dots,x_5)&=(-6x_4,\,-12x_5,\,0,\,0,\,0),\\
+  T^4(x_1,\dots,x_5)&=(-24x_5,\,0,\,0,\,0,\,0),\\
+  T^5(x_1,\dots,x_5)&=(0,0,0,0,0).
+\end{align*}
+So $T^5=0$, and $T$ is nilpotent.
+
+(b) We follow the proof of Axler 8.39 and look for
+$R=\id+a_1T+a_2T^2+a_3T^3+a_4T^4$ with $R^2=\id+T$. Since $T^5=0$,
+\begin{align*}
+  R^2&=\id+2a_1T+(2a_2+a_1^2)T^2+(2a_3+2a_1a_2)T^3\\
+  &\quad+(2a_4+2a_1a_3+a_2^2)T^4 .
+\end{align*}
+The coefficient of $T$ must be $1$ and the next ones $0$. This gives
+\begin{align*}
+  a_1&=\tfrac12,& a_2&=-\tfrac12a_1^2=-\tfrac18,\\
+  a_3&=-a_1a_2=\tfrac1{16},&
+  a_4&=-\tfrac12(2a_1a_3+a_2^2)=-\tfrac12\bigl(\tfrac1{16}+\tfrac1{64}\bigr)
+  =-\tfrac5{128}.
+\end{align*}
+So a square root of $\id+T$ is
 \[
-  R=\begin{bmatrix}1&1&-\frac34&-\frac38&\frac{15}{16}\\
-  0&1&\frac32&\frac38&-\frac34\\0&0&1&-\frac12&\frac12\\0&0&0&1&2\\
-  0&0&0&0&1\end{bmatrix}
+  R=\id+\tfrac12T-\tfrac18T^2+\tfrac1{16}T^3-\tfrac5{128}T^4 .
 \]
-(squared and checked by computer).
 
-\begin{axexercise}{8C.3}{}
-Over $\C$, every invertible operator has a cube root.
+With the formulas of (a), the coordinates of $R(x_1,\dots,x_5)$ are
+\begin{align*}
+  &x_1+x_2-\tfrac34x_3-\tfrac38x_4+\tfrac{15}{16}x_5,\\
+  &x_2+\tfrac32x_3+\tfrac38x_4-\tfrac34x_5,\\
+  &x_3-\tfrac12x_4+\tfrac12x_5,\\
+  &x_4+2x_5,\\
+  &x_5 .
+\end{align*}
+
+\begin{axexercise}{8C.3}{Cube roots}
+Let $V$ be a complex vector space. Prove that every invertible operator on $V$
+has a cube root.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} There are $a_1,a_2,\dots$ with $(1+a_1x+\dots+a_kx^k)^3
-\equiv1+x$ modulo $x^{k+1}$ for every $k$: the coefficient of $x^k$ in the
-cube is $3a_k$ plus a polynomial in $a_1,\dots,a_{k-1}$, so $a_k$ is
-determined recursively.
+Let $T\in\Lin(V)$ be invertible. We follow Axler's proof for square roots (8.39
+and 8.41).
 
-\emph{Step 2.} On $G(\lambda_j,T)$, $\lambda_j\ne0$, write $T=\lambda_j
-(\id+N_j)$ with $N_j$ nilpotent. With $p$ the polynomial of Step~1 for
-$k=n$ and $\mu_j^3=\lambda_j$, $R_j=\mu_jp(N_j)$ satisfies $R_j^3=T$ on
-$G(\lambda_j,T)$. Put the $R_j$ together on $V=\bigoplus G(\lambda_j,T)$.
+\emph{Step 1: if $N$ is a nilpotent operator on a space $U$, then $\id+N$ has a
+cube root.} Let $N^m=0$. We look for
+\[
+  R=\id+a_1N+a_2N^2+\dots+a_{m-1}N^{m-1}\qquad\text{with }R^3=\id+N .
+\]
+In $R^3$ the coefficient of $N^k$ is $3a_k$ plus an expression that contains
+only $a_1,\dots,a_{k-1}$. Indeed $N^k$ comes from products of three terms
+$a_iN^i$, $a_jN^j$, $a_lN^l$ with $i+j+l=k$ and $a_0=1$. The number $a_k$ occurs
+only when two of the indices are $0$, in three ways.
 
-\begin{axexercise}{8C.4}{}
-On a real $V$, $-\id$ has a square root iff $\dim V$ is even.
+So we can choose $a_1$ with $3a_1=1$, and then $a_2,\dots,a_{m-1}$ one after the
+other such that the coefficients of $N^2,\dots,N^{m-1}$ are $0$. With this
+choice $R^3=\id+N$.
+
+\emph{Step 2: a cube root on each generalised eigenspace.} Let
+$\lambda_1,\dots,\lambda_q$ be the distinct eigenvalues of $T$ and
+$G_j=\GEig(\lambda_j,T)$. Since $T$ is invertible, $\lambda_j\ne0$. By Axler
+8.22(b), $T|_{G_j}=\lambda_j\id+N_j$ with $N_j$ nilpotent. So
+\[
+  T|_{G_j}=\lambda_j\Bigl(\id+\frac1{\lambda_j}N_j\Bigr),
+\]
+and $\frac1{\lambda_j}N_j$ is nilpotent. Let $Q_j$ be a cube root of the
+operator in the bracket (Step~1), and let $\mu_j\in\C$ with $\mu_j^3=\lambda_j$.
+Then $R_j=\mu_jQ_j$ satisfies $R_j^3=\lambda_jQ_j^3=T|_{G_j}$.
+
+\emph{Step 3: a cube root on $V$.} By Axler 8.22(c), $V=G_1\oplus\dots\oplus
+G_q$. Define $R\in\Lin(V)$ by
+\[
+  R(u_1+\dots+u_q)=R_1u_1+\dots+R_qu_q\qquad(u_j\in G_j).
+\]
+Each $R_j$ maps $G_j$ into $G_j$, so
+\[
+  R^3(u_1+\dots+u_q)=R_1^3u_1+\dots+R_q^3u_q=Tu_1+\dots+Tu_q=T(u_1+\dots+u_q).
+\]
+Therefore $R^3=T$.
+
+\begin{axexercise}{8C.4}{Square roots of $-\id$ over $\R$}
+Let $V$ be a real vector space. Prove that the operator $-\id$ on $V$ has a
+square root if and only if $\dim V$ is an even number.
 \end{axexercise}
 \solutionhead
-For a basis $e_1,\dots,e_{2m}$, $Re_{2j-1}=e_{2j}$, $Re_{2j}=-e_{2j-1}$
-gives $R^2=-\id$. Conversely $R^2=-\id$ leaves $R$ without real
-eigenvalue, and operators on odd-dimensional real spaces have one
-(8B.23).
+\emph{``If''.} Let $\dim V=2m$, with a basis $e_1,\dots,e_{2m}$. Define
+$R\in\Lin(V)$ by
+\[
+  Re_{2j-1}=e_{2j},\qquad Re_{2j}=-e_{2j-1}\qquad(j=1,\dots,m).
+\]
+Then $R^2e_{2j-1}=Re_{2j}=-e_{2j-1}$ and $R^2e_{2j}=-Re_{2j-1}=-e_{2j}$.
+Therefore $R^2=-\id$.
 
-\begin{axexercise}{8C.5--8C.6}{}
-Jordan bases for $T(w,z)=(-w-z,9w+5z)$ and for $D$ on $\Poly_4(\R)$.
+\emph{``Only if''.} Let $R\in\Lin(V)$ with $R^2=-\id$, and suppose that $\dim V$
+is odd. An operator on a real space of odd dimension has an eigenvalue (Axler
+5.34). So $Rv=\lambda v$ for some $v\ne0$ and $\lambda\in\R$, and
+\[
+  -v=R^2v=\lambda^2v .
+\]
+Hence $\lambda^2=-1$, which is impossible for a real number.
+
+\begin{axexercise}{8C.5}{}
+Let $T\in\Lin(\C^2)$ be defined by $T(w,z)=(-w-z,9w+5z)$. Find a Jordan basis
+for $T$.
 \end{axexercise}
 \solutionhead
-The matrix has trace $4$ and determinant $4$, so $\chi=(z-2)^2$, and
-$N=T-2\id$ has matrix $\begin{bsmallmatrix}-3&-1\\9&3\end{bsmallmatrix}$,
-with $N^2=0$. With $v=(1,0)$, $Nv=(-3,9)$, the basis $(-3,9),(1,0)$
-gives $\begin{bsmallmatrix}2&1\\0&2\end{bsmallmatrix}$. For $D$:
-$1,x,\frac{x^2}2,\frac{x^3}6,\frac{x^4}{24}$, each sent to the previous
-one.
+\emph{Step 1: the eigenvalue.} Let $v=(1,0)$. Then $Tv=(-1,9)$ and
+$T^2v=(1-9,-9+45)=(-8,36)$. So $T^2v=4Tv-4v$, that is, $(T-2\id)^2v=0$. Hence
+$2$ is an eigenvalue.
 
-\begin{axexercise}{8C.7}{}
-For $T$ nilpotent with a Jordan basis, $m_T=z^{m+1}$ with $m$ the longest
-run of $1$'s above the diagonal.
+\emph{Step 2: $N=T-2\id$.} We have $N(w,z)=(-3w-z,9w+3z)$ and
+\[
+  N^2(w,z)=\bigl(-3(-3w-z)-(9w+3z),\ 9(-3w-z)+3(9w+3z)\bigr)=(0,0).
+\]
+So $N$ is nilpotent, and $Nv=(-3,9)\ne0$.
+
+\emph{Step 3: the basis.} Let $u_1=Nv=(-3,9)$ and $u_2=v=(1,0)$; they are
+independent. Then
+\[
+  Tu_1=2u_1+Nu_1=2u_1,\qquad Tu_2=2u_2+Nu_2=u_1+2u_2 .
+\]
+Therefore $(-3,9),(1,0)$ is a Jordan basis, and the matrix of $T$ in this basis
+is $\begin{bmatrix}2&1\\0&2\end{bmatrix}$.
+
+\begin{axexercise}{8C.6}{}
+Find a basis of $\Poly_4(\R)$ that is a Jordan basis for the differentiation
+operator $D$ on $\Poly_4(\R)$, $Dp=p'$.
 \end{axexercise}
 \solutionhead
-A block $J_k(0)$ contributes a run of $k-1$ ones, and runs from different
-blocks are separated by a $0$. $J_k(0)^j=0$ iff $j\ge k$, so $T^j=0$ iff
-$j$ is at least the largest block size $m+1$.
+Let $p_k=\frac{x^k}{k!}$ for $k=0,\dots,4$. Then $Dp_0=0$ and, for $k\ge1$,
+\[
+  Dp_k=\frac{kx^{k-1}}{k!}=\frac{x^{k-1}}{(k-1)!}=p_{k-1} .
+\]
+So in the basis
+\[
+  1,\quad x,\quad\frac{x^2}2,\quad\frac{x^3}6,\quad\frac{x^4}{24}
+\]
+the matrix of $D$ has $1$'s on the line directly above the diagonal and $0$'s
+elsewhere. It is one block with the eigenvalue $0$; therefore the basis is a
+Jordan basis.
 
-\begin{axexercise}{8C.8, 8C.10}{}
-The matrix of $T^2$ in a Jordan basis, and that of $T$ in the reversed
-basis.
+\begin{axexercise}{8C.7}{Reading the minimal polynomial}
+Let $T\in\Lin(V)$ be nilpotent and let $v_1,\dots,v_n$ be a Jordan basis for
+$T$. Prove that the minimal polynomial of $T$ is $z^{m+1}$, where $m$ is the
+length of the longest consecutive string of $1$'s that appears on the line
+directly above the diagonal in the matrix of $T$ in the basis $v_1,\dots,v_n$.
 \end{axexercise}
 \solutionhead
-$T^2$ is block diagonal with blocks $J_k(\lambda)^2$: $\lambda^2$ on the
-diagonal, $2\lambda$ just above it, $1$ two places above it, $0$
-elsewhere (for $k=1$ just $\lambda^2$). Reversing the basis sends entry
-$(i,j)$ to $(n+1-i,n+1-j)$: the blocks come in reverse order, each with
-$\lambda$ on the diagonal and $1$'s just below it.
+The matrix is block diagonal with blocks $A_1,\dots,A_p$. The diagonal entries
+are eigenvalues of $T$ (Axler 5.41), so they are $0$ (8.17). A block of size $k$
+has $k-1$ entries $1$ above its diagonal. Between two blocks the line above the
+diagonal has a $0$. So the longest string of $1$'s has the length
+$m=k_{\max}-1$, where $k_{\max}$ is the largest size of a block.
 
-\begin{axexercise}{8C.9, 8C.13}{}
-A nilpotent $T$ has a basis of chains $T^{m_k}v_k,\dots,v_k$ with
-$T^{m_k+1}v_k=0$; for any such basis, $T^{m_1}v_1,\dots,T^{m_r}v_r$ is a
-basis of $\Ker T$.
+\emph{One block.} Let $u_1,\dots,u_k$ be the basis vectors of a block of size
+$k$: $Tu_1=0$ and $Tu_i=u_{i-1}$ for $i\ge2$. Then
+\[
+  T^ju_i=u_{i-j}\ \text{ if }j<i,\qquad T^ju_i=0\ \text{ if }j\ge i .
+\]
+So $T^j$ is $0$ on the span of the block if $j\ge k$, and $T^{k-1}u_k=u_1\ne0$.
+
+\emph{All the blocks.} Hence $T^j=0$ if and only if $j\ge k_{\max}=m+1$. The
+minimal polynomial of the nilpotent operator $T$ is $z^j$ for the smallest such
+$j$ (Axler 8.18); therefore it is $z^{m+1}$.
+
+\begin{axexercise}{8C.8}{The square in a Jordan basis}
+Let $T\in\Lin(V)$ and let $v_1,\dots,v_n$ be a Jordan basis for $T$. Describe
+the matrix of $T^2$ in this basis.
 \end{axexercise}
 \solutionhead
-Existence is Theorem~\bookref{jordan:thm:nilpotent}. The vectors
-$T^{m_k}v_k$ lie in $\Ker T$ and are part of a basis. If
-$v=\sum_{k,i}c_{k,i}T^iv_k\in\Ker T$, then $0=Tv=\sum_{i<m_k}
-c_{k,i}T^{i+1}v_k$, a combination of distinct basis vectors, so
-$c_{k,i}=0$ for $i<m_k$ and $v=\sum c_{k,m_k}T^{m_k}v_k$.
+Let the matrix of $T$ have the blocks $A_1,\dots,A_p$ on the diagonal. The
+matrix of $T^2$ is the square of this matrix. By Exercise~8B.22 it is block
+diagonal with the blocks $A_1^2,\dots,A_p^2$.
 
-\begin{axexercise}{8C.11--8C.12}{}
-Jordan basis vectors are generalised eigenvectors; if $T$ is
-diagonalisable, every Jordan basis makes its matrix diagonal.
+Let $A_k$ have the eigenvalue $\lambda$. Write $A_k=\lambda I+N$, where $N$ has
+$1$'s directly above the diagonal and $0$'s elsewhere. Then
+\[
+  A_k^2=\lambda^2I+2\lambda N+N^2 .
+\]
+If $u_1,\dots,u_r$ are the basis vectors of the block, $N$ stands for the
+operator with $u_1\mapsto0$ and $u_i\mapsto u_{i-1}$. So $N^2$ stands for
+$u_1,u_2\mapsto0$ and $u_i\mapsto u_{i-2}$: its $1$'s are two places above the
+diagonal.
+
+Therefore each block of the matrix of $T^2$ has $\lambda^2$ on the diagonal,
+$2\lambda$ on the line directly above, $1$ on the next line, and $0$ elsewhere:
+\[
+  \begin{bmatrix}\lambda&1&0&0\\0&\lambda&1&0\\0&0&\lambda&1\\
+  0&0&0&\lambda\end{bmatrix}^2
+  =\begin{bmatrix}\lambda^2&2\lambda&1&0\\0&\lambda^2&2\lambda&1\\
+  0&0&\lambda^2&2\lambda\\0&0&0&\lambda^2\end{bmatrix}.
+\]
+A block of size $1$ becomes $\lambda^2$, and a block of size $2$ has no entry
+$1$.
+
+In general this is not a Jordan form: the entries $2\lambda$ need not be $1$,
+and from size $3$ on there are non-zero entries on a second line above the
+diagonal.
+
+\begin{axexercise}{8C.9}{A basis of chains}
+Let $T\in\Lin(V)$ be nilpotent. Explain why there are $v_1,\dots,v_n\in V$ and
+non-negative integers $m_1,\dots,m_n$ such that both statements hold:
+\begin{enumerate}[label=(\alph*)]
+  \item $T^{m_1}v_1,\dots,Tv_1,v_1,\ \dots,\ T^{m_n}v_n,\dots,Tv_n,v_n$ is a
+  basis of $V$;
+  \item $T^{m_1+1}v_1=\dots=T^{m_n+1}v_n=0$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-In a block for $\lambda$ with vectors $u_1,\dots,u_k$,
-$(T-\lambda\id)u_1=0$ and $(T-\lambda\id)u_j=u_{j-1}$, so
-$(T-\lambda\id)^ju_j=0$. If $T$ is diagonalisable these are eigenvectors
-(8A.15, whose first half holds over any field), so
-$u_{j-1}=(T-\lambda\id)u_j=0$ for $j\ge2$: every block has size $1$.
+(Here $n$ is the number of chains, not $\dim V$.)
 
-\begin{axexercise}{8C.14}{}
-Over $\C$, $V$ is not a direct sum of two non-zero invariant subspaces iff
-$m_T=(z-\lambda)^n$.
+By Axler 8.45, $T$ has a Jordan basis. Let $n$ be the number of blocks of the
+matrix of $T$ in this basis, and let the block $k$ have the size $m_k+1$, with
+$m_k\ge0$. The number on the diagonal of the block is an eigenvalue of $T$, so
+it is $0$.
+
+Let $u_0,u_1,\dots,u_{m_k}$ be the basis vectors of the block $k$, in their
+order. The columns of the block say that
+\[
+  Tu_0=0,\qquad Tu_i=u_{i-1}\quad(1\le i\le m_k).
+\]
+Let $v_k=u_{m_k}$ be the last vector of the block. Then $T^jv_k=u_{m_k-j}$ for
+$0\le j\le m_k$. So the vectors of the block are $T^{m_k}v_k,\dots,Tv_k,v_k$ in
+this order, and $T^{m_k+1}v_k=Tu_0=0$. All the blocks together give (a) and (b).
+
+\begin{axexercise}{8C.10}{The reversed basis}
+Let $T\in\Lin(V)$ and let $v_1,\dots,v_n$ be a Jordan basis for $T$. Describe
+the matrix of $T$ in the basis $v_n,\dots,v_1$ obtained by reversing the order.
 \end{axexercise}
 \solutionhead
-If $m_T=(z-\lambda)^n$ and $V=U\oplus W$ with invariant non-zero
-summands, then $m_{T|_U}=(z-\lambda)^a$ with $a\le\dim U<n$, and likewise
-$b<n$ for $W$; $(z-\lambda)^{\max(a,b)}$ kills $V$, a contradiction.
-Conversely, the decomposition $\bigoplus G(\lambda_j,T)$ forces one
-eigenvalue, and the Jordan form of $T$ a single block $J_n(\lambda)$
-(each block spans an invariant summand); then $m_T=(z-\lambda)^n$.
+Let $A$ be the matrix of $T$ in the basis $v_1,\dots,v_n$, and let
+$w_k=v_{n+1-k}$ be the reversed basis, with the matrix $B$. From
+$Tv_k=\sum_jA_{jk}v_j$ we get
+\[
+  Tw_k=Tv_{n+1-k}=\sum_{j=1}^nA_{n+1-j,\,n+1-k}\,v_{n+1-j}
+  =\sum_{j=1}^nA_{n+1-j,\,n+1-k}\,w_j ,
+\]
+so $B_{jk}=A_{n+1-j,\,n+1-k}$: the matrix is turned by a half-turn.
+
+Hence $B$ is block diagonal, with the blocks of $A$ in the reverse order. In
+each block the eigenvalue stays on the diagonal. An entry $1$ of $A$ in the
+position $(i,i+1)$, above the diagonal, goes to the position $(n+1-i,\,n-i)$,
+directly \emph{below} the diagonal. So the blocks are
+\[
+  \begin{bmatrix}\lambda&&&0\\1&\lambda&&\\&\ddots&\ddots&\\
+  0&&1&\lambda\end{bmatrix}.
+\]
+
+\begin{axexercise}{8C.11}{}
+Let $T\in\Lin(V)$. Explain why every vector in each Jordan basis for $T$ is a
+generalised eigenvector of $T$.
+\end{axexercise}
+\solutionhead
+Let $u_1,\dots,u_r$ be the vectors of a Jordan basis that belong to one block,
+with the number $\lambda$ on its diagonal. The columns of the block say that
+\[
+  (T-\lambda\id)u_1=0,\qquad(T-\lambda\id)u_i=u_{i-1}\quad(2\le i\le r).
+\]
+So $\lambda$ is an eigenvalue of $T$, and $(T-\lambda\id)^iu_i=0$ for each $i$.
+The vectors $u_i$ are not $0$, since they are in a basis. Therefore each $u_i$
+is a generalised eigenvector for $\lambda$.
+
+\begin{axexercise}{8C.12}{}
+Let $T\in\Lin(V)$ be diagonalisable. Show that the matrix of $T$ in every Jordan
+basis for $T$ is a diagonal matrix.
+\end{axexercise}
+\solutionhead
+Suppose that the matrix of $T$ in some Jordan basis has a block of size at least
+$2$, with the number $\lambda$ on its diagonal. For its first two vectors
+$u_1,u_2$, as in Exercise~8C.11,
+\[
+  (T-\lambda\id)u_2=u_1\ne0,\qquad(T-\lambda\id)^2u_2=0 .
+\]
+So $u_2$ is a generalised eigenvector for $\lambda$ that is not an eigenvector
+for $\lambda$.
+
+But $T$ is diagonalisable. By the first part of Exercise~8A.15, which holds for
+$\F=\R$ and $\F=\C$, every generalised eigenvector for $\lambda$ is in
+$\Eig(\lambda,T)$. This is a contradiction. Therefore all the blocks have size
+$1$, and the matrix is diagonal.
+
+\begin{axexercise}{8C.13}{A basis of the kernel}
+Let $T\in\Lin(V)$ be nilpotent. Let $v_1,\dots,v_n\in V$ and let $m_1,\dots,m_n$
+be non-negative integers such that
+\[
+  T^{m_1}v_1,\dots,Tv_1,v_1,\ \dots,\ T^{m_n}v_n,\dots,Tv_n,v_n\quad\text{is a
+  basis of }V
+\]
+and $T^{m_1+1}v_1=\dots=T^{m_n+1}v_n=0$. Prove that
+$T^{m_1}v_1,\dots,T^{m_n}v_n$ is a basis of $\Ker T$.
+\end{axexercise}
+\solutionhead
+The vectors $T^{m_k}v_k$ are in $\Ker T$, because $T^{m_k+1}v_k=0$. They are
+part of a basis of $V$, so they are independent. It remains to show that they
+span $\Ker T$.
+
+Let $v\in\Ker T$, and write $v$ in the given basis:
+\[
+  v=\sum_{k=1}^n\sum_{i=0}^{m_k}c_{k,i}\,T^iv_k .
+\]
+Apply $T$. The terms with $i=m_k$ become $0$, and
+\[
+  0=Tv=\sum_{k=1}^n\sum_{i=0}^{m_k-1}c_{k,i}\,T^{i+1}v_k .
+\]
+The vectors $T^{i+1}v_k$ in this sum are distinct vectors of the basis. So
+$c_{k,i}=0$ for all $k$ and all $i<m_k$. Hence
+\[
+  v=\sum_{k=1}^nc_{k,m_k}T^{m_k}v_k .
+\]
+Therefore $T^{m_1}v_1,\dots,T^{m_n}v_n$ spans $\Ker T$. In particular the number
+$n$ of chains is $\dim\Ker T$.
+
+\Needspace{16\baselineskip}
+\cref{ax8:fig:chains} shows the chains of the operator of Exercise~8B.16.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=0.85cm,
+  vec/.style={draw=bookaccent,fill=bookaccent!8,minimum width=0.95cm,
+    minimum height=0.55cm,inner sep=1pt},
+  ker/.style={draw=bookexample,fill=bookexample!18,minimum width=0.95cm,
+    minimum height=0.55cm,inner sep=1pt}]
+  \node[vec] (a1) at (0,2) {\small$e_1$};
+  \node[vec] (a2) at (1,2) {\small$e_2$};
+  \node[ker] (a3) at (2,2) {\small$e_3$};
+  \node (a4) at (3,2) {\small$0$};
+  \node[vec] (b1) at (1,1) {\small$e_4$};
+  \node[ker] (b2) at (2,1) {\small$e_5$};
+  \node (b3) at (3,1) {\small$0$};
+  \node[ker] (c1) at (2,0) {\small$e_6$};
+  \node (c2) at (3,0) {\small$0$};
+  \draw[->,>=latex] (a1)--(a2);
+  \draw[->,>=latex] (a2)--(a3);
+  \draw[->,>=latex] (a3)--(a4);
+  \draw[->,>=latex] (b1)--(b2);
+  \draw[->,>=latex] (b2)--(b3);
+  \draw[->,>=latex] (c1)--(c2);
+\end{tikzpicture}
+\caption{The operator $T(z_1,\dots,z_6)=(0,z_1,z_2,0,z_4,0)$ on $\C^6$; each
+arrow is $T$. There are three chains, with $v_1=e_1$, $v_2=e_4$, $v_3=e_6$ and
+$m_1=2$, $m_2=1$, $m_3=0$. The last vectors of the chains, $e_3,e_5,e_6$
+(orange), form a basis of $\Ker T$.} \label{ax8:fig:chains}
+\end{figure}
+
+\begin{axexercise}{8C.14}{Spaces that cannot be decomposed}
+Let $\F=\C$ and $T\in\Lin(V)$. Prove that there is no decomposition of $V$ into
+a direct sum of two non-zero subspaces invariant under $T$ if and only if the
+minimal polynomial of $T$ is of the form $(z-\lambda)^{\dim V}$ for some
+$\lambda\in\C$.
+\end{axexercise}
+\solutionhead
+Let $n=\dim V$.
+
+\emph{``If''.} Let the minimal polynomial be $(z-\lambda)^n$, and suppose that
+$V=U\oplus W$ with non-zero subspaces $U,W$ invariant under $T$. Then $\dim U<n$
+and $\dim W<n$; let $m$ be the larger of these two dimensions, so $m\le n-1$.
+
+Since $(T-\lambda\id)^n=0$, the restrictions of $T-\lambda\id$ to $U$ and to $W$
+are nilpotent. By Axler 8.16, $(T-\lambda\id)^m$ is $0$ on $U$ and on $W$. So
+$(T-\lambda\id)^m=0$, and a monic polynomial of degree $m<n$ vanishes at $T$.
+This contradicts the minimality of $(z-\lambda)^n$.
+
+\emph{``Only if''.} Suppose that there is no such decomposition.
+
+\emph{Step 1: $T$ has only one eigenvalue.} Let $\lambda_1,\dots,\lambda_q$ be
+the distinct eigenvalues. If $q\ge2$, then by Axler 8.22 $V$ is the direct sum
+of the non-zero invariant subspaces $\GEig(\lambda_1,T)$ and
+$\GEig(\lambda_2,T)\oplus\dots\oplus\GEig(\lambda_q,T)$, against the assumption.
+So $q=1$. Write $\lambda=\lambda_1$.
+
+\emph{Step 2: there is only one Jordan block.} By Axler 8.46, $T$ has a Jordan
+basis. The span of the vectors of one block is invariant under $T$. If there
+were at least two blocks, $V$ would be the direct sum of the span of the first
+block and the span of all the others, both invariant and non-zero. So there is
+one block, of size $n$.
+
+\emph{Step 3: the minimal polynomial.} Let $u_1,\dots,u_n$ be the Jordan basis
+and $N=T-\lambda\id$. Then $Nu_1=0$ and $Nu_i=u_{i-1}$ for $i\ge2$. So $N^n=0$,
+and $N^{n-1}u_n=u_1\ne0$.
+
+Since $(T-\lambda\id)^n=0$, the minimal polynomial divides $(z-\lambda)^n$
+(Axler 5.29), so it is $(z-\lambda)^m$ with $m\le n$. As $N^{n-1}\ne0$, $m=n$.
 
 \subsection*{Section 8D}
 
-In an orthonormal basis, $\tr T=\sum_k\inner{Te_k}{e_k}$.
-
-\begin{axexercise}{8D.1--8D.2}{}
-$\tr T$ for $Tu=\inner uvw$; $\tr P=\dim\Img P$ if $P^2=P$.
+\begin{axexercise}{8D.1}{}
+Let $V$ be an inner product space and $v,w\in V$. Define $T\in\Lin(V)$ by
+$Tu=\inner uvw$. Find a formula for $\tr T$.
 \end{axexercise}
 \solutionhead
-$\sum_k\inner{e_k}v\inner w{e_k}=\inner w{\sum_k\inner v{e_k}e_k}=
-\inner wv$. In a basis adapted to $V=\Img P\oplus\Ker P$ the matrix of
-$P$ is $\diag(1,\dots,1,0,\dots,0)$.
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$. By Axler 8.55,
+\[
+  \tr T=\sum_{k=1}^n\inner{Te_k}{e_k}=\sum_{k=1}^n\inner{e_k}v\inner w{e_k}
+  =\inner w{\sum_{k=1}^n\inner v{e_k}e_k}=\inner wv .
+\]
+In the third step $\inner{e_k}v=\conj{\inner v{e_k}}$, and the inner product is
+conjugate-linear in the second slot; the last step is $v=\sum_k\inner
+v{e_k}e_k$. Therefore $\tr T=\inner wv$.
+
+\begin{axexercise}{8D.2}{Trace of a projection}
+Let $P\in\Lin(V)$ satisfy $P^2=P$. Prove that $\tr P=\dim\Img P$.
+\end{axexercise}
+\solutionhead
+As in Exercise~8B.17, whose first two steps hold for $\F=\R$ and $\F=\C$,
+$V=\Ker P\oplus\Img P$, and in a basis of $\Ker P$ followed by a basis of $\Img
+P$ the matrix of $P$ is diagonal. Its diagonal has $\dim\Ker P$ entries $0$ and
+$\dim\Img P$ entries $1$. The trace is the sum of these entries; therefore $\tr
+P=\dim\Img P$.
 
 \begin{axexercise}{8D.3}{}
-If $T^5=T$, the real and imaginary parts of $\tr T$ are integers.
+Let $T\in\Lin(V)$ with $T^5=T$. Prove that the real and the imaginary part of
+$\tr T$ are both integers.
 \end{axexercise}
 \solutionhead
-The trace is the sum of the eigenvalues with multiplicity
-(Proposition~\bookref{jordan:prop:trace-eigen}), over $\C$ (for $\F=\R$ use the
-same matrix over $\C$). Each satisfies $\lambda^5=\lambda$, so lies in
-$\{0,\pm1,\pm i\}$.
+\emph{Case $\F=\C$.} Let $\lambda$ be an eigenvalue of $T$, with $Tv=\lambda v$
+and $v\ne0$. Then $\lambda^5v=T^5v=Tv=\lambda v$, so
+\[
+  \lambda(\lambda^4-1)=0,\qquad\lambda\in\{0,1,-1,i,-i\}.
+\]
+The trace is the sum of the eigenvalues, each included as many times as its
+multiplicity (Axler 8.52). A sum of numbers from this set has an integer real
+part and an integer imaginary part.
 
-\begin{axexercise}{8D.4--8D.6}{}
-$\tr T^*=\conj{\tr T}$; a positive operator of trace $0$ is $0$; for
-orthogonal projections, $\tr(PQ)\ge0$.
-\end{axexercise}
-\solutionhead
-The matrix of $T^*$ is the conjugate transpose. A positive operator has
-eigenvalues $\ge0$ summing to the trace; if it is $0$, all vanish and $T$,
-being diagonalisable, is $0$. Finally
-$\tr(PQ)=\tr(P\cdot PQ)=\tr(PQP)=\tr\bigl((QP)^*(QP)\bigr)=
-\sum_k\norm{QPe_k}^2\ge0$.
+\emph{Case $\F=\R$.} Let $A$ be the matrix of $T$ in some basis, a real matrix
+with $A^5=A$. The operator $z\mapsto Az$ on $\C^n$ has the matrix $A$ in the
+standard basis, so its fifth power is the operator itself, and its trace is $\tr
+A=\tr T$. By the first case the real part of $\tr T$ is an integer. The
+imaginary part is $0$, since $\tr T$ is real.
 
-\begin{axexercise}{8D.7}{}
-The third eigenvalue of the given $3\times3$ matrix, knowing $-48$ and
-$24$.
+\begin{axexercise}{8D.4}{Trace of the adjoint}
+Let $V$ be an inner product space and $T\in\Lin(V)$. Prove that $\tr
+T^*=\conj{\tr T}$.
 \end{axexercise}
 \solutionhead
-The trace is $51-40+1=12=-48+24+\lambda$, so $\lambda=36$.
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$. By Axler 8.55, used twice,
+\[
+  \tr T^*=\sum_{k=1}^n\inner{T^*e_k}{e_k}=\sum_{k=1}^n\conj{\inner{e_k}{T^*e_k}}
+  =\sum_{k=1}^n\conj{\inner{Te_k}{e_k}}=\conj{\tr T}.
+\]
 
-\begin{axexercise}{8D.8--8D.9}{}
-Is $\tr(ST)=\tr S\tr T$? If $\tr(ST)=0$ for all $S$, then $T=0$.
+\begin{axexercise}{8D.5}{}
+Let $V$ be an inner product space, and let $T\in\Lin(V)$ be a positive operator
+with $\tr T=0$. Prove that $T=0$.
 \end{axexercise}
 \solutionhead
-No: $S=T=\id$ on $\F^2$ gives $2\ne4$. For 8D.9, take $S$ with matrix
-$E_{kj}$: $\tr(E_{kj}A)=A_{jk}$, so all entries vanish.
+By Axler 7.38(c) there is an orthonormal basis $e_1,\dots,e_n$ of $V$ in which
+the matrix of $T$ is diagonal, with entries $\lambda_1,\dots,\lambda_n\ge0$.
+Their sum is $\tr T=0$. A sum of non-negative numbers is $0$ only if every term
+is $0$. So $\lambda_k=0$ for every $k$; therefore $T=0$.
 
-\begin{axexercise}{8D.10}{}
-The trace is the only linear form $\tau$ on $\Lin(V)$ with
-$\tau(ST)=\tau(TS)$ and $\tau(\id)=n$.
+\begin{axexercise}{8D.6}{}
+Let $V$ be an inner product space and let $P,Q\in\Lin(V)$ be orthogonal
+projections. Prove that $\tr(PQ)\ge0$.
 \end{axexercise}
 \solutionhead
-Work with matrix units. For $j\ne k$, $E_{jk}=E_{jk}E_{kk}$ while
-$E_{kk}E_{jk}=0$, so $\tau(E_{jk})=0$. Also $E_{jj}=E_{jk}E_{kj}$ and
-$E_{kk}=E_{kj}E_{jk}$, so all $\tau(E_{jj})$ are equal, and they sum to
-$\tau(I)=n$. Hence $\tau(A)=\sum_{j,k}A_{jk}\tau(E_{jk})=\tr A$.
+We have $P^2=P=P^*$ and $Q^2=Q=Q^*$ (Exercise~7A.20). Use $P=PP$ and
+$\tr(ST)=\tr(TS)$ (Axler 8.56) with $S=P$ and $T=PQ$:
+\[
+  \tr(PQ)=\tr\bigl(P\cdot PQ\bigr)=\tr\bigl(PQ\cdot P\bigr).
+\]
+Moreover $PQP=PQQP=P^*Q^*QP=(QP)^*(QP)$. For an orthonormal basis
+$e_1,\dots,e_n$ of $V$, Axler 8.55 gives
+\[
+  \tr(PQ)=\sum_{k=1}^n\inner{(QP)^*QPe_k}{e_k}=\sum_{k=1}^n\norm{QPe_k}^2\ge0 .
+\]
 
-\begin{axexercise}{8D.11--8D.12}{}
-$\tr(T^*T)=\sum_{j,k}\abs{\inner{Te_k}{f_j}}^2$; $\inner ST=\tr(T^*S)$ is
-an inner product on $\Lin(V,W)$, the standard one on matrices.
+\begin{axexercise}{8D.7}{The third eigenvalue}
+Let $T\in\Lin(\C^3)$ be the operator with the matrix
+\[
+  \begin{bmatrix}51&-12&-21\\60&-40&-28\\57&-68&1\end{bmatrix}.
+\]
+Someone tells you (accurately) that $-48$ and $24$ are eigenvalues of $T$.
+Without using a computer or writing anything down, find the third eigenvalue of
+$T$.
 \end{axexercise}
 \solutionhead
-$\tr(T^*S)=\sum_k\inner{T^*Se_k}{e_k}=\sum_k\inner{Se_k}{Te_k}=
-\sum_{j,k}\inner{Se_k}{f_j}\conj{\inner{Te_k}{f_j}}$, the standard inner
-product of the matrices. That proves both, positivity included. This is
-the Frobenius inner product of Definition~\bookref{svd:def:norms}.
+The trace is $51-40+1=12$. It is the sum of the three eigenvalues, each included
+as many times as its multiplicity (Axler 8.52). Two of them are $-48$ and $24$,
+with the sum $-24$. Therefore the third eigenvalue is $12+24=36$.
 
-\begin{axexercise}{8D.13}{}
-$S$, $T$ on $\Poly(\F)$ with $ST-TS=\id$.
+\begin{axexercise}{8D.8}{}
+Prove or give a counterexample: if $S,T\in\Lin(V)$, then $\tr(ST)=(\tr S)(\tr
+T)$.
 \end{axexercise}
 \solutionhead
-$S=D$ (differentiation) and $(Tp)(x)=xp(x)$: $(xp)'-xp'=p$.
+The statement is false. On $\F^2$ let $S=T=\id$. Then $\tr(ST)=\tr\id=2$, but
+$(\tr S)(\tr T)=4$.
+
+\begin{axexercise}{8D.9}{}
+Let $T\in\Lin(V)$ be such that $\tr(ST)=0$ for all $S\in\Lin(V)$. Prove that
+$T=0$.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n$ be a basis of $V$ and $A$ the matrix of $T$ in this basis,
+so that $Tv_i=\sum_{l}A_{li}v_l$. We choose $S$ such that $\tr(ST)$ is one entry
+of $A$.
+
+Fix $j,k\in\{1,\dots,n\}$, and let $S\in\Lin(V)$ with $Sv_j=v_k$ and $Sv_l=0$
+for $l\ne j$. Then
+\[
+  STv_i=\sum_{l=1}^nA_{li}Sv_l=A_{ji}v_k\qquad(i=1,\dots,n).
+\]
+The entry of the matrix of $ST$ in row $i$ and column $i$ is the coefficient of
+$v_i$ in $A_{ji}v_k$. It is $A_{jk}$ for $i=k$, and $0$ for $i\ne k$. Hence
+$0=\tr(ST)=A_{jk}$.
+
+This holds for all $j$ and $k$; therefore $T=0$.
+
+\begin{axexercise}{8D.10}{The trace is characterised by two properties}
+Prove that the trace is the only linear functional $\tau\colon\Lin(V)\to\F$ with
+$\tau(ST)=\tau(TS)$ for all $S,T\in\Lin(V)$ and $\tau(\id)=\dim V$.
+\end{axexercise}
+\solutionhead
+The trace has the two properties: the first one is Axler 8.56, and the matrix of
+$\id$ has $\dim V$ entries $1$ on its diagonal.
+
+Conversely, let $\tau$ have the two properties. Let $v_1,\dots,v_n$ be a basis
+of $V$, and for $j,k\in\{1,\dots,n\}$ let $P_{jk}\in\Lin(V)$ with
+\[
+  P_{jk}v_k=v_j,\qquad P_{jk}v_l=0\ \text{ for }l\ne k .
+\]
+
+\emph{Step 1: $\tau(P_{jk})=0$ for $j\ne k$.} We have $P_{jk}P_{kk}=P_{jk}$:
+both sides send $v_k$ to $v_j$ and the other basis vectors to $0$. On the other
+hand $P_{kk}P_{jk}=0$, since $P_{kk}v_j=0$. So
+\[
+  \tau(P_{jk})=\tau(P_{jk}P_{kk})=\tau(P_{kk}P_{jk})=\tau(0)=0 .
+\]
+
+\emph{Step 2: $\tau(P_{jj})=1$ for every $j$.} We have $P_{jk}P_{kj}=P_{jj}$,
+since $v_j\mapsto v_k\mapsto v_j$, and $P_{kj}P_{jk}=P_{kk}$. So
+$\tau(P_{jj})=\tau(P_{kk})$ for all $j,k$. Let $c$ be the common value. Since
+$\id=P_{11}+\dots+P_{nn}$,
+\[
+  n=\tau(\id)=nc ,
+\]
+and $c=1$.
+
+\emph{Step 3: conclusion.} Let $T\in\Lin(V)$ have the matrix $A$. Then
+$T=\sum_{j,k}A_{jk}P_{jk}$, because both sides send $v_k$ to $\sum_jA_{jk}v_j$.
+By linearity and Steps 1 and 2,
+\[
+  \tau(T)=\sum_{j=1}^n\sum_{k=1}^nA_{jk}\tau(P_{jk})=\sum_{j=1}^nA_{jj}=\tr T .
+\]
+
+\begin{axexercise}{8D.11}{The sum of the squares of the entries}
+Let $V$ and $W$ be inner product spaces, $T\in\Lin(V,W)$, $e_1,\dots,e_n$ an
+orthonormal basis of $V$ and $f_1,\dots,f_m$ an orthonormal basis of $W$. Prove
+that
+\[
+  \tr(T^*T)=\sum_{k=1}^n\sum_{j=1}^m\abs{\inner{Te_k}{f_j}}^2 .
+\]
+\end{axexercise}
+\solutionhead
+The operator $T^*T$ is on $V$. By Axler 8.55,
+\[
+  \tr(T^*T)=\sum_{k=1}^n\inner{T^*Te_k}{e_k}=\sum_{k=1}^n\inner{Te_k}{Te_k}
+  =\sum_{k=1}^n\norm{Te_k}^2 .
+\]
+By Axler 6.30(b), $\norm{Te_k}^2=\sum_{j=1}^m\abs{\inner{Te_k}{f_j}}^2$. This
+gives the formula.
+
+\begin{axexercise}{8D.12}{An inner product on $\Lin(V,W)$}
+Let $V$ and $W$ be finite-dimensional inner product spaces.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\inner ST=\tr(T^*S)$ defines an inner product on
+  $\Lin(V,W)$.
+  \item Let $e_1,\dots,e_n$ be an orthonormal basis of $V$ and $f_1,\dots,f_m$
+        an orthonormal basis of $W$. Show that the inner product of (a) is the
+        same as the standard inner product on $\F^{mn}$, where we identify each
+        element of $\Lin(V,W)$ with its matrix in these bases, and then with an
+        element of $\F^{mn}$.
+\end{enumerate}
+\end{axexercise}
+\solutionhead
+We prove (b) first; it does not use (a).
+
+(b) Let $A$ and $B$ be the matrices of $S$ and $T$ in the given bases, so that
+$A_{jk}=\inner{Se_k}{f_j}$ and $B_{jk}=\inner{Te_k}{f_j}$. By Axler 8.55 and
+6.30(c),
+\[
+  \tr(T^*S)=\sum_{k=1}^n\inner{T^*Se_k}{e_k}=\sum_{k=1}^n\inner{Se_k}{Te_k}
+  =\sum_{k=1}^n\sum_{j=1}^mA_{jk}\conj{B_{jk}} .
+\]
+The right side is the standard inner product of the two elements of $\F^{mn}$
+whose coordinates are the entries of $A$ and of $B$.
+
+(a) The map that sends $S\in\Lin(V,W)$ to the list of the entries of its matrix
+is an isomorphism $\Phi$ of $\Lin(V,W)$ onto $\F^{mn}$. By (b),
+$\tr(T^*S)=\inner{\Phi S}{\Phi T}$ with the standard inner product.
+
+So linearity in the first slot and conjugate symmetry carry over from $\F^{mn}$.
+Moreover $\inner{\Phi S}{\Phi S}\ge0$, with equality only if $\Phi S=0$, that
+is, only if $S=0$. Therefore $\tr(T^*S)$ is an inner product on $\Lin(V,W)$.
+
+The norm of this inner product is the Frobenius norm of the book
+(Definition~\bookref{svd:def:norms}).
+
+\begin{axexercise}{8D.13}{$ST-TS=\id$ in infinite dimension}
+Find $S,T\in\Lin(\Poly(\F))$ with $ST-TS=\id$.
+\end{axexercise}
+\solutionhead
+Let $S$ be differentiation, $Sp=p'$, and let $T$ be multiplication by the
+variable, $(Tp)(x)=xp(x)$. For $p\in\Poly(\F)$ the product rule gives
+\[
+  (STp)(x)=\bigl(xp(x)\bigr)'=p(x)+xp'(x),\qquad(TSp)(x)=xp'(x).
+\]
+Subtract: $STp-TSp=p$. Therefore $ST-TS=\id$.
+
+This does not contradict Axler 8.57, because $\Poly(\F)$ is infinite-dimensional
+and the operators have no trace.

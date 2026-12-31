@@ -178,8 +178,8 @@ with a form slot (a contraction).
 
 An \texttt{einsum} string such as \texttt{ij,jk->ik} is read as follows. The
 letters before \texttt{->} name the indices of each input, in order; a comma
-separates two inputs. The letters after \texttt{->} name the indices of the
-output, each of them once. Every letter that does not appear in the output is
+separates two inputs. The letters after \texttt{->} are chosen among those of the
+inputs; they name the indices of the output, each of them once. Every letter that does not appear in the output is
 summed. A letter that
 occurs several times must name indices of the same size.
 
@@ -814,7 +814,8 @@ $0.01$ & $0.0173$ & $100.02$ & $100$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The error becomes small only because two larger and larger terms almost cancel.
+The error becomes small, but the two terms become larger and larger, and they
+almost cancel.
 The phenomenon is studied in de Silva and Lim, \emph{Tensor rank and
 the ill-posedness of the best low-rank approximation problem}, SIAM J.\ Matrix
 Anal.\ Appl.\ 2008.
@@ -947,8 +948,8 @@ smallest error need not be attained.
 \label{computation:sec:tucker}
 % =====================================================================
 
-A CP decomposition uses as few pure tensors as possible, and it can be hard to
-find. The decomposition of this section is of another kind: it uses a few
+A CP decomposition with $\rank T$ terms uses as few pure tensors as possible, and
+it can be hard to find. The decomposition of this section is of another kind: it uses a few
 vectors in each mode and combines them in all possible ways. It can be computed
 from the singular value decompositions of the $k$ unfoldings.
 

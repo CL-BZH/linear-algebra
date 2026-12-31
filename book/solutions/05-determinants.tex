@@ -16,7 +16,8 @@ $\abs{u_1w_2-u_2w_1}/\norm u$.
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:sign}
-\emph{Inversions.} The pairs of values in the wrong order are $(3,1)$,
+\emph{Inversions.} The pairs of values $(\sigma(i),\sigma(j))$ with $i<j$ and
+$\sigma(i)>\sigma(j)$ are $(3,1)$,
 $(3,2)$, $(5,1)$, $(5,4)$, $(5,2)$, $(4,2)$: six inversions, so
 $\sgn\sigma=+1$.
 
@@ -26,7 +27,8 @@ $\sgn\sigma=(-1)^2=+1$ by Proposition~\ref*{book-determinants:prop:sign}.
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:three}
-\emph{Along the second row} $\begin{bsmallmatrix}1&0&1\end{bsmallmatrix}$: the cofactors needed are
+\emph{Along the second row} $\begin{bsmallmatrix}1&0&1\end{bsmallmatrix}$: the
+cofactors needed are
 \[
   C_{21}=(-1)^{3}\det\begin{bmatrix}1&3\\1&2\end{bmatrix}=-(2-3)=1,\qquad
   C_{23}=(-1)^{5}\det\begin{bmatrix}2&1\\4&1\end{bmatrix}=-(2-4)=2,
@@ -55,7 +57,8 @@ $2\det A=0$, and $\det A=0$ because $2\ne0$.
 % ---------------------------------------------------------------------
 \solution{determinants:exr:char2}
 $\alpha(x,y)=x_1y_1$ is linear in $x$ for fixed $y$ and in $y$ for fixed
-$x$. It is symmetric, $\alpha(y,x)=y_1x_1=\alpha(x,y)$, and in $\F_2$
+$x$, so it is bilinear. It is symmetric, $\alpha(y,x)=y_1x_1=\alpha(x,y)$, and
+in $\F_2$
 we have $-a=a$, so $\alpha(y,x)=-\alpha(x,y)$: it is antisymmetric. But
 $\alpha(e_1,e_1)=1\ne0$, so it is not alternating.
 
@@ -73,13 +76,15 @@ invertible, and $c=0$.
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:triangle}
-The triangle with vertices $0$, $u$, $w$ is half the parallelogram built
+Let $u,w\in\R^2$ not be collinear. The triangle with vertices $0$, $u$, $w$
+has half the area of the parallelogram built
 on $u$ and $w$: the diagonal from $u$ to $w$ cuts the parallelogram into
 this triangle and its image under the point reflection
 $x\mapsto u+w-x$; the two triangles meet only along the diagonal, a
 segment, of area $0$. The point reflection is $-\id$, which preserves areas
 ($\abs{\det(-\id)}=1$, Theorem~\ref*{book-determinants:thm:volume}),
-followed by a translation, which preserves areas too (\measurebook{}, Lemma~3.17, quoted on
+followed by a translation, which preserves areas too (\measurebook{},
+Lemma~3.17, quoted on
 p.~\pageref*{book-determinants:par:volume-proof} of the book);
 and $\abs{D(u,w)}$ is the area of the parallelogram. For $u=(4,1)$, $w=(1,3)$
 the
@@ -105,17 +110,20 @@ $A\cdot\frac15\begin{bsmallmatrix}3&-1\\-1&2\end{bsmallmatrix}=\frac15
 
 % ---------------------------------------------------------------------
 \solution{determinants:exr:orientation}
-Let $\mathcal B=(v_1,\dots,v_n)$ and $\mathcal B'=(v_{\sigma(1)},\dots,
+Let $\mathcal B=(v_1,\dots,v_n)$ and $\mathcal C=(v_{\sigma(1)},\dots,
 v_{\sigma(n)})$. The $k$-th column of the change-of-basis matrix $P$ from
-$\mathcal B'$ to $\mathcal B$ is the coordinate vector of $v_{\sigma(k)}$,
-that is $e_{\sigma(k)}$. Let $\alpha$ be a non-zero alternating $n$-form on
+$\mathcal C$ to $\mathcal B$ is the coordinate column of $v_{\sigma(k)}$ in
+$\mathcal B$,
+that is the column of $e_{\sigma(k)}$; so $Pe_k=e_{\sigma(k)}$. Let $\alpha$ be
+a non-zero alternating $n$-form on
 $\R^n$. Then $\det P=\det T_P$ and
 \[
   \alpha(Pe_1,\dots,Pe_n)=\alpha(e_{\sigma(1)},\dots,e_{\sigma(n)})=
   \sgn\sigma\,\alpha(e_1,\dots,e_n)
 \]
 (Lemma~\ref*{book-determinants:lem:alternating}(ii)), so $\det P=
-\sgn\sigma$ (Definition~\ref*{book-determinants:def:det}), positive iff
+\sgn\sigma$ (Definition~\ref*{book-determinants:def:det}), positive if and only
+if
 $\sgn\sigma=1$. Reversing the order is $\sigma(k)=n+1-k$; every pair
 $i<j$ is an inversion, so $N(\sigma)=\frac{n(n-1)}2$, which is $3$ for
 $n=3$ (sign $-1$, the orientation changes) and $6$ for $n=4$ (sign $1$,

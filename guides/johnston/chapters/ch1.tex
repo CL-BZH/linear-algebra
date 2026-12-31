@@ -28,23 +28,29 @@ Section & Topic & The book \\
   Theorem~\bookref{linear-maps:thm:iso-dim},
   Sections~\bookref{duality:sec:dual}, \bookref{duality:sec:double-dual};
   Definitions~\bookref{forms:def:bilinear},
-  \bookref{tensor:def:multilinear}, \bookref{inner:def:inner} \\
+  \bookref{tensor:def:multilinear}, \bookref{inner:def:inner};
+  Theorems~\bookref{inner:thm:cauchy-schwarz},
+  \bookref{inner:thm:triangle} \\
 1.4 & orthonormal bases, adjoints, unitary matrices, projections &
   Definition~\bookref{inner:def:orthonormal},
   Theorem~\bookref{inner:thm:gram-schmidt},
   Definitions~\bookref{normal:def:adjoint}, \bookref{normal:def:isometry},
-  \bookref{inner:def:projection} \\
+  \bookref{inner:def:projection};
+  Theorem~\bookref{inner:thm:least-squares} \\
 1.A & the trace &
   Definition~\bookref{jordan:def:trace},
-  Proposition~\bookref{jordan:prop:trace},
-  Proposition~\bookref{tensor:prop:trace} \\
-1.B & direct sums, orthogonal complements, the four fundamental subspaces &
+  Propositions~\bookref{jordan:prop:trace},
+  \bookref{tensor:prop:trace} \\
+1.B & direct sums (internal and external), orthogonal complements, the
+  four fundamental subspaces &
   Sections~\bookref{vector-spaces:sec:sums}, \bookref{dimension:sec:sums},
-  \bookref{duality:sec:four};
-  Theorem~\bookref{inner:thm:complement} \\
+  \bookref{duality:sec:products}, \bookref{duality:sec:four};
+  Theorem~\bookref{inner:thm:complement},
+  Proposition~\bookref{inner:prop:four-subspaces} \\
 1.C & the QR decomposition & Theorem~\bookref{inner:thm:qr} \\
 1.D & norms, isometries & Definition~\bookref{svd:def:norms} (operator and
-  Frobenius norms); general norms are not in the book \\
+  Frobenius norms), Section~\bookref{normal:sec:isometries} (isometries of
+  the norm of an inner product); general norms are not in the book \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -53,31 +59,36 @@ Section & Topic & The book \\
 \section{What Johnston does differently}
 % =====================================================================
 
-\paragraph{Many examples, fewer axioms.} Johnston recalls the axioms of a
-vector space and spends his effort on examples (matrices, polynomials,
+\paragraph{Examples first.} Johnston gives the axioms of a vector space and
+then spends most of Section 1.1 on examples (matrices, polynomials,
 functions, sequences). The book proves the basic facts from the axioms,
 over an arbitrary field
 (Proposition~\bookref{vector-spaces:prop:rules}).
 
+\paragraph{Sets, not lists.} Johnston's bases and independent sets are
+\emph{sets}, although he orders a basis as soon as coordinates or matrices
+are used. The book works with lists, which are ordered and may repeat a
+vector.
+
 \paragraph{Infinite bases.} Johnston allows infinite bases from the start
-(the monomials of $\mathcal P$) and works with spaces such as $\mathcal F$
-where no basis can be written down. The book proves that every space has
-a basis only in Section~\bookref{dimension:sec:infinite}, through Zorn's
-lemma.
+(the monomials of $\mathcal P$). He also works with spaces such as $\mathcal
+F$, where the existence of a basis rests on the axiom of choice (his
+Remark~1.2.1). The book proves that every space has a basis in
+Section~\bookref{dimension:sec:infinite}, with Zorn's lemma.
 
 \paragraph{Bilinear and multilinear forms early.} Johnston meets
 bilinear forms in 1.3, as a step towards inner products. The book has
 them in \bookch{ch:forms} and multilinear maps in \bookch{ch:tensor}.
 
-\paragraph{Projections.} Johnston treats projections in general (any
-$P$ with $P^2=P$) and orthogonal ones ($P^2=P=P^*$) in 1.4. The book
-defines orthogonal projections onto a subspace
-(Definition~\bookref{inner:def:projection}); general projections appear
-in exercises and in Lemma~\bookref{triangular:lem:split}.
+\paragraph{Projections.} Johnston calls projection any $P$ with $P^2=P$, and
+orthogonal projection one with $P^2=P=P^*$ (Definition~1.4.6). The book
+defines the orthogonal projection onto a subspace directly
+(Definition~\bookref{inner:def:projection}); general projections are in its
+Exercise~\bookref{triangular:exr:projection}.
 
-\paragraph{Norms.} Johnston's 1.D studies arbitrary norms on $\F^n$
-($p$-norms, equivalence of norms, isometries). The book uses only the
-norm of an inner product and the operator and Frobenius norms
+\paragraph{Norms.} Johnston's 1.D studies arbitrary norms, above all on
+$\R^n$ and $\C^n$ ($p$-norms, equivalence of norms, isometries). The book
+uses only the norm of an inner product and the operator and Frobenius norms
 (\bookch{ch:svd}).
 
 % =====================================================================
@@ -87,10 +98,50 @@ norm of an inner product and the operator and Frobenius norms
 \begin{pitfall}[Inner products]
 Johnston's inner products are linear in the second argument. In his
 Gram--Schmidt formulas and projections the inner products appear as
-$\inner{u}{v}u$ where the book writes $\inner vuu$. Exercise~1.3.15(b),
-as printed, holds for the book's convention, not for Johnston's (see the
-\emph{Convention check} in the solution of Exercise~1.3.15,
-p.~\pageref{jo1:par:convention}).
+$\inner{u}{v}u$ where the book writes $\inner vuu$.
+
+The same holds for the dot product on $\C^n$: his $v\cdot w$ is
+$\sum_j\conj{v_j}w_j$.
+\end{pitfall}
+
+\begin{pitfall}[Misprints and missing hypotheses in the exercises]
+\pagelabel{jo1:box:misprints}%
+\begin{itemize}
+  \item Exercise~1.2.17 calls differentiation a map $\mathcal D\to\mathcal
+        D$, where $\mathcal D$ is the space of differentiable functions. The
+        derivative of $x\mapsto x\abs x$ is $x\mapsto2\abs x$, which is not
+        differentiable at $0$: so $D$ does not map $\mathcal D$ into
+        $\mathcal D$. The space of infinitely differentiable functions
+        repairs the statement.
+  \item Exercise~1.3.15(b), as printed, holds for the book's convention, not
+        for Johnston's: see the \emph{Convention check} in its solution,
+        p.~\pageref{jo1:par:convention}.
+  \item Exercise~1.A.4 asks for $\tr P=\rank P$ without its hypothesis: $P$
+        must be a projection. (It is one in Theorem~1.A.3, which cites the
+        exercise.)
+  \item Exercise~1.C.8(a) is false for wide matrices ($m<n$), and (b) for
+        tall ones ($m>n$): see its solution, p.~\pageref{jo1:par:variants}.
+  \item Exercise~1.D.10(a) is false for $p=\infty$: for $v=(1,1)$ and
+        $w=(1,0)$, $\norm{v+w}_\infty=2=\norm v_\infty+\norm w_\infty$, but
+        $v$ is not a multiple of $w$. The solution in Appendix~C uses that
+        $x\mapsto x^p$ is strictly convex, so it covers $1<p<\infty$ only.
+  \item Exercise~1.D.11 needs a condition on the arguments of the entries:
+        see its solution, p.~\pageref{jo1:par:hoelder}.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[The orthogonal projection onto $\mathcal S$ is unique]
+The margin note of Theorem~1.4.12 says that uniqueness needs the axiom of
+choice or $\dim V<\infty$. It does not.
+
+Let $P$ and $Q$ be orthogonal projections with the same range $\mathcal S$,
+in any inner product space, and let $v\in V$. The vector $s=Pv-Qv$ lies in
+$\mathcal S$, so $Ps=s=Qs$, and
+\[
+  \inner ss=\inner s{Pv}-\inner s{Qv}=\inner{Ps}v-\inner{Qs}v
+  =\inner sv-\inner sv=0.
+\]
+Hence $Pv=Qv$ for every $v$, that is, $P=Q$.
 \end{pitfall}
 
 \begin{pitfall}[The space $\mathcal F$]
@@ -111,313 +162,769 @@ $\mathcal F$.
 1.1.13, 1.1.14, 1.1.17, 1.1.19--1.1.22}
 
 \begin{joexercise}{1.1.1}{the other parts}
-Which are subspaces? (b) the skew-symmetric matrices in $\mathcal M_n$;
-(d) the $f\in\mathcal P^3$ with $f(4)=0$; (f) the polynomials of even
-degree in $\mathcal P$; (h) the $f$ with $f'+f=2$; (j) the $f$ with
-$\sin(x)f'(x)+e^xf(x)=0$.
+Which of these sets are subspaces?
+\jpart{b} the skew-symmetric matrices in $\mathcal M_n$;
+\jpart{d} the $f\in\mathcal P^3$ with $f(4)=0$;
+\jpart{f} the polynomials of even degree in $\mathcal P$;
+\jpart{h} the $f\in\mathcal F$ with $f'(x)+f(x)=2$ for all $x$;
+\jpart{j} the $f\in\mathcal F$ with $\sin(x)f'(x)+e^xf(x)=0$ for all $x$.
 \end{joexercise}
 \solutionhead
-(b) Yes: $0$ is skew-symmetric and $(A+cB)\tp=-(A+cB)$ when $A$, $B$
-are. (d) Yes: $f\mapsto f(4)$ is linear, and this is its kernel. (f) No:
-$x^2+x$ and $-x^2$ have degree $2$, their sum $x$ has degree $1$. (h) No:
-$0$ does not satisfy it. (j) Yes: the zero function satisfies it, and if
-$f$, $g$ do, so does $f+cg$, by linearity of differentiation.
+A subset is a subspace if and only if it is non-empty and closed under sums
+and scalar multiples; equivalently, if it is non-empty and contains $A+cB$
+whenever it contains $A$ and $B$ and $c$ is a scalar.
+
+\jpart{b} Yes. The matrix $0$ is skew-symmetric, and if $A\tp=-A$ and
+$B\tp=-B$, then
+\[
+  (A+cB)\tp=A\tp+cB\tp=-A-cB=-(A+cB).
+\]
+
+\jpart{d} Yes. The zero polynomial vanishes at $4$, and if $f(4)=g(4)=0$, then
+$(f+cg)(4)=f(4)+cg(4)=0$.
+
+\jpart{f} No. $x^2+x$ and $-x^2$ have degree $2$, but their sum $x$ has degree
+$1$: the set is not closed under addition.
+
+\jpart{h} No. The zero function is not in the set, since $0'+0=0\ne2$, and a
+subspace contains the zero vector.
+
+\jpart{j} Yes. The zero function satisfies the equation. If $f$ and $g$ are
+differentiable and satisfy it, then $f+cg$ is differentiable with
+$(f+cg)'=f'+cg'$, so for all $x$
+\[
+  \sin(x)(f+cg)'(x)+e^x(f+cg)(x)
+  =\bigl(\sin(x)f'(x)+e^xf(x)\bigr)+c\bigl(\sin(x)g'(x)+e^xg(x)\bigr)=0.
+\]
 
 \begin{joexercise}{1.1.2}{the other parts}
-Independent or not? (b) $\{1+x,1+x^2,x^2-x\}$ in $\mathcal P^2$; (d)
-$\{\sin x,\cos x,1\}$; (f) $\{e^x,e^{-x}\}$.
+Are these sets linearly independent? If not, write one of the vectors as a
+combination of the others.
+\jpart{b} $\{1+x,\,1+x^2,\,x^2-x\}$ in $\mathcal P^2$;
+\jpart{d} $\{\sin x,\,\cos x,\,1\}$ in $\mathcal F$;
+\jpart{f} $\{e^x,\,e^{-x}\}$ in $\mathcal F$.
 \end{joexercise}
 \solutionhead
-(b) Dependent: $x^2-x=(1+x^2)-(1+x)$. (d) Independent: if
-$a\sin x+b\cos x+c=0$ for all $x$, then $x=0$ and $x=\pi$ give $b+c=0$ and
-$-b+c=0$, so $b=c=0$, and $x=\pi/2$ gives $a=0$. (f) Independent:
-$ae^x+be^{-x}=0$ at $x=0$ and $x=1$ gives $a+b=0$ and $ae+b/e=0$, so
-$a(e-1/e)=0$ and $a=b=0$.
+\jpart{b} Dependent: $x^2-x=(1+x^2)-(1+x)$.
+
+\jpart{d} Independent. Suppose $a\sin x+b\cos x+c=0$ for all $x$. At $x=0$ and
+at $x=\pi$ this gives
+\[
+  b+c=0,\qquad -b+c=0,
+\]
+so $b=c=0$. At $x=\pi/2$ it then gives $a=0$.
+
+\jpart{f} Independent. Suppose $ae^x+be^{-x}=0$ for all $x$. At $x=0$ this
+gives $a+b=0$, so $b=-a$. At $x=1$ it then gives $a(e-e^{-1})=0$. As
+$e-e^{-1}\ne0$, $a=0$, and so $b=0$.
 
 \begin{joexercise}{1.1.3}{the other parts}
-Bases or not? (b) $I$,
-$\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$,
-$\begin{bsmallmatrix}1&0\\1&1\end{bsmallmatrix}$,
-$\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$ in $\mathcal M_2$;
-(d) $\{x+1,x-1\}$ in $\mathcal P^1$; (f) $\{x^2+1,x+1,x^2-x+1\}$ in
-$\mathcal P^2$; (h) $\{e^x,e^{-x}\}$ in $\mathcal F$.
+Are these sets bases of the indicated space?
+\jpart{b} in $\mathcal M_2$, the four matrices
+\[
+  A_1=\begin{bmatrix}1&0\\0&1\end{bmatrix},\quad
+  A_2=\begin{bmatrix}1&1\\0&1\end{bmatrix},\quad
+  A_3=\begin{bmatrix}1&0\\1&1\end{bmatrix},\quad
+  A_4=\begin{bmatrix}1&1\\1&1\end{bmatrix};
+\]
+\jpart{d} $\{x+1,\,x-1\}$ in $\mathcal P^1$;
+\jpart{f} $\{x^2+1,\,x+1,\,x^2-x+1\}$ in $\mathcal P^2$;
+\jpart{h} $\{e^x,\,e^{-x}\}$ in $\mathcal F$.
 \end{joexercise}
 \solutionhead
-(b) No. Call the matrices $A_1,\dots,A_4$; then $A_2-A_1=E_{12}$,
-$A_3-A_1=E_{21}$ and $A_4-A_1=E_{12}+E_{21}$, so $A_4=A_2+A_3-A_1$.
-(d) Yes: they are independent (neither is a multiple of the other), and
-$\dim\mathcal P^1=2$. (f) Yes: in the coordinates $(1,x,x^2)$ the three
-vectors are the rows of $\begin{bsmallmatrix}1&0&1\\1&1&0\\1&-1&1
-\end{bsmallmatrix}$, whose determinant is $-1$. (h) No: the constant
-$1$ is not in the span, since $ae^x+be^{-x}=1$ for all $x$ forces $a=0$
-(let $x\to\infty$) and $b=0$ (let $x\to-\infty$).
+\jpart{b} No, they are dependent. Since $A_2-A_1=E_{1,2}$ and
+$A_3-A_1=E_{2,1}$,
+\[
+  A_4=A_1+E_{1,2}+E_{2,1}=A_1+(A_2-A_1)+(A_3-A_1)=A_2+A_3-A_1.
+\]
+
+\jpart{d} Yes. \emph{Span:} $x=\frac12(x+1)+\frac12(x-1)$ and
+$1=\frac12(x+1)-\frac12(x-1)$, so the span contains $1$ and $x$, and hence
+all of $\mathcal P^1$.
+
+\emph{Independence:} if $a(x+1)+b(x-1)=0$, then $a+b=0$ (coefficient of $x$)
+and $a-b=0$ (constant term), so $a=b=0$.
+
+\jpart{f} Yes. We show that every polynomial $p+qx+rx^2$ is a combination of
+the three vectors in exactly one way (Johnston's Theorem~1.1.4 and its
+converse, Exercise~1.1.20). Comparing the coefficients of $x^2$, $x$ and $1$
+in
+\[
+  a(x^2+1)+b(x+1)+c(x^2-x+1)=p+qx+rx^2
+\]
+gives
+\[
+  a+c=r,\qquad b-c=q,\qquad a+b+c=p.
+\]
+The first and the third equation give $b=p-r$; then the second gives
+$c=b-q=p-q-r$, and the first gives $a=r-c=2r+q-p$. These values satisfy the
+three equations, so there is exactly one solution.
+
+\jpart{h} No: the constant function $1$ is not in the span. Suppose
+$ae^x+be^{-x}=1$ for all $x$. Multiply by $e^{-x}$ and let $x\to\infty$:
+$a=\lim_{x\to\infty}(e^{-x}-be^{-2x})=0$. Multiply by $e^x$ and let
+$x\to-\infty$: $b=\lim_{x\to-\infty}(e^x-ae^{2x})=0$. But then
+$ae^x+be^{-x}=0\ne1$, a contradiction.
 
 \begin{joexercise}{1.1.4}{the other parts}
-True or false? (a) The empty set is a vector space. (c) $B\subseteq C$
-implies $\spn B\subseteq\spn C$. (e) Linear combinations are finite sums.
-(g) Bases are finite.
+True or false?
+\jpart{a} The empty set is a vector space.
+\jpart{c} If $B\subseteq C\subseteq V$, then $\spn B\subseteq\spn C$.
+\jpart{e} Linear combinations contain only finitely many terms.
+\jpart{g} Bases contain finitely many vectors.
 \end{joexercise}
 \solutionhead
-(a) False: a vector space contains a zero vector. (c) True: a
-combination of vectors of $B$ is one of vectors of $C$. (e) True, by
-definition. (g) False: $\{1,x,x^2,\dots\}$ is a basis of $\mathcal P$.
+\jpart{a} False: a vector space contains a zero vector.
+
+\jpart{c} True: a linear combination of vectors of $B$ is also a linear
+combination of vectors of $C$.
+
+\jpart{e} True, by definition (Definition~1.1.3).
+
+\jpart{g} False: $\{1,x,x^2,\dots\}$ is an infinite basis of $\mathcal P$.
 
 \begin{joexercise}{1.1.6}{}
-$S=\{(a+bi,a-bi):a,b\in\R\}\subseteq\C^2$ is a vector space over $\R$ but
-not over $\C$.
+Let $S=\{(a+bi,\,a-bi):a,b\in\R\}\subseteq\C^2$. Show that $S$ is a vector
+space over $\R$, but not over $\C$.
 \end{joexercise}
 \solutionhead
-$S$ contains $0$ and is closed under addition and real scalars, so it is
-a real subspace of $\C^2$. But $(1,1)\in S$ while $i(1,1)=(i,i)\notin S$,
-since $\conj i=-i\ne i$.
+\emph{Over $\R$.} We show that $S$ is a subspace of $\C^2$, seen as a vector
+space over $\R$. It contains $(0,0)$ ($a=b=0$), and for real $a,b,c,d,t$
+\[
+  (a+bi,\,a-bi)+t(c+di,\,c-di)
+  =\bigl((a+tc)+(b+td)i,\ (a+tc)-(b+td)i\bigr)\in S,
+\]
+because $a+tc$ and $b+td$ are real.
+
+\emph{Over $\C$.} The vector $(1,1)$ is in $S$ ($a=1$, $b=0$). Its multiple
+$i(1,1)=(i,i)$ is not: $a+bi=i$ with real $a$, $b$ forces $a=0$ and $b=1$, and
+then the second entry is $a-bi=-i\ne i$. So $S$ is not closed under
+multiplication by complex scalars.
 
 \begin{joexercise}{1.1.9}{}
-The polynomials in $n$ variables form a vector space $\mathcal P_n$; those
-of degree at most $p$ a subspace; the homogeneous ones of degree $p$,
-with $0$, a subspace of the latter.
+Let $\mathcal P_n$ be the set of polynomials in $n$ variables, $\mathcal
+P_n^p$ the set of those of degree at most $p$, and $\mathcal{HP}_n^p$ the set
+of homogeneous polynomials of degree $p$ (every term has degree $p$), together
+with $0$. Show that
+\jpart{a} $\mathcal P_n$ is a vector space;
+\jpart{b} $\mathcal P_n^p$ is a subspace of $\mathcal P_n$;
+\jpart{c} $\mathcal{HP}_n^p$ is a subspace of $\mathcal P_n^p$.
 \end{joexercise}
 \solutionhead
-$\mathcal P_n$ is a subset of the space of functions $\R^n\to\R$
-containing $0$ and closed under sums and scalar multiples, so it is a
-vector space. A sum or multiple of polynomials of degree $\le p$ has
-degree $\le p$. A sum of homogeneous polynomials of degree $p$ is
-homogeneous of degree $p$ or is $0$, and so is a scalar multiple.
+Each of the three sets is the span of a set of monomials
+$x_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}$, whose degree is $k_1+\dots+k_n$; and a
+span is always a subspace (Theorem~1.1.3).
+
+\jpart{a} The functions $\R^n\to\R$ form a vector space, for the same reasons
+as $\mathcal F$, and $\mathcal P_n$ is the span of all the monomials in this
+space. So $\mathcal P_n$ is a subspace of this space of functions; therefore
+it is a vector space.
+
+\jpart{b} $\mathcal P_n^p$ is the span of the monomials of degree at most $p$,
+which are elements of $\mathcal P_n$.
+
+\jpart{c} $\mathcal{HP}_n^p$ is the span of the monomials of degree exactly
+$p$, which are elements of $\mathcal P_n^p$. The span contains the zero
+polynomial, which is why the $0$ function has to be added in the definition.
 
 \begin{joexercise}{1.1.12}{}
-(a) Why is $1/(1-x)=\sum x^k$ not a linear combination? (b) On $(-1,1)$,
-$\{1/(1-x),1,x,x^2,\dots\}$ is independent.
+\jpart{a} Why does $\frac1{1-x}=1+x+x^2+\cdots$ for $\abs x<1$ not say that
+$\frac1{1-x}$ is a linear combination of $1,x,x^2,\dots$?
+\jpart{b} Show that the functions $\frac1{1-x},1,x,x^2,\dots$ from $(-1,1)$ to
+$\R$ form an independent set.
 \end{joexercise}
 \solutionhead
-(a) A linear combination has finitely many terms; the series is a limit
-of finite sums. (b) Suppose $c/(1-x)+p(x)=0$ on $(-1,1)$ with $p$ a
-polynomial. Then $c+(1-x)p(x)=0$ at infinitely many points, so it is the
-zero polynomial; at $x=1$ this gives $c=0$, then $(1-x)p=0$ gives $p=0$,
-and the monomials are independent.
+\jpart{a} A linear combination has finitely many terms. The series has
+infinitely many: its value is the limit of finite sums.
+
+\jpart{b} A linear relation between finitely many of these functions has the
+form
+\[
+  \frac c{1-x}+p(x)=0\quad\text{for all }x\in(-1,1),\qquad
+  p(x)=a_0+a_1x+\dots+a_mx^m.
+\]
+We show that $c=0$ and that every $a_k$ is $0$.
+
+\emph{Step 1: $c=0$.} Multiplying by $1-x$ gives $c+(1-x)p(x)=0$ for all
+$x\in(-1,1)$. The left side is a polynomial with infinitely many roots; hence
+it is the zero polynomial, and it vanishes at every real $x$. At $x=1$ this
+gives $c=0$.
+
+\emph{Step 2: $a_0=\dots=a_m=0$.} Now $p(x)=0$ for all $x\in(-1,1)$. So $p$
+also has infinitely many roots; therefore $p$ is the zero polynomial, and all
+its coefficients are $0$.
 
 \begin{joexercise}{1.1.15}{}
-The Pauli matrices $I,X,Y,Z$ form a basis of the real space
-$\mathcal M^H_2$ of Hermitian $2\times2$ matrices.
+Show that the Pauli matrices
+\[
+  I=\begin{bmatrix}1&0\\0&1\end{bmatrix},\quad
+  X=\begin{bmatrix}0&1\\1&0\end{bmatrix},\quad
+  Y=\begin{bmatrix}0&-i\\i&0\end{bmatrix},\quad
+  Z=\begin{bmatrix}1&0\\0&-1\end{bmatrix}
+\]
+form a basis of $\mathcal M_2^H$, the real vector space of the Hermitian
+$2\times2$ matrices.
 \end{joexercise}
 \solutionhead
-They are Hermitian. A Hermitian matrix is
-$\begin{bsmallmatrix}a&b-ci\\b+ci&d\end{bsmallmatrix}$ with $a,b,c,d$
-real, and equals $\frac{a+d}2I+bX+cY+\frac{a-d}2Z$, with
-$X=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$,
-$Y=\begin{bsmallmatrix}0&-i\\i&0\end{bsmallmatrix}$,
-$Z=\begin{bsmallmatrix}1&0\\0&-1\end{bsmallmatrix}$. They are
-independent over $\C$, hence over $\R$.
+The four matrices are Hermitian. For real $t,b,c,s$,
+\begin{equation}
+  tI+bX+cY+sZ=\begin{bmatrix}t+s&b-ci\\b+ci&t-s\end{bmatrix}.
+  \label{jo1:eq:pauli}
+\end{equation}
+
+\emph{Span.} A Hermitian matrix has real diagonal entries $a$, $d$, and its
+entry $(1,2)$ is the conjugate of its entry $(2,1)$, which we write $b+ci$ with
+$b,c$ real. With $t=\frac{a+d}2$ and $s=\frac{a-d}2$, the matrix
+\eqref{jo1:eq:pauli} is this Hermitian matrix:
+\[
+  \begin{bmatrix}a&b-ci\\b+ci&d\end{bmatrix}
+  =\frac{a+d}2I+bX+cY+\frac{a-d}2Z.
+\]
+
+\emph{Independence.} If the matrix \eqref{jo1:eq:pauli} is $0$, then
+$t+s=t-s=0$, so $t=s=0$; and $b+ci=0$ with $b$, $c$ real, so $b=c=0$.
 
 \begin{joexercise}{1.1.16}{}
-In $\F^{\mathbb N}$: the $e_j$ form a basis of $c_{00}$ (finitely
-supported sequences) but not of $\F^{\mathbb N}$.
+In $\F^{\mathbb N}$, let $e_j$ be the sequence with $1$ at place $j$ and $0$
+elsewhere. Show that $\{e_1,e_2,\dots\}$ is
+\jpart{a} a basis of $c_{00}$, the space of the sequences with only finitely
+many non-zero entries;
+\jpart{b} not a basis of $\F^{\mathbb N}$.
 \end{joexercise}
 \solutionhead
-A finitely supported sequence is the finite combination
-$\sum_jx_je_j$ over its support, and $\sum_{j\le N}c_je_j=0$ forces all
-$c_j=0$. The sequence $(1,1,1,\dots)$ is not a finite combination of the
-$e_j$.
+\jpart{a} \emph{Span.} Let $x=(x_1,x_2,\dots)\in c_{00}$, with $x_j=0$ for
+$j>N$. Then $x=x_1e_1+\dots+x_Ne_N$, a finite linear combination.
+
+\emph{Independence.} The entry of $c_1e_1+\dots+c_Ne_N$ at place $j\le N$ is
+$c_j$. So if this combination is the zero sequence, then every $c_j$ is $0$.
+
+\jpart{b} A finite combination of the $e_j$ has only finitely many non-zero
+entries. So the sequence $(1,1,1,\dots)$ is not in their span: they do not span
+$\F^{\mathbb N}$.
 
 \begin{joexercise}{1.1.18}{}
-$\spn(B\cap C)\subseteq\spn B\cap\spn C$; examples of equality and of
-strict inclusion.
+Let $B,C\subseteq V$.
+\jpart{a} Show that $\spn(B\cap C)\subseteq\spn B\cap\spn C$.
+\jpart{b} Give an example of equality and an example of strict inclusion.
 \end{joexercise}
 \solutionhead
-$B\cap C$ lies in $B$ and in $C$, so its span lies in both spans.
-Equality: $B=C$. Strict: in $\R$, $B=\{1\}$ and $C=\{2\}$ give
-$\spn(B\cap C)=\{0\}$ but $\spn B\cap\spn C=\R$.
+\jpart{a} $B\cap C\subseteq B$, so $\spn(B\cap C)\subseteq\spn B$ by
+Exercise~1.1.4(c). In the same way, $B\cap C\subseteq C$ gives
+$\spn(B\cap C)\subseteq\spn C$. So $\spn(B\cap C)$ lies in both spans.
+
+\jpart{b} \emph{Equality:} $B=C$; then both sides are $\spn B$.
+
+\emph{Strict inclusion:} in $\R^2$, let $B=\{(1,0),(0,1)\}$ and
+$C=\{(1,0),(1,1)\}$. Both sets span $\R^2$, so
+\[
+  \spn B\cap\spn C=\R^2,\qquad\text{but}\qquad
+  \spn(B\cap C)=\spn\{(1,0)\}
+\]
+is only the $x$-axis.
 
 \subsection*{Section 1.2}
 
 \solvedbyjohnston{452}{1.2.1(a, c), 1.2.2(b, d, f, h, j, l), 1.2.3(b, d, f),
 1.2.4(a, c, e, g, i), 1.2.5(b, d), 1.2.6(b, d), 1.2.8, 1.2.10(b), 1.2.12,
-1.2.13, 1.2.15, 1.2.18, 1.2.21--1.2.25, 1.2.27, 1.2.28, 1.2.30--1.2.32}
+1.2.13, 1.2.15, 1.2.18, 1.2.21--1.2.25, 1.2.27, 1.2.28, 1.2.30--1.2.32,
+1.2.34--1.2.36}
 
 \begin{joexercise}{1.2.1}{the other parts}
-Coordinates of (b) $2x^2+3$ in $\{x^2+1,x+1,x^2-x+1\}$; (d)
-$\begin{bsmallmatrix}1&2\\3&4\end{bsmallmatrix}$ in
-$\{\begin{bsmallmatrix}0&1\\1&1\end{bsmallmatrix},
-\begin{bsmallmatrix}1&0\\1&1\end{bsmallmatrix},
-\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix},
-\begin{bsmallmatrix}1&1\\1&0\end{bsmallmatrix}\}$.
+Find the coordinate vector of $v$ in the basis $B$.
+\jpart{b} $v=2x^2+3$, $B=\{x^2+1,\,x+1,\,x^2-x+1\}\subset\mathcal P^2$;
+\jpart{d} $v=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ in $\mathcal M_2$, with
+\[
+  B=\left\{\begin{bmatrix}0&1\\1&1\end{bmatrix},
+  \begin{bmatrix}1&0\\1&1\end{bmatrix},
+  \begin{bmatrix}1&1\\0&1\end{bmatrix},
+  \begin{bmatrix}1&1\\1&0\end{bmatrix}\right\}.
+\]
 \end{joexercise}
 \solutionhead
-(b) $a(x^2+1)+b(x+1)+c(x^2-x+1)$: comparing coefficients, $a+c=2$,
-$b-c=0$, $a+b+c=3$, so $(a,b,c)=(1,1,1)$.
-(d) Entry by entry, $b+c+d=1$, $a+c+d=2$, $a+b+d=3$, $a+b+c=4$. Adding,
-$a+b+c+d=\frac{10}3$, so $(a,b,c,d)=(\frac73,\frac43,\frac13,-\frac23)$.
+\jpart{b} We look for $a,b,c$ with $a(x^2+1)+b(x+1)+c(x^2-x+1)=2x^2+3$. The
+coefficients of $x^2$, $x$ and $1$ give
+\[
+  a+c=2,\qquad b-c=0,\qquad a+b+c=3.
+\]
+The first and the third equation give $b=1$; then $c=1$ and $a=1$. So
+$[v]_B=(1,1,1)$.
+
+\jpart{d} We look for $a,b,c,d$ such that $a,b,c,d$ times the four matrices add
+up to $v$. The entries $(1,1)$, $(1,2)$, $(2,1)$, $(2,2)$ give
+\[
+  b+c+d=1,\qquad a+c+d=2,\qquad a+b+d=3,\qquad a+b+c=4.
+\]
+Adding the four equations gives $3(a+b+c+d)=10$, so $a+b+c+d=\frac{10}3$.
+Subtracting each equation from this one gives in turn
+\[
+  a=\tfrac{10}3-1=\tfrac73,\quad b=\tfrac{10}3-2=\tfrac43,\quad
+  c=\tfrac{10}3-3=\tfrac13,\quad d=\tfrac{10}3-4=-\tfrac23.
+\]
+So $[v]_B=\bigl(\frac73,\frac43,\frac13,-\frac23\bigr)$.
 
 \begin{joexercise}{1.2.2}{the other parts}
-A basis and the dimension of (a) $\mathcal M^S_2$; (c) $\mathcal
-M^{sS}_2$; (e) $\mathcal M^H_2$; (g) $\{f\in\mathcal P^2:f(0)=0\}$; (i)
-$\{f\in\mathcal P^4:f(0)=f(1)=0\}$; (k)
-$\spn\{(0,1,1),(1,2,-1),(-1,-1,2)\}$.
+Find a basis and the dimension of
+\jpart{a} $\mathcal M^S_2$ (symmetric matrices);
+\jpart{c} $\mathcal M^{sS}_2$ (skew-symmetric matrices);
+\jpart{e} $\mathcal M^H_2$ (Hermitian matrices);
+\jpart{g} $\{f\in\mathcal P^2:f(0)=0\}$;
+\jpart{i} $\{f\in\mathcal P^4:f(0)=f(1)=0\}$;
+\jpart{k} $\spn\{(0,1,1),(1,2,-1),(-1,-1,2)\}$.
 \end{joexercise}
 \solutionhead
-(a) $E_{11},E_{22},E_{12}+E_{21}$: dimension $3$. (c) $E_{12}-E_{21}$:
-dimension $1$. (e) The Pauli matrices (1.1.15): dimension $4$ over $\R$.
-(g) $x,x^2$: dimension $2$. (i) The space is $x(x-1)\mathcal P^2$ (both
-roots divide $f$), with basis $x(x-1),x^2(x-1),x^3(x-1)$: dimension $3$.
-(k) $(-1,-1,2)=(0,1,1)-(1,2,-1)$, and the first two are independent:
-dimension $2$.
+\jpart{a} A symmetric matrix is
+\[
+  \begin{bmatrix}a&b\\b&d\end{bmatrix}
+  =aE_{1,1}+b(E_{1,2}+E_{2,1})+dE_{2,2},
+\]
+with exactly one choice of $a,b,d$. So $E_{1,1},\ E_{1,2}+E_{2,1},\ E_{2,2}$ is
+a basis, and the dimension is $3$.
+
+\jpart{c} A skew-symmetric matrix has diagonal $0$ (as $a_{ii}=-a_{ii}$) and
+$a_{21}=-a_{12}$: it is $a_{12}(E_{1,2}-E_{2,1})$. So $E_{1,2}-E_{2,1}$ is a
+basis, and the dimension is $1$.
+
+\jpart{e} The Pauli matrices $I,X,Y,Z$ are a basis (Exercise~1.1.15). The
+dimension is $4$, over $\R$.
+
+\jpart{g} $f=a+bx+cx^2$ has $f(0)=a$, so the space is $\{bx+cx^2:b,c\in\R\}$.
+A basis is $x,x^2$; the dimension is $2$.
+
+\jpart{i} \emph{Step 1: the space is $\{x(x-1)g:g\in\mathcal P^2\}$.} If
+$f(0)=0$, then $f=xh$ with $\deg h\le3$. If moreover $0=f(1)=h(1)$, then
+$h=(x-1)g$ with $\deg g\le2$. Conversely, $x(x-1)g$ has degree at most $4$ and
+vanishes at $0$ and at $1$.
+
+\emph{Step 2: a basis.} Writing $g=a+bx+cx^2$, the space is the span of
+\[
+  x(x-1),\qquad x^2(x-1),\qquad x^3(x-1).
+\]
+They are independent: if $x(x-1)(a+bx+cx^2)$ is the zero polynomial, then
+$a+bx+cx^2$ vanishes for all $x\ne0,1$, which is only possible if
+$a=b=c=0$. So the three polynomials are a basis, and the dimension is $3$.
+
+\jpart{k} The third vector is redundant, since
+\[
+  (0,1,1)-(1,2,-1)=(-1,-1,2).
+\]
+The first two are independent, as neither is a multiple of the other. So
+$(0,1,1),(1,2,-1)$ is a basis, and the dimension is $2$.
 
 \begin{joexercise}{1.2.3}{the other parts}
-Linear or not? (a) reversing the coordinates on $\R^n$; (c) $A\mapsto
-A^{-1}$; (e) $A\mapsto BAB^*$; (g) $f\mapsto f(0)+f(1)x+f(2)x^2$ on
-$\mathcal P^2$.
+Are these functions linear transformations?
+\jpart{a} $T(v_1,v_2,\dots,v_n)=(v_n,v_{n-1},\dots,v_1)$ on $\R^n$;
+\jpart{c} matrix inversion, $\operatorname{Inv}(A)=A^{-1}$ on $\mathcal M_n$;
+\jpart{e} $T_B(A)=BAB^*$ from $\mathcal M_n$ to $\mathcal M_m$, for a fixed
+$B\in\mathcal M_{m,n}$;
+\jpart{g} $T(f)=f(0)+f(1)x+f(2)x^2$ on $\mathcal P^2$.
 \end{joexercise}
 \solutionhead
-(a) Linear. (c) Not linear: it is not defined on singular matrices, and
-$(2I)^{-1}=\frac12I\ne2I^{-1}$. (e) Linear: $B(A+cA')B^*=BAB^*+cBA'B^*$.
-(g) Linear, since evaluation at a point is linear.
+\jpart{a} Yes. The entry of $T(v+cw)$ at place $j$ is $v_{n+1-j}+cw_{n+1-j}$,
+which is the entry of $T(v)+cT(w)$ at place $j$.
+
+\jpart{c} No. The function is not even defined on all of $\mathcal M_n$: the
+matrix $0$ has no inverse. On the invertible matrices it does not respect
+multiples either: $(2I)^{-1}=\frac12I$, while $2I^{-1}=2I$.
+
+\jpart{e} Yes: for $A_1,A_2\in\mathcal M_n$ and a scalar $c$,
+\[
+  B(A_1+cA_2)B^*=BA_1B^*+cBA_2B^*.
+\]
+
+\jpart{g} Yes. Evaluation at a point respects sums and multiples, so
+\[
+  T(f+cg)=\sum_{k=0}^2(f+cg)(k)x^k
+  =\sum_{k=0}^2f(k)x^k+c\sum_{k=0}^2g(k)x^k=T(f)+cT(g).
+\]
 
 \begin{joexercise}{1.2.4}{the other parts}
-True or false? (b) $\dim\mathcal M_{3,4}=12$. (d) If $4$ vectors span
-$V$, any $6$ vectors of $V$ are dependent. (f) A spanning list is a basis.
-(h) $\tr A=\tr A\tp$. (j) $D$ is invertible on $\mathcal P^5$.
+True or false?
+\jpart{b} $\mathcal M_{3,4}$ has dimension $12$.
+\jpart{d} If $4$ vectors span $V$, then every set of $6$ vectors of $V$ is
+dependent.
+\jpart{f} If $\spn(v_1,\dots,v_n)=V$, then $\{v_1,\dots,v_n\}$ is a basis of
+$V$.
+\jpart{h} $\tr A=\tr A\tp$ for all $A\in\mathcal M_n$.
+\jpart{j} Differentiation $D\colon\mathcal P^5\to\mathcal P^5$ is invertible.
 \end{joexercise}
 \solutionhead
-(b) True. (d) True: $\dim V\le4$ (Theorem~\bookref{dimension:thm:replacement}).
-(f) False: $\{e_1,e_2,e_1+e_2\}$ spans $\R^2$. (h) True: same diagonal.
-(j) False: $D1=0$.
+\jpart{b} True: the matrices $E_{i,j}$ with $1\le i\le3$, $1\le j\le4$ are a
+basis, and there are $3\cdot4=12$ of them.
+
+\jpart{d} True: an independent list is at most as long as a spanning list
+(Theorem~\bookref{dimension:thm:replacement}), so an independent set of $V$ has
+at most $4$ elements.
+
+\jpart{f} False: $(1,0),(0,1),(1,1)$ span $\R^2$, but they are dependent.
+
+\jpart{h} True: $A$ and $A\tp$ have the same diagonal entries.
+
+\jpart{j} False: $D(1)=0=D(0)$, so $D$ is not injective.
 
 \begin{joexercise}{1.2.5}{the other parts}
-$P_{C\leftarrow B}$ for (a) $B=\{1+2x,2-x^2,1+x+2x^2\}$,
-$C=\{1,x,x^2\}$; (c) $B=\{1-x,2+x+x^2,1-x^2\}$,
-$C=\{x+3x^2,x,1-x+x^2\}$; (e) $B=\{I,\begin{bsmallmatrix}1&1\\0&1
-\end{bsmallmatrix},\begin{bsmallmatrix}1&0\\1&1\end{bsmallmatrix},
-\begin{bsmallmatrix}1&1\\1&0\end{bsmallmatrix}\}$ and $C$ the Pauli
-matrices $I,X,Y,Z$.
+Find the change-of-basis matrix $P_{C\leftarrow B}$ for
+\jpart{a} $B=\{1+2x,\,2-x^2,\,1+x+2x^2\}$, $C=\{1,x,x^2\}$;
+\jpart{c} $B=\{1-x,\,2+x+x^2,\,1-x^2\}$, $C=\{x+3x^2,\,x,\,1-x+x^2\}$;
+\jpart{e} $C=\{I,X,Y,Z\}$ (the Pauli matrices, Exercise~1.1.15) and
+\[
+  B=\left\{\begin{bmatrix}1&0\\0&1\end{bmatrix},
+  \begin{bmatrix}1&1\\0&1\end{bmatrix},
+  \begin{bmatrix}1&0\\1&1\end{bmatrix},
+  \begin{bmatrix}1&1\\1&0\end{bmatrix}\right\}.
+\]
 \end{joexercise}
 \solutionhead
-The columns are the coordinates $[b_j]_C$. (a) Read off directly:
-$\begin{bsmallmatrix}1&2&1\\2&0&1\\0&-1&2\end{bsmallmatrix}$.
-(c) Solving three small systems,
-$\begin{bsmallmatrix}-1/3&-1/3&-2/3\\1/3&10/3&5/3\\1&2&1
-\end{bsmallmatrix}$; for instance $1-x=-\frac13(x+3x^2)+\frac13x+
-(1-x+x^2)$. (e) With $\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}=
-\frac{a+d}2I+\frac{b+c}2X+\frac{i(b-c)}2Y+\frac{a-d}2Z$,
+If $B=\{v_1,\dots,v_n\}$, column $j$ of $P_{C\leftarrow B}$ contains the
+coordinates $[v_j]_C$.
+
+\jpart{a} The coordinates in $C=\{1,x,x^2\}$ are the coefficients:
+\[
+  P_{C\leftarrow B}=\begin{bmatrix}1&2&1\\2&0&1\\0&-1&2\end{bmatrix}.
+\]
+
+\jpart{c} \emph{Step 1: the coordinates of any polynomial.} We solve
+\[
+  \alpha(x+3x^2)+\beta x+\gamma(1-x+x^2)=p+qx+rx^2.
+\]
+The coefficients of $1$, $x$, $x^2$ give $\gamma=p$, $\alpha+\beta-\gamma=q$
+and $3\alpha+\gamma=r$. Hence
+\[
+  \alpha=\frac{r-p}3,\qquad \beta=q+p-\alpha,\qquad \gamma=p.
+\]
+
+\emph{Step 2: the three vectors of $B$.}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+vector & $p$ & $q$ & $r$ & $\alpha$ & $\beta$ & $\gamma$ \\
+\midrule
+$1-x$ & $1$ & $-1$ & $0$ & $-1/3$ & $1/3$ & $1$ \\
+$2+x+x^2$ & $2$ & $1$ & $1$ & $-1/3$ & $10/3$ & $2$ \\
+$1-x^2$ & $1$ & $0$ & $-1$ & $-2/3$ & $5/3$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The triples $(\alpha,\beta,\gamma)$ give the columns:
+\[
+  P_{C\leftarrow B}=\frac13
+  \begin{bmatrix}-1&-1&-2\\1&10&5\\3&6&3\end{bmatrix}.
+\]
+
+\jpart{e} \emph{Step 1: the coordinates of any matrix.} The equation
+\[
+  tI+uX+vY+sZ=\begin{bmatrix}t+s&u-iv\\u+iv&t-s\end{bmatrix}
+  =\begin{bmatrix}a&b\\c&d\end{bmatrix}
+\]
+gives $t+s=a$, $t-s=d$, $u-iv=b$, $u+iv=c$. Hence
+\[
+  t=\frac{a+d}2,\qquad u=\frac{b+c}2,\qquad v=\frac{c-b}{2i}=\frac{i(b-c)}2,
+  \qquad s=\frac{a-d}2.
+\]
+
+\emph{Step 2: the four matrices of $B$.} Their entries $(a,b,c,d)$ are
+$(1,0,0,1)$, $(1,1,0,1)$, $(1,0,1,1)$, $(1,1,1,0)$, so
 \[
   P_{C\leftarrow B}=\begin{bmatrix}1&1&1&1/2\\0&1/2&1/2&1\\
   0&i/2&-i/2&0\\0&0&0&1/2\end{bmatrix}.
 \]
-(Checked by computer.)
 
 \begin{joexercise}{1.2.6}{the other parts}
-Standard matrices of (a) $T(v)=(v_1-v_2+2v_3,2v_1-3v_2+v_3)$; (c)
-$T(f)=\int_1^xf(t)\dd t$ from $\mathcal P^2$ (basis $1,x,x^2$) to
-$\mathcal P^3$ (basis $1,x,x^2,x^3$).
+Find the standard matrix $[T]_{D\leftarrow B}$ of
+\jpart{a} $T(v)=(v_1-v_2+2v_3,\,2v_1-3v_2+v_3)$ from $\R^3$ to $\R^2$, in the
+standard bases;
+\jpart{c} $T(f)(x)=\int_1^xf(t)\dd t$ from $\mathcal P^2$ to $\mathcal P^3$,
+with $B=\{1,x,x^2\}$ and $D=\{1,x,x^2,x^3\}$.
 \end{joexercise}
 \solutionhead
-(a) $\begin{bsmallmatrix}1&-1&2\\2&-3&1\end{bsmallmatrix}$.
-(c) $T1=x-1$, $Tx=\frac{x^2-1}2$, $Tx^2=\frac{x^3-1}3$, so the matrix is
-$\begin{bsmallmatrix}-1&-1/2&-1/3\\1&0&0\\0&1/2&0\\0&0&1/3
-\end{bsmallmatrix}$.
+Column $j$ contains the coordinates in $D$ of the image of vector number $j$ of
+$B$.
+
+\jpart{a} $T(e_1)=(1,2)$, $T(e_2)=(-1,-3)$ and $T(e_3)=(2,1)$, so
+\[
+  [T]_{D\leftarrow B}=\begin{bmatrix}1&-1&2\\2&-3&1\end{bmatrix}.
+\]
+
+\jpart{c} The images of $1$, $x$, $x^2$ are
+\[
+  \int_1^x\!1\dd t=x-1,\qquad
+  \int_1^x\!t\dd t=\frac{x^2-1}2,\qquad
+  \int_1^x\!t^2\dd t=\frac{x^3-1}3,
+\]
+so
+\[
+  [T]_{D\leftarrow B}=\begin{bmatrix}-1&-1/2&-1/3\\1&0&0\\0&1/2&0\\0&0&1/3
+  \end{bmatrix}.
+\]
 
 \begin{joexercise}{1.2.7}{}
-The dimension of $\C^n$ over $\C$ and over $\R$.
+What is the dimension of $\C^n$ over $\C$? Over $\R$?
 \end{joexercise}
 \solutionhead
-$n$ over $\C$ (basis $e_1,\dots,e_n$) and $2n$ over $\R$ (basis
-$e_1,ie_1,\dots,e_n,ie_n$).
+\emph{Over $\C$} it is $n$: the standard basis $e_1,\dots,e_n$ has $n$ vectors.
+
+\emph{Over $\R$} it is $2n$. Write the entries of $z\in\C^n$ as
+$z_k=a_k+ib_k$ with $a_k,b_k\in\R$. Then
+\[
+  z=\sum_{k=1}^na_ke_k+\sum_{k=1}^nb_k(ie_k),
+\]
+and the real numbers $a_k$, $b_k$ are determined by $z$. So the $2n$ vectors
+$e_1,ie_1,\dots,e_n,ie_n$ are a basis over $\R$.
 
 \begin{joexercise}{1.2.9}{}
-For $C=\{1+x,1+x+x^2,x+x^2\}$, find $B$ with
-$P_{C\leftarrow B}=\begin{bsmallmatrix}1&1&2\\1&2&1\\2&1&1
-\end{bsmallmatrix}$.
+Let $C=\{1+x,\,1+x+x^2,\,x+x^2\}$, a basis of $\mathcal P^2$. Find a basis $B$
+of $\mathcal P^2$ with
+\[
+  P_{C\leftarrow B}=\begin{bmatrix}1&1&2\\1&2&1\\2&1&1\end{bmatrix}.
+\]
 \end{joexercise}
 \solutionhead
-Column $j$ gives the coordinates of $b_j$ in $C$:
-$b_1=(1+x)+(1+x+x^2)+2(x+x^2)=2+4x+3x^2$, $b_2=3+4x+3x^2$,
-$b_3=3+4x+2x^2$. The matrix has determinant $-4\ne0$, so $B$ is a basis.
+Column $j$ contains the coordinates of $b_j$ in $C$. So necessarily
+\begin{align*}
+  b_1&=(1+x)+(1+x+x^2)+2(x+x^2)=2+4x+3x^2,\\
+  b_2&=(1+x)+2(1+x+x^2)+(x+x^2)=3+4x+3x^2,\\
+  b_3&=2(1+x)+(1+x+x^2)+(x+x^2)=3+4x+2x^2.
+\end{align*}
+
+\emph{$B$ is a basis.} The determinant of the given matrix is
+\[
+  1(2\cdot1-1\cdot1)-1(1\cdot1-1\cdot2)+2(1\cdot1-2\cdot2)=1+1-6=-4\ne0.
+\]
+So the coordinate vectors of $b_1,b_2,b_3$ in $C$ form a basis of $\R^3$;
+therefore $b_1,b_2,b_3$ form a basis of $\mathcal P^2$ (Exercise~1.2.23).
 
 \begin{joexercise}{1.2.10}{the other parts}
-With the matrix of $D$: (a) $\int(e^{-x}+2xe^{-x})\dd x$; (c) $\int
-x\sin x\dd x$.
+Compute with the standard matrix of differentiation, as in Example~1.2.15:
+\jpart{a} $\int(e^{-x}+2xe^{-x})\dd x$;
+\jpart{c} $\int x\sin x\dd x$.
 \end{joexercise}
 \solutionhead
-(a) On $\spn(e^{-x},xe^{-x})$, $D(ae^{-x}+bxe^{-x})=(b-a)e^{-x}-bxe^{-x}$;
-equal to $e^{-x}+2xe^{-x}$ for $b=-2$, $a=-3$. So the integral is
-$-(3+2x)e^{-x}+C$. (c) On $\spn(\sin x,\cos x,x\sin x,x\cos x)$,
-$D(a\sin x+b\cos x+cx\sin x+dx\cos x)=(c-b)\sin x+(a+d)\cos x+
-cx\cos x-dx\sin x$; equal to $x\sin x$ for $d=-1$, $c=b=0$, $a=1$. So the
-integral is $\sin x-x\cos x+C$.
+\jpart{a} On the span of the independent functions $e^{-x},\ xe^{-x}$ (in this
+order), $D(e^{-x})=-e^{-x}$ and $D(xe^{-x})=e^{-x}-xe^{-x}$, so
+\[
+  [D]=\begin{bmatrix}-1&1\\0&-1\end{bmatrix},\qquad
+  [D]^{-1}=\begin{bmatrix}-1&-1\\0&-1\end{bmatrix}.
+\]
+The function to integrate has coordinates $(1,2)$, and
+\[
+  \begin{bmatrix}-1&-1\\0&-1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}
+  =\begin{bmatrix}-3\\-2\end{bmatrix}.
+\]
+Thus
+\[
+  \int(e^{-x}+2xe^{-x})\dd x=-3e^{-x}-2xe^{-x}+C.
+\]
+
+\jpart{c} Take the functions $\sin x,\ \cos x,\ x\sin x,\ x\cos x$. Their
+derivatives are $\cos x$, $-\sin x$, $\sin x+x\cos x$ and $\cos x-x\sin x$. So
+\[
+  [D]=\begin{bmatrix}0&-1&1&0\\1&0&0&1\\0&0&0&-1\\0&0&1&0\end{bmatrix}.
+\]
+We need a function with coordinates $(a,b,c,d)$ whose derivative is
+$x\sin x$, with coordinates $(0,0,1,0)$. The four rows give
+\[
+  -b+c=0,\qquad a+d=0,\qquad -d=1,\qquad c=0.
+\]
+So $d=-1$, $c=0$, $b=0$ and $a=1$. Hence
+\[
+  \int x\sin x\dd x=\sin x-x\cos x+C.
+\]
 
 \begin{joexercise}{1.2.11}{}
-For the transpose map $T$ on $\mathcal M_2$: compute $[T]^2$, and explain
-it without computing.
+Let $T$ be the transpose map on $\mathcal M_2$.
+\jpart{a} Compute $[T]^2$ from the matrix of Example~1.2.10.
+\jpart{b} Explain the answer without computing $[T]$.
 \end{joexercise}
 \solutionhead
-In the basis $E_{11},E_{12},E_{21},E_{22}$, $[T]$ swaps the middle two
-coordinates, and $[T]^2=I_4$. Without computing: $T\circ T=I$, so
-$[T]^2=[T^2]=[I]=I$.
+\jpart{a} In the basis $E_{1,1},E_{1,2},E_{2,1},E_{2,2}$, the map $T$ exchanges
+the two middle vectors and fixes the other two:
+\[
+  [T]=\begin{bmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{bmatrix},
+  \qquad [T]^2=I_4.
+\]
+
+\jpart{b} $(A\tp)\tp=A$ says that $T\circ T$ is the identity map. The standard
+matrix of a composite is the product of the standard matrices
+(Theorem~1.2.7), so $[T]^2=[T\circ T]=I_4$.
 
 \begin{joexercise}{1.2.14}{}
-Why the transpose $\mathcal M_{2,3}\to\mathcal M_{3,2}$ has no
-eigenvalues.
+Why does the transpose map $T\colon\mathcal M_{2,3}\to\mathcal M_{3,2}$ have no
+eigenvalues or eigenvectors, although its standard matrix has some?
 \end{joexercise}
 \solutionhead
-$Tv=\lambda v$ compares $Tv\in\mathcal M_{3,2}$ with $\lambda v\in
-\mathcal M_{2,3}$; eigenvalues are only defined for maps of a space to
-itself.
+An eigenvector is a $V\ne0$ with $T(V)=\lambda V$. Here $T(V)$ is a
+$3\times2$ matrix and $\lambda V$ a $2\times3$ matrix, so the equation has no
+meaning. Eigenvalues are defined only for maps of a space to itself.
+
+The standard matrix of $T$ is a $6\times6$ matrix, which does act on one space,
+$\F^6$. An eigenvector of this matrix only says that the coordinates of $T(V)$
+in the basis of $\mathcal M_{3,2}$ are $\lambda$ times those of $V$ in the
+basis of $\mathcal M_{2,3}$: it depends on the choice of two unrelated bases.
 
 \begin{joexercise}{1.2.16}{}
-$D^r(\sin x)$ and $D^r(\cos x)$ for real $r$, generalising Example 1.2.19.
+Find a formula for $D^r(\sin x)$ and $D^r(\cos x)$ for every real $r$, as in
+Example~1.2.19 ($r=\frac12$).
 \end{joexercise}
 \solutionhead
-In the basis $\sin x,\cos x$, $D$ acts as the rotation by $\pi/2$, so
-define $D^r$ as the rotation by $\theta=r\pi/2$. Its columns give
-$D^r\sin x=\cos\theta\sin x+\sin\theta\cos x=\sin(x+r\pi/2)$ and
-$D^r\cos x=-\sin\theta\sin x+\cos\theta\cos x=\cos(x+r\pi/2)$. For $r=1$
-these are $\cos x$ and $-\sin x$.
+In the basis $\sin x,\cos x$ of $\spn\{\sin x,\cos x\}$, $D(\sin x)=\cos x$ and
+$D(\cos x)=-\sin x$, so $[D]$ is the matrix of the rotation of the plane by
+$\pi/2$. We let $D^r$ be the map whose matrix is that of the rotation by
+$\theta=r\pi/2$:
+\[
+  [D^r]=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+  \end{bmatrix},\qquad \theta=\frac{r\pi}2.
+\]
+Rotations compose by adding their angles, so $D^rD^s=D^{r+s}$ and, for
+$r=1$, $D^1=D$: the notation is justified.
+
+The two columns give, with the addition formulas,
+\begin{align*}
+  D^r(\sin x)&=\cos\theta\sin x+\sin\theta\cos x
+    =\sin\Bigl(x+\frac{r\pi}2\Bigr),\\
+  D^r(\cos x)&=-\sin\theta\sin x+\cos\theta\cos x
+    =\cos\Bigl(x+\frac{r\pi}2\Bigr).
+\end{align*}
+
+For $r=1$ these are $\cos x$ and $-\sin x$. For $r=\frac12$ they are
+$\frac1{\sqrt2}(\sin x+\cos x)$ and $\frac1{\sqrt2}(\cos x-\sin x)$, as in the
+example.
 
 \begin{joexercise}{1.2.17}{}
-For differentiation $D$: an eigenvector for $1$; every real $\lambda$ is
-an eigenvalue.
+Let $D$ be differentiation.
+\jpart{a} Find an eigenvector for the eigenvalue $1$.
+\jpart{b} Show that every $\lambda\in\R$ is an eigenvalue.
 \end{joexercise}
 \solutionhead
-$De^{\lambda x}=\lambda e^{\lambda x}$, and $e^{\lambda x}\ne0$; $\lambda=1$
-gives $e^x$.
+We let $D$ act on the space of infinitely differentiable functions, which it
+maps to itself (see the box on p.~\pageref{jo1:box:misprints}).
+
+\jpart{a} $f(x)=e^x$ is not the zero function, and $f'=f$.
+
+\jpart{b} $g(x)=e^{\lambda x}$ is not the zero function, and
+$g'(x)=\lambda e^{\lambda x}$, that is, $Dg=\lambda g$.
 
 \begin{joexercise}{1.2.19}{}
-For $B=\{v_1,\dots,v_n\}\subseteq V$ and $C=\{w_1,\dots,w_n\}\subseteq W$,
-$T(\sum c_iv_i)=\sum c_iw_i$: (a) linear if $B$ is a basis; (b)
-invertible if $C$ is one too; (c) why $B$ must be a basis.
+Let $B=\{v_1,\dots,v_n\}\subset V$ and $C=\{w_1,\dots,w_n\}\subset W$, and let
+\[
+  T(c_1v_1+\dots+c_nv_n)=c_1w_1+\dots+c_nw_n.
+\]
+\jpart{a} If $B$ is a basis of $V$, show that $T$ is a linear transformation.
+\jpart{b} If moreover $C$ is a basis of $W$, show that $T$ is invertible.
+\jpart{c} Why may the definition make no sense if $B$ is not a basis?
 \end{joexercise}
 \solutionhead
-(a) Coordinates in a basis are unique, so $T$ is well defined; it is
-linear because coordinates are
-(Proposition~\bookref{dimension:prop:unique-coordinates}). (b) The same
-formula from $C$ to $B$ is an inverse. (c) If $B$ is dependent, a vector
-has two expressions and the formula can give two values (for instance
-$v_1=v_2$ but $w_1\ne w_2$); if $B$ does not span, $T$ is not defined on
-all of $V$.
+\jpart{a} Every $v\in V$ is a combination $\sum_jc_jv_j$ in exactly one way, so
+the formula gives exactly one value $T(v)$. For $v=\sum_jc_jv_j$,
+$u=\sum_jd_jv_j$ and a scalar $a$, the coordinates of $v+au$ are $c_j+ad_j$, so
+\[
+  T(v+au)=\sum_j(c_j+ad_j)w_j=\sum_jc_jw_j+a\sum_jd_jw_j=T(v)+aT(u).
+\]
+
+\jpart{b} By (a) applied to the basis $C$, the formula
+$S(\sum_jc_jw_j)=\sum_jc_jv_j$ defines a linear map $S\colon W\to V$. Then
+$S(T(v))=v$ for all $v\in V$ and $T(S(w))=w$ for all $w\in W$. Hence $T$ is
+invertible, with inverse $S$.
+
+\jpart{c} \emph{If $B$ does not span $V$}, then $T(v)$ is not defined for the
+vectors $v$ outside $\spn B$.
+
+\emph{If $B$ is dependent}, some vector has two expressions, which can give two
+values. For instance, in $V=W=\R$ let $v_1=1$, $v_2=2$ and $w_1=1$, $w_2=3$.
+Then $2=2v_1=1v_2$, and the formula gives both $T(2)=2w_1=2$ and
+$T(2)=w_2=3$.
 
 \begin{joexercise}{1.2.20}{}
-An invertible $T$ maps independent, spanning, basis lists to lists of the
-same kind; not so for non-invertible $T$.
+Let $T\colon V\to W$ be an invertible linear transformation and
+$B=\{v_1,\dots,v_n\}\subseteq V$. Show that
+\jpart{a} if $B$ is independent, then so is $T(B)=\{T(v_1),\dots,T(v_n)\}$;
+\jpart{b} if $B$ spans $V$, then $T(B)$ spans $W$;
+\jpart{c} if $B$ is a basis of $V$, then $T(B)$ is a basis of $W$.
+\jpart{d} Give an example showing that (a), (b) and (c) all fail for a map that
+is not invertible.
 \end{joexercise}
 \solutionhead
-(a) $\sum c_iTv_i=0$ gives $T(\sum c_iv_i)=0$, so $\sum c_iv_i=0$ and all
-$c_i=0$. (b) Each $w=Tv$ with $v=\sum c_iv_i$, so $w=\sum c_iTv_i$. (c)
-Combine. (d) $T=0\colon\R\to\R$ and $B=\{1\}$: $T(B)=\{0\}$ is neither
-independent nor spanning.
+\jpart{a} Let $\sum_jc_jT(v_j)=0$. By linearity $T(\sum_jc_jv_j)=0=T(0)$. As
+$T$ is injective, $\sum_jc_jv_j=0$; and as $B$ is independent, every $c_j$ is
+$0$.
+
+\jpart{b} Let $w\in W$ and $v=T^{-1}(w)$. As $B$ spans $V$, $v=\sum_jc_jv_j$
+for some scalars $c_j$. Therefore
+\[
+  w=T(v)=\sum_jc_jT(v_j)\in\spn T(B).
+\]
+
+\jpart{c} A basis is independent and spans $V$, so $T(B)$ is independent by (a)
+and spans $W$ by (b).
+
+\jpart{d} Let $T\colon\R\to\R$ be the zero map and $B=\{1\}$, a basis of $\R$.
+Then $T(B)=\{0\}$ is dependent and does not span $\R$. So (a), (b) and (c) fail
+for this $T$.
 
 \begin{joexercise}{1.2.26}{}
-In finite dimension, an independent $B$ extends to a basis, and a
-spanning $B$ contains one.
+Let $V$ be finite-dimensional and $B\subseteq V$.
+\jpart{a} If $B$ is independent, show that there is a basis $C$ of $V$ with
+$B\subseteq C\subseteq V$.
+\jpart{b} If $B$ spans $V$, show that there is a basis $C$ of $V$ with
+$C\subseteq B\subseteq V$.
 \end{joexercise}
 \solutionhead
-Proposition~\bookref{dimension:prop:shrink-extend}.
+(The book: Proposition~\bookref{dimension:prop:shrink-extend}.) Let
+$n=\dim V$. By Theorem~1.2.1, every independent subset of $V$ has at most $n$
+elements.
 
-\begin{joexercise}{1.2.29, 1.2.33}{}
-$P_{C\leftarrow B}=I$ iff $B=C$. The right shift on $\F^{\mathbb N}$ has
-no eigenvalue.
+\jpart{a} Among the independent sets that contain $B$, let $C$ be one with the
+largest number of elements; there is one, since these numbers are at most $n$.
+
+If some $v\in V$ were not in $\spn C$, then $C\cup\{v\}$ would be independent.
+Indeed, let $av+\sum_jc_ju_j=0$ with $u_j\in C$. Then $a=0$, for otherwise
+$v=-a^{-1}\sum_jc_ju_j$ would be in $\spn C$; and then all $c_j=0$, as $C$ is
+independent. But $C\cup\{v\}$ has one element more than $C$: a contradiction.
+
+So $\spn C=V$; therefore $C$ is a basis of $V$ that contains $B$.
+
+\jpart{b} Among the independent subsets of $B$ (the empty set is one), let $C$
+be one with the largest number of elements.
+
+If some $v\in B$ were not in $\spn C$, then $C\cup\{v\}\subseteq B$ would be
+independent, as in (a), with one element more: a contradiction. So
+$B\subseteq\spn C$.
+
+As $\spn C$ is a subspace, it contains $\spn B=V$. Thus $C$ is a basis of $V$
+contained in $B$.
+
+\begin{joexercise}{1.2.29}{}
+Let $B$ and $C$ be (ordered) bases of a finite-dimensional space. Show that
+$P_{C\leftarrow B}=I$ if and only if $B=C$.
 \end{joexercise}
 \solutionhead
-Column $j$ of $P_{C\leftarrow B}$ is $[b_j]_C$, which is $e_j$ iff
-$b_j=c_j$. For the shift, $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)=\lambda x$
-gives $\lambda x_1=0$ and $x_k=\lambda x_{k+1}$. If $\lambda=0$, then
-$x=0$; otherwise $x_1=0$ and by induction every $x_k=0$.
+Let $B=\{v_1,\dots,v_n\}$ and $C=\{w_1,\dots,w_n\}$. Column $j$ of
+$P_{C\leftarrow B}$ contains the coordinates $[v_j]_C$. So
+$P_{C\leftarrow B}=I$ if and only if $[v_j]_C=e_j$ for every $j$.
+
+Now $[v_j]_C=e_j$ says that
+\[
+  v_j=0w_1+\dots+1w_j+\dots+0w_n=w_j.
+\]
+Hence $P_{C\leftarrow B}=I$ if and only if $v_j=w_j$ for every $j$, that is,
+$B=C$ with the same order.
+
+The order matters: for $B=\{e_1,e_2\}$ and $C=\{e_2,e_1\}$ in $\R^2$,
+$P_{C\leftarrow B}=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}\ne I$.
+
+\begin{joexercise}{1.2.33}{}
+Show that the right shift $R(x_1,x_2,x_3,\dots)=(0,x_1,x_2,\dots)$ on
+$\F^{\mathbb N}$ has no eigenvalue, for every field $\F$.
+\end{joexercise}
+\solutionhead
+Let $R(x)=\lambda x$. We show that $x=0$, so that $x$ is not an eigenvector.
+Comparing the entries,
+\[
+  0=\lambda x_1,\qquad x_k=\lambda x_{k+1}\quad(k\ge1).
+\]
+
+\emph{Case $\lambda=0$.} The second equation gives $x_k=0$ for every $k\ge1$.
+
+\emph{Case $\lambda\ne0$.} The first equation gives $x_1=0$. If $x_k=0$, then
+$x_{k+1}=\lambda^{-1}x_k=0$. By induction on $k$, every $x_k$ is $0$.
 
 \subsection*{Section 1.3}
 
@@ -426,127 +933,302 @@ $x=0$; otherwise $x_1=0$ and by induction every $x_k=0$.
 1.3.21, 1.3.22, 1.3.24, 1.3.25, 1.3.27}
 
 \begin{joexercise}{1.3.1}{the other parts}
-Isomorphic or not? (b) $\mathcal M_2(\C)$ and $\mathcal M_2(\R)$; (d) $\R$
-and the positive reals with $x\oplus y=xy$, $c\odot x=x^c$
-(Johnston's Example 1.1.4); (f) $\{A\in\mathcal M_2:\tr A=0\}$ and
-$\mathcal P^2$.
+Are these spaces isomorphic?
+\jpart{b} $\mathcal M_2(\C)$ and $\mathcal M_2(\R)$;
+\jpart{d} $\R$ and the space $W$ of the positive real numbers with the
+operations $x\oplus y=xy$ and $c\odot x=x^c$ (Example~1.1.4);
+\jpart{f} $\{A\in\mathcal M_2:\tr A=0\}$ and $\mathcal P^2$.
 \end{joexercise}
 \solutionhead
-(b) No: an isomorphism needs a common field. Over $\R$, $\mathcal
-M_2(\C)$ has dimension $8$ and $\mathcal M_2(\R)$ dimension $4$; and
-$\mathcal M_2(\R)$ is not a complex space. (d) Yes: $x\mapsto e^x$ is a
-bijection with $e^{x+y}=e^x\oplus e^y$ and $e^{cx}=c\odot e^x$.
-(f) Yes: both have dimension $3$
-(Theorem~\bookref{linear-maps:thm:iso-dim}).
+\jpart{b} No. An isomorphism is a linear map between spaces over the same
+field. With the usual operations the two spaces can only be compared over $\R$,
+since $\mathcal M_2(\R)$ is not closed under multiplication by $i$. Over $\R$
+the dimensions are $8$ and $4$, and isomorphic spaces have the same
+dimension.
+
+\jpart{d} Yes: $T\colon\R\to W$, $T(x)=e^x$, is an isomorphism. It is a
+bijection, with inverse the logarithm $\log$, and it is linear for the
+operations of $W$:
+\[
+  T(x+y)=e^{x+y}=e^xe^y=T(x)\oplus T(y),\qquad
+  T(cx)=e^{cx}=(e^x)^c=c\odot T(x).
+\]
+
+\jpart{f} Yes. A matrix of trace $0$ is
+\[
+  \begin{bmatrix}a&b\\c&-a\end{bmatrix}
+  =a(E_{1,1}-E_{2,2})+bE_{1,2}+cE_{2,1},
+\]
+with exactly one choice of $a,b,c$. So this space has dimension $3$, like
+$\mathcal P^2$; hence they are isomorphic (Theorem~1.3.1; the book:
+Theorem~\bookref{linear-maps:thm:iso-dim}).
 
 \begin{joexercise}{1.3.2}{the other parts}
-Linear forms or not? (b) $v\mapsto v_1$ on $\F^n$; (d) $\det$ on
-$\mathcal M_n$; (f) $g(f)=\cos(f(0))$ on $\mathcal C$.
+Are these functions linear forms?
+\jpart{b} $f(v)=v_1$ on $\F^n$;
+\jpart{d} the determinant $\det\colon\mathcal M_n\to\F$;
+\jpart{f} $g(f)=\cos(f(0))$ on $\mathcal C$, the space of continuous functions.
 \end{joexercise}
 \solutionhead
-(b) Yes. (d) Only for $n=1$: $\det(2I)=2^n$. (f) No: $g(0)=1\ne0$.
+\jpart{b} Yes: $(v+cw)_1=v_1+cw_1$.
+
+\jpart{d} Yes for $n=1$, where $\det[\,a\,]=a$. No for $n\ge2$: the matrices
+$E_{1,1}$ and $I-E_{1,1}$ both have a zero row, so
+\[
+  \det E_{1,1}+\det(I-E_{1,1})=0+0=0,\qquad\text{but}\qquad
+  \det\bigl(E_{1,1}+(I-E_{1,1})\bigr)=\det I=1.
+\]
+
+\jpart{f} No: a linear form maps the zero vector to $0$, but
+$g(0)=\cos0=1$.
 
 \begin{joexercise}{1.3.3}{the other parts}
-Inner products on $\R^2$ or $\mathcal P^2$? (b) $v_1w_1+v_1w_2+v_2w_1+
-v_2w_2$; (c) $3v_1w_1+v_1w_2+v_2w_1+3v_2w_2$; (e)
-$\inner{ax^2+bx+c}{dx^2+ex+f}=ad+be+cf$.
+Are these functions inner products?
+\jpart{b} $\inner vw=v_1w_1+v_1w_2+v_2w_1+v_2w_2$ on $\R^2$;
+\jpart{c} $\inner vw=3v_1w_1+v_1w_2+v_2w_1+3v_2w_2$ on $\R^2$;
+\jpart{e} $\inner{ax^2+bx+c}{dx^2+ex+f}=ad+be+cf$ on $\mathcal P^2$.
 \end{joexercise}
 \solutionhead
-(b) No: it is $(v_1+v_2)(w_1+w_2)$, which vanishes at $v=w=(1,-1)$.
-(c) Yes: it is bilinear and symmetric, and $\inner vv=2v_1^2+2v_2^2+
-(v_1+v_2)^2>0$ for $v\ne0$. (e) Yes: it is the dot product of the
-coefficient vectors.
+\jpart{b} No. It equals $(v_1+v_2)(w_1+w_2)$, so $\inner vv=(v_1+v_2)^2$ is $0$
+for the non-zero vector $v=(1,-1)$.
+
+\jpart{c} Yes. Each term $v_iw_j$ is linear in $w$, so the function is linear
+in $w$. It is symmetric: exchanging $v$ and $w$ exchanges the two middle terms.
+And
+\[
+  \inner vv=3v_1^2+2v_1v_2+3v_2^2=2v_1^2+2v_2^2+(v_1+v_2)^2\ge0,
+\]
+with equality only if $v_1=v_2=0$.
+
+\jpart{e} Yes. It is the dot product $(a,b,c)\cdot(d,e,f)$ of the coefficient
+vectors, and $ax^2+bx+c\mapsto(a,b,c)$ is an isomorphism $\mathcal
+P^2\to\R^3$. So linearity, symmetry and positivity follow from those of the dot
+product; and $a^2+b^2+c^2=0$ only for the zero polynomial.
 
 \begin{joexercise}{1.3.4}{the other parts}
-True or false? (b) $\R^n\cong\C^n$. (d) $v\mapsto v\cdot w$ is a linear
-form on $\R^n$. (f) If $A$ is invertible, so is the bilinear form
-$v\tp Aw$.
+True or false?
+\jpart{b} $\R^n$ is isomorphic to $\C^n$.
+\jpart{d} For $w\in\R^n$, $f_w(v)=v\cdot w$ is a linear form on $\R^n$.
+\jpart{f} If $A\in\mathcal M_n(\R)$ is invertible, then so is the bilinear form
+$f(v,w)=v\tp Aw$.
 \end{joexercise}
 \solutionhead
-(b) False: they are spaces over different fields (and over $\R$, $\C^n$
-has dimension $2n$). (d) True. (f) False: a bilinear form is a map
-$V\times V\to\R$, not a linear map, and it is not injective
-($f(v,0)=0$ for all $v$); ``invertible'' does not apply. (Invertibility of
-$A$ makes the form non-degenerate,
-Proposition~\bookref{forms:prop:nondegenerate}.)
+\jpart{b} False (for $n\ge1$). They are spaces over two fields. Seen as real
+spaces, they have dimensions $n$ and $2n$.
+
+\jpart{d} True: $(v+cu)\cdot w=v\cdot w+c(u\cdot w)$.
+
+\jpart{f} False. The form $f\colon\R^n\times\R^n\to\R$ is not injective:
+$f(v,0)=0$ for every $v$. So it has no inverse.
+
+What the invertibility of $A$ does give is that $f$ is non-degenerate: only
+$v=0$ satisfies $f(v,w)=0$ for all $w$
+(Proposition~\bookref{forms:prop:nondegenerate}).
 
 \begin{joexercise}{1.3.5}{}
-$\C^n$ over $\R$ is isomorphic to $\R^{2n}$.
+Show that $\C^n$, seen as a vector space over $\R$, is isomorphic to
+$\R^{2n}$.
 \end{joexercise}
 \solutionhead
-$(x_1+iy_1,\dots,x_n+iy_n)\mapsto(x_1,y_1,\dots,x_n,y_n)$ is real-linear
-and bijective.
+Let
+\[
+  T\colon\C^n\to\R^{2n},\qquad
+  T(x_1+iy_1,\dots,x_n+iy_n)=(x_1,y_1,\dots,x_n,y_n),\quad x_k,y_k\in\R.
+\]
+
+$T$ is linear over $\R$, because for $c\in\R$ and complex numbers $x+iy$,
+$s+it$ (with $x,y,s,t$ real)
+\[
+  (x+iy)+c(s+it)=(x+cs)+i(y+ct).
+\]
+
+$T$ is bijective, because a complex number is determined by its real and
+imaginary parts, which can be any two real numbers.
+
+(Exercise~1.2.7 gives a second proof: both spaces have dimension $2n$ over
+$\R$.)
 
 \begin{joexercise}{1.3.11}{}
-For $f\in\mathcal C[a,b]$: $\bigl(\frac1{b-a}\int_a^bf\bigr)^2\le
-\frac1{b-a}\int_a^bf^2$.
+Let $a<b$ and $f\in\mathcal C[a,b]$. Show that
+\[
+  \Bigl(\frac1{b-a}\int_a^bf(x)\dd x\Bigr)^2\le
+  \frac1{b-a}\int_a^bf(x)^2\dd x.
+\]
 \end{joexercise}
 \solutionhead
-Cauchy--Schwarz for $\inner fg=\int_a^bfg$ with $g=1$:
-$(\int f)^2\le(b-a)\int f^2$. Divide by $(b-a)^2$.
+Use the Cauchy--Schwarz inequality for the inner product
+$\inner fg=\int_a^bf(x)g(x)\dd x$ on $\mathcal C[a,b]$, with the constant
+function $g=1$:
+\[
+  \Bigl(\int_a^bf(x)\dd x\Bigr)^2=\inner f1^2\le\norm f^2\norm1^2
+  =\Bigl(\int_a^bf(x)^2\dd x\Bigr)(b-a).
+\]
+Dividing by $(b-a)^2>0$ gives the inequality.
 
 \begin{joexercise}{1.3.15}{}
-For $v,w\ne0$, with $\hat v=v/\norm v$ and $\hat w=w/\norm w$: over $\R$,
-$\inner vw=\norm v\norm w(1-\frac12\norm{\hat v-\hat w}^2)$; over $\C$, the
-analogous formula with the extra terms $+i-\frac i2\norm{\hat v-
-i\hat w}^2$.
+Let $V$ be an inner product space and $v,w\in V$ both non-zero. Write
+$\hat v=v/\norm v$ and $\hat w=w/\norm w$. Show that
+\jpart{a} over $\R$,
+$\inner vw=\norm v\norm w\bigl(1-\frac12\norm{\hat v-\hat w}^2\bigr)$;
+\jpart{b} over $\C$,
+$\inner vw=\norm v\norm w\bigl(1-\frac12\norm{\hat v-\hat w}^2+i-\frac i2
+\norm{\hat v-i\hat w}^2\bigr)$.
 \end{joexercise}
 \solutionhead
-Write $z=\inner{\hat v}{\hat w}$. Expanding, $\norm{\hat v-\hat w}^2=
-2-2\Re z$, so $1-\frac12\norm{\hat v-\hat w}^2=\Re z$: this settles the
-real case. Over $\C$,
-$\norm{\hat v-i\hat w}^2=2-2\Re\inner{\hat v}{i\hat w}$.
+Let $z=\inner{\hat v}{\hat w}$. In both conventions
+$\inner vw=\norm v\norm w\,z$, because the factors $1/\norm v$ and $1/\norm w$
+are real. So we have to show that $z$ is the expression in the brackets.
 
-\emph{Convention check.}\pagelabel{jo1:par:convention} If the inner product is linear in the first
-argument (the book), $\inner{\hat v}{i\hat w}=-iz$, whose real part is
-$\Im z$; then $i-\frac i2(2-2\Im z)=i\Im z$, and the formula as printed
-gives $\Re z+i\Im z=z$. With Johnston's convention (linear in the
-second argument), $\inner{\hat v}{i\hat w}=iz$, $\Re(iz)=-\Im z$, and the
-printed right side is $\Re z-i\Im z=\conj z$. In his convention the
-correct formula has the two $i$-terms with opposite signs:
-$-i+\frac i2\norm{\hat v-i\hat w}^2$. (Test: $v=1$, $w=i$ in $\C$.)
+\emph{Step 1: a formula for the real part of $z$.} As
+$\norm{\hat v}=\norm{\hat w}=1$,
+\[
+  \norm{\hat v-\hat w}^2=\norm{\hat v}^2-\inner{\hat v}{\hat w}
+  -\inner{\hat w}{\hat v}+\norm{\hat w}^2=2-(z+\conj z)=2-2\Re z.
+\]
+Hence
+\begin{equation}
+  1-\tfrac12\norm{\hat v-\hat w}^2=\Re z.\label{jo1:eq:re}
+\end{equation}
+
+\jpart{a} Over $\R$, $\Re z=z$, and \eqref{jo1:eq:re} is the claim.
+
+\jpart{b} \emph{Step 2: the second norm.} The vector $i\hat w$ also has norm
+$1$, so Step~1 with $i\hat w$ in place of $\hat w$ gives
+\begin{equation}
+  1-\tfrac12\norm{\hat v-i\hat w}^2=\Re\inner{\hat v}{i\hat w}.
+  \label{jo1:eq:im}
+\end{equation}
+
+\emph{Step 3: \pagelabel{jo1:par:convention}Convention check.} The right side
+depends on the slot in which the inner product is linear.
+\begin{itemize}
+  \item \emph{Linear in the first slot (the book).} Then
+        $\inner{\hat v}{i\hat w}=-iz$, whose real part is $\Im z$. So $i$ times
+        \eqref{jo1:eq:im} is $i\Im z$, and the expression in the brackets is
+        $\Re z+i\Im z=z$: the formula holds.
+  \item \emph{Linear in the second slot (Johnston).} Then
+        $\inner{\hat v}{i\hat w}=iz$, whose real part is $-\Im z$. The
+        expression in the brackets is $\Re z-i\Im z=\conj z$: the formula, as
+        printed, gives $\inner wv$ and not $\inner vw$.
+\end{itemize}
+
+\emph{Step 4: the formula in Johnston's convention.} The two terms with $i$
+change sign:
+\[
+  \inner vw=\norm v\norm w\Bigl(1-\frac12\norm{\hat v-\hat w}^2
+  -i+\frac i2\norm{\hat v-i\hat w}^2\Bigr).
+\]
+
+\emph{Test in $\C$, with $v=1$ and $w=i$.} In Johnston's convention
+$\inner vw=\conj1\,i=i$. Here $\abs{1-i}^2=2$ and $\abs{1-i\cdot i}^2=4$. The
+printed formula gives $1-1+i-2i=-i$; the corrected one gives
+$1-1-i+2i=i$.
 
 \begin{joexercise}{1.3.17}{}
-A bilinear form is symmetric (skew-symmetric) iff its matrix is.
+Let $f\colon V\times V\to\F$ be a bilinear form and $A\in\mathcal M_n(\F)$ its
+matrix in a basis of $V$ (Theorem~1.3.5). Show that
+\jpart{a} $f(v,w)=f(w,v)$ for all $v,w$ if and only if $A\tp=A$;
+\jpart{b} $f(v,w)=-f(w,v)$ for all $v,w$ if and only if $A\tp=-A$.
 \end{joexercise}
 \solutionhead
-$f(v,w)=[v]\tp A[w]$ and $A_{ij}=f(v_i,v_j)$. If $f$ is symmetric,
-$A_{ij}=A_{ji}$. If $A\tp=A$, then $f(w,v)=[w]\tp A[v]$ is a scalar, equal
-to its transpose $[v]\tp A\tp[w]=f(v,w)$. The skew case is the same with
-signs.
+Let $B=\{v_1,\dots,v_n\}$ be the basis. Theorem~1.3.5 says that
+$f(v,w)=[v]_B\tp A[w]_B$ for all $v,w$. With $v=v_i$ and $w=v_j$ this gives
+$a_{ij}=f(v_i,v_j)$.
+
+Moreover, $[w]_B\tp A[v]_B$ is a $1\times1$ matrix, so it equals its transpose:
+\begin{equation}
+  f(w,v)=[w]_B\tp A[v]_B=[v]_B\tp A\tp[w]_B.\label{jo1:eq:swap}
+\end{equation}
+
+\jpart{a} If $f$ is symmetric, then $a_{ij}=f(v_i,v_j)=f(v_j,v_i)=a_{ji}$ for
+all $i,j$, that is, $A\tp=A$. Conversely, if $A\tp=A$, then
+\eqref{jo1:eq:swap} gives $f(w,v)=[v]_B\tp A[w]_B=f(v,w)$.
+
+\jpart{b} If $f$ is skew-symmetric, then
+$a_{ij}=f(v_i,v_j)=-f(v_j,v_i)=-a_{ji}$, that is, $A\tp=-A$. Conversely, if
+$A\tp=-A$, then \eqref{jo1:eq:swap} gives $f(w,v)=-[v]_B\tp A[w]_B=-f(v,w)$.
 
 \begin{joexercise}{1.3.19}{}
-The dual basis is a basis of $V^*$.
+Let $B=\{v_1,\dots,v_n\}$ be a basis of $V$, and let $f_1,\dots,f_n\in V^*$ be
+the linear forms with $f_i(v_i)=1$ and $f_i(v_j)=0$ for $j\ne i$. Show that
+$\{f_1,\dots,f_n\}$ is a basis of $V^*$.
 \end{joexercise}
 \solutionhead
-Theorem~\bookref{duality:thm:dual-basis}: if $\sum c_if_i=0$, applying
-it to $v_j$ gives $c_j=0$; and every $f$ equals $\sum f(v_i)f_i$, as both
-agree on the basis.
+(The book: Theorem~\bookref{duality:thm:dual-basis}.)
+
+\emph{Independence.} Let $c_1f_1+\dots+c_nf_n=0$. The value of the left side at
+$v_j$ is $c_j$; hence $c_j=0$ for every $j$.
+
+\emph{Span.} Let $f\in V^*$ and $g=f(v_1)f_1+\dots+f(v_n)f_n$. For every $j$,
+\[
+  g(v_j)=\sum_{i=1}^nf(v_i)f_i(v_j)=f(v_j).
+\]
+The linear forms $f$ and $g$ agree on a basis; therefore $f=g$, and $f$ is in
+the span of $f_1,\dots,f_n$.
 
 \begin{joexercise}{1.3.20}{}
-$c_{00}^*\cong\R^{\mathbb N}$.
+Let $c_{00}$ be the space of the real sequences with finitely many non-zero
+entries. Show that $c_{00}^*\cong\R^{\mathbb N}$.
 \end{joexercise}
 \solutionhead
-$f\mapsto(f(e_1),f(e_2),\dots)$ is linear. It is injective since the
-$e_j$ form a basis of $c_{00}$ (1.1.16). It is surjective: for any
-sequence $(a_j)$, $f(x)=\sum_ja_jx_j$ is a finite sum on $c_{00}$, linear,
-with $f(e_j)=a_j$.
+Let $\{e_1,e_2,\dots\}$ be the basis of $c_{00}$ of Exercise~1.1.16. Consider
+the map
+\[
+  \Phi\colon c_{00}^*\to\R^{\mathbb N},\qquad
+  \Phi(f)=\bigl(f(e_1),f(e_2),f(e_3),\dots\bigr).
+\]
+
+\emph{$\Phi$ is linear}, since $(f+cg)(e_j)=f(e_j)+cg(e_j)$ for every $j$.
+
+\emph{$\Phi$ is injective.} If $\Phi(f)=0$, then $f(e_j)=0$ for every $j$. Every
+$x\in c_{00}$ is a finite combination of the $e_j$, so $f(x)=0$; hence $f=0$.
+
+\emph{$\Phi$ is surjective.} Let $(a_1,a_2,\dots)\in\R^{\mathbb N}$ and
+\[
+  f(x)=\sum_{j=1}^\infty a_jx_j\qquad(x\in c_{00}).
+\]
+Only finitely many terms are non-zero, so $f(x)$ is defined, and $f$ is
+linear. Its values are $f(e_j)=a_j$; that is, $\Phi(f)=(a_1,a_2,\dots)$.
+
+(The book's Exercise~\bookref{duality:exr:finite-support} is the same result
+over any field.)
 
 \begin{joexercise}{1.3.23}{}
-The evaluation maps $E_x(f)=f(x)$, $x\in\R$, are linearly independent in
-$\mathcal P^*$.
+For $x\in\R$ let $E_x\colon\mathcal P\to\R$, $E_x(f)=f(x)$. Show that the set
+$\{E_x:x\in\R\}$ is linearly independent.
 \end{joexercise}
 \solutionhead
-Let $\sum_kc_kE_{x_k}=0$ with distinct $x_1,\dots,x_m$. Apply it to the
-Lagrange polynomial $p_j$ with $p_j(x_k)=\delta_{jk}$: $c_j=0$.
+Let $x_1,\dots,x_m$ be distinct and $\sum_{k=1}^mc_kE_{x_k}=0$. We show that
+every $c_j$ is $0$. Take the polynomial
+\[
+  p_j(x)=\prod_{k\ne j}\frac{x-x_k}{x_j-x_k},\qquad\text{for which}\qquad
+  p_j(x_j)=1,\quad p_j(x_k)=0\ \ (k\ne j).
+\]
+Applying the linear form $\sum_kc_kE_{x_k}=0$ to $p_j$ gives
+\[
+  0=\sum_{k=1}^mc_kp_j(x_k)=c_j.
+\]
 
 \begin{joexercise}{1.3.26}{}
-If $f$ is multilinear and $T_1,\dots,T_n$ are linear, then
-$g(v_1,\dots,v_n)=f(T_1v_1,\dots,T_nv_n)$ is multilinear.
+Let $f\colon V\times\dots\times V\to\F$ be a multilinear form in $n$ vectors
+and $T_1,\dots,T_n\colon V\to V$ linear. Show that
+\[
+  g(v_1,\dots,v_n)=f\bigl(T_1(v_1),\dots,T_n(v_n)\bigr)
+\]
+is a multilinear form.
 \end{joexercise}
 \solutionhead
-With all arguments but the $j$-th fixed, $v_j\mapsto g(\dots)$ is the
-linear map $T_j$ followed by the linear map $f(\dots,\cdot,\dots)$.
+Fix $j$ and all the vectors except number $j$. We must show that $g$ is linear
+in its argument number $j$. For $v,w\in V$ and a scalar $c$,
+\begin{align*}
+  g(v_1,\dots,v+cw,\dots,v_n)
+  &=f\bigl(T_1(v_1),\dots,T_j(v)+cT_j(w),\dots,T_n(v_n)\bigr)\\
+  &=f\bigl(T_1(v_1),\dots,T_j(v),\dots,T_n(v_n)\bigr)
+   +cf\bigl(T_1(v_1),\dots,T_j(w),\dots,T_n(v_n)\bigr)\\
+  &=g(v_1,\dots,v,\dots,v_n)+cg(v_1,\dots,w,\dots,v_n).
+\end{align*}
+The first equality uses that $T_j$ is linear, the second that $f$ is linear in
+its argument number $j$.
 
 \subsection*{Section 1.4}
 
@@ -555,146 +1237,361 @@ linear map $T_j$ followed by the linear map $f(\dots,\cdot,\dots)$.
 1.4.17--1.4.20, 1.4.22--1.4.25, 1.4.27--1.4.32}
 
 \begin{joexercise}{1.4.1}{the other parts}
-Orthonormal bases of their span? (b) $(1,1)/\sqrt2$, $(1,-1)/\sqrt2$;
-(d) $(1,0,2)/\sqrt5$, $(0,1,0)$, $(2,0,-1)/\sqrt5$; (f)
-$(1,2,2,1)/\sqrt{10}$, $(1,0,0,-1)/\sqrt2$, $(0,1,-1,0)/\sqrt2$,
-$(2,1,-1,-2)/\sqrt{10}$.
+Are these sets orthonormal bases of their span (for the dot product)?
+\jpart{b} $(1,1)/\sqrt2,\ (1,-1)/\sqrt2$;
+\jpart{d} $(1,0,2)/\sqrt5,\ (0,1,0),\ (2,0,-1)/\sqrt5$;
+\jpart{f} $(1,2,2,1)/\sqrt{10},\ (1,0,0,-1)/\sqrt2,\ (0,1,-1,0)/\sqrt2,\
+(2,1,-1,-2)/\sqrt{10}$.
 \end{joexercise}
 \solutionhead
-An orthonormal list is independent, so it suffices to check unit length
-and pairwise orthogonality. (b) Yes. (d) Yes: the only non-obvious
-product is $(2+0-2)/5=0$. (f) No: the second and fourth vectors have
-inner product $(2+2)/\sqrt{20}\ne0$.
+Unit vectors that are orthogonal in pairs are independent (Theorem~1.4.1). So
+it suffices to check the lengths and the products of the pairs.
+
+\jpart{b} Yes. The squared lengths are $\frac{1+1}2=1$ and the product is
+$\frac{1-1}2=0$.
+
+\jpart{d} Yes. The squared lengths are $\frac{1+4}5=1$, $1$ and
+$\frac{4+1}5=1$. The products with $(0,1,0)$ are $0$, and the product of the
+first and the third vector is $\frac{2+0-2}5=0$.
+
+\jpart{f} No. The product of the second and the fourth vector is
+\[
+  \frac{1\cdot2+0\cdot1+0\cdot(-1)+(-1)(-2)}{\sqrt2\sqrt{10}}
+  =\frac4{\sqrt{20}}\ne0.
+\]
 
 \begin{joexercise}{1.4.2}{the other parts}
-Orthonormal bases of (a) $\spn\{(0,3,4)\}$; (c) $\spn\{(1,0,1),(2,1,3)\}$;
-(e) $\spn\{1,x,x^2\}$ in $\mathcal P[0,1]$.
+Find an orthonormal basis of the span of
+\jpart{a} $\{(0,3,4)\}\subseteq\R^3$;
+\jpart{c} $\{(1,0,1),(2,1,3)\}\subseteq\R^3$;
+\jpart{e} $\{1,x,x^2\}\subseteq\mathcal P[0,1]$, with
+$\inner fg=\int_0^1f(x)g(x)\dd x$.
 \end{joexercise}
 \solutionhead
-(a) $(0,3,4)/5$. (c) Gram--Schmidt: $e_1=(1,0,1)/\sqrt2$; then
-$(2,1,3)-\frac52(1,0,1)=(-\frac12,1,\frac12)$, so
-$e_2=(-1,2,1)/\sqrt6$. (e) $1$, $\sqrt3(2x-1)$, $\sqrt5(6x^2-6x+1)$
-(computed in the guide to Axler, Exercise 6B.8).
+\jpart{a} $\norm{(0,3,4)}=\sqrt{9+16}=5$, so $\frac15(0,3,4)$.
+
+\jpart{c} Gram--Schmidt. The first vector is $u_1=\frac1{\sqrt2}(1,0,1)$. As
+$u_1\cdot(2,1,3)=\frac5{\sqrt2}$, the second vector becomes
+\[
+  (2,1,3)-\frac5{\sqrt2}u_1=(2,1,3)-\frac52(1,0,1)
+  =\Bigl(-\frac12,1,\frac12\Bigr)=\frac12(-1,2,1).
+\]
+The norm of $(-1,2,1)$ is $\sqrt6$, so $u_2=\frac1{\sqrt6}(-1,2,1)$. The basis
+is $u_1,u_2$.
+
+\jpart{e} Gram--Schmidt with $\int_0^1x^k\dd x=\frac1{k+1}$.
+
+\emph{First vector.} $\norm1^2=1$, so $u_1=1$.
+
+\emph{Second vector.} $\inner1x=\frac12$. The vector $x-\frac12$ has squared
+norm
+\[
+  \int_0^1\Bigl(x-\frac12\Bigr)^2\dd x=\frac13-\frac12+\frac14=\frac1{12},
+\]
+so $u_2=\sqrt{12}\,(x-\frac12)=\sqrt3(2x-1)$.
+
+\emph{Third vector.} $\inner1{x^2}=\frac13$ and
+$\inner{u_2}{x^2}=\sqrt3\bigl(\frac24-\frac13\bigr)=\frac{\sqrt3}6$. We subtract
+\[
+  \frac13\cdot1+\frac{\sqrt3}6\cdot\sqrt3(2x-1)=\frac13+\frac{2x-1}2
+  =x-\frac16
+\]
+from $x^2$. The result $x^2-x+\frac16$ has squared norm
+\[
+  \int_0^1\Bigl(x^4-2x^3+\frac43x^2-\frac13x+\frac1{36}\Bigr)\dd x
+  =\frac15-\frac12+\frac49-\frac16+\frac1{36}=\frac1{180}.
+\]
+As $\sqrt{180}=6\sqrt5$, $u_3=6\sqrt5\,(x^2-x+\frac16)=\sqrt5(6x^2-6x+1)$.
+
+The orthonormal basis is $1,\ \sqrt3(2x-1),\ \sqrt5(6x^2-6x+1)$.
 
 \begin{joexercise}{1.4.3}{the other parts}
-Adjoints of (b) $T(v)=v_1$ from $\R^n$ to $\R$; (d)
-$T\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}=
-\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$ on $\mathcal M_2$ with
-the Frobenius inner product.
+Find the adjoint of
+\jpart{b} $T\colon\R^n\to\R$, $T(v)=v_1$;
+\jpart{d} $T\colon\mathcal M_2\to\mathcal M_2$,
+$T\left(\begin{bmatrix}a&b\\c&d\end{bmatrix}\right)=
+\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ (with the Frobenius inner product
+$\inner AB=\tr(A^*B)=\sum_{i,j}\conj{a_{ij}}\,b_{ij}$).
 \end{joexercise}
 \solutionhead
-(b) $\inner{Tv}c=v_1c=\inner v{ce_1}$, so $T^*c=ce_1$. (d) With
-$\inner AB=\sum_{ij}\conj{A_{ij}}B_{ij}$,
-$\inner{T(A)}B=\conj d\,b_{11}-\conj b\,b_{12}-\conj c\,b_{21}+\conj a\,
-b_{22}=\inner A{T(B)}$: $T^*=T$.
+The adjoint is the map $T^*$ with $\inner{T(v)}w=\inner v{T^*(w)}$ for all $v$
+and $w$.
+
+\jpart{b} For $v\in\R^n$ and $t\in\R$,
+\[
+  \inner{T(v)}t=v_1t=v\cdot(t,0,\dots,0).
+\]
+So $T^*\colon\R\to\R^n$ is $T^*(t)=(t,0,\dots,0)=te_1$.
+
+\jpart{d} Let $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ and $B=[b_{ij}]$. Then
+\[
+  \inner{T(A)}B=\conj d\,b_{11}-\conj b\,b_{12}-\conj c\,b_{21}+\conj a\,b_{22}.
+\]
+Collecting the terms by the entries of $A$, this is
+\[
+  \conj a\,b_{22}+\conj b(-b_{12})+\conj c(-b_{21})+\conj d\,b_{11}
+  =\inner A{\begin{bmatrix}b_{22}&-b_{12}\\-b_{21}&b_{11}\end{bmatrix}}
+  =\inner A{T(B)}.
+\]
+So $T^*=T$: this map is self-adjoint.
 
 \begin{joexercise}{1.4.4}{part (b)}
-The orthogonal projection onto the plane $x+2y+3z=0$.
+Find the orthogonal projection of $\R^3$ onto the plane $x+2y+3z=0$.
 \end{joexercise}
 \solutionhead
-With $n=(1,2,3)$, $P=I-\frac{nn\tp}{14}=\frac1{14}
-\begin{bsmallmatrix}13&-2&-3\\-2&10&-6\\-3&-6&5\end{bsmallmatrix}$.
+The vector $n=(1,2,3)$ is orthogonal to the plane, and $\norm n^2=14$. Taking
+away from $v$ its component along $n$ gives
+\[
+  P(v)=v-\frac{n\cdot v}{14}\,n,\qquad\text{that is,}\qquad
+  P=I-\frac1{14}nn\tp=\frac1{14}
+  \begin{bmatrix}13&-2&-3\\-2&10&-6\\-3&-6&5\end{bmatrix}.
+\]
+
+\emph{Check.} $P\tp=P$. Since $n\tp n=14$,
+\[
+  P^2=I-\frac2{14}nn\tp+\frac1{14^2}n(n\tp n)n\tp=I-\frac1{14}nn\tp=P.
+\]
+So $P$ is an orthogonal projection. Its range is the plane: $n\cdot P(v)=
+n\cdot v-n\cdot v=0$ for every $v$, and $P(v)=v$ if $n\cdot v=0$.
 
 \begin{joexercise}{1.4.5}{the other parts}
-True or false? (b) A sum of Hermitian matrices is Hermitian. (d) $\R^4$
-has $6$ mutually orthogonal non-zero vectors. (f) A unitary $U$ has a
-unitary inverse. (h) If $P$ is a projection, so is $I-P$.
+True or false?
+\jpart{b} If $A,B\in\mathcal M_n(\C)$ are Hermitian, then so is $A+B$.
+\jpart{d} There are $6$ non-zero vectors in $\R^4$ that are orthogonal in
+pairs.
+\jpart{f} If $U$ is unitary, then $U^{-1}$ exists and is unitary.
+\jpart{h} If $P\colon V\to V$ is a projection, then so is $I_V-P$.
 \end{joexercise}
 \solutionhead
-(b) True. (d) False: they would be independent. (f) True:
-$U^{-1}=U^*$, and $(U^*)^*U^*=UU^*=I$. (h) True:
-$(I-P)^2=I-2P+P^2=I-P$.
+\jpart{b} True: $(A+B)^*=A^*+B^*=A+B$.
+
+\jpart{d} False: they would be independent (Theorem~1.4.1), and $\R^4$ has no
+independent set of more than $4$ vectors.
+
+\jpart{f} True: $U^{-1}=U^*$, and $U^*$ is unitary because
+$(U^*)^*U^*=UU^*=I$.
+
+\jpart{h} True: with $P^2=P$, $(I_V-P)^2=I_V-2P+P^2=I_V-P$.
 
 \begin{joexercise}{1.4.6}{}
-$D^*(2x+1)$ for $D$ on $\mathcal P^2[-1,1]$ with $\inner fg=
-\int_{-1}^1fg$.
+Let $D$ be differentiation on $\mathcal P^2[-1,1]$, with
+$\inner fg=\int_{-1}^1f(x)g(x)\dd x$. Compute $D^*(2x+1)$.
 \end{joexercise}
 \solutionhead
-In the orthonormal basis $e_1=\frac1{\sqrt2}$,
-$e_2=\sqrt{\frac32}\,x$, $e_3=\sqrt{\frac58}(3x^2-1)$, $D$ has matrix
-$A=\begin{bsmallmatrix}0&\sqrt3&0\\0&0&\sqrt{15}\\0&0&0
-\end{bsmallmatrix}$, so $D^*$ has $A\tp$. The coordinates of $2x+1$ are
-$(\sqrt2,\frac43\sqrt{\frac32},0)$, and $A\tp$ sends them to
-$(0,\sqrt6,\frac43\sqrt{\frac{45}2})$, that is,
+We look for $g(x)=a+bx+cx^2$ with $\inner{f'}{2x+1}=\inner fg$ for all
+$f\in\mathcal P^2$. Both sides are linear in $f$, so it is enough to test
+$f=1,x,x^2$.
+
+\emph{The left sides} are
 \[
-  D^*(2x+1)=3x+5(3x^2-1)=15x^2+3x-5.
+  \int_{-1}^10\dd x=0,\qquad \int_{-1}^1(2x+1)\dd x=2,\qquad
+  \int_{-1}^12x(2x+1)\dd x=\frac83.
 \]
-(Check: $\int_{-1}^1f'(2x+1)=\int_{-1}^1f\,(15x^2+3x-5)$ for
-$f=1,x,x^2$.)
+
+\emph{The right sides}, with $\int_{-1}^1x^2\dd x=\frac23$ and
+$\int_{-1}^1x^4\dd x=\frac25$, are
+\[
+  \inner1g=2a+\frac23c,\qquad \inner xg=\frac23b,\qquad
+  \inner{x^2}g=\frac23a+\frac25c.
+\]
+
+\emph{Solution.} The second equation gives $b=3$. The first gives
+$a=-\frac c3$, and then the third gives
+$-\frac29c+\frac25c=\frac8{45}c=\frac83$, so $c=15$ and $a=-5$. Hence
+\[
+  D^*(2x+1)=15x^2+3x-5.
+\]
 
 \begin{joexercise}{1.4.7}{}
-Minimise $\norm{Ax-b}$ for $A=\begin{bsmallmatrix}1&1&1\\1&-1&0\\2&0&1
-\end{bsmallmatrix}$, $b=(1,1,1)$.
+Find $x\in\R^3$ that minimises $\norm{Ax-b}$ for
+\[
+  A=\begin{bmatrix}1&1&1\\1&-1&0\\2&0&1\end{bmatrix}\qquad\text{and}\qquad
+  b=(1,1,1).
+\]
 \end{joexercise}
 \solutionhead
-The normal equations $A\tp Ax=A\tp b$ read
-$\begin{bsmallmatrix}6&0&3\\0&2&1\\3&1&2\end{bsmallmatrix}x=(4,0,2)$.
-$A$ has rank $2$ (row $3$ is the sum of the others), so the minimisers form
-a line: $x=(\frac23-\frac t2,-\frac t2,t)$, $t\in\R$, for instance
-$(\frac23,0,0)$. The least residual is $Ax-b=\frac13(-1,-1,1)$.
+\emph{Step 1: the equations.} $\norm{Ax-b}$ is smallest when $Ax$ is the
+orthogonal projection of $b$ onto the range of $A$ (Theorem~1.4.11), that is,
+when $Ax-b$ is orthogonal to the range of $A$. This says that
+$(Ay)\cdot(Ax-b)=y\cdot A\tp(Ax-b)=0$ for all $y$, that is,
+$A\tp Ax=A\tp b$ (the book: Theorem~\bookref{inner:thm:least-squares}).
 
-\begin{joexercise}{1.4.9, 1.4.13}{}
-A unitary $U\in\mathcal M_n$ has $\norm U_F=\sqrt n$. For an orthonormal
-basis $u_1,\dots,u_n$ of $\F^n$, $\sum_ju_ju_j^*=I$.
+\emph{Step 2: solve $A\tp Ax=A\tp b$.} The equations are
+\[
+  \begin{bmatrix}6&0&3\\0&2&1\\3&1&2\end{bmatrix}
+  \begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}4\\0\\2\end{bmatrix}.
+\]
+With $x_3=t$, the first two rows give $x_1=\frac23-\frac t2$ and
+$x_2=-\frac t2$. The third row then holds for every $t$:
+$3x_1+x_2+2x_3=2-\frac{3t}2-\frac t2+2t=2$.
+
+So the minimisers are the points of a line:
+\[
+  x=\Bigl(\frac23-\frac t2,\,-\frac t2,\,t\Bigr),\quad t\in\R,
+  \qquad\text{for instance}\quad x=\Bigl(\frac23,0,0\Bigr).
+\]
+There is more than one because the columns of $A$ are dependent (the third
+column is half the sum of the other two).
+
+\emph{The residual} is the same for all of them:
+$Ax-b=\frac13(-1,-1,1)$, of norm $\frac1{\sqrt3}$.
+
+\begin{joexercise}{1.4.9}{}
+Show that $\norm U_F=\sqrt n$ if $U\in\mathcal M_n$ is unitary.
 \end{joexercise}
 \solutionhead
-$\norm U_F^2=\tr(U^*U)=\tr I=n$. With $U$ the matrix of columns $u_j$,
-$U$ is unitary and $\sum_ju_ju_j^*=UU^*=I$.
+$\norm U_F^2=\tr(U^*U)=\tr I=n$.
+
+\begin{joexercise}{1.4.13}{}
+Let $\{u_1,\dots,u_n\}$ be an orthonormal basis of $\F^n$, with $\F=\R$ or
+$\F=\C$. Show that $u_1u_1^*+\dots+u_nu_n^*=I$.
+\end{joexercise}
+\solutionhead
+Let $U=[\,u_1\ \ u_2\ \ \cdots\ \ u_n\,]$ be the matrix whose columns are those
+of the vectors $u_j$. It is unitary, so $UU^*=I$. The product column by row is
+\[
+  UU^*=\begin{bmatrix}u_1&\cdots&u_n\end{bmatrix}
+  \begin{bmatrix}u_1^*\\\vdots\\u_n^*\end{bmatrix}=\sum_{j=1}^nu_ju_j^*.
+\]
+
+\emph{Second proof, without matrices.} For every $v\in\F^n$,
+$\bigl(\sum_ju_ju_j^*\bigr)v=\sum_j(u_j\cdot v)u_j=v$ by Theorem~1.4.5.
 
 \begin{joexercise}{1.4.14}{}
-If the columns of $A$ are mutually orthogonal, $A^*A$ is diagonal; $AA^*$
-need not be.
+Let the columns of $A\in\mathcal M_n$ be those of vectors $a_1,\dots,a_n$ that
+are orthogonal in pairs, but not necessarily of norm $1$.
+\jpart{a} Show that $A^*A$ is diagonal.
+\jpart{b} Give an example where $AA^*$ is not diagonal.
 \end{joexercise}
 \solutionhead
-$(A^*A)_{ij}=a_i^*a_j$ is $0$ for $i\ne j$. For $A=
-\begin{bsmallmatrix}1&-2\\1&2\end{bsmallmatrix}$ the columns are
-orthogonal but $AA^*=\begin{bsmallmatrix}5&-3\\-3&5\end{bsmallmatrix}$.
+\jpart{a} The entry $(i,j)$ of $A^*A$ is $a_i^*a_j=a_i\cdot a_j$, which is $0$
+for $i\ne j$.
+
+\jpart{b} The vectors $(1,1)$ and $(-2,2)$ are orthogonal, and for
+\[
+  A=\begin{bmatrix}1&-2\\1&2\end{bmatrix}\qquad\text{we get}\qquad
+  A^*A=\begin{bmatrix}2&0\\0&8\end{bmatrix},\qquad
+  AA^*=\begin{bmatrix}5&-3\\-3&5\end{bmatrix}.
+\]
 
 \begin{joexercise}{1.4.16}{}
-For orthonormal bases $B$, $C$: $[v]_B\cdot[w]_B=[v]_C\cdot[w]_C$; not
-in general.
+Let $B$ and $C$ be bases of a finite-dimensional inner product space $V$.
+\jpart{a} If both are orthonormal, show that $[v]_B\cdot[w]_B=[v]_C\cdot[w]_C$.
+\jpart{b} Give an example where this fails for bases that are not both
+orthonormal.
 \end{joexercise}
 \solutionhead
-In an orthonormal basis both sides equal $\inner vw$ (expand $v$ and
-$w$ and use orthonormality). For $C=\{2e_1,e_2\}$ in $\R^2$ and
-$v=w=e_1$: $[v]_B\cdot[w]_B=1$ for the standard $B$, but
-$[v]_C\cdot[w]_C=\frac14$.
+\jpart{a} Let $B=\{u_1,\dots,u_n\}$ be orthonormal and let
+$v=\sum_ic_iu_i$ and $w=\sum_jd_ju_j$. The inner product is linear in the second
+slot and conjugate-linear in the first, so
+\[
+  \inner vw=\sum_{i,j}\conj{c_i}d_j\inner{u_i}{u_j}=\sum_i\conj{c_i}d_i
+  =[v]_B\cdot[w]_B.
+\]
+In the same way $[v]_C\cdot[w]_C=\inner vw$. So the two numbers are equal.
+
+\jpart{b} In $\R^2$ let $B=\{e_1,e_2\}$, $C=\{2e_1,e_2\}$ and $v=w=e_1$. Then
+$[v]_B=(1,0)$ and $[v]_C=(\frac12,0)$, so
+\[
+  [v]_B\cdot[w]_B=1,\qquad [v]_C\cdot[w]_C=\tfrac14.
+\]
 
 \begin{joexercise}{1.4.21}{}
+Let $T\colon V\to W$ have the adjoint $T^*\colon W\to V$. Show that
 $(T^*)^*=T$.
 \end{joexercise}
 \solutionhead
-$\inner{T^*w}v=\conj{\inner v{T^*w}}=\conj{\inner{Tv}w}=\inner w{Tv}$ for
-all $v$, $w$, and the adjoint is unique.
+$(T^*)^*$ is the map $S\colon V\to W$ with $\inner{T^*(w)}v=\inner w{S(v)}$ for
+all $w\in W$ and $v\in V$; there is at most one such map (Exercise~1.4.23). The
+map $S=T$ has this property:
+\[
+  \inner{T^*(w)}v=\conj{\inner v{T^*(w)}}=\conj{\inner{T(v)}w}=\inner w{T(v)}.
+\]
+Hence $T^*$ has an adjoint, and $(T^*)^*=T$.
 
 \begin{joexercise}{1.4.26}{}
-An inner product on $\R^2$ making $(1,0)$, $(1,1)$ orthonormal.
+Find an inner product on $\R^2$ for which $\{(1,0),(1,1)\}$ is an orthonormal
+basis.
 \end{joexercise}
 \solutionhead
-Take the dot product of coordinates. $v=(v_1-v_2)(1,0)+v_2(1,1)$, so
-$\inner vw=(v_1-v_2)(w_1-w_2)+v_2w_2=v_1w_1-v_1w_2-v_2w_1+2v_2w_2$ (the
-book's Exercise~\bookref{inner:exr:nonstandard}).
-
-\begin{joexercise}{1.4.33}{}
-Fourier approximations: $B_n=\{1,\sin kx,\cos kx\}$ is orthogonal in
-$\mathcal C[-\pi,\pi]$; normalise it; project $f(x)=x$; plot for $n=5$.
-\end{joexercise}
-\solutionhead
-(a)--(b) As in the guide to Axler, 6B.4: the normalised functions are
-$\frac1{\sqrt{2\pi}}$, $\frac{\sin kx}{\sqrt\pi}$, $\frac{\cos kx}{\sqrt\pi}$.
-
-(c) $x$ is odd, so its inner products with $1$ and $\cos kx$ vanish, and
+Take the dot product of the coordinate vectors in the basis
+$B=\{(1,0),(1,1)\}$. As
 \[
-  \int_{-\pi}^\pi x\sin kx\dd x=2\Bigl[-\frac{x\cos kx}k+
-  \frac{\sin kx}{k^2}\Bigr]_0^\pi=\frac{2\pi(-1)^{k+1}}k.
+  (v_1,v_2)=(v_1-v_2)(1,0)+v_2(1,1),
 \]
-Dividing by $\norm{\sin kx}^2=\pi$, the projection is
+we have $[v]_B=(v_1-v_2,\,v_2)$, and
+\[
+  \inner vw=[v]_B\cdot[w]_B=(v_1-v_2)(w_1-w_2)+v_2w_2
+  =v_1w_1-v_1w_2-v_2w_1+2v_2w_2.
+\]
+This is an inner product, because the dot product is one and $v\mapsto[v]_B$ is
+an isomorphism (Exercise~1.3.25). The coordinate vectors of $(1,0)$ and $(1,1)$
+are $(1,0)$ and $(0,1)$, which are orthonormal for the dot product.
+
+(The book's Exercise~\bookref{inner:exr:nonstandard} studies the same inner
+product.)
+
+\begin{joexercise}{1.4.33}{Fourier approximations}
+For $n\ge1$ let $B_n=\{1,\sin x,\dots,\sin nx,\cos x,\dots,\cos nx\}$ in
+$\mathcal C[-\pi,\pi]$, with $\inner fg=\int_{-\pi}^\pi f(x)g(x)\dd x$.
+\jpart{a} Show that the functions of $B_n$ are orthogonal in pairs.
+\jpart{b} Rescale them to have norm $1$.
+\jpart{c} Project $f(x)=x$ orthogonally onto $\spn B_n$.
+\jpart{d} Plot $f$ and its projection for $n=5$.
+\end{joexercise}
+\solutionhead
+Below, $k$ and $l$ are integers with $k,l\ge1$.
+
+\jpart{a} \emph{A sine with $1$ or with a cosine.} $\sin kx$ and
+$\sin kx\cos lx$ are odd functions, so their integrals over $[-\pi,\pi]$ are
+$0$.
+
+\emph{A cosine with $1$.} For an integer $m\ne0$,
+\begin{equation}
+  \int_{-\pi}^\pi\cos mx\dd x=\Bigl[\frac{\sin mx}m\Bigr]_{-\pi}^\pi=0.
+  \label{jo1:eq:cosine}
+\end{equation}
+
+\emph{Two sines or two cosines, with $k\ne l$.} Use
+\[
+  \cos kx\cos lx=\tfrac12\bigl(\cos(k-l)x+\cos(k+l)x\bigr),\quad
+  \sin kx\sin lx=\tfrac12\bigl(\cos(k-l)x-\cos(k+l)x\bigr).
+\]
+As $k-l\ne0$ and $k+l\ne0$, both integrals are $0$ by \eqref{jo1:eq:cosine}.
+
+\jpart{b} With $k=l$ in the two formulas, $\cos(k-l)x=1$, whose integral is
+$2\pi$, and the integral of $\cos2kx$ is $0$. So
+\[
+  \norm1^2=2\pi,\qquad \norm{\cos kx}^2=\norm{\sin kx}^2=\tfrac12\cdot2\pi=\pi,
+\]
+and the rescaled functions are
+\[
+  \frac1{\sqrt{2\pi}},\qquad \frac{\sin kx}{\sqrt\pi},\qquad
+  \frac{\cos kx}{\sqrt\pi}\qquad(1\le k\le n).
+\]
+
+\jpart{c} The projection is $\sum_u\inner uf\,u$, where $u$ runs over the
+functions of (b) (Theorem~1.4.12).
+
+The functions $x$ and $x\cos kx$ are odd, so the inner products of $f$ with $1$
+and with $\cos kx$ are $0$. For the sines, an integration by parts gives
+\[
+  \int_{-\pi}^\pi x\sin kx\dd x
+  =\Bigl[-\frac{x\cos kx}k\Bigr]_{-\pi}^\pi+\frac1k\int_{-\pi}^\pi\cos kx\dd x
+  =-\frac{2\pi\cos k\pi}k=\frac{2\pi(-1)^{k+1}}k.
+\]
+The term of $u=\frac{\sin kx}{\sqrt\pi}$ is this integral divided by $\pi$,
+times $\sin kx$. So the projection is
 \[
   \sum_{k=1}^n\frac{2(-1)^{k+1}}k\sin kx.
 \]
-(d) \Cref{jo:fig:fourier} draws it for $n=5$.
 
-\begin{figure}[ht]
+\Needspace{16\baselineskip}
+\jpart{d} \Cref{jo:fig:fourier} shows $f$ and its projection for $n=5$. All the
+functions $\sin kx$ vanish at $\pm\pi$, and so does the projection, whereas
+$f(\pm\pi)=\pm\pi$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.8\linewidth,height=5.5cm,xmin=-3.3,xmax=3.3,
@@ -707,11 +1604,11 @@ Dividing by $\norm{\sin kx}^2=\pi$, the projection is
 \addlegendentry{$x$}
 \addplot[thick,blue]{2*(sin(deg(x))-sin(deg(2*x))/2+sin(deg(3*x))/3
   -sin(deg(4*x))/4+sin(deg(5*x))/5)};
-\addlegendentry{projection on $\spn B_5$}
+\addlegendentry{projection onto $\spn B_5$}
 \end{axis}
 \end{tikzpicture}
-\caption{The function $x$ on $[-\pi,\pi]$ and its projection on
-$\spn B_5$, evaluated by pgfplots from the formula in (c).}
+\caption{The function $f(x)=x$ on $[-\pi,\pi]$ (grey) and its orthogonal
+projection onto $\spn B_5$ (blue), drawn from the formula in (c).}
 \label{jo:fig:fourier}
 \end{figure}
 
@@ -720,62 +1617,112 @@ $\spn B_5$, evaluated by pgfplots from the formula in (c).}
 \solvedbyjohnston{459}{1.5.1(a, c, e), 1.5.2, 1.5.4, 1.5.6}
 
 \begin{joexercise}{1.5.1}{the other parts}
-True or false? (b) $B\subseteq C$ implies $\spn B\subseteq\spn C$. (d)
-$[T^*]_{B\leftarrow C}=[T]^*_{C\leftarrow B}$ for any bases. (f) A product
-of unitary matrices is unitary.
+True or false?
+\jpart{b} If $B\subseteq C\subseteq V$, then $\spn B\subseteq\spn C$.
+\jpart{d} If $B$ and $C$ are bases of finite-dimensional inner product spaces
+$V$ and $W$ and $T\colon V\to W$ is linear, then
+$[T^*]_{B\leftarrow C}=[T]^*_{C\leftarrow B}$.
+\jpart{f} If $U,V\in\mathcal M_n$ are unitary, then so is $UV$.
 \end{joexercise}
 \solutionhead
-(b) True. (d) False without orthonormal bases: on $\R^2$ with $T=I$,
-$B=\{e_1,e_2\}$ and $C=\{e_1,e_1+e_2\}$, $[I]_{B\leftarrow C}=
-\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$, while
-$[I]_{C\leftarrow B}=\begin{bsmallmatrix}1&-1\\0&1\end{bsmallmatrix}$
-has transpose $\begin{bsmallmatrix}1&0\\-1&1\end{bsmallmatrix}$.
-(f) True: $(UV)^*UV=V^*U^*UV=I$.
+\jpart{b} True: this is Exercise~1.1.4(c).
+
+\jpart{d} False: it holds for orthonormal bases (Exercise~1.4.5(a)), but not for
+all bases. In $\R^2$ let $T$ be the identity, so $T^*$ is the identity too, and
+let $B=\{e_1,e_2\}$, $C=\{e_1,e_1+e_2\}$.
+
+As $e_1+e_2=1e_1+1e_2$ and $e_2=-1e_1+1(e_1+e_2)$,
+\[
+  [T^*]_{B\leftarrow C}=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+  [T]_{C\leftarrow B}=\begin{bmatrix}1&-1\\0&1\end{bmatrix},\qquad
+  [T]^*_{C\leftarrow B}=\begin{bmatrix}1&0\\-1&1\end{bmatrix}.
+\]
+The first and the third matrix are different.
+
+\jpart{f} True: $(UV)^*UV=V^*(U^*U)V=V^*V=I$.
 
 \begin{joexercise}{1.5.3}{}
-If $\deg f=3$, then $f,f',f'',f'''$ is a basis of $\mathcal P^3$.
+Let $f$ be a polynomial of degree $3$. Show that $\{f,f',f'',f'''\}$ is a basis
+of $\mathcal P^3$.
 \end{joexercise}
 \solutionhead
-They have degrees $3,2,1,0$, so their coordinates in $1,x,x^2,x^3$ form a
-triangular matrix with non-zero diagonal: they are independent, and
-there are $4=\dim\mathcal P^3$ of them.
+Let $f(x)=ax^3+bx^2+cx+d$ with $a\ne0$. Then
+\[
+  f'(x)=3ax^2+2bx+c,\qquad f''(x)=6ax+2b,\qquad f'''(x)=6a.
+\]
+In the basis $1,x,x^2,x^3$, the coordinates of $f''',f'',f',f$ (in this order)
+are the columns of
+\[
+  \begin{bmatrix}6a&2b&c&d\\0&6a&2b&c\\0&0&3a&b\\0&0&0&a\end{bmatrix}.
+\]
+This matrix is triangular with non-zero diagonal entries, so it is invertible
+(its determinant is $108a^4\ne0$). So the four coordinate vectors are a basis of
+$\R^4$; therefore the four polynomials are a basis of $\mathcal P^3$
+(Exercise~1.2.23).
 
 \begin{joexercise}{1.5.5}{}
-$\inner fg=\int_a^bfg$ is an inner product on $\mathcal P[a,b]$,
-$\mathcal P$, $\mathcal C[a,b]$, but not on $\mathcal C$.
+Let $a<b$. Explain why $\inner fg=\int_a^bf(x)g(x)\dd x$ is an inner product on
+$\mathcal P[a,b]$, on $\mathcal P$ and on $\mathcal C[a,b]$, but not on
+$\mathcal C$, the space of the continuous functions on $\R$.
 \end{joexercise}
 \solutionhead
-Bilinearity and symmetry are clear. If $\int_a^bf^2=0$ with $f$
-continuous on $[a,b]$, then $f=0$ on $[a,b]$; a polynomial with infinitely
-many roots is $0$. On $\mathcal C$ (continuous on $\R$), a function that
-vanishes on $[a,b]$ but not elsewhere has $\inner ff=0$.
+On each of the four spaces the integral exists, and it is symmetric and linear
+in $g$. Also $\inner ff=\int_a^bf(x)^2\dd x\ge0$. What differs is whether
+$\inner ff=0$ forces $f=0$.
+
+\emph{Step 1: if $f$ is continuous on $[a,b]$ and $\int_a^bf(x)^2\dd x=0$, then
+$f=0$ on $[a,b]$.} If $f(x_0)\ne0$ for some $x_0\in[a,b]$, then by continuity
+$f(x)^2>\frac12f(x_0)^2$ on some interval of positive length $\ell$ in $[a,b]$.
+So the integral is at least $\frac\ell2f(x_0)^2>0$, a contradiction.
+
+\emph{Step 2: the three spaces where $\inner{\cdot}{\cdot}$ is an inner
+product.} On $\mathcal C[a,b]$ and $\mathcal P[a,b]$, the elements are functions
+on $[a,b]$, and Step~1 gives $f=0$. On $\mathcal P$, Step~1 says that the
+polynomial $f$ vanishes at every point of $[a,b]$. So $f$ has infinitely many
+roots; hence $f$ is the zero polynomial.
+
+\emph{Step 3: on $\mathcal C$ it is not.} The function $f(x)=\max(x-b,0)$ is
+continuous on $\R$ and is not the zero function, since $f(b+1)=1$. But $f=0$ on
+$[a,b]$, so $\inner ff=0$.
 
 \begin{joexercise}{1.5.7}{}
-How many diagonal unitary matrices are in $\mathcal M_n(\R)$?
+How many diagonal unitary matrices are there in $\mathcal M_n(\R)$?
 \end{joexercise}
 \solutionhead
-The diagonal entries must be real of modulus $1$, that is $\pm1$:
-$2^n$ matrices.
+There are $2^n$. Let $U=\diag(d_1,\dots,d_n)$ with $d_j\in\R$. Then
+$U^*U=\diag(d_1^2,\dots,d_n^2)$, so $U$ is unitary if and only if $d_j^2=1$ for
+every $j$, that is, $d_j=1$ or $d_j=-1$. The $n$ signs can be chosen freely.
 
 \subsection*{Section 1.A}
 
 \solvedbyjohnston{459}{1.A.1(b, d), 1.A.2, 1.A.4--1.A.8}
 
 \begin{joexercise}{1.A.1}{the other parts}
-True or false? (a) $\tr(A+B)=\tr A+\tr B$. (c)
-$\tr(A^{-1})=1/\tr A$. (e) If $\Img A$ has dimension $k$, then
+True or false?
+\jpart{a} $\tr(A+B)=\tr A+\tr B$ for $A,B\in\mathcal M_n$.
+\jpart{c} If $A\in\mathcal M_n$ is invertible, then $\tr(A^{-1})=1/\tr A$.
+\jpart{e} If the range of $A\in\mathcal M_n$ has dimension $k$, then
 $\tr A=k$.
 \end{joexercise}
 \solutionhead
-(a) True. (c) False: $A=2I_2$ gives $1$ and $\frac14$. (e) False:
-$A=2E_{11}$ has rank $1$ and trace $2$ (it is true for projections,
-1.A.4).
+\jpart{a} True: $\sum_i(a_{ii}+b_{ii})=\sum_ia_{ii}+\sum_ib_{ii}$.
+
+\jpart{c} False: for $A=2I_2$, $\tr(A^{-1})=\frac12+\frac12=1$, but
+$1/\tr A=\frac14$. ($\tr A$ may even be $0$, as for $A=\diag(1,-1)$.)
+
+\jpart{e} False: $A=2E_{1,1}$ has a range of dimension $1$ and trace $2$. The
+statement is true for projections (Exercise~1.A.4).
 
 \begin{joexercise}{1.A.3}{}
-$\tr(A^*A)\ge0$.
+Let $A\in\mathcal M_{m,n}(\C)$. Show that $\tr(A^*A)\ge0$.
 \end{joexercise}
 \solutionhead
-$\tr(A^*A)=\sum_{i,j}\abs{a_{ij}}^2$.
+The diagonal entry $(j,j)$ of $A^*A$ is
+$\sum_{i=1}^m\conj{a_{ij}}\,a_{ij}=\sum_{i=1}^m\abs{a_{ij}}^2$. Therefore
+\[
+  \tr(A^*A)=\sum_{j=1}^n\sum_{i=1}^m\abs{a_{ij}}^2\ge0,
+\]
+with equality only for $A=0$.
 
 \subsection*{Section 1.B}
 
@@ -783,66 +1730,215 @@ $\tr(A^*A)=\sum_{i,j}\abs{a_{ij}}^2$.
 1.B.4--1.B.8, 1.B.10, 1.B.14--1.B.21}
 
 \begin{joexercise}{1.B.1}{the other parts}
-Bases of the orthogonal complements of (b) $\{(3,2),(1,2)\}$ in $\R^2$;
-(d) $\{(1,1,1),(2,1,0)\}$ in $\R^3$; (f) $\{(1,1,1,1),(1,2,3,1)\}$ in
-$\R^4$; (h) $\mathcal P^1[-1,1]$ in $\mathcal P^3[-1,1]$.
+Find a basis of the orthogonal complement of
+\jpart{b} $\{(3,2),(1,2)\}\subset\R^2$;
+\jpart{d} $\{(1,1,1),(2,1,0)\}\subset\R^3$;
+\jpart{f} $\{(1,1,1,1),(1,2,3,1)\}\subset\R^4$;
+\jpart{h} $\mathcal P^1[-1,1]\subset\mathcal P^3[-1,1]$, with
+$\inner fg=\int_{-1}^1f(x)g(x)\dd x$.
 \end{joexercise}
 \solutionhead
-(b) The vectors span $\R^2$: the complement is $\{0\}$, with the empty
-basis. (d) The cross product $(-1,2,-1)$; basis $\{(1,-2,1)\}$. (f) The
-equations give $x_2=-2x_3$ and $x_1=x_3-x_4$: basis $(1,-2,1,0)$,
-$(-1,0,0,1)$. (h) The $p$ with $\int_{-1}^1p=\int_{-1}^1xp=0$: a
-$2$-dimensional space with basis $3x^2-1$, $5x^3-3x$ (the integrals vanish
-by parity and by $\int_{-1}^1x^2=\frac23$, $\int_{-1}^1x^4=\frac25$).
+\jpart{b} $v\in B^\perp$ means $3v_1+2v_2=0$ and $v_1+2v_2=0$. Subtracting,
+$2v_1=0$, so $v_1=0$ and $v_2=0$. Thus $B^\perp=\{0\}$, whose basis is the empty
+set.
+
+\jpart{d} The equations are $v_1+v_2+v_3=0$ and $2v_1+v_2=0$. The second gives
+$v_2=-2v_1$, and the first then gives $v_3=v_1$. So $v=v_1(1,-2,1)$, and
+$\{(1,-2,1)\}$ is a basis of $B^\perp$.
+
+\jpart{f} The equations are $v_1+v_2+v_3+v_4=0$ and $v_1+2v_2+3v_3+v_4=0$.
+Subtracting the first from the second gives $v_2=-2v_3$, and then
+$v_1=-v_2-v_3-v_4=v_3-v_4$. So
+\[
+  v=(v_3-v_4,\,-2v_3,\,v_3,\,v_4)=v_3(1,-2,1,0)+v_4(-1,0,0,1),
+\]
+with $v_3$ and $v_4$ free. A basis is $\{(1,-2,1,0),(-1,0,0,1)\}$.
+
+\jpart{h} Let $p(x)=a+bx+cx^2+dx^3$. As $\{1,x\}$ spans $\mathcal P^1[-1,1]$, the
+conditions are
+\[
+  0=\int_{-1}^1p(x)\dd x=2a+\frac23c,\qquad
+  0=\int_{-1}^1xp(x)\dd x=\frac23b+\frac25d.
+\]
+So $a=-\frac c3$ and $b=-\frac{3d}5$, that is,
+\[
+  p(x)=\frac c3(3x^2-1)+\frac d5(5x^3-3x).
+\]
+A basis is $\{3x^2-1,\ 5x^3-3x\}$.
 
 \begin{joexercise}{1.B.2}{the other parts}
-The four fundamental subspaces of (b)
-$\begin{bsmallmatrix}2&1&3&1\\4&-1&2&3\end{bsmallmatrix}$ and (d)
-$\begin{bsmallmatrix}1&3&4&1\\2&1&2&2\\-1&2&2&-1\end{bsmallmatrix}$.
+Find a basis of each of the four fundamental subspaces, and verify the
+orthogonality relations of Theorem~1.B.7, for
+\[
+  \text{\textbf{(b)}}\ \ A=\begin{bmatrix}2&1&3&1\\4&-1&2&3\end{bmatrix},
+  \qquad
+  \text{\textbf{(d)}}\ \ A=\begin{bmatrix}1&3&4&1\\2&1&2&2\\-1&2&2&-1
+  \end{bmatrix}.
+\]
 \end{joexercise}
 \solutionhead
-(b) Rank $2$: $\Img A=\R^2$, $\Ker A^*=\{0\}$;
-$\Img A^*=\spn\{(2,1,3,1),(4,-1,2,3)\}$ and
-$\Ker A=\spn\{(-5,-8,6,0),(-2,1,0,3)\}$, each vector of which is
-orthogonal to the two vectors that span $\Img A^*$.
-(d) Rank $2$, as row $3$ is row $2$ minus row $1$:
-$\Img A=\spn\{(1,2,-1),(3,1,2)\}$, $\Ker A^*=\spn\{(-1,1,1)\}$
-(orthogonal to $\Img A$), $\Img A^*=\spn\{(1,3,4,1),(2,1,2,2)\}$,
-$\Ker A=\spn\{(-2,-6,5,0),(-1,0,0,1)\}$. (Computed and checked by
-computer.)
+The four subspaces are $\Img A$ and $\Ker A^*$ in the target space, $\Img A^*$
+and $\Ker A$ in the source space. The relations are
+$\Ker A^*=(\Img A)^\perp$ and $\Ker A=(\Img A^*)^\perp$. As $A$ is real,
+$A^*=A\tp$.
+
+\jpart{b} \emph{Images.} The two rows of $A$ are independent, so the rank is
+$2$. Hence $\Img A=\R^2$, with basis $\{(1,0),(0,1)\}$, and
+$\Ker A^*=\{0\}$, with the empty basis. The space $\Img A^*$ has the basis
+$\{(2,1,3,1),(4,-1,2,3)\}$ (the vectors with the coordinates of the rows).
+
+\emph{Kernel of $A$.} The equations are
+\[
+  2x_1+x_2+3x_3+x_4=0,\qquad 4x_1-x_2+2x_3+3x_4=0.
+\]
+Their sum gives $x_1=-\frac16(5x_3+4x_4)$, and then the first gives
+$x_2=-2x_1-3x_3-x_4=-\frac43x_3+\frac13x_4$. The choices
+$(x_3,x_4)=(6,0)$ and $(0,3)$ give the basis
+\[
+  \{(-5,-8,6,0),\ (-2,1,0,3)\}.
+\]
+
+\emph{Orthogonality.} $\Ker A^*=\{0\}$ is orthogonal to $\Img A$. In $\R^4$,
+\begin{align*}
+  (2,1,3,1)\cdot(-5,-8,6,0)&=-10-8+18+0=0,\\
+  (4,-1,2,3)\cdot(-5,-8,6,0)&=-20+8+12+0=0,\\
+  (2,1,3,1)\cdot(-2,1,0,3)&=-4+1+0+3=0,\\
+  (4,-1,2,3)\cdot(-2,1,0,3)&=-8-1+0+9=0.
+\end{align*}
+
+\jpart{d} \emph{Rank.} Row 3 is row 1 minus row 2, and rows 1 and 2 are
+independent: the rank is $2$.
+
+\emph{Images.} The first two columns are independent, so $\Img A$ has the basis
+$\{(1,2,-1),(3,1,2)\}$. The first two rows give the basis
+$\{(1,3,4,1),(2,1,2,2)\}$ of $\Img A^*$.
+
+\emph{Kernel of $A^*$.} Its dimension is $3-2=1$. The relation
+$-\text{row 1}+\text{row 2}+\text{row 3}=0$ says that $A\tp(-1,1,1)=0$. So
+$\{(-1,1,1)\}$ is a basis of $\Ker A^*$.
+
+\emph{Kernel of $A$.} Its dimension is $4-2=2$. The equations of rows 1 and 2
+are
+\[
+  x_1+3x_2+4x_3+x_4=0,\qquad 2x_1+x_2+2x_3+2x_4=0.
+\]
+The second minus twice the first gives $x_2=-\frac65x_3$; then the first gives
+$x_1=-\frac25x_3-x_4$. The choices $(x_3,x_4)=(5,0)$ and $(0,1)$ give the basis
+\[
+  \{(-2,-6,5,0),\ (-1,0,0,1)\}.
+\]
+
+\emph{Orthogonality.} In $\R^3$,
+$(1,2,-1)\cdot(-1,1,1)=-1+2-1=0$ and $(3,1,2)\cdot(-1,1,1)=-3+1+2=0$. In
+$\R^4$,
+\begin{align*}
+  (1,3,4,1)\cdot(-2,-6,5,0)&=-2-18+20+0=0,\\
+  (2,1,2,2)\cdot(-2,-6,5,0)&=-4-6+10+0=0,\\
+  (1,3,4,1)\cdot(-1,0,0,1)&=-1+0+0+1=0,\\
+  (2,1,2,2)\cdot(-1,0,0,1)&=-2+0+0+2=0.
+\end{align*}
 
 \begin{joexercise}{1.B.3}{the other parts}
-True or false? (a) $V=S_1\oplus S_2$ implies $V=S_2\oplus S_1$. (c)
-$v\in\Img A$, $w\in\Ker A$ imply $v\cdot w=0$. (e) If the $S_i$ span $V$
-and meet pairwise in $\{0\}$, the sum is direct. (g) The external direct
-sum $\mathcal P^2\oplus\mathcal P^3$ has dimension $6$.
+True or false?
+\jpart{a} If $V=S_1\oplus S_2$, then $V=S_2\oplus S_1$.
+\jpart{c} If $A\in\mathcal M_{m,n}$, $v\in\Img A$ and $w\in\Ker A$, then
+$v\cdot w=0$.
+\jpart{e} If $\spn(S_1\cup\dots\cup S_k)=V$ and $S_i\cap S_j=\{0\}$ for all
+$i\ne j$, then $V=S_1\oplus\dots\oplus S_k$.
+\jpart{g} The external direct sum $\mathcal P^2\oplus\mathcal P^3$ has
+dimension $6$.
 \end{joexercise}
 \solutionhead
-(a) True. (c) False: for $A=\begin{bsmallmatrix}1&1\\0&0
-\end{bsmallmatrix}$, $e_1\in\Img A$ and $(1,-1)\in\Ker A$ (the true
-statement uses $\Ker A^*$). (e) False: three distinct lines in $\R^2$.
-(g) False: $3+4=7$.
+\jpart{a} True: the two conditions $\spn(S_1\cup S_2)=V$ and
+$S_1\cap S_2=\{0\}$ do not change when $S_1$ and $S_2$ are exchanged.
 
-\begin{joexercise}{1.B.9, 1.B.11, 1.B.13}{}
-If $P$ is the orthogonal projection onto $S$, then $I-P$ is the one onto
-$S^\perp$. $B\subseteq C$ implies $C^\perp\subseteq B^\perp$.
-$B^\perp=(\spn B)^\perp$.
+\jpart{c} False. For $m\ne n$ the vectors $v\in\F^m$ and $w\in\F^n$ do not even
+lie in the same space. For $m=n=2$, let
+\[
+  A=\begin{bmatrix}1&1\\0&0\end{bmatrix},\qquad
+  v=(1,0)\in\Img A,\qquad w=(1,-1)\in\Ker A.
+\]
+Then $v\cdot w=1$. (The true statement has $\Ker A^*$ in place of $\Ker A$: it is
+part (d).)
+
+\jpart{e} False for $k\ge3$. In $\R^2$ let $S_1,S_2,S_3$ be the lines spanned by
+$(1,0)$, $(0,1)$ and $(1,1)$. They span $\R^2$, and two of them meet only in
+$0$. But the sum is not direct: $S_3$ meets $\spn(S_1\cup S_2)=\R^2$ in $S_3$
+and not in $\{0\}$.
+
+\jpart{g} False: the dimension is $\dim\mathcal P^2+\dim\mathcal P^3=3+4=7$
+(Corollary~1.B.10).
+
+\begin{joexercise}{1.B.9}{}
+Let $S$ be a subspace of a finite-dimensional inner product space $V$, and let
+$P$ be the orthogonal projection onto $S$. Show that $I-P$ is the orthogonal
+projection onto $S^\perp$.
 \end{joexercise}
 \solutionhead
-$v=Pv+(I-P)v$ with $Pv\in S\subseteq(S^\perp)^\perp$ and $(I-P)v\in
-S^\perp$, the decomposition along $S^\perp\oplus(S^\perp)^\perp$ (as in
-the guide to Axler, 6C.5). A vector orthogonal to all of $C$ is
-orthogonal to all of $B$. A vector orthogonal to each element of $B$ is
-orthogonal to their linear combinations.
+By Definition~1.4.6, $P^2=P=P^*$ and the range of $P$ is $S$. In particular
+$Ps=s$ for $s\in S$ (if $s=Pu$, then $Ps=P^2u=Pu=s$).
+
+\emph{Step 1: $I-P$ is an orthogonal projection.}
+\[
+  (I-P)^2=I-2P+P^2=I-P,\qquad (I-P)^*=I-P^*=I-P.
+\]
+
+\emph{Step 2: the range of $I-P$ is contained in $S^\perp$.} For $v\in V$ and
+$s\in S$,
+\[
+  \inner s{(I-P)v}=\inner{(I-P)s}v=\inner{s-Ps}v=\inner0v=0.
+\]
+
+\emph{Step 3: $S^\perp$ is contained in the range of $I-P$.} Let
+$v\in S^\perp$. For every $u\in V$, $Pu\in S$, so
+$\inner u{Pv}=\inner{Pu}v=0$. With $u=Pv$ this gives $Pv=0$. Hence
+$v=(I-P)v$ is in the range of $I-P$.
+
+\begin{joexercise}{1.B.11}{}
+Let $B\subseteq C$ be sets of vectors in an inner product space. Show that
+$C^\perp\subseteq B^\perp$.
+\end{joexercise}
+\solutionhead
+Let $v\in C^\perp$: $\inner vw=0$ for every $w\in C$. As $B\subseteq C$, this
+holds in particular for every $w\in B$, that is, $v\in B^\perp$.
 
 \begin{joexercise}{1.B.12}{}
-If $V=S\oplus W_1=S\oplus W_2$ with $W_1,W_2\perp S$, then $W_1=W_2$; not
-without orthogonality.
+Let $V$ be a finite-dimensional inner product space with subspaces $S,W_1,W_2$
+such that $V=S\oplus W_1=S\oplus W_2$.
+\jpart{a} If every vector of $S$ is orthogonal to every vector of $W_1$ and of
+$W_2$, show that $W_1=W_2$.
+\jpart{b} Give an example with $W_1\ne W_2$ when this orthogonality is not
+required.
 \end{joexercise}
 \solutionhead
-Both $W_i$ lie in $S^\perp$ and have dimension $\dim V-\dim S=
-\dim S^\perp$, so both equal $S^\perp$. Without orthogonality: in $\R^2$,
-$S$ the $x$-axis, $W_1$ the $y$-axis and $W_2=\spn(1,1)$.
+\jpart{a} We show that $W_1$ and $W_2$ are both equal to $S^\perp$. For
+$i=1,2$, the orthogonality says that $W_i\subseteq S^\perp$. Moreover, by
+Corollary~1.B.3 and Theorem~1.B.6,
+\[
+  \dim W_i=\dim V-\dim S=\dim S^\perp.
+\]
+A subspace of $S^\perp$ with the dimension of $S^\perp$ is $S^\perp$
+(Exercise~1.2.31(a)). Hence $W_1=S^\perp=W_2$.
+
+\jpart{b} In $\R^2$ let $S=\spn\{(1,0)\}$, $W_1=\spn\{(0,1)\}$ and
+$W_2=\spn\{(1,1)\}$. Then $\R^2=S\oplus W_1=S\oplus W_2$, but $W_1\ne W_2$.
+
+\begin{joexercise}{1.B.13}{}
+Let $V$ be a finite-dimensional inner product space and $B\subseteq V$. Show
+that $B^\perp=(\spn B)^\perp$.
+\end{joexercise}
+\solutionhead
+\emph{Inclusion $(\spn B)^\perp\subseteq B^\perp$.} This is Exercise~1.B.11,
+since $B\subseteq\spn B$.
+
+\emph{Inclusion $B^\perp\subseteq(\spn B)^\perp$.} Let $v\in B^\perp$ and let
+$w=c_1w_1+\dots+c_kw_k$ with $w_j\in B$. Then
+\[
+  \inner vw=c_1\inner v{w_1}+\dots+c_k\inner v{w_k}=0.
+\]
+So $v$ is orthogonal to every vector of $\spn B$.
+
+(The finite dimension of $V$ is not needed.)
 
 \subsection*{Section 1.C}
 
@@ -855,94 +1951,247 @@ the reduced form for independent columns.
 1.C.7}
 
 \begin{joexercise}{1.C.1}{the other parts}
-QR decompositions of (b) $\begin{bsmallmatrix}15&-17&-1\\8&-6&4
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}0&0&-1\\4&-1&-2\\-3&-3&-1
-\end{bsmallmatrix}$; (f) $\begin{bsmallmatrix}-11&4&-2&-1\\10&-5&-3&0\\
--2&-2&-4&-2\end{bsmallmatrix}$.
+Compute a QR decomposition of
+\[
+  \text{\textbf{(b)}}\ \begin{bmatrix}15&-17&-1\\8&-6&4\end{bmatrix},\quad
+  \text{\textbf{(d)}}\ \begin{bmatrix}0&0&-1\\4&-1&-2\\-3&-3&-1\end{bmatrix},
+  \quad
+  \text{\textbf{(f)}}\ \begin{bmatrix}-11&4&-2&-1\\10&-5&-3&0\\-2&-2&-4&-2
+  \end{bmatrix}.
+\]
 \end{joexercise}
 \solutionhead
-Gram--Schmidt on the columns, completing $U$ to a unitary matrix if
-needed (all checked by computer, $UT=A$ and $U^*U=I$):
-\begin{align*}
-  \text{(b)}\quad&U=\tfrac1{17}\begin{bsmallmatrix}15&-8\\8&15
-  \end{bsmallmatrix},\quad
-  T=\begin{bsmallmatrix}17&-303/17&1\\0&46/17&4\end{bsmallmatrix};\\
-  \text{(d)}\quad&U=\tfrac15\begin{bsmallmatrix}0&0&-5\\4&-3&0\\-3&-4&0
-  \end{bsmallmatrix},\quad
-  T=\begin{bsmallmatrix}5&1&-1\\0&3&2\\0&0&1\end{bsmallmatrix};\\
-  \text{(f)}\quad&U=\tfrac1{15}\begin{bsmallmatrix}-11&-2&-10\\
-  10&-5&-10\\-2&-14&5\end{bsmallmatrix},\quad
-  T=\begin{bsmallmatrix}15&-6&0&1\\0&3&5&2\\0&0&2&0\end{bsmallmatrix}.
-\end{align*}
+Let $v_1,v_2,\dots$ be the vectors with the coordinates of the columns of $A$.
+As in Johnston's examples, Gram--Schmidt on the first $m$ of them gives
+\[
+  w_j=v_j-\sum_{i<j}(u_i\cdot v_j)u_i,\qquad u_j=\frac{w_j}{\norm{w_j}}.
+\]
+The columns of $U$ are those of the $u_j$. The entries of $T$ are
+$t_{ij}=u_i\cdot v_j$ for $i<j$ and $t_{jj}=u_j\cdot v_j=\norm{w_j}$.
+
+\jpart{b} \emph{First vector.} $v_1=(15,8)$ has norm $17$, so
+$u_1=\frac1{17}(15,8)$.
+
+\emph{Second vector.} $v_2=(-17,-6)$ and
+$u_1\cdot v_2=\frac{-255-48}{17}=-\frac{303}{17}$. So
+\[
+  w_2=(-17,-6)+\frac{303}{17^2}(15,8)=\frac1{289}(-368,690)
+  =\frac{46}{289}(-8,15).
+\]
+As $\norm{(-8,15)}=17$, $\norm{w_2}=\frac{46}{17}$ and
+$u_2=\frac1{17}(-8,15)$.
+
+\emph{Third column of $T$.} With $v_3=(-1,4)$, $u_1\cdot v_3=\frac{-15+32}{17}=1$
+and $u_2\cdot v_3=\frac{8+60}{17}=4$. Hence
+\[
+  U=\frac1{17}\begin{bmatrix}15&-8\\8&15\end{bmatrix},\qquad
+  T=\begin{bmatrix}17&-303/17&1\\0&46/17&4\end{bmatrix}.
+\]
+
+\jpart{d} \emph{First vector.} $v_1=(0,4,-3)$ has norm $5$, so
+$u_1=\frac15(0,4,-3)$.
+
+\emph{Second vector.} $v_2=(0,-1,-3)$ and $u_1\cdot v_2=\frac{-4+9}5=1$, so
+\[
+  w_2=(0,-1,-3)-\frac15(0,4,-3)=\frac15(0,-9,-12)=\frac35(0,-3,-4),
+\]
+of norm $3$, and $u_2=\frac15(0,-3,-4)$.
+
+\emph{Third vector.} $v_3=(-1,-2,-1)$, $u_1\cdot v_3=\frac{-8+3}5=-1$ and
+$u_2\cdot v_3=\frac{6+4}5=2$, so
+\[
+  w_3=v_3+u_1-2u_2=\Bigl(-1,\ -2+\frac45+\frac65,\ -1-\frac35+\frac85\Bigr)
+  =(-1,0,0),
+\]
+of norm $1$, and $u_3=(-1,0,0)$. Hence
+\[
+  U=\frac15\begin{bmatrix}0&0&-5\\4&-3&0\\-3&-4&0\end{bmatrix},\qquad
+  T=\begin{bmatrix}5&1&-1\\0&3&2\\0&0&1\end{bmatrix}.
+\]
+
+\jpart{f} \emph{First vector.} $v_1=(-11,10,-2)$ has norm
+$\sqrt{121+100+4}=15$, so $u_1=\frac1{15}(-11,10,-2)$.
+
+\emph{Second vector.} $v_2=(4,-5,-2)$ and
+$u_1\cdot v_2=\frac{-44-50+4}{15}=-6$, so
+\[
+  w_2=v_2+6u_1=\Bigl(4-\frac{22}5,\ -5+4,\ -2-\frac45\Bigr)
+  =\frac15(-2,-5,-14).
+\]
+As $\norm{(-2,-5,-14)}=\sqrt{4+25+196}=15$, $\norm{w_2}=3$ and
+$u_2=\frac1{15}(-2,-5,-14)$.
+
+\emph{Third vector.} $v_3=(-2,-3,-4)$, $u_1\cdot v_3=\frac{22-30+8}{15}=0$ and
+$u_2\cdot v_3=\frac{4+15+56}{15}=5$, so
+\[
+  w_3=v_3-5u_2=\Bigl(-2+\frac23,\ -3+\frac53,\ -4+\frac{14}3\Bigr)
+  =\frac23(-2,-2,1),
+\]
+of norm $\frac23\cdot3=2$, and $u_3=\frac13(-2,-2,1)=\frac1{15}(-10,-10,5)$.
+
+\emph{Fourth column of $T$.} With $v_4=(-1,0,-2)$, the three products are
+$\frac{11+4}{15}=1$, $\frac{2+28}{15}=2$ and $\frac{10-10}{15}=0$. Hence
+\[
+  U=\frac1{15}\begin{bmatrix}-11&-2&-10\\10&-5&-10\\-2&-14&5\end{bmatrix},
+  \qquad T=\begin{bmatrix}15&-6&0&1\\0&3&5&2\\0&0&2&0\end{bmatrix}.
+\]
 
 \begin{joexercise}{1.C.2}{the other parts}
-Solve $Ax=b$ from $A=UT$: (b) $b=(3,-1)$,
-$U=\frac15\begin{bsmallmatrix}3&-4\\4&3\end{bsmallmatrix}$,
-$T=\begin{bsmallmatrix}2&3&1\\0&1&-1\end{bsmallmatrix}$; (d) $b=(1,1,-2)$,
-$U=\frac1{35}\begin{bsmallmatrix}-15&30&10\\18&-1&30\\26&18&-15
-\end{bsmallmatrix}$, $T=\begin{bsmallmatrix}2&1&0&1\\0&1&3&-2\\0&0&2&2
-\end{bsmallmatrix}$.
+Solve $Ax=b$ with the given QR decomposition $A=UT$.
+\jpart{b} $b=(3,-1)$, $U=\frac15\begin{bmatrix}3&-4\\4&3\end{bmatrix}$,
+$T=\begin{bmatrix}2&3&1\\0&1&-1\end{bmatrix}$;
+\jpart{d} $b=(1,1,-2)$,
+$U=\frac1{35}\begin{bmatrix}-15&30&10\\18&-1&30\\26&18&-15\end{bmatrix}$,
+$T=\begin{bmatrix}2&1&0&1\\0&1&3&-2\\0&0&2&2\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-$Ax=b$ iff $Tx=U^*b$, solved by back substitution.
-(b) $U^*b=(1,-3)$; with $x_3=t$ free, $x=(5-2t,t-3,t)$.
-(d) $U$ is orthogonal and $U^*b=(\frac15,-\frac15,2)$; with $x_4=t$ free,
-$x=(\frac9{10}-3t,5t-\frac{16}5,1-t,t)$.
+As $U$ is unitary, $UTx=b$ if and only if $Tx=U^*b$, a triangular system.
+
+\jpart{b} \emph{Right side.}
+$U^*b=\frac15(3\cdot3-4,\ -4\cdot3-3)=(1,-3)$.
+
+\emph{Back substitution.} With $x_3=t$ free, the second row gives $x_2=t-3$. The
+first row gives $2x_1=1-3(t-3)-t=10-4t$. So
+\[
+  x=(5-2t,\ t-3,\ t),\qquad t\in\R.
+\]
+
+\jpart{d} \emph{Right side.} The entries of $U^*b$ are the products of the
+columns of $U$ with $b$:
+\[
+  U^*b=\frac1{35}(-15+18-52,\ 30-1-36,\ 10+30+30)
+  =\Bigl(-\frac75,\ -\frac15,\ 2\Bigr).
+\]
+
+\emph{Back substitution.} With $x_4=t$ free, the third row gives $x_3=1-t$. The
+second gives $x_2=-\frac15-3(1-t)+2t=5t-\frac{16}5$. The first gives
+$2x_1=-\frac75-\bigl(5t-\frac{16}5\bigr)-t=\frac95-6t$. So
+\[
+  x=\Bigl(\frac9{10}-3t,\ 5t-\frac{16}5,\ 1-t,\ t\Bigr),\qquad t\in\R.
+\]
 
 \begin{joexercise}{1.C.3}{the other parts}
-True or false? (b) $\det A=t_{11}\cdots t_{nn}$. (d) For $A$ invertible,
-the first $j$ columns of $A$ and of $U$ span the same space.
+True or false?
+\jpart{b} If $A\in\mathcal M_n$ has the QR decomposition $A=UT$, then
+$\det A=t_{11}t_{22}\cdots t_{nn}$.
+\jpart{d} If $A\in\mathcal M_n$ is invertible with QR decomposition $A=UT$, then
+for each $j$ the first $j$ columns of $A$ and the first $j$ columns of $U$ have
+the same span.
 \end{joexercise}
 \solutionhead
-(b) False: $A=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}=A\cdot I$
-has $\det A=-1$; only $\abs{\det A}=\prod t_{jj}$ holds. (d) True: $T$ is
-invertible upper triangular, so $a_j=\sum_{i\le j}t_{ij}u_i$ with
-$t_{jj}\ne0$, and the spans agree by induction on $j$.
+\jpart{b} False. The matrix $A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ is unitary,
+so $A=A\cdot I$ is a QR decomposition, with $t_{11}t_{22}=1$; but $\det A=-1$.
+Only $\abs{\det A}=t_{11}\cdots t_{nn}$ is true (Theorem~1.C.2).
+
+\jpart{d} True. Let $a_1,\dots,a_n$ and $u_1,\dots,u_n$ be the vectors with the
+coordinates of the columns of $A$ and $U$. As $T$ is upper triangular, column
+$k$ of $A=UT$ is
+\[
+  a_k=t_{1k}u_1+t_{2k}u_2+\dots+t_{kk}u_k.
+\]
+So $a_1,\dots,a_j$ all lie in $\spn\{u_1,\dots,u_j\}$, that is,
+$\spn\{a_1,\dots,a_j\}\subseteq\spn\{u_1,\dots,u_j\}$.
+
+Since $A$ and $U$ are invertible, $a_1,\dots,a_j$ are independent, and so are
+$u_1,\dots,u_j$: both spans have dimension $j$. Hence the two spans are equal.
 
 \begin{joexercise}{1.C.4}{}
-For $A$ upper triangular: invertible iff the diagonal entries are
-non-zero; then $A^{-1}$ is upper triangular with the reciprocal diagonal
-entries.
+Let $A\in\mathcal M_n$ be upper triangular. Show that
+\jpart{a} $A$ is invertible if and only if its diagonal entries are non-zero;
+\jpart{b} if $A$ is invertible, then $A^{-1}$ is upper triangular;
+\jpart{c} if $A$ is invertible, then the diagonal entries of $A^{-1}$ are the
+reciprocals of those of $A$, in the same order.
 \end{joexercise}
 \solutionhead
-(a) $\det A=\prod a_{jj}$. (b) $A$ maps each $\spn(e_1,\dots,e_k)$ into
-itself and is injective, so onto it; hence so does $A^{-1}$, which is
-therefore upper triangular. (c) The diagonal of a product of upper
-triangular matrices is the product of the diagonals, and
-$AA^{-1}=I$ (the guide to Axler, 5C.2--5C.3).
+\jpart{a} $\det A=a_{11}a_{22}\cdots a_{nn}$, and $A$ is invertible if and only if
+$\det A\ne0$. A product of scalars is non-zero if and only if every factor is.
+
+\jpart{b} \emph{Step 1: if the last $k$ entries of $b$ are $0$, then so are the
+last $k$ entries of the solution $x$ of $Ax=b$.} Row $i$ of the system is
+\[
+  a_{ii}x_i+\sum_{j>i}a_{ij}x_j=b_i.
+\]
+For $i=n$ and $b_n=0$, this gives $a_{nn}x_n=0$, so $x_n=0$, since
+$a_{nn}\ne0$. We go on upwards: if $b_i=0$ and $x_j=0$ for all $j>i$, then
+$a_{ii}x_i=0$, so $x_i=0$. This gives $x_i=0$ for $i=n,n-1,\dots,n-k+1$.
+
+\emph{Step 2: the columns of $A^{-1}$.} Column $j$ of $A^{-1}$ contains the
+entries of $x=A^{-1}e_j$, the solution of $Ax=e_j$. The last $n-j$ entries of
+$e_j$ are $0$; hence, by Step~1, the entries of column $j$ of $A^{-1}$ below the
+diagonal are $0$.
+
+\jpart{c} Let $C=A^{-1}=[c_{ij}]$, which is upper triangular by (b). The entry
+$(i,i)$ of $AC=I$ is
+\[
+  1=\sum_{k=1}^na_{ik}c_{ki}=a_{ii}c_{ii},
+\]
+because $a_{ik}=0$ for $k<i$ and $c_{ki}=0$ for $k>i$. So $c_{ii}=1/a_{ii}$.
 
 \begin{joexercise}{1.C.6}{}
-For $A=UT$ with $U=\frac15\begin{bsmallmatrix}3&4\\4&-3\end{bsmallmatrix}$
-and $T=\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}$, find another QR
-decomposition.
+Let $A=UT$ with $U=\frac15\begin{bmatrix}3&4\\4&-3\end{bmatrix}$ and
+$T=\begin{bmatrix}0&0\\0&1\end{bmatrix}$. Find another QR decomposition of $A$.
 \end{joexercise}
 \solutionhead
-$A=\frac15\begin{bsmallmatrix}0&4\\0&-3\end{bsmallmatrix}$. Its first
-column is $0$, so $t_{11}=0$ and $u_1$ is free. Take $u_1=\frac15(4,-3)$
-(the second column), $t_{12}=1$, $t_{22}=0$ and $u_2=\frac15(3,4)$:
-$A=\frac15\begin{bsmallmatrix}4&3\\-3&4\end{bsmallmatrix}
-\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$.
+We have $A=\frac15\begin{bmatrix}0&4\\0&-3\end{bmatrix}$. If the vector of the
+first column of the new unitary matrix is $u_1=\frac15(4,-3)$, then column 2 of
+$A$ is $1u_1$ and column 1 is $0u_1$. We complete with $u_2=\frac15(3,4)$,
+which is orthogonal to $u_1$ and of norm $1$:
+\[
+  A=\biggl(\frac15\begin{bmatrix}4&3\\-3&4\end{bmatrix}\biggr)
+  \begin{bmatrix}0&1\\0&0\end{bmatrix}
+  =\frac15\begin{bmatrix}0&4\\0&-3\end{bmatrix}.
+\]
+The second matrix is upper triangular with diagonal entries $0,0\ge0$. (For an
+invertible $A$ the decomposition is unique, Exercise~1.C.5.)
 
 \begin{joexercise}{1.C.8}{}
-Variants: $A=US$, $A=TU$, $A=SU$ with $U$ unitary, $T$ upper and $S$
-lower triangular.
+Let $A\in\mathcal M_{m,n}$. Show that there are a unitary matrix $U$ and
+\jpart{a} a \emph{lower} triangular matrix $S$ with $A=US$;
+\jpart{b} an upper triangular matrix $T$ with $A=TU$;
+\jpart{c} a lower triangular matrix $S$ with $A=SU$.
 \end{joexercise}
 \solutionhead
-Let $J_k$ be the $k\times k$ matrix reversing the order of coordinates
-($J_k^2=I$). Reversing the rows and the columns of an upper-triangular
-square matrix makes it lower triangular.
+\pagelabel{jo1:par:variants}\emph{The statement needs a correction.} Part (c)
+holds for all $m,n$. Part (a) holds for $m\ge n$ and part (b) for $m\le n$, in
+particular for all square matrices. We prove this, then give counterexamples
+for the other cases.
 
-(c) Take the QR decomposition $A^*=UT$; then $A=T^*U^*$, with $T^*$ lower
-triangular.
+\jpart{c} Take a QR decomposition $A^*=QR$, with $Q\in\mathcal M_n$ unitary and
+$R\in\mathcal M_{n,m}$ upper triangular. Then $A=R^*Q^*$, where $R^*$ is lower
+triangular and $Q^*$ is unitary.
 
-(a) Take the QR decomposition $J_mAJ_n=UT$; then
-$A=(J_mUJ_m)(J_mTJ_n)$, with $J_mUJ_m$ unitary. For $m\ge n$, $J_mTJ_n$
-is lower triangular (its entry $(i,j)$ is $t_{m+1-i,n+1-j}$, zero when
-$j>i-(m-n)$). For $m<n$ a lower-triangular $S$ has zero columns beyond
-the $m$-th, so $A=US$ forces the same for $A$: the statement needs
-$m\ge n$, or the triangular shape aligned at the bottom-right.
+\jpart{a} \emph{Case $m\ge n$.} Let $J_k$ be the $k\times k$ matrix with entries
+$1$ on the other diagonal and $0$ elsewhere, so that $J_k^2=I$ and
+$J_k^*=J_k$. The product $J_mB$ has the rows of $B$ in the opposite order, and
+$BJ_n$ has the columns of $B$ in the opposite order.
 
-(b) Apply (a) to $A^*$ and take adjoints: $A^*=US$ gives $A=S^*U^*$.
+Take a QR decomposition $J_mAJ_n=QR$. As $J_m^2=I$ and $J_n^2=I$,
+\[
+  A=J_mQRJ_n=(J_mQJ_m)(J_mRJ_n).
+\]
+The matrix $U=J_mQJ_m$ is a product of unitary matrices, so it is unitary.
+
+The entry $(i,j)$ of $S=J_mRJ_n$ is $r_{m+1-i,\,n+1-j}$. Let $j>i$. As
+$m\ge n$,
+\[
+  m+1-i\ge n+1-i>n+1-j,
+\]
+so this entry of the upper-triangular $R$ is below the diagonal, and it is $0$.
+Hence $S$ is lower triangular, and $A=US$.
+
+\jpart{b} \emph{Case $m\le n$.} The matrix $A^*\in\mathcal M_{n,m}$ has at least
+as many rows as columns, so $A^*=QS$ by (a), with $Q$ unitary and $S$ lower
+triangular. Then $A=S^*Q^*$, where $S^*$ is upper triangular and $Q^*$ is
+unitary.
+
+\emph{Counterexample to (a) for $m<n$.} Let
+$A=\begin{bmatrix}1&1\end{bmatrix}\in\mathcal M_{1,2}$. A lower triangular
+$S\in\mathcal M_{1,2}$ is $\begin{bmatrix}s&0\end{bmatrix}$, so $US$ has second
+entry $0$: it is never $A$.
+
+\emph{Counterexample to (b) for $m>n$.} Let $A=\begin{bmatrix}1\\1\end{bmatrix}
+\in\mathcal M_{2,1}$. An upper triangular $T\in\mathcal M_{2,1}$ is
+$\begin{bmatrix}t\\0\end{bmatrix}$, so $TU$ has second entry $0$.
 
 \subsection*{Section 1.D}
 
@@ -950,140 +2199,433 @@ $m\ge n$, or the triangular shape aligned at the bottom-right.
 1.D.6--1.D.10, 1.D.12--1.D.14, 1.D.16, 1.D.20, 1.D.22, 1.D.24--1.D.28}
 
 \begin{joexercise}{1.D.1}{the other parts}
-Norms or not? (b) $2\abs{v_1}-\abs{v_2}$ on $\R^2$; (d)
-$(\abs{v_1}^3+3\abs{v_1}^2\abs{v_2}+3\abs{v_1}\abs{v_2}^2+
-\abs{v_2}^3)^{1/3}$ on $\R^2$; (f) $\max_{[0,1]}\abs p+\max_{[0,1]}\abs{p'}$
-on $\mathcal P[0,1]$.
+Are these functions norms on $V$?
+\jpart{b} $V=\R^2$, $\norm v=2\abs{v_1}-\abs{v_2}$;
+\jpart{d} $V=\R^2$,
+$\norm v=\bigl(\abs{v_1^3+3v_1^2v_2+3v_1v_2^2+v_2^3}+\abs{v_2}^3\bigr)^{1/3}$;
+\jpart{f} $V=\mathcal P[0,1]$,
+$\norm p=\max_{0\le x\le1}\abs{p(x)}+\max_{0\le x\le1}\abs{p'(x)}$.
 \end{joexercise}
 \solutionhead
-(b) No: $(0,1)$ gets $-1$. (d) Yes: by the binomial formula it is
-$\abs{v_1}+\abs{v_2}$, the $1$-norm. (f) Yes: homogeneity and the triangle
-inequality hold term by term, and the value is $0$ only if $\max\abs p=0$,
-that is, $p=0$.
+\jpart{b} No: $v=(0,1)$ gives $-1<0$.
+
+\jpart{d} Yes. The first sum is $(v_1+v_2)^3$, so with
+$L(v)=(v_1+v_2,\,v_2)$
+\[
+  \norm v=\bigl(\abs{v_1+v_2}^3+\abs{v_2}^3\bigr)^{1/3}=\norm{L(v)}_3.
+\]
+The map $L$ is linear, so homogeneity and the triangle inequality follow from
+those of the $3$-norm (Theorem~1.D.2):
+\[
+  \norm{cv}=\norm{cL(v)}_3=\abs c\norm v,\qquad
+  \norm{v+w}=\norm{L(v)+L(w)}_3\le\norm v+\norm w.
+\]
+And $\norm v=0$ gives $L(v)=0$, that is, $v_2=0$ and $v_1+v_2=0$, so $v=0$.
+
+\jpart{f} Yes. Write $m(p)=\max_{0\le x\le1}\abs{p(x)}$, so that
+$\norm p=m(p)+m(p')$. Then:
+\begin{itemize}
+  \item $m(cp)=\abs c\,m(p)$ and $(cp)'=cp'$, so $\norm{cp}=\abs c\norm p$;
+  \item $\abs{p(x)+q(x)}\le m(p)+m(q)$ for every $x\in[0,1]$, so
+        $m(p+q)\le m(p)+m(q)$, and the same for $p'+q'=(p+q)'$; adding the two
+        inequalities, $\norm{p+q}\le\norm p+\norm q$;
+  \item $\norm p\ge0$, and $\norm p=0$ gives $m(p)=0$, that is, $p=0$ on
+        $[0,1]$.
+\end{itemize}
 
 \begin{joexercise}{1.D.2}{the other parts}
-Induced by an inner product? (a) $\sqrt{v_1^2+2v_1v_2+3v_2^2}$ on $\R^2$;
-(c) $\max_{[0,1]}\abs f$ on $\mathcal C[0,1]$.
+Are these norms induced by an inner product?
+\jpart{a} $\norm v=\sqrt{v_1^2+2v_1v_2+3v_2^2}$ on $\R^2$;
+\jpart{c} $\norm f=\max_{0\le x\le1}\abs{f(x)}$ on $\mathcal C[0,1]$.
 \end{joexercise}
 \solutionhead
-(a) Yes: $\inner vw=v_1w_1+v_1w_2+v_2w_1+3v_2w_2$ is symmetric and
-bilinear with $\inner vv=(v_1+v_2)^2+2v_2^2>0$ for $v\ne0$. (c) No: for
-$f=1$ and $g=x$, $\norm{f+g}^2+\norm{f-g}^2=4+1\ne4=2\norm f^2+2\norm
-g^2$.
-
-\begin{joexercise}{1.D.3}{the other parts}
-True or false? (b) Every norm on $\mathcal M_n(\R)$ is $\sqrt{\inner AA}$
-for an inner product. (d) A composite of isometries of one norm is an
-isometry.
-\end{joexercise}
-\solutionhead
-(b) False: the induced norms fail the parallelogram law (1.D.17(d)).
-(d) True: $\norm{STv}=\norm{Tv}=\norm v$.
-
-\begin{joexercise}{1.D.4--1.D.5}{}
-Which norm axiom fails for the ``$p$-norm'' with $0<p<1$? No norm on
-$V\ne\{0\}$ is linear.
-\end{joexercise}
-\solutionhead
-The triangle inequality: $\norm{e_1+e_2}_p=2^{1/p}>2=\norm{e_1}_p+
-\norm{e_2}_p$; the other two axioms hold. For 1.D.5, if $v\ne0$ then
-$\norm{-v}=\norm v>0$, while linearity would give $-\norm v$.
-
-\begin{joexercise}{1.D.11}{}
-When is H\"older's inequality $\abs{v\cdot w}\le\norm v_p\norm w_q$ an
-equality? (a) $1<p,q<\infty$; (b) $p=\infty$, $q=1$.
-\end{joexercise}
-\solutionhead
-The inequality is the chain $\abs{\sum_j\conj{v_j}w_j}\le\sum_j
-\abs{v_j}\abs{w_j}\le\norm v_p\norm w_q$, and equality holds iff it holds
-in both steps.
-
-\emph{Step 1: the first step.} Equality in the triangle inequality for
-complex numbers holds iff the non-zero terms $\conj{v_j}w_j$ all have the
-same argument.
-
-\emph{Step 2: the second step for $1<p<\infty$.} Let $v,w\ne0$,
-$x_j=\abs{v_j}/\norm v_p$, $y_j=\abs{w_j}/\norm w_q$. Young's inequality
-$xy\le\frac{x^p}p+\frac{y^q}q$, with equality iff $x^p=y^q$, summed over
-$j$, gives $\sum x_jy_j\le\frac1p+\frac1q=1$, with equality iff
-$x_j^p=y_j^q$ for all $j$, that is, $\abs{v_j}^p=c\abs{w_j}^q$ with
-$c=\norm v_p^p/\norm w_q^q$.
-
-\emph{Step 3.} So (a): equality iff $v=0$, or $w=0$, or
-$\abs{v_j}^p=c\abs{w_j}^q$ for all $j$ \emph{and} the non-zero
-$\conj{v_j}w_j$ have a common argument. Johnston's statement omits the
-second condition, which matters over $\C$, and even over $\R$:
-$v=(1,1)$, $w=(1,-1)$, $p=q=2$ give $\abs{v_j}^2=\abs{w_j}^2$ but
-$v\cdot w=0$.
-
-(b) The second step $\sum\abs{v_j}\abs{w_j}\le\norm v_\infty\sum
-\abs{w_j}$ is an equality iff $\abs{v_j}=\norm v_\infty$ whenever
-$w_j\ne0$. With Step~1 this gives Johnston's description:
-$v_j=cw_j/\abs{w_j}$ when $w_j\ne0$, with $c\ge0$, and $\abs{v_j}\le c$
-otherwise.
-
-\begin{joexercise}{1.D.15}{}
-The Jordan--von Neumann theorem holds with the parallelogram law replaced
-by $2\norm v^2+2\norm w^2\le\norm{v+w}^2+\norm{v-w}^2$.
-\end{joexercise}
-\solutionhead
-Apply the inequality to $x=v+w$ and $y=v-w$:
-$2\norm{v+w}^2+2\norm{v-w}^2\le\norm{2v}^2+\norm{2w}^2=4\norm v^2+
-4\norm w^2$. With the original inequality this forces equality: the
-parallelogram law holds, and the theorem applies.
-
-\begin{joexercise}{1.D.17--1.D.18}{}
-The induced norm $\norm A_p=\max_{v\ne0}\norm{Av}_p/\norm v_p$: it is a
-norm with $\norm{Av}_p\le\norm A_p\norm v_p$, $\norm{A^*}_q=\norm A_p$
-for $\frac1p+\frac1q=1$, it is not induced by an inner product
-($m,n\ge2$), $\norm A_1$ is the largest column sum of $\abs{a_{ij}}$ and
-$\norm A_\infty$ the largest row sum.
-\end{joexercise}
-\solutionhead
-\emph{Norm.} The maximum exists (a continuous function on the compact
-unit sphere). $\norm A_p=0$ forces $Av=0$ for all $v$; homogeneity is
-clear; $\norm{(A+B)v}_p\le\norm{Av}_p+\norm{Bv}_p$ gives the triangle
-inequality. The bound $\norm{Av}_p\le\norm A_p\norm v_p$ is the
-definition.
-
-\emph{Duality.} By 1.D.11, $\norm x_p=\max_{\norm y_q=1}\abs{y\cdot x}$
-(the bound is H\"older, and equality is attained). Since
-$y\cdot Av=(A^*y)\cdot v$,
+\jpart{a} Yes, by $\inner vw=v_1w_1+v_1w_2+v_2w_1+3v_2w_2$. This function is
+linear in $w$ and symmetric, and
 \[
-  \norm A_p=\max_{\norm v_p=1,\norm y_q=1}\abs{y\cdot Av}
-  =\max_{\norm y_q=1}\norm{A^*y}_q=\norm{A^*}_q.
+  \inner vv=v_1^2+2v_1v_2+3v_2^2=(v_1+v_2)^2+2v_2^2=\norm v^2,
+\]
+which is $\ge0$, and $0$ only if $v_2=0$ and $v_1+v_2=0$, that is, $v=0$.
+
+\jpart{c} No: the parallelogram law fails (Theorem~1.D.8). For $f(x)=1$ and
+$g(x)=x$, the largest values on $[0,1]$ are $\norm f=\norm g=1$,
+$\norm{f+g}=2$ and $\norm{f-g}=1$. So
+\[
+  \norm{f+g}^2+\norm{f-g}^2=4+1=5\ne4=2\norm f^2+2\norm g^2.
 \]
 
-\emph{No inner product.} $E_{11}$, $E_{22}$, $E_{11}\pm E_{22}$ all have
-induced norm $1$ (each maps $v$ to a vector made of some of its
-coordinates, and $e_1$ is mapped to a unit vector), so
-$\norm{E_{11}+E_{22}}^2+\norm{E_{11}-E_{22}}^2=2\ne4$.
+\begin{joexercise}{1.D.3}{the other parts}
+True or false?
+\jpart{b} Every norm on $\mathcal M_n(\R)$ has the form
+$\norm A=\sqrt{\inner AA}$ for some inner product.
+\jpart{d} If $S,T\colon V\to V$ are isometries of the same norm, then so is
+$S\circ T$.
+\end{joexercise}
+\solutionhead
+\jpart{b} False for $n\ge2$. For the norm $\norm A=\max_{i,j}\abs{a_{ij}}$ and
+the matrices $E_{1,1}$, $E_{2,2}$, all four numbers $\norm{E_{1,1}}$,
+$\norm{E_{2,2}}$, $\norm{E_{1,1}+E_{2,2}}$, $\norm{E_{1,1}-E_{2,2}}$ are $1$. The
+parallelogram law would say $1+1=2+2$.
 
-\emph{Column and row sums.} $\norm{Av}_1\le\sum_j\abs{v_j}\sum_i
-\abs{a_{ij}}\le(\max_j\sum_i\abs{a_{ij}})\norm v_1$, with equality at
-$v=e_j$ for a maximal column. Then $\norm A_\infty=\norm{A^*}_1$ is the
-largest column sum of $A^*$, the largest row sum of $A$.
+(For $n=1$ the statement is true: a norm on $\R$ is
+$\norm a=\abs a\norm1=\sqrt{\inner aa}$ with $\inner ab=\norm1^2ab$.)
+
+\jpart{d} True: for every $v\in V$, $\norm{S(T(v))}=\norm{T(v)}=\norm v$.
+
+\begin{joexercise}{1.D.4}{}
+Define the ``$p$-norm'' on $\F^n$ as usual, but with $0<p<1$. Which of the three
+properties of a norm fails?
+\end{joexercise}
+\solutionhead
+The triangle inequality fails, for $n\ge2$. Indeed $\norm{e_1}_p=\norm{e_2}_p=1$,
+and as $1/p>1$,
+\[
+  \norm{e_1+e_2}_p=(1^p+1^p)^{1/p}=2^{1/p}>2=\norm{e_1}_p+\norm{e_2}_p.
+\]
+
+The other two properties hold, with the same proof as for $p\ge1$. First,
+\[
+  \norm{cv}_p=\Bigl(\sum_j\abs{cv_j}^p\Bigr)^{1/p}
+  =\abs c\Bigl(\sum_j\abs{v_j}^p\Bigr)^{1/p}=\abs c\norm v_p.
+\]
+Second, a sum of numbers $\abs{v_j}^p\ge0$ is $0$ only if every $v_j$ is
+$0$.
+
+(For $n=1$, $\norm v_p=\abs v$ for every $p$, and nothing fails.)
+
+\begin{joexercise}{1.D.5}{}
+Let $V\ne\{0\}$ and let $\norm\cdot$ be a norm on $V$. Show that
+$\norm\cdot\colon V\to\R$ is not a linear transformation.
+\end{joexercise}
+\solutionhead
+Let $v\in V$, $v\ne0$. Then $\norm v>0$. If the norm were linear, then
+$\norm{-v}=-\norm v<0$. But $\norm{-v}=\abs{-1}\norm v=\norm v>0$: a
+contradiction.
+
+\begin{joexercise}{1.D.11}{}
+When is H\"older's inequality $\abs{v\cdot w}\le\norm v_p\norm w_q$ on $\C^n$
+(with $\frac1p+\frac1q=1$) an equality?
+\jpart{a} for $p,q>1$; Johnston's condition: $w=0$, or there is a real $c\ge0$
+with $\abs{v_j}^p=c\abs{w_j}^q$ for all $j$;
+\jpart{b} for $p=\infty$, $q=1$; Johnston's condition: there is a real $c\ge0$
+with $v_j=c\,w_j/\abs{w_j}$ for all $j$ with $w_j\ne0$, and $\abs{v_j}\le1$ for
+the other $j$.
+\end{joexercise}
+\solutionhead
+\pagelabel{jo1:par:hoelder}\emph{Both conditions need a correction}, as two
+examples show:
+\begin{itemize}
+  \item (a) $v=(1,1)$, $w=(1,-1)$, $p=q=2$: $\abs{v_j}^2=\abs{w_j}^2$ for both
+        $j$, but $\abs{v\cdot w}=0$ and $\norm v_2\norm w_2=2$;
+  \item (b) in $\C^1$, $v=-1$ and $w=1$: $\abs{v\cdot w}=1=
+        \norm v_\infty\norm w_1$, but $v=c\,w/\abs w$ holds only for $c=-1$.
+\end{itemize}
+We look for the correct conditions. Suppose $v\ne0$ and $w\ne0$; otherwise both
+sides are $0$. The inequality is the chain
+\begin{equation}
+  \abs{v\cdot w}=\Bigl|\sum_j\conj{v_j}w_j\Bigr|
+  \le\sum_j\abs{v_j}\abs{w_j}\le\norm v_p\norm w_q,
+  \label{jo1:eq:hoelder}
+\end{equation}
+so it is an equality if and only if both steps are equalities.
+
+\emph{Step 1: the first $\le$ is an equality if and only if there is a number
+$u$ with $\abs u=1$ and $u\,\conj{v_j}w_j\ge0$ for all $j$.} Let
+$z_j=\conj{v_j}w_j$. If such a $u$ exists, then
+$\abs{\sum_jz_j}=\abs{\sum_juz_j}=\sum_j\abs{z_j}$.
+
+Conversely, suppose $\abs{\sum_jz_j}=\sum_j\abs{z_j}$, and choose $u$ with
+$\abs u=1$ and $u\sum_jz_j=\abs{\sum_jz_j}$. This number is real, so
+\[
+  0=\sum_j\abs{z_j}-\sum_j\Re(uz_j)=\sum_j\bigl(\abs{z_j}-\Re(uz_j)\bigr).
+\]
+Every term is $\ge0$, so $\Re(uz_j)=\abs{z_j}=\abs{uz_j}$ for every $j$. Hence
+$uz_j$ is real and $\ge0$.
+
+\jpart{a} \emph{Step 2: the second $\le$ for $p,q>1$.} Let
+$x_j=\abs{v_j}/\norm v_p$ and $y_j=\abs{w_j}/\norm w_q$, so that
+$\sum_jx_j^p=\sum_jy_j^q=1$. Young's inequality (1.D.2) says
+\[
+  x_jy_j\le\frac{x_j^p}p+\frac{y_j^q}q,\qquad\text{with equality if and only if }
+  x_j^p=y_j^q.
+\]
+The equality case: for $x_j,y_j>0$ the inequality comes from the concavity of
+$\log$, which is strict, so equality needs $x_j^p=y_j^q$, and this is enough. If
+one of them is $0$, the left side is $0$, and the right side is $0$ only if both
+are $0$.
+
+Summing over $j$,
+\[
+  \sum_jx_jy_j\le\frac1p\sum_jx_j^p+\frac1q\sum_jy_j^q=\frac1p+\frac1q=1,
+\]
+with equality if and only if $x_j^p=y_j^q$ for all $j$. In terms of $v$ and $w$,
+this says $\abs{v_j}^p=c\abs{w_j}^q$ with $c=\norm v_p^p/\norm w_q^q$.
+
+This is Johnston's condition: if $\abs{v_j}^p=c\abs{w_j}^q$ for all $j$ and some
+$c$, then summing over $j$ gives $\norm v_p^p=c\norm w_q^q$, so $c$ is this
+number.
+
+\emph{Conclusion.} H\"older's inequality is an equality if and only if $w=0$, or
+\begin{itemize}
+  \item there is $c\ge0$ with $\abs{v_j}^p=c\abs{w_j}^q$ for all $j$, \emph{and}
+  \item there is $u$ with $\abs u=1$ and $u\,\conj{v_j}w_j\ge0$ for all $j$.
+\end{itemize}
+(The case $v=0$ is included, with $c=0$ and $u=1$.)
+
+\jpart{b} \emph{Step 3: the second $\le$ for $p=\infty$, $q=1$.} Let
+$M=\norm v_\infty$. As $\abs{v_j}\le M$ for every $j$,
+\[
+  \sum_j\abs{v_j}\abs{w_j}\le M\sum_j\abs{w_j}=\norm v_\infty\norm w_1,
+\]
+with equality if and only if $\abs{v_j}=M$ for every $j$ with $w_j\ne0$.
+
+\emph{Step 4: both steps together.} Suppose both are equalities, with $u$ as in
+Step~1. For $w_j\ne0$, $u\,\conj{v_j}w_j=\abs{v_j}\abs{w_j}=M\abs{w_j}$. Taking
+conjugates and using $\conj u=1/u$ and $\conj{w_j}=\abs{w_j}^2/w_j$,
+\[
+  v_j=uM\,\frac{w_j}{\abs{w_j}}.
+\]
+So the condition is, for $w\ne0$: there is a \emph{scalar} $c\in\C$ with
+\[
+  v_j=c\,\frac{w_j}{\abs{w_j}}\ \text{ if }w_j\ne0,\qquad
+  \abs{v_j}\le\abs c\ \text{ if }w_j=0
+\]
+(namely $c=uM$).
+
+\emph{Step 5: the condition is sufficient.} If it holds, then
+$\norm v_\infty=\abs c$, as some $w_j$ is not $0$. And
+$\conj{v_j}w_j=\conj c\,\abs{w_j}$ for every $j$, so
+$\abs{v\cdot w}=\abs c\sum_j\abs{w_j}=\norm v_\infty\norm w_1$.
+
+\begin{joexercise}{1.D.15}{}
+Show that the Jordan--von Neumann theorem (Theorem~1.D.8) still holds if the
+parallelogram law is replaced by the inequality
+\[
+  2\norm v^2+2\norm w^2\le\norm{v+w}^2+\norm{v-w}^2\quad\text{for all }v,w\in V.
+\]
+\end{joexercise}
+\solutionhead
+A norm induced by an inner product satisfies the parallelogram law, and so the
+inequality. Conversely, suppose that the inequality holds for all $v,w$. We show
+that it is always an equality; then Theorem~1.D.8 applies.
+
+Let $x,y\in V$. The inequality for $v=x+y$ and $w=x-y$ is
+\[
+  2\norm{x+y}^2+2\norm{x-y}^2\le\norm{2x}^2+\norm{2y}^2
+  =4\norm x^2+4\norm y^2,
+\]
+that is, $\norm{x+y}^2+\norm{x-y}^2\le2\norm x^2+2\norm y^2$. The hypothesis,
+for $v=x$ and $w=y$, is the opposite inequality. Hence
+\[
+  \norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2\quad\text{for all }x,y\in V.
+\]
+
+\begin{joexercise}{1.D.17}{the induced $p$-norm}
+Let $A\in\mathcal M_{m,n}(\C)$ and $1\le p\le\infty$. Show that
+\jpart{a} $\norm A_p=\max_{v\ne0}\dfrac{\norm{Av}_p}{\norm v_p}$ is a norm on
+$\mathcal M_{m,n}(\C)$;
+\jpart{b} $\norm{Av}_p\le\norm A_p\norm v_p$ for all $v\in\C^n$;
+\jpart{c} $\norm{A^*}_q=\norm A_p$, where $\frac1p+\frac1q=1$;
+\jpart{d} for $m,n\ge2$ this norm is not induced by an inner product.
+\end{joexercise}
+\solutionhead
+\jpart{a} \emph{The maximum exists.} The quotient does not change when $v$ is
+multiplied by a scalar $\ne0$, so it is enough to take $\norm v_p=1$. The set of
+these $v$ is closed and bounded in $\C^n$, and $v\mapsto\norm{Av}_p$ is
+continuous. So it has a largest value.
+
+\emph{Definiteness.} $\norm A_p\ge0$. If $\norm A_p=0$, then $Av=0$ for all $v$, so
+$A=0$.
+
+\emph{Homogeneity.} $\norm{(cA)v}_p=\abs c\norm{Av}_p$ for every $v$; hence
+$\norm{cA}_p=\abs c\norm A_p$.
+
+\emph{Triangle inequality.} For every $v$ with $\norm v_p=1$,
+\[
+  \norm{(A+B)v}_p\le\norm{Av}_p+\norm{Bv}_p\le\norm A_p+\norm B_p.
+\]
+The largest value of the left side is $\norm{A+B}_p$.
+
+\jpart{b} For $v=0$ both sides are $0$. For $v\ne0$ the quotient
+$\norm{Av}_p/\norm v_p$ is at most its largest value $\norm A_p$.
+
+\jpart{c} \emph{Step 1: for every $x\in\C^m$,}
+\begin{equation}
+  \norm x_p=\max_{\norm y_q=1}\abs{y\cdot x}.\label{jo1:eq:dual-norm}
+\end{equation}
+H\"older's inequality gives $\abs{y\cdot x}\le\norm x_p$ when $\norm y_q=1$. We
+give a $y$ with equality. For $x=0$ every $y$ will do. For $x\ne0$:
+\begin{itemize}
+  \item if $1<p<\infty$, let $y_j=\dfrac{\abs{x_j}^{p-1}}{\norm x_p^{p-1}}\,
+        \dfrac{x_j}{\abs{x_j}}$ for $x_j\ne0$ and $y_j=0$ for $x_j=0$. As
+        $(p-1)q=p$,
+        \[
+          \sum_j\abs{y_j}^q=\frac{\sum_j\abs{x_j}^p}{\norm x_p^p}=1,\qquad
+          y\cdot x=\sum_j\conj{y_j}x_j
+          =\frac{\sum_j\abs{x_j}^p}{\norm x_p^{p-1}}=\norm x_p;
+        \]
+  \item if $p=1$, $q=\infty$, let $y_j=x_j/\abs{x_j}$ for $x_j\ne0$ and $y_j=1$
+        for $x_j=0$. Then $\norm y_\infty=1$ and
+        $y\cdot x=\sum_j\abs{x_j}=\norm x_1$;
+  \item if $p=\infty$, $q=1$, choose $k$ with $\abs{x_k}=\norm x_\infty$ and let
+        $y=(x_k/\abs{x_k})e_k$. Then $\norm y_1=1$ and
+        $y\cdot x=\abs{x_k}=\norm x_\infty$.
+\end{itemize}
+
+\emph{Step 2: move $A$ to the other side.} We have
+$y\cdot(Av)=y^*Av=(A^*y)^*v=(A^*y)\cdot v$, and
+$\abs{(A^*y)\cdot v}=\abs{v\cdot(A^*y)}$. We use \eqref{jo1:eq:dual-norm} for
+$x=Av$, and then the same formula with $p$ and $q$ exchanged, for $A^*y$:
+\begin{align*}
+  \norm A_p&=\max_{\norm v_p=1}\norm{Av}_p
+  =\max_{\norm v_p=1}\ \max_{\norm y_q=1}\abs{y\cdot(Av)}\\
+  &=\max_{\norm y_q=1}\ \max_{\norm v_p=1}\abs{v\cdot(A^*y)}
+  =\max_{\norm y_q=1}\norm{A^*y}_q=\norm{A^*}_q.
+\end{align*}
+
+\jpart{d} We show that the parallelogram law fails for $E_{1,1}$ and $E_{2,2}$.
+The four matrices $E_{1,1}$, $E_{2,2}$, $E_{1,1}+E_{2,2}$, $E_{1,1}-E_{2,2}$ map
+$v$ to
+\[
+  (v_1,0,0,\dots),\quad(0,v_2,0,\dots),\quad(v_1,v_2,0,\dots),\quad
+  (v_1,-v_2,0,\dots).
+\]
+None of these vectors has a larger $p$-norm than $v$. The first, third and
+fourth matrix map $e_1$ to $e_1$, and the second maps $e_2$ to $e_2$. So all
+four matrices have induced norm $1$, and
+\[
+  \norm{E_{1,1}+E_{2,2}}_p^2+\norm{E_{1,1}-E_{2,2}}_p^2=2\ne4
+  =2\norm{E_{1,1}}_p^2+2\norm{E_{2,2}}_p^2.
+\]
+
+\begin{joexercise}{1.D.18}{}
+Let $A\in\mathcal M_{m,n}(\C)$. Show that
+\jpart{a} the induced $1$-norm is the largest column sum,
+$\norm A_1=\max_{1\le j\le n}\sum_{i=1}^m\abs{a_{ij}}$;
+\jpart{b} the induced $\infty$-norm is the largest row sum,
+$\norm A_\infty=\max_{1\le i\le m}\sum_{j=1}^n\abs{a_{ij}}$.
+\end{joexercise}
+\solutionhead
+\jpart{a} Let $M$ be the largest column sum. For every $v\in\C^n$,
+\[
+  \norm{Av}_1=\sum_{i=1}^m\Bigl|\sum_{j=1}^na_{ij}v_j\Bigr|
+  \le\sum_{j=1}^n\abs{v_j}\sum_{i=1}^m\abs{a_{ij}}\le M\norm v_1,
+\]
+so $\norm A_1\le M$. If column $k$ has the largest sum, then
+$\norm{Ae_k}_1=\sum_i\abs{a_{ik}}=M$ and $\norm{e_k}_1=1$. Hence
+$\norm A_1=M$.
+
+\jpart{b} By 1.D.17(c) with $p=\infty$ and $q=1$,
+$\norm A_\infty=\norm{A^*}_1$. By (a) this is the largest column sum of $A^*$.
+Column $i$ of $A^*$ has the entries $\conj{a_{ij}}$, $1\le j\le n$; so its sum is
+$\sum_j\abs{a_{ij}}$, the sum of row $i$ of $A$.
 
 \begin{joexercise}{1.D.19}{}
-The isometries of $\norm v=\max(\abs{v_1},2\abs{v_2})$ on $\R^2$.
+Find all the isometries of the norm $\norm v=\max\{\abs{v_1},2\abs{v_2}\}$ on
+$\R^2$.
 \end{joexercise}
 \solutionhead
-With $D=\diag(1,2)$, $\norm v=\norm{Dv}_\infty$, so $T$ is an isometry iff
-$DTD^{-1}$ is an isometry of $\norm\cdot_\infty$, that is, a signed
-permutation matrix (Johnston's Theorem 1.D.10). So $T$ is one of the four
-$\diag(\pm1,\pm1)$ or one of the four
-$D^{-1}\begin{bsmallmatrix}0&a\\b&0\end{bsmallmatrix}D=
-\begin{bsmallmatrix}0&2a\\b/2&0\end{bsmallmatrix}$, $a,b=\pm1$.
+\emph{Step 1: reduction to the $\infty$-norm.} With $D=\diag(1,2)$,
+$\norm v=\norm{Dv}_\infty$. A linear $T$ is an isometry if and only if
+$\norm{DTv}_\infty=\norm{Dv}_\infty$ for all $v$. As $D$ is invertible, we can
+write $v=D^{-1}u$:
+\[
+  \norm{DTD^{-1}u}_\infty=\norm u_\infty\quad\text{for all }u\in\R^2.
+\]
+So $T$ is an isometry if and only if $P=DTD^{-1}$ is an isometry of the
+$\infty$-norm.
 
-\begin{joexercise}{1.D.21, 1.D.23}{}
-An isometry of a finite-dimensional normed space is invertible with an
-isometric inverse; not in infinite dimension. $U\in\mathcal M_{m,n}(\C)$
-is an isometry of the $2$-norm iff its columns are orthonormal.
+\emph{Step 2: the matrices $P$.} By Theorem~1.D.10 the isometries of the
+$\infty$-norm on $\R^2$ are, with $a,b\in\{1,-1\}$, the eight matrices
+\[
+  \begin{bmatrix}a&0\\0&b\end{bmatrix}\qquad\text{and}\qquad
+  \begin{bmatrix}0&a\\b&0\end{bmatrix}.
+\]
+
+\emph{Step 3: the matrices $T=D^{-1}PD$.} They are
+\[
+  \begin{bmatrix}a&0\\0&b\end{bmatrix}\qquad\text{and}\qquad
+  \begin{bmatrix}1&0\\0&1/2\end{bmatrix}\begin{bmatrix}0&a\\b&0\end{bmatrix}
+  \begin{bmatrix}1&0\\0&2\end{bmatrix}
+  =\begin{bmatrix}0&2a\\b/2&0\end{bmatrix},\qquad a,b\in\{1,-1\}.
+\]
+
+\Needspace{17\baselineskip}
+There are eight isometries. They map the unit ball, a rectangle, to itself.
+\Cref{jo1:fig:rectangle} shows one that exchanges the horizontal and the vertical
+sides.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.5,>=stealth]
+\foreach \s in {0,6.5}{
+  \begin{scope}[xshift=\s cm]
+  \fill[blue!10] (-1,-0.5) rectangle (1,0.5);
+  \draw[blue,thick] (-1,-0.5) rectangle (1,0.5);
+  \draw[->,gray] (-1.5,0)--(1.6,0) node[right,black]{\small$v_1$};
+  \draw[->,gray] (0,-1)--(0,1.1) node[above,black]{\small$v_2$};
+  \end{scope}}
+\draw[->,very thick,red] (0,0)--(1,0);
+\node[red,below right] at (1,0) {\small$e_1$};
+\draw[->,very thick,green!45!black] (0,0)--(0,0.5);
+\node[green!45!black,above right] at (0,0.5) {\small$\frac12e_2$};
+\draw[->,thick] (2.7,0.35)--(3.7,0.35) node[midway,above]{\small$T$};
+\begin{scope}[xshift=6.5cm]
+\draw[->,very thick,red] (0,0)--(0,0.5);
+\node[red,above right] at (0,0.5) {\small$T(e_1)=\frac12e_2$};
+\draw[->,very thick,green!45!black] (0,0)--(1,0);
+\node[green!45!black,below right] at (1,0) {\small$T(\frac12e_2)=e_1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The unit ball of $\norm v=\max\{\abs{v_1},2\abs{v_2}\}$ (blue), and the
+isometry $T=\begin{bsmallmatrix}0&2\\1/2&0\end{bsmallmatrix}$. The vectors $e_1$
+(red) and $\frac12e_2$ (green), both of norm $1$, are exchanged.}
+\label{jo1:fig:rectangle}
+\end{figure}
+
+\begin{joexercise}{1.D.21}{}
+Let $V$ be a normed vector space and $T\colon V\to V$ an isometry.
+\jpart{a} If $V$ is finite-dimensional, show that $T^{-1}$ exists and is an
+isometry.
+\jpart{b} Give an example of an isometry that is not invertible, in infinite
+dimension.
 \end{joexercise}
 \solutionhead
-$Tv=0$ gives $\norm v=0$, so $T$ is injective, hence invertible, and
-$\norm{T^{-1}w}=\norm{TT^{-1}w}=\norm w$. The right shift on $c_{00}$ with
-any $p$-norm is an isometry that is not surjective. For 1.D.23,
-$\norm{Uv}=\norm v$ for all $v$ iff $U^*U=I$
-(Proposition~\bookref{normal:prop:isometry}), and the entries of $U^*U$
-are the inner products of the columns.
+\jpart{a} If $T(v)=0$, then $\norm v=\norm{T(v)}=0$, so $v=0$: $T$ is injective.
+As $V$ is finite-dimensional, an injective linear map $V\to V$ is invertible
+(the book: Theorem~\bookref{linear-maps:thm:operator-invertible}).
+
+For $w\in V$, the isometry $T$ applied to $T^{-1}(w)$ gives
+$\norm{T^{-1}(w)}=\norm{T(T^{-1}(w))}=\norm w$. So $T^{-1}$ is an isometry.
+
+\jpart{b} On $c_{00}$, with $\norm x=\bigl(\sum_j\abs{x_j}^2\bigr)^{1/2}$ (a finite
+sum), let $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$. Then $\norm{R(x)}=\norm x$ for
+every $x$. But $e_1=(1,0,0,\dots)$ is not of the form $R(x)$, so $R$ is not
+surjective.
+
+\begin{joexercise}{1.D.23}{}
+Let $U\in\mathcal M_{m,n}(\C)$. Show that $U$ is an isometry of the $2$-norm if
+and only if the vectors of its columns are orthogonal in pairs and have length
+$1$.
+\end{joexercise}
+\solutionhead
+Let $u_1,\dots,u_n\in\C^m$ be the vectors with the coordinates of the columns of
+$U$. The entry $(j,k)$ of $U^*U$ is $u_j^*u_k=u_j\cdot u_k$. So the condition on
+the columns says that $U^*U=I$.
+
+\emph{If $U^*U=I$}, then for every $v\in\C^n$
+\[
+  \norm{Uv}^2=(Uv)^*Uv=v^*U^*Uv=v^*v=\norm v^2.
+\]
+
+\emph{Conversely}, let $\norm{Uv}=\norm v$ for all $v$, and let $H=U^*U-I=[h_{jk}]$.
+Then $v^*Hv=\norm{Uv}^2-\norm v^2=0$ for all $v\in\C^n$. We show that $H=0$, by
+choosing $v$:
+\begin{itemize}
+  \item $v=e_j$ gives $h_{jj}=0$;
+  \item $v=e_j+e_k$, $j\ne k$, gives $h_{jj}+h_{jk}+h_{kj}+h_{kk}=0$, so
+        $h_{jk}+h_{kj}=0$;
+  \item $v=e_j+ie_k$, $j\ne k$, gives $h_{jj}+ih_{jk}-ih_{kj}+h_{kk}=0$, so
+        $h_{jk}-h_{kj}=0$.
+\end{itemize}
+The last two equations give $h_{jk}=0$ for all $j\ne k$. Hence $H=0$, that is,
+$U^*U=I$. (The book: Proposition~\bookref{normal:prop:isometry}.)

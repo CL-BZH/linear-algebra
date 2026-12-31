@@ -21,7 +21,10 @@
 %   \solutionhead ...
 \newtcolorbox{joexercise}[2]{bookbox=bookdef,
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
-\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+\newcommand{\solutionhead}{\par\Needspace{5\baselineskip}\smallskip\noindent
+  \textbf{Solution.}\ }
+% The parts of an exercise: \jpart{b} opens part (b) in a new paragraph.
+\newcommand{\jpart}[1]{\par\noindent\textbf{(#1)}\enspace}
 % The exercises Johnston solves himself, listed at the start of a section.
 \newcommand{\solvedbyjohnston}[2]{\par\noindent\textbf{Solved in
   Johnston's Appendix~C (page~#1):} #2.\par\medskip}
@@ -75,10 +78,23 @@ symmetric, skew-symmetric and Hermitian matrices.
 
 \paragraph{The inner product.} Johnston's inner products are linear in
 the \emph{second} argument and conjugate-linear in the first
-($\inner vw=v^*w$ on $\C^n$); the book's are linear in the first. So
-$\inner vw_{\text{Johnston}}=\inner wv_{\text{book}}$, and formulas with a
-scalar pulled out of an inner product must be conjugated when moving
-between the two texts.
+($\inner vw=v\cdot w=v^*w$ on $\C^n$); the book's are linear in the first. So
+\[
+  \inner vw_{\text{Johnston}}=\inner wv_{\text{book}},
+\]
+and formulas with a scalar pulled out of an inner product must be conjugated
+when moving between the two texts. \emph{The solutions below use Johnston's
+convention.}
+
+\paragraph{References.} A number with two dots, such as Theorem~1.2.1 or
+Exercise~1.B.12, is Johnston's. A number with one dot, such as
+Theorem~\bookref{linear-maps:thm:iso-dim}, is the book's. The solutions use
+his starred exercises, which he solves himself, like his theorems.
+
+\paragraph{Corrections.} Some exercises cannot be solved as they are printed (a
+missing hypothesis, a sign). The solution says so, gives a counterexample, and
+proves the corrected statement. The section \emph{Points to watch} of each
+chapter lists them.
 
 \paragraph{The overall difference.} Johnston writes for readers who
 already know a first course of matrix algebra (summarised in his
@@ -86,7 +102,8 @@ Appendix~A), and is matrix-centred: decompositions (Schur, spectral, SVD,
 Jordan) and their applications, then tensors through the Kronecker
 product. The book develops the same material from the axioms, mostly
 basis-free, and treats tensor products and exterior algebra at greater
-length (Part~IV).
+length
+(Chapters~\bookref{ch:tensor}--\bookref{ch:computation}).
 
 \tableofcontents
 

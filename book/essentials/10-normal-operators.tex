@@ -2,7 +2,7 @@
 \esschapter{ch:normal}{Operators on Inner Product Spaces}{The adjoint
 $T^*$ moves $T$ across the inner product, and its matrix in orthonormal
 bases is the conjugate transpose. The space has an orthonormal basis of
-eigenvectors of an operator iff the operator is normal (over $\C$) or
+eigenvectors of an operator if and only if the operator is normal (over $\C$) or
 self-adjoint (over $\R$): the
 spectral theorems, $A=QDQ^*$. Positive operators are the self-adjoint ones with
 non-negative eigenvalues, the $B^*B$, and have unique positive square roots;
@@ -37,25 +37,25 @@ $A^*=A$ is Hermitian; a real one with $A\tp=A$ is symmetric.
 \begin{essthm}[3]{Self-adjoint operators}{normal:prop:self-adjoint}
 Let $T\in\Lin(V)$ be an operator on a finite-dimensional inner product space
 $V$ over $\K$. If $T$ is self-adjoint, its eigenvalues are real. Over $\C$, if
-$\inner{Tv}v=0$ for all $v$, then $T=0$; hence $T$ is self-adjoint iff
-$\inner{Tv}v\in\R$ for every $v$. For self-adjoint $T$, also over $\R$,
+$\inner{Tv}v=0$ for all $v$, then $T=0$; hence $T$ is self-adjoint if and only
+if $\inner{Tv}v\in\R$ for every $v$. For self-adjoint $T$, also over $\R$,
 $\inner{Tv}v=0$ for all $v$ implies $T=0$.
 \end{essthm}
 
 \begin{essthm}[3]{Normal operators}{normal:prop:normal}
 An operator $T\in\Lin(V)$ on a finite-dimensional inner product space $V$ over
-$\K$ is normal iff $\norm{Tv}=\norm{T^*v}$ for all $v\in V$. If $T$ is normal,
-$\Ker T=\Ker T^*$, $Tv=\lambda v$ iff $T^*v=\conj\lambda v$, and eigenvectors
-for distinct eigenvalues are orthogonal.
+$\K$ is normal if and only if $\norm{Tv}=\norm{T^*v}$ for all $v\in V$. If $T$
+is normal, $\Ker T=\Ker T^*$, $Tv=\lambda v$ if and only if $T^*v=\conj\lambda
+v$, and eigenvectors for distinct eigenvalues are orthogonal.
 \end{essthm}
 
 \esssection{The spectral theorems}
 
 \begin{essthm}[3]{Complex spectral theorem}{normal:thm:complex-spectral}
 Let $V$ be a finite-dimensional complex inner product space and $T\in\Lin(V)$.
-$V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is normal.
-Equivalently, a complex matrix $A$ satisfies $AA^*=A^*A$ iff $A=QDQ^*$
-with $Q$ unitary and $D$ diagonal.
+$V$ has an orthonormal basis of eigenvectors of $T$ if and only if $T$ is
+normal. Equivalently, a complex matrix $A$ satisfies $AA^*=A^*A$ if and only if
+$A=QDQ^*$ with $Q$ unitary and $D$ diagonal.
 \end{essthm}
 
 \begin{essproof}[3]{Schur, then compare $\norm{Te_j}$ and $\norm{T^*e_j}$}{normal:thm:complex-spectral}
@@ -72,9 +72,9 @@ diagonal.
 
 \begin{essthm}[3]{Real spectral theorem}{normal:thm:real-spectral}
 Let $V$ be a finite-dimensional real inner product space and $T\in\Lin(V)$.
-$V$ has an orthonormal basis of eigenvectors of $T$ iff $T$ is self-adjoint.
-Equivalently, a real matrix $A$ is symmetric iff $A=QDQ\tp$ with $Q$ real
-orthogonal ($Q\tp Q=I$) and $D$ real diagonal.
+$V$ has an orthonormal basis of eigenvectors of $T$ if and only if $T$ is
+self-adjoint. Equivalently, a real matrix $A$ is symmetric if and only if
+$A=QDQ\tp$ with $Q$ real orthogonal ($Q\tp Q=I$) and $D$ real diagonal.
 \end{essthm}
 
 \begin{essproof}[3]{An eigenvector, then its orthogonal complement}{normal:thm:real-spectral}
@@ -149,12 +149,12 @@ all the eigenvalues of $T$ are $>0$; $T$ is invertible. Then $\sqrt T$ is
 positive definite too.
 
 For $B\in\Lin(V,W)$, with $W$ another such space, $B^*B$ is positive, and
-positive definite iff $B$ is injective (\bk{normal:prop:bstarb}).
+positive definite if and only if $B$ is injective (\bk{normal:prop:bstarb}).
 \end{essthm}
 
 \begin{essthm}[2]{Cholesky factorisation}{normal:thm:cholesky}
-A matrix $A\in\K^{n\times n}$ is positive definite iff $A=LL^*$ with $L$
-lower triangular with positive diagonal entries; $L$ is then unique.
+A matrix $A\in\K^{n\times n}$ is positive definite if and only if $A=LL^*$ with
+$L$ lower triangular with positive diagonal entries; $L$ is then unique.
 \end{essthm}
 
 \esssection{Isometries and the polar decomposition}
@@ -187,7 +187,7 @@ Let $V$ be a finite-dimensional inner product space over $\K$. For every
 $T\in\Lin(V)$ there is a unitary $S\in\Lin(V)$ with $T=S\sqrt{T^*T}$, where
 $\sqrt{T^*T}$ is the positive square root of $T^*T$. The positive factor is
 unique: if $T=SR$ with $S$ unitary and $R$ positive, then $R=\sqrt{T^*T}$. The
-unitary factor is unique iff $T$ is invertible, and then $S=TR^{-1}$.
+unitary factor is unique if and only if $T$ is invertible, and then $S=TR^{-1}$.
 \inwords{every operator is a stretching along orthogonal axes followed by an
 isometry, as $z=e^{i\theta}\abs z$.}
 \end{essthm}
@@ -230,6 +230,6 @@ have the same dimension.
   \item \exr{normal:exr:nilpotent}: a nilpotent self-adjoint operator on a
         finite-dimensional inner product space is $0$ (\stars{2}).
   \item \exr{normal:exr:gram}: a Gram matrix is positive semidefinite, and
-        definite iff the vectors are independent (\stars{3}).
+        definite if and only if the vectors are independent (\stars{3}).
 \end{tight}
 \end{essexercises}

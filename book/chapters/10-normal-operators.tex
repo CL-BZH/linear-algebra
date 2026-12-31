@@ -395,14 +395,14 @@ $T-\lambda\id$:
 $\Ker(T-\lambda\id)=\Ker(T^*-\conj\lambda\id)$, that is, $Tv=\lambda v$
 if and only if $T^*v=\conj\lambda v$.
 
-(ii) Let $Tu=\alpha u$ and $Tv=\beta v$ with $\alpha\ne\beta$. By (i),
-$T^*v=\conj\beta v$, so
+(ii) Let $Tu=\lambda u$ and $Tv=\mu v$ with $\lambda\ne\mu$. By (i),
+$T^*v=\conj\mu v$, so
 \[
-  \alpha\inner uv=\inner{Tu}v=\inner u{T^*v}=\inner u{\conj\beta v}
-  =\beta\inner uv.
+  \lambda\inner uv=\inner{Tu}v=\inner u{T^*v}=\inner u{\conj\mu v}
+  =\mu\inner uv.
 \]
-Hence $(\alpha-\beta)\inner uv=0$, and $\inner uv=0$ as
-$\alpha\ne\beta$.
+Hence $(\lambda-\mu)\inner uv=0$, and $\inner uv=0$ as
+$\lambda\ne\mu$.
 \end{proof}
 
 \Needspace{27\baselineskip}
@@ -1013,25 +1013,25 @@ number $r$ is unique. Operators behave in the same way.
 \begin{theorem}[Characterisations of positive operators]
 \label{normal:thm:positive}
 For $T\in\Lin(V)$ the following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $T$ is positive;
   \item $T$ is self-adjoint and its eigenvalues are $\ge0$;
   \item $T=R^2$ for some positive $R$;
   \item $T=B^*B$ for some $B\in\Lin(V)$.
 \end{enumerate}
-Moreover the positive $R$ in (c) is unique; it is written $\sqrt T$.
+Moreover the positive $R$ in (iii) is unique; it is written $\sqrt T$.
 \end{theorem}
 
 \begin{proof}
-(a)$\Rightarrow$(b): a positive operator is self-adjoint by definition.
+(i)$\Rightarrow$(ii): a positive operator is self-adjoint by definition.
 If $Tv=\lambda v$ with $v\ne0$, then
 $\lambda\norm v^2=\inner{\lambda v}v=\inner{Tv}v\ge0$, so $\lambda\ge0$.
 
-(b)$\Rightarrow$(c): by the spectral theorem
+(ii)$\Rightarrow$(iii): by the spectral theorem
 (\cref{normal:thm:complex-spectral} over $\C$, as a self-adjoint
 operator is normal; \cref{normal:thm:real-spectral} over $\R$) there is
 an orthonormal basis $e_1,\dots,e_n$ of eigenvectors,
-$Te_k=\lambda_ke_k$, with $\lambda_k\ge0$ by (b). Let $R$ be the
+$Te_k=\lambda_ke_k$, with $\lambda_k\ge0$ by (ii). Let $R$ be the
 operator with $Re_k=\sqrt{\lambda_k}\,e_k$ for each $k$
 (\cref{linear-maps:thm:basis-values}). Then:
 \begin{itemize}
@@ -1046,9 +1046,9 @@ operator with $Re_k=\sqrt{\lambda_k}\,e_k$ for each $k$
 \end{itemize}
 So $R$ is positive.
 
-(c)$\Rightarrow$(d): take $B=R$; then $B^*B=R^*R=R^2=T$, as $R^*=R$.
+(iii)$\Rightarrow$(iv): take $B=R$; then $B^*B=R^*R=R^2=T$, as $R^*=R$.
 
-(d)$\Rightarrow$(a): for every $B$, the operator $B^*B$ is positive
+(iv)$\Rightarrow$(i): for every $B$, the operator $B^*B$ is positive
 (\cref{normal:prop:bstarb}).
 
 \emph{Uniqueness.} Let $R$ be any positive operator with $R^2=T$, and
@@ -1057,7 +1057,7 @@ show that $Re_k=\sqrt{\lambda_k}\,e_k$ for each $k$; then $R$ is
 determined, since a linear map is determined by its values on a basis
 (\cref{linear-maps:thm:basis-values}).
 
-As $R$ is positive, by (a)$\Rightarrow$(b) and the spectral theorem
+As $R$ is positive, by (i)$\Rightarrow$(ii) and the spectral theorem
 there is an orthonormal basis $f_1,\dots,f_n$ of eigenvectors of $R$,
 $Rf_j=\mu_jf_j$ with $\mu_j\ge0$.
 
@@ -1104,30 +1104,33 @@ $\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$. Only $I$ is positive.
 \label{normal:prop:positive-definite}
 \pagelabel{normal:par:positive-definite}%
 For a positive operator $T\in\Lin(V)$ the following are equivalent:
-(a) $T$ is positive definite; (b) all the eigenvalues of $T$ are $>0$;
-(c) $T$ is invertible. In this case $\sqrt T$ is positive definite and
-invertible too.
+\begin{enumerate}
+  \item $T$ is positive definite;
+  \item all the eigenvalues of $T$ are $>0$;
+  \item $T$ is invertible.
+\end{enumerate}
+In this case $\sqrt T$ is positive definite and invertible too.
 \end{proposition}
 
 \begin{proof}
-(a)$\Rightarrow$(b): if $Tv=\lambda v$ with $v\ne0$, then
+(i)$\Rightarrow$(ii): if $Tv=\lambda v$ with $v\ne0$, then
 $\lambda\norm v^2=\inner{Tv}v>0$, so $\lambda>0$.
 
-(b)$\Rightarrow$(a): by the spectral theorem, as in the proof of
+(ii)$\Rightarrow$(i): by the spectral theorem, as in the proof of
 \cref{normal:thm:positive}, there is an orthonormal basis $e_1,\dots,e_n$
 with $Te_k=\lambda_ke_k$. For $v=\sum_ka_ke_k\ne0$,
 $\inner{Tv}v=\sum_k\lambda_k\abs{a_k}^2>0$, because every $\lambda_k$ is
 $>0$ and at least one $a_k$ is not $0$.
 
-(b)$\Leftrightarrow$(c): $T$ is invertible if and only if $\Ker T=\{0\}$
+(ii)$\Leftrightarrow$(iii): $T$ is invertible if and only if $\Ker T=\{0\}$
 (\cref{linear-maps:thm:operator-invertible}), that is, $0$ is not an
 eigenvalue of $T$. As all the eigenvalues are $\ge0$
-(\cref{normal:thm:positive}(b)), this means that all
+(\cref{normal:thm:positive}(ii)), this means that all
 of them are $>0$.
 
 \emph{The square root.} Let $T$ be invertible. If $\sqrt T\,v=0$, then
 $Tv=\sqrt T(\sqrt T\,v)=0$, so $v=0$. So the positive operator $\sqrt T$ is
-injective, hence invertible; therefore, by (c)$\Rightarrow$(a) applied to
+injective, hence invertible; therefore, by (iii)$\Rightarrow$(i) applied to
 $\sqrt T$, it is positive definite.
 \end{proof}
 
@@ -1139,7 +1142,7 @@ matrices, there is a factorisation with a triangular factor. It needs a lemma.
 Let $A,B\in\K^{n\times n}$ be upper triangular. Then $AB$ is upper
 triangular with diagonal entries $A_{ii}B_{ii}$. If $A$ is invertible,
 its diagonal entries are non-zero, and $A^{-1}$ is upper triangular with
-diagonal entries $1/A_{ii}$. The same holds for lower triangular
+diagonal entries $1/A_{ii}$. The same holds for lower-triangular
 matrices.
 \end{lemma}
 
@@ -1165,7 +1168,7 @@ upper triangular. By the formula for the diagonal of a product,
 $1=(AA^{-1})_{ii}=A_{ii}(A^{-1})_{ii}$, so $A_{ii}\ne0$ and
 $(A^{-1})_{ii}=1/A_{ii}$.
 
-\emph{Lower triangular matrices.} $A$ is lower triangular if and only if
+\emph{Lower-triangular matrices.} $A$ is lower triangular if and only if
 $A\tp$ is upper triangular, with the same diagonal. Apply the above to the
 transposes, using $(AB)\tp=B\tp A\tp$ and $(A^{-1})\tp=(A\tp)^{-1}$.
 \end{proof}
@@ -1216,7 +1219,7 @@ by $M^{-1}$ and on the right by $(L^*)^{-1}$,
   M^{-1}L=M^*(L^*)^{-1}.
 \]
 By \cref{normal:lem:triangular}, the left side is lower triangular (a
-product of lower triangular matrices) and the right side is upper
+product of lower-triangular matrices) and the right side is upper
 triangular. So both sides are equal to a diagonal matrix $D$, with
 $D_{ii}=(M^{-1}L)_{ii}=L_{ii}/M_{ii}>0$. From $M^{-1}L=D$, $L=MD$, and
 as $D^*=D$,
@@ -1271,14 +1274,14 @@ $V$, ``isometry'' and ``unitary operator'' mean the same.
 
 An isometry
 preserves distances, since
-$\norm{Su-Sv}=\norm{S(u-v)}=\norm{u-v}$; by part (b) of the next proposition,
-an isometry
-also preserves inner products, hence orthogonality and, over $\R$, angles.
+$\norm{Su-Sv}=\norm{S(u-v)}=\norm{u-v}$; by part (ii) of the next proposition,
+an isometry also preserves inner products, hence orthogonality and, over $\R$,
+angles.
 
 \begin{proposition}[Characterisations of isometries]
 \label{normal:prop:isometry}
 For $S\in\Lin(V,W)$ the following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $S$ is an isometry;
   \item $\inner{Su}{Sv}=\inner uv$ for all $u,v\in V$;
   \item $S^*S=\id$;
@@ -1290,7 +1293,7 @@ unitary operator is normal, with all eigenvalues of modulus $1$.
 \end{proposition}
 
 \begin{proof}
-(a)$\Rightarrow$(b): the polarisation identities
+(i)$\Rightarrow$(ii): the polarisation identities
 (\cref{inner:prop:polarisation}) express inner products through norms.
 Over $\R$, as $S$ is linear and preserves norms,
 \[
@@ -1301,16 +1304,16 @@ Over $\C$,
 $\inner{Su}{Sv}=\frac14\sum_{k=0}^3i^k\norm{S(u+i^kv)}^2
 =\frac14\sum_{k=0}^3i^k\norm{u+i^kv}^2=\inner uv$.
 
-(b)$\Rightarrow$(c): for all $u,v\in V$,
+(ii)$\Rightarrow$(iii): for all $u,v\in V$,
 $\inner u{S^*Sv}=\inner{Su}{Sv}=\inner uv$; as this holds for every $u$,
 $S^*Sv=v$.
 
-(c)$\Rightarrow$(d): for every orthonormal basis $e_1,\dots,e_n$ of
+(iii)$\Rightarrow$(iv): for every orthonormal basis $e_1,\dots,e_n$ of
 $V$, $\inner{Se_j}{Se_k}=\inner{e_j}{S^*Se_k}=\inner{e_j}{e_k}
-=\delta_{jk}$. So (c) gives (d) for every orthonormal basis, in
+=\delta_{jk}$. So (iii) gives (iv) for every orthonormal basis, in
 particular for some.
 
-(d)$\Rightarrow$(a): let $e_1,\dots,e_n$ be one orthonormal basis of
+(iv)$\Rightarrow$(i): let $e_1,\dots,e_n$ be one orthonormal basis of
 $V$ such that $Se_1,\dots,Se_n$ is orthonormal, and $v=\sum_ka_ke_k$.
 By \cref{inner:prop:orthonormal}(i), applied to both lists,
 \[
@@ -1351,7 +1354,7 @@ For matrices, see the pitfall ``$Q^*Q=I_n$ does not give $QQ^*=I_m$''
 \label{normal:prop:unitary-matrices}
 For $Q\in\K^{n\times n}$, with the standard inner product on $\K^n$, the
 following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $Q$ is unitary;
   \item the columns of $Q$ are those of the vectors of an orthonormal basis of
         $\K^n$;
@@ -1361,21 +1364,21 @@ following are equivalent:
 \end{proposition}
 
 \begin{proof}
-(a)$\Leftrightarrow$(b): let
+(i)$\Leftrightarrow$(ii): let
 $q_1,\dots,q_n$ be the vectors whose columns form $Q$. The entry
 $(j,k)$ of $Q^*Q$ is $q_j^*q_k=\inner{q_k}{q_j}$, so $Q^*Q=I$
 says exactly that the list $q_1,\dots,q_n$ is orthonormal. An orthonormal list
 of length $n$ is independent (\cref{inner:prop:orthonormal}(i)), hence a basis
 of $\K^n$ (\cref{dimension:prop:right-length}).
 
-(a)$\Leftrightarrow$(c): $Q^*Q=I$ is equivalent to $QQ^*=I$
+(i)$\Leftrightarrow$(iii): $Q^*Q=I$ is equivalent to $QQ^*=I$
 (\cref{linear-maps:prop:matrix-inverse}). The entry $(j,k)$ of
 $QQ^*$ is $\sum_iQ_{ji}\conj{Q_{ki}}$, the inner product of the vectors
 whose entries are those of the rows $j$ and $k$ of $Q$. So $QQ^*=I$ says that
 these $n$ vectors are orthonormal, and as before they then form a basis.
 \end{proof}
 
-For $n=2$ and $\K=\R$, part (b) allows us to list all the orthogonal matrices.
+For $n=2$ and $\K=\R$, part (ii) allows us to list all the orthogonal matrices.
 
 \begin{proposition}[Orthogonal matrices of size $2$]
 \label{normal:prop:orthogonal-plane}
@@ -1517,12 +1520,12 @@ $\dim\Img R=\dim\Img T$ (\cref{linear-maps:thm:iso-dim}).
   \dim(\Img R)^\perp=\dim V-\dim\Img R=\dim V-\dim\Img T
   =\dim(\Img T)^\perp .
 \]
-Call this number $r$. Choose an orthonormal basis
-$g_1,\dots,g_r$ of $(\Img R)^\perp$ and an orthonormal basis
-$h_1,\dots,h_r$ of $(\Img T)^\perp$, and let
+Call this number $d$. Choose an orthonormal basis
+$g_1,\dots,g_d$ of $(\Img R)^\perp$ and an orthonormal basis
+$h_1,\dots,h_d$ of $(\Img T)^\perp$, and let
 $S_2\colon(\Img R)^\perp\to(\Img T)^\perp$ be the linear map with
 $S_2g_k=h_k$. It is an isometry by
-\cref{normal:prop:isometry}, (d)$\Rightarrow$(a).
+\cref{normal:prop:isometry}, (iv)$\Rightarrow$(i).
 
 \emph{Step 4: $S$.} Every vector of $V=\Img R\oplus(\Img R)^\perp$ is
 uniquely $x+y$ with $x\in\Img R$ and $y\in(\Img R)^\perp$; define
@@ -1545,7 +1548,7 @@ root (\cref{normal:thm:positive}), $R=\sqrt{T^*T}$.
 \emph{Step 6: the unitary factor.} Let $T$ be invertible. By Step~1, $R$ is
 injective, hence invertible, and $T=SR$ forces $S=TR^{-1}$: $S$ is unique.
 
-Let $T$ not be invertible. Then $\Img T\ne V$, so $r\ge1$ in Step~3, and
+Let $T$ not be invertible. Then $\Img T\ne V$, so $d\ge1$ in Step~3, and
 $-S_2$ can be used in place of $S_2$: this gives another unitary $S$,
 which sends $g_1$ to $-h_1$ and not to $h_1$.
 \end{proof}

@@ -30,10 +30,10 @@ scalar with $u-cv\perp v$ (\bk{inner:lem:decomposition}).
 
 \begin{essthm}[3]{Cauchy--Schwarz and triangle inequalities}{inner:thm:cauchy-schwarz}
 In an inner product space $V$, for all $u,v\in V$,
-$\abs{\inner uv}\le\norm u\norm v$, with equality iff one
+$\abs{\inner uv}\le\norm u\norm v$, with equality if and only if one
 of $u$, $v$ is a multiple of the other; and $\norm{u+v}\le\norm u+\norm v$,
-with equality iff one of them is a non-negative real multiple of the other
-(\bk{inner:thm:triangle}).
+with equality if and only if one of them is a non-negative real multiple of the
+other (\bk{inner:thm:triangle}).
 \end{essthm}
 
 \begin{essproof}[3]{Pythagoras on $u=cv+w$}{inner:thm:cauchy-schwarz}
@@ -41,9 +41,9 @@ The setting is that of \bk{inner:thm:cauchy-schwarz}.
 \emph{Step 1.} If $v=0$, both sides are $0$ and $v=0u$. \emph{Step 2.} For
 $v\ne0$, write $u=cv+w$ with $w\perp v$ and $c=\inner uv/\norm v^2$. Then
 $\norm u^2=\abs c^2\norm v^2+\norm w^2\ge\abs{\inner uv}^2/\norm v^2$; multiply
-by $\norm v^2$ and take square roots. \emph{Step 3.} Equality holds iff
-$w=0$, that is $u=cv$; conversely, if $u=av$, then $u-av\perp v$, so $a=c$ by
-uniqueness and $w=0$.
+by $\norm v^2$ and take square roots. \emph{Step 3.} Equality holds if and only
+if $w=0$, that is $u=cv$; conversely, if $u=av$, then $u-av\perp v$, so $a=c$
+by uniqueness and $w=0$.
 \end{essproof}
 
 \begin{essthm}[2]{Polarisation and the parallelogram law}{inner:prop:polarisation}
@@ -133,8 +133,9 @@ $\spn(a)$ of $\R^n$, $a\ne0$, with the dot product, it is $aa\tp/(a\tp a)$
 \begin{essthm}[3]{Bessel's inequality}{inner:cor:bessel}
 Let $e_1,\dots,e_m$ be an orthonormal list in an inner product space $V$. For
 every $v\in V$, $\sum_{k=1}^m\abs{\inner v{e_k}}^2\le\norm v^2$, with equality
-iff $v\in\spn(e_1,\dots,e_m)$. Proof: the left side is $\norm{P_Uv}^2$ for
-$U$ the span of the list, and $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$.
+if and only if $v\in\spn(e_1,\dots,e_m)$. Proof: the left side is
+$\norm{P_Uv}^2$ for $U$ the span of the list, and $\norm
+v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Best approximation}{inner:thm:best}
@@ -145,23 +146,23 @@ if $u=P_Uv$: by Pythagoras, $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$.
 
 \begin{essthm}[3]{Least squares}{inner:thm:least-squares}
 Let $A\in\K^{m\times n}$ and $b\in\K^m$, with the standard inner products. A
-vector $x$ minimises $\norm{Ax-b}$ iff it solves the normal equations
+vector $x$ minimises $\norm{Ax-b}$ if and only if it solves the normal equations
 \[
   A^*Ax=A^*b.
 \]
-Solutions always exist; the solution is unique iff the columns of $A$ are
-independent, and then $x=(A^*A)^{-1}A^*b$, so that the orthogonal projection
-onto $\Img A$ has the matrix $A(A^*A)^{-1}A^*$.
+Solutions always exist; the solution is unique if and only if the columns of
+$A$ are independent, and then $x=(A^*A)^{-1}A^*b$, so that the orthogonal
+projection onto $\Img A$ has the matrix $A(A^*A)^{-1}A^*$.
 \end{essthm}
 
 \begin{essproof}[3]{$Ax-b$ must be orthogonal to $\Img A$}{inner:thm:least-squares}
 The setting is that of \bk{inner:thm:least-squares}.
-\emph{Step 1.} By best approximation, $\norm{Ax-b}$ is least iff $Ax=P_Ub$
-for $U=\Img A$, iff $Ax-b\in(\Img A)^\perp$; such $x$ exist, as
-$P_Ub\in\Img A$. \emph{Step 2.} That is, $\inner{Ay}{Ax-b}=\inner
-y{A^*(Ax-b)}=0$ for all $y$, which is $A^*Ax=A^*b$. \emph{Step 3.}
-$\Ker A^*A=\Ker A$, since $A^*Ax=0$ gives $\norm{Ax}^2=x^*A^*Ax=0$; so
-$A^*A$ is invertible iff the columns of $A$ are independent.
+\emph{Step 1.} By best approximation, $\norm{Ax-b}$ is least if and only if
+$Ax=P_Ub$ for $U=\Img A$, if and only if $Ax-b\in(\Img A)^\perp$; such $x$
+exist, as $P_Ub\in\Img A$. \emph{Step 2.} That is, $\inner{Ay}{Ax-b}=\inner
+y{A^*(Ax-b)}=0$ for all $y$, which is $A^*Ax=A^*b$. \emph{Step 3.} $\Ker
+A^*A=\Ker A$, since $A^*Ax=0$ gives $\norm{Ax}^2=x^*A^*Ax=0$; so $A^*A$ is
+invertible if and only if the columns of $A$ are independent.
 \end{essproof}
 
 \begin{essex}[3]{Fitting a line}{inner:ex:line}

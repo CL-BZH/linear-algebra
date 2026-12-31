@@ -16,12 +16,12 @@ entry by entry, has dimension $\sum_k\dim V_k$ when each $V_k$ is
 finite-dimensional (\bk{duality:prop:product-dim}). For subspaces
 $U_1,\dots,U_m$ of a vector space $V$, the map $(u_1,\dots,u_m)\mapsto
 u_1+\dots+u_m$ from $U_1\times\dots\times U_m$ to $V$ is linear with image
-$U_1+\dots+U_m$, and the sum is direct iff this map is injective.
+$U_1+\dots+U_m$, and the sum is direct if and only if this map is injective.
 \end{essthm}
 
 \begin{essdef}[3]{Translates and quotient space}{duality:def:quotient}
 Let $U$ be a subspace of a vector space $V$ over $\F$. A translate of $U$ is a
-set $v+U=\{v+u:u\in U\}$; $v+U=w+U$ iff $v-w\in U$, and two translates are
+set $v+U=\{v+u:u\in U\}$; $v+U=w+U$ if and only if $v-w\in U$, and two translates are
 equal or disjoint (\bk{duality:lem:translates}). The quotient $V/U$ is the set
 of translates, with $(v+U)+(w+U)=(v+w)+U$ and $a(v+U)=av+U$, which do not
 depend on the representatives (\bk{duality:lem:well-defined}). It is a vector
@@ -53,6 +53,7 @@ space $V$, $u+(U\cap W)\mapsto u+W$ is an isomorphism $U/(U\cap W)\to(U+W)/W$
 (\bk{duality:thm:second-iso}).
 \end{essthm}
 
+\Needspace{9\baselineskip}
 \esssection{The dual space}
 
 \begin{essdef}[3]{Dual space}{duality:def:dual}
@@ -83,11 +84,11 @@ every $\psi\in\dual V$ is $\sum_j\psi(v_j)\varphi_j$.
         $v_2=(0,1)$, $\varphi_1(x)=x_1$; with $v_1=(1,0)$ and $v_2=(1,1)$,
         $\varphi_1(x)=x_1-x_2$.
   \item A finite-dimensional vector space $V$ and its dual $\dual V$ have the
-        same dimension, but no isomorphism between them is canonical: each
-        depends on a choice, such as a basis or an inner product
+        same dimension, but the isomorphisms that one writes down depend on a
+        choice, such as a basis or an inner product
         (\bk{duality:rem:canonical}). For instance $v_j\mapsto\varphi_j$
-        sends $(1,0)$ to $x_1$ for the first basis above and to $x_1-x_2$
-        for the second.
+        sends $(1,0)$ to the form $x\mapsto x_1$ for the first basis above
+        and to $x\mapsto x_1-x_2$ for the second.
 \end{tight}
 \end{esspitfall}
 
@@ -117,13 +118,14 @@ homogeneous linear equations (\bk{duality:cor:cut-out}).
   \item Solve, and check the dimension: $\dim\ann U=n-\dim U$
         (\bk{duality:thm:annihilator-dim}).
 \end{steps}
-The dual basis of the basis $(1,1),(1,-1)$ of $\R^2$ is
-$\frac{x_1+x_2}2,\frac{x_1-x_2}2$, so $(3,1)$ has coordinates $2$, $1$ in
+The dual basis of the basis $(1,1),(1,-1)$ of $\R^2$ consists of the forms
+$x\mapsto\frac{x_1+x_2}2$ and $x\mapsto\frac{x_1-x_2}2$, so $(3,1)$ has coordinates $2$, $1$ in
 that basis (\exr{duality:exr:dual-basis}). In $\R^3$, the annihilator of
-$\spn((1,2,3))$ is given by $a_1+2a_2+3a_3=0$; it has the
-basis $\begin{bsmallmatrix}-2&1&0\end{bsmallmatrix}$,
-$\begin{bsmallmatrix}-3&0&1\end{bsmallmatrix}$, forms being written as rows
-$\begin{bsmallmatrix}a_1&a_2&a_3\end{bsmallmatrix}$, and dimension $3-1=2$ (\exr{duality:exr:annihilator}).
+$\spn((1,2,3))$ consists of the forms whose row
+$\begin{bsmallmatrix}a_1&a_2&a_3\end{bsmallmatrix}$ satisfies
+$a_1+2a_2+3a_3=0$; it has the
+basis of the forms with the rows $\begin{bsmallmatrix}-2&1&0\end{bsmallmatrix}$,
+$\begin{bsmallmatrix}-3&0&1\end{bsmallmatrix}$, and dimension $3-1=2$ (\exr{duality:exr:annihilator}).
 \end{essmethod}
 
 \begin{essdef}[3]{Transpose of a linear map}{duality:def:transpose}
@@ -142,8 +144,8 @@ B$, $\mathcal C$ are finite bases of $V$, $W$ and $\mathcal B^*$, $\mathcal
 C^*$ the dual bases, the matrix of $T\tp$ is the transpose of that of $T$:
 $\mat{T\tp;\mathcal C^*,\mathcal B^*}=\mat{T;\mathcal B,\mathcal C}\tp$. $\Ker
 T\tp=\ann{(\Img T)}$; if $V$ and $W$ are finite-dimensional, also $\Img
-T\tp=\ann{(\Ker T)}$, $\rank T\tp=\rank T$, $T$ is surjective iff $T\tp$ is
-injective, and $T$ is injective iff $T\tp$ is surjective
+T\tp=\ann{(\Ker T)}$, $\rank T\tp=\rank T$, $T$ is surjective if and only if $T\tp$ is
+injective, and $T$ is injective if and only if $T\tp$ is surjective
 (\bk{duality:thm:transpose-kernel}).
 \end{essthm}
 
@@ -159,15 +161,15 @@ dimension it is never surjective (a result quoted from Roman,
 Let $A\in\Fmn mn$ have rank $r$. The null space $\Ker A$ and the row space
 $\Img A\tp$ lie in $\F^n$, with dimensions $n-r$ and $r$; the column space
 $\Img A$ and the left null space $\Ker A\tp$ lie in $\F^m$, with dimensions
-$r$ and $m-r$. Identifying forms with columns by $\pair yx=y\tp x$, the row
+$r$ and $m-r$. Identify a vector $y$ with the form $x\mapsto y\tp x$. Then the row
 space is the annihilator of the null space, and the left null space that of
-the column space: $Ax=b$ has a solution iff $y\tp b=0$ for every $y$ with
+the column space: $Ax=b$ has a solution if and only if $y\tp b=0$ for every $y$ with
 $A\tp y=0$ (\bk{duality:thm:transpose-kernel}).
 \end{essthm}
 
 \begin{esspitfall}
-Over a field other than $\R$, the row space need not be a complement of
-the null space: for $A=\begin{bsmallmatrix}1&i\end{bsmallmatrix}$ over $\C$,
+Over some fields, such as $\C$, the row space need not be a complement of
+the null space, as it is over $\R$: for $A=\begin{bsmallmatrix}1&i\end{bsmallmatrix}$ over $\C$,
 the vector $(1,i)$ is in the
 row space and $A(1,i)=1+i^2=0$ (caption of Figure~\bk{duality:fig:four}).
 \end{esspitfall}
@@ -177,13 +179,15 @@ row space and $A(1,i)=1+i^2=0$ (caption of Figure~\bk{duality:fig:four}).
 \begin{essexercises}
 \begin{tight}
   \item \exr{duality:exr:dual-basis}: the dual basis of $(1,1),(1,-1)$ is
-        $\frac{x_1+x_2}2,\frac{x_1-x_2}2$, so $(3,1)$ has coordinates $2$, $1$
-        (\stars{3}).
+        $x\mapsto\frac{x_1+x_2}2$, $x\mapsto\frac{x_1-x_2}2$, so $(3,1)$ has
+        coordinates $2$, $1$ (\stars{3}).
   \item \exr{duality:exr:lagrange}: evaluations at $0,1,2$ form a basis of
         $\dual{\Poly_2(\R)}$, dual to the Lagrange polynomials
         $\frac{(t-1)(t-2)}2$, $t(2-t)$, $\frac{t(t-1)}2$ (\stars{3}).
   \item \exr{duality:exr:annihilator}: the annihilator of $\spn((1,2,3))$ has
-        basis $(-2,1,0),(-3,0,1)$ (\stars{2}).
+        as basis the forms with the rows
+        $\begin{bsmallmatrix}-2&1&0\end{bsmallmatrix}$ and
+        $\begin{bsmallmatrix}-3&0&1\end{bsmallmatrix}$ (\stars{2}).
   \item \exr{duality:exr:sum-intersection}: for subspaces $U$, $W$ of a
         finite-dimensional vector space, $\ann{(U+W)}=\ann U\cap\ann W$ and
         $\ann{(U\cap W)}=\ann U+\ann W$ (\stars{2}).

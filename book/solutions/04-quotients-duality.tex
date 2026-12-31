@@ -41,9 +41,10 @@ $p_1+4p_2=(2t-t^2)+(2t^2-2t)=t^2$.
 % ---------------------------------------------------------------------
 \solution{duality:exr:annihilator}
 A form $x\mapsto a_1x_1+a_2x_2+a_3x_3$ (the row $\begin{bsmallmatrix}a_1&a_2&a_3\end{bsmallmatrix}$) lies in
-$\ann U$ iff it vanishes on $(1,2,3)$, that is $a_1+2a_2+3a_3=0$. The
+$\ann U$ if and only if it vanishes on $(1,2,3)$, that is
+$a_1+2a_2+3a_3=0$. The
 solutions are $a_1=-2a_2-3a_3$ with $a_2,a_3$ free, so $\ann U$ has the
-basis $\begin{bsmallmatrix}-2&1&0\end{bsmallmatrix}$, $\begin{bsmallmatrix}-3&0&1\end{bsmallmatrix}$. Its dimension is $2=3-1=\dim\R^3-\dim U$, as
+basis formed by the two forms with the rows $\begin{bsmallmatrix}-2&1&0\end{bsmallmatrix}$ and $\begin{bsmallmatrix}-3&0&1\end{bsmallmatrix}$. Its dimension is $2=3-1=\dim\R^3-\dim U$, as
 Theorem~\ref*{book-duality:thm:annihilator-dim} predicts.
 
 % ---------------------------------------------------------------------
@@ -99,7 +100,8 @@ $\psi(v)=\varphi(v)\psi(v_0)$. Hence $\psi=c\varphi$ with $c=\psi(v_0)$.
 \solution{duality:exr:third}
 \emph{$W/U$ is a subspace of $V/U$.} Its elements $w+U$ ($w\in W$) are
 translates of $U$, so elements of $V/U$; it contains $0+U$, and
-$(w+U)+(w'+U)=(w+w')+U$, $a(w+U)=aw+U$ stay in it.
+for $w,y\in W$ and $a\in\F$ the vectors $(w+U)+(y+U)=(w+y)+U$ and
+$a(w+U)=aw+U$ are in it.
 
 \emph{The isomorphism.} The quotient map $\pi_W\colon V\to V/W$ vanishes
 on $U\subseteq W$, so by
@@ -127,8 +129,13 @@ Example~\ref*{book-linear-maps:ex:matrix}(ii).
 % ---------------------------------------------------------------------
 \solution{duality:exr:finite-support}
 \emph{Well defined.} For $x\in V$, only finitely many $x_k$ are non-zero,
-so $\sum_ka_kx_k$ is a finite sum; it is linear in $x$, so $\Phi(a)\in\dual
-V$. $\Phi$ is linear in $a$.
+so $\sum_ka_kx_k$ is a finite sum. For $x,y\in V$ and $c\in\F$,
+$\sum_ka_k(x_k+y_k)=\sum_ka_kx_k+\sum_ka_ky_k$ and
+$\sum_ka_k(cx_k)=c\sum_ka_kx_k$, so $\Phi(a)\in\dual V$.
+
+\emph{Linear.} For $a,b\in\F^\infty$, $c\in\F$ and $x\in V$,
+$\Phi(a+b)(x)=\sum_k(a_k+b_k)x_k=\Phi(a)(x)+\Phi(b)(x)$ and
+$\Phi(ca)(x)=\sum_kca_kx_k=c\,\Phi(a)(x)$.
 
 \emph{Injective.} $\Phi(a)(e_k)=a_k$, so $\Phi(a)=0$ forces every
 $a_k=0$.
@@ -138,6 +145,7 @@ $\Phi(a)$ and $\psi$ agree on the basis $e_1,e_2,\dots$ of $V$, so they
 are equal (a linear map is determined by its values on a basis,
 Proposition~\ref*{book-linear-maps:prop:basis-values-any}).
 
-So $\dual V\cong\F^\infty$, a space that is not spanned by countably many
-vectors (Roman, Chapter~3: $\dim\dual V>\dim V$ for every
-infinite-dimensional $V$), while $V$ is.
+So $\dual V\cong\F^\infty$. The space $V$ is spanned by the countable set
+$\{e_1,e_2,\dots\}$, whereas $\F^\infty$ is not spanned by any countable set
+(Roman, Chapter~3: $\dim\dual V>\dim V$ for every infinite-dimensional
+$V$).

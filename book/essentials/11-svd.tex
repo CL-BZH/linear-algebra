@@ -1,12 +1,13 @@
 % Essentials of Chapter 11: The Singular Value Decomposition
 \esschapter{ch:svd}{The Singular Value Decomposition}{Every linear map
-between inner product spaces sends an orthonormal basis $e_k$ to orthogonal
-vectors $\sigma_kf_k$: $A=U\Sigma V^*$, with the singular values
-$\sigma_k=\sqrt{\text{eigenvalues of }A^*A}$. The largest is the operator
+between finite-dimensional inner product spaces sends a suitable
+orthonormal basis $e_k$ to pairwise orthogonal vectors, $\sigma_kf_k$ or
+$0$: $A=U\Sigma V^*$, where the singular values $\sigma_k$ are the square
+roots of the eigenvalues of $A^*A$. The largest is the operator
 norm, and their squares add up to the squared Frobenius norm. The SVD gives
-the pseudo-inverse, the minimal-norm least-squares solution; truncating it
-gives the best approximation of low rank (Eckart--Young); applied to centred
-data, it gives the principal components.}
+the pseudo-inverse, hence the minimal-norm least-squares solution;
+truncating it gives a best approximation of low rank (Eckart--Young);
+applied to centred data, it gives the principal components.}
 
 \esssection{The decomposition}
 
@@ -16,6 +17,10 @@ dimensions $n$ and $m$, and $T\in\Lin(V,W)$. The singular values of $T$ are
 the square roots of the eigenvalues of the positive operator $T^*T\in\Lin(V)$,
 repeated according to multiplicity and in decreasing order:
 $\sigma_1\ge\dots\ge\sigma_n\ge0$.
+
+The singular values of a matrix $A\in\K^{m\times n}$ are those of the map
+$x\mapsto Ax$ from $\K^n$ to $\K^m$ (standard inner products): the square
+roots of the eigenvalues of $A^*A$.
 \end{essdef}
 
 \begin{essthm}[3]{Singular value decomposition}{svd:thm:svd}
@@ -24,12 +29,15 @@ dimensions $n$ and $m$, let $T\in\Lin(V,W)$ and $r=\rank T$. There are
 orthonormal bases $e_1,\dots,e_n$ of $V$ and $f_1,\dots,f_m$ of $W$ with
 $Te_k=\sigma_kf_k$ for $k\le r$ and $Te_k=0$ for $k>r$, where
 $\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular values. So
-$Tv=\sum_{k\le r}\sigma_k\inner v{e_k}f_k$, and $T^*f_k=\sigma_ke_k$ ($k\le
-r$). In matrix form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with
-unitary matrices $U\in\K^{m\times m}$ (columns $f_k$) and $V\in\K^{n\times n}$
-(columns $e_k$; here $V$ is a matrix, not the space) and $\Sigma\in\R^{m\times
-n}$ zero except $\Sigma_{kk}=\sigma_k$; equivalently $A=\sum_{k\le
-r}\sigma_kf_ke_k^*$.
+$Tv=\sum_{k\le r}\sigma_k\inner v{e_k}f_k$, and $T^*f_k=\sigma_ke_k$ for
+$k\le r$, $T^*f_k=0$ for $k>r$.
+
+In matrix form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with
+unitary matrices $U\in\K^{m\times m}$ (its columns are those of the $f_k$)
+and $V\in\K^{n\times n}$ (its columns are those of the $e_k$; here $V$ is a
+matrix, not the space) and $\Sigma\in\R^{m\times
+n}$ zero except $\Sigma_{kk}=\sigma_k$, $k\le\min(m,n)$. Equivalently
+$A=\sum_{k\le r}\sigma_kf_ke_k^*$.
 \end{essthm}
 
 \begin{essproof}[3]{Diagonalise $T^*T$, then normalise the images}{svd:thm:svd}
@@ -67,8 +75,9 @@ and $5$: the singular values are not the eigenvalues.
         $e_k$.
   \item For $\sigma_k>0$, put $f_k=Ae_k/\sigma_k$; they are orthonormal.
   \item Complete the $f_k$ to an orthonormal basis of $\K^m$ if $r<m$; then
-        $A=U\Sigma V^*$ with $U=(f_1\cdots f_m)$, $V=(e_1\cdots e_n)$ and
-        $\Sigma\in\R^{m\times n}$ zero except $\Sigma_{kk}=\sigma_k$.
+        $A=U\Sigma V^*$, where the columns of $U$ are those of
+        $f_1,\dots,f_m$, the columns of $V$ those of $e_1,\dots,e_n$, and
+        $\Sigma\in\R^{m\times n}$ is zero except $\Sigma_{kk}=\sigma_k$.
 \end{steps}
 \end{essmethod}
 
@@ -103,7 +112,8 @@ of a matrix is $\norm A_F=(\sum_{i,j}\abs{A_{ij}}^2)^{1/2}= \sqrt{\tr(A^*A)}$
 equality at the
 first right singular vector $e_1$ (\bk{svd:thm:svd}), so $\norm T=\sigma_1$;
 and for a matrix $A$ with non-zero singular values $\sigma_1,\dots,\sigma_r$,
-$\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$.
+$\norm A_F^2=\sigma_1^2+\dots+\sigma_r^2$; so
+$\norm A\le\norm A_F\le\sqrt r\,\norm A$ (\bk{svd:prop:norm-rules}).
 \end{essthm}
 
 \begin{essthm}[2]{Inverse and condition number}{svd:prop:inverse-norm}
@@ -130,9 +140,12 @@ Let $V$, $W$ be finite-dimensional inner product spaces over $\K$,
 $T\in\Lin(V,W)$ with pseudo-inverse $\pinv T$ (\bk{svd:def:pinv}), and $P_U$
 the orthogonal projection onto a subspace $U$. For $w\in W$, $\pinv Tw$ is the
 unique vector of $(\Ker T)^\perp$ with $T\pinv Tw=P_{\Img T}w$; equivalently,
-among the minimisers of $\norm{Tv-w}$, it is the one of smallest norm.
+among the vectors $v\in V$ that minimise $\norm{Tv-w}$, it is the one of
+smallest norm. So $\pinv T$ does not depend on the singular vectors chosen.
+
 Moreover $T\pinv T=P_{\Img T}$ and $\pinv TT=P_{(\Ker T)^\perp}$. If $T$ is
-invertible, $\pinv T=T^{-1}$.
+invertible, $\pinv T=T^{-1}$; if the columns of $A\in\K^{m\times n}$ are
+independent, $\pinv A=(A^*A)^{-1}A^*$ (\bk{svd:cor:pinv-cases}).
 \end{essthm}
 
 \esssection{Low-rank approximation and principal components}
@@ -147,7 +160,19 @@ rank at most $k$,
   \norm{A-B}\ge\norm{A-A_k}=\sigma_{k+1},\qquad
   \norm{A-B}_F\ge\norm{A-A_k}_F=\Bigl(\sum_{j>k}\sigma_j^2\Bigr)^{1/2}.
 \]
+For $k\ge1$ and $\sigma_k>\sigma_{k+1}$, $A_k$ is the only best
+approximation in the Frobenius norm; if $\sigma_k=\sigma_{k+1}$ there are
+several, in both norms (\bk{svd:prop:eckart-young-unique}).
 \end{essthm}
+
+\begin{esspitfall}
+In the operator norm a best approximation of rank at most $k$ need not be
+unique, even if $\sigma_k>\sigma_{k+1}$. For
+$A=\begin{bsmallmatrix}2&0\\0&1\end{bsmallmatrix}$, $k=1$ and every
+$t\in[1,3]$, the matrix $B=\begin{bsmallmatrix}t&0\\0&0\end{bsmallmatrix}$
+has $\norm{A-B}=\max(\abs{2-t},1)=1=\sigma_2$
+(\bk{svd:prop:eckart-young-unique}).
+\end{esspitfall}
 
 \begin{essproof}[1]{Interlacing under a rank-$k$ perturbation}{svd:thm:eckart-young}
 The setting is that of \bk{svd:thm:eckart-young}. Write $\sigma_i(M)$ for the
@@ -161,13 +186,16 @@ squares over $i$ gives the Frobenius bound.
 \begin{essthm}[2]{Principal components}{svd:thm:pca}
 Let $x_1,\dots,x_N\in\R^n$ have mean $\bar x$, let $X\in\R^{N\times n}$ have
 rows $(x_i-\bar x)\tp$, and $C=\frac1NX\tp X$ the sample covariance matrix.
-Let $X=U\Sigma_XV\tp$ be an SVD, with singular values $s_1\ge s_2\ge\dots$
-and right singular vectors $v_1,v_2,\dots$. The variance $w\tp Cw$ along a
-unit vector $w$ is maximal at $w=v_1$, with value $s_1^2/N$, and, among
-$w\perp v_1,\dots,v_{k-1}$, at $w=v_k$, with value $s_k^2/N$. Among the
-subspaces of dimension $k$, $\spn(v_1,\dots,v_k)$ minimises the mean
-squared distance of the centred points to the subspace, which is then
-$\frac1N\sum_{j>k}s_j^2$.
+Let $X=U\Sigma_XV\tp$ be an SVD, with singular values
+$s_1\ge\dots\ge s_n\ge0$ and right singular vectors $v_1,\dots,v_n$.
+
+The variance $w\tp Cw$ along a unit vector $w$ is maximal at $w=v_1$, with
+value $s_1^2/N$, and, among the unit vectors $w\perp v_1,\dots,v_{k-1}$
+($2\le k\le n$), at $w=v_k$, with value $s_k^2/N$.
+
+Among the subspaces of dimension $k\le n$ of $\R^n$, $\spn(v_1,\dots,v_k)$
+minimises the mean squared distance of the centred points $x_i-\bar x$ to
+the subspace, which is then $\frac1N\sum_{j>k}s_j^2$.
 \end{essthm}
 
 \esssection{Exercises}
@@ -190,12 +218,17 @@ $\frac1N\sum_{j>k}s_j^2$.
   \item \exr{svd:exr:penrose}: for a matrix $A\in\K^{m\times n}$, $X=\pinv A$
         satisfies the four Penrose equations $AXA=A$, $XAX=X$, $(AX)^*=AX$,
         $(XA)^*=XA$ (\stars{2}).
-  \item \exr{svd:exr:rank-one}: the best rank-one approximation of
+  \item \exr{svd:exr:rank-one}: the truncated SVD $A_1$ of
         $\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$ is
-        $\frac32\begin{bsmallmatrix}1&1\\3&3\end{bsmallmatrix}$, with error
-        $\sqrt5$ in both norms (\stars{2}).
+        $\frac32\begin{bsmallmatrix}1&1\\3&3\end{bsmallmatrix}$, a best
+        approximation of rank at most one, with error $\sqrt5$ in both
+        norms (\stars{2}).
   \item \exr{svd:exr:adjoint}: a linear map $T$ between finite-dimensional
         inner product spaces and its adjoint $T^*$ have the same non-zero
         singular values (\stars{2}).
+  \item \exr{svd:exr:gradient}: for $A\in\R^{m\times n}$, $A\ne0$, gradient
+        descent on $\frac12\norm{Ax-b}^2$, started at $0$ with a constant
+        step $\eta\in(0,2/\sigma_1^2)$, converges to the minimal-norm
+        least-squares solution $\pinv Ab$ (\stars{1}).
 \end{tight}
 \end{essexercises}

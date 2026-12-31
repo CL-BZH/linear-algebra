@@ -40,9 +40,9 @@ numbers being $\ge0$.
 \solution{svd:exr:inverse-norm}
 By Proposition~\ref*{book-svd:prop:inverse-norm},
 $\kappa(A)=\sigma_1/\sigma_n$, and $\sigma_1\ge\sigma_n>0$; so
-$\kappa(A)\ge1$, with equality iff $\sigma_1=\sigma_n$, that is, iff
-all the singular values $\sigma_1\ge\dots\ge\sigma_n$ are equal to one
-number $c>0$. If so, in the SVD $A=U\Sigma V^*$
+$\kappa(A)\ge1$, with equality if and only if $\sigma_1=\sigma_n$, that is,
+if and only if all the singular values $\sigma_1\ge\dots\ge\sigma_n$ are
+equal to one number $c>0$. If so, in the SVD $A=U\Sigma V^*$
 (Theorem~\ref*{book-svd:thm:svd}) the matrix $\Sigma$ is $cI$, so
 $A=U(cI)V^*=c\,UV^*$, and $W=UV^*$ is unitary:
 $W^*W=VU^*UV^*=VV^*=I$. Conversely, if $A=cW$ with $c>0$ and $W$
@@ -60,7 +60,8 @@ $e_2=\frac1{\sqrt5}(2,-1)$. So $\sigma_1=5$, $\sigma_2=0$, $r=1$, and
 $f_1=Ae_1/5=\frac{(5,10)}{5\sqrt5}=\frac1{\sqrt5}(1,2)$; complete with
 $f_2=\frac1{\sqrt5}(2,-1)$. The SVD is $A=U\Sigma V\tp$ with
 $U=V=\frac1{\sqrt5}\begin{bsmallmatrix}1&2\\2&-1\end{bsmallmatrix}$ and
-$\Sigma=\diag(5,0)$. Then
+$\Sigma=\diag(5,0)$.
+
 By Definition~\ref*{book-svd:def:pinv}, $\pinv A$ sends $f_1$ to
 $e_1/\sigma_1$ and $f_2$ to $0$; the matrix with this property is
 $\frac1{\sigma_1}e_1f_1\tp$ (it sends $y$ to
@@ -101,7 +102,9 @@ The singular values of $A-A_1$ are $\sigma_2=\sqrt5$ and $0$
 are $\norm{A-A_1}=\sigma_2=\sqrt5$ and
 $\norm{A-A_1}_F=\sqrt{\sigma_2^2}=\sqrt5$; by Eckart--Young
 (Theorem~\ref*{book-svd:thm:eckart-young}) no matrix of rank at most
-one does better. Check:
+one does better. As $\sigma_1>\sigma_2$, no other matrix of rank at most
+one does as well in the Frobenius norm
+(Proposition~\ref*{book-svd:prop:eckart-young-unique}(i)). Check:
 $A-A_1=\begin{bsmallmatrix}3-1.5&0-1.5\\4-4.5&5-4.5\end{bsmallmatrix}
 =\begin{bsmallmatrix}1.5&-1.5\\-0.5&0.5\end{bsmallmatrix}$, and
 $1.5^2+1.5^2+0.5^2+0.5^2=5$.
@@ -117,5 +120,42 @@ $s_k=\sigma_k$, $p=r$. So the singular values of $T^*$ are
 $\sigma_1,\dots,\sigma_r$, completed by $m-r$ zeros: the non-zero ones
 are those of $T$. (The singular values of $T^*$ are the square roots of
 the eigenvalues of $(T^*)^*T^*=TT^*$; so $TT^*$ and $T^*T$ have the
-same non-zero eigenvalues, with the same multiplicities, and differ
-only by $\abs{m-n}$ zeros.)
+same non-zero eigenvalues, with the same multiplicities, and the two lists
+of eigenvalues differ only by $\abs{m-n}$ zeros.)
+
+% ---------------------------------------------------------------------
+\solution{svd:exr:gradient}
+Let $r=\rank A\ge1$, let $(e_k)$ and $(f_k)$ be right and left singular
+vectors of $A$ (Theorem~\ref*{book-svd:thm:svd}), and put
+$c_t=\inner{x_t}{e_k}$ and $\beta=\inner b{f_k}$ for a fixed $k$. Then
+\[
+  c_{t+1}=c_t-\eta\inner{A\tp(Ax_t-b)}{e_k}
+  =c_t-\eta\inner{Ax_t-b}{Ae_k}.
+\]
+
+\emph{The case $k>r$.} Here $Ae_k=0$, so $c_{t+1}=c_t$; as $x_0=0$,
+$c_t=0$ for all $t$.
+
+\emph{The case $k\le r$.} Here $Ae_k=\sigma_kf_k$ and
+$\inner{Ax_t}{f_k}=\inner{x_t}{A\tp f_k}=\sigma_kc_t$. So
+\[
+  c_{t+1}=c_t-\eta\sigma_k(\sigma_kc_t-\beta)
+  =(1-\eta\sigma_k^2)c_t+\eta\sigma_k\beta .
+\]
+Subtract $\beta/\sigma_k$ from both sides:
+\[
+  c_{t+1}-\frac\beta{\sigma_k}
+  =(1-\eta\sigma_k^2)\Bigl(c_t-\frac\beta{\sigma_k}\Bigr),
+  \qquad\text{so}\qquad
+  c_t-\frac\beta{\sigma_k}=-(1-\eta\sigma_k^2)^t\,\frac\beta{\sigma_k},
+\]
+as $c_0=0$. Since $0<\eta\sigma_k^2\le\eta\sigma_1^2<2$, the number
+$1-\eta\sigma_k^2$ lies in $(-1,1)$; therefore $c_t\to\beta/\sigma_k$.
+
+\emph{Conclusion.} The limits are the coordinates of $\pinv Ab$: from
+$b=\sum_{k\le m}\inner b{f_k}f_k$ and
+Definition~\ref*{book-svd:def:pinv},
+$\pinv Ab=\sum_{k\le r}\frac{\inner b{f_k}}{\sigma_k}e_k$. By Parseval
+(Proposition~\ref*{book-inner:prop:orthonormal}(ii)),
+$\norm{x_t-\pinv Ab}^2=\sum_{k\le n}\inner{x_t-\pinv Ab}{e_k}^2$, a sum of
+$n$ terms that tend to $0$. So $x_t\to\pinv Ab$.

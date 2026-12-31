@@ -4,16 +4,19 @@
 \chaptersubtitle{Singular values, pseudo-inverse and low-rank approximation}
 
 \begin{chapterintro}
-The spectral theorem diagonalises normal operators in one orthonormal
-basis. Every linear map, between any two inner product spaces, can be
-diagonalised if one allows \emph{two} orthonormal bases, one in the domain
-and one in the target: $T$ sends the $k$-th vector of the first to
-$\sigma_k$ times the $k$-th vector of the second. The numbers
-$\sigma_1\ge\sigma_2\ge\dots\ge0$ are the \emph{singular values}. This
-singular value decomposition (SVD) gives the norm of a map, its
-pseudo-inverse (the least-squares solver for every matrix), and the best
-approximation of a matrix by matrices of low rank, which is principal
-component analysis.
+The spectral theorem diagonalises a normal operator (over $\R$: a
+self-adjoint one) in one orthonormal basis. Every linear map between two
+finite-dimensional inner product spaces can be diagonalised if one allows
+\emph{two} orthonormal bases, one in the domain and one in the target: $T$
+sends the $k$-th vector of the first to $\sigma_k$ times the $k$-th vector
+of the second, or to $0$ if the second basis has fewer than $k$ vectors.
+The numbers $\sigma_1\ge\sigma_2\ge\dots\ge0$ are the \emph{singular
+values}.
+
+This singular value decomposition (SVD) gives the norm of a map, its
+pseudo-inverse (the least-squares solver for every matrix), and a best
+approximation of a matrix by matrices of a given low rank, the tool behind
+principal component analysis.
 
 You will learn:
 \begin{itemize}
@@ -35,8 +38,11 @@ $\K$, with $\dim V=n$ and $\dim W=m$, and $T\in\Lin(V,W)$.
 \label{svd:sec:svd}
 % =====================================================================
 
-The operator $T^*T\in\Lin(V)$ is positive (\cref{normal:prop:bstarb}), so
-it has an orthonormal basis of eigenvectors, with eigenvalues $\ge0$
+The operator $T^*T\in\Lin(V)$ is positive (\cref{normal:prop:bstarb}).
+In particular it is self-adjoint, so $V$ has an orthonormal basis of
+eigenvectors of $T^*T$, by the spectral theorem
+(\cref{normal:thm:complex-spectral} over $\C$,
+\cref{normal:thm:real-spectral} over $\R$), and its eigenvalues are $\ge0$
 (\cref{normal:thm:positive}). In such a basis the matrix of $T^*T$ is
 diagonal, and each eigenvalue $\lambda$ appears on the diagonal as many
 times as there are basis vectors in $\Eig(\lambda,T^*T)$, that is
@@ -50,12 +56,21 @@ way, $T^*T$ has exactly $n=\dim V$ eigenvalues.
 \label{svd:def:singular-values}
 The \emph{singular values} of $T$ are the square roots of the eigenvalues
 of $T^*T$, repeated according to multiplicity and listed in decreasing
-order: $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_n\ge0$.
+order: $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_n\ge0$. The singular values of
+a matrix $A\in\K^{m\times n}$ are those of the map $x\mapsto Ax$ from
+$\K^n$ to $\K^m$, with the standard inner products: the square roots of the
+eigenvalues of $A^*A$.
 \end{definition}
 
 They are the eigenvalues of $\sqrt{T^*T}$: by the construction in the
 proof of \cref{normal:thm:positive}, $\sqrt{T^*T}e_k=\sigma_ke_k$ on an
 orthonormal eigenbasis $(e_k)$ of $T^*T$ with $T^*Te_k=\sigma_k^2e_k$.
+
+A map has as many singular values as the dimension $n$ of its domain; this
+is Axler's convention. Johnston lists only the first $\min(m,n)$ of them,
+and Roman only the positive ones. The lists differ by zeros only, because
+at most $\min(m,n)$ singular values are positive: their number is
+$\rank T$, by the next theorem.
 
 \begin{theorem}[Singular value decomposition]
 \label{svd:thm:svd}
@@ -65,15 +80,17 @@ $f_1,\dots,f_m$ of $W$ such that
   Te_k=\sigma_kf_k\quad(k\le r),\qquad Te_k=0\quad(k>r),
 \]
 where $\sigma_1\ge\dots\ge\sigma_r>0$ are the non-zero singular values;
-$\sigma_k=0$ for $k>r$. Consequently
+$\sigma_k=0$ for $r<k\le n$. Consequently
 \[
   Tv=\sum_{k=1}^r\sigma_k\inner v{e_k}f_k\qquad(v\in V),
 \]
-and $T^*f_k=\sigma_ke_k$ for $k\le r$, $T^*f_k=0$ for $k>r$. In matrix
-form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with $U\in\K^{m\times
-m}$ and $V\in\K^{n\times n}$ unitary and $\Sigma\in\R^{m\times n}$ zero
-except for $\Sigma_{kk}=\sigma_k$. (For matrices we keep the customary
-letters $U,\Sigma,V$: here $V$ denotes a matrix, not the space.)
+and $T^*f_k=\sigma_ke_k$ for $k\le r$, $T^*f_k=0$ for $k>r$.
+
+In matrix form, every $A\in\K^{m\times n}$ is $A=U\Sigma V^*$, with
+$U\in\K^{m\times m}$ and $V\in\K^{n\times n}$ unitary and
+$\Sigma\in\R^{m\times n}$ zero except for $\Sigma_{kk}=\sigma_k$,
+$k\le\min(m,n)$. (For matrices we keep the customary letters $U,\Sigma,V$:
+here $V$ denotes a matrix, not the space.)
 \end{theorem}
 
 \begin{proof}
@@ -126,19 +143,24 @@ So $T^*f_k=\sigma_ke_k$ for $k\le r$, and $T^*f_k=0$ for $k>r$.
 
 \emph{Step 7: matrices.} Apply the above to $T\colon x\mapsto Ax$ from
 $\K^n$ to $\K^m$, with the standard inner products. Let
-$V\in\K^{n\times n}$ have the columns $e_1,\dots,e_n$ and
-$U\in\K^{m\times m}$ the columns $f_1,\dots,f_m$; both are unitary,
-their columns being orthonormal bases. Column $k$ of $AV$ is $Ae_k$.
-Column $k$ of $U\Sigma$ is $\sum_i\Sigma_{ik}f_i$, which is
-$\sigma_kf_k$ for $k\le r$ and $0$ for $k>r$. So $AV=U\Sigma$, and
-multiplying on the right by $V^{-1}=V^*$ gives $A=U\Sigma V^*$.
+$V\in\K^{n\times n}$ be the matrix whose columns are those of
+$e_1,\dots,e_n$, and $U\in\K^{m\times m}$ the matrix whose columns are
+those of $f_1,\dots,f_m$. Both are unitary: the entry $(j,k)$ of $V^*V$ is
+$e_j^*e_k=\inner{e_k}{e_j}=\delta_{jk}$, so $V^*V=I$, and $U^*U=I$ because
+$f_j^*f_k=\inner{f_k}{f_j}=\delta_{jk}$.
+
+Column $k$ of $AV$ is that of $Ae_k$. Column $k$ of $U\Sigma$ is that of
+$\sum_i\Sigma_{ik}f_i$, which is $\sigma_kf_k$ for $k\le r$ and $0$ for
+$k>r$. So $AV=U\Sigma$, and multiplying on the right by $V^{-1}=V^*$ gives
+$A=U\Sigma V^*$.
 \end{proof}
 
 The proof is a recipe for computing an SVD by hand: diagonalise
 $A^*A$ in an orthonormal basis $(e_k)$, eigenvalues in decreasing
 order; take $\sigma_k$ to be the square roots of the eigenvalues; put
 $f_k=Ae_k/\sigma_k$ for the non-zero $\sigma_k$; complete the $f_k$ to
-an orthonormal basis if $r<m$. \Cref{svd:ex:svd} follows these steps.
+an orthonormal basis of $\K^m$ if $r<m$. \Cref{svd:ex:svd} follows these
+steps.
 
 \begin{proposition}[Any such form shows the singular values]
 \label{svd:prop:converse}
@@ -170,20 +192,68 @@ $T=\id$ on $\R^2$: every orthonormal basis $e_1,e_2$ gives an SVD, with
 $f_k=e_k$ and $\sigma_1=\sigma_2=1$.
 
 The $e_k$ are the \emph{right singular vectors}, the $f_k$ the \emph{left
-singular vectors}. As $\inner v{e_k}f_k=f_k(e_k^*v)=(f_ke_k^*)v$, the
-formula $Tv=\sum\sigma_k\inner v{e_k}f_k$ reads, for matrices,
+singular vectors}. For $T\colon v\mapsto Av$ with $A\in\K^{m\times n}$,
+$\inner v{e_k}f_k=f_k(e_k^*v)=(f_ke_k^*)v$, so the
+formula $Tv=\sum_{k\le r}\sigma_k\inner v{e_k}f_k$ reads
 \[
   A=\sum_{k=1}^r\sigma_kf_ke_k^*,
 \]
 a sum of $r$ matrices of rank one (\cref{linear-maps:prop:rank-one}),
 with weights decreasing.
 
+What does $T$ do to the vectors of norm $1$? In the coordinates given by
+the singular vectors the answer is an equation or an inequality.
+
+\begin{proposition}[The image of the unit sphere]
+\label{svd:prop:ellipsoid}
+Let $r=\rank T\ge1$, with $e_k$, $f_k$ and $\sigma_k$ as in
+\cref{svd:thm:svd}. The image $\{Tv:\norm v=1\}$ of the unit sphere of $V$
+is
+\begin{enumerate}
+  \item the set of all $\sum_{k\le r}b_kf_k$ with
+        $\sum_{k\le r}\abs{b_k}^2/\sigma_k^2=1$, if $T$ is injective;
+  \item the set of all $\sum_{k\le r}b_kf_k$ with
+        $\sum_{k\le r}\abs{b_k}^2/\sigma_k^2\le1$, if $T$ is not injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $v=\sum_{k\le n}a_ke_k$. Then $\norm v=1$ if and only if
+$\sum_{k\le n}\abs{a_k}^2=1$ (\cref{inner:prop:orthonormal}(i)). Also
+$Tv=\sum_{k\le r}b_kf_k$ with $b_k=\sigma_ka_k$, that is,
+$a_k=b_k/\sigma_k$ for $k\le r$.
+
+(i) If $T$ is injective, $r=n$ and
+$\sum_{k\le r}\abs{b_k}^2/\sigma_k^2=\sum_{k\le n}\abs{a_k}^2$. So
+$\norm v=1$ if and only if the coefficients of $Tv$ satisfy the equation.
+Every list $b_1,\dots,b_r$ is obtained, from $a_k=b_k/\sigma_k$.
+
+(ii) If $T$ is not injective, $r<n$. For $\norm v=1$,
+$\sum_{k\le r}\abs{b_k}^2/\sigma_k^2=\sum_{k\le r}\abs{a_k}^2\le1$.
+Conversely, let $s=\sum_{k\le r}\abs{b_k}^2/\sigma_k^2\le1$. Take
+$a_k=b_k/\sigma_k$ for $k\le r$, $a_{r+1}=\sqrt{1-s}$, and $a_k=0$ for
+$k>r+1$. Then $\norm v^2=s+(1-s)=1$, and $Tv=\sum_{k\le r}b_kf_k$ because
+$Te_{r+1}=0$.
+\end{proof}
+
+Over $\R$, the equation in (i) is that of an ellipse ($r=2$) or an
+ellipsoid ($r\ge3$) in $\Img T$, whose semi-axes are the vectors
+$\sigma_kf_k$; in
+(ii) the image is this ellipsoid together with its interior in $\Img T$.
+For example $A=\begin{bmatrix}1&1\end{bmatrix}$ maps the unit circle of
+$\R^2$ onto the whole interval $[-\sqrt2,\sqrt2]$, since
+$x_1+x_2=\cos t+\sin t=\sqrt2\cos(t-\frac\pi4)$ for $x=(\cos t,\sin t)$.
+
 \begin{intuition}
-Every linear map is a rotation (or reflection), followed by a stretch
-along the coordinate axes, followed by another rotation: $A=U\Sigma V^*$.
-The unit sphere of $V$ is mapped onto an ellipsoid (flattened in the
-directions of the kernel) whose semi-axes are $\sigma_kf_k$
-(\cref{svd:fig:svd}).
+For a real matrix, $A=U\Sigma V\tp$ says that $x\mapsto Ax$ is an
+orthogonal map ($V\tp$, for $n=2$ a rotation or a reflection), followed by
+a stretch by the factors $\sigma_k$ along the coordinate axes ($\Sigma$,
+which also removes or adds coordinates if $m\ne n$), followed by another
+orthogonal map ($U$).
+
+The unit circle is mapped onto an ellipse whose semi-axes are
+$\sigma_1f_1$ and $\sigma_2f_2$ if $A$ is $2\times2$ and invertible
+(\cref{svd:prop:ellipsoid}): \cref{svd:fig:svd}.
 \begin{figurehere}
 \begin{tikzpicture}[scale=0.5,>=Stealth]
   % A = (3 0; 4 5); e1=(1,1)/sqrt2, e2=(1,-1)/sqrt2;
@@ -216,9 +286,9 @@ directions of the kernel) whose semi-axes are $\sigma_kf_k$
 the orthogonal semi-axes $\sigma_1f_1=\frac1{\sqrt2}(3,9)$ and
 $\sigma_2f_2=\frac1{\sqrt2}(3,-1)$ of the image ellipse (right, drawn as
 the image of the circle), of lengths
-$\sigma_1=3\sqrt5\approx6.71$ and $\sigma_2=\sqrt5\approx2.24$. The axes
-of $A$'s image are orthogonal although $A$ is not symmetric. The left
-panel is drawn at scale $1.5$, the right one at scale $0.75$.}
+$\sigma_1=3\sqrt5\approx6.71$ and $\sigma_2=\sqrt5\approx2.24$. The images
+of $e_1$ and $e_2$ are orthogonal although $A$ is not symmetric. The right
+panel is drawn at half the scale of the left one.}
 \label{svd:fig:svd}
 \end{figurehere}
 
@@ -259,16 +329,19 @@ $\sigma_1\sigma_2=15=\abs{\det A}$, as in \cref{svd:exr:det}.
 \end{example}
 
 \begin{pitfall}[Singular values are not eigenvalues]
-Singular values exist for every linear map, also between different
-spaces, where eigenvalues make no sense. For an operator the two notions
-differ. The matrix
+Singular values exist for every linear map between finite-dimensional
+inner product spaces, also between different spaces, where eigenvalues
+make no sense. For an operator the two notions differ in general. The
+matrix
 $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ has the eigenvalues
 $0,0$, but $N\tp N=\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}$, so
 its singular values are $1,0$. The rotation of $\R^2$ by $\frac\pi2$ has
 no real eigenvalue, and its singular values are $1,1$ (it is an
-isometry: $R\tp R=I$). The singular values are the absolute values of
-the eigenvalues when the operator is normal (over $\C$) or self-adjoint
-(over $\R$): \cref{svd:exr:normal}.
+isometry: $R\tp R=I$).
+
+The singular values are the absolute values of
+the eigenvalues, with multiplicity, when the operator is normal (over
+$\C$) or self-adjoint (over $\R$): \cref{svd:exr:normal}.
 \end{pitfall}
 
 % =====================================================================
@@ -280,11 +353,17 @@ the eigenvalues when the operator is normal (over $\C$) or self-adjoint
 \label{svd:def:norms}
 The \emph{operator norm} of $T$ is $\norm T=\max\{\norm{Tv}:\norm v=1\}$
 if $V\ne\{0\}$, and $\norm T=0$ if $V=\{0\}$.
-The \emph{Frobenius norm} of a matrix is
+The \emph{operator norm} $\norm A$ of a matrix $A\in\K^{m\times n}$ is that
+of the map $x\mapsto Ax$ from $\K^n$ to $\K^m$, with the standard inner
+products.
+
+The \emph{Frobenius norm} of $A\in\K^{m\times n}$ is
 $\norm A_F=\bigl(\sum_{i,j}\abs{A_{ij}}^2\bigr)^{1/2}=\sqrt{\tr(A^*A)}$.
 \end{definition}
 
-That the maximum exists is part of the next theorem.
+That the maximum exists is part of the next theorem. The Frobenius norm is
+the norm of the Frobenius inner product $\inner AB=\tr(B^*A)$ of
+\cref{inner:ex:inner}, where the two expressions were shown to agree.
 
 \begin{theorem}[Norms and singular values]
 \label{svd:thm:norms}
@@ -310,23 +389,26 @@ $\sigma_1$ is taken at the unit vector $e_1$: the maximum exists and is
 $\sigma_1$.
 
 \emph{The Frobenius norm.} Let $A\in\K^{m\times n}$, with standard bases
-$\epsilon_1,\dots,\epsilon_n$ of $\K^n$ and $\epsilon'_1,\dots,
-\epsilon'_m$ of $\K^m$. For any orthonormal basis $u_1,\dots,u_n$ of
+$\epsilon_1,\dots,\epsilon_n$ of $\K^n$ and $\eta_1,\dots,\eta_m$ of
+$\K^m$. For any orthonormal basis $u_1,\dots,u_n$ of
 $\K^n$, Parseval in $\K^m$ (for the vector $Au_j$ and the basis
-$(\epsilon'_i)$), then
-$\inner{Au_j}{\epsilon'_i}=\inner{u_j}{A^*\epsilon'_i}$, then Parseval
-in $\K^n$ (for the vector $A^*\epsilon'_i$ and the basis $(u_j)$) give
-\[
-  \sum_j\norm{Au_j}^2=\sum_j\sum_i\abs{\inner{Au_j}{\epsilon'_i}}^2
-  =\sum_i\sum_j\abs{\inner{u_j}{A^*\epsilon'_i}}^2=\sum_i
-  \norm{A^*\epsilon'_i}^2.
-\]
+$(\eta_i)$), then
+$\inner{Au_j}{\eta_i}=\inner{u_j}{A^*\eta_i}$, then Parseval
+in $\K^n$ (for the vector $A^*\eta_i$ and the basis $(u_j)$) give
+\begin{equation}
+\label{svd:eq:frobenius-basis}
+  \sum_j\norm{Au_j}^2=\sum_j\sum_i\abs{\inner{Au_j}{\eta_i}}^2
+  =\sum_i\sum_j\abs{\inner{u_j}{A^*\eta_i}}^2=\sum_i
+  \norm{A^*\eta_i}^2.
+\end{equation}
 The right side does not involve the $u_j$; so $\sum_j\norm{Au_j}^2$ has
-the same value for every orthonormal basis $(u_j)$ of $\K^n$. For
-$u_j=\epsilon_j$, the vector $A\epsilon_j$ is column $j$ of $A$, and the
-sum is the sum of the squared norms of the columns of $A$, that is
-$\norm A_F^2$. For $u_j=e_j$, the right singular vectors, the sum is
-$\sum_j\sigma_j^2$, since $\norm{Ae_j}=\sigma_j$. Hence
+the same value for every orthonormal basis $(u_j)$ of $\K^n$.
+
+For $u_j=\epsilon_j$, the column of $A\epsilon_j$ is column $j$ of $A$, so
+$\norm{A\epsilon_j}^2=\sum_i\abs{A_{ij}}^2$, and the sum over $j$ is
+$\norm A_F^2$: hence $\norm A_F^2=\sum_j\norm{Au_j}^2$ for every
+orthonormal basis $(u_j)$. For $u_j=e_j$, the right singular vectors, the
+sum is $\sum_j\sigma_j^2$, since $\norm{Ae_j}=\sigma_j$. Therefore
 $\norm A_F^2=\sum_{j\le n}\sigma_j^2=\sum_{j\le r}\sigma_j^2$.
 \end{proof}
 
@@ -336,24 +418,46 @@ of the long axis of the ellipse of \cref{svd:fig:svd}, and
 $\norm A_F^2=9+0+16+25=50=45+5=\sigma_1^2+\sigma_2^2$. Note that
 $\norm A$ is larger than the largest eigenvalue $5$ of $A$.
 
-The theorem gives the form in which the operator norm is used, and
-three rules of computation. Let $S,T\in\Lin(V,W)$, $a\in\K$ and
-$R\in\Lin(W,U)$, with $U$ another finite-dimensional inner product
-space.
-\begin{itemize}
+The theorem gives the form in which the operator norm is used, and the
+rules of computation.
+
+\begin{proposition}[Rules for the operator norm]
+\label{svd:prop:norm-rules}
+Let $S,T\in\Lin(V,W)$, $a\in\K$ and $R\in\Lin(W,U)$, with $U$ another
+finite-dimensional inner product space.
+\begin{enumerate}
   \item $\norm{Tv}\le\norm T\norm v$ for all $v\in V$, and $\norm T$ is
-        the smallest constant with this property.
-  \item $\norm{RT}\le\norm R\norm T$: for a unit vector $v$,
-        $\norm{RTv}\le\norm R\norm{Tv}\le\norm R\norm T$.
-  \item $\norm T=0$ only for $T=0$ (as $\norm{Tv}\le\norm T\norm v$);
-        $\norm{aT}=\abs a\norm T$; and
-        $\norm{S+T}\le\norm S+\norm T$, since for a unit vector $v$,
-        $\norm{(S+T)v}\le\norm{Sv}+\norm{Tv}\le\norm S+\norm T$. So the
-        operator norm is a norm on the vector space $\Lin(V,W)$.
-  \item For a matrix of rank $r$,
-        $\norm A\le\norm A_F\le\sqrt r\,\norm A$, because
-        $\sigma_1^2\le\sigma_1^2+\dots+\sigma_r^2\le r\sigma_1^2$.
-\end{itemize}
+        the smallest number $c\ge0$ with $\norm{Tv}\le c\norm v$ for all
+        $v\in V$.
+  \item $\norm{RT}\le\norm R\norm T$.
+  \item $\norm T=0$ only for $T=0$; $\norm{aT}=\abs a\norm T$; and
+        $\norm{S+T}\le\norm S+\norm T$. So the operator norm is a norm on
+        the vector space $\Lin(V,W)$.
+  \item $\norm A\le\norm A_F\le\sqrt r\,\norm A$ for a matrix
+        $A\in\K^{m\times n}$ of rank $r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $V=\{0\}$, all the maps from $V$ are $0$ and all the norms in (i) to
+(iv) are $0$, except perhaps $\norm R$. Let $V\ne\{0\}$.
+
+(i) The inequality is in \cref{svd:thm:norms}, as $\norm T=\sigma_1$. If
+$\norm{Tv}\le c\norm v$ for all $v$, then $v=e_1$ gives
+$\norm T=\norm{Te_1}\le c$.
+
+(ii) By (i), $\norm{RTv}\le\norm R\norm{Tv}\le\norm R\norm T\norm v$ for
+all $v\in V$; therefore, by (i) for $RT$, $\norm{RT}\le\norm R\norm T$.
+
+(iii) If $\norm T=0$, then $\norm{Tv}\le0$ for all $v$ by (i), so $T=0$.
+As $\norm{(aT)v}=\abs a\norm{Tv}$, the maximum over the unit vectors is
+multiplied by $\abs a$. For a unit vector $v$,
+$\norm{(S+T)v}\le\norm{Sv}+\norm{Tv}\le\norm S+\norm T$.
+
+(iv) By \cref{svd:thm:norms} the three squares are
+$\sigma_1^2\le\sigma_1^2+\dots+\sigma_r^2\le r\sigma_1^2$ if $r\ge1$; for
+$r=0$, $A=0$ and all three numbers are $0$.
+\end{proof}
 
 \begin{proposition}[Inverse and condition number]
 \label{svd:prop:inverse-norm}
@@ -436,8 +540,8 @@ the singular vectors chosen.
 \begin{theorem}[Characterisation of the pseudo-inverse]
 \label{svd:thm:pinv}
 For $w\in W$, $\pinv Tw$ is the unique vector of $(\Ker T)^\perp$ with
-$T\pinv Tw=P_{\Img T}w$. Equivalently, among the minimisers of
-$\norm{Tv-w}$, $\pinv Tw$ is the one of smallest norm. Moreover
+$T\pinv Tw=P_{\Img T}w$. Equivalently, among the vectors $v\in V$ that
+minimise $\norm{Tv-w}$, $\pinv Tw$ is the one of smallest norm. Moreover
 $T\pinv T=P_{\Img T}$ and $\pinv TT=P_{(\Ker T)^\perp}$.
 \end{theorem}
 
@@ -473,12 +577,14 @@ $\pinv TT=P_{(\Ker T)^\perp}$.
 \emph{Step 3: the first characterisation.} By its definition,
 $\pinv Tw\in\spn(e_1,\dots,e_r)=(\Ker T)^\perp$, and
 $T\pinv Tw=P_{\Img T}w$ by Step~2. For the uniqueness, let
-$x,x'\in(\Ker T)^\perp$ with $Tx=Tx'=P_{\Img T}w$. Then $T(x-x')=0$, so
-$x-x'\in\Ker T\cap(\Ker T)^\perp=\{0\}$, and $x=x'$.
+$x,z\in(\Ker T)^\perp$ with $Tx=Tz=P_{\Img T}w$. Then $T(x-z)=0$, so
+$x-z\in\Ker T\cap(\Ker T)^\perp=\{0\}$, and $x=z$.
 
-\emph{Step 4: minimal norm.} By \cref{inner:thm:best}, as in Step~1 of
-the proof of \cref{inner:thm:least-squares}, $v$ minimises
-$\norm{Tv-w}$ iff $Tv=P_{\Img T}w$. Write $v=x+y$ with
+\emph{Step 4: minimal norm.} As $v$ runs over $V$, $Tv$ runs over $\Img T$;
+by \cref{inner:thm:best}, $\norm{Tv-w}$ is minimal if and only if
+$Tv=P_{\Img T}w$.
+
+Write $v=x+y$ with
 $x\in(\Ker T)^\perp$ and $y\in\Ker T$; then $Tv=Tx$, so the condition
 says $Tx=P_{\Img T}w$, that is $x=\pinv Tw$ by Step~3. So the minimisers
 are exactly the vectors $\pinv Tw+y$ with $y\in\Ker T$. As
@@ -487,19 +593,36 @@ $\norm{\pinv Tw+y}^2=\norm{\pinv Tw}^2+\norm y^2$, which is smallest
 for $y=0$, and only then.
 \end{proof}
 
-Two special cases. If $A\in\K^{m\times n}$ has independent columns, then
-for every $b$ the minimiser of $\norm{Ax-b}$ is unique and equal to
-$(A^*A)^{-1}A^*b$ (\cref{inner:thm:least-squares}); as $\pinv Ab$ is a
-minimiser, $\pinv Ab=(A^*A)^{-1}A^*b$ for every $b$, that is
-$\pinv A=(A^*A)^{-1}A^*$. If $A$ is square and invertible, this gives
-$\pinv A=A^{-1}(A^*)^{-1}A^*=A^{-1}$.
+\begin{corollary}[Independent columns, invertible maps]
+\label{svd:cor:pinv-cases}
+\leavevmode
+\begin{enumerate}
+  \item If the columns of $A\in\K^{m\times n}$ are independent, then
+        $\pinv A=(A^*A)^{-1}A^*$.
+  \item If $T\in\Lin(V,W)$ is invertible, then $\pinv T=T^{-1}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) For every $b\in\K^m$ the minimiser of $\norm{Ax-b}$ is unique and equal
+to $(A^*A)^{-1}A^*b$ (\cref{inner:thm:least-squares}). As $\pinv Ab$ is a
+minimiser (\cref{svd:thm:pinv}), $\pinv Ab=(A^*A)^{-1}A^*b$ for every $b$;
+therefore the two matrices are equal.
+
+(ii) If $T$ is invertible, $\Img T=W$, so $T\pinv T=P_W=\id$
+(\cref{svd:thm:pinv}). Multiplying on the left by $T^{-1}$ gives
+$\pinv T=T^{-1}$.
+\end{proof}
 
 For a matrix with dependent columns the pseudo-inverse selects one
-solution among infinitely many. Take $A=\begin{bmatrix}1&1\end{bmatrix}
-\in\R^{1\times2}$ and the equation $x_1+x_2=b$. Here $AA\tp=\begin{bmatrix}2\end{bmatrix}$, so
-$\sigma_1=\sqrt2$; $A\tp A=\begin{bsmallmatrix}1&1\\1&1
-\end{bsmallmatrix}$ has the unit eigenvector $e_1=\frac1{\sqrt2}(1,1)$
-for the eigenvalue $2$, and $f_1=Ae_1/\sigma_1=1$. So
+minimiser among infinitely many. Take $A=\begin{bmatrix}1&1\end{bmatrix}
+\in\R^{1\times2}$ and the equation $x_1+x_2=b$, with $b\in\R$. The matrix
+$A\tp A=\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$ satisfies
+$A\tp A(1,1)=(2,2)$ and $A\tp A(1,-1)=(0,0)$: its eigenvalues are $2$ and
+$0$, so $\sigma_1=\sqrt2$ and $\sigma_2=0$. The unit eigenvector
+$e_1=\frac1{\sqrt2}(1,1)$ gives
+$f_1=Ae_1/\sigma_1=\frac1{\sqrt2}\cdot\frac{1+1}{\sqrt2}=1$, the unit
+vector of $\R^1=\R$. So
 \[
   \pinv A=\frac1{\sigma_1}e_1f_1\tp
   =\frac1{\sqrt2}\cdot\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}
@@ -550,15 +673,19 @@ solution, such as $x=(2.4,-0.4)$ (orange), is longer: $\norm x^2
 \label{svd:sec:eckart-young}
 % =====================================================================
 
-For $k<r$, the \emph{truncated SVD} keeps the $k$ largest terms:
+Let $A=\sum_{j\le r}\sigma_jf_je_j^*$ be an SVD of a matrix
+$A\in\K^{m\times n}$ of rank $r$. For $0\le k<r$, the \emph{truncated SVD}
+keeps the $k$ first terms, those with the largest singular values:
 \[
-  A_k=\sum_{j=1}^k\sigma_jf_je_j^*,
+  A_k=\sum_{j=1}^k\sigma_jf_je_j^*\qquad(A_0=0).
 \]
 The matrix $A_k$ sends $e_j$ to $\sigma_jf_j$ for $j\le k$ and to $0$
 for $j>k$ (because $e_j^*e_i=\delta_{ji}$). By
 \cref{svd:prop:converse}, its singular values are
-$\sigma_1,\dots,\sigma_k$ and zeros, so $\rank A_k=k$. Its error is
-$A-A_k=\sum_{j>k}\sigma_jf_je_j^*$, which sends $e_j$ to $\sigma_jf_j$
+$\sigma_1,\dots,\sigma_k$ and zeros, so $\rank A_k=k$.
+
+The error is
+$A-A_k=\sum_{k<j\le r}\sigma_jf_je_j^*$, which sends $e_j$ to $\sigma_jf_j$
 for $k<j\le r$ and to $0$ for the other $j$. Applying
 \cref{svd:prop:converse} again (after renumbering the basis vectors so
 that $e_{k+1},\dots,e_r$ and $f_{k+1},\dots,f_r$ come first), the
@@ -575,7 +702,7 @@ a matrix $M$.
 
 \begin{lemma}[Singular values under low-rank perturbation]
 \label{svd:lem:weyl}
-Let $A,B\in\K^{m\times n}$ with $\rank B\le k$, and $C=A-B$. Then
+Let $k\ge0$, $A,B\in\K^{m\times n}$ with $\rank B\le k$, and $C=A-B$. Then
 $\sigma_{i+k}(A)\le\sigma_i(C)$ for every $i\ge1$ with $i+k\le n$.
 \end{lemma}
 
@@ -611,11 +738,14 @@ $\sigma_j(A)\ge\sigma_{i+k}(A)$ for $j\le i+k$,
 \]
 
 \emph{Step 3: $\norm{Cx}\le\sigma_i(C)$.} As $x\in R$,
-$x=\sum_{j\ge i}\inner x{g_j}g_j$, and in the same way, with
+$x=\sum_{j\ge i}\inner x{g_j}g_j$, so
+$Cx=\sum_{j\ge i}\sigma_j(C)\inner x{g_j}h_j$ with $(h_j)$ the left
+singular vectors of $C$ (terms with $\sigma_j(C)=0$ vanish). As
 $\sigma_j(C)\le\sigma_i(C)$ for $j\ge i$,
 \[
   \norm{Cx}^2=\sum_{j\ge i}\sigma_j(C)^2\abs{\inner x{g_j}}^2
-  \le\sigma_i(C)^2\sum_{j\ge i}\abs{\inner x{g_j}}^2=\sigma_i(C)^2.
+  \le\sigma_i(C)^2\sum_{j\ge i}\abs{\inner x{g_j}}^2
+  =\sigma_i(C)^2\norm x^2=\sigma_i(C)^2.
 \]
 
 \emph{Step 4: conclusion.} As $x\in K$, $Bx=0$, so $Cx=Ax-Bx=Ax$.
@@ -653,20 +783,106 @@ $i=1,\dots,n-k$, then by setting $j=i+k$,
 \]
 \end{proof}
 
-The theorem says \emph{a} best approximation, not \emph{the} best one:
-when $\sigma_k=\sigma_{k+1}$ there are several. For $A=I\in\R^{2\times2}$
-and $k=1$, both $\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ and
+The theorem says \emph{a} best approximation, not \emph{the} best one. The
+answer to ``is it unique?'' depends on the norm and on the singular values.
+
+\begin{proposition}[Uniqueness of the best approximation]
+\label{svd:prop:eckart-young-unique}
+Let $A\in\K^{m\times n}$ have rank $r$ and let $1\le k<r$.
+\begin{enumerate}
+  \item If $\sigma_k>\sigma_{k+1}$, then $A_k$ is the only matrix $B$ of
+        rank at most $k$ with $\norm{A-B}_F=\norm{A-A_k}_F$. In particular
+        $A_k$ does not depend on the choice of the singular vectors.
+  \item If $\sigma_k=\sigma_{k+1}$, then two choices of the singular
+        vectors give two different truncated SVDs. So the best
+        approximation of rank at most $k$ is not unique, in either norm.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $B$ have rank at most $k$, and let $P\in\K^{m\times m}$ be the
+matrix of the orthogonal projection of $\K^m$ onto $\Img B$.
+
+\emph{Step 1: $\norm{A-B}_F^2\ge\norm A_F^2-\norm{PA}_F^2$, with equality
+only if $B=PA$.} Let $a_j,b_j\in\K^m$ be the vectors whose columns are the
+$j$-th columns of $A$ and $B$. As $b_j\in\Img B$, \cref{inner:thm:best}
+gives $\norm{a_j-b_j}\ge\norm{a_j-Pa_j}$, with equality only if
+$b_j=Pa_j$. As $a_j-Pa_j\perp Pa_j$, Pythagoras gives
+$\norm{a_j-Pa_j}^2=\norm{a_j}^2-\norm{Pa_j}^2$. Take the sum over $j$ of
+the squares.
+
+\emph{Step 2: the numbers $t_j=\norm{Pf_j}^2$, $j=1,\dots,m$.} By
+\cref{inner:prop:projection}, $0\le t_j\le\norm{f_j}^2=1$. Their sum
+$\sum_{j\le m}\norm{Pf_j}^2$ has the same value for every orthonormal basis
+of $\K^m$ in place of $(f_j)$ (by \eqref{svd:eq:frobenius-basis} for the
+matrix $P$). For a basis that begins with an orthonormal basis of $\Img B$
+and continues with vectors orthogonal to $\Img B$, this value is
+$\dim\Img B$. So $\sum_{j\le m}t_j=\rank B\le k$. Moreover, again by
+\eqref{svd:eq:frobenius-basis}, for the basis $(e_j)$ of $\K^n$,
+\[
+  \norm{PA}_F^2=\sum_{j\le n}\norm{PAe_j}^2
+  =\sum_{j\le r}\sigma_j^2\norm{Pf_j}^2=\sum_{j\le r}\sigma_j^2t_j.
+\]
+
+\emph{Step 3: a sharper lower bound.} Let $d=\sum_{j\le k}(1-t_j)\ge0$. By
+Step~2, $\sum_{k<j\le r}t_j\le k-\sum_{j\le k}t_j=d$. Hence
+\[
+  \sum_{j\le k}\sigma_j^2-\sum_{j\le r}\sigma_j^2t_j
+  =\sum_{j\le k}\sigma_j^2(1-t_j)-\sum_{k<j\le r}\sigma_j^2t_j
+  \ge\sigma_k^2d-\sigma_{k+1}^2d .
+\]
+With Step~1 and $\norm A_F^2=\sum_{j\le r}\sigma_j^2$, this gives
+\[
+  \norm{A-B}_F^2\ge\sum_{j\le r}\sigma_j^2-\sum_{j\le r}\sigma_j^2t_j
+  \ge\sum_{k<j\le r}\sigma_j^2+(\sigma_k^2-\sigma_{k+1}^2)\,d .
+\]
+
+\emph{Step 4: equality.} Let
+$\norm{A-B}_F^2=\norm{A-A_k}_F^2=\sum_{k<j\le r}\sigma_j^2$. Then both
+inequalities of the last display are equalities. As
+$\sigma_k>\sigma_{k+1}$, $d=0$, so $\norm{Pf_j}=1=\norm{f_j}$ for $j\le k$.
+By Pythagoras $\norm{f_j-Pf_j}^2=\norm{f_j}^2-\norm{Pf_j}^2=0$, that is,
+$f_j=Pf_j\in\Img B$. The space $\Img B$, of dimension at most $k$, contains
+the $k$ orthonormal vectors $f_1,\dots,f_k$; so
+$\Img B=\spn(f_1,\dots,f_k)$, and $Pf_j=0$ for $j>k$.
+
+By Step~1, $B=PA$. So $Be_j=\sigma_jPf_j$ is $\sigma_jf_j$ for $j\le k$ and
+$0$ for $k<j\le r$, and $Be_j=P0=0$ for $j>r$: these are the values of $A_k$
+on the basis $(e_j)$; therefore $B=A_k$. A truncated SVD $\tilde A_k$ made
+with other singular vectors has rank $k$ and
+$\norm{A-\tilde A_k}_F=\norm{A-A_k}_F$ by
+\eqref{svd:eq:truncation-error}; so $\tilde A_k=A_k$.
+
+(ii) As $\sigma_k=\sigma_{k+1}$, exchanging $e_k$ with $e_{k+1}$ and $f_k$
+with $f_{k+1}$ gives another SVD of $A$. The matrix $A_k$ sends $e_{k+1}$
+to $0$; the new truncated SVD sends $e_{k+1}$ to $\sigma_kf_{k+1}\ne0$. So
+the two matrices are different, and both are best approximations, by
+\cref{svd:thm:eckart-young}.
+\end{proof}
+
+For $A=I\in\R^{2\times2}$ and $k=1$, both
+$\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ and
 $\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}$ are truncated SVDs of
-$I$ (for two choices of singular vectors), at the same distance
-$\sigma_2=1$ from $I$. A computed example is
-\cref{svd:exr:rank-one}.
+$I$, at the same distance $\sigma_2=1$ from $I$.
+
+Part (i) is false for the operator norm. Take
+$A=\begin{bsmallmatrix}2&0\\0&1\end{bsmallmatrix}$ and $k=1$: here
+$\sigma_1=2>\sigma_2=1$. For every $t\in[1,3]$ the matrix
+$B=\begin{bsmallmatrix}t&0\\0&0\end{bsmallmatrix}$ has rank one, and
+$A-B=\begin{bsmallmatrix}2-t&0\\0&1\end{bsmallmatrix}$ has the singular
+values $1$ and $\abs{2-t}\le1$. So $\norm{A-B}=1=\sigma_2$: all these
+matrices are best approximations in the operator norm. In the Frobenius
+norm, $\norm{A-B}_F^2=(2-t)^2+1$ is minimal only for $t=2$, that is, for
+$B=A_1$.
+
+Another computed example is \cref{svd:exr:rank-one}.
 
 % =====================================================================
 \section{Principal component analysis}
 \label{svd:sec:pca}
 % =====================================================================
 
-Let $x_1,\dots,x_N\in\R^n$ be data points with mean
+Let $x_1,\dots,x_N\in\R^n$ ($N\ge1$) be data points with mean
 $\bar x=\frac1N\sum_{i=1}^Nx_i$, and let $X\in\R^{N\times n}$ be the
 \emph{centred data matrix}, whose $i$-th row is $(x_i-\bar x)\tp$. The
 \emph{sample covariance matrix} is $C=\frac1NX\tp X\in\R^{n\times n}$;
@@ -686,19 +902,103 @@ variance is largest.
 
 \begin{theorem}[Principal components]
 \label{svd:thm:pca}
-Let $X=U\Sigma_XV\tp$ be an SVD of the centred data matrix, with singular
-values $s_1\ge s_2\ge\dots$, right singular vectors $v_1,v_2,\dots$ and
-left singular vectors $u_1,u_2,\dots$ (the columns of $U$).
+Let $X=U\Sigma_XV\tp$ be an SVD of the centred data matrix
+$X\in\R^{N\times n}$, $n\ge1$, with singular values
+$s_1\ge\dots\ge s_n\ge0$, right singular vectors $v_1,\dots,v_n$ and
+left singular vectors $u_1,\dots,u_N$ (the vectors whose columns are those
+of $U$).
 \begin{enumerate}
-  \item The variance $w\tp Cw$ along a unit vector $w$ is maximal for
-        $w=v_1$, with value $s_1^2/N$; given $w\perp v_1,\dots,v_{k-1}$, it
+  \item The variance $w\tp Cw$ along a unit vector $w\in\R^n$ is maximal for
+        $w=v_1$, with value $s_1^2/N$. For $2\le k\le n$, among the unit
+        vectors $w\perp v_1,\dots,v_{k-1}$, it
         is maximal for $w=v_k$, with value $s_k^2/N$.
-  \item Among all subspaces $L$ of dimension $k$, the subspace
+  \item Let $0\le k\le n$. Among all subspaces $L$ of $\R^n$ of dimension
+        $k$, the subspace
         $\spn(v_1,\dots,v_k)$ minimises the mean squared distance
         $\frac1N\sum_{i=1}^N\norm{(x_i-\bar x)-P_L(x_i-\bar x)}^2$ of the
-        centred points to $L$; the minimum is $\frac1N\sum_{j>k}s_j^2$.
+        centred points to $L$; the minimum is
+        $\frac1N\sum_{k<j\le n}s_j^2$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+Here $v_1,\dots,v_n$ is an orthonormal basis of $\R^n$ (its vectors have
+the columns of $V$), and $s_j=0$ for $j>\rho=\rank X$.
+
+(i) By \cref{svd:thm:svd}, $Xw=\sum_{j\le\rho}s_j\inner w{v_j}u_j$, so
+$\norm{Xw}^2=\sum_{j\le n}s_j^2\inner w{v_j}^2$
+(\cref{inner:prop:orthonormal}(i)). Let $\norm w=1$ and
+$w\perp v_1,\dots,v_{k-1}$. The terms with $j<k$ vanish, and
+$s_j\le s_k$ for $j\ge k$, so
+\[
+  \norm{Xw}^2=\sum_{j\ge k}s_j^2\inner w{v_j}^2
+  \le s_k^2\sum_{j\ge k}\inner w{v_j}^2=s_k^2\norm w^2=s_k^2,
+\]
+with equality for $w=v_k$. Dividing by $N$: the variance
+$w\tp Cw=\frac1N\norm{Xw}^2$ is at most $s_k^2/N$, with equality for
+$w=v_k$. The case $k=1$ (no orthogonality condition) is the first
+claim.
+
+(ii) \emph{Step 1: the quantity as a Frobenius norm.} Let
+$Q\in\R^{n\times k}$ be the matrix whose columns are those of the vectors
+of an orthonormal basis of $L$ (for $k=0$, read $QQ\tp=0$). By
+\cref{inner:prop:projection}, $P_Ly=QQ\tp y$ for $y\in\R^n$. Row $i$ of
+$X$ is $(x_i-\bar x)\tp$, so row $i$ of $XQQ\tp$ is
+$(x_i-\bar x)\tp QQ\tp=\bigl(QQ\tp(x_i-\bar x)\bigr)\tp
+=\bigl(P_L(x_i-\bar x)\bigr)\tp$, using $(QQ\tp)\tp=QQ\tp$. Hence row
+$i$ of $X-XQQ\tp$ is $\bigl((x_i-\bar x)-P_L(x_i-\bar x)\bigr)\tp$, and
+as the squared Frobenius norm is the sum of the squared norms of the
+rows,
+\[
+  \frac1N\sum_{i=1}^N\norm{(x_i-\bar x)-P_L(x_i-\bar x)}^2
+  =\frac1N\norm{X-XQQ\tp}_F^2.
+\]
+
+\emph{Step 2: the lower bound.} The matrix $XQQ\tp$ has rank at most
+$k$: its image is contained in the image of $XQ$, a matrix with $k$
+columns. If $k<\rho$, \cref{svd:thm:eckart-young} gives
+$\norm{X-XQQ\tp}_F^2\ge\sum_{j>k}s_j^2$. If $k\ge\rho$, then
+$\sum_{j>k}s_j^2=0$, and the bound holds because a squared norm is $\ge0$.
+
+\emph{Step 3: the bound is attained.} Let $L=\spn(v_1,\dots,v_k)$ and
+$Q$ the matrix whose columns are those of $v_1,\dots,v_k$. Then
+$QQ\tp v_j=P_Lv_j$
+is $v_j$ for $j\le k$ and $0$ for $j>k$, so
+$v_j\tp QQ\tp=(QQ\tp v_j)\tp$ is $v_j\tp$ for $j\le k$ and $0$ for
+$j>k$. With $X=\sum_{j\le\rho}s_ju_jv_j\tp$, the sums below being over
+$j\le\rho$,
+\[
+  XQQ\tp=\sum_js_ju_jv_j\tp QQ\tp=\sum_{j\le k}s_ju_jv_j\tp,\qquad
+  X-XQQ\tp=\sum_{j>k}s_ju_jv_j\tp.
+\]
+If $k<\rho$, $XQQ\tp$ is the truncated SVD of $X$, and
+$\norm{X-XQQ\tp}_F^2=\sum_{j>k}s_j^2$ by \eqref{svd:eq:truncation-error}.
+If $k\ge\rho$, $X-XQQ\tp=0$, and $\sum_{j>k}s_j^2=0$ too.
+\end{proof}
+
+The vectors $v_k$ are the \emph{principal directions}, and the numbers
+$s_k^2/N$ the variances along them. They can also be read off the
+covariance matrix: from $X=U\Sigma_XV\tp$ and $U\tp U=I$,
+\[
+  C=\frac1NX\tp X=\frac1NV\Sigma_X\tp U\tp U\Sigma_XV\tp
+  =V\Bigl(\frac1N\Sigma_X\tp\Sigma_X\Bigr)V\tp,
+\]
+and $\frac1N\Sigma_X\tp\Sigma_X$ is the diagonal matrix with the
+entries $s_k^2/N$. So \emph{the principal directions are orthonormal
+eigenvectors of the covariance matrix $C$, and the variances $s_k^2/N$
+are its eigenvalues}: PCA is the spectral theorem applied to $C$, or
+the SVD applied to $X$. Like all singular vectors, the principal directions
+are not unique (p.~\pageref{svd:par:not-unique}): each can be replaced by
+its opposite, and there is more freedom when two of the variances are
+equal.
+
+By \cref{svd:thm:norms}, the total variance
+$\frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\norm X_F^2
+=\frac1N\sum_ks_k^2$ is the sum of the variances along the principal
+directions, and the share of the first $k$ of them,
+$\sum_{j\le k}s_j^2/\sum_js_j^2$, is the fraction of the \emph{variance
+explained} by them, quoted for $k=1$ in \cref{svd:fig:pca}. (It is defined if the
+data points are not all equal, that is, if $X\ne0$.)
 
 \Needspace{20\baselineskip}
 \Cref{svd:fig:pca} shows the two principal directions of a cloud of
@@ -724,94 +1024,35 @@ and analysed by \texttt{tools/pca\_data.py}). The arrows start at the mean
 (orange) and have length twice the standard deviation $s_k/\sqrt N$ along
 the principal directions $v_1$ and $v_2$:
 $s_1/\sqrt N\approx\pcastdA$ and $s_2/\sqrt N\approx\pcastdB$. The first
-component carries $\pcaexplained\%$ of the variance, and projecting the
-points onto the line $\bar x+\R v_1$ is the best one-dimensional
-approximation of the cloud (\cref{svd:thm:pca}).}
+component carries $\pcaexplained\%$ of the variance. Among the lines
+through the mean, $\bar x+\R v_1$ is the one with the smallest mean squared
+distance to the points (\cref{svd:thm:pca}(ii) with $k=1$).}
 \label{svd:fig:pca}
 \end{figure}
 
-\begin{proof}
-Here $v_1,\dots,v_n$ is an orthonormal basis of $\R^n$ (the columns of
-$V$), and $s_j=0$ for $j>\rank X$.
-
-(i) By \cref{svd:thm:svd}, $Xw=\sum_js_j\inner w{v_j}u_j$, so
-$\norm{Xw}^2=\sum_{j\le n}s_j^2\inner w{v_j}^2$
-(\cref{inner:prop:orthonormal}(i)). Let $\norm w=1$ and
-$w\perp v_1,\dots,v_{k-1}$. The terms with $j<k$ vanish, and
-$s_j\le s_k$ for $j\ge k$, so
-\[
-  \norm{Xw}^2=\sum_{j\ge k}s_j^2\inner w{v_j}^2
-  \le s_k^2\sum_{j\ge k}\inner w{v_j}^2=s_k^2\norm w^2=s_k^2,
-\]
-with equality for $w=v_k$. Dividing by $N$: the variance
-$w\tp Cw=\frac1N\norm{Xw}^2$ is at most $s_k^2/N$, with equality for
-$w=v_k$. The case $k=1$ (no orthogonality condition) is the first
-claim.
-
-(ii) \emph{Step 1: the quantity as a Frobenius norm.} Let
-$Q\in\R^{n\times k}$ have an orthonormal basis of $L$ as columns. By
-\cref{inner:prop:projection}, $P_Ly=QQ\tp y$ for $y\in\R^n$. Row $i$ of
-$X$ is $(x_i-\bar x)\tp$, so row $i$ of $XQQ\tp$ is
-$(x_i-\bar x)\tp QQ\tp=\bigl(QQ\tp(x_i-\bar x)\bigr)\tp
-=\bigl(P_L(x_i-\bar x)\bigr)\tp$, using $(QQ\tp)\tp=QQ\tp$. Hence row
-$i$ of $X-XQQ\tp$ is $\bigl((x_i-\bar x)-P_L(x_i-\bar x)\bigr)\tp$, and
-as the squared Frobenius norm is the sum of the squared norms of the
-rows,
-\[
-  \frac1N\sum_{i=1}^N\norm{(x_i-\bar x)-P_L(x_i-\bar x)}^2
-  =\frac1N\norm{X-XQQ\tp}_F^2.
-\]
-
-\emph{Step 2: the lower bound.} The matrix $XQQ\tp$ has rank at most
-$k$: its image is contained in the image of $XQ$, a matrix with $k$
-columns. If $k<\rank X$, \cref{svd:thm:eckart-young} gives
-$\norm{X-XQQ\tp}_F^2\ge\sum_{j>k}s_j^2$. If $k\ge\rank X$, then
-$\sum_{j>k}s_j^2=0$ and the bound is trivial.
-
-\emph{Step 3: the bound is attained.} Let $L=\spn(v_1,\dots,v_k)$ and
-$Q$ the matrix with columns $v_1,\dots,v_k$. Then $QQ\tp v_j=P_Lv_j$
-is $v_j$ for $j\le k$ and $0$ for $j>k$, so
-$v_j\tp QQ\tp=(QQ\tp v_j)\tp$ is $v_j\tp$ for $j\le k$ and $0$ for
-$j>k$. With $X=\sum_js_ju_jv_j\tp$,
-\[
-  XQQ\tp=\sum_js_ju_jv_j\tp QQ\tp=\sum_{j\le k}s_ju_jv_j\tp,\qquad
-  X-XQQ\tp=\sum_{j>k}s_ju_jv_j\tp,
-\]
-and $\norm{X-XQQ\tp}_F^2=\sum_{j>k}s_j^2$, by the computation that gave
-\eqref{svd:eq:truncation-error}, applied to $X$ and the truncation
-$XQQ\tp=\sum_{j\le k}s_ju_jv_j\tp$.
-\end{proof}
-
-The vectors $v_k$ are the \emph{principal directions}, and the numbers
-$s_k^2/N$ the variances along them. They can also be read off the
-covariance matrix: from $X=U\Sigma_XV\tp$ and $U\tp U=I$,
-\[
-  C=\frac1NX\tp X=\frac1NV\Sigma_X\tp U\tp U\Sigma_XV\tp
-  =V\Bigl(\frac1N\Sigma_X\tp\Sigma_X\Bigr)V\tp,
-\]
-and $\frac1N\Sigma_X\tp\Sigma_X$ is the diagonal matrix with the
-entries $s_k^2/N$. So \emph{the principal directions are orthonormal
-eigenvectors of the covariance matrix $C$, and the variances $s_k^2/N$
-are its eigenvalues}: PCA is the spectral theorem applied to $C$, or
-the SVD applied to $X$. By \cref{svd:thm:norms}, the total variance
-$\frac1N\sum_i\norm{x_i-\bar x}^2=\frac1N\norm X_F^2
-=\frac1N\sum_ks_k^2$ is the sum of the variances along the principal
-directions, and the share of the first $k$ of them,
-$\sum_{j\le k}s_j^2/\sum_js_j^2$, is the \emph{explained variance}
-quoted in \cref{svd:fig:pca}.
-
 \begin{mlthread}
-Truncated SVDs are the workhorse of dimensionality reduction (PCA, latent
-semantic analysis), of recommender systems (a ratings matrix approximated
-by a product of two thin factors), and of model compression: replacing a
-weight matrix $W$ by its truncated SVD $W_k$ cuts the parameters from
-$mn$ to $k(m+n)$, with the error controlled by Eckart--Young. The singular
-values of a weight matrix bound how much a layer can amplify its input
-($\norm{Wx}\le\sigma_1\norm x$); spectral normalisation divides $W$ by
-$\sigma_1$ to make a network Lipschitz, a standard device in GANs. The
-pseudo-inverse solves the least-squares problems of linear regression even
-when features are dependent, and gradient descent started at $0$ on such
-a problem converges to the minimal-norm solution $\pinv Ab$.
+Truncated SVDs are used for dimensionality reduction (PCA, latent
+semantic analysis). Recommender systems use a relative of theirs: a ratings
+matrix is approximated by a product of two thin factors, fitted to the
+known ratings only.
+
+In model compression, a weight matrix $W\in\R^{m\times n}$ is replaced by
+its truncated SVD $W_k$, stored as a product of an $m\times k$ and a
+$k\times n$ matrix: $k(m+n)$ parameters instead of $mn$, which is a gain if
+$k<\frac{mn}{m+n}$. For an input $x$ the output of this layer moves by
+$\norm{Wx-W_kx}\le\sigma_{k+1}\norm x$ (\cref{svd:thm:eckart-young}).
+
+The largest singular value of a weight matrix bounds how much the layer can
+amplify its input, $\norm{Wx}\le\sigma_1\norm x$. Spectral normalisation
+divides $W$ by $\sigma_1$ (in practice, by an estimate of $\sigma_1$), so
+that the layer amplifies no vector; it was introduced for the discriminator
+of generative adversarial networks (Miyato et al., 2018).
+
+The pseudo-inverse solves the least-squares problems of linear regression
+even when the features are dependent. Gradient descent on
+$\frac12\norm{Ax-b}^2$, $A\ne0$, started at $0$ with a constant step
+$\eta\in(0,2/\sigma_1^2)$, converges to the minimal-norm solution
+$\pinv Ab$ (\cref{svd:exr:gradient}).
 \end{mlthread}
 
 \begin{sources}
@@ -819,27 +1060,32 @@ a problem converges to the minimal-norm solution $\pinv Ab$.
 approximation by lower rank, polar decomposition); 6C for the
 pseudo-inverse. \textbf{Johnston.} 2.3 (the singular value
 decomposition, its geometry), 2.C (applications: pseudo-inverse,
-low-rank approximation, the Eckart--Young theorem). \textbf{Roman.}
+low-rank approximation: the Eckart--Young--Mirsky theorem, for the operator
+norm). \textbf{Roman.}
 Chapter~17 (singular values and the Moore--Penrose inverse).
 \textbf{Strang}, \emph{The fundamental theorem of linear algebra}, gives
-the SVD as the last layer of the four-subspace picture:
+the SVD as the last layer of the four-subspace picture: for a real matrix,
 $e_1,\dots,e_r$ span the row space, $f_1,\dots,f_r$ the column space.
 \end{sources}
 
 \begin{chaptersummary}
 \begin{itemize}
   \item Singular values are the square roots of the eigenvalues of
-        $T^*T$; $T$ sends an orthonormal basis $(e_k)$ to $(\sigma_kf_k)$
-        with $(f_k)$ orthonormal: $A=U\Sigma V^*=\sum\sigma_kf_ke_k^*$.
+        $T^*T$. There are orthonormal bases $(e_k)$ and $(f_k)$ with
+        $Te_k=\sigma_kf_k$ for $k\le r=\rank T$ and $Te_k=0$ for $k>r$; for
+        matrices, $A=U\Sigma V^*=\sum_{k\le r}\sigma_kf_ke_k^*$.
   \item $\norm T=\sigma_1$, $\norm A_F^2=\sum\sigma_k^2$, and
         $\rank T$ is the number of non-zero singular values.
-  \item $\pinv T$ inverts $T$ from $\Img T$ back to $(\Ker T)^\perp$;
-        $\pinv Tw$ is the minimal-norm least-squares solution.
-  \item Eckart--Young: the truncated SVD is the best approximation of
-        rank $k$ in the operator and Frobenius norms.
+  \item $\pinv T$ inverts $T$ from $\Img T$ back to $(\Ker T)^\perp$ and is
+        $0$ on $(\Img T)^\perp$;
+        $\pinv Tw$ is the minimal-norm least-squares solution of $Tv=w$.
+  \item Eckart--Young: the truncated SVD $A_k$ is a best approximation of
+        $A$ by matrices of rank at most $k$, in the operator and Frobenius
+        norms; in the Frobenius norm it is the only one if
+        $\sigma_k>\sigma_{k+1}$.
   \item PCA: principal directions are the right singular vectors of the
-        centred data matrix, and the top $k$ span the best-fitting
-        $k$-dimensional subspace.
+        centred data matrix, and the first $k$ span a best-fitting
+        $k$-dimensional subspace for the centred data.
 \end{itemize}
 \end{chaptersummary}
 
@@ -881,12 +1127,22 @@ $(XA)^*=XA$.
 
 \begin{exercise}[Best rank-one approximation]
 \label{svd:exr:rank-one}
-Find the best rank-one approximation of
-$A=\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$ (\cref{svd:ex:svd}) and
-its errors in the operator and Frobenius norms.
+Find the truncated SVD $A_1$ of
+$A=\begin{bsmallmatrix}3&0\\4&5\end{bsmallmatrix}$ (\cref{svd:ex:svd}), a
+best approximation of $A$ by matrices of rank at most one, and its errors
+in the operator and Frobenius norms.
 \end{exercise}
 
 \begin{exercise}[Singular values of the adjoint]
 \label{svd:exr:adjoint}
 Show that $T$ and $T^*$ have the same non-zero singular values.
+\end{exercise}
+
+\begin{exercise}[Gradient descent and the minimal-norm solution]
+\label{svd:exr:gradient}
+Let $A\in\R^{m\times n}$, $A\ne0$, $b\in\R^m$ and $0<\eta<2/\sigma_1^2$.
+Define $x_0=0$ and $x_{t+1}=x_t-\eta A\tp(Ax_t-b)$ for $t\ge0$ (the vector
+$A\tp(Ax-b)$ is the gradient of $x\mapsto\frac12\norm{Ax-b}^2$). Show that
+$x_t\to\pinv Ab$ as $t\to\infty$.
+\hint{compute $\inner{x_t}{e_k}$ for the right singular vectors $e_k$.}
 \end{exercise}

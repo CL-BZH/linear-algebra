@@ -268,8 +268,9 @@ they say so.
 Everything in Chapters~\ref{ch:vector-spaces}--\ref{ch:jordan} and
 \ref{ch:forms}--\ref{ch:computation} works over an arbitrary field $\F$,
 with a few results that need more and say so: $\F=\C$ (or, more
-generally, a field over which every polynomial splits), $\F=\R$, or
-$2\ne0$ in $\F$. Inner products (Chapters~\ref{ch:inner}
+generally, a field over which every polynomial splits), $\F=\R$, an
+infinite field, or a field in which an integer such as $2$ is not $0$.
+Inner products (Chapters~\ref{ch:inner}
 to~\ref{ch:svd}) need $\F=\R$ or $\F=\C$; there we write $\K$ for the
 field. A reader who prefers may take $\F=\R$ or $\C$ throughout: nothing
 in the arguments changes, and the pictures are drawn in $\R^2$ and
@@ -346,7 +347,8 @@ length multiplied by $\abs a$, reversed when $a<0$
 \end{tikzpicture}
 \caption{Left: the sum of $x=(3,1)$ and $y=(1,2)$ in $\R^2$ is the
 diagonal $x+y=(4,3)$ of the parallelogram built on $x$ and $y$. Right:
-scalar multiples of $x=(2,1)$; they all lie on one line through $0$.}
+scalar multiples of $x=(2,1)$; they all lie on one line through $0$ (the
+arrow of $\tfrac32x$ also starts at $0$, under that of $x$).}
 \label{vector-spaces:fig:addition}
 \end{figure}
 
@@ -619,14 +621,17 @@ closed under subtraction, $u-w\in U$.
   % right: R^3 with a plane and a line through 0
   \begin{scope}[xshift=6.5cm,y={(0cm,1cm)},x={(1cm,0cm)},
       z={(-0.45cm,-0.35cm)}]
-    \draw[->,gray] (0,0,0) -- (2.6,0,0) node[right] {$x_1$};
-    \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
-    \draw[->,gray] (0,0,0) -- (0,0,3.0) node[below left] {$x_3$};
-    \filldraw[blue!70!black,fill=blue!15,opacity=0.8]
+    % P: x_2 = -0.4 x_3.  The axes x_2 and x_3 are in front of P, the
+    % axis x_1 lies in P; the lower half of l is behind P
+    \filldraw[blue!70!black,fill=blue!12]
       (-1.5,0.6,-1.5) -- (1.5,0.6,-1.5) -- (1.5,-0.6,1.5)
       -- (-1.5,-0.6,1.5) -- cycle;
+    \draw[->,gray] (0,0,0) -- (2.6,0,0) node[right] {$x_1$};
+    \draw[->,gray] (0,0,0) -- (0,2.2,0) node[above] {$x_2$};
+    \draw[->,gray] (0,0,0) -- (0,0,3.7) node[below] {$x_3$};
     \node[blue!70!black] at (1.9,0.75,-1.5) {$P$};
-    \draw[very thick,green!50!black] (-0.6,-1.2,-0.3) -- (0.9,1.8,0.45)
+    \draw[very thick,green!50!black,dashed] (-0.6,-1.2,-0.3) -- (0,0,0);
+    \draw[very thick,green!50!black] (0,0,0) -- (0.9,1.8,0.45)
       node[above] {$\ell$};
     \fill (0,0,0) circle (1.3pt);
   \end{scope}
@@ -634,7 +639,8 @@ closed under subtraction, $u-w\in U$.
 \captionof{figure}{Left: in $\R^2$ the line $L$ through $0$ spanned by
 $a$ (blue) is a subspace; the parallel line $M$ (red) is not
 ($0\notin M$). Right:
-in $\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
+in $\R^3$ the plane $P$ (blue) and the line $\ell$ (green) through $0$ are
+subspaces; the dashed half of $\ell$ is behind $P$.}
 \label{vector-spaces:fig:subspaces}
 \end{figurehere}
 
@@ -888,24 +894,29 @@ $x_2=2x_1$ (\cref{vector-spaces:fig:span}).
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
     z={(-0.45cm,-0.35cm)}]
   \filldraw[blue!70!black,fill=blue!12]
-    (-0.6,-1.2,-1.6) -- (1.3,2.6,-1.6) -- (1.3,2.6,2.0)
-    -- (-0.6,-1.2,2.0) -- cycle;
+    (-0.6,-1.2,-1.6) -- (1.3,2.6,-1.6) -- (1.3,2.6,2.6)
+    -- (-0.6,-1.2,2.6) -- cycle;
   \node[blue!70!black,right] at (1.3,2.6,-1.6) {$\spn(u,w)$};
   \draw[->,gray] (0,0,0) -- (2.4,0,0) node[right] {$x_1$};
-  \draw[->,gray] (0,0,0) -- (0,3.0,0) node[above] {$x_2$};
-  \draw[->,gray] (0,0,0) -- (0,0,3.2) node[below left] {$x_3$};
+  % the axis x_2 is behind the plane, up to the height 1.43 in the drawing
+  \draw[gray,dashed] (0,0,0) -- (0,1.43,0);
+  \draw[->,gray] (0,1.43,0) -- (0,3.0,0) node[above] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,3.5) node[below left] {$x_3$};
   \draw[->,very thick,red!70!black] (0,0,0) -- (1,2,0)
     node[right] {$u$};
   \draw[->,very thick,green!50!black] (0,0,0) -- (0,0,1)
     node[left] {$w$};
   \draw[dashed] (1,2,0) -- (1,2,1) -- (0,0,1);
-  \draw[->,very thick,violet] (0,0,0) -- (1,2,1)
-    node[above left] {$u+w$};
+  \draw[->,very thick,violet] (0,0,0) -- (1,2,1);
+  \node[violet] (sum) at (0.6,2.68,0) {$u+w$};
+  \draw[violet,thin] (sum) -- (1,2.06,1);
   \fill (0,0,0) circle (1.3pt);
 \end{tikzpicture}
 \caption{The span of $u=(1,2,0)$ and $w=(0,0,1)$ in $\R^3$ is the plane
 $x_2=2x_1$ through $0$: every vector $su+tw=(s,2s,t)$ lies on it, and
-every point of the plane is of this form. In violet, $u+w=(1,2,1)$.}
+every point of the plane is of this form. In violet, $u+w=(1,2,1)$. The
+$x_3$-axis lies in the plane; the dashed part of the $x_2$-axis is behind
+the plane.}
 \label{vector-spaces:fig:span}
 \end{figure}
 
@@ -1121,7 +1132,7 @@ $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
   \draw[dashed] (u) -- (v) -- (w);
   \draw[->,very thick,red!70!black] (0,0) -- (v) node[above right] {$v$};
   \draw[->,thick,blue!70!black] (0,0) -- (u) node[below right] {$u$};
-  \draw[->,thick,green!50!black] (0,0) -- (w) node[left] {$w$};
+  \draw[->,thick,green!50!black] (0,0) -- (w) node[left=4pt] {$w$};
   \fill (0,0) circle (1.3pt) node[below right] {$0$};
 \end{tikzpicture}
 \captionof{figure}{$\R^2=U\oplus W$ for the lines $U=\spn((3,1))$ and
@@ -1214,11 +1225,14 @@ $f_o(t)=\frac{e^t-e^{-t}}2=\sinh t$
 \begin{axis}[width=9.5cm,height=6.2cm,axis lines=middle,
     xmin=-2.3,xmax=2.6,ymin=-3.2,ymax=4.4,xlabel={$t$},
     xtick={-2,-1,1,2},ytick={-3,-2,-1,1,2,3,4},
+    yticklabels={$-3$,$-2$,$-1$,,$2$,$3$,$4$},
     tick label style={font=\footnotesize},samples=80,domain=-2.2:2.2,
     clip=false]
   \addplot[very thick,red!70!black,domain=-2.2:1.45] {exp(x)};
   \addplot[very thick,blue!70!black,domain=-2.05:2.05] {cosh(x)};
   \addplot[very thick,green!50!black,domain=-1.85:2.05] {sinh(x)};
+  % the label of the tick 1, above the curves that meet there
+  \node[font=\footnotesize,left] at (axis cs:0,1.42) {$1$};
   \node[red!70!black,left] at (axis cs:1.4,4.1) {$e^t$};
   \node[blue!70!black,right] at (axis cs:2.05,3.9) {$\cosh t$};
   \node[blue!70!black,left] at (axis cs:-2.05,3.9) {$\cosh t$};

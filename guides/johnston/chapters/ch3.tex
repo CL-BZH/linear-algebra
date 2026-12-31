@@ -22,14 +22,13 @@ Section & Topic & The book \\
   Sections~\bookref{computation:sec:arrays},
   \bookref{computation:sec:unfoldings} \\
 3.3 & the tensor product: universal property, existence, uniqueness,
-  tensor rank &
+  tensor rank, border rank &
   Definition~\bookref{tensor:def:tensor-product},
   Theorems~\bookref{tensor:thm:unique}, \bookref{tensor:thm:exists};
   Definition~\bookref{tensor:def:rank},
   Section~\bookref{computation:sec:cp} \\
 3.A & matrix-valued linear maps (Choi matrix, positive and completely
-  positive maps) & not in the book, apart from
-  Theorem~\bookref{tensor:thm:hom} \\
+  positive maps) & not in the book \\
 3.B & homogeneous polynomials and symmetric tensors &
   Sections~\bookref{tensor-algebra:sec:symmetric},
   \bookref{tensor-algebra:sec:polynomials} \\
@@ -48,714 +47,1447 @@ tensor product (3.3) by its universal property. The book starts from the
 universal property (\bookch{ch:tensor}) and reads the Kronecker product
 as the matrix of $S\otimes T$ (Proposition~\bookref{tensor:prop:kronecker}).
 
+\paragraph{Existence.} Johnston constructs $V\otimes W$ when $V$ and $W$ have
+bases (Theorem~3.3.1). The book's construction uses no basis
+(Theorem~\bookref{tensor:thm:exists}).
+
 \paragraph{Symmetric and antisymmetric subspaces.} Johnston works inside
 $(\F^n)^{\otimes p}$ with the subspaces $\mathcal S^p_n$ and
-$\mathcal A^p_n$ fixed by permutations (up to sign). The book has the
-symmetric tensors in \bookch{ch:tensor-algebra} and the exterior powers
-as quotients and as antisymmetric tensors in \bookch{ch:exterior}.
+$\mathcal A^p_n$ of the vectors that the permutations of the factors leave
+unchanged, or multiply by their sign. The book has the symmetric tensors in
+\bookch{ch:tensor-algebra}. It defines the exterior power by its universal
+property (\bookch{ch:exterior}) and compares it with the antisymmetric tensors
+in Proposition~\bookref{exterior:prop:alternating-tensors}.
 
-\paragraph{Applications.} Johnston's extra topics (3.A Choi matrices and
-quantum channels, 3.C semidefinite programming) are outside the scope of
-the book.
+\paragraph{Applications.} Johnston's extra topics 3.A (Choi matrices, positive
+maps) and 3.C (semidefinite programming) are outside the scope of the book.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Ordering of Kronecker coordinates]
+\begin{pitfall}[Vectorisation]
 Johnston's $v\otimes w$ for $v\in\F^m$, $w\in\F^n$ lists $v_1w,\dots,
 v_mw$, so the coordinate $(i,j)$ is at position $(i-1)n+j$, as in the
-book; his $\operatorname{vec}$ stacks the \emph{rows} of a matrix where
-the book's (Proposition~\bookref{tensor:prop:vec}) stacks the columns,
-so the identities have $A\otimes B$ and $B\otimes A$ exchanged
-($\operatorname{vec}(AXB)=(A\otimes B\tp)\operatorname{vec}(X)$ for him).
+book.
+
+But his $\operatorname{vec}$ reads the entries of a matrix \emph{row after
+row}, while the book's (Proposition~\bookref{tensor:prop:vec}) reads them
+column after column. So the factors are exchanged:
+\begin{align*}
+  \text{Johnston:}\quad&\operatorname{vec}(AXB)
+    =(A\otimes B\tp)\operatorname{vec}(X);\\
+  \text{the book:}\quad&\operatorname{vec}(AXB)
+    =(B\tp\otimes A)\operatorname{vec}(X).
+\end{align*}
+\end{pitfall}
+
+\begin{pitfall}[Misprints and small values]
+\begin{itemize}
+  \item Exercise~3.1.14 ($v\cdot w=0$ for $v\in\mathcal S^p_n$,
+        $w\in\mathcal A^p_n$) needs $p\ge2$. For $p=1$ the only permutation
+        is the identity, and
+        $\mathcal S^1_n=\mathcal A^1_n=\F^n$.
+  \item Exercise~3.1.19 ($1$ and $-1$ are the eigenvalues of $W_{n,n}$) needs
+        $n\ge2$: for $n=1$, $W_{1,1}=[\,1\,]$. The same holds for
+        Exercise~3.A.3.
+  \item In Exercise~3.3.11 the printed right side is
+        $(V\otimes X)\oplus(V\otimes W)$. It should be
+        $(V\otimes X)\oplus(W\otimes X)$. (For $V=W=\F$ and $X=\F^2$ the
+        printed spaces have the dimensions $4$ and $3$.)
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+\Needspace{12\baselineskip}
 \subsection*{Section 3.1}
 
 \solvedbyjohnston{476}{3.1.1(a, c), 3.1.2(a, c), 3.1.3(a, c), 3.1.4,
-3.1.6, 3.1.8, 3.1.9, 3.1.11, 3.1.15, 3.1.17, 3.1.18, 3.1.20--3.1.24}
+3.1.6, 3.1.8, 3.1.9, 3.1.11, 3.1.13--3.1.18, 3.1.20--3.1.24, 3.1.26}
+
+(Exercises 3.1.13, 3.1.14, 3.1.16 and 3.1.26 are also solved below.)
 
 \begin{joexercise}{3.1.1}{part (b)}
-$A\otimes B$ for $A=\begin{bsmallmatrix}3&1&2\\2&0&1\end{bsmallmatrix}$,
-$B=\begin{bsmallmatrix}2&-1\\-1&3\end{bsmallmatrix}$.
+Compute $A\otimes B$ for $A=\begin{bmatrix}3&1&2\\2&0&1\end{bmatrix}$ and
+$B=\begin{bmatrix}2&-1\\-1&3\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-The block matrix $[a_{ij}B]$:
-$\begin{bsmallmatrix}6&-3&2&-1&4&-2\\-3&9&-1&3&-2&6\\4&-2&0&0&2&-1\\
--2&6&0&0&-1&3\end{bsmallmatrix}$.
+$A\otimes B$ is the block matrix with the blocks $a_{ij}B$:
+\[
+  A\otimes B=\begin{bmatrix}3B&B&2B\\2B&O&B\end{bmatrix}=
+  \begin{bmatrix}6&-3&2&-1&4&-2\\-3&9&-1&3&-2&6\\
+  4&-2&0&0&2&-1\\-2&6&0&0&-1&3\end{bmatrix}.
+\]
 
 \begin{joexercise}{3.1.2}{the other parts}
-All matrices commuting with (b) $\begin{bsmallmatrix}0&1\\0&0
-\end{bsmallmatrix}$; (d) $\begin{bsmallmatrix}1&2\\-2&1\end{bsmallmatrix}$.
+Find all matrices that commute with
+\jpart{b} $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$;
+\jpart{d} $A=\begin{bmatrix}1&2\\-2&1\end{bmatrix}$.
 \end{joexercise}
 \solutionhead
-With $X=\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$, $AX-XA=O$ is a
-linear system in $(a,b,c,d)$. (b) $c=0$, $d=a$: $X=
-\begin{bsmallmatrix}a&b\\0&a\end{bsmallmatrix}$. (d) $A=I+2K$ with
-$K=\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}$, and $XK=KX$ gives
-$X=\begin{bsmallmatrix}a&b\\-b&a\end{bsmallmatrix}$.
+Let $X=\begin{bmatrix}a&b\\c&d\end{bmatrix}$. As in Example~3.1.3,
+$AX-XA=O$ is the linear system $(A\otimes I-I\otimes A\tp)\operatorname{vec}(X)=0$
+for $\operatorname{vec}(X)=(a,b,c,d)$.
+
+\jpart{b} The system is
+\[
+  \begin{bmatrix}0&0&1&0\\-1&0&0&1\\0&0&0&0\\0&0&-1&0\end{bmatrix}
+  \begin{bmatrix}a\\b\\c\\d\end{bmatrix}=\begin{bmatrix}0\\0\\0\\0
+  \end{bmatrix},\qquad\text{that is, } c=0\text{ and }d=a.
+\]
+So the matrices are $X=\begin{bmatrix}a&b\\0&a\end{bmatrix}$ with any $a$, $b$.
+
+\jpart{d} We have $A=I+2K$ with $K=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$, and $X$
+commutes with $A$ if and only if $X$ commutes with $K$. Now
+\[
+  KX=\begin{bmatrix}c&d\\-a&-b\end{bmatrix},\qquad
+  XK=\begin{bmatrix}-b&a\\-d&c\end{bmatrix}
+\]
+are equal if and only if $c=-b$ and $d=a$. So the matrices are
+$X=\begin{bmatrix}a&b\\-b&a\end{bmatrix}$ with any $a$, $b$.
 
 \begin{joexercise}{3.1.3}{the other parts}
-True or false? (b) If $A$, $B$ are symmetric, so is $A\otimes B$. (d) For
-a column $A$ and a row $B$, $A\otimes B=B\otimes A$.
+True or false?
+\jpart{b} If $A,B\in\mathcal M_n$ are symmetric, then so is $A\otimes B$.
+\jpart{d} If $A\in\mathcal M_{m,1}$ and $B\in\mathcal M_{1,n}$, then
+$A\otimes B=B\otimes A$.
 \end{joexercise}
 \solutionhead
-(b) True: $(A\otimes B)\tp=A\tp\otimes B\tp$. (d) True: both are the
-$m\times n$ matrix with entries $a_ib_j$.
+\jpart{b} True: $(A\otimes B)\tp=A\tp\otimes B\tp=A\otimes B$.
+
+\jpart{d} True. Both are $m\times n$ matrices. $A\otimes B$ consists of the rows
+$a_{i1}B$, one below the other, so its entry $(i,j)$ is $a_{i1}b_{1j}$.
+$B\otimes A$ consists of the columns $b_{1j}A$, side by side, so its entry $(i,j)$
+is $b_{1j}a_{i1}$: the same number.
 
 \begin{joexercise}{3.1.5}{}
-For $H\in\mathcal M_n$ with entries $\pm1$: $\abs{\det H}\le n^{n/2}$,
-with equality exactly for Hadamard matrices.
+Let all entries of $H\in\mathcal M_n$ be $1$ or $-1$.
+\jpart{a} Show that $\abs{\det H}\le n^{n/2}$.
+\jpart{b} Show that equality holds exactly for the Hadamard matrices, those whose
+columns are orthogonal in pairs.
 \end{joexercise}
 \solutionhead
-Each column has norm $\sqrt n$, so Hadamard's inequality gives the bound,
-with equality iff the columns are orthogonal (the guide to Axler, 9C.18),
-that is, $H\tp H=nI$.
+Let $h_1,\dots,h_n$ be the vectors with the coordinates of the columns of $H$.
+Each has the norm $\sqrt{1+\dots+1}=\sqrt n$.
+
+\jpart{a} Hadamard's inequality (Exercise~2.2.28) gives
+\[
+  \abs{\det H}\le\norm{h_1}\norm{h_2}\cdots\norm{h_n}=(\sqrt n)^n=n^{n/2}.
+\]
+
+\jpart{b} \emph{If the columns are orthogonal in pairs}, then $H\tp H=nI$. So
+$(\det H)^2=n^n$, and $\abs{\det H}=n^{n/2}$.
+
+\emph{Conversely}, let $\abs{\det H}=n^{n/2}$. The matrix $M=\frac1nH\tp H$ is
+positive semidefinite, its diagonal entries are $\frac1n\norm{h_j}^2=1$, and
+$\det M=n^{-n}(\det H)^2=1$. Let $\mu_1,\dots,\mu_n\ge0$ be its eigenvalues. Then
+\[
+  \frac{\mu_1+\dots+\mu_n}n=\frac{\tr M}n=1\qquad\text{and}\qquad
+  (\mu_1\cdots\mu_n)^{1/n}=1.
+\]
+So the arithmetic and the geometric mean of the $\mu_k$ are equal; therefore all
+$\mu_k$ are equal, and equal to their mean $1$. Hence $M=I$, that is,
+$H\tp H=nI$: the columns are orthogonal in pairs.
 
 \begin{joexercise}{3.1.7}{}
-If $Av=\lambda v$ and $Bw=\mu w$, then $(A\otimes I+I\otimes B)(v\otimes
-w)=(\lambda+\mu)v\otimes w$; and every eigenvalue of the Kronecker sum is
-of this form.
+Let $A\in\mathcal M_m(\C)$, $B\in\mathcal M_n(\C)$, $Av=\lambda v$ and
+$Bw=\mu w$ with $v,w\ne0$. Let $K=A\otimes I_n+I_m\otimes B$ (the Kronecker sum).
+\jpart{a} Show that $\lambda+\mu$ is an eigenvalue of $K$.
+\jpart{b} Show that every eigenvalue of $K$ is the sum of an eigenvalue of $A$ and
+an eigenvalue of $B$.
 \end{joexercise}
 \solutionhead
-(a) $Av\otimes w+v\otimes Bw=(\lambda+\mu)v\otimes w$, and $v\otimes w\ne
-0$. (b) Schur: $A=UTU^*$, $B=VSV^*$. Then $A\otimes I+I\otimes B=
-(U\otimes V)(T\otimes I+I\otimes S)(U\otimes V)^*$, and
-$T\otimes I+I\otimes S$ is upper triangular (a Kronecker product of
-upper-triangular matrices is upper triangular) with diagonal entries
-$t_{ii}+s_{jj}$.
+\jpart{a} The vector $v\otimes w$ is not $0$, and
+\[
+  K(v\otimes w)=Av\otimes w+v\otimes Bw=\lambda(v\otimes w)+\mu(v\otimes w)
+  =(\lambda+\mu)(v\otimes w).
+\]
+
+\jpart{b} Take Schur triangularisations $A=UTU^*$ and $B=VSV^*$. As
+$I_m=UI_mU^*$ and $I_n=VI_nV^*$,
+\[
+  K=(U\otimes V)(T\otimes I_n+I_m\otimes S)(U\otimes V)^*.
+\]
+$U\otimes V$ is unitary, so $K$ has the same eigenvalues as
+$T\otimes I_n+I_m\otimes S$. The matrices $T\otimes I_n$ and $I_m\otimes S$ are
+upper triangular (Theorem~3.1.4), with the diagonal entries $t_{ii}$ and
+$s_{jj}$ at the position of $(i,j)$. So the eigenvalues of $K$ are the sums
+$t_{ii}+s_{jj}$; and $t_{ii}$ is an eigenvalue of $A$, $s_{jj}$ one of $B$.
 
 \begin{joexercise}{3.1.10}{}
-Orthogonal projections onto $\mathcal S^3_2$ (as an $8\times8$ matrix) and
-onto $\mathcal A^2_3$.
+Let $\F=\R$ or $\C$. Write the matrix of the orthogonal projection onto
+\jpart{a} $\mathcal S^3_2$, the symmetric subspace of $(\F^2)^{\otimes3}$;
+\jpart{b} $\mathcal A^2_3$, the antisymmetric subspace of
+$\F^3\otimes\F^3$.
 \end{joexercise}
 \solutionhead
-(a) $P=\frac16\sum_{\sigma\in S_3}W_\sigma$; in the basis
-$e_{j_1}\otimes e_{j_2}\otimes e_{j_3}$ ordered $111,112,\dots,222$,
+\jpart{a} By Theorem~3.1.10(a) and Exercise~3.1.15, $P=\frac16\sum_{\sigma\in
+S_3}W_\sigma$ is a projection onto $\mathcal S^3_2$ with $P\tp=P$. As $P$ is
+real, $P^*=P$: it is the orthogonal projection.
+
+$P$ replaces a basis vector $e_{j_1}\otimes e_{j_2}\otimes e_{j_3}$ by the mean
+of the vectors obtained by permuting its factors. So $e_1^{\otimes3}$ and
+$e_2^{\otimes3}$ are unchanged. The three vectors with one factor $e_2$ are all
+mapped to one third of their sum, and so are the three vectors with two factors
+$e_2$. In the order $111,112,121,122,211,212,221,222$ of the indices
+$j_1j_2j_3$,
 \[
   P=\frac13\begin{bmatrix}3&0&0&0&0&0&0&0\\0&1&1&0&1&0&0&0\\
   0&1&1&0&1&0&0&0\\0&0&0&1&0&1&1&0\\0&1&1&0&1&0&0&0\\
-  0&0&0&1&0&1&1&0\\0&0&0&1&0&1&1&0\\0&0&0&0&0&0&0&3\end{bmatrix},
+  0&0&0&1&0&1&1&0\\0&0&0&1&0&1&1&0\\0&0&0&0&0&0&0&3\end{bmatrix}.
 \]
-of rank $4=\binom43$ (computed by computer; $P^2=P=P\tp$).
-(b) $P=\frac12(I-W_{3,3})$: it sends $e_i\otimes e_j$ to
-$\frac12(e_i\otimes e_j-e_j\otimes e_i)$; its $9\times9$ matrix has
-entries $\frac12$ on the diagonal at the six positions $i\ne j$, $-\frac12$
-at the positions pairing $ij$ with $ji$, and $0$ elsewhere. Its rank is
-$3=\binom32$.
+(Its trace is $\frac{12}3=4$, the dimension of $\mathcal S^3_2$.)
+
+\jpart{b} In the same way, by Theorem~3.1.12(a), $P=\frac12(I-W_{3,3})$. It maps
+$e_i\otimes e_j$ to $\frac12(e_i\otimes e_j-e_j\otimes e_i)$. In the order
+$11,12,13,21,22,23,31,32,33$,
+\[
+  P=\frac12\begin{bmatrix}
+  0&0&0&0&0&0&0&0&0\\
+  0&1&0&-1&0&0&0&0&0\\
+  0&0&1&0&0&0&-1&0&0\\
+  0&-1&0&1&0&0&0&0&0\\
+  0&0&0&0&0&0&0&0&0\\
+  0&0&0&0&0&1&0&-1&0\\
+  0&0&-1&0&0&0&1&0&0\\
+  0&0&0&0&0&-1&0&1&0\\
+  0&0&0&0&0&0&0&0&0\end{bmatrix}.
+\]
+(Its trace is $\frac62=3$, the dimension of $\mathcal A^2_3$.)
 
 \begin{joexercise}{3.1.12}{}
-A Schmidt decomposition of $x=(2,1,0,1,0,-2)\in\R^2\otimes\R^3$.
+Compute a Schmidt decomposition of $x=(2,1,0,0,1,-2)\in\R^2\otimes\R^3$.
 \end{joexercise}
 \solutionhead
-$x=\sum X_{ij}e_i\otimes e_j$ with $X=\begin{bsmallmatrix}2&1&0\\
-1&0&-2\end{bsmallmatrix}$; an SVD of $X$ gives the decomposition.
-$XX\tp=\begin{bsmallmatrix}5&2\\2&5\end{bsmallmatrix}$ has eigenvalues $7$,
-$3$ with $u_1=\frac1{\sqrt2}(1,1)$, $u_2=\frac1{\sqrt2}(1,-1)$, and
-$v_k=X\tp u_k/\sigma_k$:
+\emph{Step 1: a matrix.} $x=\sum_{i,j}x_{ij}\,e_i\otimes e_j$ with
+$X=\begin{bmatrix}2&1&0\\0&1&-2\end{bmatrix}$. If $X=\sum_k\sigma_ku_kv_k\tp$ is
+a singular value decomposition, then $x=\sum_k\sigma_ku_k\otimes v_k$, with
+orthonormal $u_k$ and orthonormal $v_k$.
+
+\emph{Step 2: the singular values.}
+$XX\tp=\begin{bmatrix}5&1\\1&5\end{bmatrix}$ has the eigenvalues $6$ and $4$, with
+$u_1=\frac1{\sqrt2}(1,1)$ and $u_2=\frac1{\sqrt2}(1,-1)$. So
+$\sigma_1=\sqrt6$, $\sigma_2=2$ and
+\begin{align*}
+  v_1&=\frac1{\sqrt6}X\tp u_1=\frac1{\sqrt{12}}(2,2,-2)=\frac1{\sqrt3}(1,1,-1),\\
+  v_2&=\frac12X\tp u_2=\frac1{2\sqrt2}(2,0,2)=\frac1{\sqrt2}(1,0,1).
+\end{align*}
+
+\emph{Step 3: the decomposition.}
 \[
-  x=\sqrt7\,u_1\otimes\tfrac1{\sqrt{14}}(3,1,-2)+\sqrt3\,u_2\otimes
-  \tfrac1{\sqrt6}(1,1,2).
+  x=\sqrt6\ \frac{(1,1)}{\sqrt2}\otimes\frac{(1,1,-1)}{\sqrt3}
+  +2\ \frac{(1,-1)}{\sqrt2}\otimes\frac{(1,0,1)}{\sqrt2}.
 \]
 
-\begin{joexercise}{3.1.13}{}
-Theorem 3.1.11 ($\mathcal S^p_n$ is spanned by the $v^{\otimes p}$) fails
-over $\Z_2$ for $n=2$, $p=3$.
-\end{joexercise}
-\solutionhead
-$\mathcal S^3_2$ has dimension $4$, with basis $e_1^{\otimes3}$,
-$e_2^{\otimes3}$, $s_1=e_1e_1e_2+e_1e_2e_1+e_2e_1e_1$ and $s_2=e_1e_2e_2+
-e_2e_1e_2+e_2e_2e_1$ (writing $e_1e_1e_2$ for $e_1\otimes e_1\otimes e_2$).
-Over $\Z_2$ the only vectors are $0,e_1,e_2,e_1+e_2$, and
-$(e_1+e_2)^{\otimes3}=e_1^{\otimes3}+e_2^{\otimes3}+s_1+s_2$. So the
-powers span a space of dimension $3$.
+\emph{Check.} The first term is $(1,1)\otimes(1,1,-1)=(1,1,-1,1,1,-1)$ and the
+second one is $(1,-1)\otimes(1,0,1)=(1,0,1,-1,0,-1)$. Their sum is
+$(2,1,0,0,1,-2)$.
 
-\begin{joexercise}{3.1.14, 3.1.19}{}
-For $v\in\mathcal S^p_n$, $w\in\mathcal A^p_n$, $v\cdot w=0$. The swap
-$W_{n,n}$ has eigenvalues $\pm1$ only, with eigenspaces $\mathcal S^2_n$ and
-$\mathcal A^2_n$.
+\begin{joexercise}{3.1.13}{}
+Show that Theorem~3.1.11 ($\mathcal S^p_n$ is spanned by the vectors
+$v^{\otimes p}$) does not hold for $\F=\Z_2$, $n=2$, $p=3$.
 \end{joexercise}
 \solutionhead
-Let $W$ be the swap of two factors, a real permutation matrix, so
-$W^*=W^{-1}$. Then $Wv=v$, $Ww=-w$, and $v\cdot w=(Wv)\cdot(Ww)=
--v\cdot w$. For 3.1.19, $W^2=I$, so eigenvalues are $\pm1$, and the
-eigenspaces are $\{Wv=v\}=\mathcal S^2_n$ and $\{Wv=-v\}=\mathcal A^2_n$ by
-definition (both non-zero for $n\ge2$).
+\emph{Step 1: the dimension of $\mathcal S^3_2$ is $4$.} A basis is
+$e_1^{\otimes3}$, $e_2^{\otimes3}$ and
+\begin{align*}
+  s_1&=e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1
+       +e_2\otimes e_1\otimes e_1,\\
+  s_2&=e_1\otimes e_2\otimes e_2+e_2\otimes e_1\otimes e_2
+       +e_2\otimes e_2\otimes e_1,
+\end{align*}
+over every field (Theorem~3.1.10(c)).
+
+\emph{Step 2: there are only three powers.} The non-zero vectors of $\Z_2^2$ are
+$e_1$, $e_2$ and $e_1+e_2$. So the vectors $v^{\otimes3}$ are $0$,
+$e_1^{\otimes3}$, $e_2^{\otimes3}$ and $(e_1+e_2)^{\otimes3}$. Their span has
+dimension at most $3$, so it is not $\mathcal S^3_2$.
+
+\begin{joexercise}{3.1.14}{}
+Let $\F=\R$ or $\C$ and $p\ge2$. Show that $v\cdot w=0$ for all
+$v\in\mathcal S^p_n$ and $w\in\mathcal A^p_n$.
+\end{joexercise}
+\solutionhead
+Let $\sigma$ exchange $1$ and $2$ and fix the other numbers, so
+$\sgn(\sigma)=-1$. Then $W_\sigma v=v$ and $W_\sigma w=-w$. The matrix
+$W_\sigma$ permutes the basis vectors, so it is unitary and preserves the dot
+product:
+\[
+  v\cdot w=(W_\sigma v)\cdot(W_\sigma w)=v\cdot(-w)=-(v\cdot w).
+\]
+Hence $v\cdot w=0$.
 
 \begin{joexercise}{3.1.16}{}
-If $w_1,\dots,w_k$ are independent and $\sum_jv_j\otimes w_j=0$, then all
-$v_j=0$.
+Let $w_1,\dots,w_k\in\F^n$ be independent and $v_1,\dots,v_k\in\F^m$. Show that
+$\sum_{j=1}^kv_j\otimes w_j=0$ implies $v_1=\dots=v_k=0$.
 \end{joexercise}
 \solutionhead
-In the matrix model $\sum v_j\otimes w_j$ is $VW\tp$, with $V=[v_1|\dots|
-v_k]$ and $W=[w_1|\dots|w_k]$. $W\tp$ has rank $k$, so it is surjective
-onto $\F^k$, and $VW\tp=O$ forces $V=O$. (The guide to Axler, 9D.3.)
+Write $v_j=(v_{1j},\dots,v_{mj})$. The vector $v_j\otimes w_j$ consists of the
+$m$ blocks $v_{1j}w_j,\dots,v_{mj}w_j$. So block number $i$ of the equation is
+\[
+  \sum_{j=1}^kv_{ij}w_j=0.
+\]
+As the $w_j$ are independent, $v_{ij}=0$ for all $j$. This holds for every $i$.
 
-\begin{joexercise}{3.1.25--3.1.26}{}
-$\norm{v\otimes w}_p=\norm v_p\norm w_p$; and a proof of H\"older's
-inequality through tensor powers.
+\begin{joexercise}{3.1.19}{}
+Let $n\ge2$. Show that $1$ and $-1$ are the only eigenvalues of the swap matrix
+$W_{n,n}$, with the eigenspaces $\mathcal S^2_n$ and $\mathcal A^2_n$.
 \end{joexercise}
 \solutionhead
-3.1.25: the entries of $v\otimes w$ are the $v_iw_j$, and
-$\sum_{i,j}\abs{v_i}^p\abs{w_j}^p=\sum_i\abs{v_i}^p\sum_j\abs{w_j}^p$
-(the case $p=\infty$ is $\max\abs{v_iw_j}=\max\abs{v_i}\max\abs{w_j}$).
+Swapping twice changes nothing: $W_{n,n}^2=I$. If $W_{n,n}x=\lambda x$ with
+$x\ne0$, then $x=W_{n,n}^2x=\lambda^2x$, so $\lambda^2=1$ and
+$\lambda\in\{1,-1\}$.
 
-3.1.26: (a) Both sides scale the same way in $v$ and in $w$. (b) If
-$\abs{v_j}^p\ge\abs{w_j}^q$, then $\abs{w_j}\le\abs{v_j}^{p/q}$ and
-$\abs{v_jw_j}\le\abs{v_j}^{1+p/q}=\abs{v_j}^p$, since $1+\frac pq=p$;
-otherwise symmetrically $\abs{v_jw_j}\le\abs{w_j}^q$. (c)
-$\abs{v\cdot w}\le\sum_j(\abs{v_j}^p+\abs{w_j}^q)=2$. (d) Since
-$(v\otimes v')\cdot(w\otimes w')=(v\cdot w)(v'\cdot w')$ and by 3.1.25,
-(c) for $v^{\otimes k}$, $w^{\otimes k}$ gives $\abs{v\cdot w}^k\le2$, so
-$\abs{v\cdot w}\le2^{1/k}\to1$.
+The group $S_2$ consists of the identity and of one transposition $\sigma$, for
+which $W_\sigma=W_{n,n}$. So, by Definitions 3.1.4 and 3.1.5,
+\[
+  \mathcal S^2_n=\{x:W_{n,n}x=x\},\qquad
+  \mathcal A^2_n=\{x:W_{n,n}x=-x\}.
+\]
+These are the eigenspaces. They are not $\{0\}$: they contain $e_1\otimes e_1$ and
+$e_1\otimes e_2-e_2\otimes e_1$.
 
+\begin{joexercise}{3.1.25}{}
+Let $1\le p\le\infty$. Show that $\norm{v\otimes w}_p=\norm v_p\norm w_p$ for all
+$v\in\C^m$, $w\in\C^n$.
+\end{joexercise}
+\solutionhead
+The entries of $v\otimes w$ are the products $v_iw_j$.
+
+\emph{Case $p<\infty$.}
+\[
+  \norm{v\otimes w}_p^p=\sum_{i=1}^m\sum_{j=1}^n\abs{v_i}^p\abs{w_j}^p
+  =\Bigl(\sum_{i=1}^m\abs{v_i}^p\Bigr)\Bigl(\sum_{j=1}^n\abs{w_j}^p\Bigr)
+  =\norm v_p^p\norm w_p^p.
+\]
+
+\emph{Case $p=\infty$.} The largest of the numbers $\abs{v_i}\abs{w_j}$ is the
+largest $\abs{v_i}$ times the largest $\abs{w_j}$.
+
+\begin{joexercise}{3.1.26}{H\"older's inequality by tensor powers}
+Let $\frac1p+\frac1q=1$. Prove $\abs{v\cdot w}\le\norm v_p\norm w_q$ in the steps:
+\jpart{a} it suffices to take $\norm v_p=\norm w_q=1$;
+\jpart{b} for each $j$, $\abs{v_jw_j}\le\abs{v_j}^p$ or
+$\abs{v_jw_j}\le\abs{w_j}^q$;
+\jpart{c} $\abs{v\cdot w}\le2$;
+\jpart{d} replace $v$, $w$ by $v^{\otimes k}$, $w^{\otimes k}$ and let $k$ grow.
+\end{joexercise}
+\solutionhead
+We take $1<p<\infty$, so $1<q<\infty$ too. (For $p=1$ or $p=\infty$ the inequality
+is Exercise~1.D.9.)
+
+\jpart{a} If $v=0$ or $w=0$, both sides are $0$. Otherwise, dividing $v$ by
+$\norm v_p$ and $w$ by $\norm w_q$ divides both sides by $\norm v_p\norm w_q$.
+
+\jpart{b} From $\frac1p+\frac1q=1$ we get $1+\frac pq=p$ and $1+\frac qp=q$.
+
+If $\abs{w_j}^q\le\abs{v_j}^p$, then $\abs{w_j}\le\abs{v_j}^{p/q}$, so
+$\abs{v_jw_j}\le\abs{v_j}^{1+p/q}=\abs{v_j}^p$.
+
+If $\abs{v_j}^p\le\abs{w_j}^q$, then $\abs{v_j}\le\abs{w_j}^{q/p}$, so
+$\abs{v_jw_j}\le\abs{w_j}^{q/p+1}=\abs{w_j}^q$.
+
+\jpart{c} By (b), $\abs{v_jw_j}\le\abs{v_j}^p+\abs{w_j}^q$ for every $j$. Hence
+\[
+  \abs{v\cdot w}\le\sum_j\abs{v_jw_j}\le\norm v_p^p+\norm w_q^q=1+1=2.
+\]
+
+\jpart{d} By Exercise~3.1.25, $\norm{v^{\otimes k}}_p=\norm v_p^k=1$ and
+$\norm{w^{\otimes k}}_q=1$. Moreover
+$(v^{\otimes k})\cdot(w^{\otimes k})=(v\cdot w)^k$. So (c), applied to
+$v^{\otimes k}$ and $w^{\otimes k}$, gives
+\[
+  \abs{v\cdot w}^k\le2,\qquad\text{that is,}\qquad \abs{v\cdot w}\le2^{1/k}
+  \qquad\text{for every }k\ge1.
+\]
+As $2^{1/k}\to1$, we get $\abs{v\cdot w}\le1$.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 3.2}
 
-Johnston's standard block matrix $A$ of a multilinear $T\colon\F^{d_1}
-\times\dots\times\F^{d_p}\to\F^{d}$ satisfies $A(v_1\otimes\dots\otimes
-v_p)=T(v_1,\dots,v_p)$; $T$ has type $(p,0)$ if its values are scalars
-and $(p,1)$ otherwise.
+The standard block matrix of a multilinear
+$T\colon\F^{d_1}\times\dots\times\F^{d_p}\to\F^d$ is the matrix
+$A\in\mathcal M_{d,\,d_1\cdots d_p}$ with
+\[
+  T(v_1,\dots,v_p)=A(v_1\otimes\dots\otimes v_p)
+\]
+(Theorem~3.2.2). Its column at the position of $e_{j_1}\otimes\dots\otimes
+e_{j_p}$ is that of $T(e_{j_1},\dots,e_{j_p})$. The type of $T$ is $(p,0)$ if its
+values are scalars and $(p,1)$ otherwise.
 
 \solvedbyjohnston{478}{3.2.1(a, c, e), 3.2.2(b, c), 3.2.3(a, c),
 3.2.8--3.2.11, 3.2.13, 3.2.15}
 
 \begin{joexercise}{3.2.1}{the other parts}
-Multilinear or not? (b) $T(v,w)=(v_1w_2+v_2w_1,v_1w_1-2v_2w_2)$; (d)
-$T(A,B)=A+B$ on $\mathcal M_n$; (f) the permanent
-$\sum_{\sigma}v^{(1)}_{\sigma(1)}\cdots v^{(n)}_{\sigma(n)}$.
+Are these functions multilinear?
+\jpart{b} $T(v,w)=(v_1w_2+v_2w_1,\ v_1w_1-2v_2w_2)$ on $\R^2\times\R^2$;
+\jpart{d} $T(A,B)=A+B$ on $\mathcal M_n\times\mathcal M_n$;
+\jpart{f} the permanent $\operatorname{per}(v^{(1)},\dots,v^{(n)})=
+\sum_{\sigma\in S_n}v^{(1)}_{\sigma(1)}v^{(2)}_{\sigma(2)}\cdots
+v^{(n)}_{\sigma(n)}$ on $n$ copies of $\F^n$.
 \end{joexercise}
 \solutionhead
-(b) Yes: each coordinate is bilinear. (d) No: $T(2A,B)\ne2T(A,B)$ unless
-$B=O$. (f) Yes: each term is linear in each $v^{(j)}$ separately.
+\jpart{b} Yes. Each coordinate is a combination of products $v_iw_j$. Such a
+product is linear in $v$ for fixed $w$, and linear in $w$ for fixed $v$.
+
+\jpart{d} No: for a fixed $B\ne O$, $T(O,B)=B\ne O$, but a linear map sends $O$ to
+$O$.
+
+\jpart{f} Yes. Every term contains exactly one entry of each vector $v^{(j)}$. So
+every term is linear in $v^{(j)}$ when the others are fixed, and a sum of
+linear forms is linear.
 
 \begin{joexercise}{3.2.2}{the other parts}
-Standard block matrices of (a) $T(v,w)=(2v_1w_1-v_2w_2,v_1w_1+2v_2w_1+
-3v_2w_2)$; (d) $T_X(A,v)=AXv$ on $\mathcal M_2\times\R^2$.
+Compute the standard block matrix, in the standard bases, of
+\jpart{a} $T(v,w)=(2v_1w_1-v_2w_2,\ v_1w_1+2v_2w_1+3v_2w_2)$ on
+$\R^2\times\R^2$;
+\jpart{d} $T_X(A,v)=AXv$ on $\mathcal M_2\times\R^2$, for a fixed
+$X\in\mathcal M_2$.
 \end{joexercise}
 \solutionhead
-Columns are indexed by the basis tensors in Kronecker order. (a) Columns
-$e_1\otimes e_1,e_1\otimes e_2,e_2\otimes e_1,e_2\otimes e_2$:
-$\begin{bsmallmatrix}2&0&0&-1\\1&0&2&3\end{bsmallmatrix}$. (d) $T_X(E_{ij},
-e_k)=E_{ij}Xe_k=x_{jk}e_i$, so with columns $E_{ij}\otimes e_k$ the matrix
-is
-$\begin{bsmallmatrix}x_{11}&x_{12}&x_{21}&x_{22}&0&0&0&0\\
-0&0&0&0&x_{11}&x_{12}&x_{21}&x_{22}\end{bsmallmatrix}=I_2\otimes
-\operatorname{vec}(X)\tp$.
+\jpart{a} The columns are those of $T(e_1,e_1)=(2,1)$, $T(e_1,e_2)=(0,0)$,
+$T(e_2,e_1)=(0,2)$ and $T(e_2,e_2)=(-1,3)$:
+\[
+  \begin{bmatrix}2&0&0&-1\\1&0&2&3\end{bmatrix}.
+\]
+
+\jpart{d} $T_X(E_{i,j},e_k)=E_{i,j}Xe_k=x_{jk}e_i$, since $Xe_k$ has the entry
+$x_{jk}$ at place $j$. The columns, in the order $E_{1,1},E_{1,2},E_{2,1},
+E_{2,2}$ and for each of them $k=1,2$, are
+\[
+  \begin{bmatrix}x_{11}&x_{12}&x_{21}&x_{22}&0&0&0&0\\
+  0&0&0&0&x_{11}&x_{12}&x_{21}&x_{22}\end{bmatrix}
+  =I_2\otimes\operatorname{vec}(X)\tp.
+\]
 
 \begin{joexercise}{3.2.3}{the other parts}
-True or false? (b) The map of 3.2.2(b) has type $(2,1)$. (d) The standard
-block matrix of $(v,w)\mapsto v\otimes w$ is $I_{mn}$.
+True or false?
+\jpart{b} The map $T(v,w)$ of Exercise~3.2.2(b), from $\R^3\times\R^3$ to $\R^3$,
+has the type $(2,1)$.
+\jpart{d} The standard block matrix of
+$T_\otimes\colon\R^m\times\R^n\to\R^{mn}$, $T_\otimes(v,w)=v\otimes w$, is the
+$mn\times mn$ identity matrix.
 \end{joexercise}
 \solutionhead
-(b) True: two inputs, vector values. (d) True: $A(v\otimes w)=v\otimes
-w$.
+\jpart{b} True: there are two arguments, and the values are vectors.
 
-\begin{joexercise}{3.2.4, 3.2.7}{}
-A multilinear $T$ vanishes when one argument is $0$. The range of a
-multilinear form is $\{0\}$ or $\F$.
-\end{joexercise}
-\solutionhead
-$T(\dots,0,\dots)=T(\dots,0\cdot0,\dots)=0\cdot T(\dots,0,\dots)$. If
-$f(v_1,\dots,v_p)=c\ne0$, then $f(\frac tcv_1,v_2,\dots,v_p)=t$ for every
-$t\in\F$.
+\jpart{d} True: the identity matrix satisfies $I_{mn}(v\otimes w)=v\otimes w$, and
+the standard block matrix is unique.
 
-\begin{joexercise}{3.2.5--3.2.6}{}
-The operator norm of matrix multiplication
-$\mathcal M_{m,n}\times\mathcal M_{n,p}\to\mathcal M_{m,p}$ (Frobenius
-norms); the operator norm of multilinear maps is a norm.
+\begin{joexercise}{3.2.4}{}
+Let $T\colon V_1\times\dots\times V_p\to W$ be multilinear and $v_j=0$ for some
+$j$. Show that $T(v_1,\dots,v_p)=0$.
 \end{joexercise}
 \solutionhead
-$\norm{AB}_F\le\norm A\norm B_F\le\norm A_F\norm B_F$ (2.3.12), with
-equality for $A=E_{11}$, $B=E_{11}$; so $\norm{T_\times}=1$. For 3.2.6:
-if $T\ne0$, some value with unit arguments (rescale) is non-zero; the
-norm of $cT$ is $\abs c\norm T$; and $\norm{(S+T)(v_1,\dots)}\le
-\norm{S(v_1,\dots)}+\norm{T(v_1,\dots)}$ gives the triangle inequality.
+Fix the vectors $v_i$ with $i\ne j$. By definition,
+$v\mapsto T(v_1,\dots,v_{j-1},v,v_{j+1},\dots,v_p)$ is a linear map
+$V_j\to W$. A linear map sends $0$ to $0$.
+
+\begin{joexercise}{3.2.5}{}
+Let $T_\times\colon\mathcal M_{m,n}\times\mathcal M_{n,p}\to\mathcal M_{m,p}$
+multiply two matrices. Compute its operator norm $\norm{T_\times}$.
+\end{joexercise}
+\solutionhead
+$\norm{T_\times}$ is the largest value of $\norm{AB}_F$ for
+$\norm A_F=\norm B_F=1$. It is $1$:
+
+\emph{At most $1$.} $\norm{AB}_F\le\norm A_F\norm B_F=1$
+(Exercise~2.3.12(b)).
+
+\emph{Attained.} $E_{1,1}\in\mathcal M_{m,n}$ and $E_{1,1}\in\mathcal M_{n,p}$
+have norm $1$, and their product $E_{1,1}\in\mathcal M_{m,p}$ too.
+
+\begin{joexercise}{3.2.6}{}
+Show that the operator norm of multilinear transformations is a norm.
+\end{joexercise}
+\solutionhead
+Let $S,T\colon V_1\times\dots\times V_p\to W$ be multilinear, and
+$\norm T=\max\norm{T(v_1,\dots,v_p)}$ over unit vectors $v_1,\dots,v_p$.
+
+\emph{Homogeneity.} $\norm{(cT)(v_1,\dots,v_p)}=\abs c\norm{T(v_1,\dots,v_p)}$.
+Taking the maximum, $\norm{cT}=\abs c\norm T$.
+
+\emph{Triangle inequality.} For unit vectors,
+\[
+  \norm{(S+T)(v_1,\dots,v_p)}\le\norm{S(v_1,\dots,v_p)}+\norm{T(v_1,\dots,v_p)}
+  \le\norm S+\norm T.
+\]
+Taking the maximum on the left, $\norm{S+T}\le\norm S+\norm T$.
+
+\emph{Definiteness.} $\norm T\ge0$. Let $\norm T=0$, so $T$ vanishes on unit
+vectors. For arbitrary non-zero $v_1,\dots,v_p$,
+\[
+  T(v_1,\dots,v_p)=\norm{v_1}\cdots\norm{v_p}\,
+  T\Bigl(\frac{v_1}{\norm{v_1}},\dots,\frac{v_p}{\norm{v_p}}\Bigr)=0.
+\]
+If one of the $v_j$ is $0$, then $T(v_1,\dots,v_p)=0$ by Exercise~3.2.4. Hence
+$T=0$.
+
+\begin{joexercise}{3.2.7}{}
+Show that the range of a multilinear form $f\colon V_1\times\dots\times V_p\to\F$
+is $\{0\}$ or $\F$.
+\end{joexercise}
+\solutionhead
+If $f$ is not the zero form, then $f(v_1,\dots,v_p)=c\ne0$ for some vectors. For
+every $t\in\F$, linearity in the first argument gives
+\[
+  f\Bigl(\frac tcv_1,v_2,\dots,v_p\Bigr)=\frac tc\,c=t.
+\]
+So the range is $\F$.
 
 \begin{joexercise}{3.2.12}{}
-For the dot product $D$ on $\R^n$: $\norm D=1$ and $\operatorname{rank}D=n$.
+Let $D\colon\R^n\times\R^n\to\R$ be the dot product. Show that
+\jpart{a} $\norm D=1$;
+\jpart{b} $\rank D=n$.
 \end{joexercise}
 \solutionhead
-$\abs{v\cdot w}\le\norm v\norm w$ with equality at $v=w$. $D(v,w)=
-\sum_{j=1}^nv_jw_j$ is a sum of $n$ products of linear forms, so the rank
-is at most $n$; and if $D(v,w)=\sum_{k=1}^rf_k(v)g_k(w)$, then
-$I_n=\sum_kf_kg_k\tp$ (as row vectors) has rank at most $r$.
+\jpart{a} For unit vectors, $\abs{v\cdot w}\le\norm v\norm w=1$, with equality for
+$v=w$.
+
+\jpart{b} \emph{At most $n$.} $D(v,w)=v_1w_1+\dots+v_nw_n$ is a sum of $n$ products
+of a linear form of $v$ and a linear form of $w$.
+
+\emph{At least $n$.} Let $D(v,w)=\sum_{k=1}^rf_k(v)g_k(w)$ with linear forms
+$f_k(v)=a_k\tp v$ and $g_k(w)=b_k\tp w$. Then
+\[
+  v\tp I_nw=\sum_{k=1}^rv\tp a_kb_k\tp w\quad\text{for all }v,w,
+  \qquad\text{so}\qquad I_n=\sum_{k=1}^ra_kb_k\tp.
+\]
+The right side has rank at most $r$. Hence $n\le r$.
 
 \begin{joexercise}{3.2.14}{}
-The cross product with $5$ multiplications, from the decomposition of
-3.2.13(b).
+Find, with Exercise~3.2.13(b), a formula for the cross product on $\R^3$ that uses
+only $5$ multiplications.
 \end{joexercise}
 \solutionhead
-Compute $m_1=v_1(w_2+w_3)$, $m_2=-(v_1+v_3)w_2$, $m_3=-v_2(w_1+w_3)$,
-$m_4=(v_2+v_3)w_1$, $m_5=(v_2-v_1)w_3$; then
+In Exercise~3.2.13(b), $C(v,w)=\sum_{j=1}^5f_{1,j}(v)f_{2,j}(w)x_j$. The five
+products $m_j=f_{1,j}(v)f_{2,j}(w)$ are
+\begin{align*}
+  m_1&=v_1(w_2+w_3),&m_2&=-(v_1+v_3)w_2,&m_3&=-v_2(w_1+w_3),\\
+  m_4&=(v_2+v_3)w_1,&m_5&=(v_2-v_1)w_3.
+\end{align*}
+With $x_1=e_1+e_3$, $x_2=e_1$, $x_3=e_2+e_3$, $x_4=e_2$, $x_5=e_1+e_2+e_3$ we get
 \[
-  v\times w=(m_1+m_2+m_5,\ m_3+m_4+m_5,\ m_1+m_3+m_5),
+  v\times w=(m_1+m_2+m_5,\ \ m_3+m_4+m_5,\ \ m_1+m_3+m_5).
 \]
-from $x_1=e_1+e_3$, $x_2=e_1$, $x_3=e_2+e_3$, $x_4=e_2$,
-$x_5=e_1+e_2+e_3$. (Expanded and checked by computer.)
 
+\emph{Check.} The three coordinates are
+\begin{align*}
+  m_1+m_2+m_5&=v_1w_2+v_1w_3-v_1w_2-v_3w_2+v_2w_3-v_1w_3=v_2w_3-v_3w_2,\\
+  m_3+m_4+m_5&=-v_2w_1-v_2w_3+v_2w_1+v_3w_1+v_2w_3-v_1w_3=v_3w_1-v_1w_3,\\
+  m_1+m_3+m_5&=v_1w_2+v_1w_3-v_2w_1-v_2w_3+v_2w_3-v_1w_3=v_1w_2-v_2w_1.
+\end{align*}
+
+\begin{joexercise}{3.2.16}{}
+Theorem~3.2.4 writes the standard block matrix of a multilinear $T$ of rank $r$ as
+\[
+  A=\sum_{j=1}^rw_j\bigl(v_j^{(1)}\otimes\dots\otimes v_j^{(p)}\bigr)\tp.
+\]
+Give an example where the families $w_1,\dots,w_r$ and
+$v_1^{(i)},\dots,v_r^{(i)}$ cannot be chosen linearly independent.
+\end{joexercise}
+\solutionhead
+\emph{A simple example for the $w_j$.} The dot product $D$ on $\R^2$ has rank $2$
+(Exercise~3.2.12). Its values are in $\R$, so $w_1,w_2\in\R^1$, and two vectors of
+$\R^1$ are dependent.
+
+\emph{An example for all the families at once.} Let
+$T_\times\colon\mathcal M_2\times\mathcal M_2\to\mathcal M_2$ multiply two
+matrices. Johnston quotes after Theorem~3.2.4 that $\rank T_\times=7$. All the
+vectors $w_j$, $v_j^{(1)}$ and $v_j^{(2)}$ are in $\F^4$. So each of the three
+families has $7$ vectors in a space of dimension $4$, and is dependent.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 3.3}
 
-Johnston's Example 3.3.4 shows that
-$W=e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+e_2\otimes e_1\otimes
-e_1\in(\F^2)^{\otimes3}$ has tensor rank $3$; we use it below.
+In this section let
+\begin{equation}
+  \omega=e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1
+  +e_2\otimes e_1\otimes e_1\in(\C^2)^{\otimes3}.\label{jo3:eq:w}
+\end{equation}
+Johnston's Example~3.3.4 shows that $\omega$ has tensor rank $3$.
 
 \solvedbyjohnston{479}{3.3.1(a, c), 3.3.2, 3.3.3(a, c, e), 3.3.4--3.3.6,
 3.3.10, 3.3.12}
 
 \begin{joexercise}{3.3.1}{part (b)}
-The tensor rank of $e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2$
-in $(\C^2)^{\otimes3}$.
+Compute the tensor rank of $v=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes
+e_2\in(\C^2)^{\otimes3}$.
 \end{joexercise}
 \solutionhead
-At most $2$. Not $1$: grouping the first factor against the other two
-gives the $2\times4$ matrix $\begin{bsmallmatrix}1&0&0&0\\0&0&0&1
-\end{bsmallmatrix}$ of rank $2$, while an elementary tensor gives rank
-$1$. So the rank is $2$.
+The rank is $2$.
+
+\emph{At most $2$}, since $v$ is a sum of two elementary tensors.
+
+\emph{At least $2$.} Flatten $v$ by grouping the last two factors. In
+$\C^2\otimes\C^4$, with the basis $e_1\otimes e_1,\dots,e_2\otimes e_2$ of
+$\C^4$, it is given by the matrix
+\[
+  \begin{bmatrix}1&0&0&0\\0&0&0&1\end{bmatrix},
+\]
+of rank $2$. The rank of a flattening is at most the tensor rank
+(Theorem~3.3.5).
 
 \begin{joexercise}{3.3.3}{the other parts}
-True or false? (b) Over $\R$, $\C\otimes\C\cong\C$. (d) For $v\in\F^m
-\otimes\F^n\otimes\F^p$, $\operatorname{rank}v\le\min\{mn,mp,np\}$.
+True or false?
+\jpart{b} For $\C$ as a real vector space of dimension $2$,
+$\C\otimes\C\cong\C$.
+\jpart{d} If $v\in\F^m\otimes\F^n\otimes\F^p$, then
+$\rank v\le\min\{m,n,p\}$.
 \end{joexercise}
 \solutionhead
-(b) False: $\dim_\R(\C\otimes_\R\C)=4\ne2$. (d) True: writing
-$v=\sum_{i,j}e_i\otimes e_j\otimes w_{ij}$ uses $mn$ elementary tensors, and
-similarly for the other pairs of factors.
+\jpart{b} False: $\C\otimes\C$ has the real dimension $2\cdot2=4$, and $\C$ has
+the real dimension $2$.
+
+\jpart{d} False: the tensor $\omega$ of \eqref{jo3:eq:w} has rank $3$, and
+$m=n=p=2$.
+
+What is true is $\rank v\le\min\{mn,mp,np\}$. For the first number, write
+\[
+  v=\sum_{i=1}^m\sum_{j=1}^ne_i\otimes e_j\otimes z_{ij},\qquad z_{ij}\in\F^p,
+\]
+collecting the terms with the same $e_i\otimes e_j$. This is a sum of $mn$
+elementary tensors. The other two numbers come from the other two pairs of
+factors.
 
 \begin{joexercise}{3.3.7}{}
-If each $T_j$ is an isomorphism, $\operatorname{rank}((T_1\otimes\dots
-\otimes T_p)v)=\operatorname{rank}v$.
+Let $T_j\colon V_j\to W_j$ be an isomorphism for each $j\le p$. Show that
+\[
+  \rank\bigl((T_1\otimes\dots\otimes T_p)(v)\bigr)=\rank v\qquad\text{for all }
+  v\in V_1\otimes\dots\otimes V_p.
+\]
 \end{joexercise}
 \solutionhead
-$T=T_1\otimes\dots\otimes T_p$ maps elementary tensors to elementary
-tensors, so it does not increase the rank; neither does its inverse
-$T_1^{-1}\otimes\dots\otimes T_p^{-1}$.
+Let $T=T_1\otimes\dots\otimes T_p$ and let $v$ be a sum of $r=\rank v$ elementary
+tensors. As $T$ is linear and
+$T(v_1\otimes\dots\otimes v_p)=T_1(v_1)\otimes\dots\otimes T_p(v_p)$, the vector
+$T(v)$ is a sum of $r$ elementary tensors. So $\rank T(v)\le\rank v$.
+
+The map $S=T_1^{-1}\otimes\dots\otimes T_p^{-1}$ satisfies $S(T(v))=v$, because
+this holds for elementary tensors, which span the space. The first part, applied
+to $S$ and $T(v)$, gives $\rank v\le\rank T(v)$. Hence the two ranks are equal.
 
 \begin{joexercise}{3.3.8}{}
-For bases $\{x_i\}$, $\{y_i\}$, $\{z_i\}$ of $\C^2$, $v=x_1\otimes y_1
-\otimes z_2+x_1\otimes y_2\otimes z_1+x_2\otimes y_1\otimes z_1$ has
-tensor rank $3$ and border rank $2$.
+Let $\{x_1,x_2\}$, $\{y_1,y_2\}$, $\{z_1,z_2\}$ be bases of $\C^2$ and
+\[
+  v=x_1\otimes y_1\otimes z_2+x_1\otimes y_2\otimes z_1
+  +x_2\otimes y_1\otimes z_1.
+\]
+Show that
+\jpart{a} $v$ has tensor rank $3$;
+\jpart{b} $v$ has border rank $2$.
 \end{joexercise}
 \solutionhead
-With $T_1e_i=x_i$, $T_2e_i=y_i$, $T_3e_i=z_i$, $v=(T_1\otimes T_2\otimes
-T_3)W$, so $\operatorname{rank}v=3$ by 3.3.7. For the border rank,
+\jpart{a} Let $T_1,T_2,T_3\colon\C^2\to\C^2$ be the isomorphisms with
+$T_1(e_i)=x_i$, $T_2(e_i)=y_i$, $T_3(e_i)=z_i$. Then
+$v=(T_1\otimes T_2\otimes T_3)(\omega)$, so $\rank v=\rank\omega=3$ by
+Exercise~3.3.7.
+
+\jpart{b} \emph{Border rank at most $2$.} For $t\ne0$ let
 \[
-  v=\lim_{t\to0}\frac1t\Bigl((x_1+tx_2)\otimes(y_1+ty_2)\otimes(z_1+tz_2)
-  -x_1\otimes y_1\otimes z_1\Bigr),
+  v_t=\frac1t(x_1+tx_2)\otimes(y_1+ty_2)\otimes(z_1+tz_2)
+  -\frac1t\,x_1\otimes y_1\otimes z_1,
 \]
-a limit of tensors of rank at most $2$ (expand: the terms of order $t$
-are the three terms of $v$). It is not a limit of elementary tensors, which
-form a closed set (3.3.12), since $v$ is not elementary.
+a sum of two elementary tensors. In the expansion of the first product, the term
+without $t$ is cancelled by the last term, and the three terms with one factor
+$t$ add up to $tv$. The other terms have a factor $t^2$ or $t^3$:
+\[
+  v_t=v+t\,(x_1\otimes y_2\otimes z_2+x_2\otimes y_1\otimes z_2
+  +x_2\otimes y_2\otimes z_1)+t^2\,x_2\otimes y_2\otimes z_2.
+\]
+So $v_t\to v$ as $t\to0$: $v$ is a limit of tensors of rank at most $2$.
+
+\emph{Border rank at least $2$.} The border rank is not $0$, as $v\ne0$. If it
+were $1$, then $v$ would have tensor rank $1$ (Exercise~3.3.12), against (a).
 
 \begin{joexercise}{3.3.9}{}
-$x+y+z\ne p_1(x)q_1(y)r_1(z)+p_2(x)q_2(y)r_2(z)$ for polynomials.
+Show that the polynomial $x+y+z$ is not of the form
+$p_1(x)q_1(y)r_1(z)+p_2(x)q_2(y)r_2(z)$ with polynomials of one variable.
 \end{joexercise}
 \solutionhead
-Polynomials in $x,y,z$ form $\mathcal P\otimes\mathcal P\otimes\mathcal P$
-(products of monomials give a basis). Let $\Pi$ project $\mathcal P$ onto
-$\spn(1,x)$ along $\spn(x^2,x^3,\dots)$. A decomposition of rank $2$
-would give, after $\Pi\otimes\Pi\otimes\Pi$ (which fixes $x+y+z$), one in
-$\spn(1,x)^{\otimes3}\cong(\F^2)^{\otimes3}$, where $x+y+z=x\cdot1\cdot1+
-1\cdot y\cdot1+1\cdot1\cdot z$ corresponds to $W$, of rank $3$.
+We allow complex coefficients, and $\mathcal P$ denotes here the polynomials with
+complex coefficients. Suppose that $x+y+z$ has this form. We deduce that $\omega$
+has rank at most $2$, which is false.
+
+\emph{Step 1: polynomials are tensors.} As in Example~3.3.1, the polynomials in
+$x,y,z$ are $\mathcal P\otimes\mathcal P\otimes\mathcal P$, where
+$p\otimes q\otimes r$ is the polynomial $p(x)q(y)r(z)$.
+
+\emph{Step 2: keep the terms of degree at most $1$ in each variable.} Let
+$L\colon\mathcal P\to\C^2$ be the linear map
+$L(a_0+a_1x+a_2x^2+\cdots)=(a_0,a_1)$. So $L(1)=e_1$, and $L$ maps the polynomial ``the variable'' to $e_2$. The linear map
+$L\otimes L\otimes L$ sends $x+y+z$, which is
+$x\otimes1\otimes1+1\otimes y\otimes1+1\otimes1\otimes z$, to
+\[
+  e_2\otimes e_1\otimes e_1+e_1\otimes e_2\otimes e_1+e_1\otimes e_1\otimes e_2
+  =\omega.
+\]
+
+\emph{Step 3: contradiction.} Applied to
+$p_1\otimes q_1\otimes r_1+p_2\otimes q_2\otimes r_2$, the same map gives
+\[
+  \omega=L(p_1)\otimes L(q_1)\otimes L(r_1)+L(p_2)\otimes L(q_2)\otimes L(r_2).
+\]
+So $\rank\omega\le2$, but $\rank\omega=3$.
 
 \begin{joexercise}{3.3.11}{}
-$(V\oplus W)\otimes X\cong(V\otimes X)\oplus(W\otimes X)$.
+Let $V,W,X$ be vector spaces over one field. Show that
+\[
+  (V\oplus W)\otimes X\cong(V\otimes X)\oplus(W\otimes X).
+\]
+(In Johnston's text the last space is printed $V\otimes W$, a misprint.)
 \end{joexercise}
 \solutionhead
-The bilinear map $((v,w),x)\mapsto(v\otimes x,w\otimes x)$ induces a
-linear $\phi$. The bilinear maps $(v,x)\mapsto(v,0)\otimes x$ and
-$(w,x)\mapsto(0,w)\otimes x$ induce linear maps on $V\otimes X$ and
-$W\otimes X$, whose sum $\psi$ is a linear map back. Both composites fix
-elementary tensors, which span, so $\psi=\phi^{-1}$.
+\emph{Step 1: a map from left to right.} The function
+\[
+  (V\oplus W)\times X\to(V\otimes X)\oplus(W\otimes X),\qquad
+  \bigl((v,w),x\bigr)\mapsto(v\otimes x,\,w\otimes x)
+\]
+is bilinear. By the universal property there is a linear map $\Phi$ on
+$(V\oplus W)\otimes X$ with
+$\Phi\bigl((v,w)\otimes x\bigr)=(v\otimes x,\,w\otimes x)$.
 
+\emph{Step 2: a map from right to left.} The functions
+$(v,x)\mapsto(v,0)\otimes x$ and $(w,x)\mapsto(0,w)\otimes x$ are bilinear. So there
+are linear maps $\Psi_1$ on $V\otimes X$ and $\Psi_2$ on $W\otimes X$ with
+$\Psi_1(v\otimes x)=(v,0)\otimes x$ and $\Psi_2(w\otimes x)=(0,w)\otimes x$. Let
+$\Psi(a,b)=\Psi_1(a)+\Psi_2(b)$.
+
+\emph{Step 3: they are inverse to each other.} On elementary tensors,
+\begin{align*}
+  \Psi\bigl(\Phi((v,w)\otimes x)\bigr)&=(v,0)\otimes x+(0,w)\otimes x
+    =(v,w)\otimes x,\\
+  \Phi\bigl(\Psi(v\otimes x,\,w\otimes z)\bigr)
+    &=\Phi\bigl((v,0)\otimes x\bigr)+\Phi\bigl((0,w)\otimes z\bigr)
+    =(v\otimes x,\,w\otimes z).
+\end{align*}
+Elementary tensors span the tensor products, and $\Phi$, $\Psi$ are linear. Hence
+$\Psi\circ\Phi$ and $\Phi\circ\Psi$ are the identity maps; therefore $\Phi$ is an
+isomorphism.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 3.4 (Summary and Review)}
 
 \solvedbyjohnston{481}{3.4.1(a, c, e, g), 3.4.2}
 
 \begin{joexercise}{3.4.1}{the other parts}
-True or false? (b) For $A\in\mathcal M_{m,n}$, $B\in\mathcal M_{n,m}$,
-$\tr(A\otimes B)=\tr(B\otimes A)$. (d) The cross product is multilinear
-of type $(2,1)$. (f) $V\otimes W\cong W\otimes V$.
+True or false?
+\jpart{b} If $A\in\mathcal M_{m,n}$ and $B\in\mathcal M_{n,m}$, then
+$\tr(A\otimes B)=\tr(B\otimes A)$.
+\jpart{d} The cross product is a multilinear transformation of type $(2,1)$.
+\jpart{f} If $V$ and $W$ are vector spaces over the same field, then
+$V\otimes W\cong W\otimes V$.
 \end{joexercise}
 \solutionhead
-(b) False for $m\ne n$: with $A=E_{11}\in\mathcal M_{2,3}$ and
-$B=E_{22}\in\mathcal M_{3,2}$, $A\otimes B$ has the entry $a_{11}b_{22}=1$
-at diagonal position $2$, and $\tr(A\otimes B)=1$, while
-$\tr(B\otimes A)=0$. (For $m=n$ both equal $\tr A\tr B$.) (d) True.
-(f) True (3.3.10).
+\jpart{b} False when $m\ne n$. Let $m=2$, $n=3$, $A=E_{1,1}\in\mathcal M_{2,3}$ and
+$B=E_{2,2}\in\mathcal M_{3,2}$. Both products are $6\times6$ matrices with a
+single entry $1$, which stands
+\begin{itemize}
+  \item in $A\otimes B$, in row $(1-1)\cdot3+2=2$ and column $(1-1)\cdot2+2=2$, on
+        the diagonal;
+  \item in $B\otimes A$, in row $(2-1)\cdot2+1=3$ and column $(2-1)\cdot3+1=4$, not
+        on the diagonal.
+\end{itemize}
+So $\tr(A\otimes B)=1$ and $\tr(B\otimes A)=0$. (For $m=n$ both traces are
+$\tr A\tr B$.)
+
+\jpart{d} True: it is bilinear (Example~3.2.1), with two arguments and vectors as
+values.
+
+\jpart{f} True: this is Exercise~3.3.10.
 
 \begin{joexercise}{3.4.3}{}
-$\inner{v_1\otimes w_1}{v_2\otimes w_2}=\inner{v_1}{v_2}\inner{w_1}{w_2}$
-defines an inner product on $V\otimes W$; not every inner product on
-$V\otimes W$ arises this way.
+Let $V$ and $W$ be finite-dimensional inner product spaces.
+\jpart{a} Show that there is an inner product on $V\otimes W$ with
+$\inner{v_1\otimes w_1}{v_2\otimes w_2}=\inner{v_1}{v_2}\inner{w_1}{w_2}$ for all
+$v_1,v_2\in V$, $w_1,w_2\in W$.
+\jpart{b} For $V=W=\R^2$, give an inner product on $V\otimes W$ that does not come
+in this way from inner products on $V$ and $W$.
 \end{joexercise}
 \solutionhead
-(a) As in the guide to Axler, 9D.12: declare the products of orthonormal
-bases orthonormal and check the formula. (b) On $\R^2\otimes\R^2$, let the
-Gram matrix in the basis $e_i\otimes e_j$ be $\diag(1,1,1,2)$. A product
-inner product has Gram matrix $G\otimes H$, with diagonal
-$g_{11}h_{11},g_{11}h_{22},g_{22}h_{11},g_{22}h_{22}$; the first three
-equal to $1$ force $h_{11}=h_{22}$ and $g_{11}=g_{22}$, so the fourth is
-$1$, not $2$.
+\jpart{a} \emph{Step 1: the definition.} Let $a_1,\dots,a_m$ and $b_1,\dots,b_n$ be
+orthonormal bases of $V$ and $W$. The vectors $a_i\otimes b_j$ form a basis of
+$V\otimes W$ (Theorem~3.3.1). For $s=\sum_{i,j}s_{ij}\,a_i\otimes b_j$ and
+$t=\sum_{i,j}t_{ij}\,a_i\otimes b_j$ let
+\[
+  \inner st=\sum_{i,j}\conj{s_{ij}}\,t_{ij}.
+\]
+This is the dot product of the coordinate vectors, so it is an inner product.
 
+\emph{Step 2: the formula.} Let $v_1=\sum_ic_ia_i$, $v_2=\sum_id_ia_i$,
+$w_1=\sum_jf_jb_j$, $w_2=\sum_jg_jb_j$. Then
+$v_1\otimes w_1=\sum_{i,j}c_if_j\,a_i\otimes b_j$ and
+$v_2\otimes w_2=\sum_{i,j}d_ig_j\,a_i\otimes b_j$. Hence
+\[
+  \inner{v_1\otimes w_1}{v_2\otimes w_2}=\sum_{i,j}\conj{c_if_j}\,d_ig_j
+  =\Bigl(\sum_i\conj{c_i}d_i\Bigr)\Bigl(\sum_j\conj{f_j}g_j\Bigr)
+  =\inner{v_1}{v_2}\inner{w_1}{w_2}.
+\]
+
+\jpart{b} Let $\norm\cdot$ be the norm of an inner product that comes from (a), with
+norms $\norm\cdot_V$ and $\norm\cdot_W$ on the factors. Then
+$\norm{e_i\otimes e_j}=\norm{e_i}_V\norm{e_j}_W$, so
+\[
+  \norm{e_1\otimes e_1}\,\norm{e_2\otimes e_2}
+  =\norm{e_1\otimes e_2}\,\norm{e_2\otimes e_1}.
+\]
+The inner product $\inner st=s_{11}t_{11}+s_{12}t_{12}+s_{21}t_{21}+2s_{22}t_{22}$
+violates this equality: the left side is $1\cdot\sqrt2$ and the right side is
+$1$. So it does not come from inner products on the two factors.
+
+\Needspace{12\baselineskip}
 \subsection*{Section 3.A}
 
-Johnston's Choi matrix puts the output first,
-$C_\Phi=\sum_{i,j}\Phi(E_{i,j})\otimes E_{i,j}$, and his operator-sum
-representations read $\Phi(X)=\sum_iA_iXB_i^T$. Other sources use
-$\sum_{i,j}E_{i,j}\otimes\Phi(E_{i,j})$; the two differ by a swap, which
-changes no eigenvalue. The tool used throughout is Theorem~3.A.6:
-$\Phi$ is completely positive if and only if $C_\Phi$ is positive
-semidefinite, if and only if $\Phi(X)=\sum_iA_iXA_i^*$.
+Three facts of the section are used throughout.
+\begin{itemize}
+  \item The Choi matrix of $\Phi\colon\mathcal M_n\to\mathcal M_m$ is
+        $C_\Phi=\sum_{i,j}\Phi(E_{i,j})\otimes E_{i,j}$, with the output in the
+        first factor. (Other texts use $\sum_{i,j}E_{i,j}\otimes\Phi(E_{i,j})$,
+        which has the same eigenvalues.) The map $\Phi\mapsto C_\Phi$ is linear and
+        bijective.
+  \item Every $\Phi$ has an operator-sum representation
+        $\Phi(X)=\sum_jA_jXB_j\tp$ (Corollary~3.A.4).
+  \item Theorem~3.A.6: $\Phi$ is completely positive if and only if $C_\Phi$ is
+        positive semidefinite, and if and only if
+        $\Phi(X)=\sum_jA_jXA_j^*$ for some matrices $A_j$.
+\end{itemize}
 
 \solvedbyjohnston{481}{3.A.1(a, c), 3.A.2, 3.A.4, 3.A.5, 3.A.7, 3.A.8,
 3.A.12--3.A.16, 3.A.18, 3.A.19, 3.A.22}
 
 \begin{joexercise}{3.A.1}{part (b)}
-True or false? If $\Phi:\mathcal M_n(\C)\to\mathcal M_n(\C)$ is
+True or false? If $\Phi\colon\mathcal M_n(\C)\to\mathcal M_m(\C)$ is
 Hermiticity-preserving, then $\Phi^*=\Phi$.
 \end{joexercise}
 \solutionhead
-False for $n\ge2$. The map $\Phi(X)=E_{1,2}XE_{2,1}$ has the form
-$AXA^*$, so it is Hermiticity-preserving, and $\Phi^*(Y)=E_{2,1}YE_{1,2}$.
-But $\Phi(E_{2,2})=E_{1,1}$ while $\Phi^*(E_{2,2})=O$.
+False. For $m\ne n$ the maps $\Phi$ and $\Phi^*$ do not even act on the same space.
+For $m=n=2$ let
+\[
+  \Phi(X)=E_{1,2}XE_{2,1}=x_{22}E_{1,1}.
+\]
+If $X$ is Hermitian, then $x_{22}$ is real, so $\Phi(X)$ is Hermitian. As
+$E_{2,1}=E_{1,2}^*$,
+\[
+  \inner{\Phi(X)}Y=\tr\bigl((E_{1,2}XE_{2,1})^*Y\bigr)
+  =\tr\bigl(X^*E_{2,1}YE_{1,2}\bigr),
+\]
+so $\Phi^*(Y)=E_{2,1}YE_{1,2}=y_{11}E_{2,2}$. Thus $\Phi(E_{2,2})=E_{1,1}$, but
+$\Phi^*(E_{2,2})=O$.
 
 \begin{joexercise}{3.A.3}{}
-$\Phi_p(X)=\tr(X)I+pX^T$ on $\mathcal M_n$ is completely positive if and
-only if $-1\le p\le1$.
+Let $n\ge2$ and $p\in\R$. Show that $\Psi_p(X)=\tr(X)I+pX\tp$ on $\mathcal M_n$ is
+completely positive if and only if $-1\le p\le1$.
 \end{joexercise}
 \solutionhead
-$C_{\Phi_p}=\sum_iI\otimes E_{i,i}+p\sum_{i,j}E_{j,i}\otimes E_{i,j}
-=I\otimes I+pW_{n,n}$, where $W_{n,n}$ is the swap matrix. For $n\ge2$ the
-swap has eigenvalues $1$ (on the symmetric subspace) and $-1$ (on the
-antisymmetric one), so $C_{\Phi_p}$ has eigenvalues $1+p$ and $1-p$, and
-it is positive semidefinite exactly when $-1\le p\le1$. (For $n=1$,
-$\Phi_p(x)=(1+p)x$, and only $p\ge-1$ is needed: the statement assumes
-$n\ge2$.)
+\emph{Step 1: the Choi matrix.} As $\tr(E_{i,j})$ is $1$ for $i=j$ and $0$
+otherwise,
+\[
+  C_{\Psi_p}=\sum_{i=1}^nI\otimes E_{i,i}+p\sum_{i,j=1}^nE_{j,i}\otimes E_{i,j}
+  =I\otimes I+pW_{n,n}.
+\]
+The second sum is the swap matrix, since it maps $e_i\otimes e_j$ to
+$e_j\otimes e_i$.
+
+\emph{Step 2: its eigenvalues.} For $n\ge2$ the eigenvalues of $W_{n,n}$ are $1$ and
+$-1$ (Exercise~3.1.19). So those of $C_{\Psi_p}$ are $1+p$ and $1-p$. The
+matrix is Hermitian; so it is positive semidefinite if and only if $1+p\ge0$ and
+$1-p\ge0$, that is, $-1\le p\le1$. By Theorem~3.A.6 this is the condition for
+$\Psi_p$ to be completely positive.
+
+(For $n=1$, $\Psi_p(x)=(1+p)x$, and the condition is only $p\ge-1$.)
 
 \begin{joexercise}{3.A.6}{}
-Every adjoint-preserving $\Phi:\mathcal M_n\to\mathcal M_m$ is a difference
-$\Psi_1-\Psi_2$ of completely positive maps.
+Show that every adjoint-preserving linear map
+$\Phi\colon\mathcal M_n\to\mathcal M_m$ is a difference $\Psi_1-\Psi_2$ of two
+completely positive maps.
 \end{joexercise}
 \solutionhead
-By Theorems 3.A.1 and 3.A.2, $C_\Phi$ is self-adjoint. The spectral
-decomposition splits it as $C_\Phi=P-N$, with $P$ and $N$ positive
-semidefinite (keep the positive, resp.\ the negative, eigenvalues). Since
-$\Phi\mapsto C_\Phi$ is a linear bijection, there are maps $\Psi_1$,
-$\Psi_2$ with $C_{\Psi_1}=P$, $C_{\Psi_2}=N$, both completely positive
-(Theorem 3.A.6), and $\Phi=\Psi_1-\Psi_2$.
+$C_\Phi$ is self-adjoint (Theorem~3.A.1 for $\F=\R$, Theorem~3.A.2 for
+$\F=\C$). By Exercise~2.2.16(a), $C_\Phi=P-N$ with $P$ and $N$ positive
+semidefinite.
+
+As $\Psi\mapsto C_\Psi$ is a bijection, there are linear maps $\Psi_1$, $\Psi_2$ with
+$C_{\Psi_1}=P$ and $C_{\Psi_2}=N$. They are completely positive by
+Theorem~3.A.6. By linearity, $C_{\Psi_1-\Psi_2}=P-N=C_\Phi$; hence
+$\Phi=\Psi_1-\Psi_2$.
 
 \begin{joexercise}{3.A.9}{}
-$\Phi$ is trace-preserving $\iff$ $\tr_1(C_\Phi)=I_n$ $\iff$
-$\sum_jB_j^TA_j=I_n$ whenever $\Phi(X)=\sum_jA_jXB_j^T$.
+$\Phi\colon\mathcal M_n\to\mathcal M_m$ is \emph{trace-preserving} if
+$\tr\Phi(X)=\tr X$ for all $X\in\mathcal M_n$. Show that these are equivalent:
+\par(i) $\Phi$ is trace-preserving;
+\par(ii) $\tr_1(C_\Phi)=I_n$;
+\par(iii) if $\Phi(X)=\sum_jA_jXB_j\tp$, then $\sum_jB_j\tp A_j=I_n$.
 \end{joexercise}
 \solutionhead
-$\tr_1(C_\Phi)=\sum_{i,j}\tr(\Phi(E_{i,j}))E_{i,j}$, while
-$I_n=\sum_{i,j}\tr(E_{i,j})E_{i,j}$. These agree if and only if
-$\tr\Phi(E_{i,j})=\tr E_{i,j}$ for all $i,j$, that is, if and only if
-$\Phi$ is trace-preserving. For (iii),
-$\tr\Phi(X)=\tr\bigl((\sum_jB_j^TA_j)X\bigr)$, and $\tr(MX)=\tr X$ for all
-$X$ if and only if $M=I_n$ (take $X=E_{i,j}$).
+\emph{(i) and (ii).} The partial trace is $\tr_1=\tr\otimes I_n$, so
+\[
+  \tr_1(C_\Phi)=\sum_{i,j}\tr\bigl(\Phi(E_{i,j})\bigr)E_{i,j}.
+\]
+This is $I_n$ if and only if $\tr\Phi(E_{i,j})$ is $1$ for $i=j$ and $0$ for
+$i\ne j$, that is, $\tr\Phi(E_{i,j})=\tr E_{i,j}$ for all $i,j$. By linearity this
+holds if and only if $\tr\Phi(X)=\tr X$ for all $X$.
+
+\emph{(i) and (iii).} Let $\Phi(X)=\sum_jA_jXB_j\tp$ and
+$M=\sum_jB_j\tp A_j$. As $\tr(A_jXB_j\tp)=\tr(B_j\tp A_jX)$,
+\[
+  \tr\Phi(X)=\tr(MX).
+\]
+If $M=I_n$, then $\Phi$ is trace-preserving. Conversely, if $\tr(MX)=\tr X$ for all
+$X$, take $X=E_{i,j}$: $m_{ji}=\tr(ME_{i,j})=\tr E_{i,j}$ is $1$ for $i=j$ and $0$
+otherwise. So $M=I_n$.
 
 \begin{joexercise}{3.A.10}{}
-(a) $C_{\Psi\circ\Phi}=(\Psi\otimes I)(C_\Phi)$.
-(b) $C_{\Phi\circ\Psi^*}=(I\otimes\overline\Psi)(C_\Phi)$.
+Let $\Phi,\Psi\colon\mathcal M_n\to\mathcal M_n$ be linear. Show that
+\jpart{a} $C_{\Psi\circ\Phi}=(\Psi\otimes I)(C_\Phi)$;
+\jpart{b} $C_{\Phi\circ\Psi^*}=(I\otimes\conj\Psi)(C_\Phi)$, where
+$\conj\Psi(X)=\conj{\Psi(\conj X)}$.
 \end{joexercise}
 \solutionhead
-(a) Apply $\Psi\otimes I$ to each term $\Phi(E_{i,j})\otimes E_{i,j}$.
-(b) The $(k,l)$-entry of $\Psi^*(E_{i,j})$ is
-$\inner{E_{k,l}}{\Psi^*(E_{i,j})}=\inner{\Psi(E_{k,l})}{E_{i,j}}
-=\conj{\Psi(E_{k,l})_{i,j}}$. Hence
+\jpart{a} By linearity,
 \[
-  C_{\Phi\circ\Psi^*}
-  =\sum_{k,l}\Phi(E_{k,l})\otimes\sum_{i,j}\conj{\Psi(E_{k,l})_{i,j}}\,
-  E_{i,j}
-  =\sum_{k,l}\Phi(E_{k,l})\otimes\overline\Psi(E_{k,l}),
+  (\Psi\otimes I)(C_\Phi)=\sum_{i,j}\Psi\bigl(\Phi(E_{i,j})\bigr)\otimes E_{i,j}
+  =C_{\Psi\circ\Phi}.
 \]
-since $E_{k,l}$ is real; this is $(I\otimes\overline\Psi)(C_\Phi)$.
+
+\jpart{b} \emph{Step 1: the entries of $\Psi^*(E_{i,j})$.} For any matrix $Z$, the
+entry $(k,l)$ is $\inner{E_{k,l}}Z=\tr(E_{k,l}^*Z)$. So the entry $(k,l)$ of
+$\Psi^*(E_{i,j})$ is
+\[
+  \inner{E_{k,l}}{\Psi^*(E_{i,j})}=\inner{\Psi(E_{k,l})}{E_{i,j}}
+  =\conj{\inner{E_{i,j}}{\Psi(E_{k,l})}}=\conj{\Psi(E_{k,l})_{ij}},
+\]
+the conjugate of the entry $(i,j)$ of $\Psi(E_{k,l})$. That is,
+$\Psi^*(E_{i,j})=\sum_{k,l}\conj{\Psi(E_{k,l})_{ij}}\,E_{k,l}$.
+
+\emph{Step 2: the Choi matrix.}
+\begin{align*}
+  C_{\Phi\circ\Psi^*}&=\sum_{i,j}\Phi\bigl(\Psi^*(E_{i,j})\bigr)\otimes E_{i,j}
+  =\sum_{k,l}\Phi(E_{k,l})\otimes\sum_{i,j}\conj{\Psi(E_{k,l})_{ij}}\,E_{i,j}\\
+  &=\sum_{k,l}\Phi(E_{k,l})\otimes\conj{\Psi(E_{k,l})}
+  =\sum_{k,l}\Phi(E_{k,l})\otimes\conj\Psi(E_{k,l})
+  =(I\otimes\conj\Psi)(C_\Phi).
+\end{align*}
+The fourth equality uses that $E_{k,l}$ is real.
 
 \begin{joexercise}{3.A.11}{}
-$\Phi$ is completely positive if and only if $T\circ\Phi\circ T$ is.
+Let $T$ be the transpose map. Show that $\Phi\colon\mathcal M_n\to\mathcal M_m$ is
+completely positive if and only if $T\circ\Phi\circ T$ is.
 \end{joexercise}
 \solutionhead
-If $\Phi(X)=\sum_iA_iXA_i^*$, then
-$(T\circ\Phi\circ T)(X)=\sum_i(A_iX^TA_i^*)^T=\sum_i\conj{A_i}X
-\conj{A_i}^*$, which is completely positive by Theorem 3.A.6. The converse
-follows since $T\circ(T\circ\Phi\circ T)\circ T=\Phi$.
+\emph{If $\Phi$ is completely positive}, then $\Phi(X)=\sum_jA_jXA_j^*$
+(Theorem~3.A.6). As $(A_j^*)\tp=\conj{A_j}$ and $A_j\tp=(\conj{A_j})^*$,
+\[
+  (T\circ\Phi\circ T)(X)=\sum_j(A_jX\tp A_j^*)\tp
+  =\sum_j\conj{A_j}\,X\,(\conj{A_j})^*.
+\]
+By Theorem~3.A.6 this map is completely positive.
+
+\emph{Conversely}, let $T\circ\Phi\circ T$ be completely positive. The first part,
+applied to this map, says that $T\circ(T\circ\Phi\circ T)\circ T=\Phi$ is completely
+positive, since $T\circ T$ is the identity.
 
 \begin{joexercise}{3.A.17}{}
-For a linear form $f:\mathcal M_n(\F)\to\F$ the following are equivalent:
-(i) $f$ is positive; (ii) $f$ is completely positive; (iii)
-$f(X)=\tr(AX)$ for some positive semidefinite $A$.
+Let $\F=\R$ or $\C$, and let $f\colon\mathcal M_n(\F)\to\F$ be a linear form, seen
+as a map into $\mathcal M_1(\F)$. Show that these are equivalent:
+\par(i) $f$ is positive;
+\par(ii) $f$ is completely positive;
+\par(iii) there is a positive semidefinite $A\in\mathcal M_n(\F)$ with
+$f(X)=\tr(AX)$ for all $X$.
 \end{joexercise}
 \solutionhead
-(iii)$\Rightarrow$(ii): $C_f=\sum_{i,j}\tr(AE_{i,j})E_{i,j}
-=\sum_{i,j}a_{j,i}E_{i,j}=A^T$, which is positive semidefinite.
-(ii)$\Rightarrow$(i) is immediate. (i)$\Rightarrow$(iii): every linear
-form is $f(X)=\tr(AX)$ for a unique $A$ (namely $A=C_f^T$). Positivity
-gives $v^*Av=\tr(Avv^*)=f(vv^*)\ge0$ for all $v$. Over $\C$ this already
-makes $A$ positive semidefinite. Over $\R$, adjoint-preservation means
-$f(X^T)=f(X)$, so $\tr(A^TX)=\tr(AX)$ for all $X$, hence $A=A^T$, and
-again $A$ is positive semidefinite.
+Every linear form is $f(X)=\tr(AX)$ for exactly one matrix $A$: as
+$\tr(AE_{i,j})=a_{ji}$, it is the matrix with $a_{ji}=f(E_{i,j})$. So
+\begin{equation}
+  C_f=\sum_{i,j}f(E_{i,j})E_{i,j}=\sum_{i,j}a_{ji}E_{i,j}=A\tp.
+  \label{jo3:eq:form-choi}
+\end{equation}
+
+\emph{(iii) implies (ii).} If $A$ is positive semidefinite, then so is $A\tp$: for
+every $v$, $v^*A\tp v$ is a $1\times1$ matrix, equal to its transpose
+$v\tp A\conj v=(\conj v)^*A\conj v\ge0$. So $C_f$ is positive semidefinite, and $f$
+is completely positive (Theorem~3.A.6).
+
+\emph{(ii) implies (i).} Take $k=1$ in the definition of complete positivity.
+
+\emph{(i) implies (iii).} Let $f$ be positive. By definition $f$ is
+adjoint-preserving, so $C_f$ is self-adjoint (Theorems 3.A.1 and 3.A.2). By
+\eqref{jo3:eq:form-choi}, $A$ is self-adjoint. For every $v\in\F^n$ the matrix
+$vv^*$ is positive semidefinite, so
+\[
+  v^*Av=\tr(v^*Av)=\tr(Avv^*)=f(vv^*)\ge0.
+\]
+Hence $A$ is positive semidefinite.
 
 \begin{joexercise}{3.A.20}{}
-For a skew-symmetric unitary $U\in\mathcal M_n(\C)$, the map
-$\Phi_U(X)=\tr(X)I-X-UX^TU^*$ is positive.
+Let $U\in\mathcal M_n(\C)$ be skew-symmetric ($U\tp=-U$) and unitary. Show that
+$\Phi_U(X)=\tr(X)I-X-UX\tp U^*$ is a positive map on $\mathcal M_n(\C)$.
 \end{joexercise}
 \solutionhead
-$\Phi_U$ is adjoint-preserving, since $(UX^TU^*)^*=U(X^*)^TU^*$. It
-suffices to show that $\Phi_U(xx^*)$ is positive semidefinite for unit
-vectors $x$. Let $y=U\conj x$, a unit vector. Then
-$\Phi_U(xx^*)=I-xx^*-yy^*$, and $x\cdot y=\conj x^TU\conj x=0$ because
-$z^TUz=0$ for every $z$ when $U^T=-U$. So $\{x,y\}$ is orthonormal,
-$xx^*+yy^*$ is the orthogonal projection onto $\spn(x,y)$, and $I$ minus
-a projection is positive semidefinite.
+\emph{Step 1: it suffices to take $X=xx^*$ with $\norm x=1$.} A positive
+semidefinite $X$ is a sum $\sum_k\lambda_kx_kx_k^*$ with $\lambda_k\ge0$ and unit
+vectors $x_k$ (spectral decomposition). As $\Phi_U$ is linear,
+$\Phi_U(X)=\sum_k\lambda_k\Phi_U(x_kx_k^*)$; and a sum of positive semidefinite
+matrices with coefficients $\ge0$ is positive semidefinite. (Over $\C$ nothing
+more has to be checked: Exercise~3.A.13(a).)
+
+\emph{Step 2: compute $\Phi_U(xx^*)$.} Let $y=U\conj x$, a unit vector, as $U$ is
+unitary and $\norm{\conj x}=1$. We have $(xx^*)\tp=\conj x\,\conj x^{\,*}$, so
+$U(xx^*)\tp U^*=yy^*$ and
+\[
+  \Phi_U(xx^*)=I-xx^*-yy^*.
+\]
+
+\emph{Step 3: $x$ and $y$ are orthogonal.} The number
+$x\cdot y=x^*U\conj x=\conj x\tp U\conj x$ is a $1\times1$ matrix, equal to its
+transpose $\conj x\tp U\tp\conj x=-\conj x\tp U\conj x$. So it is $0$.
+
+\emph{Step 4: conclusion.} $x,y$ is an orthonormal list; hence
+$Q=xx^*+yy^*$ is the orthogonal projection onto $\spn\{x,y\}$
+(Theorem~1.4.10). Then $I-Q$ is an orthogonal projection, with eigenvalues $0$
+and $1$; therefore $\Phi_U(xx^*)=I-Q$ is positive semidefinite.
 
 \begin{joexercise}{3.A.21}{}
-For the map $\Phi:\mathcal M_2\to\mathcal M_4$ given in Johnston:
-(a) $\Phi$ is positive; (b) construct $C_\Phi$; (c) $\Phi$ is not
-completely positive.
+Let $\Phi\colon\mathcal M_2\to\mathcal M_4$ be the linear map
+\[
+  \Phi(X)=\tr(X)I_4-\begin{bmatrix}0&0&x_{12}&\tr(X)/2\\0&0&x_{21}&x_{12}\\
+  x_{21}&x_{12}&0&0\\\tr(X)/2&x_{21}&0&0\end{bmatrix}.
+\]
+\jpart{a} Show that $\Phi$ is positive.
+\jpart{b} Construct $C_\Phi$.
+\jpart{c} Show that $\Phi$ is not completely positive.
 \end{joexercise}
 \solutionhead
-(a) Write $t=\tr X$. One checks entry by entry that
-$\Phi(X^*)=\Phi(X)^*$. If $X$ is positive semidefinite, then
-$x_{1,1},x_{2,2}\ge0$ and
-$\abs{x_{1,2}}=\abs{x_{2,1}}\le\sqrt{x_{1,1}x_{2,2}}\le t/2$. Every
-diagonal entry of $\Phi(X)$ is $t$, and the off-diagonal moduli in each
-row add up to at most $t/2+t/2=t$. So the Hermitian matrix $\Phi(X)$ is
-diagonally dominant with nonnegative diagonal, hence positive
-semidefinite (Gershgorin discs).
+\jpart{a} \emph{Adjoint-preserving.} Replacing $X$ by $X^*$ replaces $x_{12}$ by
+$\conj{x_{21}}$, $x_{21}$ by $\conj{x_{12}}$ and $\tr X$ by $\conj{\tr X}$. The
+matrix in the definition is then replaced by its adjoint, as one sees entry by
+entry. So $\Phi(X^*)=\Phi(X)^*$.
 
-(b) With dots for zeros (computed by machine),
+\emph{Positive.} Let $X$ be positive semidefinite and $t=\tr X=x_{11}+x_{22}$. As
+$\det X\ge0$ and $x_{21}=\conj{x_{12}}$,
+\[
+  \abs{x_{12}}=\abs{x_{21}}\le\sqrt{x_{11}x_{22}}\le\frac{x_{11}+x_{22}}2
+  =\frac t2.
+\]
+The diagonal entries of $\Phi(X)$ are $t$. In each row there are two other non-zero
+entries, whose absolute values add up to at most $\frac t2+\frac t2=t$. So the
+self-adjoint matrix $\Phi(X)$ is diagonally dominant with a non-negative
+diagonal; therefore it is positive semidefinite (Theorem~2.2.9(a)).
+
+\jpart{b} With $M_{i,j}=\Phi(E_{i,j})$,
+\begin{gather*}
+  M_{1,1}=M_{2,2}=\begin{bmatrix}1&0&0&-1/2\\0&1&0&0\\0&0&1&0\\-1/2&0&0&1
+  \end{bmatrix},\\
+  M_{1,2}=\begin{bmatrix}0&0&-1&0\\0&0&0&-1\\0&-1&0&0\\0&0&0&0\end{bmatrix},
+  \qquad
+  M_{2,1}=\begin{bmatrix}0&0&0&0\\0&0&-1&0\\-1&0&0&0\\0&-1&0&0\end{bmatrix}.
+\end{gather*}
+
+\Needspace{13\baselineskip}
+The block $(r,s)$ of $C_\Phi=\sum_{i,j}M_{i,j}\otimes E_{i,j}$ is the $2\times2$
+matrix with the entries $(r,s)$ of the four matrices $M_{i,j}$:
 \[
   C_\Phi=\begin{bmatrix}
-  1&\cdot&\cdot&\cdot&\cdot&-1&-\frac12&\cdot\\
-  \cdot&1&\cdot&\cdot&\cdot&\cdot&\cdot&-\frac12\\
-  \cdot&\cdot&1&\cdot&\cdot&\cdot&\cdot&-1\\
-  \cdot&\cdot&\cdot&1&-1&\cdot&\cdot&\cdot\\
-  \cdot&\cdot&\cdot&-1&1&\cdot&\cdot&\cdot\\
-  -1&\cdot&\cdot&\cdot&\cdot&1&\cdot&\cdot\\
-  -\frac12&\cdot&\cdot&\cdot&\cdot&\cdot&1&\cdot\\
-  \cdot&-\frac12&-1&\cdot&\cdot&\cdot&\cdot&1
+  1&0&0&0&0&-1&-\frac12&0\\
+  0&1&0&0&0&0&0&-\frac12\\
+  0&0&1&0&0&0&0&-1\\
+  0&0&0&1&-1&0&0&0\\
+  0&0&0&-1&1&0&0&0\\
+  -1&0&0&0&0&1&0&0\\
+  -\frac12&0&0&0&0&0&1&0\\
+  0&-\frac12&-1&0&0&0&0&1
   \end{bmatrix}.
 \]
 
-(c) For $v=2e_1+2e_6+e_7\in\F^8$, $v^*C_\Phi v=4+4+1-8-2=-1<0$, so
-$C_\Phi$ is not positive semidefinite. (Its eigenvalues are $0$, $1$, $1$,
-$2$, $1\pm\sqrt5/2$, each of the last two twice.)
+\jpart{c} Let $v=2e_1+2e_6+e_7\in\F^8$. The rows 1, 6, 7 of $C_\Phi$ give
+\begin{align*}
+  v^*C_\Phi v&=2^2+2^2+1^2+2\cdot(2\cdot2)(-1)+2\cdot(2\cdot1)
+  \Bigl(-\frac12\Bigr)\\
+  &=9-8-2=-1<0.
+\end{align*}
+So $C_\Phi$ is not positive semidefinite; therefore $\Phi$ is not completely
+positive (Theorem~3.A.6).
 
+\Needspace{12\baselineskip}
 \subsection*{Section 3.B}
+
+$\mathcal{HP}_n^p$ is the space of the homogeneous polynomials of degree $p$ in
+$n$ variables (Exercise~1.1.9). A polynomial $f$ with real values is
+\emph{positive semidefinite} if $f(x)\ge0$ for all $x\in\R^n$.
 
 \solvedbyjohnston{482}{3.B.1(a, c, e, g), 3.B.2(a, c), 3.B.3(a, c, e),
 3.B.5--3.B.11}
 
-All the identities below were checked by expanding them by machine.
-
 \begin{joexercise}{3.B.1}{the other parts}
 Write as a linear combination of powers of linear forms:
-(b) $2x^2+2y^2-3z^2-4xy+6xz+6yz$; (d) $7x^3+3x^2y+15xy^2$;
-(f) $6xyz-x^3-y^3-z^3$; (h) $x^2y^2$.
+\jpart{b} $2x^2+2y^2-3z^2-4xy+6xz+6yz$;
+\jpart{d} $7x^3+3x^2y+15xy^2$;
+\jpart{f} $6xyz-x^3-y^3-z^3$;
+\jpart{h} $x^2y^2$.
 \end{joexercise}
 \solutionhead
-(b) Complete the squares, first in $x-y$, then in $x+y$:
-$2(x-y)^2+3(x+y)^2-3(x+y-z)^2$.
-(d) Try $ax^3+by^3+c(x+y)^3+d(x-y)^3$ and match coefficients:
-$c-d=1$ and $c+d=5$ give $2x^3-y^3+3(x+y)^3+2(x-y)^3$.
-(f) Since $(x+y+z)^3-(-x+y+z)^3-(x-y+z)^3-(x+y-z)^3=24xyz$,
-\begin{multline*}
-  6xyz-x^3-y^3-z^3\\
-  =\tfrac14\bigl((x+y+z)^3-(-x+y+z)^3-(x-y+z)^3-(x+y-z)^3\bigr)
+\jpart{b} \emph{Complete the squares.} The terms without $z$ are
+$2x^2-4xy+2y^2=2(x-y)^2$. The others are
+\[
+  -3z^2+6(x+y)z=-3\bigl(z-(x+y)\bigr)^2+3(x+y)^2.
+\]
+So the form is $2(x-y)^2+3(x+y)^2-3(x+y-z)^2$.
+
+\jpart{d} As in Example~3.B.1, we look for $a,b,c,d$ with
+\begin{align*}
+  7x^3+3x^2y+15xy^2&=ax^3+by^3+c(x+y)^3+d(x-y)^3\\
+  &=(a+c+d)x^3+3(c-d)x^2y+3(c+d)xy^2+(b+c-d)y^3.
+\end{align*}
+The coefficients give $c-d=1$ and $c+d=5$, so $c=3$, $d=2$; then $a=7-5=2$ and
+$b=-1$. The result is
+\[
+  2x^3-y^3+3(x+y)^3+2(x-y)^3.
+\]
+
+\jpart{f} \emph{Step 1: the product $xyz$.} We have
+\begin{equation}
+  (x+y+z)^3-(-x+y+z)^3-(x-y+z)^3-(x+y-z)^3=24xyz.\label{jo3:eq:xyz}
+\end{equation}
+Indeed, in $(\alpha x+\beta y+\gamma z)^3$ with signs $\alpha,\beta,\gamma$, the
+coefficients of $x^3$, $x^2y$ and $xyz$ are $\alpha$, $3\beta$ and
+$6\alpha\beta\gamma$ (as $\alpha^2=\beta^2=\gamma^2=1$). In the left side of
+\eqref{jo3:eq:xyz} the coefficients are therefore
+\begin{align*}
+  x^3&:\ 1-(-1)-1-1=0,\qquad\qquad x^2y:\ 3\bigl(1-1-(-1)-1\bigr)=0,\\
+  xyz&:\ 6\bigl(1-(-1)-(-1)-(-1)\bigr)=24.
+\end{align*}
+The left side does not change when the variables are exchanged, so the
+coefficients of the other terms are $0$ too.
+
+\emph{Step 2.} As $6xyz=\frac14\cdot24xyz$, the polynomial
+$6xyz-x^3-y^3-z^3$ is
+\[
+  \frac14(x+y+z)^3-\frac14(-x+y+z)^3-\frac14(x-y+z)^3-\frac14(x+y-z)^3
   -x^3-y^3-z^3.
-\end{multline*}
-(h) $(x+y)^4+(x-y)^4=2x^4+12x^2y^2+2y^4$, so
-$x^2y^2=\frac1{12}\bigl((x+y)^4+(x-y)^4\bigr)-\frac16(x^4+y^4)$.
+\]
+
+\jpart{h} In $(x+y)^4+(x-y)^4=2x^4+12x^2y^2+2y^4$ the odd powers of $y$ cancel.
+Hence
+\[
+  x^2y^2=\frac1{12}(x+y)^4+\frac1{12}(x-y)^4-\frac16x^4-\frac16y^4.
+\]
 
 \begin{joexercise}{3.B.2}{the other parts}
-Write as a linear combination of vectors $v^{\otimes p}$:
-(b) $(1,3,-1,3,-3,3,-1,3,1)\in\mathcal S_3^2$;
-(d) $(2,0,0,4,0,4,4,6,0,4,4,6,4,6,6,8)\in\mathcal S_2^4$.
+Write as a linear combination of vectors of the form $v^{\otimes p}$:
+\jpart{b} $(1,3,-1,3,-3,3,-1,3,1)\in\mathcal S_3^2$;
+\jpart{d} $(2,0,0,4,0,4,4,6,0,4,4,6,4,6,6,8)\in\mathcal S_2^4$.
 \end{joexercise}
 \solutionhead
-(b) This is the symmetric matrix
-$\begin{bsmallmatrix}1&3&-1\\3&-3&3\\-1&3&1\end{bsmallmatrix}$, and
-symmetric Gaussian elimination (pivots $1$, $-12$, $3$) gives
+\jpart{b} The vector contains the entries, row after row, of the symmetric matrix
 \[
-  (1,3,-1)^{\otimes2}-3\,(0,2,-1)^{\otimes2}+3\,e_3^{\otimes2}.
+  S=\begin{bmatrix}1&3&-1\\3&-3&3\\-1&3&1\end{bmatrix},
 \]
-(d) The entry of a vector in $\mathcal S_2^4$ depends only on how many of
-the four indices equal $2$; here it is $w_k=2,0,4,6,8$ for $k=0,\dots,4$.
-For $v=(a,b)$, $v^{\otimes4}$ has $w_k=a^{4-k}b^k$. Matching these five
-numbers with $v\in\{e_1,e_2,e_1+e_2,e_1-e_2,e_1+2e_2\}$ is a linear system
-with solution
+and $v^{\otimes2}$ those of $vv\tp$. So we write $S$ as a combination of matrices
+$vv\tp$, that is, we complete the squares in its quadratic form:
+\begin{align*}
+  q&=x^2-3y^2+z^2+6xy-2xz+6yz\\
+  &=(x+3y-z)^2-12y^2+12yz=(x+3y-z)^2-3(2y-z)^2+3z^2.
+\end{align*}
+Hence the vector is
+$(1,3,-1)^{\otimes2}-3\,(0,2,-1)^{\otimes2}+3\,(0,0,1)^{\otimes2}$.
+
+\jpart{d} \emph{Step 1: five numbers.} The entry of a vector of $\mathcal S_2^4$ at
+$e_{j_1}\otimes e_{j_2}\otimes e_{j_3}\otimes e_{j_4}$ depends only on the number
+$k$ of the indices equal to $2$. Here the entries are
 \[
-  e_1^{\otimes4}-8e_2^{\otimes4}-(e_1+e_2)^{\otimes4}+(e_1-e_2)^{\otimes4}
-  +(e_1+2e_2)^{\otimes4}.
+  c_0=2,\quad c_1=0,\quad c_2=4,\quad c_3=6,\quad c_4=8.
+\]
+For $v=(a,b)$, $v^{\otimes4}$ has the entries $a^{4-k}b^k$.
+
+\emph{Step 2: a linear system.} We try the vectors $(1,0)$, $(0,1)$, $(1,1)$,
+$(1,-1)$, $(1,2)$ with coefficients $\alpha,\beta,\gamma,\delta,\epsilon$:
+\[
+  \begin{gathered}
+  \alpha+\gamma+\delta+\epsilon=2,\qquad\gamma-\delta+2\epsilon=0,\qquad
+  \gamma+\delta+4\epsilon=4,\\
+  \gamma-\delta+8\epsilon=6,\qquad\beta+\gamma+\delta+16\epsilon=8.
+  \end{gathered}
+\]
+The second and the fourth equation give $6\epsilon=6$, so $\epsilon=1$ and
+$\gamma-\delta=-2$. The third gives $\gamma+\delta=0$. So $\gamma=-1$,
+$\delta=1$, and then $\alpha=1$, $\beta=-8$.
+
+\emph{Step 3: the result.}
+\[
+  (1,0)^{\otimes4}-8\,(0,1)^{\otimes4}-(1,1)^{\otimes4}+(1,-1)^{\otimes4}
+  +(1,2)^{\otimes4}.
 \]
 
 \begin{joexercise}{3.B.3}{the other parts}
-True or false? (b) A nonzero positive semidefinite $f\in\mathcal
-H\mathcal P_n^p(\R)$ has even degree $p$. (d) Every positive semidefinite
-polynomial in $\mathcal H\mathcal P_3^4(\R)$ is a sum of squares of
-polynomials.
+True or false?
+\jpart{b} If $f\in\mathcal{HP}_n^p(\R)$ is non-zero and positive semidefinite,
+then $p$ is even.
+\jpart{d} Every positive semidefinite polynomial in $\mathcal{HP}_3^6(\R)$ is a sum
+of squares of polynomials.
 \end{joexercise}
 \solutionhead
-(b) True. For odd $p$, $f(-x)=-f(x)$, so $f\ge0$ forces $f(x)=0$ on all of
-$\R^n$, and a polynomial vanishing on $\R^n$ is zero.
-(d) True, but hard: this is Hilbert's theorem on ternary quartics, which
-Johnston quotes without proof after his Theorem 3.B.2.
+\jpart{b} True. Let $p$ be odd and $f\ge0$ on $\R^n$. For every $x$,
+$f(-x)=(-1)^pf(x)=-f(x)$. As both $f(x)$ and $-f(x)=f(-x)$ are $\ge0$, $f(x)=0$. So
+$f$ is the zero polynomial.
+
+\jpart{d} False. In Example~3.B.4 Johnston shows that
+\[
+  f(x,y,z)=x^2y^4+y^2z^4+z^2x^4-3x^2y^2z^2
+\]
+is positive semidefinite, but not a sum of squares of polynomials. It has $3$
+variables and degree $6$.
 
 \begin{joexercise}{3.B.4}{}
-The dimension of $\mathcal P_n^p$, the polynomials of degree at most $p$
-in $n$ variables.
+Compute the dimension of $\mathcal P_n^p$, the space of the polynomials of degree at
+most $p$ in $n$ variables.
 \end{joexercise}
 \solutionhead
-$\binom{n+p}{p}$. The monomials $x_1^{k_1}\cdots x_n^{k_n}$ with
-$k_1+\dots+k_n\le p$ form a basis. Setting $k_0=p-(k_1+\dots+k_n)$, they
-correspond to the solutions of $k_0+\dots+k_n=p$ in nonnegative integers,
-and there are $\binom{p+n}{n}$ of these (stars and bars: place $n$ bars
-among $p+n$ slots).
+The dimension is $\binom{n+p}p$.
+
+\emph{Step 1: a basis.} The monomials $x_1^{k_1}\cdots x_n^{k_n}$ with
+$k_1+\dots+k_n\le p$ are a basis of $\mathcal P_n^p$.
+
+\emph{Step 2: make them homogeneous.} Multiplying such a monomial by $x_0^{k_0}$ with
+$k_0=p-(k_1+\dots+k_n)$ gives a monomial of degree exactly $p$ in the $n+1$
+variables $x_0,\dots,x_n$. Every monomial of degree $p$ in these variables comes
+from exactly one monomial of Step~1 (put $x_0=1$). So
+\[
+  \dim\mathcal P_n^p=\dim\mathcal{HP}_{n+1}^p=\binom{(n+1)+p-1}p=\binom{n+p}p.
+\]
+
+\emph{Example.} For $n=2$, $p=2$, the $\binom42=6$ monomials are
+$1,x,y,x^2,xy,y^2$.
 
 \begin{joexercise}{3.B.12}{}
-The tensor $W\in(\C^2)^{\otimes3}$ of Example 3.3.4 has symmetric tensor
-rank $3$.
+Show that the tensor $\omega\in(\C^2)^{\otimes3}$ of Example~3.3.4, formula
+\eqref{jo3:eq:w}, has symmetric tensor rank $3$.
 \end{joexercise}
 \solutionhead
-$\operatorname{rank}^S W\ge\operatorname{rank}W=3$. In the other
-direction, the terms of $(e_1+e_2)^{\otimes3}-(e_1-e_2)^{\otimes3}$ that
-survive are those with an odd number of factors $e_2$, so
-\[
-  W=\tfrac12(e_1+e_2)^{\otimes3}-\tfrac12(e_1-e_2)^{\otimes3}
-  -e_2^{\otimes3}.
-\]
-(This is the identity $3x^2y=\frac12\bigl((x+y)^3-(x-y)^3\bigr)-y^3$.)
+\emph{At least $3$.} The symmetric tensor rank is never smaller than the tensor rank
+(Remark~3.B.1), and $\rank\omega=3$.
 
+\emph{At most $3$.} Expanding $(e_1+e_2)^{\otimes3}-(e_1-e_2)^{\otimes3}$, the terms
+with an even number of factors $e_2$ cancel, and those with an odd number are
+doubled. So the difference is $2\omega+2e_2^{\otimes3}$. Hence
+\[
+  \omega=\frac12(e_1+e_2)^{\otimes3}-\frac12(e_1-e_2)^{\otimes3}
+  -e_2^{\otimes3},
+\]
+a combination of three vectors $v^{\otimes3}$. (For polynomials this is
+$3x^2y=\frac12(x+y)^3-\frac12(x-y)^3-y^3$.)
+
+\Needspace{12\baselineskip}
 \subsection*{Section 3.C}
 
-Two facts carry most of these exercises. Schur complements
-(Section~2.B): for invertible $P\succ O$,
-$\begin{bsmallmatrix}P&B\\B^*&D\end{bsmallmatrix}\succeq O$ if and only
-if $D-B^*P^{-1}B\succeq O$. Weak duality (Theorem 3.C.1): every feasible
-point of the dual bounds the primal.
+In this section $A\succeq B$ means that $A$ and $B$ are Hermitian and that $A-B$ is
+positive semidefinite; $A\succ O$ that $A$ is positive definite. Two facts are used
+several times.
+\begin{itemize}
+  \item \emph{Schur complements} (Theorem~2.B.4). For $P\succ O$,
+        \begin{equation}
+          \begin{bmatrix}P&B\\B^*&D\end{bmatrix}\succeq O\qquad
+          \text{if and only if}\qquad D\succeq B^*P^{-1}B.
+          \label{jo3:eq:schur}
+        \end{equation}
+  \item \emph{Congruence} (Exercise~3.C.1(f)). If $A\succeq B$, then
+        $PAP^*\succeq PBP^*$ for every matrix $P$ of a suitable size.
+\end{itemize}
 
 \solvedbyjohnston{483}{3.C.1, 3.C.2(a, c, e), 3.C.3--3.C.5, 3.C.7--3.C.9,
 3.C.12, 3.C.14, 3.C.15, 3.C.17, 3.C.18}
 
 \begin{joexercise}{3.C.2}{the other parts}
-True or false? (b) Every semidefinite program is a linear program.
-(d) If an SDP is unbounded, its dual is infeasible.
+True or false?
+\jpart{b} Every semidefinite program is a linear program.
+\jpart{d} If a semidefinite program is unbounded, then its dual is infeasible.
 \end{joexercise}
 \solutionhead
-(b) False. The feasible set of an LP is a polyhedron, but the constraint
-$\begin{bsmallmatrix}1&x\\x&y\end{bsmallmatrix}\succeq O$ cuts out
-$\{(x,y):y\ge x^2\}$, which is not one.
-(d) True: a dual feasible point $Y$ would bound the primal objective by
-$\tr(BY)$.
+\jpart{b} False. By \eqref{jo3:eq:schur}, the semidefinite constraint
+\[
+  \begin{bmatrix}1&x\\x&y\end{bmatrix}\succeq O
+\]
+says that $y\ge x^2$. Its feasible set is bounded by the parabola $y=x^2$. The
+feasible set of a linear program in $x$, $y$ is an intersection of finitely many
+half-planes, so its boundary lies in finitely many lines. But a line meets the
+parabola in at most two points, so finitely many lines do not contain it.
+
+\jpart{d} True. If the dual had a feasible point $Y$, then weak duality
+(Theorem~3.C.1) would give $\tr(CX)\le\tr(BY)$ for every feasible $X$ of the
+primal problem. So the primal problem would be bounded.
 
 \begin{joexercise}{3.C.6}{}
-For positive semidefinite $A\succeq B$: (a) $\sqrt A\succeq\sqrt B$ if $A$
-is positive definite; (b) the same when $A$ is only positive
-semidefinite.
+Let $A,B\in\mathcal M_n^H$ be positive semidefinite with $A\succeq B$. Show that
+\jpart{a} $\sqrt A\succeq\sqrt B$ if $A$ is positive definite;
+\jpart{b} $\sqrt A\succeq\sqrt B$ in general.
 \end{joexercise}
 \solutionhead
-(a) Step 1. Congruence by $A^{-1/2}$ (Exercise 3.C.1(f)) turns
-$B\preceq A$ into $A^{-1/2}BA^{-1/2}\preceq I$.
+\jpart{a} We write $A^{1/2}=\sqrt A$, $A^{1/4}=\sqrt{\sqrt A}$, and $A^{-1/2}$,
+$A^{-1/4}$ for their inverses. All these matrices are positive definite.
 
-Step 2. Put $M=\sqrt B\,A^{-1/2}$. Then $M^*M=A^{-1/2}BA^{-1/2}\preceq I$,
-so $\norm M\le1$ (operator norm), and every eigenvalue of $M$ has modulus
-at most $1$.
+\emph{Step 1: $M=\sqrt B\,A^{-1/2}$ has $\norm M\le1$.} Congruence by $A^{-1/2}$ turns
+$B\preceq A$ into
+\[
+  M^*M=A^{-1/2}BA^{-1/2}\preceq A^{-1/2}AA^{-1/2}=I.
+\]
+So $\norm{Mv}^2=v^*M^*Mv\le v^*v=\norm v^2$ for all $v$.
 
-Step 3. $N=A^{-1/4}\sqrt B\,A^{-1/4}$ satisfies $M=A^{1/4}NA^{-1/4}$, so
-$N$ is similar to $M$. As $N$ is positive semidefinite, its eigenvalues lie
+\emph{Step 2: $N=A^{-1/4}\sqrt B\,A^{-1/4}$ satisfies $N\preceq I$.} We have
+\[
+  A^{1/4}NA^{-1/4}=\sqrt B\,A^{-1/4}A^{-1/4}=\sqrt B\,A^{-1/2}=M,
+\]
+so $N$ and $M$ are similar and have the same eigenvalues. Those of $M$ have
+modulus at most $\norm M\le1$ (Exercise~2.3.8). The matrix $N$ is positive
+semidefinite, by congruence of $\sqrt B\succeq O$. So the eigenvalues of $N$ are
 in $[0,1]$, that is, $N\preceq I$.
 
-Step 4. Congruence by $A^{1/4}$ gives $\sqrt B=A^{1/4}NA^{1/4}\preceq
-A^{1/2}$.
+\emph{Step 3: conclusion.} Congruence by $A^{1/4}$ gives
+\[
+  \sqrt B=A^{1/4}NA^{1/4}\preceq A^{1/4}A^{1/4}=\sqrt A.
+\]
 
-(b) $A+\varepsilon I$ is positive definite and $A+\varepsilon I\succeq
-B$, so $\sqrt{A+\varepsilon I}\succeq\sqrt B$ by (a). Let $\varepsilon
-\to0$: the square root is continuous and the positive semidefinite cone is
-closed.
+\jpart{b} For $k\ge1$ let $A_k=A+\frac1kI$. This matrix is positive definite, and
+$A_k\succeq A\succeq B$. By (a), $\sqrt{A_k}\succeq\sqrt B$, that is, for every
+$v\in\C^n$
+\[
+  v^*\sqrt{A_k}\,v\ge v^*\sqrt B\,v.
+\]
+As $k\to\infty$, $A_k\to A$, so $\sqrt{A_k}\to\sqrt A$, because the principal square
+root is continuous (Johnston allows us to use this). The inequality passes to the
+limit: $v^*\sqrt A\,v\ge v^*\sqrt B\,v$ for all $v$. Hence
+$\sqrt A\succeq\sqrt B$.
 
 \begin{joexercise}{3.C.10}{}
-The SDP: minimize $\tr Y$ subject to
-$\begin{bsmallmatrix}I_m&A\\A^*&X\end{bsmallmatrix}\succeq O$,
-$\begin{bsmallmatrix}I_n&X\\X&Y\end{bsmallmatrix}\succeq O$,
-$X,Y\succeq O$, computes $\sigma_1^4+\dots+\sigma_r^4$.
+Let $A\in\mathcal M_{m,n}(\C)$ have the non-zero singular values
+$\sigma_1,\dots,\sigma_r$. Show that this semidefinite program in
+$X,Y\in\mathcal M_n^H$ has the optimal value $\sigma_1^4+\dots+\sigma_r^4$:
+\begin{align*}
+  \text{minimise}\quad&\tr Y\\
+  \text{subject to}\quad&\begin{bmatrix}I_m&A\\A^*&X\end{bmatrix}\succeq O,\quad
+  \begin{bmatrix}I_n&X\\X&Y\end{bmatrix}\succeq O,\quad X,Y\succeq O.
+\end{align*}
 \end{joexercise}
 \solutionhead
-By Schur complements, the constraints say exactly $X\succeq A^*A$ and
-$Y\succeq X^2$ (then $X,Y\succeq O$ hold automatically). For a feasible
-point, $\tr Y\ge\tr(X^2)\ge\tr\bigl((A^*A)^2\bigr)$, the second step by
-Exercise 3.C.5(b) applied to $X\succeq A^*A\succeq O$. The point
-$X=A^*A$, $Y=(A^*A)^2$ is feasible and attains this value, and
-$\tr\bigl((A^*A)^2\bigr)=\sum_i\sigma_i^4$, since $A^*A$ has eigenvalues
-$\sigma_i^2$.
+\emph{Step 1: the constraints.} By \eqref{jo3:eq:schur} they say that
+$X\succeq A^*A$ and $Y\succeq X^2$. (Then $X\succeq O$ and $Y\succeq O$ hold
+too.)
+
+\emph{Step 2: a lower bound.} Let $X$, $Y$ be feasible. From $Y-X^2\succeq O$ we get
+$\tr Y\ge\tr(X^2)$. From $X\succeq A^*A\succeq O$ and Exercise~3.C.5(b),
+$\tr(X^2)\ge\tr\bigl((A^*A)^2\bigr)$. The eigenvalues of $A^*A$ are
+$\sigma_1^2,\dots,\sigma_r^2$ and zeros, so
+\[
+  \tr Y\ge\tr\bigl((A^*A)^2\bigr)=\sigma_1^4+\dots+\sigma_r^4.
+\]
+
+\emph{Step 3: the bound is attained} at $X=A^*A$, $Y=(A^*A)^2$, which satisfy the
+constraints of Step~1.
 
 \begin{joexercise}{3.C.11}{}
-For positive semidefinite $A$, the SDP: maximize $\operatorname{Re}\tr X$
-subject to $\begin{bsmallmatrix}I&X\\X^*&A\end{bsmallmatrix}\succeq O$,
-computes $\tr\sqrt A$.
+Let $A\in\mathcal M_n^H$ be positive semidefinite. Show that this semidefinite
+program in $X\in\mathcal M_n(\C)$ has the optimal value $\tr\sqrt A$:
+\begin{align*}
+  \text{maximise}\quad&\Re(\tr X)\\
+  \text{subject to}\quad&\begin{bmatrix}I&X\\X^*&A\end{bmatrix}\succeq O.
+\end{align*}
 \end{joexercise}
 \solutionhead
-By Schur complements, the constraint says $X^*X\preceq A$. Then
-$\abs X=\sqrt{X^*X}\preceq\sqrt A$ by 3.C.6(b), and so
+\emph{Step 1: the constraint.} By \eqref{jo3:eq:schur} it says that
+$X^*X\preceq A$.
+
+\emph{Step 2: an upper bound.} Let $X$ be feasible. By Exercise~3.C.6(b),
+$\sqrt{X^*X}\preceq\sqrt A$, so $\tr\sqrt{X^*X}\le\tr\sqrt A$. With
+Exercise~2.2.18,
 \[
-  \operatorname{Re}\tr X\le\abs{\tr X}\le\norm X_{\mathrm{tr}}
-  =\tr\abs X\le\tr\sqrt A .
+  \Re(\tr X)\le\abs{\tr X}\le\tr\sqrt{X^*X}\le\tr\sqrt A.
 \]
-(For the middle inequality: with $X=U\Sigma V^*$,
-$\tr X=\sum_i\sigma_i(V^*U)_{i,i}$ and $\abs{(V^*U)_{i,i}}\le1$.) The
-point $X=\sqrt A$ is feasible and attains $\tr\sqrt A$.
+
+\emph{Step 3: the bound is attained.} $X=\sqrt A$ satisfies $X^*X=A$, so it is
+feasible, and $\Re(\tr\sqrt A)=\tr\sqrt A$.
 
 \begin{joexercise}{3.C.13}{}
-An SDP for the sum of the $k$ largest singular values of $A\in\mathcal
-M_{m,n}(\C)$.
+Let $A\in\mathcal M_{m,n}(\C)$ and $1\le k\le\min\{m,n\}$. Construct a semidefinite
+program whose optimal value is the sum of the $k$ largest singular values of $A$.
 \end{joexercise}
 \solutionhead
-Take $1\le k\le\min\{m,n\}$. The Hermitian matrix
-$H=\begin{bsmallmatrix}O&A\\A^*&O\end{bsmallmatrix}$ has eigenvalues
-$\pm\sigma_1,\dots,\pm\sigma_r$ and $m+n-2r$ zeros (Exercise 2.3.14), so
-its $k$ largest eigenvalues are $\sigma_1,\dots,\sigma_k$ (with
-$\sigma_i=0$ for $i>r$). By Exercise 3.C.12, the SDP in $X\in\mathcal
-M_{m+n}^{\mathrm H}$
-\[
-  \text{maximize } \tr(HX)\quad\text{subject to}\quad \tr X=k,\quad
-  X\preceq I,\quad X\succeq O
-\]
-has optimal value $\sigma_1+\dots+\sigma_k$.
+Let $C=\begin{bmatrix}O&A\\A^*&O\end{bmatrix}\in\mathcal M_{m+n}^H$, and let
+$\sigma_1\ge\dots\ge\sigma_p\ge0$ be the singular values of $A$, with
+$p=\min\{m,n\}$.
+
+\emph{Step 1: the eigenvalues of $C$.} By Exercise~2.3.14 they are
+$\sigma_1,\dots,\sigma_p$, $-\sigma_1,\dots,-\sigma_p$ and $\abs{m-n}$ zeros. As
+$k\le p$ and $\sigma_k\ge0$, the $k$ largest are $\sigma_1,\dots,\sigma_k$.
+
+\emph{Step 2: the program.} By Exercise~3.C.12, the program
+\begin{align*}
+  \text{maximise}\quad&\tr(CX)\\
+  \text{subject to}\quad&\tr X=k,\quad X\preceq I,\quad X\succeq O,
+\end{align*}
+in $X\in\mathcal M_{m+n}^H$, has as its optimal value the sum of the $k$ largest
+eigenvalues of $C$, which is $\sigma_1+\dots+\sigma_k$.
 
 \begin{joexercise}{3.C.16}{}
-Use software and the SDP of Exercise 3.C.14 to show that the Choi map
-$\Phi_C$ of Theorem 3.A.7 is not decomposable.
+Show with the semidefinite program of Exercise~3.C.14 and with software that the
+Choi map of Theorem~3.A.7,
+\[
+  \Phi_C(X)=\begin{bmatrix}x_{11}+x_{33}&-x_{12}&-x_{13}\\
+  -x_{21}&x_{22}+x_{11}&-x_{23}\\-x_{31}&-x_{32}&x_{33}+x_{22}\end{bmatrix},
+\]
+is not decomposable.
 \end{joexercise}
 \solutionhead
-$\Phi_C$ is decomposable if and only if $C_{\Phi_C}=P+(T\otimes I)(Q)$
-with $P,Q\succeq O$, a feasibility SDP. A solver (CVXPY with Clarabel)
-reports it infeasible, and its dual returns a separating matrix, which we
-round to an exact certificate. In the basis $e_r\otimes e_i$ ($r$ indexes
-the output, $i$ the input), let
+\emph{Step 1: the program.} Let $\Gamma=T\otimes I$ be the partial transpose. By
+Exercise~3.C.14, $\Phi_C$ is decomposable if and only if there are $X,Y\succeq O$
+with
+\begin{equation}
+  X+\Gamma(Y)=C_{\Phi_C}.\label{jo3:eq:decomposable}
+\end{equation}
+A solver (CVXPY with Clarabel) reports that this program is infeasible. An
+infeasible program has a reason that can be checked by hand; here is one.
+
+\emph{Step 2: a test matrix.} We write $e_{ri}=e_r\otimes e_i$, where $r$ belongs to
+the output and $i$ to the input, and $e_+=e_{11}+e_{22}+e_{33}$. Let
 \[
-  W=2e_+e_+^*+4\sum_{(r,i)}E_{r,r}\otimes E_{i,i}
-  +\sum_{(r,i)'}E_{r,r}\otimes E_{i,i},
+  Z=2e_+e_+^*+4\bigl(e_{12}e_{12}^*+e_{23}e_{23}^*+e_{31}e_{31}^*\bigr)
+  +\bigl(e_{21}e_{21}^*+e_{32}e_{32}^*+e_{13}e_{13}^*\bigr).
 \]
-with $(r,i)$ running over $(1,2),(2,3),(3,1)$ and $(r,i)'$ over
-$(2,1),(3,2),(1,3)$, and $e_+=\sum_re_r\otimes e_r$. Then:
+Then $Z\succeq O$, as a sum of matrices $vv^*$ with positive coefficients.
+
+\emph{Step 3: $\Gamma(Z)\succeq O$.} We have
+$e_+e_+^*=\sum_{r,s}E_{r,s}\otimes E_{r,s}$, so
+$\Gamma(e_+e_+^*)=\sum_{r,s}E_{s,r}\otimes E_{r,s}$ is the swap matrix. The diagonal
+terms of $Z$ are not changed by $\Gamma$. So $\Gamma(Z)$ acts as the number $2$ on
+each $e_{rr}$, and on each of the pairs
+$(e_{12},e_{21})$, $(e_{23},e_{32})$, $(e_{31},e_{13})$ as
+\[
+  \begin{bmatrix}4&2\\2&1\end{bmatrix},
+\]
+which is positive semidefinite (trace $5$, determinant $0$).
+
+\emph{Step 4: $\tr(ZC_{\Phi_C})=-3$.} Let $C=C_{\Phi_C}$. As
+$\tr(vv^*C)=v^*Cv$, we need the following numbers.
 \begin{itemize}
-  \item $W\succeq O$, as a sum of positive semidefinite terms;
-  \item $(T\otimes I)(W)\succeq O$: it is $2$ on each $e_r\otimes e_r$,
-    and on each pair $\{e_r\otimes e_i,e_i\otimes e_r\}$ (with $(r,i)$ as
-    above) it is $\begin{bsmallmatrix}4&2\\2&1\end{bsmallmatrix}\succeq
-    O$;
-  \item $\tr(WC_{\Phi_C})=2\cdot(3-6)+4\cdot0+1\cdot3=-3$, because
-    $e_+^*C_{\Phi_C}e_+=\sum_{r,s}\Phi_C(E_{r,s})_{r,s}=3-6$ and the
-    diagonal of $C_{\Phi_C}$ is $0$ at the positions $(r,i)$ and $1$ at the
-    positions $(r,i)'$.
+  \item $e_+^*Ce_+=\sum_{r,s}\Phi_C(E_{r,s})_{rs}$. The three terms with $r=s$ are
+        $1$, and the six terms with $r\ne s$ are $-1$. The sum is $-3$.
+  \item $e_{ri}^*Ce_{ri}=\Phi_C(E_{i,i})_{rr}$ is the coefficient of $x_{ii}$ in the
+        diagonal entry number $r$ of $\Phi_C(X)$. This coefficient is $0$ for
+        $(r,i)=(1,2),(2,3),(3,1)$ and $1$ for $(r,i)=(2,1),(3,2),(1,3)$.
 \end{itemize}
-If $C_{\Phi_C}=P+(T\otimes I)(Q)$, then $\tr(WC_{\Phi_C})=\tr(WP)
-+\tr\bigl((T\otimes I)(W)\,Q\bigr)\ge0$, a contradiction. (The partial
-transpose permutes entries and is its own inverse, so it is self-adjoint
-for the trace inner product.)
+Hence $\tr(ZC)=2\cdot(-3)+4\cdot0+3\cdot1=-3$.
+
+\emph{Step 5: $\tr(Z\,\Gamma(Y))=\tr(\Gamma(Z)Y)$ for every $Y$.} Both sides are
+linear in $Z$ and in $Y$, so it suffices to take $Z=F\otimes G$ and
+$Y=H\otimes K$ with $3\times3$ matrices:
+\[
+  \tr\bigl((F\otimes G)(H\tp\otimes K)\bigr)=\tr(FH\tp)\tr(GK)
+  =\tr(F\tp H)\tr(GK)=\tr\bigl((F\tp\otimes G)(H\otimes K)\bigr).
+\]
+
+\emph{Step 6: conclusion.} Suppose that \eqref{jo3:eq:decomposable} holds with
+$X,Y\succeq O$. Then
+\[
+  -3=\tr(ZC)=\tr(ZX)+\tr(\Gamma(Z)Y).
+\]
+But the trace of a product of two positive semidefinite matrices is $\ge0$
+(Exercise~2.2.19(b)): a contradiction. Therefore $\Phi_C$ is not decomposable.

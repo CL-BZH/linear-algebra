@@ -30,7 +30,7 @@ row~3:
   \to\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&1&2\end{bmatrix}
   \to\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}=R.
 \]
-$R$ is in reduced form, with pivots in columns $1$ and $3$; so
+$R$ is in reduced row echelon form, with pivots in columns $1$ and $3$; so
 $\rank A=2$. By Theorem~\ref*{book-linear-maps:thm:read-off}:
 \begin{itemize}
   \item $\Img T_A$ has basis $(1,2,1)$, $(0,1,1)$, read in the columns
@@ -66,15 +66,21 @@ is $I_3$, which suffices for square matrices
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:interpolation}
-$E$ is linear, because each evaluation $p\mapsto p(r_k)$ is
-(Example~\ref*{book-linear-maps:ex:linear}(v)). If $Ep=0$,
-then $p$ has degree at most $m$ and vanishes at the $m+1$ distinct points
-$r_0,\dots,r_m$, so all its coefficients are $0$
-(Lemma~\ref*{book-dimension:lem:roots}): $E$ is injective. Since
-$\dim\Poly_m(\R)=m+1=\dim\R^{m+1}$, $E$ is also surjective
-(Corollary~\ref*{book-linear-maps:cor:rank-nullity}(iv)), so it is an
-isomorphism. Surjectivity gives a $p$ with $Ep=(y_0,\dots,y_m)$, and
-injectivity says that it is unique.
+\emph{Linear.} $E$ is linear, because each evaluation $p\mapsto p(r_k)$ is
+(Example~\ref*{book-linear-maps:ex:linear}(v)).
+
+\emph{Injective.} If $Ep=0$, then $p$ has degree at most $m$ and vanishes at
+the $m+1$ distinct points $r_0,\dots,r_m$, so all its coefficients are $0$
+(Lemma~\ref*{book-dimension:lem:roots}). So $\Ker E=\{0\}$.
+
+\emph{Isomorphism.} Since $\dim\Poly_m(\R)=m+1=\dim\R^{m+1}$, the injective
+map $E$ is also surjective
+(Corollary~\ref*{book-linear-maps:cor:rank-nullity}(iv)). So $E$ is
+bijective, hence an isomorphism
+(Proposition~\ref*{book-linear-maps:prop:bijective}).
+
+\emph{Interpolation.} Surjectivity gives a $p$ with $Ep=(y_0,\dots,y_m)$,
+and injectivity says that this $p$ is unique.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:rank-product}
@@ -139,12 +145,13 @@ combinations of $u_1,\dots,u_k$, that is $\Img T=U$.
 
 % ---------------------------------------------------------------------
 \solution{linear-maps:exr:similar}
-(a) Let $B=P^{-1}AP$ with $P$ invertible. $T_P$ is surjective, so
-$\Img(T_AT_P)=\{A(Px):x\in\F^n\}=\{Ay:y\in\F^n\}=\Img T_A$, and $AP$
-has the rank of $A$. $T_{P^{-1}}$ is injective, so
-$\rank P^{-1}(AP)=\rank AP$ by
-Exercise~\ref*{book-linear-maps:exr:rank-product}. Hence
-$\rank B=\rank P^{-1}AP=\rank A$.
+(a) Let $B=P^{-1}AP$ with $P$ invertible. The map $T_P$ is surjective, so
+\[
+  \Img(T_AT_P)=\{A(Px):x\in\F^n\}=\{Ay:y\in\F^n\}=\Img T_A,
+\]
+and $\rank AP=\rank A$. The map $T_{P^{-1}}$ is injective; therefore, by
+Exercise~\ref*{book-linear-maps:exr:rank-product},
+$\rank P^{-1}(AP)=\rank AP$. Hence $\rank B=\rank A$.
 
 (b) For every invertible $P$, $P^{-1}I_2P=P^{-1}P=I_2$: the only matrix
 similar to $I_2$ is $I_2$ itself. The matrix

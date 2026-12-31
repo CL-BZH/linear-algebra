@@ -22,7 +22,7 @@ The repository holds the same kinds of documents as the other books of
 the series.
 
 - **The book** (`book/`) explains each topic once, with step-by-step
-  proofs and a figure for every result that has a picture. Each chapter
+  proofs, examples with small numbers and many figures. Each chapter
   ends with a box giving the matching sections of the textbooks, and with
   exercises; the solutions are in a separate volume.
 - **The reading guides** (`guides/`), one to Axler and one to
@@ -98,9 +98,9 @@ and committed; CI checks that they are up to date.
 
 ## Conventions
 
-See `STYLE.md`. In short: every result is proved, proofs are cut into
-labelled steps, a definition only defines, and every result that has a
-picture has a figure.
+See `STYLE.md`. In short: a result is proved, or quoted with a reference
+to a proof; long proofs are cut into labelled steps; a definition only
+defines; what can be drawn has a figure.
 
 ## License
 

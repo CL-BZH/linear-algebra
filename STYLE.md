@@ -131,7 +131,7 @@ topic continues in another book, a remark points there.
 
 | Symbol | Macro | Meaning |
 |---|---|---|
-| $\mathbb F$ | `\F` | a field (Parts I–II, Chapter 12–16) |
+| $\mathbb F$ | `\F` | a field (Chapters 1–8 and 12–16) |
 | $\mathbb K$ | `\K` | $\mathbb R$ or $\mathbb C$ (inner products) |
 | $\mathbb N=\{1,2,3,\dots\}$ | `\N` | the natural numbers start at $1$ |
 | $\operatorname{span}$ | `\spn` | linear span |
@@ -148,10 +148,16 @@ topic continues in another book, a remark points there.
 | $\langle u,v\rangle$ | `\inner{u}{v}` | inner product (linear in the first slot) |
 | $\langle \varphi,v\rangle$ | `\pair{\varphi}{v}` | duality pairing $\varphi(v)$ |
 | $\mathcal P(\mathbb F)$, $\mathcal P_m(\mathbb F)$ | `\Poly` | polynomials; of degree at most $m$ |
+| $\mathbb F[t]$ | `\F[t]` | formal polynomials (Chapter 6), against the polynomial functions above |
+| $m_T$, $\chi_T$ | | minimal and characteristic polynomial of $T$ |
 | $E(\lambda,T)$, $G(\lambda,T)$ | `\Eig`, `\GEig` | eigenspace; generalised eigenspace |
 | $\mathfrak S_n$ | `\perm` | permutations of $\{1,\dots,n\}$ |
+| $\operatorname{sgn}\sigma$ | | sign of a permutation |
+| $\operatorname{vol}(E)$ | | volume of $E\subseteq\mathbb R^n$ |
+| $J_m(\lambda)$ | | Jordan block of size $m$ |
 | $\otimes$ | `\tensor` | tensor product |
 | $T^kV$, $S^kV$, $\Lambda^kV$ | `\Tens`, `\SymP`, `\Ext` | tensor, symmetric, exterior powers |
+| $\operatorname{Sym}^kV$ | `\Sym^k V` | symmetric tensors, a subspace of $T^kV$ ($S^kV$ is a quotient) |
 | $A^+$ | `\pinv{A}` | Moore–Penrose pseudo-inverse |
 
 Inner products are linear in the first slot and conjugate-linear in the
@@ -165,13 +171,20 @@ letter of a vector of $\mathbb F^n$ stands for its column in the standard
 basis; never write a transposed tuple. Where the textbooks use other symbols, the chapter that
 introduces a notion gives the translation once.
 
+One word per notion: kernel and image ("null space" and "column space"
+only for a matrix), operator (a linear map from a space to itself), linear
+map, linear form, basis of eigenvectors, "annihilates" for a polynomial with
+$p(T)=0$. A second basis is $\widetilde{\mathcal B}$, never a prime.
+Hyphens: non-zero, non-negative, non-degenerate, "an upper-triangular
+matrix" (but "is upper triangular").
+
 ## Proofs and figures
 
 - Proofs are written step by step. A proof longer than a few lines is cut
   into labelled steps (\emph{Step 1}, \emph{Step 2}, \dots), each saying
   what it proves before proving it. A proof by induction says what is
   being induced on and states the induction hypothesis.
-- A figure accompanies every definition or result that has a picture: a
+- A definition or a result that can be drawn has a figure: a
   span or a direct sum, a linear map acting on a grid, a quotient, a
   projection, Gram–Schmidt, the singular value decomposition, a
   determinant as a volume, a level set of a quadratic form. Figures are drawn with
@@ -195,7 +208,7 @@ introduces a notion gives the translation once.
   more than about a third empty.
 - An unnumbered box, example or titled paragraph that later text cites
   gets a title and `\pagelabel{slug:box:name}` (or `slug:par:name`); it is
-  cited as "*title* (p.~`\pageref{...}`)", never by its position ("the
+  cited as `` ``Title'' (p.~\pageref{...}) ``, never by its position ("the
   box after Theorem ..."). A displayed formula that is cited gets an
   equation number.
 

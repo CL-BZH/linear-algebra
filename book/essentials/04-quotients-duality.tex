@@ -1,214 +1,487 @@
 % Essentials of Chapter 4: Quotients and Duality
-\esschapter{ch:duality}{Quotients and Duality}{The quotient $V/U$ makes the
-vectors of $U$ zero; its elements are the translates $v+U$, and
-$\dim V/U=\dim V-\dim U$. A linear map that vanishes on $U$ factors through $V/U$,
-and $V/\Ker T\cong\Img T$. The dual space $\dual V$ of linear forms has the
-dual basis, of the same dimension; annihilators turn subspaces into
-subspaces of complementary dimension, and the transpose $T\tp$ of a linear
-map has the transposed matrix and the same rank. $V$ is canonically
-isomorphic to its double dual when finite-dimensional.}
+\esschapter{ch:duality}{Quotients and Duality}{The elements of the quotient
+$V/U$ are the translates $v+U$, and $\dim V/U=\dim V-\dim U$ for a
+finite-dimensional $V$. A linear map that vanishes on $U$ factors through
+$V/U$, and $V/\Ker T\cong\Img T$. The dual space $\dual V$ consists of the
+linear forms on $V$; a basis of $V$ gives a dual basis of $\dual V$. The
+annihilator of $U$ consists of the linear forms that vanish on $U$. The
+transpose $T\tp$ of a linear map has the transposed matrix and the same rank.
+A finite-dimensional $V$ is canonically isomorphic to its double dual.}
 
-\esssection{Products and quotients}
+\esssection{Products}
 
-\begin{essthm}[2]{Products and direct sums}{duality:prop:direct-product}
-The product $V_1\times\dots\times V_m$ of vector spaces, with the operations
-entry by entry, has dimension $\sum_k\dim V_k$ when each $V_k$ is
-finite-dimensional (\bk{duality:prop:product-dim}). For subspaces
-$U_1,\dots,U_m$ of a vector space $V$, the map $(u_1,\dots,u_m)\mapsto
-u_1+\dots+u_m$ from $U_1\times\dots\times U_m$ to $V$ is linear with image
-$U_1+\dots+U_m$, and the sum is direct if and only if this map is injective.
-\end{essthm}
+\begin{essdef}[1]{Product of vector spaces}{duality:def:product}
+Let $V_1,\dots,V_m$ be vector spaces over a field $\F$. Their \emph{product}
+$V_1\times\dots\times V_m$ is the set of the lists $(v_1,\dots,v_m)$ with
+$v_k\in V_k$, with the operations entry by entry. It is a vector space.
 
-\begin{essdef}[3]{Translates and quotient space}{duality:def:quotient}
-Let $U$ be a subspace of a vector space $V$ over $\F$. A translate of $U$ is a
-set $v+U=\{v+u:u\in U\}$; $v+U=w+U$ if and only if $v-w\in U$, and two translates are
-equal or disjoint (\bk{duality:lem:translates}). The quotient $V/U$ is the set
-of translates, with $(v+U)+(w+U)=(v+w)+U$ and $a(v+U)=av+U$, which do not
-depend on the representatives (\bk{duality:lem:well-defined}). It is a vector
-space with zero $U$, and the
-quotient map $\pi(v)=v+U$ is linear, surjective, with kernel $U$
-(\bk{duality:prop:quotient}).
+If each $V_k$ is finite-dimensional (\bk{duality:prop:product-dim}),
+\[
+  \dim(V_1\times\dots\times V_m)=\dim V_1+\dots+\dim V_m .
+\]
 \end{essdef}
 
-\begin{essthm}[3]{Dimension of a quotient}{duality:prop:quotient-dim}
-If $V$ is a finite-dimensional vector space and $U$ is a subspace, then $\dim
-V/U=\dim V-\dim U$: apply rank--nullity to the quotient map $\pi\colon V\to
-V/U$. When $V/U$ is finite-dimensional, its dimension is the codimension
-$\codim U$ of $U$ in $V$ (\bk{duality:def:codim}).
+\begin{essthm}[1]{Direct sums and products}{duality:prop:direct-product}
+Let $U_1,\dots,U_m$ be subspaces of a vector space $V$. The map
+\[
+  \Gamma\colon U_1\times\dots\times U_m\to V,\qquad
+  \Gamma(u_1,\dots,u_m)=u_1+\dots+u_m,
+\]
+is linear with image $U_1+\dots+U_m$. The sum is direct if and only if $\Gamma$
+is injective; then $\Gamma$ is an isomorphism onto $U_1\oplus\dots\oplus U_m$.
+\end{essthm}
+
+\esssection{Quotient spaces}
+
+\begin{essdef}[2]{Translate of a subspace}{duality:def:translate}
+Let $U$ be a subspace of a vector space $V$ and $v\in V$. The \emph{translate}
+(or \emph{coset}, or \emph{affine subset}) $v+U$ is the set
+\[
+  v+U=\{v+u:u\in U\}.
+\]
+A vector $z$ with $z+U=v+U$ is called a \emph{representative} of the translate.
+
+\emph{Example.} If $U$ is a line through $0$ in $\R^2$, then $v+U$ is the line
+through $v$ parallel to $U$.
+\end{essdef}
+
+\begin{essthm}[2]{Equal and disjoint translates}{duality:lem:translates}
+Let $U$ be a subspace of a vector space $V$ and $v,w\in V$. Then
+\[
+  v+U=w+U\qquad\text{if and only if}\qquad v-w\in U .
+\]
+Two translates of $U$ are equal or disjoint, and every $v\in V$ lies in exactly
+one translate of $U$, namely $v+U$.
+\end{essthm}
+
+\begin{essdef}[3]{Quotient space}{duality:def:quotient}
+Let $U$ be a subspace of a vector space $V$ over a field $\F$. The
+\emph{quotient space} $V/U$ is the set of the translates $v+U=\{v+u:u\in U\}$,
+$v\in V$, with the operations
+\[
+  (v+U)+(w+U)=(v+w)+U,\qquad a(v+U)=(av)+U\qquad(v,w\in V,\ a\in\F).
+\]
+The results do not depend on the representatives $v$ and $w$ of the translates
+(\bk{duality:lem:well-defined}).
+
+The \emph{quotient map} is $\pi\colon V\to V/U$, $\pi(v)=v+U$.
+\end{essdef}
+
+\begin{essthm}[2]{The quotient map}{duality:prop:quotient}
+Let $U$ be a subspace of a vector space $V$. The quotient $V/U$ is a vector
+space, whose zero is the translate $0+U=U$. The quotient map $\pi\colon V\to
+V/U$, $\pi(v)=v+U$, is linear and surjective, and
+\[
+  \Ker\pi=U .
+\]
+\emph{Example.} In $\R^2$ let $U=\spn\bigl((2,1)\bigr)$. The elements of
+$\R^2/U$ are the lines parallel to $U$. Each of them meets the $x_2$-axis in
+exactly one point:
+\[
+  (x_1,x_2)+U=(0,c)+U\qquad\text{with }c=x_2-\tfrac12x_1 .
+\]
+Adding two of these lines adds their numbers $c$. So $\R^2/U$ is a copy of
+$\R$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{A rule stated on representatives must be checked.} In $\R^2$ let
+$U=\spn\bigl((2,1)\bigr)$. The rule ``$f(v+U)=v_1$, the first entry of $v$''
+does not define a function on $\R^2/U$. The vectors $(0,1)$ and $(2,2)$ name the
+same translate, because $(2,2)-(0,1)=(2,1)\in U$, but the rule gives $0$ for the
+first and $2$ for the second.
+
+The rule ``$g(v+U)=v_2-\frac12v_1$'' does define a function, because
+$v_2-\frac12v_1$ does not change when a multiple of $(2,1)$ is added to $v$.
+\end{esspitfall}
+
+\begin{essthm}[2]{Dimension of a quotient}{duality:prop:quotient-dim}
+Let $V$ be a finite-dimensional vector space and $U$ a subspace of $V$. Then
+\[
+  \dim V/U=\dim V-\dim U .
+\]
+\emph{Reason.} Apply rank--nullity to the quotient map $v\mapsto v+U$, which is
+surjective and has the kernel $U$.
+
+In any vector space $V$, if $V/U$ is finite-dimensional, its dimension is the
+\emph{codimension} $\codim U$ of $U$ in $V$ (\bk{duality:def:codim}). For
+example, a plane has codimension $1$ in $\R^3$, and a line codimension $2$.
+\end{essthm}
+
+\begin{essthm}[2]{Quotients and
+complements}{duality:prop:quotient-complement}
+Let $U$ and $W$ be subspaces of a vector space $V$ with $V=U\oplus W$.
+\begin{enumerate}
+  \item The map $W\to V/U$, $w\mapsto w+U$, is an isomorphism: each translate
+        of $U$ contains exactly one vector of $W$.
+  \item If $V$ is finite-dimensional and a basis $u_1,\dots,u_m$ of $U$ is
+        extended to a basis $u_1,\dots,u_m,v_{m+1},\dots,v_n$ of $V$, then
+        $v_{m+1}+U,\dots,v_n+U$ is a basis of $V/U$.
+\end{enumerate}
 \end{essthm}
 
 \begin{essthm}[3]{Universal property of the quotient}{duality:thm:universal}
-Let $V$, $W$ be vector spaces over $\F$, $U$ a subspace of $V$ with quotient
-map $\pi\colon V\to V/U$, and $T\in\Lin(V,W)$ with $U\subseteq\Ker T$. There
-is exactly one linear map $\tilde T\colon V/U\to W$ with $\tilde T\circ\pi=T$,
-namely $\tilde T(v+U)=Tv$. Its image is $\Img T$ and its kernel is
-$\{v+U:v\in\Ker T\}$. \inwords{a linear map that vanishes on $U$ is a map on
-$V/U$.}
+Let $V$ and $W$ be vector spaces, $U$ a subspace of $V$, $\pi\colon V\to V/U$,
+$\pi(v)=v+U$, the quotient map, and $T\in\Lin(V,W)$ with
+\[
+  U\subseteq\Ker T .
+\]
+There is exactly one linear map $\tilde T\colon V/U\to W$ with
+$\tilde T\circ\pi=T$, namely $\tilde T(v+U)=Tv$. Its image is $\Img T$ and its
+kernel is $\{v+U:v\in\Ker T\}$.
+
+\inwords{to define a linear map on $V/U$, define a linear map on $V$ and check
+that it vanishes on $U$.}
 \end{essthm}
 
-\begin{essthm}[3]{Isomorphism theorems}{duality:thm:first-iso}
-For vector spaces $V$, $W$ over $\F$ and $T\in\Lin(V,W)$, $v+\Ker T\mapsto Tv$
-is an isomorphism $V/\Ker T\to\Img T$. For two subspaces $U$, $W$ of a vector
-space $V$, $u+(U\cap W)\mapsto u+W$ is an isomorphism $U/(U\cap W)\to(U+W)/W$
-(\bk{duality:thm:second-iso}).
+\begin{essproof}[2]{The value does not depend on the
+representative}{duality:thm:universal}
+Let $U$ be a subspace of a vector space $V$, and $T\in\Lin(V,W)$ with
+$U\subseteq\Ker T$. We show that $\tilde T(v+U)=Tv$ defines the only linear map
+$\tilde T\colon V/U\to W$ with $\tilde T(v+U)=Tv$ for every $v\in V$.
+
+\emph{Uniqueness.} Every element of $V/U$ is $v+U$ for some $v\in V$, so the
+formula gives all the values of $\tilde T$.
+
+\emph{Well defined.} If $v+U=z+U$, then $v-z\in U\subseteq\Ker T$. So
+$Tv-Tz=T(v-z)=0$, and $Tv=Tz$.
+
+\emph{Linear.} $\tilde T\bigl((v+U)+(w+U)\bigr)=T(v+w)=Tv+Tw$ and
+$\tilde T\bigl(a(v+U)\bigr)=T(av)=a\,Tv$.
+\end{essproof}
+
+\begin{essthm}[3]{First isomorphism theorem}{duality:thm:first-iso}
+Let $V$ and $W$ be vector spaces, of any dimension, and $T\in\Lin(V,W)$. The map
+\[
+  V/\Ker T\to\Img T,\qquad v+\Ker T\mapsto Tv,
+\]
+is an isomorphism.
+
+\emph{Example.} Let $T(x_1,x_2)=\bigl(\frac{x_1+x_2}2,\frac{x_1+x_2}2\bigr)$ on
+$\R^2$. The elements of $\R^2/\Ker T$ are the lines $x_1+x_2=c$. The
+isomorphism sends the line $x_1+x_2=c$ to the point $(\frac c2,\frac c2)$ of the
+image.
 \end{essthm}
 
-\Needspace{9\baselineskip}
+\begin{essthm}[1]{Second isomorphism theorem}{duality:thm:second-iso}
+Let $U$ and $W$ be subspaces of a vector space $V$. The map
+\[
+  U/(U\cap W)\to(U+W)/W,\qquad u+(U\cap W)\mapsto u+W,
+\]
+is an isomorphism.
+
+For finite-dimensional $U$ and $W$, taking dimensions gives again
+$\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.
+\end{essthm}
+
 \esssection{The dual space}
 
 \begin{essdef}[3]{Dual space}{duality:def:dual}
-The dual space of a vector space $V$ over $\F$ is $\dual V=\Lin(V,\F)$, the
-space of linear forms on $V$; one writes $\pair\varphi v=\varphi(v)$.
+Let $V$ be a vector space over a field $\F$. The \emph{dual space} of $V$ is
+\[
+  \dual V=\Lin(V,\F),
+\]
+the vector space of the linear forms on $V$, that is, of the linear maps
+$V\to\F$. For $\varphi\in\dual V$ and $v\in V$ we also write
+$\pair\varphi v=\varphi(v)$.
 \end{essdef}
 
 \begin{essex}[2]{Linear forms}{duality:ex:forms}
-The linear forms on $\F^n$ are the maps $x\mapsto a_1x_1+\dots+a_nx_n$, with
-$a_k=\varphi(e_k)$; the matrix of such a form is the row
-$\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$. On $\Poly(\R)$,
-the evaluation $p\mapsto p(3)$, the derivative at a point $p\mapsto p'(0)$
-and the integral $p\mapsto\int_0^1p$ are linear forms.
+Let $\F$ be a field. The linear forms on $\F^n$ are the maps
+\[
+  \varphi(x)=a_1x_1+\dots+a_nx_n\qquad\text{with }a_k=\varphi(e_k)\in\F .
+\]
+The matrix of $\varphi$ in the standard bases is the row
+$\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$.
+
+On the space $\Poly(\R)$ of the real polynomials, the evaluation
+$p\mapsto p(3)$, the derivative at a point $p\mapsto p'(0)$ and the integral
+$p\mapsto\int_0^1p$ are linear forms.
 \end{essex}
 
 \begin{essthm}[3]{Dual basis}{duality:thm:dual-basis}
-Let $v_1,\dots,v_n$ be a basis of a vector space $V$ over $\F$, and
-$\varphi_j\in\dual V$ the linear form with $\varphi_j(v_k)=\delta_{jk}$. Then
-$\varphi_1,\dots,\varphi_n$ is a basis of $\dual V$, the dual basis, so
-$\dim\dual V=\dim V$. $\varphi_j(v)$ is the $j$-th coordinate of $v$, and
-every $\psi\in\dual V$ is $\sum_j\psi(v_j)\varphi_j$.
+Let $v_1,\dots,v_n$ be a basis of a vector space $V$ over a field $\F$. For
+$j=1,\dots,n$ let $\varphi_j\in\dual V$ be the linear form with
+\[
+  \varphi_j(v_j)=1\qquad\text{and}\qquad\varphi_j(v_k)=0\quad\text{for }k\ne j.
+\]
+Then $\varphi_1,\dots,\varphi_n$ is a basis of $\dual V$, the \emph{dual basis},
+and $\dim\dual V=\dim V$.
+
+For every $v\in V$ and every $\psi\in\dual V$,
+\[
+  v=\sum_{j=1}^n\varphi_j(v)\,v_j\qquad\text{and}\qquad
+  \psi=\sum_{j=1}^n\psi(v_j)\,\varphi_j .
+\]
+So $\varphi_j(v)$ is the $j$-th coordinate of $v$.
+\end{essthm}
+
+\begin{essthm}[2]{The dual basis in
+$\F^n$}{duality:prop:dual-basis-rows}
+Let $\F$ be a field, $v_1,\dots,v_n$ a basis of $\F^n$, and $P\in\Fmn nn$ the
+matrix whose columns are those of $v_1,\dots,v_n$. Then $P$ is invertible, and
+the matrix of the $j$-th form $\varphi_j$ of the dual basis is the $j$-th row of
+$P^{-1}$.
+
+\emph{Example.} For $v_1=(1,0)$ and $v_2=(1,1)$ in $\R^2$,
+\[
+  P=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+  P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix},\qquad
+  \varphi_1(x)=x_1-x_2,\qquad\varphi_2(x)=x_2 .
+\]
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item The form $\varphi_j$ of the dual basis of $v_1,\dots,v_n$ depends on
-        the whole basis, not only on $v_j$. In $\R^2$, with $v_1=(1,0)$ and
-        $v_2=(0,1)$, $\varphi_1(x)=x_1$; with $v_1=(1,0)$ and $v_2=(1,1)$,
-        $\varphi_1(x)=x_1-x_2$.
-  \item A finite-dimensional vector space $V$ and its dual $\dual V$ have the
-        same dimension, but the isomorphisms that one writes down depend on a
-        choice, such as a basis or an inner product
-        (\bk{duality:rem:canonical}). For instance $v_j\mapsto\varphi_j$
-        sends $(1,0)$ to the form $x\mapsto x_1$ for the first basis above
-        and to $x\mapsto x_1-x_2$ for the second.
-\end{tight}
+\emph{A form of the dual basis depends on the whole basis.} In $\R^2$ take
+$v_1=(1,0)$. With $v_2=(0,1)$, the first form of the dual basis is
+$\varphi_1(x)=x_1$. With $v_2=(1,1)$ it is $\varphi_1(x)=x_1-x_2$, although $v_1$
+is the same: $\varphi_1$ must vanish on $v_2$.
+
+\emph{$V$ and $\dual V$ are isomorphic, but not identified.} A
+finite-dimensional vector space $V$ and its dual $\dual V$ have the same
+dimension, but the isomorphisms $V\to\dual V$ that one writes down depend on a
+choice, such as a basis or an inner product (\bk{duality:rem:canonical}).
 \end{esspitfall}
 
+\esssection{Annihilators}
+
 \begin{essdef}[2]{Annihilator}{duality:def:annihilator}
-The annihilator of a subset $U$ of a vector space $V$ is $\ann
-U=\{\varphi\in\dual V: \varphi(u)=0\text{ for all }u\in U\}$, a subspace of
-$\dual V$, and $\ann U=\ann{(\spn U)}$ (\bk{duality:lem:annihilator}).
+Let $V$ be a vector space, $\dual V$ the space of the linear forms on $V$, and
+$U$ a subset of $V$. The \emph{annihilator} of $U$ is
+\[
+  \ann U=\{\varphi\in\dual V:\varphi(u)=0\text{ for all }u\in U\}.
+\]
+It is a subspace of $\dual V$, and $\ann U=\ann{(\spn U)}$
+(\bk{duality:lem:annihilator}).
+
+\emph{Example.} In $\R^3$, the annihilator of the line $\spn(e_1)$ is the set of
+the forms $x\mapsto a_2x_2+a_3x_3$. It is the plane of $\dual{(\R^3)}$ with the
+basis $x\mapsto x_2$, $x\mapsto x_3$.
 \end{essdef}
 
-\begin{essthm}[3]{Dimension of the annihilator}{duality:thm:annihilator-dim}
-Let $V$ be a vector space with $\dim V=n<\infty$ and $U$ a subspace of
-dimension $m$. Then $\dim\ann U=n-m$: if a basis $u_1,\dots,u_m$ of $U$ is
-extended to a basis of $V$, the last $n-m$ forms of the dual basis are a basis
-of $\ann U$. Moreover $U=\{v:\varphi(v)=0\text{ for all }\varphi\in\ann U\}$,
-so a subspace of dimension $m$ of $\F^n$ is the solution set of $n-m$
-homogeneous linear equations (\bk{duality:cor:cut-out}).
+\begin{essthm}[2]{Dimension of the
+annihilator}{duality:thm:annihilator-dim}
+Let $V$ be a finite-dimensional vector space and $U$ a subspace of $V$. The
+annihilator $\ann U$, the set of the linear forms on $V$ that vanish on $U$, has
+the dimension
+\[
+  \dim\ann U=\dim V-\dim U .
+\]
+If a basis $u_1,\dots,u_m$ of $U$ is extended to a basis
+$u_1,\dots,u_m,v_{m+1},\dots,v_n$ of $V$, with the dual basis
+$\varphi_1,\dots,\varphi_n$, then $\varphi_{m+1},\dots,\varphi_n$ is a basis of
+$\ann U$.
 \end{essthm}
 
-\begin{essmethod}[3]{compute a dual basis or an annihilator in $\F^n$}
+\begin{essthm}[2]{Subspaces are cut out by forms}{duality:cor:cut-out}
+Let $V$ be a finite-dimensional vector space and $U$ a subspace of $V$. If
+$\ann U$ is the set of the linear forms on $V$ that vanish on $U$, then
+\[
+  U=\{v\in V:\varphi(v)=0\text{ for all }\varphi\in\ann U\}.
+\]
+In particular, a subspace of dimension $m$ of $\F^n$ is the solution set of a
+system of $n-m$ homogeneous linear equations.
+\end{essthm}
+
+\begin{essmethod}[2]{compute a dual basis or an annihilator in $\F^n$}
+Let $\F$ be a field.
 \begin{steps}
   \item Write an unknown linear form on $\F^n$ as
         $\varphi(x)=a_1x_1+\dots+a_nx_n$.
-  \item Turn the conditions into linear equations on $a_1,\dots,a_n$:
-        $\varphi_j(v_k)=\delta_{jk}$ for the dual basis of a basis
-        $v_1,\dots,v_n$ (\bk{duality:thm:dual-basis}), or $\varphi(u)=0$ for
-        each $u$ in a spanning list of a subspace $U$, for $\ann U$.
-  \item Solve, and check the dimension: $\dim\ann U=n-\dim U$
-        (\bk{duality:thm:annihilator-dim}).
+  \item \emph{Dual basis of a basis $v_1,\dots,v_n$.} For each $j$, solve the
+        $n$ equations $\varphi(v_j)=1$ and $\varphi(v_k)=0$ for $k\ne j$. Or
+        invert the matrix whose columns are those of $v_1,\dots,v_n$, and read
+        the rows of the inverse (\bk{duality:prop:dual-basis-rows}).
+  \item \emph{Annihilator of $U=\spn(u_1,\dots,u_m)$.} Solve the $m$ equations
+        $\varphi(u_1)=0$, \dots, $\varphi(u_m)=0$. Check that
+        $\dim\ann U=n-\dim U$ (\bk{duality:thm:annihilator-dim}).
 \end{steps}
-The dual basis of the basis $(1,1),(1,-1)$ of $\R^2$ consists of the forms
-$x\mapsto\frac{x_1+x_2}2$ and $x\mapsto\frac{x_1-x_2}2$, so $(3,1)$ has coordinates $2$, $1$ in
-that basis (\exr{duality:exr:dual-basis}). In $\R^3$, the annihilator of
-$\spn((1,2,3))$ consists of the forms whose row
-$\begin{bmatrix}a_1&a_2&a_3\end{bmatrix}$ satisfies
-$a_1+2a_2+3a_3=0$; it has the
-basis of the forms with the rows $\begin{bmatrix}-2&1&0\end{bmatrix}$,
-$\begin{bmatrix}-3&0&1\end{bmatrix}$, and dimension $3-1=2$ (\exr{duality:exr:annihilator}).
+\emph{Example} (\exr{duality:exr:dual-basis}). The dual basis of $(1,1)$,
+$(1,-1)$ in $\R^2$ is $\varphi_1(x)=\frac{x_1+x_2}2$,
+$\varphi_2(x)=\frac{x_1-x_2}2$. So $(3,1)$ has the coordinates
+$\varphi_1(3,1)=2$ and $\varphi_2(3,1)=1$ in this basis.
+
+\emph{Example} (\exr{duality:exr:annihilator}). In $\R^3$, a form vanishes on
+$\spn\bigl((1,2,3)\bigr)$ if and only if $a_1+2a_2+3a_3=0$. The forms with the
+rows $\begin{bmatrix}-2&1&0\end{bmatrix}$ and
+$\begin{bmatrix}-3&0&1\end{bmatrix}$ are a basis of the annihilator, whose
+dimension is $3-1=2$.
 \end{essmethod}
 
-\begin{essdef}[3]{Transpose of a linear map}{duality:def:transpose}
-Let $V$, $W$ be vector spaces over $\F$. The transpose, or dual map, of
-$T\in\Lin(V,W)$ is $T\tp\colon\dual W\to\dual V$, $T\tp\psi=\psi\circ T$, that
-is, $\pair{T\tp\psi}v=\pair\psi {Tv}$; it is linear
-(\bk{duality:lem:transpose-linear}).
+\esssection{The transpose of a linear map}
+
+\begin{essdef}[2]{Transpose, or dual map}{duality:def:transpose}
+Let $V$ and $W$ be vector spaces over a field, with the dual spaces $\dual V$
+and $\dual W$ of linear forms, and let $T\in\Lin(V,W)$. The \emph{transpose}
+(or \emph{dual map}) of $T$ is the map
+\[
+  T\tp\colon\dual W\to\dual V,\qquad T\tp\psi=\psi\circ T,
+  \qquad\text{that is}\qquad (T\tp\psi)(v)=\psi(Tv).
+\]
+It is linear (\bk{duality:lem:transpose-linear}). It goes in the direction
+opposite to that of $T$: a form on $W$ is pulled back to a form on $V$.
 \end{essdef}
 
-\begin{essthm}[3]{Matrix, kernel and image of the transpose}{duality:thm:transpose-matrix}
-Let $V$, $W$ be vector spaces over $\F$ and $T\in\Lin(V,W)$. Whenever the sum
-$S+T$, the composite $ST$ and the inverse $T^{-1}$ are defined,
-$(S+T)\tp=S\tp+T\tp$, $(aT)\tp=aT\tp$, $(ST)\tp=T\tp S\tp$ and
-$(T^{-1})\tp=(T\tp)^{-1}$ (\bk{duality:prop:transpose-algebra}). If $\mathcal
-B$, $\mathcal C$ are finite bases of $V$, $W$ and $\mathcal B^*$, $\mathcal
-C^*$ the dual bases, the matrix of $T\tp$ is the transpose of that of $T$:
-$\mat{T\tp;\mathcal C^*,\mathcal B^*}=\mat{T;\mathcal B,\mathcal C}\tp$. $\Ker
-T\tp=\ann{(\Img T)}$; if $V$ and $W$ are finite-dimensional, also $\Img
-T\tp=\ann{(\Ker T)}$, $\rank T\tp=\rank T$, $T$ is surjective if and only if $T\tp$ is
-injective, and $T$ is injective if and only if $T\tp$ is surjective
-(\bk{duality:thm:transpose-kernel}).
+\begin{essthm}[1]{Rules for the transpose}{duality:prop:transpose-algebra}
+Let $U$, $V$, $W$ be vector spaces over a field $\F$, and let $T\tp$ denote the
+transpose $\psi\mapsto\psi\circ T$ of a linear map $T$.
+\begin{enumerate}
+  \item For $S,T\in\Lin(V,W)$ and $a\in\F$, $(S+T)\tp=S\tp+T\tp$ and
+        $(aT)\tp=aT\tp$.
+  \item For $T\in\Lin(U,V)$ and $S\in\Lin(V,W)$, $(ST)\tp=T\tp S\tp$.
+  \item If $T\in\Lin(V,W)$ is invertible, so is $T\tp$, and
+        $(T\tp)^{-1}=(T^{-1})\tp$.
+\end{enumerate}
 \end{essthm}
 
-\begin{essthm}[2]{The double dual}{duality:thm:double-dual}
-For a vector space $V$, the map $\iota\colon V\to\bidual V$,
-$\iota(v)(\varphi)=\varphi(v)$, is linear and injective, and it is an
-isomorphism when $V$ is finite-dimensional. It involves no choice. In infinite
-dimension it is never surjective (a result quoted from Roman,
-\bk{duality:rem:canonical}).
+\begin{essthm}[3]{Matrix of the transpose}{duality:thm:transpose-matrix}
+Let $V$ and $W$ be finite-dimensional vector spaces with bases $\mathcal B$ and
+$\mathcal C$, let $\mathcal B^*$ and $\mathcal C^*$ be the dual bases of
+$\dual V$ and $\dual W$, and let $T\in\Lin(V,W)$. The matrix of the transpose
+$T\tp\colon\dual W\to\dual V$, $\psi\mapsto\psi\circ T$, is the transpose of the
+matrix of $T$:
+\[
+  \mat{T\tp;\mathcal C^*,\mathcal B^*}=\mat{T;\mathcal B,\mathcal C}\tp .
+\]
+\emph{Example.} Let $T\colon\R^2\to\R^3$, $x\mapsto Ax$, with
+$A=\begin{bmatrix}1&2\\0&1\\3&0\end{bmatrix}$, and let $\psi$ be the form
+$z\mapsto z_1+z_2+z_3$ on $\R^3$. The row of $T\tp\psi$ is
+\[
+  \begin{bmatrix}1&1&1\end{bmatrix}A=\begin{bmatrix}4&3\end{bmatrix},
+  \qquad\text{that is}\qquad(T\tp\psi)(x)=4x_1+3x_2 .
+\]
 \end{essthm}
 
-\begin{essthm}[2]{The four fundamental subspaces}{duality:sec:four}
-Let $A\in\Fmn mn$ have rank $r$. The null space $\Ker A$ and the row space
-$\Img A\tp$ lie in $\F^n$, with dimensions $n-r$ and $r$; the column space
-$\Img A$ and the left null space $\Ker A\tp$ lie in $\F^m$, with dimensions
-$r$ and $m-r$. Identify a vector $y$ with the form $x\mapsto y\tp x$. Then the row
-space is the annihilator of the null space, and the left null space that of
-the column space: $Ax=b$ has a solution if and only if $y\tp b=0$ for every $y$ with
-$A\tp y=0$ (\bk{duality:thm:transpose-kernel}).
+\begin{essthm}[2]{Kernel and image of the
+transpose}{duality:thm:transpose-kernel}
+Let $V$ and $W$ be vector spaces, $T\in\Lin(V,W)$ and $T\tp\colon\dual
+W\to\dual V$, $\psi\mapsto\psi\circ T$, its transpose. Write $\ann U$ for the
+set of the linear forms that vanish on a subspace $U$. Then
+\[
+  \Ker T\tp=\ann{(\Img T)} .
+\]
+If $V$ and $W$ are finite-dimensional, then moreover:
+\begin{enumerate}
+  \item $\Img T\tp=\ann{(\Ker T)}$;
+  \item $\rank T\tp=\rank T$;
+  \item $T$ is surjective if and only if $T\tp$ is injective;
+  \item $T$ is injective if and only if $T\tp$ is surjective.
+\end{enumerate}
+\end{essthm}
+
+\esssection{The double dual}
+
+\begin{essthm}[2]{$V$ and its double dual}{duality:thm:double-dual}
+Let $V$ be a vector space over a field $\F$, and let $\bidual V$ be the dual of
+$\dual V$, the space of the linear forms on $\dual V$. The map
+\[
+  \iota\colon V\to\bidual V,\qquad\iota(v)(\varphi)=\varphi(v)
+  \quad(v\in V,\ \varphi\in\dual V),
+\]
+is linear and injective. If $V$ is finite-dimensional, $\iota$ is an
+isomorphism. It is defined without any choice of a basis.
+
+Injectivity is used in this form: if $\varphi(v)=\varphi(w)$ for every
+$\varphi\in\dual V$, then $v=w$.
+
+In infinite dimension $\iota$ is never surjective, a result quoted in the book
+(\bk{duality:rem:canonical}).
+\end{essthm}
+
+\begin{essthm}[1]{Every basis of the dual is a dual
+basis}{duality:cor:predual-basis}
+Let $V$ be a finite-dimensional vector space and $\varphi_1,\dots,\varphi_n$ a
+basis of $\dual V$. There is exactly one basis $v_1,\dots,v_n$ of $V$ whose dual
+basis is $\varphi_1,\dots,\varphi_n$, that is, with $\varphi_j(v_j)=1$ and
+$\varphi_j(v_k)=0$ for $k\ne j$.
+
+\emph{Example} (\exr{duality:exr:lagrange}). On the space $\Poly_2(\R)$ of the
+real polynomials of degree at most $2$, the evaluations at $0$, $1$ and $2$ are
+the dual basis of $\frac{(t-1)(t-2)}2$, $t(2-t)$, $\frac{t(t-1)}2$.
+\end{essthm}
+
+\esssection{The four fundamental subspaces of a matrix}
+
+\begin{essdef}[2]{The four fundamental subspaces}{duality:sec:four}
+Let $\F$ be a field and let $A\in\Fmn mn$ have rank $r$. We write $\Ker A$ and
+$\Img A$ for the kernel and the image of $x\mapsto Ax$. The four fundamental
+subspaces of $A$ are:
+\begin{itemize}
+  \item the null space $\Ker A\subseteq\F^n$, of dimension $n-r$;
+  \item the row space $\Img A\tp\subseteq\F^n$, of dimension $r$;
+  \item the column space $\Img A\subseteq\F^m$, of dimension $r$;
+  \item the left null space $\Ker A\tp\subseteq\F^m$, of dimension $m-r$.
+\end{itemize}
+\emph{Example.} For
+$A=\begin{bmatrix}1&2&1\\2&4&3\\1&2&2\end{bmatrix}$, $r=2$. The null space is
+spanned by $(-2,1,0)$, the row space by $(1,2,1)$ and $(2,4,3)$, the column
+space by $(1,2,1)$ and $(1,3,2)$, and the left null space by $(1,-1,1)$.
+\end{essdef}
+
+\begin{essthm}[2]{When does $Ax=b$ have a solution?}{duality:prop:four}
+Let $\F$ be a field, $A\in\Fmn mn$, $y\in\F^n$ and $b\in\F^m$. In the products,
+the letters of vectors stand for their columns.
+\begin{enumerate}
+  \item $y$ is in the row space $\Img A\tp$ if and only if $y\tp x=0$ for every
+        $x\in\F^n$ with $Ax=0$.
+  \item $Ax=b$ has a solution if and only if $z\tp b=0$ for every $z\in\F^m$
+        with $A\tp z=0$.
+\end{enumerate}
+\emph{Example.} For
+$A=\begin{bmatrix}1&2&1\\2&4&3\\1&2&2\end{bmatrix}$ over $\R$, the solutions of
+$A\tp z=0$ are the multiples of $(1,-1,1)$. So $Ax=b$ has a solution if and only
+if $b_1-b_2+b_3=0$: this is true for $b=(3,7,4)$ and false for $b=(1,0,0)$.
 \end{essthm}
 
 \begin{esspitfall}
-Over some fields, such as $\C$, the row space need not be a complement of
-the null space, as it is over $\R$: for $A=\begin{bmatrix}1&i\end{bmatrix}$ over $\C$,
-the vector $(1,i)$ is in the
-row space and $A(1,i)=1+i^2=0$ (caption of Figure~\bk{duality:fig:four}).
+\emph{Over $\C$ the row space need not be a complement of the null space.} Over
+$\R$ it always is. For $A=\begin{bmatrix}1&i\end{bmatrix}$ over $\C$, the vector
+$(1,i)$ spans the row space, and it lies in the null space, because
+$A(1,i)=1+i^2=0$ (caption of Figure~\bk{duality:fig:four}).
 \end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{duality:exr:dual-basis}: the dual basis of $(1,1),(1,-1)$ is
-        $x\mapsto\frac{x_1+x_2}2$, $x\mapsto\frac{x_1-x_2}2$, so $(3,1)$ has
-        coordinates $2$, $1$ (\stars{3}).
-  \item \exr{duality:exr:lagrange}: evaluations at $0,1,2$ form a basis of
-        $\dual{\Poly_2(\R)}$, dual to the Lagrange polynomials
-        $\frac{(t-1)(t-2)}2$, $t(2-t)$, $\frac{t(t-1)}2$ (\stars{3}).
-  \item \exr{duality:exr:annihilator}: the annihilator of $\spn((1,2,3))$ has
-        as basis the forms with the rows
+\begin{itemize}
+  \item \exr{duality:exr:dual-basis}: the dual basis of $(1,1),(1,-1)$ in $\R^2$
+        is $x\mapsto\frac{x_1+x_2}2$, $x\mapsto\frac{x_1-x_2}2$; so $(3,1)$ has
+        the coordinates $2$, $1$ in the basis $(1,1),(1,-1)$ (\stars{3}).
+  \item \exr{duality:exr:lagrange}: on the real polynomials of degree at most
+        $2$, the evaluations at $0$, $1$, $2$ form the dual basis of
+        $p_0=\frac{(t-1)(t-2)}2$, $p_1=t(2-t)$, $p_2=\frac{t(t-1)}2$; so
+        $t^2=p_1+4p_2$ (\stars{3}).
+  \item \exr{duality:exr:annihilator}: in $\R^3$, the forms with the rows
         $\begin{bmatrix}-2&1&0\end{bmatrix}$ and
-        $\begin{bmatrix}-3&0&1\end{bmatrix}$ (\stars{2}).
+        $\begin{bmatrix}-3&0&1\end{bmatrix}$ are a basis of the annihilator of
+        $\spn\bigl((1,2,3)\bigr)$ (\stars{2}).
   \item \exr{duality:exr:sum-intersection}: for subspaces $U$, $W$ of a
         finite-dimensional vector space, $\ann{(U+W)}=\ann U\cap\ann W$ and
         $\ann{(U\cap W)}=\ann U+\ann W$ (\stars{2}).
   \item \exr{duality:exr:quotient}: for the plane
         $U=\{x\in\R^3:x_1+x_2+x_3=0\}$, $\R^3/U\cong\R$; the elements of
-        $\R^3/U$ are the planes $\{x_1+x_2+x_3=c\}$ parallel to $U$
-        (\stars{2}).
+        $\R^3/U$ are the planes $x_1+x_2+x_3=c$, $c\in\R$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
   \item \exr{duality:exr:codim}: the kernel of a non-zero linear form on any
-        vector space has codimension $1$ (\stars{2}).
-  \item \exr{duality:exr:proportional}: if $\varphi,\psi\in\dual V$ and
-        $\Ker\varphi\subseteq\Ker\psi$, then $\psi=c\varphi$ for some $c\in\F$
-        (\stars{2}).
-  \item \exr{duality:exr:third}: for subspaces $U\subseteq W$ of a vector
-        space $V$, $(V/U)/(W/U)\cong V/W$ (\stars{1}).
-  \item \exr{duality:exr:transpose-D}: for the derivative
-        $D\colon\Poly_3(\R)\to\Poly_2(\R)$, with $\psi_0,\psi_1,\psi_2$ the
-        dual basis of $1,t,t^2$ and $\varphi_0,\dots,\varphi_3$ the dual
-        basis of $1,t,t^2,t^3$: $D\tp\psi_1=2\varphi_2$, and the matrix of
-        $D\tp$ in these bases is the transpose of that of $D$ (\stars{1}).
-  \item \exr{duality:exr:finite-support}: the dual of the space of finitely
-        supported sequences is isomorphic to $\F^\infty$, the space of all
-        sequences (\stars{1}).
-\end{tight}
+        vector space has codimension $1$; for example, the real polynomials
+        that vanish at $0$ have codimension $1$ in $\Poly(\R)$ (\stars{2}).
+  \item \exr{duality:exr:proportional}: if $\varphi$ and $\psi$ are linear forms
+        on a vector space over $\F$ with $\Ker\varphi\subseteq\Ker\psi$, then
+        $\psi=c\varphi$ for some $c\in\F$ (\stars{2}).
+  \item \exr{duality:exr:third}: for subspaces $U\subseteq W$ of a vector space
+        $V$, $W/U$ is a subspace of $V/U$ and $(V/U)/(W/U)\cong V/W$
+        (\stars{1}).
+  \item \exr{duality:exr:transpose-D}: let $D$ be the derivative from the real
+        polynomials of degree at most $3$ to those of degree at most $2$. With
+        the dual bases $\varphi_0,\dots,\varphi_3$ of $1,t,t^2,t^3$ and
+        $\psi_0,\psi_1,\psi_2$ of $1,t,t^2$, $D\tp\psi_0=\varphi_1$,
+        $D\tp\psi_1=2\varphi_2$ and $D\tp\psi_2=3\varphi_3$ (\stars{1}).
+  \item \exr{duality:exr:finite-support}: the dual of the space of the sequences
+        in $\F$ with finitely many non-zero terms is isomorphic to the space
+        $\F^\infty$ of all sequences (\stars{1}).
+\end{itemize}
 \end{essexercises}

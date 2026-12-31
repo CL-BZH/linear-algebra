@@ -1423,6 +1423,26 @@ Indeed the operator $R$ with $Re_k=\sqrt{\lambda_k}\,e_k$ is positive (Axler
 7.38(c)) and $R^2=T$; by the uniqueness of the positive square root (7.39)
 $R=\sqrt T$.
 
+Exercises~7C.21 and~7C.23 need a fact that Axler states only in Section~7D
+(7.61). It follows from 7.43.
+
+\begin{lemma}[Positive and invertible]
+\label{ax7:lem:positive-invertible}
+A self-adjoint operator $T\in\Lin(V)$ is positive and invertible if and only if
+$\inner{Tv}v>0$ for every $v\in V$ with $v\ne0$.
+\end{lemma}
+
+\begin{proof}
+\emph{``Only if''.} Let $T$ be positive and invertible, and let $v\ne0$. Then
+$\inner{Tv}v\ge0$. If $\inner{Tv}v$ were $0$, then $Tv=0$ (Axler 7.43), and
+$v=0$ because $T$ is injective. So $\inner{Tv}v>0$.
+
+\emph{``If''.} Let $\inner{Tv}v>0$ for every $v\ne0$. For $v=0$ the number
+$\inner{Tv}v$ is $0$; so $T$ is positive. If $Tv=0$, then $\inner{Tv}v=0$, and
+$v=0$ by hypothesis. So $T$ is injective; therefore $T$ is invertible (Axler
+3.65).
+\end{proof}
+
 \begin{axexercise}{7C.1}{}
 Let $T\in\Lin(V)$. Prove that if both $T$ and $-T$ are positive operators, then
 $T=0$.
@@ -1770,8 +1790,9 @@ operator whose matrix in some orthonormal basis of $V$ is the $n\times n$
 Hilbert matrix. Prove that $T$ is a positive invertible operator.
 \end{axexercise}
 \solutionhead
-The Hilbert matrix is real and symmetric, so $T$ is self-adjoint. By Axler 7.61
-it is enough to show that $\inner{Tv}v>0$ for every $v\ne0$.
+The Hilbert matrix is real and symmetric, so $T$ is self-adjoint. By
+\cref{ax7:lem:positive-invertible} it is enough to show that $\inner{Tv}v>0$ for
+every $v\ne0$.
 
 \emph{Step 1: the entries are integrals.} For $j,k\ge1$,
 \[
@@ -1839,8 +1860,8 @@ $u,v$. The right side is $\inner u{Tv}$. So conjugate symmetry holds if and only
 if $T$ is self-adjoint.
 
 \emph{Positivity} says that $\inner{Tv}v>0$ for every $v\ne0$. For a
-self-adjoint $T$ this holds if and only if $T$ is positive and invertible (Axler
-7.61).
+self-adjoint $T$ this holds if and only if $T$ is positive and invertible
+(\cref{ax7:lem:positive-invertible}).
 
 Therefore $\inner\cdot\cdot_T$ is an inner product if and only if $T$ is an
 invertible positive operator.

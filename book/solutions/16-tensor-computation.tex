@@ -25,10 +25,10 @@ unfolding are ordered with the earliest remaining index varying fastest
   T_{(3)}=\begin{bmatrix}1&0&0&1\\0&0&0&0\end{bmatrix}.
 \]
 (In $T_{(1)}$ the columns are $(j,k)=(1,1),(2,1),(1,2),(2,2)$, and row $i$
-holds $T_{ijk}$; in $T_{(2)}$ they are $(i,k)$ and in $T_{(3)}$ they are
+contains the $T_{ijk}$; in $T_{(2)}$ they are $(i,k)$ and in $T_{(3)}$ they are
 $(i,j)$, in the same order.) In $T_{(1)}$ and $T_{(2)}$ the two rows
-are $e_1\tp$ and $e_2\tp$ with $e_1,e_2\in\R^4$, which are independent; in $T_{(3)}$ the
-second row is zero and the first is not. The ranks are $2$, $2$, $1$:
+are $e_1\tp$ and $e_2\tp$, where the vectors $e_1,e_2\in\R^4$ are independent;
+in $T_{(3)}$ the second row is zero and the first is not. The ranks are $2$, $2$, $1$:
 the multilinear rank is $(2,2,1)$. The rank of $T$ is at most $2$ (it is
 written as a sum of two pure tensors) and at least $\rank T_{(1)}=2$
 (Proposition~\ref*{book-computation:prop:bounds}), so it is $2$.
@@ -50,10 +50,12 @@ $b\otimes b$ of $\R^2\otimes\R^2$
 (Theorem~\ref*{book-tensor:thm:basis}), the first tensor has the
 coordinates $(0,1,1,0)$ and the second $(1,0,0,0)$, which are not
 proportional. Two independent vectors $u$, $w$ extend to a basis, and
-the dual basis gives linear forms taking prescribed values on them; so
-there is $z$ with $u\tp z=1$, $w\tp z=0$ and $z'$ with
-$u\tp z'=0$, $w\tp z'=1$; then $W_{(1)}z=a$ and $W_{(1)}z'=b$, and
-$\rank W_{(1)}=2$. $W$ is unchanged by permuting the three factors, so all
+the dual basis gives linear forms taking prescribed values on them. So
+there are $z_1,z_2\in\R^4$ with $u\tp z_1=1$, $w\tp z_1=0$, $u\tp z_2=0$ and
+$w\tp z_2=1$; then $W_{(1)}z_1=a$ and $W_{(1)}z_2=b$, and
+$\rank W_{(1)}=2$.
+
+The tensor $W$ is unchanged by permuting the three factors, so all
 three unfoldings have rank $2$, and $\rank W\ge2$ by
 Proposition~\ref*{book-computation:prop:bounds}.
 
@@ -63,8 +65,14 @@ A product of an $m\times n$ matrix by an $n\times p$ matrix has $mp$
 entries, each a sum of $n$ products: $mnp$ multiplications.
 Computing $AB$ takes $mnp$ multiplications and then $(AB)C$ takes $mpq$:
 in all $mp(n+q)$. Computing $BC$ takes $npq$ and then $A(BC)$ takes
-$mnq$: in all $nq(m+p)$. So $(AB)C$ is cheaper iff $mp(n+q)<nq(m+p)$,
-that is, dividing by $mnpq$, iff $\frac1q+\frac1n<\frac1p+\frac1m$. For
+$mnq$: in all $nq(m+p)$.
+
+So $(AB)C$ is cheaper if and only if $mp(n+q)<nq(m+p)$,
+that is, dividing by $mnpq$, if and only if
+$\frac1q+\frac1n<\frac1p+\frac1m$; $A(BC)$ is cheaper if and only if the
+opposite strict inequality holds.
+
+For
 $m=q=1$ ($A$ is a row $1\times n$, $B$ is $n\times p$, $C$ is a column
 $p\times1$), $(AB)C$ costs $p(n+1)$ and $A(BC)$ costs $n(p+1)$; the first
-is cheaper iff $p<n$.
+is cheaper if and only if $p<n$, and the two costs are equal for $p=n$.

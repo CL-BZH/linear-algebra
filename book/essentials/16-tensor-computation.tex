@@ -1,175 +1,446 @@
 % Essentials of Chapter 16: Tensors in Coordinates
-\esschapter{ch:computation}{Tensors in Coordinates}{In the standard bases
-a tensor is an array of numbers with $k$ indices, its modes. Every
-\texttt{einsum} expression is a tensor product followed by diagonal
-extractions, sums over the indices absent from the output and a
-permutation, and the order of
-the contractions decides the cost. Unfoldings turn a tensor into matrices
-and mode products apply a matrix along one mode. The CP decomposition
-writes a tensor as a sum of pure tensors, its rank being the least number of
-terms; unlike matrix rank it depends on the field, it is hard to compute, and
-best approximations of a given rank may not exist. The Tucker decomposition and the higher-order SVD compress each
-mode by an SVD of the unfolding.}
+\esschapter{ch:computation}{Tensors in Coordinates}{In the standard bases a
+tensor of order $k$ is an array of numbers with $k$ indices. The \texttt{einsum}
+function computes sums of products of entries, and the order of the contractions
+decides the cost. Unfoldings turn a tensor into matrices, and a mode product
+applies a matrix along one index. The rank of a tensor is the least number of
+pure tensors with this sum. Unlike the rank of a matrix, it depends on the
+field, it is hard to compute, and a best approximation of a given rank may not
+exist. The higher-order SVD gives, from the SVD of each unfolding, a core tensor
+and one orthogonal matrix for each index.}
 
-\esssection{Contractions}
+\esssection{Arrays and einsum}
 
-\begin{essthm}[2]{What \texttt{einsum} computes}{computation:prop:einsum}
-Every \texttt{einsum} expression on real arrays (tensors in the standard
-bases) is a composition of the tensor product of its inputs; for each repeated
-letter, the diagonal extraction keeping the entries where its occurrences
-agree (a basis-dependent operation when the letter is kept in the output);
-summation over the letters absent from the output; and a permutation of
-the remaining modes. So the result is multilinear in the inputs. A letter that
-occurs twice and is summed is a contraction: \texttt{ij,jk->ik} is the matrix
-product, \texttt{ii->} the trace.
-\end{essthm}
+\begin{essdef}[2]{Tensors as arrays}{computation:sec:arrays}
+Let $k\ge1$ and $n_1,\dots,n_k\ge1$. A tensor $T$ of
+$\R^{n_1}\otimes\dots\otimes\R^{n_k}$ is given by the array of its coordinates
+in the standard bases:
+\[
+  T=\sum_{i_1,\dots,i_k}T_{i_1\dots i_k}\,e_{i_1}\otimes\dots\otimes e_{i_k},
+  \qquad(T_{i_1\dots i_k})\in\R^{n_1\times\dots\times n_k} .
+\]
+The number $k$ of indices is the \emph{order} of $T$. The $j$-th index is called
+\emph{mode} $j$.
 
-\begin{essex}[3]{The order of contractions}{computation:ex:order}
-$\sum_{j,k}A_{ij}B_{jk}x_k$ (\texttt{ij,jk,k->i}) with real $n\times n$
-matrices $A$, $B$ and $x\in\R^n$ costs about $n^3$ multiplications as $(AB)x$,
-and $2n^2$ as $A(Bx)$; the result is the same by associativity. Choosing the
-order of pairwise contractions is NP-hard in general.
-\end{essex}
+A \emph{mode-$j$ fibre} is the vector of $\R^{n_j}$ obtained by fixing all the
+indices but the $j$-th. A \emph{slice} is the matrix obtained by fixing all the
+indices but two. For order three, the \emph{frontal slices} $T_{::m}$ are those
+with a fixed third index $m$.
 
-\begin{essmethod}[2]{evaluate a chain of contractions cheaply}
-\begin{steps}
-  \item For real arrays, write the expression in \texttt{einsum} notation,
-        each letter absent from the output being summed
-        (\bk{computation:prop:einsum}).
-  \item Count the multiplications of each order of pairwise contractions:
-        the product of an $m\times n$ and an $n\times p$ matrix, computed
-        from the definition, costs $mnp$.
-  \item Choose the order with the smallest count; the result does not
-        depend on the order, by associativity.
-\end{steps}
-For real $n\times n$ matrices $A$, $B$ and $x\in\R^n$, $(AB)x$ costs about
-$n^3$ multiplications and $A(Bx)$ costs $2n^2$ (\bk{computation:ex:order}).
-For $A\in\R^{m\times n}$, $B\in\R^{n\times p}$, $C\in\R^{p\times q}$, $(AB)C$
-costs $mp(n+q)$ and $A(BC)$ costs $nq(m+p)$, so $(AB)C$ is cheaper if and only
-if $\frac1q+\frac1n<\frac1p+\frac1m$ (\exr{computation:exr:cost}).
-\end{essmethod}
-
-\esssection{Unfoldings and ranks}
-
-\begin{essdef}[2]{Unfolding, mode product}{computation:def:unfolding}
-Let $T\in\R^{n_1\times\dots\times n_k}$ be a real array with $k$ indices, that
-is, a tensor of order $k$ in the standard bases. A mode-$j$ fibre of $T$ is
-the vector obtained by fixing all indices but the $j$-th. The mode-$j$
-unfolding $T_{(j)}\in\R^{n_j\times\bar n_j}$, $\bar n_j=\prod_{l\ne j}n_l$, is
-the matrix whose columns are those of the mode-$j$ fibres of $T$, the earliest
-remaining index varying fastest.
-
-For
-$M\in\R^{m\times n_j}$, the mode-$j$ product $T\times_jM$ applies $M$ to every
-mode-$j$ fibre: $(T\times_jM)_{(j)}=MT_{(j)}$. Mode products in different
-modes commute, and $(T\times_jM)\times_jL=T\times_j(LM)$
-(\bk{computation:prop:mode}). For a matrix $A$: $A_{(1)}=A$,
-$A_{(2)}=A\tp$, $A\times_1M=MA$ and $A\times_2M=AM\tp$.
+\emph{Example.} The tensor $N\in\R^{2\times2\times2}$ with the entries
+$N_{ijm}=i+2(j-1)+4(m-1)$ has the frontal slices
+\[
+  N_{::1}=\begin{bmatrix}1&3\\2&4\end{bmatrix},\qquad
+  N_{::2}=\begin{bmatrix}5&7\\6&8\end{bmatrix} .
+\]
 \end{essdef}
 
-\begin{essdef}[2]{Multilinear rank, CP decomposition, tensor rank}{computation:def:cp}
-Let $T\in\R^{n_1\times\dots\times n_k}$, with mode-$j$ unfoldings $T_{(j)}$
-(\bk{computation:def:unfolding}). The multilinear rank of $T$ is
-$(r_1,\dots,r_k)$ with $r_j=\rank T_{(j)}$
-(\bk{computation:def:multilinear-rank}). A CP decomposition with $r$ terms is
-$T=\sum_{l=1}^ra^{(1)}_l\otimes\dots\otimes a^{(k)}_l$ with vectors
-$a^{(j)}_l\in\R^{n_j}$; the rank of $T$ is the least such $r$. Then $\rank
-T_{(j)}\le\rank T\le\prod_{l\ne j}n_l$ for every $j$
-(\bk{computation:prop:bounds}).
+\begin{essdef}[2]{Reading an \texttt{einsum}
+string}{computation:sec:einsum}
+In a string such as \texttt{ij,jk->ik}, the letters before the arrow name the
+indices of each input array, and a comma separates two inputs. The letters after
+the arrow name the indices of the output. Every letter that does not appear in
+the output is summed.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+operation & entries & string\\\midrule
+matrix times vector & $y_i=\sum_jA_{ij}x_j$ & \texttt{ij,j->i}\\
+matrix product & $C_{ik}=\sum_jA_{ij}B_{jk}$ & \texttt{ij,jk->ik}\\
+trace & $\sum_iA_{ii}$ & \texttt{ii->}\\
+outer product & $C_{ij}=x_iy_j$ & \texttt{i,j->ij}\\
+bilinear form & $\sum_{i,j}x_iA_{ij}y_j$ & \texttt{i,ij,j->}\\
+batched product & $C_{bik}=\sum_jA_{bij}B_{bjk}$ & \texttt{bij,bjk->bik}\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{essdef}
 
-\begin{essthm}[1]{Sums of two pure tensors}{computation:lem:two-terms}
-Let $T\in\F^2\otimes\F^2\otimes\F^2$ over a field $\F$, with entries $T_{ijm}$,
-have linearly independent frontal slices $T_{::1},T_{::2}\in\Fmn22$ (the
-matrices obtained by fixing $m$). If $T$ is a sum of two pure tensors, then
-$\spn(T_{::1},T_{::2})$ contains two linearly independent matrices of rank
-$1$. This shows that the tensors of the first two pitfalls below have rank at
-least $3$ over $\R$.
+\begin{essthm}[1]{What \texttt{einsum} computes}{computation:prop:einsum}
+Every \texttt{einsum} expression on real arrays is computed by four steps:
+\begin{enumerate}
+  \item the tensor product of the inputs;
+  \item for each letter that occurs more than once, the diagonal extraction:
+        only the entries where all the occurrences of the letter carry the same
+        value are kept;
+  \item the summation over the letters absent from the output;
+  \item a permutation of the remaining indices.
+\end{enumerate}
+So the result is multilinear in the inputs, taken as separate arguments.
+
+A letter that occurs exactly twice and is summed is a contraction, as in the
+matrix product \texttt{ij,jk->ik} and in the trace \texttt{ii->}.
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item For order at least $3$, tensor rank behaves unlike matrix rank. The
-        tensor $W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes
-        a$, for independent $a,b\in\R^2$, has rank $3$, but it is the limit of
-        $\frac1\eps((a+\eps b)^{\otimes3}-a^{\otimes3})$, of rank at most $2$:
-        the tensors of rank at most $2$ do not form a closed set, and $W$ has
-        no best approximation of rank at most $2$
-        (\bk{computation:ex:border}).
-  \item The rank of a real tensor can be larger over $\R$ than over $\C$: the
-        $2\times2\times2$ tensor with the frontal slices
-        $\begin{bsmallmatrix}1&0\\0&1\end{bsmallmatrix}$ and
-        $\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ has rank $3$ over
-        $\R$ and $2$ over $\C$ (\bk{computation:ex:field}).
-  \item Deciding whether a tensor has rank at most $r$ is
-        NP-hard.
-\end{tight}
+\emph{A repeated letter that is kept is not a contraction.} The string
+\texttt{ii->i} returns the diagonal of a matrix. The diagonal depends on the
+basis, whereas the trace does not.
+
+The operator on $\R^2$ with the matrix $\begin{bmatrix}0&1\\1&0\end{bmatrix}$
+has the diagonal $(0,0)$ in the standard basis. In the basis $e_1+e_2$,
+$e_1-e_2$ its matrix is $\diag(1,-1)$, with the diagonal $(1,-1)$. Both sums are
+$0$.
 \end{esspitfall}
+
+\begin{essex}[3]{The order of contractions}{computation:ex:order}
+Let $A,B\in\R^{n\times n}$ and $x\in\R^n$. The vector $ABx$
+(\texttt{ij,jk,k->i}) can be computed in two orders. With the matrix product
+computed from its definition, the numbers of multiplications are
+\[
+  (AB)x:\ n^3+n^2,\qquad\qquad A(Bx):\ 2n^2 .
+\]
+The result is the same, by associativity. For $n=1000$ this is about $10^9$
+against $2\cdot10^6$.
+
+For many arrays, finding the best order of the pairwise contractions is an
+NP-hard problem in general.
+\end{essex}
+
+\begin{essmethod}[2]{evaluate a chain of contractions cheaply}
+The product of an $m\times n$ matrix and an $n\times p$ matrix, computed from
+the definition, takes $mnp$ multiplications.
+\begin{steps}
+  \item Write the expression as a string, with one letter for each index.
+  \item For each order of the pairwise contractions, add the numbers of
+        multiplications.
+  \item Choose the order with the smallest total. The result does not depend on
+        the order.
+\end{steps}
+\emph{Example} (\exr{computation:exr:cost}). For $A\in\R^{m\times n}$,
+$B\in\R^{n\times p}$ and $C\in\R^{p\times q}$, $(AB)C$ costs $mnp+mpq$ and
+$A(BC)$ costs $npq+mnq$. If $m=q=1$, these numbers are $p(n+1)$ and $n(p+1)$:
+the first order is cheaper if and only if $p<n$.
+\end{essmethod}
+
+\esssection{Unfoldings and mode products}
+
+\begin{essdef}[3]{Unfolding}{computation:def:unfolding}
+Let $T\in\R^{n_1\times\dots\times n_k}$ and $1\le j\le k$, and let $\bar n_j$ be
+the product of the sizes $n_l$ with $l\ne j$. The \emph{mode-$j$ unfolding} of
+$T$ is the matrix
+\[
+  T_{(j)}\in\R^{n_j\times\bar n_j}
+\]
+whose columns are those of the mode-$j$ fibres of $T$, the vectors obtained by
+fixing all the indices but the $j$-th. The columns are ordered so that the
+earliest remaining index varies fastest.
+
+For a matrix $A$, $A_{(1)}=A$ and $A_{(2)}=A\tp$.
+
+\emph{Example.} For $N\in\R^{2\times2\times2}$ with
+$N_{ijm}=i+2(j-1)+4(m-1)$,
+\[
+  N_{(1)}=\begin{bmatrix}1&3&5&7\\2&4&6&8\end{bmatrix},\qquad
+  N_{(2)}=\begin{bmatrix}1&2&5&6\\3&4&7&8\end{bmatrix},\qquad
+  N_{(3)}=\begin{bmatrix}1&2&3&4\\5&6&7&8\end{bmatrix} .
+\]
+\end{essdef}
+
+\begin{essdef}[2]{Mode product}{computation:def:unfolding}
+Let $T\in\R^{n_1\times\dots\times n_k}$, $1\le j\le k$ and
+$M\in\R^{m\times n_j}$. The \emph{mode-$j$ product} $T\times_jM$ is the tensor
+obtained by applying $M$ to every mode-$j$ fibre of $T$. In terms of the
+unfolding $T_{(j)}$, whose columns are those of these fibres,
+\[
+  (T\times_jM)_{(j)}=M\,T_{(j)} .
+\]
+For a matrix $A$, $A\times_1M=MA$ and $A\times_2M=AM\tp$.
+
+\emph{Example.} Let $T\in\R^{2\times2\times2}$ have
+$T_{(1)}=\begin{bmatrix}1&3&5&7\\2&4&6&8\end{bmatrix}$ and let
+$M=\begin{bmatrix}1&1\end{bmatrix}$. Then
+$(T\times_1M)_{(1)}=\begin{bmatrix}3&7&11&15\end{bmatrix}$: each fibre is
+replaced by its sum.
+\end{essdef}
+
+\begin{essthm}[2]{Rules for mode products}{computation:prop:mode}
+Let $T\in\R^{n_1\times\dots\times n_k}$, and let $L$ and $M$ be real matrices
+for which the products are defined. Here $T\times_jM$ is the tensor obtained by
+applying $M$ to every mode-$j$ fibre of $T$.
+\begin{enumerate}
+  \item The entry of $T\times_jM$ with the index $p$ in position $j$ is
+        $\sum_{i_j}M_{pi_j}\,T_{i_1\dots i_j\dots i_k}$.
+  \item Products in different modes commute:
+        $(T\times_iM)\times_jL=(T\times_jL)\times_iM$ for $i\ne j$.
+  \item In the same mode, $(T\times_jM)\times_jL=T\times_j(LM)$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essdef}[2]{Multilinear rank}{computation:def:multilinear-rank}
+Let $T\in\R^{n_1\times\dots\times n_k}$, with the unfoldings $T_{(j)}$, the
+matrices whose columns are those of the mode-$j$ fibres. The \emph{multilinear
+rank} of $T$ is the list
+\[
+  (r_1,\dots,r_k)\qquad\text{with}\qquad r_j=\rank T_{(j)} .
+\]
+The number $r_j$ is the dimension of the span of the mode-$j$ fibres. For a
+matrix, $r_1=r_2$ is the rank.
+
+\emph{Example} (\exr{computation:exr:unfold}). In order three the numbers can
+differ: $e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ has the
+multilinear rank $(2,2,1)$.
+\end{essdef}
+
+\esssection{The CP decomposition and tensor rank}
+
+\begin{essdef}[3]{CP decomposition, tensor rank}{computation:def:cp}
+Let $T\in\R^{n_1\times\dots\times n_k}$. A \emph{CP decomposition} of $T$ with
+$r\ge0$ terms is an expression of $T$ as a sum of $r$ pure tensors:
+\[
+  T=\sum_{l=1}^ra^{(1)}_l\otimes a^{(2)}_l\otimes\dots\otimes a^{(k)}_l,\qquad
+  a^{(j)}_l\in\R^{n_j} .
+\]
+The \emph{rank} of $T$ is the least $r$ for which there is one. The rank over
+$\C$ is defined in the same way, with vectors $a^{(j)}_l\in\C^{n_j}$.
+
+Such decompositions exist, because the pure tensors span the space of all
+tensors. For a matrix ($k=2$) this is the usual rank.
+\end{essdef}
+
+\begin{essthm}[2]{Bounds for the rank of a tensor}{computation:prop:bounds}
+Let $T\in\R^{n_1\times\dots\times n_k}$. For every $j$, if $T_{(j)}$ is the
+mode-$j$ unfolding of $T$, the matrix whose columns are those of the mode-$j$
+fibres, then
+\[
+  \rank T_{(j)}\le\rank T\le\prod_{l\ne j}n_l .
+\]
+\emph{Reasons.} The unfolding of a pure tensor has rank at most $1$, and
+unfolding respects sums. And $T$ is a sum of one pure tensor for each mode-$j$
+fibre.
+
+\emph{Example.} The tensor
+$e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\in\R^{2\times2\times2}$ has
+rank $2$: it is a sum of two pure tensors, and its first unfolding
+$\begin{bmatrix}1&0&0&0\\0&0&0&1\end{bmatrix}$ has rank $2$.
+\end{essthm}
+
+\begin{essthm}[1]{Sums of two pure tensors}{computation:lem:two-terms}
+Let $\F$ be a field and let $T\in\F^2\otimes\F^2\otimes\F^2$ have linearly
+independent frontal slices $T_{::1},T_{::2}\in\Fmn22$, the matrices obtained by
+fixing the third index.
+
+If $T$ is a sum of two pure tensors, then $\spn(T_{::1},T_{::2})$ contains two
+linearly independent matrices of rank $1$.
+
+\inwords{to show that two pure tensors do not suffice, look for the matrices of
+rank $1$ in the span of the slices, with the determinant.}
+
+\emph{Example} (\bk{computation:ex:rank-n}). For the slices
+$\begin{bmatrix}1&3\\2&4\end{bmatrix}$ and
+$\begin{bmatrix}5&7\\6&8\end{bmatrix}$ over $\R$,
+$\det(sT_{::1}+tT_{::2})=-2(s+t)^2$. The matrices of rank $1$ in the span are
+all multiples of $T_{::2}-T_{::1}$. So this tensor is not a sum of two pure
+tensors; its rank is $3$.
+\end{essthm}
+
+\begin{essex}[2]{A tensor without a best
+approximation}{computation:ex:border}
+Let $a,b\in\R^2$ be linearly independent and
+\[
+  W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a .
+\]
+The rank of $W$ is $3$. But $W$ is a limit of tensors of rank at most $2$:
+\[
+  \frac1\eps\,(a+\eps b)^{\otimes3}-\frac1\eps\,a^{\otimes3}\longrightarrow W
+  \qquad(\eps\to0,\ \eps>0) .
+\]
+So the tensors of rank at most $2$ do not form a closed set, and $W$ has no best
+approximation of rank at most $2$: the error can be made as small as one likes,
+but not $0$.
+
+The two terms on the left become larger and larger, and they almost cancel.
+\end{essex}
+
+\begin{essthm}[1]{Limits and border rank}{computation:def:border}
+The \emph{border rank} of a tensor $T\in\R^{n_1\times\dots\times n_k}$ is the
+smallest $r$ such that $T$ is a limit, entry by entry, of tensors of rank at
+most $r$. It is at most $\rank T$.
+
+\emph{Matrices.} A limit of matrices of rank at most $r$ has rank at most $r$
+(\bk{computation:prop:closed}). So for a matrix the border rank is the rank.
+
+\emph{Order three.} The border rank can be smaller than the rank. For
+independent $a,b\in\R^2$, the tensor $a\otimes a\otimes b+a\otimes b\otimes
+a+b\otimes a\otimes a$ has rank $3$ and border rank $2$.
+\end{essthm}
+
+\begin{essex}[2]{The rank depends on the field}{computation:ex:field}
+Let $C\in\R^{2\times2\times2}$ have the frontal slices
+\[
+  C_{::1}=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+  C_{::2}=\begin{bmatrix}0&-1\\1&0\end{bmatrix} .
+\]
+\emph{Over $\R$ the rank is $3$.} We have $\det(sC_{::1}+tC_{::2})=s^2+t^2\ne0$
+for real $s$, $t$ not both $0$. The span of the slices contains no matrix of
+rank $1$, so two pure tensors do not suffice.
+
+\emph{Over $\C$ the rank is $2$.} With $x=(1,-i)$ and $y=(1,i)$,
+\[
+  C=\tfrac12\,x\otimes y\otimes(1,i)+\tfrac12\,y\otimes x\otimes(1,-i) .
+\]
+\end{essex}
+
+\begin{esspitfall}
+\emph{Three facts on matrices that fail for tensors.} From order three on:
+\begin{itemize}
+  \item the rank of a real tensor can be smaller over $\C$ than over $\R$
+        (\bk{computation:ex:field});
+  \item a best approximation of rank at most $r$ need not exist
+        (\bk{computation:ex:border});
+  \item there is no known efficient method to compute the rank: deciding whether
+        it is at most $r$ is NP-hard.
+\end{itemize}
+\emph{The rank is not the rank of an unfolding.} The ranks of the unfoldings
+only give lower bounds. For independent $a,b\in\R^2$, the tensor
+$a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$ has the
+multilinear rank $(2,2,2)$ and rank $3$.
+\end{esspitfall}
+
+\begin{essthm}[1]{Uniqueness of a CP decomposition}{computation:sec:cp}
+Let $T\in\R^{n_1\times n_2\times n_3}$ be a sum of $r\ge1$ pure tensors
+$a^{(1)}_l\otimes a^{(2)}_l\otimes a^{(3)}_l$, $l=1,\dots,r$. For $j=1,2,3$ let
+$\kappa_j$ be the largest number such that any $\kappa_j$ of the vectors
+$a^{(j)}_1,\dots,a^{(j)}_r$ are linearly independent.
+
+\emph{Kruskal's theorem} (quoted in the book). If
+\[
+  \kappa_1+\kappa_2+\kappa_3\ge2r+2 ,
+\]
+the decomposition is unique up to the order of the terms and the scaling of the
+vectors.
+
+\emph{Example.} For $e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2$ the
+condition is $2+2+2\ge6$, so this decomposition is unique. For a matrix of rank
+$r\ge2$, a decomposition into $r$ matrices of rank $1$ is never unique.
+\end{essthm}
 
 \esssection{Tucker decomposition and the higher-order SVD}
 
 \begin{essdef}[2]{Tucker decomposition}{computation:def:tucker}
-A Tucker decomposition of $T\in\R^{n_1\times\dots\times n_k}$ is
-$T=G\times_1U_1\times_2U_2\cdots\times_kU_k$, with a core tensor
-$G\in\R^{r_1\times\dots\times r_k}$ and factor matrices $U_j\in\R^{n_j\times
-r_j}$, where $\times_j$ is the mode-$j$ product
-(\bk{computation:def:unfolding}).
+A \emph{Tucker decomposition} of $T\in\R^{n_1\times\dots\times n_k}$ is
+\[
+  T=G\times_1U_1\times_2U_2\cdots\times_kU_k ,
+\]
+with a \emph{core} tensor $G\in\R^{r_1\times\dots\times r_k}$ and matrices
+$U_j\in\R^{n_j\times r_j}$. Here $G\times_jU_j$ applies the matrix $U_j$ to
+every mode-$j$ fibre of $G$.
+
+If $u^{(j)}_l$ is the vector whose column is the $l$-th column of $U_j$, this
+says
+\[
+  T=\sum_{l_1,\dots,l_k}G_{l_1\dots l_k}\,
+  u^{(1)}_{l_1}\otimes\dots\otimes u^{(k)}_{l_k} .
+\]
+It stores $r_1\cdots r_k+\sum_jn_jr_j$ numbers in place of $n_1\cdots n_k$.
+
+\emph{Example.} For a matrix, $G\times_1U_1\times_2U_2=U_1GU_2\tp$: the singular
+value decomposition is a Tucker decomposition with a diagonal core.
 \end{essdef}
 
 \begin{essthm}[2]{Higher-order SVD}{computation:thm:hosvd}
-Let $T\in\R^{n_1\times\dots\times n_k}$, $T\ne0$, with mode-$j$ unfoldings
-$T_{(j)}$ and mode products $\times_j$ (\bk{computation:def:unfolding}). For
-each mode $j$, let $T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD, with
-$U_j\in\R^{n_j\times n_j}$ and $V_j$ orthogonal and singular values
-$\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, completed by zeros up to index
-$n_j$, and let $G=T\times_1U_1\tp\cdots\times_kU_k\tp$. Write $\norm\cdot_F$
-for the Frobenius norm, the square root of the sum of the squared entries.
-\begin{tight}
-  \item $T=G\times_1U_1\cdots\times_kU_k$ and $\norm G_F=\norm T_F$.
-  \item For each $j$, the vectors whose coordinates are in the rows of
-        $G_{(j)}$ are pairwise orthogonal, the $i$-th having norm
+Let $T\in\R^{n_1\times\dots\times n_k}$, $T\ne0$. For each $j$ let
+$T_{(j)}=U_j\Sigma_jV_j\tp$ be a full SVD of the mode-$j$ unfolding, with
+$U_j\in\R^{n_j\times n_j}$ and $V_j$ orthogonal, and with the singular values
+$\sigma^{(j)}_1\ge\sigma^{(j)}_2\ge\dots$, completed by zeros up to the index
+$n_j$. Let $\times_j$ be the mode-$j$ product and
+\[
+  G=T\times_1U_1\tp\times_2U_2\tp\cdots\times_kU_k\tp .
+\]
+\begin{enumerate}
+  \item $T=G\times_1U_1\cdots\times_kU_k$, and $\norm G_F=\norm T_F$, where
+        $\norm\cdot_F$ is the square root of the sum of the squared entries.
+  \item For each $j$, the vectors whose coordinates are in the rows of $G_{(j)}$
+        are pairwise orthogonal, and the $i$-th of them has the norm
         $\sigma^{(j)}_i$.
-  \item If $T$ has multilinear rank $(r_1,\dots,r_k)$, then $G$ vanishes
-        outside its first $r_1\times\dots\times r_k$ block, which gives a
-        Tucker decomposition with a core of that size
-        (\bk{computation:def:tucker}).
-\end{tight}
+  \item If $r_j=\rank T_{(j)}$ for each $j$, then $G$ vanishes outside its first
+        $r_1\times\dots\times r_k$ block.
+\end{enumerate}
+For a matrix $T=U\Sigma V\tp$, $G=\Sigma$. From order three on,
+the core $G$ is in general not diagonal.
 \end{essthm}
 
-\begin{essthm}[1]{Error of the truncated HOSVD}{computation:prop:truncated}
-In the situation of \bk{computation:thm:hosvd}, let $1\le s_j\le n_j$, and let
-$\hat T$ be obtained by keeping the first $s_j$ columns of each $U_j$ and the
-first $s_1\times\dots\times s_k$ block of $G$. Then
+\begin{essmethod}[1]{compute a higher-order SVD}
+Let $T\in\R^{n_1\times\dots\times n_k}$, $T\ne0$.
+\begin{steps}
+  \item For each $j$, write the unfolding $T_{(j)}$ and find an orthonormal
+        basis of $\R^{n_j}$ of eigenvectors of $T_{(j)}T_{(j)}\tp$, with the
+        eigenvalues in decreasing order. Their columns form $U_j$, and the
+        square roots of the eigenvalues are the singular values
+        $\sigma^{(j)}_i$.
+  \item Compute the core
+        $G_{a_1\dots a_k}=\sum_{i_1,\dots,i_k}(U_1)_{i_1a_1}\cdots
+        (U_k)_{i_ka_k}\,T_{i_1\dots i_k}$.
+  \item Check that the squared entries of row $i$ of $G_{(j)}$ add up to
+        $(\sigma^{(j)}_i)^2$.
+\end{steps}
+\emph{Example} (\bk{computation:ex:hosvd}). Let $T\in\R^{2\times2\times2}$ have
+$T_{111}=T_{222}=9$ and the other entries equal to $1$. All its unfoldings are
+equal, and
 \[
-  \norm{T-\hat T}_F^2\le\sum_{j=1}^k\sum_{i>s_j}(\sigma^{(j)}_i)^2,\qquad
-  \norm{T-\hat T}_F\le\sqrt k\,\norm{T-X}_F
+  T_{(j)}T_{(j)}\tp=\begin{bmatrix}84&20\\20&84\end{bmatrix},\qquad
+  U_j=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad
+  G_{(j)}=\sqrt2\begin{bmatrix}6&0&0&4\\0&4&4&0\end{bmatrix} .
 \]
-for every $X\in\R^{n_1\times\dots\times n_k}$ with $\rank X_{(j)}\le s_j$ for all
-$j$. For $k\ge3$, $\hat T$ is in general not a best approximation of
-multilinear rank at most $(s_1,\dots,s_k)$.
+The squared singular values are $104=2(36+16)$ and $64=2(16+16)$.
+\end{essmethod}
+
+\begin{essthm}[1]{Error of the truncated
+higher-order SVD}{computation:prop:truncated}
+Let $T\in\R^{n_1\times\dots\times n_k}$, $T\ne0$, have the higher-order SVD
+$T=G\times_1U_1\cdots\times_kU_k$, where $U_j$ comes from the SVD of the
+unfolding $T_{(j)}$, with the singular values $\sigma^{(j)}_i$. For
+$1\le s_j\le n_j$, let $\hat T$ be obtained by keeping only the first $s_j$
+columns of each $U_j$ and the first $s_1\times\dots\times s_k$ block of $G$.
+Then, in the Frobenius norm,
+\[
+  \norm{T-\hat T}_F^2\le\sum_{j=1}^k\sum_{i>s_j}(\sigma^{(j)}_i)^2 .
+\]
+For every $X\in\R^{n_1\times\dots\times n_k}$ with $\rank X_{(j)}\le s_j$ for
+all $j$,
+\[
+  \norm{T-\hat T}_F\le\sqrt k\,\norm{T-X}_F .
+\]
 \end{essthm}
+
+\begin{esspitfall}
+\emph{The truncated higher-order SVD is in general not a best approximation}
+from order three on, although the truncated SVD of a matrix is one.
+
+Let $T\in\R^{2\times2\times2}$ have $T_{111}=T_{222}=9$ and the other entries
+equal to $1$ (\bk{computation:ex:truncation}). The truncation with
+$s_1=s_2=s_3=1$ is $\hat T=3\,(1,1)\otimes(1,1)\otimes(1,1)$, and
+$\norm{T-\hat T}_F^2=2\cdot6^2+6\cdot2^2=96$.
+
+The pure tensor $X=9\,e_1\otimes e_1\otimes e_1$ is closer to $T$:
+$\norm{T-X}_F^2=9^2+6\cdot1^2=87$.
+\end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{computation:exr:einsum}: \texttt{einsum} strings:
-        \texttt{ij,jk,ki->} for $\tr(ABC)$, \texttt{ij,ij->} for
-        $\tr(A\tp B)$, \texttt{bi,bj->bij} for a batch of outer products
-        $x_b\otimes x_b$, and \texttt{ijk,mj->imk} for the mode-$2$ product
-        $T\times_2M$ (\stars{2}).
-  \item \exr{computation:exr:unfold}: $e_1\otimes e_1\otimes e_1+e_2\otimes
-        e_2\otimes e_1$ has multilinear rank $(2,2,1)$ and rank $2$
+\begin{itemize}
+  \item \exr{computation:exr:einsum}: the strings are \texttt{ij,jk,ki->} for
+        $\tr(ABC)$, \texttt{ij,ij->} for $\tr(A\tp B)$, \texttt{bi,bj->bij} for
+        the outer products $x_b\otimes x_b$ of a batch of vectors, and
+        \texttt{ijk,mj->imk} for the mode-$2$ product $T\times_2M$ (\stars{2}).
+  \item \exr{computation:exr:unfold}:
+        $e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ in
+        $\R^{2\times2\times2}$ has the multilinear rank $(2,2,1)$ and rank $2$
         (\stars{2}).
   \item \exr{computation:exr:border}: for independent $a,b\in\R^2$, the limit of
-        $\frac1\eps((a+\eps b)^{\otimes2}-a^{\otimes2})$ is
-        $a\otimes b+b\otimes a$, of rank $2$: no jump of the rank for matrices;
-        the tensor $W$ has multilinear rank $(2,2,2)$ (\stars{1}).
-  \item \exr{computation:exr:cost}: for $A\in\R^{m\times n}$, $B\in\R^{n\times
-  p}$, $C\in\R^{p\times q}$, $(AB)C$ is cheaper than $A(BC)$ if and only if
-  $\frac1q+\frac1n<\frac1p+\frac1m$ (\stars{2}).
-  \item \exr{computation:exr:hosvd}: the core of the HOSVD of a non-zero pure
-        tensor $a\otimes b\otimes c$ has one non-zero entry,
-        $\norm a\,\norm b\,\norm c$ (up to the sign) (\stars{1}).
-\end{tight}
+        $\frac1\eps\bigl((a+\eps b)^{\otimes2}-a^{\otimes2}\bigr)$ as $\eps\to0$
+        is $a\otimes b+b\otimes a$, of rank $2$: in order two the rank does not
+        jump. In order three,
+        $a\otimes a\otimes b+a\otimes b\otimes a+b\otimes a\otimes a$ has the
+        multilinear rank $(2,2,2)$ (\stars{1}).
+  \item \exr{computation:exr:cost}: for $A\in\R^{m\times n}$,
+        $B\in\R^{n\times p}$ and $C\in\R^{p\times q}$, $(AB)C$ takes fewer
+        multiplications than $A(BC)$ if and only if
+        $\frac1q+\frac1n<\frac1p+\frac1m$ (\stars{2}).
+  \item \exr{computation:exr:hosvd}: for $T=a\otimes b\otimes c$ with $a=(3,4)$,
+        $b=(0,2)$, $c=(1,1)$, a higher-order SVD has the core with the only
+        non-zero entry $G_{111}=\norm a\,\norm b\,\norm c=10\sqrt2$, and the
+        truncation to $s_1=s_2=s_3=1$ is $T$ itself (\stars{1}).
+\end{itemize}
 \end{essexercises}

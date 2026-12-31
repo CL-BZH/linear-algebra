@@ -342,7 +342,8 @@ Bilinearity of $\tau$ means
   (av)\otimes w=a(v\otimes w)=v\otimes(aw).
 \end{gather*}
 Elements of $V\otimes W$ are called \emph{tensors}; those of the form
-$v\otimes w$ are \emph{pure} (or decomposable) tensors. By \eqref{tensor:eq:zero-argument} for the bilinear map
+$v\otimes w$ are \emph{pure} (or decomposable) tensors. By
+\eqref{tensor:eq:zero-argument} for the bilinear map
 $\tau$, $0\otimes w=0=v\otimes0$.
 
 \begin{pitfall}[Pitfall: $V\otimes W$ is not $V\times W$]
@@ -494,8 +495,9 @@ $\chi(\tau(v,w))=\beta(v,w)=\tilde\beta(\tau(v,w))$ for all $v$, $w$: the
 linear maps $\chi$ and $\tilde\beta$ agree on a spanning set; hence
 $\chi=\tilde\beta$.
 
-\emph{Step 5: any tensor product is spanned by its pure tensors.} If $(Y,\eta)$ is another tensor
-product, the isomorphism $\phi\colon X\to Y$ of \cref{tensor:thm:unique}
+\emph{Step 5: any tensor product is spanned by its pure tensors.} If
+$(Y,\eta)$ is another tensor product, the isomorphism $\phi\colon X\to Y$ of
+\cref{tensor:thm:unique}
 satisfies $\phi(\tau(v,w))=\eta(v,w)$; it maps the spanning set of the
 $\tau(v,w)$ onto the set of the $\eta(v,w)$, which therefore span $Y$.
 \end{proof}
@@ -747,8 +749,9 @@ exactly $2$, and the tensor $x\otimes y+e_1\otimes e_2$ has rank $2$.
 
 The definition of the rank of $t$ mentions no basis. So the proposition also
 says that the coefficient matrices of $t$ in all bases of $V$ and $W$ have
-the same rank. And Step~2 of its proof is a method: a factorisation of $C$
-gives a decomposition of $t$ with the least number of terms.
+the same rank. And Step~2 of its proof is a method: a factorisation $C=BD$
+in which $B$ has only $\rank C$ columns gives a decomposition of $t$ with
+the least number of terms.
 
 \begin{example}[Nine terms become two]
 \label{tensor:ex:decompose}
@@ -802,9 +805,12 @@ linearly independent, and $\Psi$ is injective.
 \emph{Pure or not.} The function $1+s+t+st=(1+s)(1+t)$ is the image of the
 pure tensor $(1+z)\otimes(1+z)$. The function $s+t$ is the image of
 $z\otimes1+1\otimes z$, whose matrix in the basis $1$, $z$ is
-$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, of rank $2$. This tensor is
-not pure; therefore $s+t$ is not a product $p(s)q(t)$ with
-$p,q\in\Poly_1(\R)$, but it is a sum of two such products.
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, of rank $2$, so this
+tensor is not pure. If $s+t$ were a product $p(s)q(t)$ with
+$p,q\in\Poly_1(\R)$, it would also be the image of $p\otimes q$, and the
+injectivity of $\Psi$ would give $z\otimes1+1\otimes z=p\otimes q$, a pure
+tensor. Therefore $s+t$ is not such a product, but it is a sum of two of
+them.
 \end{example}
 
 \begin{pitfall}[Pitfall: pure tensors do not form a subspace]
@@ -1519,9 +1525,11 @@ definition of the matrix product takes $m^2n+mn^2$. For $m=n=100$ these
 numbers are $10^8$ and $2\cdot10^6$.
 
 From left to right, the proposition turns a linear matrix equation into an
-ordinary linear system. Take the Sylvester equation $AX+XB=C$, with $A\in\Fmn mm$,
+ordinary linear system. Take the Sylvester equation $AX+XB=C$, with
+$A\in\Fmn mm$,
 $B\in\Fmn nn$, $C\in\Fmn mn$ and the unknown $X\in\Fmn mn$. The two special
-cases of \cref{tensor:prop:vec} give $\operatorname{vec}(AX)+\operatorname{vec}(XB)=(I_n\otimes
+cases of \cref{tensor:prop:vec} give
+$\operatorname{vec}(AX)+\operatorname{vec}(XB)=(I_n\otimes
 A+B\tp\otimes I_m)\operatorname{vec}X$, so the equation is
 \[
   (I_n\otimes A+B\tp\otimes I_m)\operatorname{vec}X=\operatorname{vec}C ,
@@ -1549,7 +1557,7 @@ The two factors are exchanged.
 \label{tensor:sec:trace}
 % =====================================================================
 
-A form $\varphi$ and a vector $v$ of the same space can be combined in two
+A linear form $\varphi$ on $V$ and a vector $v$ of $V$ can be combined in two
 ways. The tensor $\varphi\otimes v$ gives the operator
 $x\mapsto\varphi(x)\,v$, and evaluation gives the number $\varphi(v)$. Both
 are bilinear in $(\varphi,v)$, so both extend to all of $\dual V\otimes V$.
@@ -1704,7 +1712,8 @@ Let $k\ge1$ and let $V_1,\dots,V_k$ be finite-dimensional.
 Each part follows the proof for two factors, with lists of $k$ indices in
 place of pairs.
 
-\textbf{Part (i).} \emph{Uniqueness}: the proof of \cref{tensor:thm:unique} uses only the
+\textbf{Part (i).} \emph{Uniqueness}: the proof of \cref{tensor:thm:unique} uses
+only the
 universal property (existence and uniqueness of the factorisation of
 $\eta$ through $\tau$, of $\tau$ through $\eta$, and of $\tau$ and
 $\eta$ through themselves), never the number of arguments; with
@@ -1749,7 +1758,8 @@ The pure tensors span any other tensor product
 $(Y,\eta)$ as well: the isomorphism $\phi$ sends the spanning set of the
 $\tau(x)$ onto the set of the $\eta(x)$.
 
-\textbf{Part (ii).} \emph{Spanning}: by (i) it is enough to write a pure tensor as a
+\textbf{Part (ii).} \emph{Spanning}: by (i) it is enough to write a pure tensor
+as a
 combination of the given ones. With $v_j=\sum_ia_{ji}v^{(j)}_i$ for each
 $j$, linearity of $\tau$ in each argument in turn gives
 \begin{equation}
@@ -1806,7 +1816,8 @@ $w^{(1)}_{i_1}\otimes\dots\otimes w^{(k)}_{i_k}$ in the image of
 $v^{(1)}_{l_1}\otimes\dots\otimes v^{(k)}_{l_k}$ is
 $\prod_j(A_j)_{i_jl_j}$.
 
-We show by induction on $k$ that this is the entry of $K_k=(\cdots(A_1\otimes A_2)\otimes\dots)\otimes A_k$ in row
+We show by induction on $k$ that this is the entry of
+$K_k=(\cdots(A_1\otimes A_2)\otimes\dots)\otimes A_k$ in row
 $(i_1,\dots,i_k)$ and column $(l_1,\dots,l_k)$, in lexicographic order.
 For $k=1$, $K_1=A_1$ and there is nothing to prove.
 
@@ -1897,7 +1908,8 @@ instance, $t_{211}=2\cdot3\cdot1=6$ and $t_{212}=2\cdot3\cdot2=12$.
 b\otimes c$ for $a=(1,2)$, $b=(3,1)$, $c=(1,2)$, at the corners of a cube:
 $i$ grows downwards, $j$ to the right and $k$ to the back. The front face
 $k=1$ (blue) contains the matrix $c_1ab\tp$ and the back face $k=2$ (red) the
-matrix $c_2ab\tp$, its double.}
+matrix $c_2ab\tp$, its double. The dashed edges are hidden behind the front
+face.}
 \label{tensor:fig:cube}
 \end{figure}
 
@@ -1982,7 +1994,8 @@ matrix of rank at most one. The matrix of attention scores of a transformer
 is, before scaling and softmax, $QK\tp$, a sum of outer products.
 
 Second-order optimisers such as K-FAC (Martens and Grosse, 2015) approximate
-the block of the Fisher matrix that belongs to one layer by a Kronecker product $A\otimes G$ of two much smaller matrices. When
+the block of the Fisher matrix that belongs to one layer by a Kronecker product
+$A\otimes G$ of two much smaller matrices. When
 $A$ and $G$ are invertible, the inverse is
 $A^{-1}\otimes G^{-1}$ (\cref{tensor:prop:kronecker}): only the two small
 matrices have to be inverted.

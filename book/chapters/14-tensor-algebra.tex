@@ -545,7 +545,7 @@ Three examples:
         e_2$, but $C^2_1t=\varepsilon^1(e_2)\,e_1=0$.
 \end{itemize}
 
-\begin{pitfall}[Pitfall: only an upper index can be contracted with a
+\begin{pitfall}[Only an upper index can be contracted with a
 lower one]
 A contraction pairs a vector factor with a form factor, through the
 evaluation $\varphi(v)$, which needs no basis. Two vectors, or two linear
@@ -773,11 +773,11 @@ components
 
 For instance, let $g$ be the dot product of $\R^2$ and take the basis
 $\tilde e_1=2e_1$, $\tilde e_2=e_2$ again. Then
-$\tilde g_{11}=\tilde e_1\cdot\tilde e_1=4$, $\tilde g_{12}=\tilde g_{21}=0$
+$\tilde g_{11}=\tilde e_1\dotp\tilde e_1=4$, $\tilde g_{12}=\tilde g_{21}=0$
 and $\tilde g_{22}=1$. The vector $v=(2,1)$ has the components
 $(\tilde v^1,\tilde v^2)=(1,1)$, and the form $g(v,\cdot)$ has the components
 $(\tilde v_1,\tilde v_2)=(4\cdot1,1\cdot1)=(4,1)$; indeed
-$v\cdot\tilde e_1=(2,1)\cdot(2,0)=4$ and $v\cdot\tilde e_2=1$.
+$v\dotp\tilde e_1=(2,1)\dotp(2,0)=4$ and $v\dotp\tilde e_2=1$.
 
 In an orthonormal basis $g_{ij}=\delta_{ij}$, so $v_i=v^i$: the components
 do not change. This is why the distinction between upper and lower
@@ -878,7 +878,7 @@ Each $P_\sigma$ is invertible, with inverse
 $P_{\sigma^{-1}}$ (as $P_\sigma P_{\sigma^{-1}}=P_{\id}=\id$), and it
 permutes the basis tensors $e_I$ among themselves.
 
-\begin{pitfall}[Pitfall: why $\sigma^{-1}$]
+\begin{pitfall}[Why $\sigma^{-1}$]
 The formula with $\sigma$ in place of $\sigma^{-1}$,
 $M_\sigma(v_1\otimes\dots\otimes v_k)=v_{\sigma(1)}\otimes\dots\otimes
 v_{\sigma(k)}$, also defines a linear map, namely
@@ -924,12 +924,14 @@ statement.
 \begin{proposition}[The symmetriser is a projection]
 \label{tensor-algebra:prop:symmetriser}
 If $k!\ne0$ in $\F$, then $\mathcal S^2=\mathcal S$, $\Img\mathcal S=
-\Sym^kV$ and $\mathcal S$ is the identity on $\Sym^kV$.
+\Sym^kV$ and $\mathcal S$ is the identity on $\Sym^kV$. Moreover
+$P_\rho\mathcal S=\mathcal S=\mathcal SP_\rho$ for every $\rho\in\perm_k$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: $P_\rho\mathcal S=\mathcal S=\mathcal SP_\rho$ for every
-$\rho\in\perm_k$.} By \cref{tensor-algebra:prop:action},
+\emph{Step 1: $P_\rho\mathcal S=\mathcal S=\mathcal SP_\rho$.} Let
+$\rho\in\perm_k$. By
+\cref{tensor-algebra:prop:action},
 \[
   P_\rho\mathcal S=\frac1{k!}\sum_{\sigma\in\perm_k}P_\rho P_\sigma
   =\frac1{k!}\sum_{\sigma\in\perm_k}P_{\rho\sigma}
@@ -1034,9 +1036,8 @@ $\mathcal S(e_I)$ span $\Img\mathcal S=\Sym^kV$
 If $J$ is a rearrangement of
 $I$, then $e_J=P_\sigma e_I$ for some $\sigma$, and $\mathcal S(e_J)=
 \mathcal SP_\sigma e_I=\mathcal S(e_I)$, because $\mathcal SP_\sigma=
-\mathcal S$ (Step~1 of the proof of
-\cref{tensor-algebra:prop:symmetriser}). Every list is a rearrangement
-of a sorted one; hence the $\mathcal S(e_I)$ with $I$ sorted span
+\mathcal S$ (\cref{tensor-algebra:prop:symmetriser}). Every list is a
+rearrangement of a sorted one; hence the $\mathcal S(e_I)$ with $I$ sorted span
 $\Sym^kV$.
 
 \emph{The coefficients of $\mathcal S(e_I)$.} Fix a sorted list $I$, in
@@ -1182,9 +1183,8 @@ under the surjective map $\pi$ of the pure tensors, span $\SymP^kV$.
 
 (ii) \emph{$R\subseteq\Ker\mathcal S$.} For every generator,
 $\mathcal S(t-P_\sigma t)=\mathcal St-\mathcal SP_\sigma t=0$, since
-$\mathcal SP_\sigma=\mathcal S$ (Step~1 of the proof of
-\cref{tensor-algebra:prop:symmetriser}); a linear map that vanishes on
-the generators of $R$ vanishes on $R$.
+$\mathcal SP_\sigma=\mathcal S$ (\cref{tensor-algebra:prop:symmetriser}); a
+linear map that vanishes on the generators of $R$ vanishes on $R$.
 
 \emph{$\Ker\mathcal S\subseteq R$.} If $\mathcal St=0$, then
 \[
@@ -1231,7 +1231,7 @@ tensor
 where the coefficient $\frac52=\frac12(-1+6)$ is the average of the two.
 \end{example}
 
-\begin{pitfall}[Pitfall: small characteristic]
+\begin{pitfall}[Small characteristic]
 If $k!=0$ in $\F$, the symmetriser is not defined, and the natural map
 $\Sym^kV\hookrightarrow\Tens^kV\to\SymP^kV$ (inclusion, then quotient
 map) need not be an isomorphism. If $2=0$ in $\F$ and $n\ge2$, the
@@ -1427,7 +1427,7 @@ hypothesis its coefficients are $0$; these are the coefficients of $p$
 coefficient of $x_1^{m_1}\cdots x_{n-1}^{m_{n-1}}x_n^k$ in $p$).
 \end{proof}
 
-\begin{pitfall}[Pitfall: polynomials and polynomial functions]
+\begin{pitfall}[Polynomials and polynomial functions]
 Over a finite field a non-zero polynomial can vanish at every point. For
 $\F=\F_2=\{0,1\}$, the polynomial $x^2+x$ has the coefficients
 $(0,1,1)$, not all zero, but its values are $0^2+0=0$ and $1^2+1=2=0$.
@@ -1455,44 +1455,41 @@ a sum of values $\beta(e_{i_1},\dots,e_{i_k})$, and each value is linear
 in $\beta$; so $\beta\mapsto p_\beta$ is linear.
 
 \emph{Step 1: a basis of the symmetric forms.} For a sorted list
-$\alpha=(i_1\le\dots\le i_k)$, let $\beta_\alpha$ be the $k$-linear form
+$I=(i_1,\dots,i_k)$, let $\beta_I$ be the $k$-linear form
 on $\F^n$ whose value on a list of basis vectors
 $(e_{j_1},\dots,e_{j_k})$ is $1$ if $(j_1,\dots,j_k)$ is a rearrangement
-of $\alpha$ and $0$ otherwise; such a form exists and is unique
+of $I$ and $0$ otherwise; such a form exists and is unique
 (\cref{tensor:thm:several}(iii)). It is symmetric, as we saw in the proof of
 \cref{tensor-algebra:prop:any-field}(ii).
 
-The $\beta_\alpha$ span the symmetric forms. If $\beta$ is symmetric,
-its value on a list of basis vectors is its value on the sorted list:
-$\beta(e_{j_1},\dots,e_{j_k})=\beta(e_\alpha)$, where $\alpha$ is
-$(j_1,\dots,j_k)$ sorted and $\beta(e_\alpha)$ stands for
-$\beta(e_{i_1},\dots,e_{i_k})$. So $\beta$ and
-$\sum_\alpha\beta(e_\alpha)\,\beta_\alpha$ agree on all lists of basis
-vectors; hence $\beta=\sum_\alpha\beta(e_\alpha)\,\beta_\alpha$.
+The $\beta_I$ span the symmetric forms. Let $\beta$ be symmetric, and put
+$b_I=\beta(e_{i_1},\dots,e_{i_k})$ for each sorted list $I=(i_1,\dots,i_k)$.
+The value of $\beta$ on a list of basis vectors is its value on the sorted
+list. So $\beta$ and $\sum_Ib_I\,\beta_I$ agree on all lists of basis vectors;
+hence $\beta=\sum_Ib_I\,\beta_I$.
 
-The $\beta_\alpha$ are linearly independent: evaluating
-$\sum_\alpha a_\alpha\beta_\alpha=0$ on the basis vectors of a sorted list
-$\gamma$ gives $a_\gamma=0$.
+The $\beta_I$ are linearly independent: evaluating $\sum_Ia_I\beta_I=0$ on the
+basis vectors of a sorted list $K$ gives $a_K=0$.
 
 \emph{Step 2: a basis of the polynomials.} The monomials of degree $k$
-are the $x^\alpha=x_{i_1}\cdots x_{i_k}$ for $\alpha$ sorted; they form a
+are the products $x_I=x_{i_1}\cdots x_{i_k}$ for $I$ sorted; they form a
 basis of the homogeneous polynomials of degree $k$ as coefficient lists.
 
 \emph{Step 3: the map on bases.} In the formula for $p_\beta$, the
-contribution of the list $(i_1,\dots,i_k)$ is the term
-$\beta(e_{i_1},\dots,e_{i_k})\,x_{i_1}\cdots x_{i_k}$. For $\beta=\beta_\alpha$
-this is $x^\alpha$ if the list
-is a rearrangement of $\alpha$ (the product $x_{i_1}\cdots x_{i_k}$ does
+contribution of a list $(j_1,\dots,j_k)$ is the term
+$\beta(e_{j_1},\dots,e_{j_k})\,x_{j_1}\cdots x_{j_k}$. For $\beta=\beta_I$
+this is $x_I$ if the list
+is a rearrangement of $I$ (the product $x_{j_1}\cdots x_{j_k}$ does
 not depend on the order) and $0$ otherwise. Hence
 \[
-  p_{\beta_\alpha}=N_\alpha\,x^\alpha ,
+  p_{\beta_I}=N_I\,x_I ,
 \]
-where $N_\alpha$ is the number of rearrangements of $\alpha$. As in the
+where $N_I$ is the number of rearrangements of $I$. As in the
 proof of \cref{tensor-algebra:thm:sym-basis}, $k!=m_1!\cdots m_n!\,
-N_\alpha$ with $m_i$ the multiplicity of $i$ in $\alpha$; since
-$k!\ne0$ in $\F$, also $N_\alpha\ne0$ in $\F$. So the linear map
-$\beta\mapsto p_\beta$ sends the basis $(\beta_\alpha)$ to the non-zero
-multiples $(N_\alpha x^\alpha)$ of the basis $(x^\alpha)$, which again
+N_I$ with $m_i$ the multiplicity of $i$ in $I$; since
+$k!\ne0$ in $\F$, also $N_I\ne0$ in $\F$. So the linear map
+$\beta\mapsto p_\beta$ sends the basis $(\beta_I)$ to the non-zero
+multiples $(N_Ix_I)$ of the basis $(x_I)$, which again
 form a basis; therefore the map is an isomorphism.
 
 \emph{Step 4: functions.} If $\F$ is infinite, the linear map sending a
@@ -1503,8 +1500,9 @@ has all its coefficients zero). Composing with it gives the last claim.
 \end{proof}
 
 In coordinates, the inverse map sends
-$p=\sum_\alpha c_\alpha x^\alpha$ to the symmetric form with
-$\beta(e_\alpha)=c_\alpha/N_\alpha$: \emph{divide each coefficient by
+$p=\sum_Ic_Ix_I$ to the symmetric form with
+$\beta(e_{i_1},\dots,e_{i_k})=c_I/N_I$ for every sorted list
+$I=(i_1,\dots,i_k)$: \emph{divide each coefficient by
 the number of rearrangements of its monomial}. For $k=2$ this is
 \cref{forms:prop:polarisation}.
 
@@ -1574,7 +1572,7 @@ $u+w=v+w=(1,1)$, so
 \]
 and $\beta(e_1,e_1,e_2)=\frac13$, as before.
 
-\begin{pitfall}[Pitfall: the hypothesis $k!\ne0$]
+\begin{pitfall}[The hypothesis $k!\ne0$]
 Let $2=0$ in $\F$ and $k=2$, $n=2$. By
 \eqref{tensor-algebra:eq:quadratic-two},
 $p_\beta=\beta_{11}x_1^2+2\beta_{12}x_1x_2+\beta_{22}x_2^2=

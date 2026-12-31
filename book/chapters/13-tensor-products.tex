@@ -126,7 +126,7 @@ $V_1\times\dots\times V_k\to U$.
 \end{enumerate}
 \end{example}
 
-\begin{pitfall}[Pitfall: bilinear is not linear]
+\begin{pitfall}[Bilinear is not linear]
 The product $V\times W$ is itself a vector space, with
 $(v,w)+(x,y)=(v+x,w+y)$ and $a(v,w)=(av,aw)$, so it makes sense to ask
 whether a bilinear map $\beta\colon V\times W\to U$ is linear on
@@ -346,7 +346,7 @@ $v\otimes w$ are \emph{pure} (or decomposable) tensors. By
 \eqref{tensor:eq:zero-argument} for the bilinear map
 $\tau$, $0\otimes w=0=v\otimes0$.
 
-\begin{pitfall}[Pitfall: $V\otimes W$ is not $V\times W$]
+\begin{pitfall}[$V\otimes W$ is not $V\times W$]
 The pair $(v,w)\in V\times W$ and the pure tensor $v\otimes w\in V\otimes
 W$ obey different rules.
 \begin{itemize}
@@ -813,7 +813,7 @@ tensor. Therefore $s+t$ is not such a product, but it is a sum of two of
 them.
 \end{example}
 
-\begin{pitfall}[Pitfall: pure tensors do not form a subspace]
+\begin{pitfall}[Pure tensors do not form a subspace]
 \pagelabel{tensor:box:pure}\leavevmode
 \begin{itemize}
   \item \emph{Not every tensor is pure.} In $\F^2\otimes\F^2$,
@@ -1015,7 +1015,7 @@ level line $\varphi=2$, so $Tv=Tu=2w=(4,2)$.}
 \label{tensor:fig:rank-one}
 \end{figure}
 
-\begin{pitfall}[Pitfall: where finite dimension is used]
+\begin{pitfall}[Where finite dimension is used]
 Step~1 of the proof uses no basis: $\Phi$ exists for all vector spaces
 $V$ and $W$. But every element of $\dual V\otimes W$ is a \emph{finite}
 sum $\sum_{r=1}^s\varphi_r\otimes w_r$ of pure tensors
@@ -1039,7 +1039,8 @@ The linear map $\dual V\otimes\dual W\to\dual{(V\otimes W)}$ induced by
 $(\varphi,\psi)\mapsto(v\otimes w\mapsto\varphi(v)\psi(w))$ is an
 isomorphism, and so is $\dual{(V\otimes W)}\to\Bil(V\times W)$,
 $\theta\mapsto\bigl((v,w)\mapsto\theta(v\otimes w)\bigr)$, where
-$\Bil(V\times W)$ is the space of bilinear forms on $V\times W$.
+$\Bil(V\times W)$ is the space of bilinear forms on $V\times W$. (The space
+$\Bil(V)$ of \cref{ch:forms} is the case $W=V$.)
 \end{theorem}
 
 \begin{proof}
@@ -1219,7 +1220,7 @@ $\sum_{i,j,k,l}r_{ijkl}\,S_{ik}\otimes T_{jl}$ agree on the basis vectors
 $v_k\otimes w_l$; hence they are equal, and $R$ is in the span.
 \end{proof}
 
-\begin{pitfall}[Pitfall: a linear map on $V\otimes W$ need not be of the
+\begin{pitfall}[A linear map on $V\otimes W$ need not be of the
 form $S\otimes T$]
 The maps $S\otimes T$ are to $\Lin(V\otimes W)$ what pure tensors are to
 $V\otimes W$: they span (\cref{tensor:cor:maps}), but in general they are
@@ -1237,11 +1238,13 @@ T$.
 
 What is the matrix of $S\otimes T$? Suppose that $S$ has the matrix $A$ and
 $T$ the matrix $B$ in given bases, so that $Sv_k=\sum_iA_{ik}x_i$ and
-$Tw_l=\sum_jB_{jl}y_j$. Then
-\[
+$Tw_l=\sum_jB_{jl}y_j$. Then, by \eqref{tensor:eq:double-sum} for the bilinear
+map $\otimes$,
+\begin{equation}
+\label{tensor:eq:image-basis}
   (S\otimes T)(v_k\otimes w_l)=Sv_k\otimes Tw_l
   =\sum_{i,j}A_{ik}B_{jl}\,x_i\otimes y_j .
-\]
+\end{equation}
 The entries are all the products $A_{ik}B_{jl}$ of an entry of $A$ and an
 entry of $B$. To write them as a matrix, the pairs $(i,j)$ and $(k,l)$ have to
 be put in an order. If the first index changes slowest, the products with the
@@ -1297,17 +1300,11 @@ of the block $A_{ik}B$:
 We index the rows and columns of a Kronecker product by such pairs from
 now on (\cref{tensor:fig:kronecker}).
 
-\emph{Step 2: the matrix of $S\otimes T$.} By definition of the matrices,
-$Sv_k=\sum_iA_{ik}x_i$ and $Tw_l=\sum_jB_{jl}y_j$. By bilinearity of
-$\otimes$ \eqref{tensor:eq:double-sum},
-\[
-  (S\otimes T)(v_k\otimes w_l)=Sv_k\otimes Tw_l=\sum_{i,j}A_{ik}B_{jl}\,
-  x_i\otimes y_j .
-\]
-The coordinates of the image of the basis vector of index $(k,l)$ are the
-entries of column $(k,l)$ of the matrix; so the entry in row $(i,j)$ and column
-$(k,l)$ is $A_{ik}B_{jl}$. By \eqref{tensor:eq:kron-entry}, the matrix of
-$S\otimes T$ is $A\otimes B$.
+\emph{Step 2: the matrix of $S\otimes T$.} The coordinates of the image of
+the basis vector $v_k\otimes w_l$ are the entries of column $(k,l)$ of the
+matrix; so, by \eqref{tensor:eq:image-basis}, the entry in row $(i,j)$ and
+column $(k,l)$ is $A_{ik}B_{jl}$. By \eqref{tensor:eq:kron-entry}, the matrix
+of $S\otimes T$ is $A\otimes B$.
 
 \emph{Step 3: the product rule (i).} Let $A\in\Fmn pm$, $C\in\Fmn mr$,
 $B\in\Fmn qn$ and $D\in\Fmn ns$, and let $T_A$, $T_B$, $T_C$, $T_D$ be
@@ -1421,7 +1418,7 @@ so the trace is $0$, in agreement with $\tr A\cdot\tr B=5\cdot0$.
 \]
 \end{example}
 
-\begin{pitfall}[Pitfall: the Kronecker product depends on the order]
+\begin{pitfall}[The Kronecker product depends on the order]
 As \cref{tensor:ex:kronecker} shows, $A\otimes B\ne B\otimes A$ in
 general, although the two matrices have the same entries
 $A_{ik}B_{jl}$: they are arranged differently, because $A\otimes B$
@@ -1537,7 +1534,7 @@ A+B\tp\otimes I_m)\operatorname{vec}X$, so the equation is
 a system of $mn$ equations for the $mn$ entries of $X$
 (\cref{tensor:exr:sylvester} solves one).
 
-\begin{pitfall}[Pitfall: columns first or rows first]
+\begin{pitfall}[Columns first or rows first]
 The formula depends on the convention for $\operatorname{vec}$. If the
 \emph{rows} of $X$ are listed one after the other instead (write
 $\operatorname{vec}_{\mathrm r}X$; this is the default layout of arrays
@@ -1967,7 +1964,7 @@ With bases $(u_i)$, $(v_j)$, $(w_k)$, a tensor has the same coordinates
 $t_{ijk}$ on $(u_i\otimes v_j)\otimes w_k$, on $u_i\otimes v_j\otimes w_k$
 and on $u_i\otimes(v_j\otimes w_k)$.
 
-\begin{pitfall}[Pitfall: $V\otimes W\cong W\otimes V$, but $v\otimes w\ne
+\begin{pitfall}[$V\otimes W\cong W\otimes V$, but $v\otimes w\ne
 w\otimes v$]
 The isomorphism $V\otimes W\to W\otimes V$ relates two \emph{different}
 spaces. When $V=W$, both $v\otimes w$ and $w\otimes v$ lie in the same
@@ -2049,7 +2046,7 @@ universal property, in full generality). \textbf{Loehr.} Chapters~19--20
 \begin{exercise}[Expand and factor]
 \label{tensor:exr:factor}
 In $\F^2\otimes\F^2$:
-\begin{enumerate}
+\begin{enumerate}[label=(\alph*)]
   \item Expand $(2e_1-e_2)\otimes(e_1+3e_2)$ in the basis
         $(e_i\otimes e_j)$, and write its coefficient matrix.
   \item Show that $e_1\otimes e_1+2\,e_1\otimes e_2+3\,e_2\otimes e_1
@@ -2058,7 +2055,7 @@ In $\F^2\otimes\F^2$:
         +5\,e_2\otimes e_2$, and a decomposition with the least number of
         terms.
 \end{enumerate}
-\hint{use \cref{tensor:prop:rank}; for (iii), group the terms as in
+\hint{use \cref{tensor:prop:rank}; for (c), group the terms as in
 \cref{tensor:ex:decompose}.}
 \end{exercise}
 

@@ -1221,7 +1221,7 @@ statement for the columns of $A\tp$.
 \label{determinants:prop:block}
 Let $M=\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$ with
 $A\in\Fmn kk$, $D\in\Fmn ll$, $B\in\Fmn kl$. Then $\det M=\det A\det D$.
-More generally, the determinant of a block upper triangular matrix with
+More generally, the determinant of a block upper-triangular matrix with
 square diagonal blocks $A_1,\dots,A_m$ is $\det A_1\cdots\det A_m$.
 \end{proposition}
 
@@ -1233,7 +1233,7 @@ For example
   =(4-6)(6-1)=-10,
 \]
 whatever the four entries $5,6,7,8$ of the block $B$ are. Because
-$\det M\tp=\det M$, the same formula holds for block \emph{lower} triangular
+$\det M\tp=\det M$, the same formula holds for block \emph{lower}-triangular
 matrices.
 
 \begin{proof}
@@ -1273,8 +1273,8 @@ $\prod_{j\le n}M_{\sigma(j)j}=\prod_{j\le k}A_{\rho(j)j}
   =\det A\det D.
 \end{align*}
 
-\emph{More blocks.} For $m$ blocks, apply this with $A=A_1$ and $D$ the block upper
-triangular matrix with diagonal blocks $A_2,\dots,A_m$, whose determinant
+\emph{More blocks.} For $m$ blocks, apply this with $A=A_1$ and $D$ the block
+upper-triangular matrix with diagonal blocks $A_2,\dots,A_m$, whose determinant
 is $\det A_2\cdots\det A_m$ by the induction hypothesis (induction on
 $m$).
 \end{proof}
@@ -1317,7 +1317,7 @@ The method works for every square matrix.
 
 \begin{proposition}[Determinant from a triangular form]
 \label{determinants:prop:row-reduction}
-Every $A\in\Fmn nn$ can be brought to an upper triangular matrix $U$ by
+Every $A\in\Fmn nn$ can be brought to an upper-triangular matrix $U$ by
 exchanges of two rows and by adding multiples of a row to another row. If $r$
 exchanges are made, then
 \[
@@ -1639,14 +1639,14 @@ $x_1,\dots,x_n$: the value at $x_i$ is $\sum_jx_i^{j-1}c_j$.
 
 \begin{theorem}[Vandermonde determinant]
 \label{determinants:thm:vandermonde}
-For $x_1,\dots,x_n\in\F$, let $V(x_1,\dots,x_n)\in\Fmn nn$ be the matrix
-with entries $V_{ij}=x_i^{j-1}$: row $i$ is
+For $x_1,\dots,x_n\in\F$, let $X(x_1,\dots,x_n)\in\Fmn nn$ be the matrix
+with entries $X_{ij}=x_i^{j-1}$: row $i$ is
 $\begin{bmatrix}1&x_i&\cdots&x_i^{n-1}\end{bmatrix}$ (the first entry is $1$
 also when $x_i=0$). Then
 \[
-  \det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i).
+  \det X(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i).
 \]
-In particular $V(x_1,\dots,x_n)$ is invertible if and only if the $x_i$
+In particular $X(x_1,\dots,x_n)$ is invertible if and only if the $x_i$
 are distinct.
 \end{theorem}
 
@@ -1679,17 +1679,17 @@ Expanding along the first row (\cref{determinants:thm:cofactor}), only
 the term of the entry $(1,1)$ remains, with cofactor
 $(-1)^{1+1}\det W$, where $W$ is the $(n-1)\times(n-1)$ matrix with
 entries $x_i^{k-1}(x_i-x_1)$, for $i=2,\dots,n$ and $k=1,\dots,n-1$. So
-$\det V(x_1,\dots,x_n)=\det W$.
+$\det X(x_1,\dots,x_n)=\det W$.
 
 \emph{Step 3: factoring the rows.} The row of $W$ with index $i$ is
 $(x_i-x_1)$ times the row with the entries $1,x_i,\dots,x_i^{n-2}$, which is
-the row of $V(x_2,\dots,x_n)$ that belongs to $x_i$. Taking the factor
+the row of $X(x_2,\dots,x_n)$ that belongs to $x_i$. Taking the factor
 $x_i-x_1$ out
 of each of the $n-1$ rows (linearity in each row,
 \cref{determinants:cor:consequences}(ii)) and then using the induction
-hypothesis for $V(x_2,\dots,x_n)$,
+hypothesis for $X(x_2,\dots,x_n)$,
 \begin{align*}
-  \det V(x_1,\dots,x_n)&=\prod_{j=2}^n(x_j-x_1)\cdot\det V(x_2,\dots,x_n)\\
+  \det X(x_1,\dots,x_n)&=\prod_{j=2}^n(x_j-x_1)\cdot\det X(x_2,\dots,x_n)\\
   &=\prod_{j=2}^n(x_j-x_1)\cdot\prod_{2\le i<j\le n}(x_j-x_i)
   =\prod_{1\le i<j\le n}(x_j-x_i);
 \end{align*}
@@ -1709,11 +1709,11 @@ Let $r_0,\dots,r_m\in\R$ be distinct. The map
 $E\colon\Poly_m(\R)\to\R^{m+1}$, $p\mapsto(p(r_0),\dots,p(r_m))$, has, in
 the bases $1,t,\dots,t^m$ and $e_1,\dots,e_{m+1}$, the matrix with entry
 $r_i^j$ in row $i$ and column $j$ (indices from $0$): it is
-$V(r_0,\dots,r_m)$. By \cref{determinants:thm:vandermonde} it is
+$X(r_0,\dots,r_m)$. By \cref{determinants:thm:vandermonde} it is
 invertible.
 
 Let $S\colon\R^{m+1}\to\Poly_m(\R)$ be the linear map with
-matrix $V(r_0,\dots,r_m)^{-1}$ in the same bases
+matrix $X(r_0,\dots,r_m)^{-1}$ in the same bases
 (\cref{linear-maps:thm:L-matrices}). By \cref{linear-maps:thm:composite}
 the matrices of $SE$ and $ES$ are $I_{m+1}$, so $SE=\id$ and $ES=\id$, and
 $E$ is an isomorphism: for any values $y_0,\dots,y_m$ there is
@@ -1739,10 +1739,11 @@ but of every set that has a volume.
 For $T\in\Lin(\R^n)$ and every Lebesgue measurable set $E\subseteq\R^n$,
 $T(E)$ is Lebesgue measurable and
 \[
-  \lambda(T(E))=\abs{\det T}\,\lambda(E),
+  \operatorname{vol}(T(E))=\abs{\det T}\,\operatorname{vol}(E),
 \]
-where $\lambda$ denotes Lebesgue measure on $\R^n$, and $0\cdot\infty=0$ if
-$\det T=0$ and $\lambda(E)=\infty$ (\measurebook{}, Theorem~8.20(i)). In
+where $\operatorname{vol}$ denotes the volume in $\R^n$, that is, Lebesgue
+measure, and $0\cdot\infty=0$ if $\det T=0$ and $\operatorname{vol}(E)=\infty$
+(\measurebook{}, Theorem~8.20(i)). In
 particular the parallelepiped spanned by $w_1,\dots,w_n$ has volume
 $\abs{\det[\,w_1\ \cdots\ w_n\,]}$.
 \end{theorem}
@@ -1750,9 +1751,8 @@ $\abs{\det[\,w_1\ \cdots\ w_n\,]}$.
 \pagelabel{determinants:par:volume-proof}%
 The proof belongs to measure theory: it is given in \measurebook{},
 Theorem~8.20 (for Borel sets and invertible $T$ also in \acmlbook{},
-Theorem~16.41). Lebesgue measure is also
-translation invariant: $\lambda(E+x)=\lambda(E)$ (\measurebook{},
-Lemma~3.17).
+Theorem~16.41). Lebesgue measure is also translation invariant:
+$\operatorname{vol}(E+x)=\operatorname{vol}(E)$ (\measurebook{}, Lemma~3.17).
 
 The idea of the proof is visible here. If the
 formula holds for $S$ and for $T$, it holds for $ST$, because
@@ -1976,7 +1976,7 @@ $(x_1,x_2)\mapsto(x_1,-x_2)$, with matrix $\diag(1,-1)$, reverses it
 ($\det=-1$).
 
 \begin{mlthread}
-\emph{Normalizing flows} model a probability density by pushing a simple
+\emph{Normalising flows} model a probability density by pushing a simple
 density $p_Z$ on $\R^n$ through a bijective map $f\colon\R^n\to\R^n$ such
 that $f$ and $f^{-1}$ are continuously differentiable. The density of
 $X=f(Z)$ is

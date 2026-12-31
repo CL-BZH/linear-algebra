@@ -5,7 +5,7 @@
 
 \begin{chapterintro}
 A non-diagonalisable operator does not have enough eigenvectors. The
-remedy is to accept vectors that are killed not by $T-\lambda\id$ but by
+remedy is to accept vectors that are sent to $0$ not by $T-\lambda\id$ but by
 a power of $T-\lambda\id$. When the minimal polynomial splits, these
 \emph{generalised eigenvectors} span the space, and $V$ is the direct sum of
 the generalised eigenspaces.
@@ -36,7 +36,9 @@ You will learn:
 \end{chapterintro}
 
 Throughout, $V$ is a vector space over $\F$ of finite dimension $n\ge1$
-and $T\in\Lin(V)$.
+and $T\in\Lin(V)$. The number of distinct eigenvalues, $m$ in
+\cref{ch:triangular}, is written $q$ here, because $m$ will be the length of a
+Jordan chain and the size of a Jordan block.
 
 % =====================================================================
 \section{Generalised eigenvectors}
@@ -46,18 +48,18 @@ and $T\in\Lin(V)$.
 The matrix $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ is the
 basic example of what goes wrong: its only eigenvalue is $0$, and its
 eigenvectors are the non-zero multiples of $e_1$, since $Nx=(x_2,0)$; there is
-no basis of eigenvectors. But $N^2=0$, so \emph{every} vector is killed by
-the second power of $N-0\cdot I$.
+no basis of eigenvectors. But $N^2=0$, so the second power of $N-0\cdot I$
+sends \emph{every} vector to $0$.
 
-So for an operator $S$ (later $S=T-\lambda\id$) we look at the vectors killed
-by $S$, by $S^2$, by $S^3$, and so on. The first lemma describes how these
+So for an operator $S$ (later $S=T-\lambda\id$) we look at the vectors sent to
+$0$ by $S$, by $S^2$, by $S^3$, and so on. The first lemma describes how these
 kernels grow.
 
 \begin{lemma}[Kernels of powers stabilise]
 \label{jordan:lem:powers}
 For $S\in\Lin(V)$, $\Ker S^0\subseteq\Ker S^1\subseteq\Ker S^2\subseteq
-\cdots$. If $\Ker S^m=\Ker S^{m+1}$ for some $m$, then $\Ker S^m=\Ker
-S^k$ for all $k\ge m$. This happens for $m=n$: $\Ker S^n=\Ker S^{n+1}=
+\cdots$. If $\Ker S^j=\Ker S^{j+1}$ for some $j$, then $\Ker S^j=\Ker
+S^k$ for all $k\ge j$. This happens for $j=n$: $\Ker S^n=\Ker S^{n+1}=
 \cdots$.
 \end{lemma}
 
@@ -65,19 +67,19 @@ S^k$ for all $k\ge m$. This happens for $m=n$: $\Ker S^n=\Ker S^{n+1}=
 \emph{Inclusions.} If $S^kv=0$ then $S^{k+1}v=S(S^kv)=S0=0$; so
 $\Ker S^k\subseteq\Ker S^{k+1}$ for every $k\ge0$.
 
-\emph{Stabilisation.} Suppose $\Ker S^m=\Ker S^{m+1}$; we show
-$\Ker S^{m+1}=\Ker S^{m+2}$. Let $S^{m+2}v=0$. Then $S^{m+1}(Sv)=0$, so
-$Sv\in\Ker S^{m+1}=\Ker S^m$, that is $S^m(Sv)=S^{m+1}v=0$. Hence
-$\Ker S^{m+2}\subseteq\Ker S^{m+1}$, and the other inclusion always
+\emph{Stabilisation.} Suppose $\Ker S^j=\Ker S^{j+1}$; we show
+$\Ker S^{j+1}=\Ker S^{j+2}$. Let $S^{j+2}v=0$. Then $S^{j+1}(Sv)=0$, so
+$Sv\in\Ker S^{j+1}=\Ker S^j$, that is $S^j(Sv)=S^{j+1}v=0$. Hence
+$\Ker S^{j+2}\subseteq\Ker S^{j+1}$, and the other inclusion always
 holds.
 
-So the equality for the index $m$ implies the equality for the index $m+1$;
-by induction, $\Ker S^k=\Ker S^{k+1}$ for every $k\ge m$. Therefore
-$\Ker S^k=\Ker S^m$ for all $k\ge m$.
+So the equality for the index $j$ implies the equality for the index $j+1$;
+by induction, $\Ker S^k=\Ker S^{k+1}$ for every $k\ge j$. Therefore
+$\Ker S^k=\Ker S^j$ for all $k\ge j$.
 
-\emph{It happens by $m=n$.} Suppose $\Ker S^n\ne\Ker S^{n+1}$. Then
-$\Ker S^m\ne\Ker S^{m+1}$ for every $m\le n$ (an equality for some
-$m\le n$ would give $\Ker S^n=\Ker S^m=\Ker S^{n+1}$ by the stabilisation
+\emph{It happens by $j=n$.} Suppose $\Ker S^n\ne\Ker S^{n+1}$. Then
+$\Ker S^j\ne\Ker S^{j+1}$ for every $j\le n$ (an equality for some
+$j\le n$ would give $\Ker S^n=\Ker S^j=\Ker S^{n+1}$ by the stabilisation
 just proved). So all the $n+1$ inclusions
 \[
   \{0\}=\Ker S^0\subsetneq\Ker S^1\subsetneq\dots\subsetneq\Ker S^{n+1}
@@ -93,8 +95,8 @@ $S^2x=(x_3,0,0)$ and $S^3=0$, so
   \Ker S=\spn(e_1)\subsetneq\Ker S^2=\spn(e_1,e_2)\subsetneq
   \Ker S^3=\F^3=\Ker S^4=\cdots .
 \]
-Here the kernels stabilise at $m=n=3$. They may stabilise much earlier than
-$n$: for $S=\id$ all of them are $\{0\}$.
+Here the kernels stabilise at the exponent $n=3$. They may stabilise much
+earlier: for $S=\id$ all of them are $\{0\}$.
 
 \begin{definition}[Generalised eigenvector and eigenspace]
 \label{jordan:def:generalised}
@@ -130,20 +132,20 @@ is a generalised eigenvector but not an eigenvector.
 
 We want to show that the generalised eigenspaces fill $V$ when $m_T$ splits.
 When $m_T$ has distinct factors this is \cref{triangular:lem:split}: there we
-used polynomials $\ell_1,\dots,\ell_m$ whose sum is $1$, where $\ell_i$
+used polynomials $\ell_1,\dots,\ell_q$ whose sum is $1$, where $\ell_i$
 contains every factor of $m_T$ except $t-\lambda_i$. For repeated factors we
 need polynomials with sum $1$ again, the $i$-th one containing every factor of
 $m_T$ except those equal to $t-\lambda_i$. The next lemma provides them.
 
 \begin{lemma}[A Bézout identity]
 \label{jordan:lem:bezout}
-Let $\lambda_1,\dots,\lambda_m\in\F$ be distinct, $k_1,\dots,k_m\ge1$,
-and $q_i=\prod_{j\ne i}(t-\lambda_j)^{k_j}$. There are polynomials
-$a_1,\dots,a_m$ with $a_1q_1+\dots+a_mq_m=1$.
+Let $\lambda_1,\dots,\lambda_q\in\F$ be distinct, $k_1,\dots,k_q\ge1$,
+and $h_i=\prod_{j\ne i}(t-\lambda_j)^{k_j}$. There are polynomials
+$a_1,\dots,a_q$ with $a_1h_1+\dots+a_qh_q=1$.
 \end{lemma}
 
 For example, for $\lambda_1=2$, $\lambda_2=3$ and $k_1=2$, $k_2=1$:
-$q_1=t-3$ and $q_2=(t-2)^2$. Dividing $q_2$ by $q_1$ gives
+$h_1=t-3$ and $h_2=(t-2)^2$. Dividing $h_2$ by $h_1$ gives
 $(t-2)^2=t^2-4t+4=(t-3)(t-1)+1$, so
 \begin{equation}
 \label{jordan:eq:bezout-example}
@@ -151,12 +153,12 @@ $(t-2)^2=t^2-4t+4=(t-3)(t-1)+1$, so
 \end{equation}
 
 \begin{proof}[Proof of \cref{jordan:lem:bezout}]
-If $m=1$, $q_1=1$ (an empty product) and $a_1=1$.
+If $q=1$, $h_1=1$ (an empty product) and $a_1=1$.
 
-Let $m\ge2$, and let
-$I$ be the set of all $a_1q_1+\dots+a_mq_m$ with $a_i\in\F[t]$. We have to
+Let $q\ge2$, and let
+$I$ be the set of all $a_1h_1+\dots+a_qh_q$ with $a_i\in\F[t]$. We have to
 show that $1\in I$. The set $I$
-contains non-zero elements (the $q_i$); the sum of two elements of $I$
+contains non-zero elements (the $h_i$); the sum of two elements of $I$
 is in $I$; and the product of an element of $I$ by any polynomial is in
 $I$.
 
@@ -168,26 +170,26 @@ degree among the non-zero elements of $I$.
 (\cref{eigen:thm:division}): $p=ds+r$ with $\deg r<\deg d$. Then
 $r=p-ds\in I$, so $r=0$ by the minimality of $\deg d$.
 
-\emph{Step 2: $d=1$.} By Step~1, $d$ divides $q_1$, a product of factors
+\emph{Step 2: $d=1$.} By Step~1, $d$ divides $h_1$, a product of factors
 $t-\lambda_j$; so $d$ is a product of some factors $t-\lambda_j$
 (\cref{eigen:lem:split-divisor}).
 
 Suppose $t-\lambda_j$ were one of
-them. By Step~1, $d$ also divides $q_j$, so $t-\lambda_j$ would divide
-$q_j$, and $q_j(\lambda_j)=0$. But
-$q_j(\lambda_j)=\prod_{l\ne j}(\lambda_j-\lambda_l)^{k_l}\ne0$, since the
+them. By Step~1, $d$ also divides $h_j$, so $t-\lambda_j$ would divide
+$h_j$, and $h_j(\lambda_j)=0$. But
+$h_j(\lambda_j)=\prod_{l\ne j}(\lambda_j-\lambda_l)^{k_l}\ne0$, since the
 $\lambda$'s are distinct.
 
 So $d$ has no factor at all: $d=1$. As
-$d\in I$, there are $a_1,\dots,a_m$ with $a_1q_1+\dots+a_mq_m=1$.
+$d\in I$, there are $a_1,\dots,a_q$ with $a_1h_1+\dots+a_qh_q=1$.
 \end{proof}
 
 \begin{theorem}[Generalised eigenspace decomposition]
 \label{jordan:thm:decomposition}
-Suppose $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+Suppose $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_q)^{k_q}$ with distinct
 $\lambda_i\in\F$ and $k_i\ge1$ (always the case over $\C$). Then
 \[
-  V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_m,T),
+  V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_q,T),
   \qquad\GEig(\lambda_i,T)=\Ker(T-\lambda_i\id)^{k_i}.
 \]
 Moreover, for each $i$:
@@ -197,33 +199,33 @@ Moreover, for each $i$:
   \item The dimension of $\GEig(\lambda_i,T)$ is the algebraic multiplicity of
         $\lambda_i$.
   \item The projection of $V$ onto $\GEig(\lambda_i,T)$ along the other
-        summands, that is, the operator $u_1+\dots+u_m\mapsto u_i$ for
+        summands, that is, the operator $u_1+\dots+u_q\mapsto u_i$ for
         $u_j\in\GEig(\lambda_j,T)$, is a polynomial in $T$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Let $K_i=\Ker(T-\lambda_i\id)^{k_i}$, and $a_i$, $q_i$ as in
-\cref{jordan:lem:bezout}; write $P_i=a_i(T)q_i(T)$. Steps~1 to~3 show that $V$
+Let $K_i=\Ker(T-\lambda_i\id)^{k_i}$, and $a_i$, $h_i$ as in
+\cref{jordan:lem:bezout}; write $P_i=a_i(T)h_i(T)$. Steps~1 to~3 show that $V$
 is the direct sum of the $K_i$, with the $P_i$ as projections; Step~4 shows
 that $K_i$ is the generalised eigenspace; Steps~5, 6 and~7 prove (i), (ii) and
 (iii).
 
 The $P_i$ are polynomials in $T$, so they commute with $T$ and with
 each other (\cref{eigen:prop:evaluation}). Note that
-$(t-\lambda_i)^{k_i}q_i=m_T$ for each $i$.
+$(t-\lambda_i)^{k_i}h_i=m_T$ for each $i$.
 
-\emph{Step 1: $V=K_1+\dots+K_m$.} Evaluating $\sum_ia_iq_i=1$ at $T$
+\emph{Step 1: $V=K_1+\dots+K_q$.} Evaluating $\sum_ia_ih_i=1$ at $T$
 gives $\sum_iP_i=\id$, so $v=\sum_iP_iv$ for every $v\in V$. And
 $P_iv\in K_i$, since
 \[
-  (T-\lambda_i\id)^{k_i}P_iv=a_i(T)\,(T-\lambda_i\id)^{k_i}q_i(T)v
+  (T-\lambda_i\id)^{k_i}P_iv=a_i(T)\,(T-\lambda_i\id)^{k_i}h_i(T)v
   =a_i(T)\,m_T(T)v=0 .
 \]
 
 \emph{Step 2: $P_iu_j=0$ for $u_j\in K_j$, $j\ne i$, and $P_iu_i=u_i$
-for $u_i\in K_i$.} For $j\ne i$, the polynomial $q_i$ contains the
-factor $(t-\lambda_j)^{k_j}$: $q_i=r\cdot(t-\lambda_j)^{k_j}$ for some
+for $u_i\in K_i$.} For $j\ne i$, the polynomial $h_i$ contains the
+factor $(t-\lambda_j)^{k_j}$: $h_i=r\cdot(t-\lambda_j)^{k_j}$ for some
 $r$. So $P_iu_j=a_i(T)r(T)(T-\lambda_j\id)^{k_j}u_j=0$. Then, for
 $u_i\in K_i$, $u_i=\sum_jP_ju_i=P_iu_i$, because $P_ju_i=0$ for
 $j\ne i$.
@@ -273,15 +275,15 @@ that is, roots of the minimal polynomial of $T|_{K_i}$; so they are all equal
 to $\lambda_i$, and $\chi_{A_i}=(t-\lambda_i)^{d_i}$.
 
 In the basis of $V$
-made of these bases of $K_1,\dots,K_m$, the matrix of $T$ is block
-diagonal with blocks $A_1,\dots,A_m$ (\cref{eigen:rem:block-diagonal});
+made of these bases of $K_1,\dots,K_q$, the matrix of $T$ is block
+diagonal with blocks $A_1,\dots,A_q$ (\cref{eigen:rem:block-diagonal});
 therefore, by \cref{eigen:prop:det-poly-rules}(iii),
 $\chi_T=\prod_i(t-\lambda_i)^{d_i}$, and $d_i$ is the algebraic
 multiplicity of $\lambda_i$ (\cref{triangular:lem:alg-count}).
 
 \emph{Step 7: the projections.} By Step~2 and Step~4, $P_iu_j=0$ for
 $u_j\in\GEig(\lambda_j,T)$, $j\ne i$, and $P_iu_i=u_i$ for
-$u_i\in\GEig(\lambda_i,T)$. So $P_i=a_i(T)q_i(T)$, a polynomial in $T$, is
+$u_i\in\GEig(\lambda_i,T)$. So $P_i=a_i(T)h_i(T)$, a polynomial in $T$, is
 the projection onto $\GEig(\lambda_i,T)$ along the other summands.
 \end{proof}
 
@@ -303,8 +305,8 @@ $\R^3=\spn(e_1,e_2)\oplus\spn(e_3)$.
 With the polynomials of
 \eqref{jordan:eq:bezout-example}, the projections are
 \begin{align*}
-  P_2&=a_2(A)\,q_2(A)=(A-2I)^2=\diag(0,0,1),\\
-  P_1&=a_1(A)\,q_1(A)=-(A-I)(A-3I)=I-P_2=\diag(1,1,0) .
+  P_2&=a_2(A)\,h_2(A)=(A-2I)^2=\diag(0,0,1),\\
+  P_1&=a_1(A)\,h_1(A)=-(A-I)(A-3I)=I-P_2=\diag(1,1,0) .
 \end{align*}
 
 \begin{keeptogether}
@@ -395,7 +397,7 @@ $(A+B)^2=A^2+AB+BA+B^2$ and $A^2+2AB+B^2$ is $BA-AB\ne0$.
 
 \begin{corollary}[Dunford decomposition]
 \label{jordan:cor:dunford}
-Suppose $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+Suppose $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_q)^{k_q}$ with distinct
 $\lambda_i\in\F$ and $k_i\ge1$ (always the case over $\C$). Then $T=D+N$
 with $D$ diagonalisable, $N$ nilpotent ($N^k=0$ for some $k\ge1$) and
 $DN=ND$, and $D$ and $N$ are polynomials in $T$. The pair is unique: if
@@ -404,7 +406,7 @@ $D_1N_1=N_1D_1$, then $D_1=D$ and $N_1=N$.
 \end{corollary}
 
 \begin{proof}
-Write $G_i=\GEig(\lambda_i,T)$, so that $V=G_1\oplus\dots\oplus G_m$
+Write $G_i=\GEig(\lambda_i,T)$, so that $V=G_1\oplus\dots\oplus G_q$
 (\cref{jordan:thm:decomposition}).
 
 \emph{Step 1: existence.} With the projections $P_i$ of $V$ onto $G_i$, which
@@ -414,7 +416,7 @@ commute (\cref{eigen:prop:evaluation}).
 \begin{itemize}
   \item \emph{$D$ is diagonalisable.} For $u\in G_i$, $P_iu=u$ and
         $P_ju=0$ for $j\ne i$, so $Du=\lambda_iu$. In a basis of $V$
-        made of bases of $G_1,\dots,G_m$, every basis vector is
+        made of bases of $G_1,\dots,G_q$, every basis vector is
         therefore an eigenvector of $D$, and the matrix of $D$ is
         diagonal.
   \item \emph{$N$ is nilpotent.} For $u\in G_i$,
@@ -432,8 +434,7 @@ $D_1N_1=N_1D_1$,
   N_1T&=N_1D_1+N_1N_1=D_1N_1+N_1N_1=TN_1 .
 \end{align*}
 So $D_1$ and $N_1$ commute with $T$, hence with every polynomial in $T$
-(Step~1 of the proof of \cref{triangular:lem:commute}), in particular with
-$D$ and $N$.
+(\cref{triangular:lem:commute}), in particular with $D$ and $N$.
 
 \emph{Step 3: $D-D_1$ is diagonalisable.} $D$ and $D_1$ are diagonalisable
 and commute, so they have a common basis of eigenvectors
@@ -650,7 +651,7 @@ $u_1,\dots,u_p$ (\cref{dimension:prop:shrink-extend}); so
 $s+p=\dim\Ker N$. Each $u_i$ is non-zero with $Nu_i=0$: it generates a
 chain of length $1$.
 
-\emph{Step 4: counting.} Let $\mathcal L$ be the list made of the chains
+\emph{Step 4: counting.} Let $\mathcal B$ be the list made of the chains
 of $v_1,\dots,v_s$ and of the vectors $u_1,\dots,u_p$. Its length is
 \[
   \sum_{j=1}^s(\ell_j+1)+p=\dim W+s+p=\dim\Img N+\dim\Ker N=n
@@ -678,7 +679,7 @@ remains of \eqref{jordan:eq:relation} is
 a relation between the vectors of the basis of $\Ker N$ chosen in
 Step~3; so these coefficients vanish too.
 
-\emph{Step 6: conclusion.} $\mathcal L$ is an independent list of
+\emph{Step 6: conclusion.} $\mathcal B$ is an independent list of
 $n=\dim V$ vectors, hence a basis
 (\cref{dimension:prop:right-length}(i)), and it is made of the Jordan
 chains generated by $v_1,\dots,v_s,u_1,\dots,u_p$. The span of each
@@ -718,9 +719,15 @@ from its last vector), the matrix of $N$ is
 \]
 \end{example*}
 
+The lengths of the chains can be found without the chains, from the
+dimensions of the kernels of $N,N^2,N^3,\dots$ In the example, $\Ker N$,
+$\Ker N^2=\{x:x_4=0\}$ and $\Ker N^3=\F^4$ have the dimensions $2$, $3$ and
+$4$, which increase by $2$, then by $3-2=1$, then by $4-3=1$. And there are two
+chains, one of which has length at least $2$, and one length at least $3$.
+
 \Needspace{20\baselineskip}
-A basis of Jordan chains can be drawn as columns of dots, one column for
-each chain (\cref{jordan:fig:chains}). Counting the dots row by row
+This is general. A basis of Jordan chains can be drawn as columns of dots, one
+column for each chain (\cref{jordan:fig:chains}). Counting the dots row by row
 gives the next proposition.
 \begin{figure}[H]
 \centering
@@ -773,8 +780,8 @@ vectors.
 \emph{Step 2: $\dim\Ker N^k=\sum_j\min(k,m_j)$.} Split the chain basis
 into the list $\mathcal K$ of the last $\min(k,m_j)$ vectors of each
 chain and the list $\mathcal R$ of the remaining basis vectors. By
-Step~1, $N^k$ kills $\mathcal K$ and sends the vectors of $\mathcal R$ to
-distinct vectors of the basis. So for a vector
+Step~1, $N^k$ sends the vectors of $\mathcal K$ to $0$ and those of
+$\mathcal R$ to distinct vectors of the basis. So for a vector
 $x=\sum_{b\in\mathcal K}x_bb+\sum_{b\in\mathcal R}x_bb$,
 $N^kx=\sum_{b\in\mathcal R}x_bN^kb$ is a combination of distinct basis
 vectors, which is $0$ if and only if $x_b=0$ for all $b\in\mathcal R$. Hence
@@ -800,19 +807,14 @@ Three special cases are used all the time.
   \item $k=1$: the number of chains (of Jordan blocks) is $\dim\Ker N$.
   \item The lengths add up to $n$: $m_1+\dots+m_r=\dim V$.
   \item The longest chain has length $m$ exactly when $N^m=0$ and
-        $N^{m-1}\ne0$. Indeed, by Step~2, $\dim\Ker N^k=\sum_j\min(k,m_j)$
-        equals $n=\sum_jm_j$ if and only if $k\ge m_j$ for all $j$.
+        $N^{m-1}\ne0$. Indeed, by Step~2 of the proof,
+        $\dim\Ker N^k=\sum_j\min(k,m_j)$ equals $n=\sum_jm_j$ if and only if $k\ge m_j$ for all $j$.
 
         So the minimal polynomial of $N$ is $t^m$, with $m$ the length of the
         longest chain. It divides $t^m$, hence it is $t^j$ for some $j\le m$
         (\cref{eigen:lem:split-divisor}); and $j\le m-1$ is excluded by
         $N^{m-1}\ne0$.
 \end{itemize}
-For the operator $N$ of the example ``Jordan chains of a nilpotent
-operator on $\F^4$'' (p.~\pageref{jordan:box:chains-at-work}):
-$\dim\Ker N=2$ (two chains), $\dim\Ker N^2=3$ (so $3-2=1$ chain of
-length at least $2$), $\dim\Ker N^3=4$ ($4-3=1$ chain of length at least
-$3$), in agreement with the lengths $3$ and $1$.
 
 % =====================================================================
 \section{The Jordan form}
@@ -1028,7 +1030,7 @@ $i$.
 
 (iv) By (iii), every block has size $1$ if and only if
 $m_T=\prod_i(t-\lambda_i)$, that is, if and only if $T$ is diagonalisable
-(\cref{triangular:thm:diagonalisable}(e)).
+(\cref{triangular:thm:diagonalisable}(v)).
 \end{proof}
 
 Let $A\in\Fmn nn$ be a matrix whose minimal polynomial splits over $\F$. The
@@ -1142,7 +1144,8 @@ $C_1,\dots,C_m$ together form a basis of $K_m$
 \emph{Step 3: chains.} Let $x$ be a vector of $C_k$ that is not one of the
 images of $C_{k+1}$ (any vector of $C_m$ if $k=m$). Then
 $x,Nx,\dots,N^{k-1}x$ lie in $C_k,C_{k-1},\dots,C_1$ in this order, and
-$N^kx=0$: this is the Jordan chain generated by $x$. Every vector of $C_k$ is
+$N^kx=0$: this is the Jordan chain generated by $x$, of length $k$. The longest
+chains, those of the vectors of $C_m$, have length $m$. Every vector of $C_k$ is
 either of this kind or the image of exactly one vector of $C_{k+1}$; so,
 going up, every vector of the basis belongs to exactly one of these chains.
 \end{proof}
@@ -1617,8 +1620,8 @@ block would add the polynomial factors $s^j$ of
 without determinants; the Dunford decomposition is Exercise~9), 8C (Jordan form;
 Axler proves the nilpotent case by a different induction), 8D (trace).
 \textbf{Johnston.} 2.4 (the Jordan decomposition, with its computation through
-the null spaces of powers, and matrix functions such as the exponential; the Dunford, or Jordan--Chevalley,
-decomposition is Exercise~2.4.15), 1.A (trace), 2.D (arguments by
+the kernels of powers, and matrix functions such as the exponential; the
+Dunford, or Jordan--Chevalley, decomposition is Exercise~2.4.15), 1.A (trace), 2.D (arguments by
 continuity, from diagonalisable matrices to all matrices). \textbf{Roman.}
 Chapter~7 (primary and cyclic decompositions, rational canonical form),
 Chapter~8 (Jordan canonical form).

@@ -155,11 +155,11 @@ column $j$ replaced by the column of $b$ (Cramer, \bk{determinants:cor:cramer}).
 \end{essthm}
 
 \begin{essthm}[3]{Vandermonde determinant}{determinants:thm:vandermonde}
-For $x_1,\dots,x_n\in\F$, the matrix $V(x_1,\dots,x_n)$ with entries
-$V_{ij}=x_i^{j-1}$ (row $i$ is
+For $x_1,\dots,x_n\in\F$, the matrix $X(x_1,\dots,x_n)$ with entries
+$X_{ij}=x_i^{j-1}$ (row $i$ is
 $\begin{bmatrix}1&x_i&\cdots&x_i^{n-1}\end{bmatrix}$) has
 \[
-  \det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i),
+  \det X(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i),
 \]
 so it is invertible if and only if the $x_i$ are distinct. Hence, for distinct
 real
@@ -175,7 +175,7 @@ column $k$ from column $k+1$; entry $(i,k+1)$ becomes $x_i^{k-1}(x_i-x_1)$,
 and the determinant does not change. \emph{Step 2.} Expand along the first
 row, now $\begin{bsmallmatrix}1&0&\cdots&0\end{bsmallmatrix}$. \emph{Step 3.}
 Take the factor $x_i-x_1$ out of
-each row $i\ge2$: what remains is $V(x_2,\dots,x_n)$.
+each row $i\ge2$: what remains is $X(x_2,\dots,x_n)$.
 \end{essproof}
 
 \begin{esspitfall}
@@ -195,7 +195,8 @@ each row $i\ge2$: what remains is $V(x_2,\dots,x_n)$.
 
 \begin{essthm}[2]{Determinant and volume}{determinants:thm:volume}
 For $T\in\Lin(\R^n)$ and every Lebesgue measurable $E\subseteq\R^n$,
-$\lambda(T(E))=\abs{\det T}\lambda(E)$, with $\lambda$ the Lebesgue measure
+$\operatorname{vol}(T(E))=\abs{\det T}\operatorname{vol}(E)$, with
+$\operatorname{vol}$ the volume (Lebesgue measure)
 (and $0\cdot\infty=0$).
 In particular, the parallelepiped spanned by $w_1,\dots,w_n$ has volume
 $\abs{\det A}$, where the columns of $A$ are those of $w_1,\dots,w_n$; in the

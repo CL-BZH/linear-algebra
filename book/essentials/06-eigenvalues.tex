@@ -1,8 +1,8 @@
 % Essentials of Chapter 6: Eigenvalues and the Minimal Polynomial
 \esschapter{ch:eigen}{Eigenvalues and the Minimal Polynomial}{Polynomials
 can be evaluated at an operator, and the monic polynomial of least degree
-that kills $T$, the minimal polynomial $m_T$, divides every polynomial that
-kills $T$. Its roots are exactly the eigenvalues. Over $\C$ every
+that annihilates $T$, the minimal polynomial $m_T$, divides every polynomial
+that annihilates $T$. Its roots are exactly the eigenvalues. Over $\C$ every
 non-constant polynomial has a root, so every operator on a non-zero
 finite-dimensional space has an eigenvalue; over $\R$ every operator on such a
 space has an invariant line or plane. Eigenvectors for distinct eigenvalues are
@@ -107,11 +107,11 @@ $v_k=\sum_{i<k}a_iv_i$; then $v_1,\dots,v_{k-1}$ is independent.
 
 \begin{essthm}[3]{Annihilating polynomials}{eigen:prop:minimal-unique}
 Let $V$ be a vector space over $\F$ of finite dimension $n$ and $T\in\Lin(V)$.
-Some non-zero polynomial kills $T$, since the $n^2+1$ operators
-$\id,T,\dots,T^{n^2}$ are dependent in $\Lin(V)$
-(\bk{eigen:lem:annihilating}). Among the monic polynomials that kill $T$ there
-is exactly one of least degree, and a polynomial $q$ kills $T$ if and only if
-it is a
+Some non-zero polynomial $p$ annihilates $T$, that is, $p(T)=0$, since the
+$n^2+1$ operators $\id,T,\dots,T^{n^2}$ are dependent in $\Lin(V)$
+(\bk{eigen:lem:annihilating}). Among the monic polynomials that annihilate $T$
+there is exactly one of least degree, and a polynomial $q$ annihilates $T$ if
+and only if it is a
 multiple of this one.
 \end{essthm}
 
@@ -148,9 +148,9 @@ subspace of dimension $1$ or $2$ (\bk{eigen:thm:real-invariant}).
 \begin{essmethod}[3]{find a minimal polynomial}
 \begin{steps}
   \item For an operator $T$ on a finite-dimensional vector space, or a square
-        matrix, find a polynomial that kills $T$, for instance from the
-        eigenvalues and the characteristic polynomial $\chi_T$, which kills
-        $T$ (Cayley--Hamilton, \bk{triangular:thm:cayley-hamilton}).
+        matrix, find a polynomial that annihilates $T$, for instance from the
+        eigenvalues and the characteristic polynomial $\chi_T$, which
+        annihilates $T$ (Cayley--Hamilton, \bk{triangular:thm:cayley-hamilton}).
   \item $m_T$ divides it, so try its monic divisors of small degree, which
         are products of some of its factors when it splits; every
         eigenvalue must remain a root.

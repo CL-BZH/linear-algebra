@@ -1,29 +1,32 @@
 % Essentials of Chapter 7: Triangular and Diagonal Forms
 \esschapter{ch:triangular}{Triangular and Diagonal Forms}{An operator has an
-upper-triangular matrix iff its minimal polynomial splits into linear factors,
-always the case over $\C$; the diagonal entries are then the eigenvalues.
-Cayley--Hamilton says that $\chi_T(T)=0$. An operator is diagonalisable iff
-its minimal polynomial splits with distinct roots, iff the eigenspaces fill
-$V$, iff $\chi_T$ splits and each eigenvalue has equal geometric and algebraic
-multiplicities; $n=\dim V$ distinct eigenvalues suffice. Commuting
-diagonalisable operators diagonalise in one basis, and commuting complex
-operators triangularise in one basis.}
+upper-triangular matrix if and only if its minimal polynomial splits into
+linear factors, always the case over $\C$; the diagonal entries are then the
+eigenvalues. Cayley--Hamilton says that $\chi_T(T)=0$. Three conditions are
+each equivalent to ``$T$ is diagonalisable'': the minimal polynomial splits
+with distinct roots; $V$ is the sum of the eigenspaces; $\chi_T$ splits and
+each eigenvalue has equal
+geometric and algebraic multiplicities. In particular $n=\dim V$ distinct
+eigenvalues suffice. Commuting diagonalisable operators diagonalise in one
+basis, and commuting complex operators triangularise in one basis.}
 
 \esssection{Triangular matrices}
 
 \begin{essthm}[2]{Triangular matrices and invariant flags}{triangular:prop:flag}
 Let $v_1,\dots,v_n$ be a basis of a vector space $V$ over $\F$ and
-$T\in\Lin(V)$. The matrix of $T$ in this basis is upper triangular iff
-$Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$, iff each $\spn(v_1,\dots,v_k)$ is
-invariant under $T$. If it is upper triangular with diagonal
-$\lambda_1,\dots,\lambda_n$, then $(T-\lambda_1\id)\cdots(T-\lambda_n\id)=0$,
+$T\in\Lin(V)$. The matrix of $T$ in this basis is upper triangular if and only
+if $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$, and if and only if each
+$\spn(v_1,\dots,v_k)$ is invariant under $T$. If it is upper triangular with
+diagonal $\lambda_1,\dots,\lambda_n$, then
+$(T-\lambda_1\id)\cdots(T-\lambda_n\id)=0$,
 and the eigenvalues of $T$ are exactly the $\lambda_k$
 (\bk{triangular:lem:diagonal}).
 \end{essthm}
 
 \begin{essthm}[3]{Triangularisation}{triangular:thm:triangularisation}
 Let $V$ be a finite-dimensional vector space over $\F$ and $T\in\Lin(V)$, with
-minimal polynomial $m_T$. $T$ has an upper-triangular matrix in some basis iff
+minimal polynomial $m_T$. $T$ has an upper-triangular matrix in some basis if
+and only if
 $m_T$ is a product of factors $t-\lambda$ with $\lambda\in\F$. In particular,
 over $\C$ every operator, and every square matrix, can be triangularised.
 \end{essthm}
@@ -107,10 +110,10 @@ $\dim V\ge2$.
 
 \begin{essproof}[2]{Lagrange polynomials give the components}{triangular:lem:split}
 Let $T$ be an operator on a finite-dimensional vector space $V$ over $\F$. If
-$p=(t-\lambda_1)\cdots(t-\lambda_m)$ with distinct $\lambda_i\in\F$ kills $T$,
-let $\ell_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}$. \emph{Step
-1.} $\sum_i\ell_i=1$, as a polynomial of degree $<m$ equal to $1$ at the $m$
-points $\lambda_k$; so $v=\sum_i\ell_i(T)v$. \emph{Step 2.}
+$p=(t-\lambda_1)\cdots(t-\lambda_m)$ with distinct $\lambda_i\in\F$ annihilates
+$T$, let $\ell_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}$.
+\emph{Step 1.} $\sum_i\ell_i=1$, as a polynomial of degree $<m$ equal to $1$ at
+the $m$ points $\lambda_k$; so $v=\sum_i\ell_i(T)v$. \emph{Step 2.}
 $(T-\lambda_i\id)\ell_i(T)v$ is a multiple of $p(T)v=0$, so
 $\ell_i(T)v\in\Eig(\lambda_i,T)$. With the independence of eigenvectors,
 $V=\bigoplus_i\Eig(\lambda_i,T)$.
@@ -127,8 +130,8 @@ entries equal to $\lambda$ (\bk{triangular:lem:alg-count}).
 \begin{essthm}[3]{Geometric is at most algebraic}{triangular:prop:geo-alg}
 Let $V$ be a finite-dimensional vector space and $T\in\Lin(V)$. The geometric
 multiplicity of an eigenvalue of $T$ is at most its algebraic multiplicity.
-$T$ is diagonalisable iff $\chi_T$ splits into linear factors and the two
-multiplicities are equal for every eigenvalue.
+$T$ is diagonalisable if and only if $\chi_T$ splits into linear factors and
+the two multiplicities are equal for every eigenvalue.
 \end{essthm}
 
 \begin{essex}[3]{Diagonalisable or not}{triangular:ex:diag}
@@ -167,9 +170,9 @@ $\Img p(T)$ for every polynomial $p$, is invariant under $S$.
 
 \begin{essthm}[2]{Simultaneous diagonalisation}{triangular:thm:simultaneous}
 Two diagonalisable operators $S$, $T$ on a finite-dimensional space have a
-common basis of eigenvectors iff $ST=TS$. Any two commuting operators $S$, $T$
-on a non-zero finite-dimensional complex space have a common eigenvector, and
-a common basis in which both matrices are upper triangular
+common basis of eigenvectors if and only if $ST=TS$. Any two commuting
+operators $S$, $T$ on a non-zero finite-dimensional complex space have a common
+eigenvector, and a common basis in which both matrices are upper triangular
 (\bk{triangular:thm:common-eigenvector}).
 \end{essthm}
 
@@ -179,7 +182,8 @@ a common basis in which both matrices are upper triangular
 \begin{tight}
   \item \exr{triangular:exr:powers}: $A=\begin{bsmallmatrix}4&-2\\1&1
         \end{bsmallmatrix}$ has $P^{-1}AP=\diag(2,3)$ with
-        $P=\begin{bsmallmatrix}1&2\\1&1\end{bsmallmatrix}$, which gives $A^k$ (\stars{3}).
+        $P=\begin{bsmallmatrix}1&2\\1&1\end{bsmallmatrix}$, which gives $A^k$
+        (\stars{3}).
   \item \exr{triangular:exr:triangularise}:
         $\begin{bsmallmatrix}1&1\\-1&3\end{bsmallmatrix}$ has
         $m=(t-2)^2$, so it is not diagonalisable, and it is triangular in

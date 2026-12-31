@@ -382,16 +382,33 @@ $\lambda$ of $p$; by the uniqueness statement it does not depend on the
 factorisation. For instance $t^3-t^2=t\cdot t\cdot(t-1)$ has the root $0$
 with multiplicity $2$ and the root $1$ with multiplicity $1$.
 
-Equivalently, the multiplicity of $\lambda$ is the largest $a$ such that
-$(t-\lambda)^a$ divides $p$. Indeed, let $\lambda$ appear $a$ times in the
-list, so that $p=(t-\lambda)^ag$, where $g$ is the product of $c$ and the
-factors $t-\lambda_k$ with $\lambda_k\ne\lambda$; then $g(\lambda)\ne0$. If
-$(t-\lambda)^{a+1}$ divided $p$, say $p=(t-\lambda)^{a+1}h$, cancelling
-$(t-\lambda)^a$ by \eqref{eigen:eq:cancel} would give $g=(t-\lambda)h$ and
-$g(\lambda)=0$, a contradiction.
+The multiplicity can also be described by divisibility, without the
+factorisation.
 
-This second description makes sense over
-any field and is the one used in \cref{triangular:def:multiplicity}.
+\begin{lemma}[Multiplicity as an exponent]
+\label{eigen:lem:multiplicity}
+Let $p=c(t-\lambda_1)\cdots(t-\lambda_d)$ with $c,\lambda_1,\dots,\lambda_d\in\F$
+and $c\ne0$, let $\lambda\in\F$, and let $a$ be the number of indices $k$ with
+$\lambda_k=\lambda$. Then $a$ is the largest exponent such that
+$(t-\lambda)^a$ divides $p$.
+\end{lemma}
+
+\begin{proof}
+Collect the $a$ factors with $\lambda_k=\lambda$:
+\[
+  p=(t-\lambda)^ag,\qquad g=c\prod_{\lambda_k\ne\lambda}(t-\lambda_k),\qquad
+  g(\lambda)=c\prod_{\lambda_k\ne\lambda}(\lambda-\lambda_k)\ne0 .
+\]
+So $(t-\lambda)^a$ divides $p$. If a larger power of $t-\lambda$ divided $p$,
+then $(t-\lambda)^{a+1}$ would, say $p=(t-\lambda)^{a+1}h$. Cancelling
+$(t-\lambda)^a$ by \eqref{eigen:eq:cancel} in
+$(t-\lambda)^ag=(t-\lambda)^a(t-\lambda)h$ would give $g=(t-\lambda)h$, hence
+$g(\lambda)=0$, a contradiction.
+\end{proof}
+
+The largest exponent makes sense for every non-zero polynomial over any field,
+whether it is a product of linear factors or not; it is used in
+\cref{triangular:def:multiplicity}.
 
 \begin{corollary}[Factorisation over $\R$]
 \label{eigen:cor:factor-R}
@@ -1655,7 +1672,7 @@ $\R$, with a proof of the fundamental theorem of algebra), 5A (invariant
 subspaces, eigenvalues, eigenvectors), 5B (polynomials of operators, the
 minimal polynomial, eigenvalues as its zeros, real operators). Axler
 defines the characteristic polynomial without determinants, in 8B;
-\cref{ch:jordan} relates the two definitions. \textbf{Johnston.} Assumes
+\cref{jordan:thm:decomposition}(ii) relates the two definitions. \textbf{Johnston.} Assumes
 eigenvalues from a first course; 2.1 starts with Schur's theorem.
 \textbf{Roman.} Chapters~7 (the minimal and the characteristic polynomial of
 an operator) and~8 (eigenvalues and eigenvectors).

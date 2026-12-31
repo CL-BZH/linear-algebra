@@ -30,10 +30,10 @@ $0$ (\bk{jordan:lem:powers}).
 \begin{essthm}[3]{Generalised eigenspace decomposition}{jordan:thm:decomposition}
 Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
 suppose that the minimal polynomial of $T$ is
-$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_q)^{k_q}$ with distinct
 $\lambda_i\in\F$ (always the case over $\C$). Then
 \[
-  V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_m,T),\qquad
+  V=\GEig(\lambda_1,T)\oplus\dots\oplus\GEig(\lambda_q,T),\qquad
   \GEig(\lambda_i,T)=\Ker(T-\lambda_i\id)^{k_i}.
 \]
 Each $\GEig(\lambda_i,T)$ is invariant, $T-\lambda_i\id$ is nilpotent on it,
@@ -45,14 +45,14 @@ polynomial in $T$.
 
 \begin{essproof}[2]{Bézout gives the projections}{jordan:thm:decomposition}
 The setting is that of \bk{jordan:thm:decomposition}.
-\emph{Step 1.} With $q_i=\prod_{j\ne i}(t-\lambda_j)^{k_j}$, there are
-polynomials $a_i$ with $\sum_ia_iq_i=1$ (\bk{jordan:lem:bezout}); let
-$P_i=a_i(T)q_i(T)$. Then $\sum_iP_i=\id$ and $(T-\lambda_i\id)^{k_i}P_i=
+\emph{Step 1.} With $h_i=\prod_{j\ne i}(t-\lambda_j)^{k_j}$, there are
+polynomials $a_i$ with $\sum_ia_ih_i=1$ (\bk{jordan:lem:bezout}); let
+$P_i=a_i(T)h_i(T)$. Then $\sum_iP_i=\id$ and $(T-\lambda_i\id)^{k_i}P_i=
 a_i(T)m_T(T)=0$, so the kernels $K_i=\Ker(T-\lambda_i\id)^{k_i}$ sum to $V$.
-\emph{Step 2.} $P_i$ kills $K_j$ for $j\ne i$ and is the identity on $K_i$,
+\emph{Step 2.} $P_i$ is $0$ on $K_j$ for $j\ne i$ and the identity on $K_i$,
 which makes the sum direct. \emph{Step 3.} $K_i=\GEig(\lambda_i,T)$: by
 Cayley--Hamilton $k_i\le n=\dim V$, and $T-\lambda_i\id$ is injective on each
-$K_j$, $j\ne i$, so a vector killed by $(T-\lambda_i\id)^n$ has no component
+$K_j$, $j\ne i$, so a vector of $\Ker(T-\lambda_i\id)^n$ has no component
 outside $K_i$. \emph{Step 4.} On $K_i$, $T$ is triangular with diagonal
 $\lambda_i$, which gives the dimension.
 \end{essproof}
@@ -60,7 +60,7 @@ $\lambda_i$, which gives the dimension.
 \begin{essthm}[3]{Dunford decomposition}{jordan:cor:dunford}
 Let $V$ be a finite-dimensional vector space over $\F$, $T\in\Lin(V)$, and
 suppose that the minimal polynomial splits into linear factors over $\F$,
-$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
+$m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_q)^{k_q}$ with distinct
 $\lambda_i$ (always the case over $\C$). Then $T=D+N$ with $D$ diagonalisable,
 $N$
 nilpotent and $DN=ND$, and $D$ and $N$ are polynomials in $T$. The pair is
@@ -126,11 +126,11 @@ blocks are unique up to order: for every basis in which the matrix of $T$
 has this form, each eigenvalue $\lambda$ and each $k\ge1$, the number of
 blocks $J_m(\lambda)$ with $m\ge k$ is
 $\dim\Ker(T-\lambda\id)^k-\dim\Ker(T-\lambda\id)^{k-1}$. Two complex
-$n\times n$ matrices are similar iff they have the same Jordan form, up to the
-order of the blocks (\bk{jordan:cor:similar}). For an eigenvalue $\lambda$:
-the number of blocks is $\dim\Eig(\lambda,T)$, their sizes add up to the
-algebraic multiplicity, and the largest size is the exponent of $t-\lambda$ in
-$m_T$; so $T$ is diagonalisable iff every block has size $1$
+$n\times n$ matrices are similar if and only if they have the same Jordan form,
+up to the order of the blocks (\bk{jordan:cor:similar}). For an eigenvalue
+$\lambda$: the number of blocks is $\dim\Eig(\lambda,T)$, their sizes add up to
+the algebraic multiplicity, and the largest size is the exponent of $t-\lambda$
+in $m_T$; so $T$ is diagonalisable if and only if every block has size $1$
 (\bk{jordan:prop:reading}).
 \end{essthm}
 

@@ -101,7 +101,7 @@ each row holds. The zeros say that each $U_k$ is invariant under $T$
 \begin{proposition}[Triangular matrices and invariant flags]
 \label{triangular:prop:flag}
 Let $v_1,\dots,v_n$ be a basis of $V$. The following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item the matrix of $T$ in this basis is upper triangular;
   \item $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$;
   \item $\spn(v_1,\dots,v_k)$ is invariant under $T$ for each $k$.
@@ -112,18 +112,18 @@ Let $v_1,\dots,v_n$ be a basis of $V$. The following are equivalent:
 Let $A$ be the matrix of $T$ in the basis $v_1,\dots,v_n$, so that
 $Tv_k=\sum_{i=1}^nA_{ik}v_i$ for each $k$.
 
-(a)$\iff$(b): the matrix is upper triangular if and only if $A_{ik}=0$ for
+(i)$\Leftrightarrow$(ii): the matrix is upper triangular if and only if $A_{ik}=0$ for
 all $i>k$, that is, $Tv_k=\sum_{i\le k}A_{ik}v_i$ for each $k$. By the
 uniqueness of coordinates, this holds if and only if
 $Tv_k\in\spn(v_1,\dots,v_k)$ for each $k$.
 
-(b)$\Rightarrow$(c): fix $k$. For $j\le k$,
+(ii)$\Rightarrow$(iii): fix $k$. For $j\le k$,
 $Tv_j\in\spn(v_1,\dots,v_j)\subseteq\spn(v_1,\dots,v_k)$. So $T$ sends
 each of the spanning vectors $v_1,\dots,v_k$ into $\spn(v_1,\dots,v_k)$,
 and by linearity it sends every combination of them into this subspace:
 $\spn(v_1,\dots,v_k)$ is invariant.
 
-(c)$\Rightarrow$(b): $v_k$ lies in the invariant subspace
+(iii)$\Rightarrow$(ii): $v_k$ lies in the invariant subspace
 $\spn(v_1,\dots,v_k)$, hence so does $Tv_k$.
 \end{proof}
 
@@ -192,7 +192,7 @@ entries $\lambda_1=1$, $\lambda_2=3$:
   0\cdot(-2)+2\cdot0&0\cdot2+2\cdot0\end{bmatrix}=0 .
 \]
 Here $A-3I$ sends $\R^2$ into $U_1=\spn(e_1)$ (its second row is $0$),
-and $A-I$ kills $e_1$ (its first column is $0$). The eigenvalues are $1$
+and $A-I$ sends $e_1$ to $0$ (its first column is $0$). The eigenvalues are $1$
 and $3$.
 
 \begin{pitfall}[Only for triangular matrices]
@@ -270,7 +270,7 @@ basis $u_1,\dots,u_k,v_1,\dots,v_l$ of $V$ in any way
   \spn(u_1,\dots,u_k,v_1,\dots,v_j),
 \]
 because $(T-\lambda_m\id)v_j\in U=\spn(u_1,\dots,u_k)$ by definition of
-$U$. Together with $Tu_i\in\spn(u_1,\dots,u_i)$, this is condition (b)
+$U$. Together with $Tu_i\in\spn(u_1,\dots,u_i)$, this is condition (ii)
 of \cref{triangular:prop:flag} for the basis
 $u_1,\dots,u_k,v_1,\dots,v_l$; therefore the matrix of $T$ in this
 basis is upper triangular.
@@ -716,7 +716,7 @@ dotted parallelogram.}
 \label{triangular:thm:diagonalisable}
 Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues of $T$. The
 following are equivalent:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $T$ is diagonalisable;
   \item $V$ has a basis of eigenvectors of $T$;
   \item $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$;
@@ -726,36 +726,36 @@ following are equivalent:
 \end{enumerate}
 \end{theorem}
 
-If $T$ has no eigenvalue ($m=0$), the sum in (c) is $\{0\}$, the one in (d)
-is $0$ and the product in (e) is $1$. As $V\ne\{0\}$, all five statements
+If $T$ has no eigenvalue ($m=0$), the sum in (iii) is $\{0\}$, the one in (iv)
+is $0$ and the product in (v) is $1$. As $V\ne\{0\}$, all five statements
 are then false, and the theorem still holds.
 
 \begin{proof}
 By the preceding paragraph we may suppose $m\ge1$. We prove
-(a)$\iff$(b), then the cycle
-(b)$\Rightarrow$(c)$\Rightarrow$(d)$\Rightarrow$(b), and last
-(b)$\Rightarrow$(e)$\Rightarrow$(c).
+(i)$\Leftrightarrow$(ii), then the cycle
+(ii)$\Rightarrow$(iii)$\Rightarrow$(iv)$\Rightarrow$(ii), and last
+(ii)$\Rightarrow$(v)$\Rightarrow$(iii).
 
-(a)$\iff$(b): this is \eqref{triangular:eq:diag-eigenbasis}.
+(i)$\Leftrightarrow$(ii): this is \eqref{triangular:eq:diag-eigenbasis}.
 
-(b)$\Rightarrow$(c): let $v_1,\dots,v_n$ be a basis of eigenvectors.
+(ii)$\Rightarrow$(iii): let $v_1,\dots,v_n$ be a basis of eigenvectors.
 Each $v_k$ belongs to one of the eigenspaces $\Eig(\lambda_i,T)$, so
 every $v=\sum_kc_kv_k$ belongs to
 $\Eig(\lambda_1,T)+\dots+\Eig(\lambda_m,T)$: the eigenspaces sum to $V$.
 The sum is direct by \cref{eigen:thm:independent}.
 
-(c)$\Rightarrow$(d): dimensions of a direct sum add
+(iii)$\Rightarrow$(iv): dimensions of a direct sum add
 (\cref{dimension:cor:direct-bases}), so
 $\sum_i\dim\Eig(\lambda_i,T)=\dim V=n$.
 
-(d)$\Rightarrow$(b): the sum $W=\Eig(\lambda_1,T)+\dots+
+(iv)$\Rightarrow$(ii): the sum $W=\Eig(\lambda_1,T)+\dots+
 \Eig(\lambda_m,T)$ is direct (\cref{eigen:thm:independent}), so
-$\dim W=\sum_i\dim\Eig(\lambda_i,T)=n$ by (d), and $W=V$
+$\dim W=\sum_i\dim\Eig(\lambda_i,T)=n$ by (iv), and $W=V$
 (\cref{dimension:prop:subspace-dim}). Concatenating bases of the
 eigenspaces gives a basis of $W=V$ (\cref{dimension:cor:direct-bases}),
 and it is made of eigenvectors.
 
-(b)$\Rightarrow$(e): let $p=(t-\lambda_1)\cdots(t-\lambda_m)$, and let
+(ii)$\Rightarrow$(v): let $p=(t-\lambda_1)\cdots(t-\lambda_m)$, and let
 $v$ be a vector of the basis of eigenvectors, say $Tv=\lambda_iv$. The
 factors of $p(T)$ commute (\cref{eigen:prop:evaluation}), so we may
 apply $T-\lambda_i\id$ first:
@@ -769,10 +769,10 @@ factor $t-\lambda_i$ occurs, because $m_T(\lambda_i)=0$
 (\cref{eigen:thm:minimal-roots}) and the other factors do not vanish at
 $\lambda_i$. So $m_T=p$.
 
-(e)$\Rightarrow$(c): \cref{triangular:lem:split}, applied to $p=m_T$.
+(v)$\Rightarrow$(iii): \cref{triangular:lem:split}, applied to $p=m_T$.
 \end{proof}
 
-Criterion (e) is the one to use when a polynomial equation for $T$ is
+Criterion (v) is the one to use when a polynomial equation for $T$ is
 known. The polynomial need not be the minimal one.
 
 \begin{corollary}[An annihilating polynomial with distinct roots]
@@ -789,11 +789,11 @@ eigenvalues of $T$ are then among the $\mu_k$.
 distinct factors $t-\mu_k$ (\cref{eigen:lem:split-divisor}). The roots of
 this product are the corresponding $\mu_k$, and they are exactly the
 eigenvalues of $T$ (\cref{eigen:thm:minimal-roots}). So the eigenvalues of
-$T$ are among the $\mu_k$, and $m_T$ is the polynomial of (e); hence, by
+$T$ are among the $\mu_k$, and $m_T$ is the polynomial of (v); hence, by
 \cref{triangular:thm:diagonalisable}, $T$ is diagonalisable.
 
 \emph{Only if.} If $T$ is diagonalisable, then by
-\cref{triangular:thm:diagonalisable}(e) the polynomial $q=m_T$ has the
+\cref{triangular:thm:diagonalisable}(v) the polynomial $q=m_T$ has the
 required form, and $m_T(T)=0$.
 \end{proof}
 
@@ -806,7 +806,7 @@ If $T$ has $n=\dim V$ distinct eigenvalues, it is diagonalisable.
 Each of the $n$ eigenspaces is non-zero, so has dimension at least $1$,
 and the sum of the eigenspaces is direct (\cref{eigen:thm:independent}).
 So $n\le\sum_i\dim\Eig(\lambda_i,T)=\dim\bigoplus_i\Eig(\lambda_i,T)\le
-\dim V=n$. Hence the dimensions add up to $n$, and (d) of
+\dim V=n$. Hence the dimensions add up to $n$, and (iv) of
 \cref{triangular:thm:diagonalisable} holds.
 \end{proof}
 
@@ -846,17 +846,9 @@ indices $k$ with $\mu_k=\lambda$.
 \end{lemma}
 
 \begin{proof}
-Collect the $a$ factors with $\mu_k=\lambda$:
-\[
-  \chi_T=(t-\lambda)^as,\qquad s=\prod_{\mu_k\ne\lambda}(t-\mu_k),\qquad
-  s(\lambda)=\prod_{\mu_k\ne\lambda}(\lambda-\mu_k)\ne0 .
-\]
-So $(t-\lambda)^a\mid\chi_T$. Suppose
-$(t-\lambda)^{a+1}$ divided $\chi_T$, say
-$\chi_T=(t-\lambda)^{a+1}r$. Then
-$(t-\lambda)^as=(t-\lambda)^a(t-\lambda)r$, and cancelling
-$(t-\lambda)^a$ by \eqref{eigen:eq:cancel} would give $s=(t-\lambda)r$,
-hence $s(\lambda)=0$, a contradiction. So $a$ is the largest exponent.
+By \cref{eigen:lem:multiplicity}, applied to $p=\chi_T$ with $c=1$, the number
+$a$ is the largest exponent such that $(t-\lambda)^a$ divides $\chi_T$; this
+exponent is the algebraic multiplicity of $\lambda$.
 \end{proof}
 
 \begin{proposition}[Geometric is at most algebraic]
@@ -909,7 +901,7 @@ multiplicity of $\lambda_i$ (\cref{triangular:lem:alg-count}).
 
 If the two multiplicities are equal, that is,
 $\dim\Eig(\lambda_i,T)=a_i$ for every $i$, then
-$\sum_i\dim\Eig(\lambda_i,T)=\sum_ia_i=n$. This is (d) of
+$\sum_i\dim\Eig(\lambda_i,T)=\sum_ia_i=n$. This is (iv) of
 \cref{triangular:thm:diagonalisable}; hence $T$ is diagonalisable.
 \end{proof}
 
@@ -972,7 +964,7 @@ and $\norm{b_2}$), and its area is multiplied by $\det A=3$.}
 \end{figurehere}
 
   \item $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$: $m_N=t^2$ has a
-        repeated root, so (e) of \cref{triangular:thm:diagonalisable} fails:
+        repeated root, so (v) of \cref{triangular:thm:diagonalisable} fails:
         $N$ is not diagonalisable, over any field. In terms of multiplicities,
         the eigenvalue $0$ has algebraic multiplicity $2$ ($\chi_N=t^2$) and
         geometric multiplicity $\dim\Ker N=1$.
@@ -1100,9 +1092,9 @@ is the next lemma.
 
 \begin{lemma}[Commuting operators preserve eigenspaces]
 \label{triangular:lem:commute}
-Let $S\in\Lin(V)$ with $ST=TS$. Then every eigenspace of $T$, and more
-generally $\Ker p(T)$ and $\Img p(T)$ for every polynomial $p$, are
-invariant under $S$.
+Let $S\in\Lin(V)$ with $ST=TS$. Then $S$ commutes with $p(T)$ for every
+polynomial $p$. Every eigenspace of $T$, and more generally every subspace
+$\Ker p(T)$ or $\Img p(T)$, is invariant under $S$.
 \end{lemma}
 
 \begin{proof}
@@ -1140,13 +1132,13 @@ $TS$ agree on a basis; hence $ST=TS$.
 
 \emph{If.} Let $\lambda_1,\dots,\lambda_m$ be the distinct eigenvalues
 of $T$ and $E_i=\Eig(\lambda_i,T)$. By
-\cref{triangular:thm:diagonalisable}(c),
+\cref{triangular:thm:diagonalisable}(iii),
 $V=E_1\oplus\dots\oplus E_m$. Each $E_i$ is invariant under $S$
 (\cref{triangular:lem:commute}), so the restriction $S|_{E_i}$ is an
 operator on $E_i$. The plan is to diagonalise $S$ inside each $E_i$.
 
 Since $S$ is diagonalisable, $m_S$ is a product of
-distinct linear factors (\cref{triangular:thm:diagonalisable}(e)), and
+distinct linear factors (\cref{triangular:thm:diagonalisable}(v)), and
 $m_S(S|_{E_i})=m_S(S)|_{E_i}=0$. Therefore, by
 \cref{triangular:cor:annihilator}, $S|_{E_i}$ is diagonalisable: $E_i$ has
 a basis $\mathcal B_i$ of eigenvectors of $S$.
@@ -1181,10 +1173,10 @@ $\diag(1,1,2)$ and the matrix of $x\mapsto Ax$ is $\diag(1,-1,5)$.
 \end{example*}
 
 \begin{pitfall}[What simultaneous diagonalisation does not say]
-\emph{Not every eigenbasis of $T$ works.} Let $T=\id$ and
+\emph{Not every basis of eigenvectors of $T$ works.} Let $T=\id$ and
 $S=\diag(1,2)$ on $\R^2$; they commute. The basis $(1,1),(1,-1)$
 consists of eigenvectors of $T$, but $S(1,1)=(1,2)$ is not a multiple of
-$(1,1)$. The theorem gives \emph{some} common eigenbasis, here
+$(1,1)$. The theorem gives \emph{some} common basis of eigenvectors, here
 $e_1,e_2$; the proof finds it by diagonalising $S$ inside each
 eigenspace of $T$.
 
@@ -1385,7 +1377,7 @@ diagonalisation and triangularisation). Axler proves Cayley--Hamilton in
 8B over $\C$ and in 9C over $\R$, where $\chi_T$ is defined by a determinant.
 \textbf{Johnston.} A.1.7 (diagonalisation), 2.1 (Schur triangularisation, the
 unitary version of \cref{triangular:thm:triangularisation}, proved in
-\cref{ch:normal}; Cayley--Hamilton for complex matrices), 2.4
+\cref{inner:thm:schur}; Cayley--Hamilton for complex matrices), 2.4
 (diagonalisability inside the Jordan form). \textbf{Roman.} Chapter~7
 (Cayley--Hamilton via the cyclic decomposition), Chapter~8 (eigenvalues,
 multiplicities, triangularisation, diagonalisability). \textbf{Weintraub.}

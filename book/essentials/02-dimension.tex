@@ -18,9 +18,9 @@ independent.
 \end{essdef}
 
 \begin{essex}[2]{Small cases}{dimension:ex:independent}
-In a vector space, one vector is independent iff it is non-zero; a list
+In a vector space, one vector is independent if and only if it is non-zero; a list
 containing $0$ or the same vector twice is dependent. Two vectors are
-dependent iff one is a multiple of the other. The standard basis
+dependent if and only if one is a multiple of the other. The standard basis
 $e_1,\dots,e_n$ of $\F^n$ is independent.
 \end{essex}
 
@@ -29,6 +29,9 @@ If a list $v_1,\dots,v_m$ in a vector space $V$ is linearly dependent, there
 is an index $j$ such that $v_j\in\spn(v_1,\dots,v_{j-1})$ ($v_1=0$ if $j=1$),
 and removing $v_j$ does not change the span of the list. Take for $j$ the
 largest index with a non-zero coefficient in a linear relation.
+
+If $v_1,\dots,v_m$ is independent and $v\notin\spn(v_1,\dots,v_m)$, then
+$v_1,\dots,v_m,v$ is independent (\bk{dimension:lem:extension}).
 \end{essthm}
 
 \begin{essthm}[3]{Replacement (Steinitz) lemma}{dimension:thm:replacement}
@@ -108,10 +111,13 @@ of length $n$ is a basis, and so is a spanning list of length $n$.
 
 \begin{essthm}[3]{Subspaces and complements}{dimension:prop:subspace-dim}
 Let $V$ be a finite-dimensional vector space and $U$ a subspace of $V$. Then
-$\dim U\le\dim V$, with equality only if $U=V$. And $U$ has a complement:
+$\dim U\le\dim V$, with equality only if $U=V$.
+
+$U$ has a complement:
 extending a basis $u_1,\dots,u_m$ of $U$ to a basis
 $u_1,\dots,u_m,w_1,\dots,w_k$ of $V$, $V=U\oplus\spn(w_1,\dots,w_k)$
-(\bk{dimension:prop:complement}).
+(\bk{dimension:prop:complement}). Every complement of $U$ has dimension
+$\dim V-\dim U$ (\bk{dimension:cor:complement-dim}).
 \end{essthm}
 
 \begin{essthm}[3]{Dimension of a sum (Grassmann)}{dimension:thm:sum}
@@ -119,7 +125,7 @@ For finite-dimensional subspaces $U$, $W$ of a vector space,
 \[
   \dim(U+W)=\dim U+\dim W-\dim(U\cap W).
 \]
-In particular $U+W$ is direct iff $\dim(U+W)=\dim U+\dim W$.
+In particular $U+W$ is direct if and only if $\dim(U+W)=\dim U+\dim W$.
 \end{essthm}
 
 \begin{essproof}[3]{One basis of $U\cap W$, extended twice}{dimension:thm:sum}
@@ -134,7 +140,7 @@ $\dim(U+W)=k+p+q$.
 
 \begin{essthm}[2]{Direct sums and bases}{dimension:cor:direct-bases}
 Let $U_1,\dots,U_m$ be finite-dimensional subspaces of a vector space $V$ with
-bases $\mathcal B_1,\dots,\mathcal B_m$. The sum $U_1+\dots+U_m$ is direct iff
+bases $\mathcal B_1,\dots,\mathcal B_m$. The sum $U_1+\dots+U_m$ is direct if and only if
 the concatenated list $\mathcal B_1,\dots,\mathcal B_m$ is independent; it is
 then a basis of the sum, and $\dim(U_1\oplus\dots\oplus U_m)=\sum_k\dim U_k$.
 \end{essthm}
@@ -158,9 +164,14 @@ A subset $S$ of a vector space $V$ is linearly independent if all its finite
 lists of distinct elements are; a basis of $V$ is an independent subset that
 spans $V$ (\bk{dimension:def:hamel}), and every $v\in V$ is then a unique
 finite linear combination of its elements
-(\bk{dimension:prop:hamel-coordinates}). By Zorn's lemma, every independent
+(\bk{dimension:prop:hamel-coordinates}).
+
+By Zorn's lemma, every independent
 subset of $V$ is contained in a basis; so every vector space has a basis,
-though usually none can be written down, for instance for $\R^\infty$.
+but the proof does not produce one, for instance for $\R^\infty$.
+
+Every subspace of any vector space has a complement
+(\bk{dimension:cor:complement-any}).
 \end{essthm}
 
 \esssection{Exercises}

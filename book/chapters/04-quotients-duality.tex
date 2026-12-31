@@ -5,14 +5,17 @@
 
 \begin{chapterintro}
 Two constructions make new vector spaces out of old ones and run through
-the rest of the book. The \emph{quotient} $V/U$ is what is left of $V$
-when the directions in a subspace $U$ are ignored: its elements are the
-translates $v+U$, and a linear map induces an isomorphism from the
-quotient by its kernel onto its image. The \emph{dual} $\dual V$ is the
-space of linear forms on $V$, the ``measuring instruments'' of $V$. Every
-linear map $T$ has a transpose $T\tp$ acting on forms, whose matrix is the
-transposed matrix; the kernels and images of $T$ and $T\tp$ are the four
-fundamental subspaces of a matrix.
+the rest of the book.
+
+The \emph{quotient} $V/U$ is what is left of $V$ when the directions in a
+subspace $U$ are ignored: its elements are the translates $v+U$, and a
+linear map induces an isomorphism from the quotient by its kernel onto its
+image.
+
+The \emph{dual} $\dual V$ is the space of linear forms on $V$, the
+``measuring instruments'' of $V$. Every linear map $T$ has a transpose
+$T\tp$ acting on forms, whose matrix is the transposed matrix; the kernels
+and images of $T$ and $T\tp$ are the four fundamental subspaces of a matrix.
 
 You will learn:
 \begin{itemize}
@@ -32,6 +35,8 @@ You will learn:
 \label{duality:sec:products}
 % =====================================================================
 
+The simplest way to make one vector space out of several is to write their
+vectors side by side.
 \begin{definition}[Product of vector spaces]
 \label{duality:def:product}
 The \emph{product} $V_1\times\dots\times V_m$ of vector spaces over $\F$
@@ -42,15 +47,17 @@ $(v_k)_k+(w_k)_k=(v_k+w_k)_k$ and $a(v_k)_k=(av_k)_k$.
 
 The product is a vector space, with zero $(0,\dots,0)$ and opposite
 $-(v_k)_k=(-v_k)_k$: each axiom for the product is that axiom in each
-$V_k$, entry by entry (for instance $(v_k)_k+(-v_k)_k=(v_k-v_k)_k=
-(0)_k$). For $V_k=\F$ the product is $\F^m$. An element of
-$\R^2\times\R^3$ is a pair $\bigl((x_1,x_2),(y_1,y_2,y_3)\bigr)$; it
-carries the same five numbers as the vector $(x_1,x_2,y_1,y_2,y_3)$ of
-$\R^5$, and the next proposition confirms that the dimension is $2+3$.
+$V_k$, entry by entry. For instance
+$(v_k)_k+(-v_k)_k=(v_k-v_k)_k=(0)_k$.
+
+For $V_k=\F$ the product is $\F^m$. An element of $\R^2\times\R^3$ is a pair
+$\bigl((x_1,x_2),(y_1,y_2,y_3)\bigr)$; it carries the same five numbers as
+the vector $(x_1,x_2,y_1,y_2,y_3)$ of $\R^5$, and the next proposition
+confirms that the dimension is $2+3$.
+
 The spaces $V_k$ need not be subspaces of a common space: this is the
-difference with the sum $U_1+\dots+U_m$ of
-\cref{vector-spaces:def:sum}, and \cref{duality:prop:direct-product}
-compares the two constructions.
+difference with the sum $U_1+\dots+U_m$ of \cref{vector-spaces:def:sum}.
+\Cref{duality:prop:direct-product} compares the two constructions.
 
 \begin{proposition}[Dimension of a product]
 \label{duality:prop:product-dim}
@@ -122,11 +129,13 @@ For finite-dimensional subspaces, rank--nullity for $\Gamma$ and
 \]
 So $\dim(U_1+\dots+U_m)\le\sum_k\dim U_k$, with equality if and only if
 $\Ker\Gamma=\{0\}$, that is, if and only if the sum is direct: this is
-\cref{dimension:cor:direct-bases} again. The kernel of $\Gamma$ measures
-the failure of uniqueness: for the two planes $U=\{x_3=0\}$ and
-$W=\{x_1=0\}$ of $\R^3$ in \cref{vector-spaces:fig:non-direct},
-$\Ker\Gamma=\{(u,-u):u\in U\cap W\}$ has dimension $1$, and
-$\dim(U+W)=2+2-1=3$.
+\cref{dimension:cor:direct-bases} again.
+
+The kernel of $\Gamma$ measures the failure of uniqueness. For two subspaces
+$U$ and $W$, $u+w=0$ means $w=-u$, a vector of both $U$ and $W$; so
+$\Ker\Gamma=\{(u,-u):u\in U\cap W\}$. For the two planes $U=\{x_3=0\}$ and
+$W=\{x_1=0\}$ of $\R^3$ in \cref{vector-spaces:fig:non-direct}, $U\cap W$ is
+the $x_2$-axis, so $\Ker\Gamma$ has dimension $1$ and $\dim(U+W)=2+2-1=3$.
 
 % =====================================================================
 \section{Quotient spaces}
@@ -203,25 +212,30 @@ the parallel plane through $v$. The same line $U$ and the same vector $v$
 appear in \cref{duality:fig:quotient}.}
 \label{duality:fig:translates}
 \end{figure}
-A translate
-$v+U$ contains $0$ only if $0=v+u$ for some $u\in U$, that is $v=-u\in
-U$; so, by the next lemma, the only translate of $U$ that is a subspace
-is $U$ itself. One translate has many names: the lemma says exactly when
-$v+U$ and $w+U$ are the same set.
+A translate $v+U$ contains $0$ only if $0=v+u$ for some $u\in U$, that is
+$v=-u\in U$; so, by the next lemma, the only translate of $U$ that is a
+subspace is $U$ itself.
+
+One translate has many names. The lemma says exactly when $v+U$ and $w+U$
+are the same set.
 
 \begin{lemma}[Equal and disjoint translates]
 \label{duality:lem:translates}
-Let $U$ be a subspace of $V$ and $v,w\in V$. The following are
-equivalent: (a) $v-w\in U$; (b) $v+U=w+U$; (c) $(v+U)\cap(w+U)\ne
-\emptyset$. Consequently two translates of $U$ are equal or disjoint, and
-every vector $v$ lies in exactly one translate of $U$, namely $v+U$.
+Let $U$ be a subspace of $V$ and $v,w\in V$. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $v-w\in U$;
+  \item $v+U=w+U$;
+  \item $(v+U)\cap(w+U)\ne\emptyset$.
+\end{enumerate}
+Consequently two translates of $U$ are equal or disjoint, and every vector
+$v$ lies in exactly one translate of $U$, namely $v+U$.
 \end{lemma}
 
 \begin{proof}
 \emph{(a)$\Rightarrow$(b).} Suppose $v-w\in U$, and let $u\in U$. Then
 $v+u=w+\bigl((v-w)+u\bigr)$ with $(v-w)+u\in U$, so $v+u\in w+U$; hence
-$v+U\subseteq w+U$. Also $w-v=-(v-w)\in U$, so the same argument with
-$v$ and $w$ exchanged gives $w+U\subseteq v+U$.
+$v+U\subseteq w+U$. Also $w-v=-(v-w)\in U$, so
+$w+u=v+\bigl((w-v)+u\bigr)\in v+U$; hence $w+U\subseteq v+U$.
 
 \emph{(b)$\Rightarrow$(c).} The vector $v=v+0$ lies in $v+U$, which is
 also $w+U$; so the intersection contains $v$.
@@ -252,29 +266,33 @@ $(v+w)+U=(z+y)+U$ and $(av)+U=(az)+U$ for every $a\in\F$.
 \end{lemma}
 
 \begin{proof}
-By \cref{duality:lem:translates}, $v-z\in U$ and $w-y\in U$. Then
-$(v+w)-(z+y)=(v-z)+(w-y)\in U$ and $av-az=a(v-z)\in U$, because
-$U$ is a subspace; therefore, by \cref{duality:lem:translates}
-((a)$\Rightarrow$(b)), $(v+w)+U=(z+y)+U$ and $(av)+U=(az)+U$.
+By \cref{duality:lem:translates}, $v-z\in U$ and $w-y\in U$. Because $U$ is a
+subspace,
+\[
+  (v+w)-(z+y)=(v-z)+(w-y)\in U\qquad\text{and}\qquad av-az=a(v-z)\in U;
+\]
+therefore, by \cref{duality:lem:translates} ((a)$\Rightarrow$(b)),
+$(v+w)+U=(z+y)+U$ and $(av)+U=(az)+U$.
 \end{proof}
 
 \begin{pitfall}[Not every rule on representatives is well defined]
+\pagelabel{duality:box:well-defined}
 In $\R^2$ with $U=\spn((2,1))$, try to define a function on translates
 by ``$f(v+U)=v_1$, the first entry of $v$''. The vectors $v=(0,1)$ and
 $z=(2,2)$ name the same translate, since $z-v=(2,1)\in U$; but the
 rule gives $0$ for one name and $2$ for the other. So $f$ is not a
 function on translates.
 
-The rule ``$g(v+U)=v_2-\tfrac12v_1$'' is well
-defined: if $z-v=t(2,1)$, then
-$z_2-\tfrac12z_1=(v_2+t)-\tfrac12(v_1+2t)=v_2-\tfrac12v_1$.
+The rule ``$g(v+U)=v_2-\tfrac12v_1$'' is well defined: if $z-v=t(2,1)$, then
+\[
+  z_2-\tfrac12z_1=(v_2+t)-\tfrac12(v_1+2t)=v_2-\tfrac12v_1 .
+\]
 
-The proof
-of \cref{duality:lem:well-defined} uses that $U$ is closed under
-addition and scalar multiplication. For the subset $\Z$ of $\R$, which is
-not closed under scalar multiplication, the rule for multiples fails: the
-translates $0+\Z$ and $1+\Z$ are the same set, but $\frac12\cdot0+\Z$ and
-$\frac12\cdot1+\Z$ are not.
+For the operations, the proof of \cref{duality:lem:well-defined} uses that
+$U$ is closed under addition and scalar multiplication. For the subset $\Z$
+of $\R$, which is not closed under scalar multiplication, the rule for
+multiples fails: the translates $0+\Z$ and $1+\Z$ are the same set, but
+$\frac12\cdot0+\Z$ and $\frac12\cdot1+\Z$ are not.
 \end{pitfall}
 
 \begin{definition}[Quotient space]
@@ -307,12 +325,17 @@ through the definitions of the operations:
   \item (V5): $a((v+U)+(w+U))=a(v+w)+U=(av+aw)+U=a(v+U)+a(w+U)$, and
         $(a+b)(v+U)=(av+bv)+U=a(v+U)+b(v+U)$.
 \end{itemize}
-$\pi(v+w)=\pi(v)+\pi(w)$ and $\pi(av)=a\pi(v)$ are the definitions of the
-operations, so $\pi$ is linear; it is surjective by definition of $V/U$.
-Finally $\Ker\pi=\{v:v+U=0+U\}=U$ by \cref{duality:lem:translates}.
+
+\emph{The quotient map.} The equalities $\pi(v+w)=\pi(v)+\pi(w)$ and
+$\pi(av)=a\pi(v)$ are the definitions of the operations, so $\pi$ is linear;
+$\pi$ is surjective by the definition of $V/U$. Finally
+$\Ker\pi=\{v:v+U=0+U\}=U$ by \cref{duality:lem:translates}.
 \end{proof}
 
-\Needspace{22\baselineskip}
+\Needspace{27\baselineskip}
+For a line $U$ in $\R^2$, an element of $V/U$ is a whole line parallel to
+$U$, and $\pi$ sends each vector $v$ to the line through $v$
+(\cref{duality:fig:quotient}).
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.95,>=Stealth]
@@ -350,20 +373,24 @@ line: $\dim V/U=2-1=1$ (\cref{duality:prop:quotient-dim}).}
 \label{duality:fig:quotient}
 \end{figure}
 
-In the situation of \cref{duality:fig:quotient}, the computation in
-$V/U$ is concrete. Every translate of $U=\spn((2,1))$ meets the
-$x_2$-axis in exactly one point: $(x_1,x_2)-\tfrac{x_1}2(2,1)=
-(0,x_2-\tfrac12x_1)$, so
+Here the computation in $V/U$ is concrete. Every translate of $U=\spn((2,1))$
+meets the $x_2$-axis in exactly one point:
+$(x_1,x_2)-\tfrac{x_1}2(2,1)=(0,x_2-\tfrac12x_1)$, so
 \[
   (x_1,x_2)+U=(0,c)+U\qquad\text{with }c=x_2-\tfrac12x_1,
 \]
 and $(0,c)+U=(0,d)+U$ only if $(0,c-d)\in U$, that is $c=d$. The
-number $c$ labels the translate. Adding translates adds the labels:
-$\bigl((0,c)+U\bigr)+\bigl((0,d)+U\bigr)=(0,c+d)+U$, and
-$a\bigl((0,c)+U\bigr)=(0,ac)+U$. For instance, with $v=(0,1.2)$ and
-$w=(2,0.4)$, whose labels are $1.2$ and $0.4-1=-0.6$, the sum
-$v+w=(2,1.6)$ has the label $1.6-1=0.6=1.2+(-0.6)$. So $V/U$ is a copy
-of $\R$: a line, although it is not a line inside $V$.
+number $c$ labels the translate.
+
+Adding translates adds the labels, and multiples behave in the same way:
+\[
+  \bigl((0,c)+U\bigr)+\bigl((0,d)+U\bigr)=(0,c+d)+U,\qquad
+  a\bigl((0,c)+U\bigr)=(0,ac)+U .
+\]
+For instance, $v=(0,1.2)$ has the label $1.2$ and $w=(2,0.4)$ has the label
+$0.4-1=-0.6$; the sum $v+w=(2,1.6)$ has the label $1.6-1=0.6=1.2+(-0.6)$.
+
+So $V/U$ is a copy of $\R$: a line, although it is not a line inside $V$.
 
 \begin{proposition}[Dimension of a quotient]
 \label{duality:prop:quotient-dim}
@@ -378,6 +405,11 @@ $\Ker\pi=U$ (\cref{duality:prop:quotient}). By rank--nullity
 $V/U=\Img\pi$ is finite-dimensional and
 $\dim V=\dim\Ker\pi+\dim\Img\pi=\dim U+\dim V/U$.
 \end{proof}
+
+For example, in $\R^3$ the quotient by a plane $U$ has dimension $3-2=1$: its
+elements are the planes parallel to $U$, a family with one parameter. The
+quotient by a line $U$ has dimension $3-1=2$: its elements are the lines
+parallel to $U$, a family with two parameters.
 
 The quotient $V/U$ and a complement of $U$ do the same job, and the
 following statement makes the link precise.
@@ -396,13 +428,18 @@ Let $U$ and $W$ be subspaces of $V$ with $V=U\oplus W$.
 \end{proposition}
 
 \begin{proof}
-(i) The map $\pi|_W$ is linear, as a restriction of $\pi$. It is injective:
-if $w\in W$ and $w+U=0+U$, then $w\in U\cap W=\{0\}$. It is surjective:
-every $v\in V$ is $v=u+w$ with $u\in U$, $w\in W$, and $v-w=u\in U$
-gives $v+U=w+U=\pi|_W(w)$. So $\pi|_W$ is an isomorphism
-(\cref{linear-maps:prop:bijective}). A vector $w\in W$ lies in the translate
-$v+U$ if and only if $w+U=v+U$ (\cref{duality:lem:translates}), that is
-$\pi|_W(w)=v+U$; there is exactly one such $w$, because $\pi|_W$ is
+(i) The map $\pi|_W$ is linear, as a restriction of $\pi$.
+
+\emph{Injective.} If $w\in W$ and $w+U=0+U$, then $w\in U\cap W=\{0\}$.
+
+\emph{Surjective.} Every $v\in V$ is $v=u+w$ with $u\in U$, $w\in W$, and
+$v-w=u\in U$ gives $v+U=w+U=\pi|_W(w)$.
+
+So $\pi|_W$ is an isomorphism (\cref{linear-maps:prop:bijective}).
+
+\emph{In other words.} A vector $w\in W$ lies in the translate $v+U$ if and
+only if $w+U=v+U$ (\cref{duality:lem:translates}), that is
+$\pi|_W(w)=v+U$. There is exactly one such $w$, because $\pi|_W$ is
 bijective.
 
 (ii) By \cref{dimension:prop:complement}, the subspace
@@ -412,10 +449,11 @@ $v_{m+1},\dots,v_n$. By (i), applied to this complement, and
 basis vectors form a basis of $V/U$.
 \end{proof}
 
-In \cref{duality:fig:quotient} the
-$x_2$-axis is a complement $W$ of $U$, and the labelling of each
-translate $(0,c)+U$ by its point $(0,c)$ on the $x_2$-axis is the inverse of
-this isomorphism.
+In \cref{duality:fig:quotient} the $x_2$-axis is a complement $W=\spn(e_2)$ of
+$U$. The labelling of each translate $(0,c)+U$ by its point $(0,c)$ on the
+$x_2$-axis is the inverse of the isomorphism of (i). By (ii), the single
+element $e_2+U$ is a basis of $V/U$, and $c$ is the coordinate:
+$(0,c)+U=c\,(e_2+U)$.
 
 A complement requires a choice (here any line through $0$ other than $U$
 would do), whereas the quotient $V/U$ is determined by $U$ alone; this
@@ -428,9 +466,16 @@ If $V/U$ is finite-dimensional, its dimension is the \emph{codimension}
 $\codim U$ of $U$ in $V$.
 \end{definition}
 
-The codimension can be finite when $V$ and $U$ are infinite-dimensional: in
-$\Poly(\R)$, the polynomials vanishing at $0$ have codimension $1$
-(\cref{duality:exr:codim}).
+In a finite-dimensional $V$, $\codim U=\dim V-\dim U$: in $\R^3$ a plane has
+codimension $1$ and a line has codimension $2$. The codimension can be finite
+when $V$ and $U$ are infinite-dimensional: in $\Poly(\R)$, the polynomials
+vanishing at $0$ have codimension $1$ (\cref{duality:exr:codim}).
+
+\Needspace{12\baselineskip}
+How is a linear map defined on a quotient? The box \emph{Not every rule on
+representatives is well defined} (p.~\pageref{duality:box:well-defined}) shows
+the difficulty: the value must not depend on the representative. The next
+theorem gives the condition once and for all.
 
 \begin{theorem}[Universal property of the quotient]
 \label{duality:thm:universal}
@@ -465,7 +510,7 @@ $V/U$.}
 \label{duality:fig:universal}
 \end{figure}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{duality:thm:universal}]
 \emph{Uniqueness.} $\tilde T\circ\pi=T$ means
 $\tilde T(v+U)=\tilde T(\pi(v))=Tv$ for every $v\in V$, and every element
 of $V/U$ is $v+U$ for some $v$. So there is at most one such map, given
@@ -490,13 +535,25 @@ $\Ker\tilde T=\{v+U:v\in\Ker T\}$.
 \begin{intuition}
 A map defined on $V/U$ is the same thing as a map defined on $V$ that
 takes the same value on all the vectors of each translate of $U$. For a
-linear map $T$, this happens exactly when $U\subseteq\Ker T$. The
-hypothesis cannot be dropped: if some $u\in U$ has $Tu\ne0$, then
+linear map $T$, this happens exactly when $U\subseteq\Ker T$.
+
+The hypothesis cannot be dropped: if some $u\in U$ has $Tu\ne0$, then
 $u+U=0+U$ is one element of $V/U$, while $Tu\ne T0$, so the formula
-$\tilde T(v+U)=Tv$ would give two values to one element. To define a
-linear map on a quotient, define a linear map on $V$ and check that it
-vanishes on $U$; this is how the theorem is used.
+$\tilde T(v+U)=Tv$ would give two values to one element.
+
+To define a linear map on a quotient, define a linear map on $V$ and check
+that it vanishes on $U$; this is how the theorem is used.
 \end{intuition}
+
+For example, let $V=\R^2$ and $U=\spn((2,1))$, as in
+\cref{duality:fig:quotient}. The form $T(x_1,x_2)=x_2-\frac12x_1$ vanishes on
+$U$, because $T(2,1)=1-1=0$. So it defines a linear map
+$\tilde T\colon\R^2/U\to\R$, and $\tilde T((0,c)+U)=c$: this is the label of
+the translate. The form $(x_1,x_2)\mapsto x_1$ has the value $2$ at $(2,1)$;
+it does not define a map on $\R^2/U$.
+
+The most important case is the largest possible subspace, $U=\Ker T$: then
+$\tilde T$ sends only the zero of the quotient to $0$.
 
 \begin{theorem}[First isomorphism theorem]
 \label{duality:thm:first-iso}
@@ -507,13 +564,14 @@ $v+\Ker T\mapsto Tv$, is an isomorphism.
 \begin{proof}
 Apply \cref{duality:thm:universal} with $U=\Ker T$: the map
 $\tilde T\colon V/\Ker T\to W$ is linear and its image is $\Img T$, so
-$\tilde T$ is a surjective linear map from $V/\Ker T$ onto $\Img T$. Its
-kernel is $\{v+\Ker T:v\in\Ker T\}$; for $v\in\Ker T$,
-$v+\Ker T=0+\Ker T$ (\cref{duality:lem:translates}), so the kernel is
-the single element $0+\Ker T$, the zero of the quotient. Thus
-$\tilde T$ is injective (\cref{linear-maps:prop:kernel-subspace}). A
-bijective linear map is an isomorphism
-(\cref{linear-maps:prop:bijective}).
+$\tilde T$ is a surjective linear map from $V/\Ker T$ onto $\Img T$.
+
+The kernel of $\tilde T$ is $\{v+\Ker T:v\in\Ker T\}$. For $v\in\Ker T$,
+$v+\Ker T=0+\Ker T$ (\cref{duality:lem:translates}), so this kernel contains
+only the element $0+\Ker T$, the zero of the quotient. Thus $\tilde T$ is
+injective (\cref{linear-maps:prop:kernel-subspace}).
+
+A bijective linear map is an isomorphism (\cref{linear-maps:prop:bijective}).
 \end{proof}
 
 For the map $T(x_1,x_2)=\bigl(\frac{x_1+x_2}2,\frac{x_1+x_2}2\bigr)$ of
@@ -528,6 +586,8 @@ says more: it gives an isomorphism between the quotient of $V$ by the kernel
 and the image of $T$, in any dimension and without any choice of basis or
 complement.
 
+Two subspaces $U$ and $W$ give two quotients: $U+W$ modulo $W$, and $U$ modulo
+the part of $U$ that lies in $W$. They are the same up to isomorphism.
 \begin{theorem}[Second isomorphism theorem]
 \label{duality:thm:second-iso}
 Let $U$ and $W$ be subspaces of $V$. Then
@@ -556,17 +616,23 @@ $U/(U\cap W)\to\Img T=(U+W)/W$.
 For finite-dimensional $U$ and $W$, taking dimensions
 (\cref{duality:prop:quotient-dim})
 gives $\dim(U+W)-\dim W=\dim U-\dim(U\cap W)$, which is
-\cref{dimension:thm:sum}. For the two planes $U=\{x_3=0\}$ and
-$W=\{x_1=0\}$ of $\R^3$: $(U+W)/W=\R^3/W$ is the family of planes
-parallel to $W$, and $U/(U\cap W)$ is the family of lines of $U$
-parallel to the $x_2$-axis; each plane $x_1=c$ meets $U$ in the line
-$\{(c,t,0)\}$, and the isomorphism matches this line with that plane.
+\cref{dimension:thm:sum}.
+
+For the two planes $U=\{x_3=0\}$ and $W=\{x_1=0\}$ of $\R^3$, $U+W=\R^3$ and
+$U\cap W$ is the $x_2$-axis. So $(U+W)/W=\R^3/W$ is the family of the planes
+parallel to $W$, and $U/(U\cap W)$ is the family of the lines of $U$ parallel
+to the $x_2$-axis. Each plane $x_1=c$ meets $U$ in the line
+$\{(c,t,0):t\in\R\}$, and the isomorphism matches this line with that plane.
 
 % =====================================================================
 \section{The dual space}
 \label{duality:sec:dual}
 % =====================================================================
 
+A linear form attaches a number to each vector: a coordinate, a value at a
+point, an integral. We now study all the linear forms on $V$ together; they
+form a vector space, because $\Lin(V,\F)$ is one
+(\cref{linear-maps:prop:operations}).
 \begin{definition}[Dual space]
 \label{duality:def:dual}
 The \emph{dual space} of $V$ is $\dual V=\Lin(V,\F)$, the space of linear
@@ -581,22 +647,28 @@ $\pair\varphi v=\varphi(v)$.
   \item On $\F^n$, every linear form is $\varphi(x)=a_1x_1+\dots+a_nx_n$
         for unique scalars $a_k$, namely $a_k=\varphi(e_k)$: by
         linearity,
-        $\varphi(x)=\varphi(\sum_kx_ke_k)=\sum_kx_k\varphi(e_k)$, and
-        conversely each choice of $a_1,\dots,a_n$ defines a linear form
-        (\cref{linear-maps:thm:basis-values}). The matrix of $\varphi$ in
-        the standard bases of $\F^n$ and $\F$ is the row
-        $a=\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$, and $\varphi(x)$
-        is the only entry of the product $ax$ of this row and the column
-        of $x$. In this way the forms on $\F^n$ correspond to the rows.
-  \item On $\Poly(\R)$: evaluation $p\mapsto p(3)$, the derivative at a
-        point $p\mapsto p'(0)$, the integral $p\mapsto\int_0^1p$.
-  \item On the space $C[0,1]$ of the continuous functions $[0,1]\to\R$,
-        $f\mapsto\int_0^1f(t)g(t)\dd t$ for a fixed $g\in
-        C[0,1]$.
+        \[
+          \varphi(x)=\varphi\Bigl(\sum_kx_ke_k\Bigr)
+          =\sum_kx_k\varphi(e_k).
+        \]
+        Conversely each choice of $a_1,\dots,a_n$ defines a linear form
+        (\cref{linear-maps:thm:basis-values}).
+
+        The matrix of $\varphi$ in the standard bases of $\F^n$ and $\F$ is
+        the row $a=\begin{bmatrix}a_1&\cdots&a_n\end{bmatrix}$, and
+        $\varphi(x)$ is the only entry of the product $ax$ of this row and
+        the column of $x$. In this way the forms on $\F^n$ correspond to the
+        rows.
+  \item On $\Poly(\R)$, three linear forms are the evaluation
+        $p\mapsto p(3)$, the derivative at a point $p\mapsto p'(0)$, and the
+        integral $p\mapsto\int_0^1p$.
+  \item On the space $C[0,1]$ of the continuous functions $[0,1]\to\R$, each
+        fixed $g\in C[0,1]$ gives the linear form
+        $f\mapsto\int_0^1f(t)g(t)\dd t$.
 \end{enumerate}
 \end{example}
 
-\Needspace{22\baselineskip}
+\Needspace{19\baselineskip}
 A non-zero linear form $\varphi$ on $\R^2$ is pictured by its \emph{level
 lines} $\{\varphi=c\}$: parallel lines, equally spaced when $c$ takes the
 values $\dots,-1,0,1,2,\dots$, the line
@@ -633,6 +705,8 @@ $\pair\varphi v=5$.}
 \label{duality:fig:form}
 \end{figure}
 
+A basis of $V$ gives a basis of $\dual V$: the forms that read off the
+coordinates.
 \begin{theorem}[Dual basis]
 \label{duality:thm:dual-basis}
 Let $v_1,\dots,v_n$ be a basis of $V$. For $j=1,\dots,n$ let
@@ -700,13 +774,15 @@ and $\varphi_j$ agree on the basis $v_1,\dots,v_n$; therefore, by
 \cref{linear-maps:cor:agree}, they are equal.
 \end{proof}
 
-\begin{pitfall}
-The form $\varphi_j$ depends on the whole basis, not only on $v_j$. In
-$\R^2$ with $v_1=(1,0)$, $v_2=(0,1)$, $\varphi_1(x)=x_1$; with
-$v_1=(1,0)$, $v_2=(1,1)$, $\varphi_1(x)=x_1-x_2$, although $v_1$ has not
-changed. To see the second case, write $x=(x_1-x_2)(1,0)+x_2(1,1)$: the
-coordinates of $x$ are $x_1-x_2$ and $x_2$. Or use
-\cref{duality:prop:dual-basis-rows}: $P=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$,
+\begin{pitfall}[A dual form depends on the whole basis]
+The form $\varphi_j$ depends on the whole basis, not only on $v_j$. In $\R^2$
+with $v_1=(1,0)$, $v_2=(0,1)$, the first dual form is $\varphi_1(x)=x_1$. With
+$v_1=(1,0)$, $v_2=(1,1)$ it is $\varphi_1(x)=x_1-x_2$, although $v_1$ has not
+changed.
+
+To see the second case, write $x=(x_1-x_2)(1,0)+x_2(1,1)$: the coordinates of
+$x$ are $x_1-x_2$ and $x_2$. Or use \cref{duality:prop:dual-basis-rows}:
+$P=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ and
 $P^{-1}=\begin{bsmallmatrix}1&-1\\0&1\end{bsmallmatrix}$, so
 $\varphi_1(x)=x_1-x_2$ and $\varphi_2(x)=x_2$.
 
@@ -773,11 +849,17 @@ $\varphi_1(v_1)=1$ and $\varphi_1(v_2)=0$ require.}
 
 \end{pitfall}
 
+In this second basis $v_1=(1,0)$, $v_2=(1,1)$, the form
+$\psi(x)=x_1+2x_2$ of \cref{duality:fig:form} has the coordinates
+$\psi(v_1)=1$ and $\psi(v_2)=1+2=3$. So $\psi=\varphi_1+3\varphi_2$; check:
+$(x_1-x_2)+3x_2=x_1+2x_2$.
 % =====================================================================
 \section{Annihilators}
 \label{duality:sec:annihilators}
 % =====================================================================
 
+A plane through $0$ in $\R^3$ is given by one equation $\varphi(x)=0$, a line
+by two. Which linear equations hold on a given subspace?
 \begin{definition}[Annihilator]
 \label{duality:def:annihilator}
 For a subset $U\subseteq V$, the \emph{annihilator} of $U$ is
@@ -786,8 +868,15 @@ $\ann U=\{\varphi\in\dual V:\varphi(u)=0\text{ for all }u\in U\}$.
 
 The annihilator lives in $\dual V$, not in $V$: each of its elements
 $\varphi$ gives a linear equation $\varphi(v)=0$ satisfied by all the vectors
-$v$ of $U$. For instance, in
-$\R^3$ let $\varphi(x)=a_1x_1+a_2x_2+a_3x_3$ be the form with the row
+$v$ of $U$.
+
+For instance, in $\R^2$ let $U=\spn((2,1))$. The form
+$\varphi(x)=a_1x_1+a_2x_2$ is in $\ann U$ if and only if
+$\varphi(2,1)=2a_1+a_2=0$, that is $a_2=-2a_1$. So $\ann U$ is the line of
+$\dual{(\R^2)}$ spanned by the form $x\mapsto x_1-2x_2$; the level lines of
+this form are the translates of $U$ (\cref{duality:fig:quotient}).
+
+In $\R^3$ let $\varphi(x)=a_1x_1+a_2x_2+a_3x_3$ be the form with the row
 $\begin{bmatrix}a_1&a_2&a_3\end{bmatrix}$:
 \begin{itemize}
   \item for the line $U=\spn(e_1)$, $\varphi\in\ann U$ if and only
@@ -812,9 +901,12 @@ $\ann U=\ann{(\spn U)}$.
 \end{lemma}
 
 \begin{proof}
-The zero form vanishes on $U$. If $\varphi,\psi\in\ann U$ and $a\in\F$,
-then $(\varphi+\psi)(u)=0+0=0$ and $(a\varphi)(u)=a\cdot0=0$ for $u\in U$.
-Since $U\subseteq\spn U$, $\ann{(\spn U)}\subseteq\ann U$. Conversely, if
+\emph{Subspace.} The zero form vanishes on $U$. If $\varphi,\psi\in\ann U$ and
+$a\in\F$, then $(\varphi+\psi)(u)=0+0=0$ and $(a\varphi)(u)=a\cdot0=0$ for
+every $u\in U$.
+
+\emph{Span.} Since $U\subseteq\spn U$, a form that vanishes on $\spn U$
+vanishes on $U$: $\ann{(\spn U)}\subseteq\ann U$. Conversely, if
 $\varphi\in\ann U$, then $\varphi(\sum_ka_ku_k)=\sum_ka_k\varphi(u_k)=0$
 for $u_k\in U$, so $\varphi\in\ann{(\spn U)}$.
 \end{proof}
@@ -831,13 +923,16 @@ $\varphi_{m+1},\dots,\varphi_n$ is a basis of $\ann U$.
 \begin{proof}
 Let $\psi\in\dual V$. By \cref{duality:thm:dual-basis},
 $\psi=\sum_{j=1}^nc_j\varphi_j$, where $c_j$ is the value of $\psi$ on
-the $j$-th basis vector; in particular $c_k=\psi(u_k)$ for $k\le m$. By
-\cref{duality:lem:annihilator}, $\psi$ vanishes on $U=\spn(u_1,\dots,
-u_m)$ if and only if $\psi$ vanishes on $u_1,\dots,u_m$, that is, if and
-only if $c_1=\dots=c_m=0$. So
-$\ann U=\spn(\varphi_{m+1},\dots,\varphi_n)$. The list
-$\varphi_{m+1},\dots,\varphi_n$ is independent, as a sublist of a basis;
-hence it is a basis of $\ann U$, and $\dim\ann U=n-m=\dim V-\dim U$.
+the $j$-th basis vector; in particular $c_k=\psi(u_k)$ for $k\le m$.
+
+By \cref{duality:lem:annihilator}, $\psi$ vanishes on
+$U=\spn(u_1,\dots,u_m)$ if and only if $\psi$ vanishes on $u_1,\dots,u_m$,
+that is, if and only if $c_1=\dots=c_m=0$. So
+\[
+  \ann U=\spn(\varphi_{m+1},\dots,\varphi_n).
+\]
+The list $\varphi_{m+1},\dots,\varphi_n$ is independent, as a sublist of a
+basis; hence it is a basis of $\ann U$, and $\dim\ann U=n-m=\dim V-\dim U$.
 \end{proof}
 
 \begin{corollary}[Subspaces are cut out by forms]
@@ -851,10 +946,13 @@ a homogeneous system of $n-m$ equations.
 \begin{proof}
 Use the bases of \cref{duality:thm:annihilator-dim}, and write a vector
 as $v=\sum_{k\le m}a_ku_k+\sum_{j>m}b_jv_j$, so that $\varphi_j(v)=b_j$
-for $j>m$. Every form of $\ann U=\spn(\varphi_{m+1},\dots,\varphi_n)$
-vanishes at $v$ if and only if $\varphi_j(v)=0$ for all $j>m$, that is
-$b_j=0$ for all $j>m$, that is $v=\sum_{k\le m}a_ku_k\in U$. For
-$V=\F^n$, the $n-m$ equations $\varphi_{m+1}(x)=0,\dots,\varphi_n(x)=0$ are
+for $j>m$.
+
+Every form of $\ann U=\spn(\varphi_{m+1},\dots,\varphi_n)$ vanishes at $v$ if
+and only if $\varphi_j(v)=0$ for all $j>m$, that is $b_j=0$ for all $j>m$,
+that is $v=\sum_{k\le m}a_ku_k\in U$.
+
+For $V=\F^n$, the $n-m$ equations $\varphi_{m+1}(x)=0,\dots,\varphi_n(x)=0$ are
 homogeneous linear equations in the entries of $x$
 (\cref{duality:ex:forms}(i)), and $U$ is their solution set.
 \end{proof}
@@ -870,6 +968,10 @@ generators to equations (\cref{duality:exr:annihilator}).
 \label{duality:sec:transpose}
 % =====================================================================
 
+Let $T\colon V\to W$ be linear, and let $\psi$ be a form on $W$, an instrument
+that measures the vectors of $W$. The same instrument measures a vector $v$ of
+$V$ through its image: it gives the number $\psi(Tv)$. So each form on $W$
+produces a form on $V$.
 \begin{definition}[Transpose, or dual map]
 \label{duality:def:transpose}
 For $T\in\Lin(V,W)$, the \emph{transpose} (or \emph{dual map}) is the map
@@ -920,15 +1022,17 @@ $\dual V$, in the direction opposite to $T$.}
 For a matrix this is a familiar operation. Let
 $A=\begin{bsmallmatrix}1&2\\0&1\\3&0\end{bsmallmatrix}$ and
 $T=T_A\colon\F^2\to\F^3$, and let $\psi$ be the form on $\F^3$ given by
-the row $y\tp=\begin{bsmallmatrix}1&1&1\end{bsmallmatrix}$, that is $\psi(z)=z_1+z_2+z_3$. Then
+the row $y\tp=\begin{bmatrix}1&1&1\end{bmatrix}$, that is
+$\psi(z)=z_1+z_2+z_3$. Then
 \[
   (T\tp\psi)(x)=\psi(Ax)=y\tp(Ax)=(y\tp A)x,\qquad
   y\tp A=\begin{bmatrix}1+0+3&2+1+0\end{bmatrix}
   =\begin{bmatrix}4&3\end{bmatrix}:
 \]
-$T\tp\psi$ is the form $x\mapsto4x_1+3x_2$ on $\F^2$. On rows, the
-transpose of $T_A$ is the multiplication by $A$ \emph{on the right},
-$y\tp\mapsto y\tp A$; written with columns, since
+$T\tp\psi$ is the form $x\mapsto4x_1+3x_2$ on $\F^2$.
+
+On rows, the transpose of $T_A$ is the multiplication by $A$ \emph{on the
+right}, $y\tp\mapsto y\tp A$; written with columns, since
 $(y\tp A)\tp=A\tp y$, it is $y\mapsto A\tp y$. This is the content of
 \cref{duality:thm:transpose-matrix} below.
 
@@ -973,10 +1077,11 @@ $\mat{T\tp;\mathcal C^*,\mathcal B^*}=\mat{T;\mathcal B,\mathcal C}\tp$.
 
 \begin{proof}
 Let $\mathcal B=(v_k)$, $\mathcal C=(w_j)$, dual bases $(\varphi_k)$,
-$(\psi_j)$, and $A=\mat T$, so $Tv_k=\sum_iA_{ik}w_i$. The $j$-th column
-of $\mat{T\tp;\mathcal C^*,\mathcal B^*}$ holds the coordinates of
-$T\tp\psi_j$ in the basis $(\varphi_k)$ of $\dual V$; so the entry
-$(k,j)$ of $\mat{T\tp}$ is the coefficient of $\varphi_k$ in
+$(\psi_j)$, and $A=\mat T$, so $Tv_k=\sum_iA_{ik}w_i$.
+
+The $j$-th column of $\mat{T\tp;\mathcal C^*,\mathcal B^*}$ holds the
+coordinates of $T\tp\psi_j$ in the basis $(\varphi_k)$ of $\dual V$; so the
+entry $(k,j)$ of $\mat{T\tp}$ is the coefficient of $\varphi_k$ in
 $T\tp\psi_j$. By \cref{duality:thm:dual-basis}, the coefficient of
 $\varphi_k$ in a form is the value of the form at $v_k$; so the entry is
 \[
@@ -991,9 +1096,12 @@ $\mat{T\tp}=A\tp$ (\cref{linear-maps:def:transpose}).
 \label{duality:thm:transpose-kernel}
 Let $T\in\Lin(V,W)$. Then $\Ker T\tp=\ann{(\Img T)}$. If $V$ and $W$ are
 finite-dimensional, then moreover:
-(a) $\Img T\tp=\ann{(\Ker T)}$; (b) $\rank T\tp=\rank T$; (c) $T$ is
-surjective if and only if $T\tp$ is injective; (d) $T$ is injective if and
-only if $T\tp$ is surjective.
+\begin{enumerate}[label=(\alph*)]
+  \item $\Img T\tp=\ann{(\Ker T)}$;
+  \item $\rank T\tp=\rank T$;
+  \item $T$ is surjective if and only if $T\tp$ is injective;
+  \item $T$ is injective if and only if $T\tp$ is surjective.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1028,9 +1136,22 @@ $\dual V$, that is, by (a), $\Img T\tp=\dual V$: $T\tp$ is surjective.
 
 In words: (c) a map reaches everything exactly when no non-zero form on
 the target vanishes on all the values; (d) a map loses nothing exactly
-when every form on the domain can be computed from the values $Tv$. The
-proof counts dimensions, hence the hypothesis; the equality (a) remains true
-in infinite dimension (Roman, Theorem~3.19), but we shall not use this.
+when every form on the domain can be computed from the values $Tv$.
+
+For example, take $\F=\R$ and the map $T=T_A\colon\R^2\to\R^3$ with
+$A=\begin{bsmallmatrix}1&2\\0&1\\3&0\end{bsmallmatrix}$ met above. The map
+$T$ has rank $2$; it is injective and not surjective.
+\begin{itemize}
+  \item A form with the row $y\tp$ is in $\Ker T\tp$ if and only if
+        $y\tp A=0$, that is $y_1+3y_3=0$ and $2y_1+y_2=0$. So
+        $y=y_3(-3,6,1)$: the kernel of $T\tp$ has dimension $1=3-2$, and
+        $T\tp$ is not injective, as (c) says.
+  \item The rank of $T\tp$ is $3-1=2=\dim\dual{(\R^2)}$, so $T\tp$ is
+        surjective, as (d) says.
+\end{itemize}
+
+The proof counts dimensions, hence the hypothesis; the equality (a) remains
+true in infinite dimension (Roman, Theorem~3.19), but we shall not use this.
 
 With \cref{duality:thm:transpose-matrix}, the equality
 $\rank T\tp=\rank T$ is again the equality of row rank and column rank
@@ -1042,8 +1163,15 @@ $A=\mat T$ have the entries of the columns of $A\tp$, the matrix of $T\tp$.
 \label{duality:sec:double-dual}
 % =====================================================================
 
-A vector $v$ can be fed to every form: $\varphi\mapsto\varphi(v)$ is a
-linear form on $\dual V$.
+The dual $\dual V$ is a vector space, so it has a dual too: the \emph{double
+dual} $\bidual V=\dual{(\dual V)}$, the space of linear forms on $\dual V$. A
+vector $v$ of $V$ gives such a form: $v$ can be fed to every
+$\varphi\in\dual V$, and $\varphi\mapsto\varphi(v)$ depends linearly on
+$\varphi$.
+
+For instance, let $V=\R^2$ and $v=(3,1)$. The form on $\dual{(\R^2)}$ given by
+$v$ sends $\varphi(x)=a_1x_1+a_2x_2$ to $\varphi(3,1)=3a_1+a_2$. Here $v$ is
+fixed, and the form $\varphi$, with its coefficients $a_1$ and $a_2$, varies.
 
 \begin{theorem}[$V$ and its double dual]
 \label{duality:thm:double-dual}
@@ -1072,9 +1200,36 @@ is bijective (\cref{linear-maps:cor:rank-nullity}(iv)).
 Injectivity of $\iota$ is used in the form: \emph{if $\varphi(v)=0$ for
 every $\varphi\in\dual V$, then $v=0$}; equivalently, if
 $\varphi(v)=\varphi(w)$ for every form $\varphi$, then $v=w$. There are
-enough linear forms to tell any two vectors apart. Surjectivity (in
-finite dimension) says that every linear form on $\dual V$ is ``evaluate
-at $v$'' for one vector $v$.
+enough linear forms to tell any two vectors apart.
+
+Surjectivity (in finite dimension) says that every linear form on $\dual V$ is
+``evaluate at $v$'' for one vector $v$. On $\dual{(\R^2)}$, for instance, the
+linear form that sends $\varphi(x)=a_1x_1+a_2x_2$ to $4a_1-a_2$ is the
+evaluation at $v=(4,-1)$. The next statement uses surjectivity: a basis of
+$\dual V$ always comes from a basis of $V$.
+
+\begin{corollary}[Every basis of the dual is a dual basis]
+\label{duality:cor:predual-basis}
+Let $V$ be finite-dimensional and $\varphi_1,\dots,\varphi_n$ a basis of
+$\dual V$. There is exactly one basis $v_1,\dots,v_n$ of $V$ of which
+$\varphi_1,\dots,\varphi_n$ is the dual basis.
+\end{corollary}
+
+\begin{proof}
+\emph{Existence.} Let $\Lambda_1,\dots,\Lambda_n$ be the basis of $\bidual V$
+dual to $\varphi_1,\dots,\varphi_n$, and let $v_k=\iota^{-1}(\Lambda_k)$. By
+\cref{linear-maps:prop:iso-bases}, applied to the isomorphism $\iota^{-1}$,
+the list $v_1,\dots,v_n$ is a basis of $V$. And
+\[
+  \varphi_j(v_k)=\iota(v_k)(\varphi_j)=\Lambda_k(\varphi_j)=\delta_{jk},
+\]
+so $\varphi_1,\dots,\varphi_n$ is the dual basis of $v_1,\dots,v_n$.
+
+\emph{Uniqueness.} Let $w_1,\dots,w_n$ be another such basis. Then
+$\varphi_j(w_k)=\delta_{jk}=\varphi_j(v_k)$ for every $j$. Every
+$\varphi\in\dual V$ is a combination of the $\varphi_j$, so
+$\varphi(w_k)=\varphi(v_k)$ for every $\varphi$; hence $w_k=v_k$.
+\end{proof}
 
 \begin{remark}[Canonical isomorphisms]
 \label{duality:rem:canonical}
@@ -1105,13 +1260,16 @@ $\F^\infty$ (\cref{duality:exr:finite-support}).
 \label{duality:sec:four}
 % =====================================================================
 
-Let $A\in\Fmn mn$ have rank $r$. It defines $T_A\colon\F^n\to\F^m$.
+Let $A\in\Fmn mn$ have rank $r$. It defines $T_A\colon\F^n\to\F^m$. We write
+$\Ker A=\Ker T_A$ and $\Img A=\Img T_A$.
+
 Identify a vector $y$ of $\F^m$ (or of $\F^n$) with the linear form
 $x\mapsto y\tp x=\sum_iy_ix_i$, whose matrix is the row $y\tp$
-(\cref{duality:ex:forms}(i)); then the transpose of $T_A$ is
-$T_{A\tp}\colon\F^m\to\F^n$ (\cref{duality:thm:transpose-matrix}). The
-four subspaces are, writing $\Ker A=\Ker T_A$ and $\Img A=\Img T_A$ for a
-matrix,
+(\cref{duality:ex:forms}(i)). Then the transpose of $T_A$ is
+$T_{A\tp}\colon\F^m\to\F^n$ (\cref{duality:thm:transpose-matrix}).
+
+The kernels and the images of $A$ and $A\tp$ are the \emph{four fundamental
+subspaces} of $A$:
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -1123,14 +1281,31 @@ $\Ker A\tp$ (left null space) & $\F^m$ & $m-r$\\
 \bottomrule
 \end{tabular}
 \end{center}
-By \cref{duality:thm:transpose-kernel}, read with this identification, the
-row space is the annihilator of the null space: $y\in\Img A\tp$ if and only
-if $y\tp x=0$ for every $x$ with $Ax=0$.
+The dimensions follow from rank--nullity and from $\rank A\tp=\rank A=r$.
 
-Likewise the left null space is the
-annihilator of the column space. Therefore, by \cref{duality:cor:cut-out}
-applied to $U=\Img A$, $Ax=b$ has a solution if and only if $y\tp b=0$ for
-every $y$ with $A\tp y=0$.
+\begin{proposition}[Equations of the row space and of the column space]
+\label{duality:prop:four}
+Let $A\in\Fmn mn$, $y\in\F^n$ and $b\in\F^m$.
+\begin{enumerate}
+  \item $y\in\Img A\tp$ if and only if $y\tp x=0$ for every $x\in\F^n$ with
+        $Ax=0$.
+  \item $Ax=b$ has a solution if and only if $z\tp b=0$ for every
+        $z\in\F^m$ with $A\tp z=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We read the results of this chapter with the identification above.
+
+(i) By \cref{duality:thm:transpose-kernel}(a), the row space $\Img A\tp$ is
+the annihilator of the null space $\Ker A$. This is the statement.
+
+(ii) The equation $Ax=b$ has a solution if and only if $b\in\Img A$. By
+\cref{duality:cor:cut-out} applied to $U=\Img A$, this holds if and only if
+every form of $\ann{(\Img A)}$ vanishes at $b$. By
+\cref{duality:thm:transpose-kernel}, $\ann{(\Img A)}=\Ker A\tp$, the left null
+space; so the condition is $z\tp b=0$ for every $z$ with $A\tp z=0$.
+\end{proof}
 
 \Needspace{22\baselineskip}
 Over $\R$, $y\tp x$ is the dot product, the annihilators become
@@ -1168,7 +1343,7 @@ sends the left null space to $0$ and maps $\F^m$ onto the row space. Over
 $\R$ the row space is a complement of the null space (\cref{ch:inner}), and
 $A$ maps it isomorphically onto the column space (top arrow); over some
 other fields the row space may meet the null space, as for
-$A=\begin{bsmallmatrix}1&i\end{bsmallmatrix}$ over $\C$: the vector $(1,i)$
+$A=\begin{bmatrix}1&i\end{bmatrix}$ over $\C$: the vector $(1,i)$
 spans the row space, and $A(1,i)=1+i^2=0$. Each of the two subspaces on the
 left is the annihilator of the other (under $y\tp x$), and likewise on the
 right. The
@@ -1182,10 +1357,10 @@ $A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$ of
 \begin{itemize}
   \item \emph{Null space}: $\Ker A=\spn\bigl((-2,1,0)\bigr)$, of
         dimension $n-r=1$ (\cref{linear-maps:ex:rref}).
-  \item \emph{Row space}: the rows $\begin{bsmallmatrix}1&2&1\end{bsmallmatrix}$ and $\begin{bsmallmatrix}2&4&3\end{bsmallmatrix}$ are
-        not
-        multiples of each other and the rank is $2$, so the vectors
-        $(1,2,1)$ and $(2,4,3)$ form a
+  \item \emph{Row space}: the first two rows
+        $\begin{bmatrix}1&2&1\end{bmatrix}$ and
+        $\begin{bmatrix}2&4&3\end{bmatrix}$ are not multiples of each other
+        and the rank is $2$, so the vectors $(1,2,1)$ and $(2,4,3)$ form a
         basis of $\Img A\tp$. The two forms vanish on the null space:
         $1\cdot(-2)+2\cdot1+1\cdot0=0$ and
         $2\cdot(-2)+4\cdot1+3\cdot0=0$.
@@ -1193,15 +1368,18 @@ $A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$ of
         (from columns $1$ and $3$).
   \item \emph{Left null space}: $A\tp y=0$ reads $y_1+2y_2+y_3=0$
         (column $1$ of $A$), $2y_1+4y_2+2y_3=0$ (column $2$, twice the first
-        equation) and $y_1+3y_2+2y_3=0$ (column $3$).
-        Subtracting the first equation from the third, $y_2+y_3=0$, so $y_2=-y_3$ and
-        $y_1=-2y_2-y_3=y_3$: $\Ker A\tp=\spn\bigl((1,-1,1)\bigr)$, of
-        dimension $m-r=1$. The form with the row
-        $\begin{bsmallmatrix}1&-1&1\end{bsmallmatrix}$ vanishes on the column
-        space: $1-2+1=0$ and $1-3+2=0$.
+        equation) and $y_1+3y_2+2y_3=0$ (column $3$). Subtracting the first
+        equation from the third, $y_2+y_3=0$, so $y_2=-y_3$ and
+        $y_1=-2y_2-y_3=y_3$. Hence $\Ker A\tp=\spn\bigl((1,-1,1)\bigr)$, of
+        dimension $m-r=1$.
+
+        The form with the row $\begin{bmatrix}1&-1&1\end{bmatrix}$ vanishes on
+        the column space: $1-2+1=0$ and $1-3+2=0$.
 \end{itemize}
-So $Ax=b$ has a solution if and only if $b_1-b_2+b_3=0$: one equation
-describes the column space, a plane in $\R^3$.
+So, by \cref{duality:prop:four}(ii), $Ax=b$ has a solution if and only if
+$b_1-b_2+b_3=0$: one equation describes the column space, a plane in $\R^3$.
+In \cref{linear-maps:ex:system}, $b=(3,7,4)$ satisfies it, since $3-7+4=0$, and
+$b=(1,0,0)$ does not.
 
 \begin{mlthread}
 The derivative of a differentiable function $f\colon\R^n\to\R$ at a point is
@@ -1212,9 +1390,8 @@ $ah=(aP)k$.
 
 Turning $Df(x)$ into the gradient vector $\nabla f(x)$ needs an inner product
 (\cref{ch:inner}); natural-gradient methods use another inner product to get
-another ``gradient'' from the same
-derivative (\acmlbook{}, Chapter~2 on duality and Chapter~15 on the natural
-gradient).
+another ``gradient'' from the same derivative (\acmlbook{}, Chapter~2 on
+duality and Chapter~15 on the natural gradient).
 
 Backpropagation is the computation of
 transposes. By the chain rule, $D(g\circ f)(x)=Dg(f(x))\,Df(x)$, so a form
@@ -1253,7 +1430,13 @@ algebra} (American Mathematical Monthly, 1993), for the four subspaces.
         $\Ker T\tp=\ann{(\Img T)}$. In finite dimension it has the transposed
         matrix in dual bases, $\Img T\tp=\ann{(\Ker T)}$,
         $\rank T\tp=\rank T$.
-  \item $V\to\bidual V$ is a canonical isomorphism in finite dimension.
+  \item $V\to\bidual V$ is a canonical isomorphism in finite dimension, and
+        every basis of $\dual V$ is the dual basis of one basis of $V$.
+  \item For $A\in\Fmn mn$ of rank $r$, the row space (dimension $r$) and the
+        null space (dimension $n-r$) are annihilators of each other, and so
+        are the column space (dimension $r$) and the left null space
+        (dimension $m-r$). In particular $Ax=b$ has a solution if and only if
+        $z\tp b=0$ for every $z$ with $A\tp z=0$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1273,6 +1456,8 @@ On $\Poly_2(\R)$ let $\varphi_k(p)=p(k)$ for $k=0,1,2$. Show that
 $\varphi_0,\varphi_1,\varphi_2$ is a basis of $\dual{\Poly_2(\R)}$, and
 find the basis $p_0,p_1,p_2$ of $\Poly_2(\R)$ of which it is the dual
 basis. Write $p(t)=t^2$ in this basis.
+\hint{$\varphi_j(p_0)=\delta_{j0}$ says that $p_0$ vanishes at $1$ and $2$ and
+has the value $1$ at $0$.}
 \end{exercise}
 
 \begin{exercise}[An annihilator]
@@ -1292,6 +1477,7 @@ $\ann{(U+W)}=\ann U\cap\ann W$ and $\ann{(U\cap W)}=\ann U+\ann W$.
 \label{duality:exr:quotient}
 Let $U=\{x\in\R^3:x_1+x_2+x_3=0\}$. Show that $\R^3/U\cong\R$, and
 describe the elements of $\R^3/U$ geometrically.
+\hint{find a linear form on $\R^3$ with kernel $U$.}
 \end{exercise}
 
 \begin{exercise}[Codimension one]
@@ -1313,6 +1499,8 @@ $v=\bigl(v-\varphi(v)v_0\bigr)+\varphi(v)v_0$.}
 \label{duality:exr:third}
 Let $U\subseteq W$ be subspaces of $V$. Show that $W/U$ is a subspace of
 $V/U$ and that $(V/U)/(W/U)\cong V/W$.
+\hint{define a linear map $V/U\to V/W$ with \cref{duality:thm:universal}, and
+find its kernel.}
 \end{exercise}
 
 \begin{exercise}[Transpose of differentiation]
@@ -1330,4 +1518,6 @@ Let $V\subseteq\F^\infty$ be the space of sequences with finitely many
 non-zero terms, with basis $e_1,e_2,\dots$. Show that
 $\Phi\colon\F^\infty\to\dual V$,
 $\Phi(a)(x)=\sum_ka_kx_k$, is a well-defined isomorphism.
+\hint{evaluate $\Phi(a)$ at $e_k$; given $\psi\in\dual V$, which sequence $a$
+must be taken?}
 \end{exercise}

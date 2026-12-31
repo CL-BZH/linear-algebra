@@ -12,34 +12,39 @@ $a_1\ne0$, so the third gives $b_2=0$, contradicting the second.
 % ---------------------------------------------------------------------
 \solution{tensor:exr:zero}
 \emph{Zero.} $0\otimes w=(0\cdot0)\otimes w=0\,(0\otimes w)=0$, and
-likewise $v\otimes0=0$. If $v,w\ne0$, extend $v$ to a basis
-$v=v_1,v_2,\dots$ of $V$ and $w$ to a basis $w=w_1,\dots$ of $W$; then
-$v\otimes w=v_1\otimes w_1$ is a basis vector of $V\otimes W$, so it is not
-$0$.
+likewise $v\otimes0=0$. If $v\ne0$ and $w\ne0$, extend $v$ to a basis
+$v=v_1,v_2,\dots,v_m$ of $V$ and $w$ to a basis $w=w_1,\dots,w_n$ of $W$; then
+$v\otimes w=v_1\otimes w_1$ is a basis vector of $V\otimes W$
+(Theorem~\ref*{book-tensor:thm:basis}), so it is not $0$.
 
-\emph{Uniqueness.} Let $v\otimes w=v'\otimes w'\ne0$; then $v,w,v',w'$
-are all non-zero. If $v'$ were not a multiple of $v$, extend $v_1=v$,
-$v_2=v'$ to a basis of $V$ and choose a basis $(w_j)$ of $W$. Writing
-$w=\sum_jb_jw_j$ and $w'=\sum_jb'_jw_j$,
+\emph{Uniqueness.} Let $v\otimes w=x\otimes y\ne0$; then $v,w,x,y$
+are all non-zero, by the first part. Suppose that $x$ is not a multiple of
+$v$. Then the list $v,x$ is linearly independent; extend $v_1=v$,
+$v_2=x$ to a basis of $V$ and choose a basis $(w_j)$ of $W$. Writing
+$w=\sum_jb_jw_j$ and $y=\sum_jd_jw_j$,
 \[
   v\otimes w=\sum_jb_j\,v_1\otimes w_j,\qquad
-  v'\otimes w'=\sum_jb'_j\,v_2\otimes w_j .
+  x\otimes y=\sum_jd_j\,v_2\otimes w_j .
 \]
 These are the expansions of the two tensors in the basis $(v_i\otimes
 w_j)$ of $V\otimes W$ (Theorem~\ref*{book-tensor:thm:basis}), and
 coordinates in a basis are unique. The first has a non-zero coordinate
 $b_j$ on some $v_1\otimes w_j$ (as $w\ne0$), the second has coordinate
-$0$ there: the two tensors are different, a contradiction. So $v'$ is a
-multiple of $v$: $v'=cv$, with $c\ne0$ because $v'\ne0$. Then
-$v\otimes w=v'\otimes w'=(cv)\otimes w'=v\otimes(cw')$, so
-$v\otimes(w-cw')=0$ with $v\ne0$; by the first part $w-cw'=0$, that is
-$w'=c^{-1}w$.
+$0$ there: the two tensors are different, a contradiction. So $x$ is a
+multiple of $v$: $x=cv$, with $c\ne0$ because $x\ne0$. Then
+$v\otimes w=x\otimes y=(cv)\otimes y=v\otimes(cy)$, so
+$v\otimes(w-cy)=0$ with $v\ne0$; by the first part $w-cy=0$, that is
+$y=c^{-1}w$.
 
 % ---------------------------------------------------------------------
 \solution{tensor:exr:eigen}
-By Schur's theorem (Theorem~\ref*{book-inner:thm:schur}), $A=PT_1P^{-1}$ and
-$B=RT_2R^{-1}$ with $T_1$, $T_2$ upper triangular, having the eigenvalues
-on the diagonal. By Proposition~\ref*{book-tensor:prop:kronecker},
+Over $\C$ every operator has an upper-triangular matrix in some basis
+(Theorem~\ref*{book-triangular:thm:triangularisation}). For the operators
+$x\mapsto Ax$ and $x\mapsto Bx$ this says that $A=PT_1P^{-1}$ and
+$B=RT_2R^{-1}$ with $P$, $R$ invertible and $T_1$, $T_2$ upper triangular.
+The diagonal of $T_1$ contains the eigenvalues of $A$, with multiplicity, and
+that of $T_2$ those of $B$; we number them so that $(T_1)_{ii}=\lambda_i$ and
+$(T_2)_{jj}=\mu_j$. By Proposition~\ref*{book-tensor:prop:kronecker},
 $(P\otimes R)(T_1\otimes T_2)(P^{-1}\otimes R^{-1})=PT_1P^{-1}\otimes
 RT_2R^{-1}=A\otimes B$ and $P^{-1}\otimes R^{-1}=(P\otimes R)^{-1}$, so
 $A\otimes B=(P\otimes R)(T_1\otimes T_2)(P\otimes R)^{-1}$. The entry of
@@ -78,25 +83,44 @@ $XA=\begin{bsmallmatrix}1&2\\1&4\end{bsmallmatrix}$, and their sum is $C$.
 
 % ---------------------------------------------------------------------
 \solution{tensor:exr:dims}
-All four dimensions are $mn$: $\dim\Lin(V,W)=mn$
-(Theorem~\ref*{book-linear-maps:thm:L-matrices}), $\dim(\dual V\otimes W)=
-mn$ (Theorem~\ref*{book-tensor:thm:basis}), a bilinear form on $V\times W$
-is given by its $mn$ values $\beta(v_i,w_j)$, and every choice of values
-$c_{ij}$ occurs, for $\beta(v,w)=\sum c_{ij}\varphi_i(v)\psi_j(w)$ (so the
-map $\beta\mapsto(\beta(v_i,w_j))$ is an isomorphism onto $\Fmn mn$), and
-$\dim\dual{(V\otimes W)}
-=\dim(V\otimes W)=mn$. If $\theta=\sum c_{kl}\theta_{kl}$, then the form
-$\beta(v,w)=\theta(v\otimes w)$ has $\beta(v_i,w_j)=\theta(v_i\otimes
-w_j)=c_{ij}$: its matrix is $[c_{ij}]$.
+All four dimensions are $mn$, with $m=\dim V$ and $n=\dim W$.
+\begin{itemize}
+  \item $\dim\Lin(V,W)=mn$ (Theorem~\ref*{book-linear-maps:thm:L-matrices}).
+  \item $\dim(\dual V\otimes W)=\dim\dual V\cdot\dim W=mn$
+        (Theorem~\ref*{book-tensor:thm:basis}).
+  \item Let $(v_i)$ and $(w_j)$ be bases of $V$ and $W$, with dual bases
+        $(\varphi_i)$ and $(\psi_j)$. A bilinear form $\beta$ on $V\times W$
+        is determined by its $mn$ values $\beta(v_i,w_j)$, and every choice of
+        values $c_{ij}$ occurs, for
+        $\beta(v,w)=\sum_{i,j}c_{ij}\varphi_i(v)\psi_j(w)$. So the linear map
+        $\beta\mapsto[\beta(v_i,w_j)]$ is an isomorphism from
+        $\Bil(V\times W)$ onto $\Fmn mn$, and $\dim\Bil(V\times W)=mn$.
+  \item $\dim\dual{(V\otimes W)}=\dim(V\otimes W)=mn$.
+\end{itemize}
+
+Let $(\theta_{kl})$ be the basis of $\dual{(V\otimes W)}$ dual to
+$(v_i\otimes w_j)$, and let $\theta=\sum_{k,l}c_{kl}\theta_{kl}$. The
+bilinear form $\beta$ defined by $\beta(v,w)=\theta(v\otimes w)$ has
+$\beta(v_i,w_j)=\theta(v_i\otimes w_j)=c_{ij}$: its matrix is $[c_{ij}]$.
 
 % ---------------------------------------------------------------------
 \solution{tensor:exr:trace}
-Take $S(w)=\psi(w)v$ and $T(x)=\varphi(x)w_0$ with $\psi\in\dual W$,
-$v\in V$, $\varphi\in\dual V$, $w_0\in W$. Then
-$ST(x)=\varphi(x)\psi(w_0)v$, so $ST=\psi(w_0)\Phi(\varphi\otimes v)$ and
-$\tr ST=\psi(w_0)\varphi(v)$ by Proposition~\ref*{book-tensor:prop:trace}.
-And $TS(y)=\psi(y)\varphi(v)w_0$, so $TS=\varphi(v)\Phi(\psi\otimes w_0)$
-and $\tr TS=\varphi(v)\psi(w_0)$. These agree. Both $\tr ST$ and $\tr TS$
-are bilinear in $(S,T)$, and rank-one maps span $\Lin(W,V)$ and
-$\Lin(V,W)$ (they are the images of pure tensors under the isomorphism
-$\Phi$), so the identity holds for all $S$, $T$.
+\emph{Maps that come from pure tensors.} Let $S\in\Lin(W,V)$ and
+$T\in\Lin(V,W)$ be given by $S(y)=\psi(y)\,v$ and $T(x)=\varphi(x)\,w$, with
+$\psi\in\dual W$, $v\in V$, $\varphi\in\dual V$, $w\in W$. For $x\in V$,
+$ST(x)=S\bigl(\varphi(x)\,w\bigr)=\varphi(x)\psi(w)\,v$, so
+$ST=\psi(w)\,\Phi(\varphi\otimes v)$ and
+$\tr(ST)=\psi(w)\varphi(v)$ by Proposition~\ref*{book-tensor:prop:trace}.
+For $y\in W$, $TS(y)=T\bigl(\psi(y)\,v\bigr)=\psi(y)\varphi(v)\,w$, so
+$TS=\varphi(v)\,\Phi(\psi\otimes w)$, now with the isomorphism
+$\Phi\colon\dual W\otimes W\to\Lin(W)$, and
+$\tr(TS)=\varphi(v)\psi(w)$. The two traces are equal.
+
+\emph{All maps.} The maps $S$ of this form are the images of the pure tensors
+under the isomorphism $\dual W\otimes V\to\Lin(W,V)$ of
+Theorem~\ref*{book-tensor:thm:hom}; since pure tensors span, these maps span
+$\Lin(W,V)$. For the same reason the maps $T$ of the form above span
+$\Lin(V,W)$. Both $\tr(ST)$ and $\tr(TS)$ are bilinear in $(S,T)$, and two
+bilinear maps that agree on spanning sets are equal, by the expansion
+(\ref*{book-tensor:eq:double-sum}) of the book. Therefore $\tr(ST)=\tr(TS)$ for all
+$S$, $T$.

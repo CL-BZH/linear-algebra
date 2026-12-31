@@ -1,5 +1,6 @@
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
 
 Linear algebra studies what can be added and multiplied by numbers: arrows in
 the plane, lists of numbers, polynomials, functions. This book starts from the
@@ -13,7 +14,8 @@ Part~III adds lengths and angles, which lead to orthogonal projections, the
 spectral theorems and the singular value decomposition, and ends with bilinear
 and quadratic forms. Part~IV is multilinear algebra: maps that are linear in
 each of several variables, and the tensor products, symmetric powers and
-exterior powers that are built to study them.
+exterior powers that are built to study them. The last chapter computes with
+tensors given as arrays of numbers.
 
 The book can be read on its own. It is also written to be read alongside two
 textbooks:
@@ -34,7 +36,11 @@ algebras; Nicholas Loehr, \emph{Advanced Linear Algebra} (2nd edition, CRC
 Press, 2024), for universal mapping properties.
 
 At the end of each chapter, a box headed \emph{In the textbooks} gives the
-matching sections, for a reader who wants a second account of a topic.
+matching sections, for a reader who wants a second account of a topic. For
+single topics these boxes also cite Steven Weintraub, \emph{A Guide to Advanced
+Linear Algebra} (MAA, 2011), Hugo Woerdeman, \emph{Advanced Linear Algebra} (CRC
+Press, 2016), and Bernard Le Stum, \emph{Algèbre linéaire et bilinéaire} (course
+notes, Université de Rennes~1, 2020).
 
 \paragraph{Prerequisites.} The language of sets and functions and the real
 numbers, which \realanbook{} (Appendix~A and Chapter~1) recalls in
@@ -59,12 +65,12 @@ topic continues.
 
 \paragraph{How to read this book.}
 \Cref{ch:vector-spaces,ch:dimension,ch:linear-maps} are used everywhere. The
-box at the start of each later chapter lists the chapters that it needs, so
-that a reader interested in one topic can find a shorter way.
+box at the start of each later chapter lists the chapters that it needs, for a
+reader interested in one topic.
 
 The numbers by which vectors are multiplied belong to a \emph{field}, which is
-often left unspecified. At a first reading, take the field to be the real
-numbers: the results that need a particular field say so.
+often left unspecified. At a first reading, take the real numbers: the results
+that need a particular field say so.
 
 Most definitions and results are followed by an example with small numbers.
 Do its computations again with pencil and paper, and try each exercise before
@@ -79,27 +85,38 @@ two reading guides accompany the books of Axler and Johnston. All of them are at
 \paragraph{Conventions.} Each chapter opens with its goals and
 prerequisites, and closes with a summary and exercises. A result that is
 stated is proved, or quoted with a reference to a proof. Proofs are written
-step by step: a long proof is cut into parts, each announced by a few words that
-say what it does.
+step by step: a long proof is cut into parts, and each part says what it does.
 
 A definition only defines: when it relies on a fact, the fact is stated and
 proved, before the definition or right after it. Many of the definitions and
-results that can be drawn are accompanied by a figure. Worked examples give each computation
-first as an expression, then with the numbers. Boxes headed \emph{Machine
-learning} show where the mathematics is used in machine learning.
+results that can be drawn are accompanied by a figure. Worked examples give each
+computation first as an expression, then with the numbers. Boxes headed
+\emph{Machine learning} show where the mathematics is used there.
 
 \paragraph{Notation.} Every symbol is defined where it is first used; the
 following list is for later reference.
 \begin{itemize}
   \item $\N=\{1,2,3,\dots\}$. The letter $\F$ denotes a field; in
         \cref{ch:inner,ch:normal,ch:svd}, $\K$ is $\R$ or $\C$.
+  \item $\Poly(\F)$ is the space of polynomial functions $\F\to\F$, and
+        $\Poly_m(\F)$ the subspace of those of degree at most $m$; $\F[t]$ is
+        the set of polynomials as formal expressions.
   \item $\Lin(V,W)$ is the space of linear maps from $V$ to $W$, and
         $\Lin(V)=\Lin(V,V)$. The kernel and the image of $T$ are $\Ker T$ and
         $\Img T$.
-  \item $\dual V$ is the dual space of $V$, and $T\tp$ the transpose (dual map)
-        of $T$; $T^*$ is the adjoint of $T$ for inner products.
-  \item $\Fmn mn$ is the space of $m\times n$ matrices, and $\mat T$ the matrix
-        of $T$ in given bases.
+  \item $\Fmn mn$ is the space of $m\times n$ matrices, $\mat T$ the matrix
+        of $T$ in given bases, and $\coord v{\mathcal B}$ the column of the
+        coordinates of $v$ in the basis $\mathcal B$.
+  \item $\dual V$ is the dual space of $V$, $\ann U$ the annihilator of $U$ in
+        $\dual V$, and $T\tp$ the transpose (dual map) of $T$.
+  \item An inner product $\inner uv$ is linear in $u$, the first argument, and
+        $T^*$ is the adjoint of $T$.
+  \item $m_T$ and $\chi_T$ are the minimal and the characteristic polynomial of
+        $T$; $\Eig(\lambda,T)$ and $\GEig(\lambda,T)$ are the eigenspace and the
+        generalised eigenspace for $\lambda$.
+  \item $\perm_n$ is the set of permutations of $\{1,\dots,n\}$; $\Tens^kV$,
+        $\SymP^kV$ and $\Ext^kV$ are the tensor, symmetric and exterior powers
+        of $V$.
   \item Matrices have square brackets and no commas:
         $\begin{bmatrix}4&1\end{bmatrix}$ is a matrix, whereas $(4,1)$ is a
         tuple, that is, a vector of $\F^2$

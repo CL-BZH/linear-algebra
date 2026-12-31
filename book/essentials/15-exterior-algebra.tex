@@ -2,8 +2,8 @@
 \esschapter{ch:exterior}{The Exterior Algebra}{The exterior power
 $\Ext^kV$ turns alternating $k$-linear maps into linear maps; it has basis
 $e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, so dimension $\binom
-nk$. A wedge $v_1\wedge\dots\wedge v_k$ is non-zero iff the vectors are
-independent, and determines their span. A linear map induces $\Ext^kT$,
+nk$. A wedge $v_1\wedge\dots\wedge v_k$ is non-zero if and only if the vectors
+are independent, and then it determines their span. A linear map induces $\Ext^kT$,
 whose matrix entries are the $k\times k$ minors; on the top power it is
 multiplication by the determinant, which gives Cauchy--Binet. With an inner
 product, $\norm{v_1\wedge\dots\wedge v_k}^2$ is the Gram determinant, and the
@@ -16,9 +16,13 @@ Let $V$ be a finite-dimensional vector space over $\F$ and $k\ge1$. A
 $k$-linear map on $V^k$ is alternating if it vanishes whenever two arguments
 are equal. An exterior $k$-th power of $V$ is a vector space $\Ext^kV$ with an
 alternating $k$-linear map $(v_1,\dots,v_k)\mapsto v_1\wedge\dots\wedge v_k$
-such that every alternating $k$-linear map $\alpha\colon V^k\to U$ into a
-vector space $U$ is $\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge\dots\wedge
-v_k)$ for exactly one linear $\tilde\alpha$; $\Ext^0V=\F$. It exists (a
+such that, for every vector space $U$ and every alternating $k$-linear map
+$\alpha\colon V^k\to U$, there is exactly one linear
+$\tilde\alpha\colon\Ext^kV\to U$ with
+$\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge\dots\wedge v_k)$ for all $v_i$.
+For $k=0$, $\Ext^0V=\F$.
+
+It exists (a
 quotient of $\Tens^kV$), is spanned by the wedges, and is unique up to a
 unique isomorphism (\bk{exterior:thm:exists}).
 \end{essdef}
@@ -26,7 +30,7 @@ unique isomorphism (\bk{exterior:thm:exists}).
 \begin{essthm}[3]{Basis of the exterior power}{exterior:thm:basis}
 Let $V$ be a vector space over $\F$ with basis $e_1,\dots,e_n$, and $k\ge0$.
 For $I=\{i_1<\dots<i_k\}\subseteq\{1,\dots,n\}$ let $e_I=e_{i_1}\wedge\dots
-\wedge e_{i_k}$. The $e_I$ form a basis of $\Ext^kV$, so $\dim\Ext^kV=\binom
+\wedge e_{i_k}$, and $e_\emptyset=1$ for $k=0$. The $e_I$ form a basis of $\Ext^kV$, so $\dim\Ext^kV=\binom
 nk$, $\Ext^kV=\{0\}$ for $k>n$, and $\Ext^nV$ is the line spanned by
 $e_1\wedge\dots\wedge e_n$.
 \end{essthm}
@@ -64,23 +68,36 @@ parallelogram on the coordinate planes.
 \end{essex}
 
 \begin{essthm}[3]{Decomposable vectors and subspaces}{exterior:prop:subspaces}
-Let $V$ be a finite-dimensional vector space over $\F$ and $v_1,\dots,v_k\in
-V$. The wedge $v_1\wedge\dots\wedge v_k\in\Ext^kV$ is non-zero iff
-$v_1,\dots,v_k$ is independent. For independent lists, $w_1\wedge\dots\wedge
-w_k=c\,v_1\wedge\dots\wedge v_k$ with $c\ne0$ iff they span the same subspace,
-and then $c$ is the determinant of the change-of-basis matrix; so a
-$k$-dimensional subspace determines a line of $\Ext^kV$ (its Plücker
-coordinates). For independent $v_1,\dots,v_k$, $v\in\spn(v_1,\dots,v_k)$ iff
+Let $V$ be a finite-dimensional vector space over $\F$, $k\ge1$ and
+$v_1,\dots,v_k\in V$. The wedge $v_1\wedge\dots\wedge v_k\in\Ext^kV$ is
+non-zero if and only if $v_1,\dots,v_k$ is independent.
+
+For independent lists, $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots\wedge v_k$
+with $c\ne0$ if and only if they span the same subspace, and then $c=\det C$,
+where $C$ is the change-of-basis matrix with $w_j=\sum_iC_{ij}v_i$. So a
+$k$-dimensional subspace determines a line of $\Ext^kV$ and is determined by
+it; the coordinates of a spanning vector of this line, defined up to a common
+non-zero factor, are the Plücker coordinates of the subspace.
+
+For independent $v_1,\dots,v_k$, $v\in\spn(v_1,\dots,v_k)$ if and only if
 $v\wedge v_1\wedge\dots\wedge v_k=0$.
 \end{essthm}
 
-\begin{essthm}[1]{Alternating tensors}{exterior:rem:alternating-tensors}
-If $k!\ne0$ in $\F$, the exterior power $\Ext^kV$ of a finite-dimensional
-vector space $V$ over $\F$ can also be realised inside $\Tens^kV=V^{\otimes
-k}$, as the tensors with $P_\sigma t=\sgn(\sigma)t$ for all
-$\sigma\in\perm_k$, where $P_\sigma$ permutes the factors; some texts use this
-model, with $v_1\wedge v_2=\frac12(v_1\otimes v_2-v_2\otimes v_1)$ up to a
-normalisation that differs between authors.
+\begin{essthm}[1]{Alternating tensors}{exterior:prop:alternating-tensors}
+Let $V$ be a finite-dimensional vector space over $\F$ and $k\ge1$ with
+$k!\ne0$ in $\F$. A tensor $t\in\Tens^kV=V^{\otimes k}$ is alternating if
+$P_\sigma t=\sgn(\sigma)\,t$ for all $\sigma\in\perm_k$, where $P_\sigma$
+permutes the factors. The antisymmetriser
+\[
+  \mathcal A=\frac1{k!}\sum_{\sigma\in\perm_k}\sgn(\sigma)\,P_\sigma
+\]
+is a projection of $\Tens^kV$ onto the space $\Alt^kV$ of alternating tensors,
+and $v_1\wedge\dots\wedge v_k\mapsto\mathcal A(v_1\otimes\dots\otimes v_k)$
+defines an isomorphism $\Ext^kV\to\Alt^kV$.
+
+Some texts use this model, in which $v_1\wedge v_2$ becomes
+$\frac12(v_1\otimes v_2-v_2\otimes v_1)$; others leave out the factor
+$\frac1{k!}$ (\bk{exterior:rem:alternating-tensors}).
 \end{essthm}
 
 \begin{esspitfall}
@@ -109,7 +126,7 @@ normalisation that differs between authors.
         $i_1,\dots,i_k$ of the $n\times k$ matrix whose columns are the
         coordinates of $v_1,\dots,v_k$ (\bk{exterior:cor:coordinates};
         \bk{exterior:ex:wedge}).
-  \item Read the answer: the wedge is $0$ iff the list $v_1,\dots,v_k$ is
+  \item Read the answer: the wedge is $0$ if and only if the list $v_1,\dots,v_k$ is
         dependent (\bk{exterior:prop:subspaces}); for $k=n$ the only
         coefficient is the determinant of that matrix.
 \end{steps}
@@ -123,22 +140,24 @@ wedge with itself is not $0$ (\exr{exterior:exr:decomposable}).
 
 \begin{essthm}[3]{Induced maps}{exterior:prop:induced}
 Let $U$, $V$, $W$ be finite-dimensional vector spaces over $\F$, with bases
-$e_1,\dots,e_n$ of $V$ and $f_1,\dots,f_m$ of $W$, and $k\ge0$. For
+$e_1,\dots,e_n$ of $V$ and $f_1,\dots,f_m$ of $W$, and $k\ge1$. For
 $T\in\Lin(V,W)$ there is a unique linear $\Ext^kT\colon\Ext^kV\to\Ext^kW$ with
 $\Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k$, and
 $\Ext^k(ST)=\Ext^kS\,\Ext^kT$ for $S\in\Lin(W,U)$. With
 $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$ for $I=\{i_1<\dots<i_k\}$ and $f_J$
 defined in the same way, in the bases $(e_I)$ and $(f_J)$ the entry $(J,I)$ of
 its matrix is the minor $\det A_{J,I}$ of the matrix $A$ of $T$ (rows $J$,
-columns $I$).
+columns $I$). For $k=0$, $\Ext^0T=\id_\F$.
 \end{essthm}
 
 \begin{essthm}[3]{The determinant and Cauchy--Binet}{exterior:thm:det}
 For an operator $T\in\Lin(V)$ on a vector space $V$ of finite dimension
 $n\ge1$ over $\F$, $\Ext^nT$ is multiplication by $\det T$ on the line
 $\Ext^nV$. Applying $\Ext^k(AB)=\Ext^kA\,\Ext^kB$ to matrices gives
-Cauchy--Binet: for $A\in\Fmn mn$, $B\in\Fmn np$ and $\abs J=\abs K=k$,
-$\det(AB)_{J,K}=\sum_{\abs I=k}\det A_{J,I}\det B_{I,K}$, where $A_{J,I}$ is
+Cauchy--Binet: for $A\in\Fmn mn$, $B\in\Fmn np$, $k\ge1$ and subsets
+$J\subseteq\{1,\dots,m\}$, $K\subseteq\{1,\dots,p\}$ with $k$ elements,
+$\det(AB)_{J,K}=\sum_{\abs I=k}\det A_{J,I}\det B_{I,K}$, where $I$ runs over
+the subsets of $\{1,\dots,n\}$ with $k$ elements and $A_{J,I}$ is
 the submatrix with rows $J$ and columns $I$; for $m=p=k\le n$,
 $\det(AB)=\sum_{\abs I=k}\det A_{\cdot,I}\det B_{I,\cdot}$
 (\bk{exterior:cor:cauchy-binet}).
@@ -163,13 +182,25 @@ v_k}{w_1\wedge\dots\wedge w_k}= \det(\inner{v_i}{w_j})_{i,j}$. The basis
 $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, built from an
 orthonormal basis $e_1,\dots,e_n$ of $V$ is orthonormal, and
 $\norm{v_1\wedge\dots\wedge v_k}^2=\det G$ with $G_{ij}= \inner{v_i}{v_j}$ the
-Gram matrix: the squared $k$-dimensional volume of the parallelepiped on the
-$v_i$.
+Gram matrix.
+\end{essthm}
+
+\begin{essthm}[2]{The norm of a wedge is a volume}{exterior:prop:volume}
+Let $V$ be a finite-dimensional real inner product space and $v_1,\dots,v_k\in
+V$ linearly independent, $k\ge1$. Put $f_1=v_1$ and, for $i\ge2$, let $f_i$ be
+$v_i$ minus its orthogonal projection on $\spn(v_1,\dots,v_{i-1})$, the
+``height'' of $v_i$ above the previous vectors. Then
+\[
+  \norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\,\norm{f_2}\cdots\norm{f_k} ,
+\]
+``base times heights'': this number is called the $k$-dimensional volume of
+the parallelepiped spanned by the $v_i$. For $V=\R^n$ and $k=n$ it is
+$\abs{\det[\,v_1\ \cdots\ v_n\,]}$.
 \end{essthm}
 
 \begin{essthm}[2]{Hodge star}{exterior:thm:hodge}
-Let $V$ be a real inner product space of finite dimension $n$ and $0\le k\le
-n$. An orientation of $V$ is a choice of one of the two unit vectors
+Let $V$ be a real inner product space of finite dimension $n\ge1$ and $0\le
+k\le n$. An orientation of $V$ is a choice of one of the two unit vectors
 $\mathrm{vol}$ of the line $\Ext^nV$; an orthonormal basis $e_1,\dots,e_n$ is
 positive if $e_1\wedge\dots\wedge e_n=\mathrm{vol}$, and such bases exist
 (\bk{exterior:def:volume}). Fix an orientation. There is a unique linear
@@ -178,8 +209,8 @@ $\star\colon\Ext^kV\to\Ext^{n-k}V$ with $\alpha\wedge\star\beta=\inner\alpha
 orthonormal basis, $I=\{i_1<\dots<i_k\}$
 and $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $\star e_I=\sgn(I,I^c)e_{I^c}$,
 where $I^c$ is the complement of $I$ in increasing order and $\sgn(I,I^c)$ the
-sign of the permutation $(i_1,\dots,i_k,I^c)$; and $\star\star=(-1)^{k(n-k)}$
-on $\Ext^kV$ (\exr{exterior:exr:star-star}).
+sign of the permutation $(i_1,\dots,i_k,I^c)$. The star preserves norms, and
+$\star\star=(-1)^{k(n-k)}\,\id$ on $\Ext^kV$ (\exr{exterior:exr:star-star}).
 \end{essthm}
 
 \begin{essdef}[3]{Cross product}{exterior:def:cross}
@@ -188,13 +219,16 @@ $u\times v=\star(u\wedge v)$, with $\star$ the Hodge star
 (\bk{exterior:thm:hodge}).
 \end{essdef}
 
-\begin{essthm}[3]{Properties of the cross product}{}
+\begin{essthm}[3]{Properties of the cross product}{exterior:prop:cross}
 In a positive orthonormal basis of an oriented three-dimensional real inner
-product space, the cross product (\bk{exterior:def:cross}) is $u\times
-v=(u_2v_3-u_3v_2,u_3v_1-u_1v_3,u_1v_2-u_2v_1)$. It is bilinear and
-antisymmetric, $\norm{u\times v}$ is the area of the parallelogram on $u$,
-$v$, and $\inner{u\times v}w=\det(u,v,w)$, the determinant of the coordinates
-in that basis.
+product space, the cross product (\bk{exterior:def:cross}) has the coordinates
+\[
+  u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1) .
+\]
+It is bilinear and antisymmetric, $\norm{u\times v}$ is the area of the
+parallelogram on $u$, $v$, and $\inner{u\times v}w=\det[\,u\ \ v\ \ w\,]$, the
+determinant of the matrix whose columns contain the coordinates in that basis.
+In particular $u\times v$ is orthogonal to $u$ and to $v$.
 \end{essthm}
 
 \esssection{Exercises}

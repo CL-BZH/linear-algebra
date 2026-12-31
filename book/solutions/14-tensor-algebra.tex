@@ -18,43 +18,57 @@ $\binom{2+3-1}3=\binom43=4$ for $n=2$, $k=3$.
 \solution{tensor-algebra:exr:two-three}
 (a) Let $P=P_{(2,1)}$, so $P^2=P_{(2,1)(2,1)}=P_{\id}=\id$
 (Proposition~\ref*{book-tensor-algebra:prop:action}). For $k=2$ the only
-permutations are $\id$ and $(2,1)$, so $t$ is symmetric iff $Pt=t$. Every
+permutations are $\id$ and $(2,1)$, so $t$ is symmetric if and only if
+$Pt=t$. Every
 $t$ is $t=\frac12(t+Pt)+\frac12(t-Pt)$. The first term is in $\Sym^2V$:
 $P(t+Pt)=Pt+P^2t=Pt+t$. The second is in $A$:
 $P(t-Pt)=Pt-P^2t=Pt-t=-(t-Pt)$. So $\Tens^2V=\Sym^2V+A$. If $t$ is in
 both subspaces, $t=Pt=-t$, so $2t=0$ and $t=0$ (as $2\ne0$): the sum is
 direct.
 
-(b) Let $t=\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$ satisfy
-$P_\sigma t=\sgn(\sigma)t$ for all $\sigma$. With $n=2$, every index
-triple $(i,j,k)$ has two equal entries, in positions $a<b$ say. The
-coefficient of $e_i\otimes e_j\otimes e_k$ in $P_{\tau_{ab}}t$ is
-$t_{ijk}$ (exchanging two equal indices), and in $-t$ it is $-t_{ijk}$;
-so $2t_{ijk}=0$. If $2\ne0$, these tensors are $\{0\}$; if $2=0$, then
-$\sgn\sigma=1$ for all $\sigma$, and they are the symmetric tensors. In
-both cases the span of the two subspaces is $\Sym^3V$. This space has the
-basis of the four orbit sums $e_1^{\otimes3}$, $e_2^{\otimes3}$, the sum
-of the three rearrangements of $e_1\otimes e_1\otimes e_2$, and that of
-$e_1\otimes e_2\otimes e_2$ (a tensor is symmetric iff its coefficients
-are constant on rearrangements of the indices), so its dimension is
-$4<8=\dim\Tens^3V$: the two subspaces do not span.
+(b) \emph{Symmetric tensors.} By
+Proposition~\ref*{book-tensor-algebra:prop:any-field}, over any field
+$\Sym^3V$ has the basis $e_1\otimes e_1\otimes e_1$,
+$e_2\otimes e_2\otimes e_2$, the sum
+of the three rearrangements of $e_1\otimes e_1\otimes e_2$ and that of the
+three rearrangements of $e_1\otimes e_2\otimes e_2$. So $\dim\Sym^3V=4$.
+
+\emph{The other tensors.} Let $t=\sum t_{ijk}\,e_i\otimes e_j\otimes e_k$
+satisfy $P_\sigma t=\sgn(\sigma)\,t$ for all $\sigma\in\perm_3$. As $n=2$, every
+index triple $(i,j,k)$ has two equal entries, in positions $a<b$ say. Let
+$\tau$ be the transposition that exchanges $a$ and $b$; its sign is $-1$, so
+$P_\tau t=-t$. The coefficient of $e_i\otimes e_j\otimes e_k$ in $P_\tau t$ is
+$t_{ijk}$ (two equal indices are exchanged), and in $-t$ it is $-t_{ijk}$;
+hence $2t_{ijk}=0$.
+
+If $2\ne0$ in $\F$, then all $t_{ijk}=0$: this space is $\{0\}$, of dimension
+$0$. If $2=0$ in $\F$, then $\sgn(\sigma)=1$ in $\F$ for all $\sigma$, and this
+space is $\Sym^3V$, of dimension $4$.
+
+\emph{Conclusion.} In both cases the two subspaces together span $\Sym^3V$, of
+dimension $4<8=\dim\Tens^3V$. Therefore they do not span $\Tens^3V$.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:law}
+Write $\widetilde B=[\tilde\beta_{ij}]$ and $\widetilde A=[\tilde T^i{}_j]$ for
+the matrices of the components in the new basis.
+
 For $p=0$, $q=2$ there are two lower indices, each with a factor $P$:
-$\beta'_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}$. Since $P^k{}_i$ is the
+$\tilde\beta_{ij}=\sum_{k,l}P^k{}_iP^l{}_j\beta_{kl}$. Since $P^k{}_i$ is the
 entry $(k,i)$ of $P$, that is, the entry $(i,k)$ of $P\tp$, this is
-$\sum_{k,l}(P\tp)_{ik}\,\beta_{kl}\,P_{lj}=(P\tp\beta P)_{ij}$, so
-$\beta'=P\tp\beta P$, the congruence of
-Proposition~\ref*{book-forms:prop:matrix}. For $p=q=1$ there is one upper
+$\sum_{k,l}(P\tp)_{ik}\,B_{kl}\,P_{lj}=(P\tp BP)_{ij}$, so
+$\widetilde B=P\tp BP$, the congruence of
+Proposition~\ref*{book-forms:prop:matrix}.
+
+For $p=q=1$ there is one upper
 index, with a factor $Q=P^{-1}$, and one lower index, with a factor $P$:
-$T'^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=\sum_{k,l}Q_{ik}\,T_{kl}\,
-P_{lj}=(QTP)^i{}_j$, so $T'=P^{-1}TP$,
+$\tilde T^i{}_j=\sum_{k,l}Q^i{}_kP^l{}_jT^k{}_l=\sum_{k,l}Q_{ik}\,A_{kl}\,
+P_{lj}=(QAP)_{ij}$, so $\widetilde A=P^{-1}AP$,
 the similarity of Theorem~\ref*{book-linear-maps:thm:change}.
 
 % ---------------------------------------------------------------------
 \solution{tensor-algebra:exr:kernel}
-Write $x_j=\sum_ix_{j,i}e_i$. By multilinearity,
+Write $x_j=\sum_ix_{j,i}e_i$ and $y_j=\sum_iy_{j,i}e_i$. By multilinearity,
 $x_1\otimes\dots\otimes x_d=\sum_{i_1,\dots,i_d}x_{1,i_1}\cdots x_{d,i_d}\,
 e_{i_1}\otimes\dots\otimes e_{i_d}$, and likewise for the $y_j$. As the
 basis is orthonormal, the inner product of two tensors is the sum, over

@@ -1,13 +1,16 @@
 % Essentials of Chapter 14: The Tensor Algebra
 \esschapter{ch:tensor-algebra}{The Tensor Algebra}{The tensor powers
-$V^{\otimes k}$ multiply into the tensor algebra, which is the free algebra
-on $V$. Tensors of type $(p,q)$ combine $p$ vectors and $q$ linear forms:
+$V^{\otimes k}$ are the summands of the tensor algebra, to which every linear
+map from $V$ to an algebra extends in exactly one way as a homomorphism.
+Tensors of type $(p,q)$ are sums of products of $p$ vectors and $q$ linear
+forms:
 vectors, forms, operators and bilinear forms are the first examples. Their
 components change with the inverse change-of-basis matrix on upper indices
 and with the matrix itself on lower ones, and contraction pairs an upper
-index with a lower one. Symmetric tensors are the image of the symmetriser,
-of dimension $\binom{n+k-1}k$, and symmetric multilinear forms are
-homogeneous polynomials (polarisation).}
+index with a lower one. The symmetric tensors of order $k$ on a space of
+dimension $n\ge1$ form a space of dimension $\binom{n+k-1}k$. When $k!\ne0$ in
+the field, they are the image of the symmetriser, and symmetric $k$-linear
+forms correspond to homogeneous polynomials of degree $k$ (polarisation).}
 
 \esssection{The tensor algebra}
 
@@ -28,7 +31,11 @@ $\Tens(V)=\bigoplus_{k\ge0}\Tens^kV$ of a finite-dimensional vector space $V$
 over $\F$, with the product of tensors (\bk{tensor-algebra:lem:product}), has
 this property: for every algebra $A$ and linear $f\colon V\to A$ there is
 exactly one algebra homomorphism $F\colon\Tens(V)\to A$ extending $f$, namely
-$F(v_1\otimes\dots\otimes v_k)=f(v_1)\cdots f(v_k)$.
+$F(v_1\otimes\dots\otimes v_k)=f(v_1)\cdots f(v_k)$ for $k\ge1$ and
+$F(a)=a1_A$ for $a\in\F$.
+
+If $V\ne\{0\}$, the algebra $\Tens(V)$ is infinite-dimensional; if
+$\dim V\ge2$, it is not commutative (\bk{tensor-algebra:prop:algebra}).
 \end{essthm}
 
 \esssection{Tensors of type $(p,q)$}
@@ -64,21 +71,22 @@ $\Tens^1_1V\cong\Lin(V)$, it is the trace (\bk{tensor:prop:trace}).
 
 \begin{essthm}[3]{Transformation law}{tensor-algebra:thm:transformation}
 Let $V$ be a vector space over $\F$ with basis $e_1,\dots,e_n$ and dual basis
-$\varepsilon^1,\dots,\varepsilon^n$. Let $e'_j=\sum_iP^i{}_je_i$ be another
-basis, $P$ the change-of-basis matrix, and $Q=P^{-1}$. The dual bases satisfy
-$\varepsilon'^j=\sum_iQ^j{}_i \varepsilon^i$, and the components of a tensor
-$t\in\Tens^p_qV$ of type $(p,q)$ transform as
+$\varepsilon^1,\dots,\varepsilon^n$. Let $\tilde e_j=\sum_iP^i{}_je_i$ be
+another basis, $P$ the change-of-basis matrix, and $Q=P^{-1}$. The new dual
+basis is $\tilde\varepsilon^j=\sum_iQ^j{}_i \varepsilon^i$, and the components
+of a tensor $t\in\Tens^p_qV$ of type $(p,q)$ in the new basis are
 \[
-  t'^{\,i_1\dots i_p}{}_{j_1\dots j_q}=\sum Q^{i_1}{}_{k_1}\cdots
+  \tilde t^{\,i_1\dots i_p}{}_{j_1\dots j_q}=\sum Q^{i_1}{}_{k_1}\cdots
   Q^{i_p}{}_{k_p}\,P^{l_1}{}_{j_1}\cdots P^{l_q}{}_{j_q}\,
   t^{k_1\dots k_p}{}_{l_1\dots l_q}.
 \]
-For a vector, $v'^{\,i}=\sum_kQ^i{}_kv^k$ (the coordinate column is
+For a vector, $\tilde v^{\,i}=\sum_kQ^i{}_kv^k$ (the coordinate column is
 multiplied by $P^{-1}$); for a linear form,
-$\varphi'_j=\sum_lP^l{}_j\varphi_l$ (the coordinate row is multiplied on
+$\tilde\varphi_j=\sum_lP^l{}_j\varphi_l$ (the coordinate row is multiplied on
 the right by $P$).
-For an operator with matrix $A=(t^i{}_j)$ this is $P^{-1}AP$, for a
-bilinear form with matrix $A=[t_{ij}]$ it is $P\tp AP$
+
+For an operator with matrix $A=[t^i{}_j]$ the new matrix is $P^{-1}AP$, for a
+bilinear form with matrix $B=[t_{ij}]$ it is $P\tp BP$
 (\exr{tensor-algebra:exr:law}).
 \end{essthm}
 
@@ -88,15 +96,15 @@ bilinear form with matrix $A=[t_{ij}]$ it is $P\tp AP$
         read its type $(p,q)$: a vector is of type $(1,0)$, a linear form
         $(0,1)$, an operator $(1,1)$, a bilinear form $(0,2)$
         (\bk{tensor-algebra:ex:types}).
-  \item With $P$ the change-of-basis matrix from the basis $(e_i)$ to the
-        basis $(e'_j)$, $e'_j=\sum_iP^i{}_je_i$, and $Q=P^{-1}$, each upper
+  \item Write the new basis in the old one, $\tilde e_j=\sum_iP^i{}_je_i$,
+        and compute $Q=P^{-1}$. Each upper
         index receives a factor $Q$ and each lower index a factor $P$
         (\bk{tensor-algebra:thm:transformation}).
   \item For order two, write the result with matrices.
 \end{steps}
-For $p=q=1$, $T'=P^{-1}TP$, the similarity of operators; for $p=0$, $q=2$,
-$\beta'=P\tp\beta P$, the congruence of bilinear forms
-(\exr{tensor-algebra:exr:law}).
+For $p=q=1$, an operator of matrix $A$ gets the matrix $P^{-1}AP$
+(similarity); for $p=0$, $q=2$, a bilinear form of matrix $B$ gets the matrix
+$P\tp BP$ (congruence) (\exr{tensor-algebra:exr:law}).
 \end{essmethod}
 
 \esssection{Symmetric tensors}
@@ -113,15 +121,22 @@ $\Sym^kV$, $\mathcal S^2=\mathcal S$ (\bk{tensor-algebra:prop:symmetriser}).
 \end{essdef}
 
 \begin{essthm}[3]{Basis of the symmetric tensors}{tensor-algebra:thm:sym-basis}
-Let $V$ be a vector space over $\F$ with basis $e_1,\dots,e_n$, let $k!\ne0$
-in $\F$, and $\mathcal S$ be the symmetriser of $\Tens^kV$
-(\bk{tensor-algebra:def:symmetric}). The tensors $e_{i_1}\cdots
-e_{i_k}=\mathcal S(e_{i_1}\otimes\dots\otimes e_{i_k})$, one for each multiset
-$i_1\le\dots\le i_k$, form a basis of the space $\Sym^kV$ of symmetric
-tensors, and
+Let $V$ be a vector space over $\F$ with basis $e_1,\dots,e_n$, $n\ge1$, and
+let $k\ge1$. The space $\Sym^kV$ of symmetric tensors of order $k$ has the
+dimension
 \[
   \dim\Sym^kV=\binom{n+k-1}k.
 \]
+
+If $k!\ne0$ in $\F$, let $\mathcal S$ be the symmetriser of $\Tens^kV$
+(\bk{tensor-algebra:def:symmetric}). The tensors $e_{i_1}\cdots
+e_{i_k}=\mathcal S(e_{i_1}\otimes\dots\otimes e_{i_k})$, one for each sorted
+list $i_1\le\dots\le i_k$, form a basis of $\Sym^kV$.
+
+Over any field, a basis is formed by the tensors $s_I=\sum_Je_{j_1}\otimes
+\dots\otimes e_{j_k}$, one for each sorted list $I$, where
+$J=(j_1,\dots,j_k)$ runs over the rearrangements of $I$, each counted once
+(\bk{tensor-algebra:prop:any-field}).
 \end{essthm}
 
 \begin{essthm}[2]{The symmetric power}{tensor-algebra:prop:sym-power}
@@ -129,9 +144,16 @@ For a finite-dimensional vector space $V$ over $\F$, the symmetric power
 $\SymP^kV$ is $\Tens^kV=V^{\otimes k}$ modulo the span of the $t-P_\sigma t$,
 where $t\in\Tens^kV$ and $P_\sigma$ permutes the factors by
 $\sigma\in\perm_k$, and $v_1\cdots v_k$ is the image of
-$v_1\otimes\dots\otimes v_k$ (\bk{tensor-algebra:def:sym-power}). Symmetric
-$k$-linear maps on $V^k$ are the same as linear maps on $\SymP^kV$. If
-$k!\ne0$ in $\F$, the symmetriser $\mathcal S$ induces an isomorphism of
+$v_1\otimes\dots\otimes v_k$ (\bk{tensor-algebra:def:sym-power}). For every
+symmetric $k$-linear map $\beta\colon V^k\to U$ there is exactly one linear
+map $\hat\beta\colon\SymP^kV\to U$ with $\hat\beta(v_1\cdots
+v_k)=\beta(v_1,\dots,v_k)$.
+
+If $e_1,\dots,e_n$ is a basis of $V$, the products $e_{i_1}\cdots e_{i_k}$ with
+$i_1\le\dots\le i_k$ form a basis of $\SymP^kV$, over any field
+(\bk{tensor-algebra:prop:any-field}).
+
+If $k!\ne0$ in $\F$, the symmetriser $\mathcal S$ induces an isomorphism of
 $\SymP^kV$ onto the space $\Sym^kV$ of symmetric tensors
 (\bk{tensor-algebra:def:symmetric}).
 \end{essthm}
@@ -141,34 +163,39 @@ For a symmetric $k$-linear form $\beta$ on $\F^n$, let
 $p_\beta(v)=\beta(v,\dots,v)$. If $k!\ne0$ in $\F$, $\beta\mapsto p_\beta$ is
 a linear isomorphism from the symmetric $k$-linear forms on $\F^n$ onto the
 homogeneous polynomials of degree $k$ in $x_1,\dots,x_n$, taken as
-coefficient lists (\bk{tensor-algebra:def:polynomials}); if $\F$ is infinite,
-onto the homogeneous polynomial functions of degree $k$. For $k=2$, this is
+coefficient lists (\bk{tensor-algebra:def:polynomials}); if $\F$ is infinite
+as well, onto the homogeneous polynomial functions of degree $k$. For $k=2$,
+this is
 the correspondence between symmetric bilinear and quadratic forms.
 \end{essthm}
 
 \begin{essex}[2]{Higher derivatives}{tensor-algebra:ex:derivatives}
-For smooth $f\colon\R^n\to\R$, the $k$-th derivative $D^kf(x)$ is a
+For smooth $f\colon\R^n\to\R$ and $k\ge1$, the $k$-th derivative $D^kf(x)$ is a
 symmetric $k$-linear form, by Schwarz's theorem, and its polynomial
-$h\mapsto D^kf(x)(h,\dots,h)$ gives the $k$-th term of the Taylor
-expansion.
+$h\mapsto D^kf(x)(h,\dots,h)$, divided by $k!$, is the term of degree $k$ in
+Taylor's formula for $f(x+h)$.
 \end{essex}
 
 \begin{esspitfall}
 \begin{tight}
   \item A contraction pairs an upper index with a lower one; for two lower
-        indices the sum depends on the basis. For the dot product $\beta$
+        indices the sum depends in general on the basis. For the dot product
+        $\beta$
         on $\R^2$, $\sum_i\beta(e_i,e_i)=2$ in the standard basis and
         $\beta(2e_1,2e_1)+\beta(e_2,e_2)=5$ in the basis $2e_1,e_2$.
   \item Let $V$ be a vector space of finite dimension $n$ over $\F$, with
         $P_\sigma$ permuting the factors of $\Tens^kV=V^{\otimes k}$. For
         $k=2$ and $2\ne0$ in $\F$,
-        $\Tens^2V=\Sym^2V\oplus\{t:P_{(2,1)}t=-t\}$; but for $n=2$ the
+        $\Tens^2V=\Sym^2V\oplus\{t:P_{(2,1)}t=-t\}$.
+
+        For $k\ge3$ and $n\ge2$, over any field, the
         symmetric tensors and the tensors with $P_\sigma t=\sgn(\sigma)t$ for
-        all $\sigma$ do not span $\Tens^3V$: if $2\ne0$, the coefficient
-        $t_{ijk}$ of such an alternating $t$ changes sign under every
-        exchange of two indices, and every list in $\{1,2\}^3$ repeats an
-        index, so $t=0$; and $\dim\Sym^3V=4<8=\dim\Tens^3V$
-        (\bk{tensor-algebra:thm:sym-basis}; \exr{tensor-algebra:exr:two-three}).
+        all $\sigma$ do not span $\Tens^kV$: the permutation $\sigma$ that
+        sends $1,2,3$ to $2,3,1$ has sign $1$, so $P_\sigma$ fixes both kinds,
+        but it changes $e_1\otimes e_1\otimes e_2$ into
+        $e_2\otimes e_1\otimes e_1$ (\bk{tensor-algebra:prop:order-three}).
+        For $n=2$ and $k=3$, $\dim\Sym^3V=4<8=\dim\Tens^3V$
+        (\exr{tensor-algebra:exr:two-three}).
 \end{tight}
 \end{esspitfall}
 
@@ -178,13 +205,14 @@ expansion.
 \begin{tight}
   \item \exr{tensor-algebra:exr:dims}: bases of $\Sym^2\R^3$ and
         $\Sym^3\R^2$, of dimensions $6$ and $4$ (\stars{2}).
-  \item \exr{tensor-algebra:exr:two-three}: if $2\ne0$ in $\F$, tensors of
-        order two on a finite-dimensional vector space over $\F$ split into
-        symmetric and antisymmetric parts; in dimension $2$, tensors of order
-        three do not (\stars{2}).
+  \item \exr{tensor-algebra:exr:two-three}: if $2\ne0$ in $\F$, every tensor of
+        order two on a finite-dimensional vector space over $\F$ is the sum of
+        a symmetric tensor and of one that changes sign when its two factors
+        are exchanged; in dimension $2$, the corresponding statement for order
+        three is false (\stars{2}).
   \item \exr{tensor-algebra:exr:law}: under a change of basis of matrix
-        $P$, the transformation law reads $\beta'=P\tp\beta P$ for a tensor
-        of type $(0,2)$ and $T'=P^{-1}TP$ for one of type $(1,1)$
+        $P$, the matrix $B$ of a tensor of type $(0,2)$ becomes $P\tp BP$ and
+        the matrix $A$ of one of type $(1,1)$ becomes $P^{-1}AP$
         (\stars{3}).
   \item \exr{tensor-algebra:exr:kernel}: for $x,y\in\R^n$, with the inner
         product on $(\R^n)^{\otimes d}$ making the $e_{i_1}\otimes\dots\otimes

@@ -1,229 +1,532 @@
 % Essentials of Chapter 6: Eigenvalues and the Minimal Polynomial
 \esschapter{ch:eigen}{Eigenvalues and the Minimal Polynomial}{Polynomials
-can be evaluated at an operator, and the monic polynomial of least degree
-that annihilates $T$, the minimal polynomial $m_T$, divides every polynomial
-that annihilates $T$. Its roots are exactly the eigenvalues. Over $\C$ every
-non-constant polynomial has a root, so every operator on a non-zero
+can be evaluated at an operator $T$. The minimal polynomial $m_T$ is the monic
+polynomial of least degree that annihilates $T$; it divides every polynomial
+that annihilates $T$, and its roots are exactly the eigenvalues of $T$. Over
+$\C$ every non-constant polynomial has a root, so every operator on a non-zero
 finite-dimensional space has an eigenvalue; over $\R$ every operator on such a
 space has an invariant line or plane. Eigenvectors for distinct eigenvalues are
-independent. The characteristic polynomial $\det(tI-A)$ has the same roots
-as $m_T$, and does not change under similarity.}
+independent. The characteristic polynomial $\det(tI-A)$ has the same roots as
+the minimal polynomial, and does not change under similarity.}
 
 \esssection{Polynomials}
 
-\begin{essdef}[2]{Polynomials}{eigen:def:polynomial}
-A polynomial over $\F$ is a sequence $p=(a_0,a_1,\dots)$ in $\F$ with
-finitely many non-zero terms, written $\sum_ka_kt^k$; they form $\F[t]$,
-with coefficientwise sums and the product $(\sum a_it^i)(\sum b_jt^j)=
-\sum_k(\sum_{i+j=k}a_ib_j)t^k$. The degree of $p\ne0$ is the largest $k$
-with $a_k\ne0$, and $\deg0=-\infty$; $p$ is monic if $a_{\deg p}=1$.
-Polynomials are sequences, not functions: over $\F_2$, $t^2\ne t$ although
-both take the same values.
+\begin{essdef}[2]{Polynomial}{eigen:def:polynomial}
+A \emph{polynomial} over a field $\F$ is a sequence $p=(a_0,a_1,\dots)$ of
+elements of $\F$ with only finitely many non-zero terms, written
+$p=\sum_ka_kt^k$. The set of the polynomials is $\F[t]$. Sums are taken
+coefficient by coefficient, and
+\[
+  \Bigl(\sum_ia_it^i\Bigr)\Bigl(\sum_jb_jt^j\Bigr)=\sum_kc_kt^k,\qquad
+  c_k=\sum_{i+j=k}a_ib_j .
+\]
+The \emph{degree} of $p\ne0$ is the largest $k$ with $a_k\ne0$, and
+$\deg0=-\infty$. So $\deg(pq)=\deg p+\deg q$. The polynomial $p\ne0$ is
+\emph{monic} if its coefficient of degree $\deg p$ is $1$.
+
+\emph{Example.} $(1+2t)(3+t^2)=3+6t+t^2+2t^3$.
 \end{essdef}
 
-\begin{essthm}[3]{Evaluation at an operator}{eigen:prop:evaluation}
-For $p=\sum_ka_kt^k\in\F[t]$ and an operator $T\in\Lin(V)$ on a vector space
-$V$ over $\F$, let $p(T)=\sum_ka_kT^k$, with $T^0=\id$
-(\bk{eigen:def:evaluation}). Then, for $p,q\in\F[t]$ and $c\in\F$,
-$(p+q)(T)=p(T)+q(T)$, $(cp)(T)=cp(T)$ and $(pq)(T)=p(T)q(T)$; in particular
-any two polynomials in $T$ commute. The same holds for a square matrix $A$,
-and $p(A)$ is the matrix of $p(T)$ when $A$ is the matrix of $T$ in a basis of
-a finite-dimensional $V$.
+\begin{essthm}[2]{Division with remainder}{eigen:thm:division}
+Let $\F$ be a field and $p,s\in\F[t]$ with $s\ne0$. There are unique
+$q,r\in\F[t]$ with
+\[
+  p=sq+r,\qquad\deg r<\deg s .
+\]
+One says that $s$ \emph{divides} $p$, written $s\mid p$, if $r=0$.
 
-The subspaces $\Ker p(T)$ and $\Img p(T)$ are invariant under $T$
-(\bk{eigen:prop:kernel-image}).
+\emph{Example.} Over $\R$, $2t^3+3t^2+1=(t^2+1)(2t+3)+(-2t-2)$.
 \end{essthm}
 
-\begin{essthm}[3]{Division, roots and factorisation}{eigen:thm:division}
-For $p,s\in\F[t]$ with $s\ne0$ there are unique $q,r$ with $p=sq+r$ and
-$\deg r<\deg s$. Hence $p(\lambda)=0$ if and only if $(t-\lambda)\mid p$, and a
-non-zero
-polynomial of degree $d$ has at most $d$ roots (\bk{eigen:cor:roots}). A
-monic divisor of $(t-\lambda_1)\cdots(t-\lambda_n)$ is a product of some of
-these factors (\bk{eigen:lem:split-divisor}).
+\begin{essthm}[2]{Roots and linear factors}{eigen:cor:roots}
+Let $\F$ be a field, $p\in\F[t]$ and $\lambda\in\F$. Then
+\[
+  p(\lambda)=0\qquad\text{if and only if}\qquad(t-\lambda)\text{ divides }p .
+\]
+A non-zero polynomial of degree $d$ has at most $d$ roots in $\F$.
+
+\emph{Example.} The polynomial $p=t^3-t^2-4t+4$ over $\R$ has $p(1)=0$, so $t-1$
+divides $p$: $p=(t-1)(t^2-4)=(t-1)(t-2)(t+2)$.
 \end{essthm}
 
 \begin{essthm}[3]{Fundamental theorem of algebra}{eigen:thm:fta}
-Every polynomial of degree at least $1$ in $\C[t]$ has a root in $\C$. So
-every $p\in\C[t]$ of degree $d\ge1$ is $c(t-\lambda_1)\cdots(t-\lambda_d)$,
-where the list $\lambda_1,\dots,\lambda_d$ is unique up to order
-(\bk{eigen:cor:factor-C}); every $p\in\R[t]$
-of degree $\ge1$ is a constant times a product of monic factors of degree
-$1$ and of factors $t^2+bt+c$ with $b^2<4c$ (\bk{eigen:cor:factor-R}).
+Every polynomial of degree at least $1$ in $\C[t]$ has a root in $\C$.
+
+This is false over $\R$: $t^2+1$ has no real root. The book quotes the theorem;
+its proof needs analysis.
 \end{essthm}
 
-\esssection{Eigenvalues}
+\begin{essthm}[2]{Factorisation over $\C$, multiplicity of a
+root}{eigen:cor:factor-C}
+Every $p\in\C[t]$ of degree $d\ge1$ is
+\[
+  p=c\,(t-\lambda_1)\cdots(t-\lambda_d),
+\]
+where $c\ne0$ is the leading coefficient of $p$ and
+$\lambda_1,\dots,\lambda_d\in\C$ are its roots. This list may contain
+repetitions, and it is unique up to order.
 
-\begin{essdef}[3]{Invariant subspace}{eigen:def:invariant}
-A subspace $U$ of a vector space $V$ is invariant under an operator
-$T\in\Lin(V)$ if $T(U)\subseteq U$; then $T|_U\in\Lin(U)$. If $V$ is
-finite-dimensional, this means that in a basis of $V$ whose first vectors form a
-basis of $U$ the matrix of $T$ is
-$\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$, with $A$ the matrix of
-$T|_U$ (\bk{eigen:prop:block-triangular}).
+The \emph{multiplicity} of a root $\lambda$ is the number of times $\lambda$
+appears in the list. It is the largest exponent $a$ such that $(t-\lambda)^a$
+divides $p$ (\bk{eigen:lem:multiplicity}).
 
-If $V$ is
-finite-dimensional and $V=U_1\oplus\dots\oplus U_m$ with each $U_i$ invariant,
-then in a basis made of bases of the $U_i$ the matrix of $T$ is block
-diagonal, with blocks the matrices of the $T|_{U_i}$
-(\bk{eigen:rem:block-diagonal}).
+\emph{Example.} $t^3-t^2=t\cdot t\cdot(t-1)$ has the root $0$ with multiplicity
+$2$ and the root $1$ with multiplicity $1$.
+\end{essthm}
 
-An invariant subspace need not have an
-invariant complement: for the shear $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ of
-$\R^2$, the line $\spn(e_1)$ is the only invariant line.
+\begin{essthm}[1]{Factorisation over $\R$}{eigen:cor:factor-R}
+Every $p\in\R[t]$ of degree at least $1$ is a constant times a product of monic
+factors of degree $1$ and of monic factors $t^2+bt+c$ with $b^2<4c$. The factors
+of degree $2$ have no real root; each comes from two conjugate roots
+$\lambda,\conj\lambda$ of $p$ in $\C$.
+
+\emph{Example.} $t^3-1=(t-1)(t^2+t+1)$ over $\R$, with $1^2<4\cdot1$.
+\end{essthm}
+
+\begin{essthm}[1]{Divisors of a product of linear
+factors}{eigen:lem:split-divisor}
+Let $\F$ be a field and $\lambda_1,\dots,\lambda_n\in\F$. Every monic divisor of
+$(t-\lambda_1)\cdots(t-\lambda_n)$ is the product of some of the factors
+$t-\lambda_k$.
+
+\emph{Example.} The monic divisors of $(t-2)^2(t-3)$ are $1$, $t-2$, $t-3$,
+$(t-2)^2$, $(t-2)(t-3)$ and $(t-2)^2(t-3)$.
+\end{essthm}
+
+\begin{essthm}[2]{Evaluation at an operator}{eigen:prop:evaluation}
+Let $V$ be a vector space over a field $\F$, $T\in\Lin(V)$ and
+$p=\sum_ka_kt^k\in\F[t]$. Put $p(T)=\sum_ka_kT^k$, with $T^0=\id$
+(\bk{eigen:def:evaluation}). For $p,q\in\F[t]$ and $c\in\F$,
+\[
+  (p+q)(T)=p(T)+q(T),\qquad(cp)(T)=c\,p(T),\qquad(pq)(T)=p(T)\,q(T).
+\]
+In particular $p(T)q(T)=q(T)p(T)$: two polynomials in the same operator commute.
+
+The same holds for a square matrix $A$ in place of $T$, with $A^0=I$. If $V$ is
+finite-dimensional and $A$ is the matrix of $T$ in a basis of $V$, then $p(A)$
+is the matrix of $p(T)$ in this basis.
+
+\emph{Example.} For $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ over $\R$ and
+$p=t^2-4t+3$, $p(A)=A^2-4A+3I=0$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{The constant term becomes a multiple of the identity.} For $p=t^2+1$,
+$p(T)=T^2+\id$, not ``$T^2+1$''.
+
+\emph{A polynomial is not a function.} Over the field $\F_2=\{0,1\}$ the
+polynomials $t^2$ and $t$ are different, although $0^2=0$ and $1^2=1$. Over an
+infinite field a polynomial is determined by its values.
+\end{esspitfall}
+
+\esssection{Invariant subspaces and eigenvectors}
+
+\begin{essdef}[2]{Invariant subspace}{eigen:def:invariant}
+Let $T$ be an operator on a vector space $V$. A subspace $U$ of $V$ is
+\emph{invariant} under $T$ if
+\[
+  T(U)\subseteq U .
+\]
+The \emph{restriction} $T|_U\in\Lin(U)$ is then the operator $u\mapsto Tu$ on
+$U$.
+
+\emph{Example.} $\{0\}$, $V$, $\Ker T$ and $\Img T$ are always invariant.
 \end{essdef}
+
+\begin{essthm}[2]{Invariant subspaces and blocks of
+zeros}{eigen:prop:block-triangular}
+Let $V$ be a finite-dimensional vector space over a field $\F$, $T\in\Lin(V)$,
+and $U$ a subspace of $V$. Extend a basis of $U$ to a basis of $V$, the vectors
+of $U$ first. Then $U$ is invariant under $T$ if and only if the matrix of $T$
+in this basis has the block form
+\[
+  \mat T=\begin{bmatrix}A&B\\0&D\end{bmatrix},\qquad
+  A\text{ square of size }\dim U .
+\]
+In that case $A$ is the matrix of the restriction $T|_U$.
+
+\emph{Example.} On the real polynomials of degree at most $2$, the operator
+$p\mapsto p+p'$ maps the subspace with the basis $1,t$ into itself. In the basis
+$1,t,t^2$ its matrix is
+\[
+  \left[\begin{array}{cc|c}1&1&0\\0&1&2\\\hline0&0&1\end{array}\right].
+\]
+\end{essthm}
+
+\begin{essthm}[2]{Direct sums of invariant subspaces}{eigen:rem:block-diagonal}
+Let $V$ be a finite-dimensional vector space and $T\in\Lin(V)$. Let
+$V=U_1\oplus\dots\oplus U_m$, with every $U_i$ invariant under $T$. In a basis
+of $V$ made of bases of $U_1,\dots,U_m$, in this order, the matrix of $T$ is
+block diagonal:
+\[
+  \mat T=\begin{bmatrix}A_1&&0\\&\ddots&\\0&&A_m\end{bmatrix},\qquad
+  A_i\text{ the matrix of the restriction }T|_{U_i} .
+\]
+This matrix is written $A_1\oplus\dots\oplus A_m$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{An invariant subspace need not have an invariant complement.} For the
+shear $S(x_1,x_2)=(x_1+x_2,x_2)$ of $\R^2$, the line $\spn(e_1)$ is invariant,
+and it is the only invariant line. So no basis of $\R^2$ gives $S$ a diagonal
+matrix.
+\end{esspitfall}
 
 \begin{essdef}[3]{Eigenvalue, eigenvector, eigenspace}{eigen:def:eigenvalue}
-Let $T\in\Lin(V)$ be an operator on a vector space $V$ over $\F$. A scalar
-$\lambda\in\F$ is an eigenvalue of $T$ if $Tv=\lambda v$ for some $v\ne0$, an
-eigenvector. The eigenspace is $\Eig(\lambda,T)=\Ker(T-\lambda\id)$, and the
-set of eigenvalues is the spectrum of $T$.
+Let $T$ be an operator on a vector space $V$ over a field $\F$. A scalar
+$\lambda\in\F$ is an \emph{eigenvalue} of $T$ if there is a vector $v\in V$ with
+\[
+  Tv=\lambda v,\qquad v\ne0 .
+\]
+Such a $v$ is an \emph{eigenvector} of $T$ for $\lambda$. The \emph{eigenspace}
+is
+\[
+  \Eig(\lambda,T)=\Ker(T-\lambda\id):
+\]
+it contains the eigenvectors for $\lambda$ and the vector $0$. The set of the
+eigenvalues of $T$ is the \emph{spectrum} of $T$.
 \end{essdef}
 
-\begin{essex}[3]{Eigenvalues in the plane}{eigen:ex:plane}
-$\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ has eigenvalues $3$ and $1$,
-with eigenvectors $(1,1)$ and $(1,-1)$. A rotation of $\R^2$ by
-$\theta\in(0,\pi)$ has no real eigenvalue; over $\C$ its eigenvalues are
-$e^{\pm i\theta}$ (\exr{eigen:exr:rotation}).
-\end{essex}
+\begin{essthm}[2]{Eigenvalues and invertibility}{eigen:sec:eigen}
+Let $T$ be an operator on a finite-dimensional vector space $V$ over a field
+$\F$, and $\lambda\in\F$. Then $\lambda$ is an eigenvalue of $T$ if and only if
+$T-\lambda\id$ is not injective, if and only if $T-\lambda\id$ is not
+invertible.
 
-\begin{essthm}[3]{Eigenvectors for distinct eigenvalues}{eigen:thm:independent}
-Let $T\in\Lin(V)$ be an operator on a vector space $V$ over $\F$. Eigenvectors
-$v_1,\dots,v_m$ of $T$ for distinct eigenvalues $\lambda_1,\dots,\lambda_m$
-are linearly independent. Hence, if $\dim V=n$, $T$ has at most $n$
-eigenvalues, and the sum of its eigenspaces is direct.
+In particular, $0$ is an eigenvalue of $T$ if and only if $T$ is not invertible.
 \end{essthm}
 
-\begin{essproof}[3]{Apply $T-\lambda_k\id$ to the first
+\begin{essex}[2]{Eigenvalues in the plane}{eigen:ex:plane}
+\emph{A symmetric matrix.} The operator $T(x)=Ax$ of $\R^2$ with
+$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has the eigenvalues $3$ and $1$:
+\[
+  T(1,1)=(3,3)=3\,(1,1),\qquad T(1,-1)=(1,-1).
+\]
+The powers of $T$ are read on a sum of eigenvectors. For
+$x=(3,1)=2\,(1,1)+(1,-1)$ and $k\ge0$,
+\[
+  T^kx=2\cdot3^k(1,1)+(1,-1)=(2\cdot3^k+1,\;2\cdot3^k-1).
+\]
+
+\emph{A rotation.} The rotation of $\R^2$ by $\theta\in(0,\pi)$ has no
+eigenvalue. Over $\C$ the same matrix has the eigenvalues $e^{\pm i\theta}$
+(\exr{eigen:exr:rotation}).
+
+\emph{A projection.} $(x_1,x_2)\mapsto(x_1,0)$ has the eigenvalues $1$ and $0$;
+the eigenspaces are the two axes.
+\end{essex}
+
+\begin{esspitfall}
+\emph{An eigenvector is not $0$, an eigenvalue may be $0$.} $T0=\lambda0$ holds
+for every $\lambda$ and says nothing. The eigenspace for the eigenvalue $0$ is
+$\Ker T$.
+
+\emph{The eigenvalues depend on the field.} The matrix
+$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has no eigenvalue over $\R$, and the
+eigenvalues $i$ and $-i$ over $\C$.
+\end{esspitfall}
+
+\begin{essthm}[3]{Eigenvectors for distinct
+eigenvalues}{eigen:thm:independent}
+Let $T$ be an operator on a vector space $V$ over a field $\F$. Eigenvectors
+$v_1,\dots,v_m$ of $T$ for \emph{distinct} eigenvalues
+$\lambda_1,\dots,\lambda_m$ are linearly independent, and the sum
+\[
+  \Eig(\lambda_1,T)+\dots+\Eig(\lambda_m,T)
+\]
+of the eigenspaces is direct. So, if $\dim V=n$, $T$ has at most $n$
+eigenvalues.
+\end{essthm}
+
+\begin{essproof}[2]{Apply $T-\lambda_k\id$ to the first
 relation}{eigen:thm:independent}
-The setting is that of \bk{eigen:thm:independent}.
-\emph{Step 1.} If the list is dependent, take the smallest $k$ with
-$v_k=\sum_{i<k}a_iv_i$; then $v_1,\dots,v_{k-1}$ is independent.
-\emph{Step 2.} Applying $T-\lambda_k\id$ gives $0=\sum_{i<k}a_i(\lambda_i-
-\lambda_k)v_i$, so every $a_i=0$, and $v_k=0$, which is impossible.
+Let $v_1,\dots,v_m$ be eigenvectors of an operator $T$ for distinct eigenvalues
+$\lambda_1,\dots,\lambda_m$. We show that the list is linearly independent.
+
+\emph{Step 1: the first relation.} Suppose that the list is dependent. Take the
+smallest $k$ such that $v_k$ is a combination of the vectors before it:
+\[
+  v_k=\sum_{i<k}a_iv_i .
+\]
+Then $k\ge2$, because $v_1\ne0$, and $v_1,\dots,v_{k-1}$ is independent.
+
+\emph{Step 2: apply $T-\lambda_k\id$.} This operator sends $v_k$ to $0$ and
+$v_i$ to $(\lambda_i-\lambda_k)v_i$. So
+\[
+  0=\sum_{i<k}a_i(\lambda_i-\lambda_k)v_i .
+\]
+
+\emph{Step 3: contradiction.} The vectors $v_1,\dots,v_{k-1}$ are independent
+and $\lambda_i\ne\lambda_k$ for $i<k$. So every $a_i$ is $0$, and $v_k=0$, which
+is impossible for an eigenvector.
 \end{essproof}
 
 \esssection{The minimal polynomial}
 
-\begin{essthm}[3]{Annihilating polynomials}{eigen:prop:minimal-unique}
-Let $V$ be a vector space over $\F$ of finite dimension $n$ and $T\in\Lin(V)$.
-Some non-zero $p\in\F[t]$ annihilates $T$, that is, $p(T)=0$: the $n^2+1$
-operators $\id,T,\dots,T^{n^2}$ are dependent
-(\bk{eigen:lem:annihilating}). Among the monic polynomials that annihilate $T$
-there is exactly one of least degree, and a polynomial $q$ annihilates $T$ if
-and only if it is a
+\begin{essthm}[2]{Kernel and image of a polynomial in
+$T$}{eigen:prop:kernel-image}
+Let $V$ be a vector space over a field $\F$, of any dimension, $T\in\Lin(V)$ and
+$p\in\F[t]$. The subspaces $\Ker p(T)$ and $\Img p(T)$ are invariant under $T$.
+
+\emph{Reason.} $T\,p(T)=p(T)\,T$. So $p(T)v=0$ gives
+$p(T)(Tv)=T\bigl(p(T)v\bigr) =0$, and $T\bigl(p(T)v\bigr)=p(T)(Tv)$ is in $\Img
+p(T)$.
+\end{essthm}
+
+\begin{essthm}[2]{Polynomials on an eigenvector}{eigen:eq:poly-eigen}
+Let $T$ be an operator on a vector space $V$ over a field $\F$. If $Tv=\lambda
+v$ with $v\in V$ and $\lambda\in\F$, then, for every $p\in\F[t]$,
+\[
+  p(T)v=p(\lambda)\,v .
+\]
+\emph{Example.} If $Tv=3v$, then $(T^2-4T+3\id)v=(9-12+3)v=0$.
+\end{essthm}
+
+\begin{essthm}[2]{Polynomials that annihilate an
+operator}{eigen:prop:minimal-unique}
+Let $V$ be a vector space over a field $\F$, of finite dimension $n$, and
+$T\in\Lin(V)$. A polynomial $p\in\F[t]$ \emph{annihilates} $T$ if $p(T)=0$.
+
+Some non-zero polynomial annihilates $T$, because the $n^2+1$ operators
+$\id,T,\dots,T^{n^2}$ of the space $\Lin(V)$, of dimension $n^2$, are linearly
+dependent (\bk{eigen:lem:annihilating}).
+
+Among the monic polynomials that annihilate $T$ there is exactly one of smallest
+degree. A polynomial $q\in\F[t]$ annihilates $T$ if and only if $q$ is a
 multiple of this one.
 \end{essthm}
 
 \begin{essdef}[3]{Minimal polynomial}{eigen:def:minimal}
-For an operator $T\in\Lin(V)$ on a finite-dimensional vector space $V$ over
-$\F$, the minimal polynomial $m_T\in\F[t]$ is the monic polynomial of least
-degree with $m_T(T)=0$ (\bk{eigen:prop:minimal-unique}). For a square matrix
-$A$, $m_A$ is defined in the same way.
+Let $T$ be an operator on a finite-dimensional vector space over a field $\F$.
+The \emph{minimal polynomial} $m_T\in\F[t]$ of $T$ is the monic polynomial of
+smallest degree with
+\[
+  m_T(T)=0 .
+\]
+For a square matrix $A$, $m_A$ is defined in the same way; if $A$ is the matrix
+of $T$ in some basis, $m_A=m_T$.
+
+\emph{Examples} (\bk{eigen:ex:minimal}).
+\begin{itemize}
+  \item $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has $N\ne0$ and $N^2=0$, so
+        $m_N=t^2$.
+  \item $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ over $\R$ has $R^2=-I$ and is
+        not a multiple of $I$, so $m_R=t^2+1$.
+  \item $m_{c\,\id}=t-c$ on a space $V\ne\{0\}$. On $V=\{0\}$, $m_T=1$.
+\end{itemize}
 \end{essdef}
 
-\begin{essthm}[3]{Eigenvalues are the roots of $m_T$}{eigen:thm:minimal-roots}
-Let $V$ be a finite-dimensional vector space over $\F$ and $T\in\Lin(V)$, with
-minimal polynomial $m_T$. Then $\lambda\in\F$ is an eigenvalue of $T$ if and
-only if $m_T(\lambda)=0$. Moreover, if $Tv=\lambda v$, then
-$p(T)v=p(\lambda)v$ for every $p\in\F[t]$.
+\begin{essthm}[3]{Eigenvalues are the roots of
+$m_T$}{eigen:thm:minimal-roots}
+Let $T$ be an operator on a finite-dimensional vector space over a field $\F$,
+with the minimal polynomial $m_T$. For $\lambda\in\F$,
+\[
+  \lambda\text{ is an eigenvalue of }T\qquad\text{if and only if}\qquad
+  m_T(\lambda)=0 .
+\]
 \end{essthm}
 
-\begin{essproof}[3]{$p(T)v=p(\lambda)v$, and
+\begin{essproof}[2]{$p(T)v=p(\lambda)v$, and
 minimality}{eigen:thm:minimal-roots}
-The setting is that of \bk{eigen:thm:minimal-roots}.
-\emph{Step 1.} If $Tv=\lambda v$ with $v\ne0$, then $0=m_T(T)v=m_T(\lambda)v$.
-\emph{Step 2.} If $m_T(\lambda)=0$, then $m_T=(t-\lambda)q$ for a polynomial
-$q$ of degree $\deg m_T-1$, and $q(T)\ne0$ by minimality of $\deg m_T$; for $v$
-with $w=q(T)v\ne0$, $(T-\lambda\id)w=m_T(T)v=0$, that is, $Tw=\lambda w$.
+Let $T$ be an operator on a finite-dimensional vector space over $\F$, $m_T$ its
+minimal polynomial and $\lambda\in\F$. We show that $\lambda$ is an eigenvalue
+of $T$ if and only if $m_T(\lambda)=0$.
+
+\emph{An eigenvalue is a root.} Let $Tv=\lambda v$ with $v\ne0$. Then
+$T^kv=\lambda^kv$ for every $k\ge0$, so $p(T)v=p(\lambda)v$ for every polynomial
+$p$. For $p=m_T$ this gives $0=m_T(T)v=m_T(\lambda)v$, and $m_T(\lambda)=0$
+because $v\ne0$.
+
+\emph{A root is an eigenvalue.} Let $m_T(\lambda)=0$. Then $m_T=(t-\lambda)q$
+with $\deg q=\deg m_T-1$, and $q$ is monic. By the minimality of $\deg m_T$,
+$q(T)\ne0$. Choose $v$ with $w=q(T)v\ne0$. Then
+\[
+  (T-\lambda\id)w=(T-\lambda\id)q(T)v=m_T(T)v=0 ,
+\]
+so $Tw=\lambda w$ with $w\ne0$.
 \end{essproof}
 
-\begin{essthm}[3]{Existence of eigenvalues}{eigen:cor:exists}
-If $V\ne\{0\}$ is a finite-dimensional complex vector space, every
-$T\in\Lin(V)$ has an eigenvalue, a root of $m_T$. If $V\ne\{0\}$ is a
-finite-dimensional real vector space, every $T\in\Lin(V)$ has an invariant
-subspace of dimension $1$ or $2$ (\bk{eigen:thm:real-invariant}).
+\begin{essthm}[3]{Complex operators have eigenvalues}{eigen:cor:exists}
+Let $V\ne\{0\}$ be a finite-dimensional vector space over $\C$. Every
+$T\in\Lin(V)$ has an eigenvalue.
+
+\emph{Reason.} The minimal polynomial of $T$ is not constant, because
+$\id\ne0$ on $V\ne\{0\}$. So it has a root in $\C$, by the fundamental theorem
+of algebra, and its roots are the eigenvalues of $T$.
 \end{essthm}
 
-\begin{essmethod}[3]{find a minimal polynomial}
+\begin{esspitfall}
+\emph{In infinite dimension an operator over $\C$ may have no eigenvalue.} On
+$\C[t]$ the operator $p\mapsto tp$ has none: for $p\ne0$, $tp$ has degree
+$\deg p+1$, so $tp\ne\lambda p$ for every $\lambda\in\C$. No non-zero polynomial
+annihilates this operator, so there is no minimal polynomial.
+\end{esspitfall}
+
+\begin{essthm}[1]{Small invariant subspaces over
+$\R$}{eigen:thm:real-invariant}
+Let $V\ne\{0\}$ be a finite-dimensional vector space over $\R$. Every
+$T\in\Lin(V)$ has an invariant subspace of dimension $1$ or $2$.
+
+\emph{Reason.} The minimal polynomial of $T$ is a product of real factors of
+degree $1$ and $2$, so $q(T)$ is not injective for one of these factors $q$.
+Take $v\ne0$ with $q(T)v=0$; then $\spn(v,Tv)$ is invariant.
+\end{essthm}
+
+\begin{essmethod}[2]{find a minimal polynomial among the divisors}
+Let $A$ be a square matrix over a field $\F$.
 \begin{steps}
-  \item For an operator $T$ on a finite-dimensional vector space, or a square
-        matrix, find a polynomial that annihilates $T$, for instance from the
-        eigenvalues and the characteristic polynomial $\chi_T$, which
-        annihilates $T$ (Cayley--Hamilton, \bk{triangular:thm:cayley-hamilton}).
-  \item $m_T$ divides it, so try its monic divisors of small degree, which
-        are products of some of its factors when it splits; every
-        eigenvalue must remain a root.
-  \item For $\begin{bsmallmatrix}2&0&0\\1&2&0\\0&0&3\end{bsmallmatrix}$,
-        $(A-2I)(A-3I)\ne0$ but $(A-2I)^2(A-3I)=0$, so
-        $m_A=(t-2)^2(t-3)$ (\bk{eigen:ex:three}).
+  \item Find a monic polynomial $q$ with $q(A)=0$, for instance the
+        characteristic polynomial $\det(tI-A)$, which annihilates $A$
+        (Cayley--Hamilton, \bk{triangular:thm:cayley-hamilton}).
+  \item The minimal polynomial $m_A$ is a monic divisor of $q$. If $q$ is a
+        product of linear factors, $m_A$ is a product of some of them
+        (\bk{eigen:lem:split-divisor}).
+  \item Every eigenvalue of $A$ is a root of $m_A$. Keep the divisors with these
+        roots, and evaluate them at $A$, the smallest degree first.
 \end{steps}
+\emph{Example} (\bk{eigen:ex:three}). For
+$A=\begin{bmatrix}2&0&0\\1&2&0\\0&0&3\end{bmatrix}$ over $\R$,
+$(A-2I)^2(A-3I)=0$ and the eigenvalues are $2$ and $3$. So $m_A$ is $(t-2)(t-3)$
+or $(t-2)^2(t-3)$. The entry $(2,1)$ of $(A-2I)(A-3I)$ is $-1\ne0$; therefore
+$m_A=(t-2)^2(t-3)$.
+\end{essmethod}
+
+\begin{essmethod}[1]{compute a minimal polynomial from the powers}
+Let $T$ be an operator on a finite-dimensional vector space over a field $\F$,
+or a square matrix (then $\id$ is replaced by $I$). The method always works
+(\bk{eigen:prop:compute-minimal}).
+\begin{steps}
+  \item Compute $\id,T,T^2,\dots$ until, for the first time, a power $T^k$ is a
+        combination of the powers before it.
+  \item Solve $T^k=-(c_0\id+c_1T+\dots+c_{k-1}T^{k-1})$ for
+        $c_0,\dots,c_{k-1}\in\F$. The solution is unique.
+  \item Then $m_T=t^k+c_{k-1}t^{k-1}+\dots+c_1t+c_0$.
+\end{steps}
+\emph{Example.} $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ over $\R$ is not a
+multiple of $I$, and $A^2=\begin{bmatrix}5&4\\4&5\end{bmatrix}=4A-3I$. So $k=2$
+and $m_A=t^2-4t+3$.
 \end{essmethod}
 
 \esssection{The characteristic polynomial}
 
-\begin{essdef}[3]{Characteristic polynomial}{eigen:def:characteristic}
-The characteristic polynomial of $A\in\Fmn nn$, $n\ge1$, is
-$\chi_A=\det(tI-A)$, the determinant of a matrix with entries in $\F[t]$,
-given by Leibniz's formula (\bk{eigen:def:det-poly}). For an operator
-$T\in\Lin(V)$ on a vector space $V$ of dimension $n\ge1$ over $\F$,
-$\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$; this does
-not depend on the basis (\bk{eigen:thm:characteristic}).
+\begin{essdef}[2]{Characteristic polynomial}{eigen:def:characteristic}
+Let $\F$ be a field and $n\ge1$. The \emph{characteristic polynomial} of
+$A\in\Fmn nn$ is
+\[
+  \chi_A=\det(tI-A)\in\F[t],
+\]
+the determinant, given by the Leibniz formula, of a matrix with entries in
+$\F[t]$ (\bk{eigen:def:det-poly}).
+
+For an operator $T$ on a vector space $V$ over $\F$ of dimension $n$,
+$\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$. This does not
+depend on the basis (\bk{eigen:thm:characteristic}(ii)).
+
+\emph{Example.} For $n=2$,
+$\chi_A=t^2-(A_{11}+A_{22})\,t+\det A$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the characteristic
 polynomial}{eigen:thm:characteristic}
-For $A\in\Fmn nn$, $\chi_A$ is monic of degree $n$; its coefficient of
-$t^{n-1}$ is $-(A_{11}+\dots+A_{nn})$ and its constant term is
-$(-1)^n\det A$. Similar matrices have the same characteristic polynomial.
-For an operator $T$ on a vector space of dimension $n\ge1$ over $\F$, the
-roots of
-$\chi_T$ in $\F$ are the eigenvalues of $T$, so $\chi_T$ and $m_T$ have the
-same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
+Let $\F$ be a field, $A\in\Fmn nn$, and $T$ an operator on a vector space over
+$\F$ of dimension $n\ge1$.
+\begin{enumerate}
+  \item The characteristic polynomial $\chi_A=\det(tI-A)$ is monic of degree
+        $n$. Its coefficient of $t^{n-1}$ is $-(A_{11}+\dots+A_{nn})$, and its
+        constant term is $(-1)^n\det A$.
+  \item Similar matrices have the same characteristic polynomial.
+  \item The roots of $\chi_T$ in $\F$ are the eigenvalues of $T$. So $\chi_T$
+        and the minimal polynomial $m_T$ have the same roots in $\F$.
+\end{enumerate}
 \end{essthm}
 
+\begin{essmethod}[2]{find the eigenvalues and the eigenvectors of a matrix}
+Let $\F$ be a field and $A\in\Fmn nn$, with $n$ small.
+\begin{steps}
+  \item Compute $\chi_A=\det(tI-A)$ and find its roots in $\F$: these are the
+        eigenvalues of $A$.
+  \item For each root $\lambda$, solve $(A-\lambda I)x=0$. The non-zero
+        solutions are the eigenvectors for $\lambda$.
+  \item Check: the coefficient of $t^{n-1}$ in $\chi_A$ is
+        $-(A_{11}+\dots+A_{nn})$, and the constant term is $(-1)^n\det A$.
+\end{steps}
+\emph{Example} (\bk{eigen:ex:three-distinct}). For
+$A=\begin{bmatrix}1&1&0\\1&0&1\\0&1&1\end{bmatrix}$ over $\R$,
+\[
+  \chi_A=(t-1)(t^2-t-2)=(t-1)(t-2)(t+1).
+\]
+The eigenvalues $1$, $2$, $-1$ have the eigenvectors $(1,0,-1)$, $(1,1,1)$,
+$(1,-2,1)$. Check: $1+2+(-1)=2$ is the sum of the diagonal entries of $A$.
+\end{essmethod}
+
 \begin{esspitfall}
-\begin{tight}
-  \item Eigenvalues depend on the field: a rotation of $\R^2$ by
-        $\theta\in(0,\pi)$ has none over $\R$, two over $\C$.
-  \item For an operator $T$ on a finite-dimensional vector space, $\chi_T$ and
-        $m_T$ have the same roots, but not always the same multiplicities: for
-        $I_2$,
-        $\chi=(t-1)^2$ and $m=t-1$.
-  \item In infinite dimension an operator may have no eigenvalue: the forward
-        shift $R$ on $\F^\infty$ has none (\exr{eigen:exr:shifts}).
-\end{tight}
+\emph{$\chi_T$ and $m_T$ have the same roots, but the multiplicities can
+differ.} For $I_2$, $\chi=(t-1)^2$ and $m=t-1$.
+
+\emph{The same characteristic polynomial does not make two matrices similar.}
+$I_2$ and $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ both have the characteristic
+polynomial $(t-1)^2$. They are not similar, because $P^{-1}I_2P=I_2$ for every
+invertible $P$.
 \end{esspitfall}
+
+\begin{essthm}[0]{Determinants with polynomial
+entries}{eigen:prop:det-poly-rules}
+Let $\F$ be a field, and let $M,N$ be $n\times n$ matrices with entries in
+$\F[t]$, where $\det M\in\F[t]$ is defined by the Leibniz formula. The usual
+rules remain true:
+\begin{enumerate}
+  \item $\det(MN)=\det M\det N$ and $\det M\tp=\det M$;
+  \item the determinant of a triangular matrix is the product of its diagonal
+        entries, and that of a block upper-triangular matrix is the product of
+        the determinants of its square diagonal blocks;
+  \item for $n\ge2$, $\det M$ has cofactor expansions along every row and every
+        column;
+  \item for $\lambda\in\F$, the value of $\det M$ at $\lambda$ is the
+        determinant of the matrix of the values $M_{ij}(\lambda)$
+        (\bk{eigen:lem:det-poly}).
+\end{enumerate}
+\end{essthm}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{eigen:exr:two}: $\begin{bsmallmatrix}4&-2\\1&1\end{bsmallmatrix}$
-  has
-        $\chi=(t-2)(t-3)$, with eigenvectors $(1,1)$ for $2$ and $(2,1)$ for
-        $3$ (\stars{3}).
+\begin{itemize}
+  \item \exr{eigen:exr:two}: $A=\begin{bmatrix}4&-2\\1&1\end{bmatrix}$ over $\R$
+        has $\chi_A=(t-2)(t-3)$, with the eigenvectors $(1,1)$ for $2$ and
+        $(2,1)$ for $3$ (\stars{3}).
   \item \exr{eigen:exr:rotation}: the rotation of $\R^2$ by $\theta\in(0,\pi)$
-        has no real eigenvalue, and eigenvalues $e^{\pm i\theta}$ over $\C$
-        (\stars{3}).
-  \item \exr{eigen:exr:division}: $t^4+1=(t^2+t+1)(t^2-t)+(t+1)$, and
-        $t^4+1=(t^2+\sqrt2t+1)(t^2-\sqrt2t+1)$ (\stars{1}).
-  \item \exr{eigen:exr:minimal}: the minimal polynomial is $t^2-t$ for a
-        projection $P\ne0,\id$, $t^{m+1}$ for differentiation on
-        $\Poly_m(\R)$, and $t-c$ for $c\,\id$ (\stars{3}).
-  \item \exr{eigen:exr:inverse}: for an invertible operator $T$ on a
-        finite-dimensional vector space, $T^{-1}$ is a polynomial in $T$, and
-        its eigenvalues are the inverses of those of $T$ (\stars{2}).
-  \item \exr{eigen:exr:shifts}: on $\F^\infty$, every $\lambda$ is an
-        eigenvalue of the backward shift, with eigenvector
-        $(1,\lambda,\lambda^2,\dots)$, and the forward shift has none
-        (\stars{1}).
-  \item \exr{eigen:exr:st-ts}: for $S,T\in\Lin(V)$ with $V$
-        finite-dimensional, $ST$ and $TS$ have the same eigenvalues
+        has no real eigenvalue; over $\C$ its matrix has the eigenvalues
+        $e^{i\theta}$ and $e^{-i\theta}$, with the eigenvectors $(1,-i)$ and
+        $(1,i)$ (\stars{3}).
+  \item \exr{eigen:exr:minimal}: the minimal polynomial is $t^2-t$ for an
+        operator $P$ with $P^2=P$, $P\ne0$ and $P\ne\id$; it is $t^{m+1}$ for
+        differentiation on the real polynomials of degree at most $m$, and $t-c$
+        for $c\,\id$ on $V\ne\{0\}$ (\stars{3}).
+  \item \exr{eigen:exr:inverse}: if $T$ is an invertible operator on a
+        finite-dimensional vector space, then $T^{-1}=p(T)$ for some polynomial
+        $p$, and the eigenvalues of $T^{-1}$ are the inverses of those of $T$
         (\stars{2}).
-  \item \exr{eigen:exr:companion}: the companion matrix of a monic cubic has
-        that cubic as characteristic and minimal polynomial (\stars{2}).
-  \item \exr{eigen:exr:triangular}: without determinants, the eigenvalues
-        of an upper-triangular matrix are its diagonal entries (\stars{2}).
-\end{tight}
+  \item \exr{eigen:exr:st-ts}: if $S$ and $T$ are operators on a
+        finite-dimensional vector space, $ST$ and $TS$ have the same eigenvalues
+        (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{eigen:exr:companion}: for $a_0,a_1,a_2$ in a field, the companion
+        matrix $C=\begin{bmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{bmatrix}$ has
+        $\chi_C=m_C=t^3+a_2t^2+a_1t+a_0$ (\stars{2}).
+  \item \exr{eigen:exr:triangular}: the eigenvalues of an upper-triangular
+        matrix are its diagonal entries, proved without determinants
+        (\stars{2}).
+  \item \exr{eigen:exr:division}: in $\R[t]$,
+        $t^4+1=(t^2+t+1)(t^2-t)+(t+1)$, and
+        $t^4+1=(t^2+\sqrt2\,t+1)(t^2-\sqrt2\,t+1)$ (\stars{1}).
+  \item \exr{eigen:exr:shifts}: on the space $\F^\infty$ of the sequences in
+        $\F$, every $\lambda\in\F$ is an eigenvalue of the backward shift
+        $(x_1,x_2,\dots)\mapsto(x_2,x_3,\dots)$, with the eigenvector
+        $(1,\lambda,\lambda^2,\dots)$; the forward shift
+        $(x_1,x_2,\dots)\mapsto(0,x_1,x_2,\dots)$ has no eigenvalue (\stars{1}).
+\end{itemize}
 \end{essexercises}

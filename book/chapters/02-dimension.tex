@@ -10,9 +10,8 @@ list of vectors is \emph{linearly independent} if none of them is
 redundant; a \emph{basis} is an independent list that spans. The central
 result, the replacement lemma, says that an independent list is never
 longer than a spanning list. It follows that all bases of a
-finite-dimensional space have the
-same length, its \emph{dimension}. In a basis every vector has unique
-\emph{coordinates}.
+finite-dimensional space have the same length, its \emph{dimension}. In a
+basis every vector has unique \emph{coordinates}.
 
 You will learn:
 \begin{itemize}
@@ -38,6 +37,15 @@ allowed. Its \emph{length} is $m$.
 \label{dimension:sec:independence}
 % =====================================================================
 
+When is a vector of a spanning list superfluous? In $\R^3$ let $u_1=(1,1,0)$,
+$u_2=(0,2,2)$ and $u_3=u_1+u_2=(1,3,2)$. The span of $u_1,u_2,u_3$ is the
+plane already spanned by $u_1$ and $u_2$: the vector $u_3$ brings nothing new.
+
+The equality $u_3=u_1+u_2$ can be written $u_1+u_2-u_3=0$. In this form no
+vector has a special role: a linear combination of the list is $0$ although
+its coefficients are not all $0$. The definition calls independent the lists
+for which this does not happen.
+
 \begin{definition}[Linear independence]
 \label{dimension:def:independent}
 A list $v_1,\dots,v_m$ of vectors of $V$ is \emph{linearly independent} if
@@ -54,9 +62,11 @@ independent.
 \begin{intuition}
 Independence says that each linear combination of the list has only one
 set of coefficients: if $\sum a_kv_k=\sum b_kv_k$, then
-$\sum(a_k-b_k)v_k=0$, so $a_k=b_k$ for all $k$. Dependence says that one
-vector of the list can be built from the others: if $a_jv_j+\sum_{k\ne
-j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
+$\sum(a_k-b_k)v_k=0$, so $a_k=b_k$ for all $k$.
+
+Dependence says that one vector of the list can be built from the others: if
+$a_jv_j+\sum_{k\ne j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne
+j}(a_k/a_j)v_k$.
 \end{intuition}
 
 \begin{example}[Independent and dependent lists]
@@ -64,18 +74,24 @@ j}a_kv_k=0$ with $a_j\ne0$, then $v_j=-\sum_{k\ne j}(a_k/a_j)v_k$.
 \leavevmode
 \begin{enumerate}
   \item A list of one vector $v$ is independent if and only if $v\ne0$, by
-        \cref{vector-spaces:prop:rules}(iv). A list that contains $0$, or
-        contains the same vector twice, is dependent: give the
-        coefficient $1$ to the entry $0$ (respectively the coefficients
-        $1$ and $-1$ to the two equal entries $v$) and the coefficient
-        $0$ to every other entry; the combination is $1\cdot0=0$
-        (respectively $1\cdot v-1\cdot v=0$), and not all coefficients
+        \cref{vector-spaces:prop:rules}(iv).
+
+        A list that contains the vector $0$ is dependent: with the
+        coefficient $1$ for the entry $0$ and the coefficient $0$ for every
+        other entry, the combination is $1\cdot0=0$, and not all coefficients
         are $0$.
+
+        A list that contains the same vector $v$ twice is dependent: with the
+        coefficients $1$ and $-1$ for the two entries $v$ and $0$ for every
+        other entry, the combination is $1v-1v=0$.
   \item Two vectors $u,w$ are dependent if and only if one is a multiple
-        of the other: if $au+bw=0$ with $a\ne0$, then $u=-(b/a)w$, and
-        with $b\ne0$, $w=-(a/b)u$; conversely $u=cw$ gives the relation
-        $1u-cw=0$ (and $w=cu$ the relation $cu-1w=0$). In $\R^2$ this
-        means that they lie on one line through $0$.
+        of the other. If $au+bw=0$ with $a\ne0$, then $u=-(b/a)w$; if
+        $au+bw=0$ with $b\ne0$, then $w=-(a/b)u$. Conversely $u=cw$ gives the
+        relation $1u-cw=0$, and $w=cu$ the relation $cu-1w=0$.
+
+        In $\R^2$ this means that $u$ and $w$ lie on one line through $0$.
+        For instance $(2,4),(3,6)$ is dependent, since
+        $(3,6)=\tfrac32(2,4)$, and $(1,1),(1,-1)$ is independent.
   \item The standard basis $e_1,\dots,e_n$ of $\F^n$ is independent: the
         combination $a_1e_1+\dots+a_ne_n$ is the vector $(a_1,\dots,a_n)$,
         which is $0$ only if every $a_k$ is $0$.
@@ -125,6 +141,12 @@ $v_1,v_2,v_4$ is independent. What is behind the plane is dashed.}
 \end{enumerate}
 \end{example}
 
+The last computation is the general method in $\F^n$. The equation
+$a_1v_1+\dots+a_mv_m=0$ is a homogeneous linear system for the unknown
+coefficients $a_1,\dots,a_m$, with one equation for each entry; the list is
+independent if and only if $a_1=\dots=a_m=0$ is the only solution.
+
+\Needspace{12\baselineskip}
 Three facts follow at once from \cref{dimension:def:independent}, and
 are used without mention.
 
@@ -140,8 +162,9 @@ are used without mention.
 \end{proposition}
 
 \begin{proof}
-(i) Reordering the list reorders the
-terms of $a_1v_1+\dots+a_mv_m$, and the sum does not change.
+(i) Reordering the list reorders the terms of $a_1v_1+\dots+a_mv_m$, and the
+sum does not change. So the two lists have the same linear combinations, and
+a relation of one is a relation of the other with the same coefficients.
 
 (ii) Let $v_1,\dots,v_m$ be independent. By (i) we may reorder it so that
 the sublist is $v_1,\dots,v_k$ with $k\le m$. If
@@ -195,10 +218,13 @@ which proves (i) (for $j=1$ the relation reads $a_1v_1=0$, so $v_1=0$).
 
 \emph{Step 2: an index with (i) satisfies (ii).} Let $j$ be any index with
 (i), and write $v_j=b_1v_1+\dots+b_{j-1}v_{j-1}$ (for $j=1$ the right side
-is the empty sum $0$); for the $j$ of Step~1, $b_k=-a_k/a_j$. Every vector of the shorter list is in the full
-list, so the span of the shorter list is contained in the span of the
-full list (\cref{vector-spaces:prop:span-smallest}). Conversely, take
-$u=c_1v_1+\dots+c_mv_m$ in the span of the full list. Then
+is the empty sum $0$); for the $j$ of Step~1, $b_k=-a_k/a_j$.
+
+Every vector of the shorter list is in the full list, so the span of the
+shorter list is contained in the span of the full list
+(\cref{vector-spaces:prop:span-smallest}).
+
+Conversely, take $u=c_1v_1+\dots+c_mv_m$ in the span of the full list. Then
 \[
   u=\sum_{k\ne j}c_kv_k+c_jv_j
    =\sum_{k<j}(c_k+c_jb_k)v_k+\sum_{k>j}c_kv_k,
@@ -212,8 +238,14 @@ For instance, in the list $v_1,v_2,v_3$ of
 largest index with a non-zero coefficient is $j=3$, and indeed
 $v_3=v_1+v_2\in\spn(v_1,v_2)$ and $\spn(v_1,v_2)=\spn(v_1,v_2,v_3)$.
 
-Read backwards, part (i) of the lemma is the tool for \emph{adding} a
-vector to an independent list. We state this form, which is used several
+In this list $v_1=v_3-v_2$ could be removed as well. The lemma chooses the
+\emph{last} vector of a relation, because this vector is a combination of
+the vectors that come \emph{before} it. The next section depends on this
+choice.
+
+Part (i) also tells how to \emph{add} a vector to an independent list: the
+longer list stays independent when the new vector is not in the span of the
+vectors before it. We state this form, which is used several
 times below, and prove it directly.
 
 \begin{lemma}[Extension principle]
@@ -240,6 +272,11 @@ $a_1=\dots=a_m=0$ because $v_1,\dots,v_m$ is independent.
 $V$ is \emph{finite-dimensional} if some finite list spans $V$, and
 \emph{infinite-dimensional} otherwise.
 \end{definition}
+
+For example, $\F^n$ is finite-dimensional, since $e_1,\dots,e_n$ spans it, and
+so are $\Poly_m(\F)$ and $\Fmn mn$ (\cref{vector-spaces:ex:spans}). The space
+$\{0\}$ is spanned by the empty list. \Cref{dimension:ex:infinite} gives spaces
+that no finite list spans.
 
 The next result is the heart of the chapter. It says that independent
 lists are short and spanning lists are long.
@@ -288,20 +325,23 @@ in which $u_k$ has the coefficient $-1\ne0$.
 dependence lemma (\cref{dimension:lem:dependence}) to $M$, in this
 order. The lemma gives an entry $x$ of $M$ that lies in the span of the
 entries of $M$ before $x$, and whose removal does not change the span.
-The entry $x$ is not one of $u_1,\dots,u_k$: the entries before $u_j$
+
+The entry $x$ is not one of $u_1,\dots,u_k$. The entries before $u_j$
 in $M$ are $u_1,\dots,u_{j-1}$, and if
 $u_j=b_1u_1+\dots+b_{j-1}u_{j-1}$, then
-$b_1u_1+\dots+b_{j-1}u_{j-1}-u_j=0$ would be a linear relation among
-$u_1,\dots,u_j$ with coefficient $-1$ on $u_j$, contradicting the
-independence of the $u$'s. So $x$ is one of $w_k,\dots,w_n$. In
-particular the part $w_k,\dots,w_n$ of $M$ is not empty, that is
-$k\le n$.
+\[
+  b_1u_1+\dots+b_{j-1}u_{j-1}-u_j=0
+\]
+would be a linear relation among $u_1,\dots,u_j$ with coefficient $-1$ on
+$u_j$, contradicting the independence of the $u$'s.
+
+So $x$ is one of $w_k,\dots,w_n$. In particular the part $w_k,\dots,w_n$ of
+$M$ is not empty, that is $k\le n$.
 
 \emph{Step 2b: the shortened list still spans.} Renumber $w_k,\dots,w_n$
-so that the removed
-vector is $w_k$. The remaining list $u_1,\dots,u_k,w_{k+1},\dots,w_n$ has
-the same span as $M$ (Step~2a). The list $M$ contains every vector of
-$L$, so $\spn(M)\supseteq\spn(L)=V$. Hence
+so that the removed vector is $w_k$. The remaining list
+$u_1,\dots,u_k,w_{k+1},\dots,w_n$ has the same span as $M$ (Step~2a). The list
+$M$ contains every vector of $L$, so $\spn(M)\supseteq\spn(L)=V$. Hence
 $\spn(u_1,\dots,u_k,w_{k+1},\dots,w_n)=V$. This is $(S_k)$.
 \end{proof}
 
@@ -358,9 +398,10 @@ $w$ to remove, so the $w$'s cannot run out before the $u$'s.
 \end{tikzpicture}
 \captionof{figure}{The replacement lemma on this example, with
 $u_1=(1,1)$, $u_2=(1,-1)$ (red) independent and $w_1=(1,0)$, $w_2=(0,1)$,
-$w_3=(2,1)$ (blue) spanning $\R^2$. Each row, without the vector crossed out, is
-a list of three vectors that spans $\R^2$: at step $k$ the vector $u_k$ enters, and one $w$ (dashed, crossed out)
-that lies in the span of the vectors to its left leaves.}
+$w_3=(2,1)$ (blue) spanning $\R^2$. Each row, without the vector crossed out,
+is a list of three vectors that spans $\R^2$: at step $k$ the vector $u_k$
+enters, and one $w$ (dashed, crossed out) that lies in the span of the vectors
+to its left leaves.}
 \label{dimension:fig:replacement}
 \end{figurehere}
 
@@ -371,6 +412,12 @@ In a space spanned by $n$ vectors, every independent list has at most
 $n$ vectors. For example, any $n+1$ vectors in $\F^n$ are dependent, since
 $e_1,\dots,e_n$ span $\F^n$.
 \end{keyidea}
+
+Is a subspace $U$ of a finite-dimensional space also spanned by a finite list?
+A spanning list of the big space does not help directly, because its vectors
+need not lie in $U$: $e_1,e_2$ spans $\R^2$, but neither vector lies on the
+line $U=\spn((1,1))$. The proof chooses vectors inside $U$, one at a time, and
+the replacement lemma says that the choice comes to an end.
 
 \begin{proposition}[Subspaces of finite-dimensional spaces]
 \label{dimension:prop:subspace-fd}
@@ -393,9 +440,8 @@ $u_1,\dots,u_k,u_{k+1}$ is independent. (For the first choice: the
 list $u_1$ is independent because $u_1\ne0$.)
 
 \emph{Step 3: the construction stops.} By the replacement lemma every
-independent list in $V$
-has length at most $n$, so the process stops after at most $n$ choices,
-with a finite list that spans $U$.
+independent list in $V$ has length at most $n$, so the process stops after at
+most $n$ choices, with a finite list that spans $U$.
 \end{proof}
 
 The hypothesis is about the ambient space, and it cannot be dropped: an
@@ -409,6 +455,11 @@ subspaces other than itself, as $\Poly(\R)$ in $\R^\R$
 \section{Bases and coordinates}
 \label{dimension:sec:bases}
 % =====================================================================
+
+We now combine the two notions. In a list that spans $V$ every vector is a
+linear combination; in an independent list the coefficients are unique. With
+both, a vector is described completely by its coefficients, that is, by a
+list of scalars.
 
 \begin{definition}[Basis]
 \label{dimension:def:basis}
@@ -503,9 +554,19 @@ standard basis is $\begin{bsmallmatrix}3\\1\end{bsmallmatrix}$.}
         entries $a_{ij}$, which is $0$ only if every $a_{ij}$ is $0$.
   \item The monomials $1,t,\dots,t^m$ form a basis of $\Poly_m(\F)$ when
         $\F$ has at least $m+1$ elements; independence is
-        \cref{dimension:lem:roots} below.
+        \cref{dimension:lem:roots} below. For instance, in the basis
+        $\mathcal B=(1,t,t^2)$ of $\Poly_2(\R)$ the coordinates of
+        $p(t)=5-3t$ are $5$, $-3$, $0$, and
+        \[
+          \coord p{\mathcal B}=\begin{bmatrix}5\\-3\\0\end{bmatrix}.
+        \]
 \end{enumerate}
 \end{example}
+
+The independence of the monomials says that a polynomial with a non-zero
+coefficient is not the zero function, provided that $\F$ has enough elements.
+The reason is that such a polynomial has few roots: each root $r_0$ gives a
+factor $t-r_0$, and each factor uses up one degree.
 
 \begin{lemma}[A non-zero polynomial $a_0+\dots+a_mt^m$ has at most $m$
 roots]
@@ -525,9 +586,13 @@ We prove the first statement by induction on $m$.
 
 \emph{Step 2: factoring out a root.} Let $m\ge1$, and assume the
 statement for polynomials with coefficients up to degree $m-1$. For $k\ge1$
-we have, with the convention that a power with exponent $0$ is $1$, the identity
-$t^k-r_0^k=(t-r_0)(t^{k-1}+t^{k-2}r_0+\dots+r_0^{k-1})$. To check it,
-expand the right side and shift the index of the first sum ($i+1\to i$):
+we have, with the convention that a power with exponent $0$ is $1$, the
+identity
+\[
+  t^k-r_0^k=(t-r_0)(t^{k-1}+t^{k-2}r_0+\dots+r_0^{k-1}).
+\]
+To check this identity, expand the right side and shift the index of the first
+sum ($i+1\to i$):
 \[
   (t-r_0)\sum_{i=0}^{k-1}t^ir_0^{k-1-i}
   =\sum_{i=0}^{k-1}t^{i+1}r_0^{k-1-i}-\sum_{i=0}^{k-1}t^ir_0^{k-i}
@@ -536,14 +601,18 @@ expand the right side and shift the index of the first sum ($i+1\to i$):
 \]
 because the terms with $1\le i\le k-1$ occur in both sums and cancel,
 leaving the term $i=k$ of the first sum and the term $i=0$ of the
-second. As $p(r_0)=0$,
+second.
+
+As $p(r_0)=0$,
 \[
   p(t)=p(t)-p(r_0)=\sum_{k=1}^ma_k(t^k-r_0^k)=(t-r_0)\,q(t),\qquad
   q(t)=\sum_{k=1}^ma_k\sum_{i=0}^{k-1}t^ir_0^{k-1-i}.
 \]
 In the double sum the exponent $i$ of $t$ runs from $0$ to $m-1$; so,
 collecting the powers of $t$, $q(t)=b_0+b_1t+\dots+b_{m-1}t^{m-1}$ for
-some $b_0,\dots,b_{m-1}\in\F$. The power $t^{m-1}$ needs $i=m-1\le k-1$,
+some $b_0,\dots,b_{m-1}\in\F$.
+
+We need the last coefficient. The power $t^{m-1}$ needs $i=m-1\le k-1$,
 which happens only for $k=m$, with the factor $r_0^{k-1-i}=r_0^0=1$: so
 $b_{m-1}=a_m$.
 
@@ -565,10 +634,17 @@ two polynomials define the same function, their difference is the zero
 function, and all its coefficients vanish.
 \end{proof}
 
+Here is Step~2 with numbers. The polynomial $p(t)=t^2-3t+2$ over $\R$ has the
+root $r_0=1$, and
+\[
+  p(t)=p(t)-p(1)=(t^2-1)-3(t-1)=(t-1)\bigl((t+1)-3\bigr)=(t-1)(t-2).
+\]
+So $q(t)=t-2$, whose coefficient of $t$ is that of $t^2$ in $p$. A root of $p$
+other than $1$ is a root of $q$, that is $2$.
+
 Over $\F_2$ the hypothesis fails for $m=2$, because $\F_2$ does not have
-three elements: $t^2-t$ vanishes at both
-elements $0$ and $1$ of $\F_2$, and indeed $t^2=t$ as functions on $\F_2$
-(\cref{vector-spaces:ex:polynomials}).
+three elements: $t^2-t$ vanishes at both elements $0$ and $1$ of $\F_2$, and
+indeed $t^2=t$ as functions on $\F_2$ (\cref{vector-spaces:ex:polynomials}).
 
 Every finite-dimensional space has a basis. More precisely, bases can be
 obtained from either side: by shrinking a spanning list or by enlarging an
@@ -590,12 +666,13 @@ In particular $V$ has a basis.
 (i) Let $v_1,\dots,v_n$ span $V$. If the list is independent, it is a
 basis. Otherwise, by the linear dependence lemma
 (\cref{dimension:lem:dependence}) we can remove one vector without
-changing the span. Repeat with the shorter list: each removal shortens
-the list by one and keeps it spanning $V$. A list of length $n$ allows at
-most $n$ removals, and the process stops only at an independent list (it
-does stop: at the latest at the empty list, which is independent). The
-list at which the process stops is independent and spans $V$: it is a
-basis.
+changing the span. Repeat with the shorter list, as long as the list is
+dependent.
+
+Each removal shortens the list by one and keeps it spanning $V$. A list of
+length $n$ allows at most $n$ removals, so the process stops, at the latest
+at the empty list, which is independent. The list at which the process stops
+is independent and spans $V$; hence it is a basis.
 
 (ii) Let $u_1,\dots,u_m$ be independent, and let $w_1,\dots,w_n$ span $V$
 (it exists since $V$ is finite-dimensional). The list
@@ -615,27 +692,43 @@ In $\R^3$ let $v_1=(1,0,1)$, $v_2=(2,0,2)$, $v_3=(0,1,0)$,
 $v_4=(1,1,1)$, and $U=\spn(v_1,v_2,v_3,v_4)$.
 
 \emph{Shrinking.} Read the list from the left and remove each vector
-that lies in the span of the vectors kept before it: $v_1\ne0$ is kept;
-$v_2=2v_1$ is removed; $v_3$ is not a multiple of $v_1$ (its first entry
-is $0$ and it is not $0$) and is kept; $v_4=v_1+v_3$ is removed. Each
-removal keeps the span (\cref{dimension:lem:dependence}(ii)), so
+that lies in the span of the vectors kept before it.
+\begin{itemize}
+  \item $v_1\ne0$ is kept.
+  \item $v_2=2v_1$ is removed.
+  \item $v_3$ is not a multiple of $v_1$: its first entry is $0$, so it could
+        only be $0v_1=0$, and $v_3\ne0$. It is kept.
+  \item $v_4=v_1+v_3$ is removed.
+\end{itemize}
+Each removal keeps the span (\cref{dimension:lem:dependence}(ii)), so
 $v_1,v_3$ spans $U$; and $v_1,v_3$ is independent, since neither vector
 is a multiple of the other. So $v_1,v_3$ is a basis of $U$, and
-$U=\{av_1+bv_3\}=\{(a,b,a):a,b\in\R\}$ is the plane $x_1=x_3$.
+\[
+  U=\{av_1+bv_3:a,b\in\R\}=\{(a,b,a):a,b\in\R\}
+\]
+is the plane $x_1=x_3$.
 
 \emph{Extending.} The list $v_1,v_3$ is independent in $\R^3$. Append
-the spanning list $e_1,e_2,e_3$ and shrink
-$v_1,v_3,e_1,e_2,e_3$ in the same way: $e_1=(1,0,0)$ is not in
-$\spn(v_1,v_3)=U$, since its first entry $1$ differs from its third
-entry $0$, so $e_1$ is kept; $e_2=v_3$ is removed;
-$e_3=(0,0,1)=v_1-e_1$ is removed. The basis of $\R^3$ obtained is
-$v_1,v_3,e_1$.
+the spanning list $e_1,e_2,e_3$ and shrink $v_1,v_3,e_1,e_2,e_3$ in the same
+way.
+\begin{itemize}
+  \item $v_1$ and $v_3$ are kept, as before.
+  \item $e_1=(1,0,0)$ is not in $\spn(v_1,v_3)=U$, since its first entry $1$
+        differs from its third entry $0$. It is kept.
+  \item $e_2=v_3$ is removed.
+  \item $e_3=(0,0,1)=v_1-e_1$ is removed.
+\end{itemize}
+The basis of $\R^3$ obtained is $v_1,v_3,e_1$.
 \end{example*}
 
 % =====================================================================
 \section{Dimension}
 \label{dimension:sec:dimension}
 % =====================================================================
+
+The plane $U$ of the last example has the basis $v_1,v_3$, and many others.
+Do they all have two vectors? Only then is the number of vectors in a basis a
+property of the space, and not of the basis that was chosen.
 
 \begin{theorem}[All bases have the same length]
 \label{dimension:thm:invariance}
@@ -661,36 +754,46 @@ $\dim V=\infty$. When the field must be named we write $\dim_\F V$.
 
 \begin{example}[Dimensions]
 \label{dimension:ex:dimensions}
-$\dim\F^n=n$, $\dim\Fmn mn=mn$, and $\dim\Poly_m(\F)=m+1$ when $\F$ has at
-least $m+1$ elements (\cref{dimension:ex:bases}). The space $\{0\}$ has
-the empty basis and dimension $0$. As a complex vector space, $\C$ has
-basis $(1)$ and $\dim_\C\C=1$; as a real vector space it has basis
-$(1,i)$, since $x+iy$ with $x,y\in\R$ is a unique real combination of $1$
-and $i$, so $\dim_\R\C=2$ (\cref{vector-spaces:ex:restriction}). More
-generally $\dim_\R V=2\dim_\C V$ for a finite-dimensional complex space
-(\cref{dimension:exr:complexification}).
+\leavevmode
+\begin{enumerate}
+  \item $\dim\F^n=n$, $\dim\Fmn mn=mn$, and $\dim\Poly_m(\F)=m+1$ when $\F$
+        has at least $m+1$ elements (\cref{dimension:ex:bases}). So
+        $\dim\R^{2\times3}=6$, and $\dim\Poly_2(\R)=3$, not $2$: the basis
+        $1,t,t^2$ begins with the constant.
+  \item The space $\{0\}$ has the empty basis and dimension $0$.
+  \item As a complex vector space, $\C$ has the basis $(1)$ and
+        $\dim_\C\C=1$. As a real vector space it has the basis $(1,i)$, since
+        $x+iy$ with $x,y\in\R$ is a unique real combination of $1$ and $i$; so
+        $\dim_\R\C=2$ (\cref{vector-spaces:ex:restriction}). More generally
+        $\dim_\R V=2\dim_\C V$ for a finite-dimensional complex space
+        (\cref{dimension:exr:complexification}).
+\end{enumerate}
 \end{example}
 
 \begin{example}[Infinite-dimensional spaces]
 \label{dimension:ex:infinite}
-If $\F$ is infinite, $\Poly(\F)$ is infinite-dimensional. For
-every $m$ the list $1,t,\dots,t^m$ is independent
-(\cref{dimension:lem:roots}). If a list of length $n$ spanned
-$\Poly(\F)$, the replacement lemma applied to the independent list
-$1,t,\dots,t^n$, of length $n+1$, would give $n+1\le n$, which is false.
-So no finite list spans $\Poly(\F)$. In the same way $\F^\infty$ is
-infinite-dimensional for
-every field $\F$: with $e_k$ the sequence with $1$ in position $k$ and $0$
-elsewhere, the list $e_1,\dots,e_m$ is independent for every $m$, since
-$a_1e_1+\dots+a_me_m$ has $a_k$ in position $k$, and the replacement
-lemma applies to $e_1,\dots,e_{n+1}$. Finally $\R^\R$ contains the
-infinite-dimensional subspace $\Poly(\R)$; if $\R^\R$ were
-finite-dimensional, then, by \cref{dimension:prop:subspace-fd}, its
-subspace $\Poly(\R)$ would be too. So $\R^\R$ is infinite-dimensional. For a
-finite field the hypothesis on
-$\F$ is needed: if $\F$ is finite, there are only finitely many functions
-$\F\to\F$, so $\F^\F$ is spanned by the finite list of all its elements,
-and its subspace $\Poly(\F)$ is finite-dimensional
+\leavevmode
+\begin{enumerate}
+  \item \emph{If $\F$ is infinite, $\Poly(\F)$ is infinite-dimensional.} For
+        every $m$ the list $1,t,\dots,t^m$ is independent
+        (\cref{dimension:lem:roots}). If a list of length $n$ spanned
+        $\Poly(\F)$, the replacement lemma applied to the independent list
+        $1,t,\dots,t^n$, of length $n+1$, would give $n+1\le n$, which is
+        false. So no finite list spans $\Poly(\F)$.
+  \item \emph{$\F^\infty$ is infinite-dimensional, for every field $\F$.} Let
+        $e_k$ be the sequence with $1$ in position $k$ and $0$ elsewhere. The
+        list $e_1,\dots,e_m$ is independent for every $m$, since
+        $a_1e_1+\dots+a_me_m$ has $a_k$ in position $k$. If a list of length
+        $n$ spanned $\F^\infty$, the replacement lemma applied to
+        $e_1,\dots,e_{n+1}$ would again give $n+1\le n$.
+  \item \emph{$\R^\R$ is infinite-dimensional.} It contains the
+        infinite-dimensional subspace $\Poly(\R)$; if $\R^\R$ were
+        finite-dimensional, then, by \cref{dimension:prop:subspace-fd}, its
+        subspace $\Poly(\R)$ would be too.
+\end{enumerate}
+The hypothesis on $\F$ in (i) is needed. If $\F$ is finite, there are only
+finitely many functions $\F\to\F$, so $\F^\F$ is spanned by the finite list of
+all its elements, and its subspace $\Poly(\F)$ is finite-dimensional
 (\cref{dimension:prop:subspace-fd}); see \cref{dimension:exr:infinite} for
 $\F_2$.
 \end{example}
@@ -729,13 +832,14 @@ and the list itself is a basis.
 The shortcut needs the right length. In $\R^3$ the list $e_1,e_2$ is
 independent and is not a basis (it does not span: $e_3$ is missing); the
 list $e_1,e_2,e_3,(1,1,1)$ spans and is not a basis (it is dependent:
-$e_1+e_2+e_3-(1,1,1)=0$). And the shortcut has no analogue in infinite
-dimension: in $\Poly(\R)$ the monomials $t,t^2,t^3,\dots$ are infinitely
-many vectors, and every finite list $t,t^2,\dots,t^m$ of them is
-independent (a sublist of the independent list $1,t,\dots,t^m$); yet
-they do not span $\Poly(\R)$, because every linear combination of
-$t,t^2,\dots,t^m$ vanishes at $0$ and the constant polynomial $1$ does
-not.
+$e_1+e_2+e_3-(1,1,1)=0$).
+
+The shortcut has no analogue in infinite dimension: in $\Poly(\R)$ the
+monomials $t,t^2,t^3,\dots$ are infinitely many vectors, and every finite list
+$t,t^2,\dots,t^m$ of them is independent (a sublist of the independent list
+$1,t,\dots,t^m$); yet they do not span $\Poly(\R)$, because every linear
+combination of $t,t^2,\dots,t^m$ vanishes at $0$ and the constant polynomial
+$1$ does not.
 \end{pitfall}
 
 \begin{example}[Checking a basis by counting]
@@ -757,8 +861,9 @@ The subspace $U$ is finite-dimensional
 (\cref{dimension:prop:subspace-fd}), so $U$ has a basis $u_1,\dots,u_m$
 (\cref{dimension:prop:shrink-extend}), with $m=\dim U$. This basis is an
 independent list in $V$; therefore, by
-\cref{dimension:prop:right-length}(i), $\dim U=m\le\dim V$. If
-$\dim U=\dim V$, then $u_1,\dots,u_m$ is an independent list in $V$ of
+\cref{dimension:prop:right-length}(i), $\dim U=m\le\dim V$.
+
+If $\dim U=\dim V$, then $u_1,\dots,u_m$ is an independent list in $V$ of
 length $\dim V$, hence a basis of $V$ by the same proposition. So
 $V=\spn(u_1,\dots,u_m)$; and $\spn(u_1,\dots,u_m)\subseteq U$ because the
 $u_k$ are in the subspace $U$
@@ -766,7 +871,12 @@ $u_k$ are in the subspace $U$
 $U=V$.
 \end{proof}
 
-This is the usual way to prove that two subspaces are equal.
+For $V=\R^3$ the proposition gives the list of all subspaces. A subspace $U$
+of $\R^3$ has dimension $0$, $1$, $2$ or $3$; accordingly $U$ is $\{0\}$, a line
+$\spn(u)$ with $u\ne0$, a plane $\spn(u,w)$ with $u,w$ independent, or $\R^3$
+itself.
+
+The proposition is also the usual way to prove that two subspaces are equal.
 
 \begin{corollary}[One inclusion and equal dimensions]
 \label{dimension:cor:equal-dim}
@@ -780,16 +890,31 @@ $\dim U=\dim W$; therefore, by \cref{dimension:prop:subspace-dim} for the
 space $W$, $U=W$.
 \end{proof}
 
-One inclusion and a
-count replace the second inclusion. The count is no help in infinite
-dimension: $U=\{p\in\Poly(\R):p(0)=0\}$ is a subspace of $\Poly(\R)$
-other than $\Poly(\R)$, and both are infinite-dimensional ($U$ contains
-the independent lists $t,t^2,\dots,t^m$ for every $m$).
+One inclusion and a count replace the second inclusion. For example, in
+$\R^3$ let
+\[
+  U=\spn\bigl((1,-1,0),(0,1,-1)\bigr),\qquad
+  W=\{x\in\R^3:x_1+x_2+x_3=0\}.
+\]
+The two vectors are in $W$, so $U\subseteq W$. They are not multiples of each
+other, so $\dim U=2$. By \cref{dimension:prop:subspace-dim},
+$2=\dim U\le\dim W$, and $\dim W<3$ because $W\ne\R^3$ (the vector $e_1$ is not
+in $W$). So $\dim W=2=\dim U$; therefore, by \cref{dimension:cor:equal-dim},
+$U=W$.
+
+The count is no help in infinite dimension: $U=\{p\in\Poly(\R):p(0)=0\}$ is a
+subspace of $\Poly(\R)$ other than $\Poly(\R)$, and both are
+infinite-dimensional ($U$ contains the independent lists $t,t^2,\dots,t^m$ for
+every $m$).
 
 % =====================================================================
 \section{Sums, intersections and complements}
 \label{dimension:sec:sums}
 % =====================================================================
+
+\Cref{ch:vector-spaces} left two questions open. Does every subspace $U$ of
+$V$ have a complement? And how large are $U+W$ and $U\cap W$? Bases answer
+both.
 
 \begin{proposition}[Complements exist]
 \label{dimension:prop:complement}
@@ -817,11 +942,20 @@ are $0$, and $v=0$. Therefore, by
 \cref{vector-spaces:prop:direct-criterion}(ii), the sum $U+W$ is direct.
 \end{proof}
 
+For instance, the plane $U=\{x\in\R^3:x_1=x_3\}$ has the basis
+$v_1=(1,0,1)$, $v_3=(0,1,0)$, which $e_1$ extends to a basis of $\R^3$
+(\emph{Shrinking and extending to a basis},
+p.~\pageref{dimension:box:shrink-extend}). So $\R^3=U\oplus\spn(e_1)$, and the
+decomposition of a vector is
+\[
+  (x_1,x_2,x_3)=\underbrace{(x_3,x_2,x_3)}_{\in U}
+  +\underbrace{(x_1-x_3)\,e_1}_{\in\spn(e_1)}.
+\]
+
 In general there are several complements, because a basis of $U$ can be
-extended in several ways: in
-$\R^2$, with $U=\spn(e_1)$, both $e_1,e_2$ and $e_1,(1,1)$ are bases, so
-both $\spn(e_2)$ and $\spn((1,1))$ are complements of $U$
-(\cref{vector-spaces:fig:direct-sum}). What all the complements of $U$
+extended in several ways: in $\R^2$, with $U=\spn(e_1)$, both $e_1,e_2$ and
+$e_1,(1,1)$ are bases, so both $\spn(e_2)$ and $\spn((1,1))$ are complements
+of $U$ (\cref{vector-spaces:fig:direct-sum}). What all the complements of $U$
 share is their dimension, $\dim V-\dim U$
 (\cref{dimension:cor:complement-dim}).
 
@@ -859,19 +993,15 @@ basis of $U\cap W$ is extended to a basis of $U$ and to a basis of $W$.
   \fill (0,0,0) circle (1.3pt);
 \end{tikzpicture}
 \caption{Two planes $U$ (blue) and $W$ (green) through $0$ in $\R^3$,
-meeting in a line (red):
-$\dim(U+W)=2+2-1=3$, so $U+W=\R^3$ although neither plane is $\R^3$
-(\cref{dimension:thm:sum}). Two distinct planes through $0$ in $\R^3$
-always meet in a line, since $\dim(U\cap W)=4-\dim(U+W)\ge4-3=1$, and
-$\dim(U\cap W)\le1$: otherwise $U\cap W=U$ (it would be a subspace of $U$
-of dimension $2$, \cref{dimension:prop:subspace-dim}), so $U\subseteq W$
-and $U=W$.}
+meeting in a line (red): $\dim(U+W)=2+2-1=3$, so $U+W=\R^3$ although neither
+plane is $\R^3$ (\cref{dimension:thm:sum}).}
 \label{dimension:fig:sum}
 \end{figure}
 
 \begin{proof}[Proof of \cref{dimension:thm:sum}]
 \emph{Step 1: a common basis.} $U\cap W$ is a subspace of $U$, so
-finite-dimensional; let $x_1,\dots,x_k$ be a basis of it. Extend it to a
+finite-dimensional (\cref{dimension:prop:subspace-fd}); let $x_1,\dots,x_k$ be
+a basis of $U\cap W$. Extend this list to a
 basis $x_1,\dots,x_k,u_1,\dots,u_p$ of $U$ and to a basis
 $x_1,\dots,x_k,w_1,\dots,w_q$ of $W$
 (\cref{dimension:prop:shrink-extend}(ii)). So $\dim(U\cap W)=k$,
@@ -884,28 +1014,44 @@ is a basis of $U+W$; then $\dim(U+W)=k+p+q=\dim U+\dim W-\dim(U\cap W)$.
 \emph{Step 2: $\mathcal L$ spans $U+W$.} Every vector of $\mathcal L$
 lies in $U$ or in $W$, hence in the subspace $U+W$; so
 $\spn(\mathcal L)\subseteq U+W$
-(\cref{vector-spaces:prop:span-smallest}). Conversely, let $u\in U$ and
-$w\in W$. The vector $u$ is a combination of the $x$'s and the $u_j$'s,
-and $w$ is a combination of the $x$'s and the $w_l$'s; adding the two
-expressions writes $u+w$ as a combination of $\mathcal L$. So
+(\cref{vector-spaces:prop:span-smallest}).
+
+Conversely, let $u\in U$ and $w\in W$. The vector $u$ is a combination of the
+$x$'s and the $u_j$'s, and $w$ is a combination of the $x$'s and the $w_l$'s;
+adding the two expressions writes $u+w$ as a combination of $\mathcal L$. So
 $U+W\subseteq\spn(\mathcal L)$.
 
 \emph{Step 3: $\mathcal L$ is independent.} Let
 \[
   \sum_ia_ix_i+\sum_jb_ju_j+\sum_lc_lw_l=0.
 \]
-Then $\sum_lc_lw_l=-\sum_ia_ix_i-\sum_jb_ju_j$ is in $W$ (left side) and
-in $U$ (right side), hence in $U\cap W$, so $\sum_lc_lw_l=\sum_id_ix_i$
-for some scalars $d_i$. The list $x_1,\dots,x_k,w_1,\dots,w_q$ is
-independent, so the relation $\sum_id_ix_i-\sum_lc_lw_l=0$ forces all
-$c_l=0$. The first equation becomes $\sum_ia_ix_i+\sum_jb_ju_j=0$, and
-the independence of $x_1,\dots,x_k,u_1,\dots,u_p$ gives all $a_i=b_j=0$.
+Then
+\[
+  \sum_lc_lw_l=-\sum_ia_ix_i-\sum_jb_ju_j .
+\]
+The left side is in $W$ and the right side is in $U$, so this vector is in
+$U\cap W$. Hence $\sum_lc_lw_l=\sum_id_ix_i$ for some scalars $d_i$. The list
+$x_1,\dots,x_k,w_1,\dots,w_q$ is independent, so the relation
+$\sum_id_ix_i-\sum_lc_lw_l=0$ forces all $c_l=0$.
+
+The first equation becomes $\sum_ia_ix_i+\sum_jb_ju_j=0$, and the independence
+of $x_1,\dots,x_k,u_1,\dots,u_p$ gives $a_i=0$ for all $i$ and $b_j=0$ for all
+$j$.
 
 \emph{Step 4: the direct case.} By
 \cref{vector-spaces:prop:direct-criterion}(ii), $U+W$ is direct if and
 only if $U\cap W=\{0\}$, that is $\dim(U\cap W)=0$; by the formula, this
 is the same as $\dim(U+W)=\dim U+\dim W$.
 \end{proof}
+
+The formula shows that two distinct planes $U$ and $W$ through $0$ in $\R^3$
+always meet in a line. On the one hand
+\[
+  \dim(U\cap W)=2+2-\dim(U+W)\ge4-3=1 .
+\]
+On the other hand $\dim(U\cap W)\le1$. Otherwise $U\cap W$, a subspace of $U$
+and of $W$, would have dimension $2$, and
+\cref{dimension:cor:equal-dim} would give $U=U\cap W=W$.
 
 Two consequences of the formula are used again and again.
 
@@ -930,9 +1076,10 @@ $U$ and $W$ are finite-dimensional (\cref{dimension:prop:subspace-fd}), so
 $\dim(U\cap W)=\dim U+\dim W-\dim(U+W)\ge\dim U+\dim W-\dim V$.
 \end{proof}
 
-In words, (ii) says that
-two subspaces whose dimensions add up to more than $\dim V$ have more than
-$0$ in common (\cref{dimension:exr:intersection}). For example, in $\R^4$ let
+In particular, two subspaces whose dimensions add up to more than $\dim V$
+have a non-zero vector in common (\cref{dimension:exr:intersection}).
+
+For example, in $\R^4$ let
 $U=\spn(e_1,e_2,e_3)$ and $W=\spn(e_2,e_3,e_4)$. Then
 $U\cap W=\{x:x_4=0\text{ and }x_1=0\}=\spn(e_2,e_3)$ and
 $U+W\ni e_1,e_2,e_3,e_4$, so $U+W=\R^4$; the formula reads $4=3+3-2$.
@@ -976,6 +1123,11 @@ independent (Step~2) and spans the sum (Step~1): $\mathcal B$ is a basis
 of $U_1\oplus\dots\oplus U_m$, whose dimension is the length
 $n_1+\dots+n_m=\dim U_1+\dots+\dim U_m$ of $\mathcal B$.
 \end{proof}
+
+In \cref{vector-spaces:fig:plane-line} the plane $U=\{x\in\R^3:x_2=0\}$ has
+the basis $e_1,e_3$ and the line $W=\spn(a)$ the basis $a=(1,2,0)$. The sum
+$U+W$ is direct and equal to $\R^3$; hence, by the corollary, $e_1,e_3,a$ is a
+basis of $\R^3$, and $3=2+1$.
 
 For the three lines $U_1$, $U_2$, $U_3$ of
 \cref{vector-spaces:fig:non-direct} (the two axes and the diagonal of
@@ -1037,16 +1189,23 @@ sequences with finitely many non-zero terms. They do not span
 $\R^\infty$: a finite combination $a_1e_1+\dots+a_me_m=(a_1,\dots,a_m,0,
 0,\dots)$ has only zeros after position $m$, so the sequence
 $(1,1,1,\dots)$ is not one. (The infinite sum $e_1+e_2+\dots$ is not a
-linear combination: a vector space has no notion of limit.) Bases of
-$\R^\infty$ exist, by the theorem below, but its proof does not produce
-one: it uses the axiom of choice, in the following form.
+linear combination: a vector space has no notion of limit.)
+
+Bases of $\R^\infty$ exist, by the theorem below, but the proof of the theorem
+does not produce one: it uses the axiom of choice, in a form that we first
+explain.
+
+Let $\mathcal S$ be a set whose elements are sets, compared by inclusion. A
+\emph{chain} in $\mathcal S$ is a subset $\mathcal C$ of $\mathcal S$ such that,
+of any two members of $\mathcal C$, one contains the other. An \emph{upper
+bound} of $\mathcal C$ in $\mathcal S$ is an element of $\mathcal S$ that
+contains every member of $\mathcal C$. A \emph{maximal element} of $\mathcal S$
+is an element of $\mathcal S$ that is not strictly contained in any other.
 
 \begin{quote}
-\textbf{Zorn's lemma.} Let $\mathcal S$ be a non-empty set of sets,
-partially ordered by inclusion, in which every chain (a subset totally
-ordered by inclusion) has an upper bound in $\mathcal S$. Then
-$\mathcal S$ has a maximal element: an element not strictly contained in
-any other.
+\textbf{Zorn's lemma.} Let $\mathcal S$ be a non-empty set of sets in which
+every chain has an upper bound in $\mathcal S$. Then $\mathcal S$ has a maximal
+element.
 \end{quote}
 Zorn's lemma is equivalent to the axiom of choice (stated in Roman,
 Theorem~0.10, and Loehr, \S17.13; Halmos, \emph{Naive Set Theory},
@@ -1059,33 +1218,45 @@ Every linearly independent subset of $V$ is contained in a basis of $V$.
 In particular (starting from $\emptyset$), every vector space has a basis.
 \end{theorem}
 
+The idea is that of \cref{dimension:prop:subspace-fd}: add vectors one at a
+time, keeping the set independent, until the set spans $V$. In infinite
+dimension this process need not come to an end. Zorn's lemma replaces the
+process: it gives at once an independent set to which nothing can be added.
+
 \begin{proof}
 \emph{Step 1: the setting.} Let $I_0$ be independent, and let
 $\mathcal S$ be the set of independent subsets of $V$ that contain $I_0$.
 It is non-empty, since $I_0\in\mathcal S$.
 
-\emph{Step 2: chains have upper bounds.} Let $\mathcal C$ be a non-empty
-chain in $\mathcal S$, and $J=\bigcup\mathcal C$ (for the empty chain,
-$I_0$ is an upper bound). $J$ contains $I_0$. It is independent: a finite
-list $s_1,\dots,s_k$ of distinct elements of $J$ has $s_i\in C_i$ for some
-$C_i\in\mathcal C$; the chain is totally ordered, so one of
-$C_1,\dots,C_k$, say $C_l$, contains the others. All the $s_i$ are in the
-independent set $C_l$, so the list $s_1,\dots,s_k$ is independent. Hence $J\in\mathcal S$, and it contains
-every member of $\mathcal C$.
+\emph{Step 2: chains have upper bounds.} For the empty chain, $I_0$ is an
+upper bound. Let $\mathcal C$ be a non-empty chain in $\mathcal S$, and let
+$J=\bigcup\mathcal C$ be the union of its members. The set $J$ contains every
+member of $\mathcal C$, and in particular $I_0$. It remains to show that $J$ is
+independent.
+
+Let $s_1,\dots,s_k$ be a finite list of distinct elements of $J$, with $k\ge1$
+(the empty list is independent). Each $s_i$ lies in some member $C_i$ of
+$\mathcal C$. Of any two of the sets $C_1,\dots,C_k$ one contains the other, so
+one of them, say $C_l$, contains all the others. Then $s_1,\dots,s_k$ are in the
+independent set $C_l$, so the list $s_1,\dots,s_k$ is independent. Hence
+$J\in\mathcal S$.
 
 \emph{Step 3: a maximal element is a basis.} By Zorn's lemma $\mathcal S$
-has a maximal element $B$. It is independent; we show it spans $V$. Let
-$v\in V$, and suppose $v\notin\spn(B)$. Then $B\cup\{v\}$ is
-independent. A list of distinct elements of $B\cup\{v\}$ either consists
-of elements of $B$, and is independent; or, up to the order, it is
-$v,s_1,\dots,s_k$ with distinct $s_1,\dots,s_k\in B$. In the second case let
-$av+a_1s_1+\dots+a_ks_k=0$. If $a\ne0$, then
-$v=-\frac{a_1}as_1-\dots-\frac{a_k}as_k\in\spn(B)$, which is excluded; so
-$a=0$, and then $a_1=\dots=a_k=0$ because $B$ is independent. So
-$B\cup\{v\}$ is an independent set that contains $I_0$, that is, an
-element of $\mathcal S$; and $B\cup\{v\}$ strictly contains $B$, because
-$v\notin B$. This contradicts the maximality of $B$. So every $v\in V$
-is in $\spn(B)$: $V=\spn(B)$.
+has a maximal element $B$. The set $B$ is independent and contains $I_0$; we
+show that $B$ spans $V$. Suppose, on the contrary, that some $v\in V$ is not in
+$\spn(B)$. We show that $B\cup\{v\}$ is then independent.
+
+A list of distinct elements of $B\cup\{v\}$ that does not contain $v$ consists
+of elements of $B$, so it is independent. A list that contains $v$ is, up to
+the order, $s_1,\dots,s_k,v$ with distinct $s_1,\dots,s_k\in B$. The list
+$s_1,\dots,s_k$ is independent, and $v\notin\spn(s_1,\dots,s_k)$ because
+$\spn(s_1,\dots,s_k)\subseteq\spn(B)$; therefore, by the extension principle
+(\cref{dimension:lem:extension}), the list $s_1,\dots,s_k,v$ is independent.
+
+So $B\cup\{v\}$ is an independent set that contains $I_0$, that is, an element
+of $\mathcal S$. It strictly contains $B$, because $v\notin B$. This
+contradicts the maximality of $B$. Hence every $v\in V$ is in $\spn(B)$, and
+$B$ is a basis of $V$.
 \end{proof}
 
 With this theorem, complements exist without any hypothesis on the
@@ -1129,18 +1300,17 @@ infinite-dimensional space.
 The values of one feature on the $N$ observations of a data set form a
 vector of $\R^N$. When these vectors, one for each feature, are linearly
 dependent, some feature is redundant: it is a combination of the others.
-Then the least squares problem of linear
-regression has more than one solution, the phenomenon called (exact)
-\emph{collinearity}.
+Then the least squares problem of linear regression has more than one
+solution, the phenomenon called (exact) \emph{collinearity}.
 
-After the mean of the data points has been subtracted
-from each of them, the dimension of their span is the
-number of independent directions in which the data vary. This dimension can
-be much
-smaller than the number of features; principal component analysis
-(\cref{ch:svd}) looks for a few directions that carry most of the
-variation. The size of an embedding layer is the
-dimension of the space into which a network maps its inputs.
+After the mean of the data points has been subtracted from each of them, the
+dimension of their span is the number of independent directions in which the
+data vary. This dimension can be much smaller than the number of features;
+principal component analysis (\cref{ch:svd}) looks for a few directions that
+carry most of the variation.
+
+The size of an embedding layer is the dimension of the space into which a
+network maps its inputs.
 \end{mlthread}
 
 \begin{sources}
@@ -1187,6 +1357,8 @@ give a linear relation.
 (d) $\sin,\cos$ in $\R^\R$;
 (e) $1,\cos^2,\sin^2$ in $\R^\R$;
 (f) $t\mapsto e^t$, $t\mapsto e^{2t}$ in $\R^\R$.
+\hint{for (d) and (f), a combination that is the zero function vanishes at
+every $t$: choose two values of $t$.}
 \end{exercise}
 
 \begin{exercise}[The field matters]
@@ -1194,6 +1366,7 @@ give a linear relation.
 In $\C^2$ let $v=(1,i)$ and $w=(i,-1)$. Show that $v,w$ is linearly
 dependent when $\C^2$ is a complex vector space, and linearly independent
 when it is a real vector space.
+\hint{compute $iv$.}
 \end{exercise}
 
 \begin{exercise}[A triangular change]
@@ -1201,6 +1374,8 @@ when it is a real vector space.
 Let $v_1,\dots,v_m$ be independent. Show that
 $v_1-v_2,\ v_2-v_3,\ \dots,\ v_{m-1}-v_m,\ v_m$ is independent and has the
 same span.
+\hint{compare the spans first (\cref{vector-spaces:cor:compare-spans}), then
+count (\cref{dimension:prop:right-length}). Begin with $m=3$.}
 \end{exercise}
 
 \begin{exercise}[A subspace of polynomials]
@@ -1217,6 +1392,8 @@ Find a basis and the dimension of the subspace of symmetric matrices, and
 of the subspace of antisymmetric matrices, in $\R^{n\times n}$
 (\cref{vector-spaces:exr:symmetric}). Check that the dimensions add up to
 $n^2$.
+\hint{begin with $n=2$. In general, use the matrices $E_{ii}$ and
+$E_{ij}\pm E_{ji}$ with $i<j$.}
 \end{exercise}
 
 \begin{exercise}[Intersections are large]
@@ -1224,7 +1401,8 @@ $n^2$.
 Let $U$ and $W$ be subspaces of $\R^5$ with $\dim U=\dim W=3$. Show that
 $U\cap W\ne\{0\}$. More generally, let $U$ and $W$ be subspaces of a
 finite-dimensional space $V$ with $\dim U+\dim W>\dim V$; show that
-$U\cap W\ne\{0\}$.
+$U\cap W\ne\{0\}$. Is the conclusion still true for two subspaces of dimension
+$3$ of $\R^6$?
 \end{exercise}
 
 \begin{exercise}[Counting bases over $\F_2$]
@@ -1240,6 +1418,8 @@ of the previous $k-1$, which has $2^{k-1}$ elements.}
 \label{dimension:exr:infinite}
 Show that every function $\F_2\to\F_2$ is a polynomial, so that
 $\Poly(\F_2)=\F_2^{\F_2}$, and that this space has dimension $2$.
+\hint{find a polynomial that is $1$ at $0$ and $0$ at $1$, and one that is $0$
+at $0$ and $1$ at $1$.}
 \end{exercise}
 
 \begin{exercise}[No inclusion--exclusion for three subspaces]
@@ -1249,6 +1429,7 @@ Find three subspaces $U_1,U_2,U_3$ of $\R^2$ for which
   \dim(U_1+U_2+U_3)\ne\sum_k\dim U_k-\sum_{j<k}\dim(U_j\cap U_k)
   +\dim(U_1\cap U_2\cap U_3).
 \]
+\hint{three lines are enough.}
 \end{exercise}
 
 \begin{exercise}[Real dimension of a complex space]
@@ -1256,4 +1437,5 @@ Find three subspaces $U_1,U_2,U_3$ of $\R^2$ for which
 Let $V$ be a complex vector space with basis $v_1,\dots,v_n$. Show that
 $v_1,iv_1,\dots,v_n,iv_n$ is a basis of $V$ as a real vector space, so
 that $\dim_\R V=2\dim_\C V$.
+\hint{write a complex coefficient as $a_k+ib_k$ with $a_k,b_k\in\R$.}
 \end{exercise}

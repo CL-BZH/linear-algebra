@@ -36,7 +36,10 @@ are, so $a=b=0$.
 \solution{dimension:exr:triangular}
 Put $w_k=v_k-v_{k+1}$ for $k<m$ and $w_m=v_m$. Each $w_k$ lies in
 $\spn(v_1,\dots,v_m)$, so the span of $w_1,\dots,w_m$ is contained in
-$\spn(v_1,\dots,v_m)$. Conversely, the sum telescopes:
+$\spn(v_1,\dots,v_m)$. (For $m=3$ the list is
+$w_1=v_1-v_2$, $w_2=v_2-v_3$, $w_3=v_3$, and $w_1+w_2+w_3=v_1$.)
+
+Conversely, the sum telescopes:
 \[
   w_k+w_{k+1}+\dots+w_m=(v_k-v_{k+1})+\dots+(v_{m-1}-v_m)+v_m=v_k,
 \]
@@ -44,8 +47,10 @@ so each $v_k$ lies in $\spn(w_1,\dots,w_m)$, and
 $\spn(v_1,\dots,v_m)\subseteq\spn(w_1,\dots,w_m)$. The two spans are equal
 (both inclusions use
 Proposition~\ref*{book-vector-spaces:prop:span-smallest}: a subspace that
-contains a list contains its span). Call this span
-$U$; it has the basis $v_1,\dots,v_m$, so $\dim U=m$. The list
+contains a list contains its span).
+
+Let $U$ be this common span. It has the basis $v_1,\dots,v_m$, so $\dim U=m$.
+The list
 $w_1,\dots,w_m$ spans $U$ and has length $m$, so it is a basis
 (Proposition~\ref*{book-dimension:prop:right-length}(ii)), hence
 independent.
@@ -74,11 +79,17 @@ $(t-1),\dots,(t-1)^4$. Hence the list is a basis and $\dim U=4$.
 \solution{dimension:exr:symmetric}
 \emph{Symmetric matrices.} The matrices $E_{ii}$ ($1\le i\le n$) and
 $E_{ij}+E_{ji}$ ($1\le i<j\le n$) are symmetric. A symmetric $A$ equals
-$\sum_iA_{ii}E_{ii}+\sum_{i<j}A_{ij}(E_{ij}+E_{ji})$, so they span. The
-combination $\sum_ic_iE_{ii}+\sum_{i<j}d_{ij}(E_{ij}+E_{ji})$ has entry
+$\sum_iA_{ii}E_{ii}+\sum_{i<j}A_{ij}(E_{ij}+E_{ji})$, so they span. For
+$n=2$,
+\[
+  \begin{bmatrix}a&b\\b&d\end{bmatrix}
+  =aE_{11}+dE_{22}+b(E_{12}+E_{21}).
+\]
+The combination $\sum_ic_iE_{ii}+\sum_{i<j}d_{ij}(E_{ij}+E_{ji})$ has entry
 $c_i$ at $(i,i)$ and $d_{ij}$ at $(i,j)$ and $(j,i)$; it is $0$ only if all
 coefficients are $0$. So they form a basis, and the dimension is
-$n+\frac{n(n-1)}2=\frac{n(n+1)}2$.
+$n+\frac{n(n-1)}2=\frac{n(n+1)}2$: there are $n$ matrices $E_{ii}$, and as
+many matrices $E_{ij}+E_{ji}$ as pairs $i<j$.
 
 \emph{Antisymmetric matrices.} The diagonal of an antisymmetric matrix is
 $0$, since $A_{ii}=-A_{ii}$ gives $2A_{ii}=0$. The matrices
@@ -104,6 +115,11 @@ $U+W\subseteq V$,
 So $U\cap W\ne\{0\}$. For $\R^5$ and two subspaces of dimension $3$:
 $\dim(U\cap W)\ge3+3-5=1$.
 
+In $\R^6$ the hypothesis is not satisfied, since $3+3=6$, and the conclusion
+can be false. Take $U=\spn(e_1,e_2,e_3)$ and $W=\spn(e_4,e_5,e_6)$. A vector of
+$U$ has its last three entries equal to $0$, a vector of $W$ its first three;
+so $U\cap W=\{0\}$.
+
 % ---------------------------------------------------------------------
 \solution{dimension:exr:count}
 (a) Each of the $n$ entries is $0$ or $1$: $2^n$ vectors.
@@ -119,8 +135,9 @@ since $\dim\F_2^n=n$), if and only if each $v_k$ lies outside
 $\spn(v_1,\dots,v_{k-1})$. (If some $v_k$ lies in that span, the list is
 dependent. Conversely, if the list is dependent, some $v_k$ lies in the
 span of the previous ones, by the linear dependence lemma,
-Lemma~\ref*{book-dimension:lem:dependence}(i).) When
-$v_1,\dots,v_{k-1}$ are independent, their span has exactly $2^{k-1}$
+Lemma~\ref*{book-dimension:lem:dependence}(i).)
+
+When $v_1,\dots,v_{k-1}$ are independent, their span has exactly $2^{k-1}$
 elements, one for each list of coefficients in $\F_2$, because
 coordinates are unique. So there are $2^n-2^{k-1}$ choices for $v_k$, and
 the number of bases is $\prod_{k=1}^n(2^n-2^{k-1})$. For $n=2$ this is

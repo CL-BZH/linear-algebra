@@ -47,7 +47,8 @@ For $p=t^k+c_{k-1}t^{k-1}+\dots+c_1t+c_0\in\F[t]$, $k\ge1$, the companion
 matrix $C_p\in\Fmn kk$ has $C_pe_j=e_{j+1}$ for $j<k$ and
 $C_pe_k=-c_0e_1-\dots-c_{k-1}e_k$: ones below the diagonal and
 $-c_0,\dots,-c_{k-1}$ in the last column. Its characteristic polynomial is
-$p$, so every monic polynomial is a characteristic polynomial. For $k=3$,
+$p$, so every monic polynomial of degree at least $1$ is a characteristic
+polynomial. For $k=3$,
 $p$ is also its minimal polynomial (\exr{eigen:exr:companion}).
 \end{essthm}
 
@@ -97,9 +98,11 @@ $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_m,T)$;
 $\sum_i\dim\Eig(\lambda_i,T)=\dim V$; $m_T=(t-\lambda_1)\cdots(t-\lambda_m)$,
 that is, $m_T$ splits with distinct roots. In practice: if $q(T)=0$ for
 some product $q$ of distinct factors $t-\mu$, $\mu\in\F$, then $T$ is
-diagonalisable. In particular, if $T$ has $\dim V$
-distinct eigenvalues, it is diagonalisable (\bk{triangular:cor:distinct});
-the converse fails for $T=\id$.
+diagonalisable (\bk{triangular:cor:annihilator}).
+
+If $T$ has $\dim V$ distinct eigenvalues, it is diagonalisable
+(\bk{triangular:cor:distinct}); the converse fails for $T=\id$ when
+$\dim V\ge2$.
 \end{essthm}
 
 \begin{essproof}[2]{Lagrange polynomials give the components}{triangular:lem:split}
@@ -142,9 +145,10 @@ projection, $P^2=P$, is diagonalisable.
 \begin{steps}
   \item For $A\in\Fmn nn$, find the eigenvalues, the roots of $\chi_A$ in
         $\F$, and a basis of each eigenspace $\Ker(A-\lambda I)$.
-  \item If the dimensions add up to $n$, let $P$ have these eigenvectors as
-        columns and $D$ the diagonal of eigenvalues: $A=PDP^{-1}$.
-        Otherwise $A$ is not diagonalisable.
+  \item If the dimensions add up to $n$, let $P$ be the matrix whose columns
+        are those of these eigenvectors, and $D$ the diagonal matrix of the
+        eigenvalues in the same order: $A=PDP^{-1}$.
+        Otherwise $A$ is not diagonalisable over $\F$.
   \item Then $A^k=PD^kP^{-1}$, with $D^k=\diag(\lambda_1^k,\dots,
         \lambda_n^k)$. For Fibonacci, $A=\begin{bsmallmatrix}1&1\\1&0
         \end{bsmallmatrix}$ has eigenvalues $\varphi,\psi=\frac{1\pm\sqrt5}2$,

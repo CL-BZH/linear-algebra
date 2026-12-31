@@ -41,29 +41,34 @@ So $V=\Ker P\oplus\Img P$, and $P$ is the identity on $\Img P$.
 
 % ---------------------------------------------------------------------
 \solution{triangular:exr:involution}
-(a) $(t-1)(t+1)$ annihilates $T$, and $1\ne-1$ because $2\ne0$. So $m_T$
-divides a product of distinct linear factors, hence is one, and $T$ is
-diagonalisable (Theorem~\ref*{book-triangular:thm:diagonalisable}), with
-eigenvalues among the roots $\pm1$.
+(a) $(t-1)(t+1)=t^2-1$ annihilates $T$, and $1\ne-1$ because $2\ne0$: it is
+a product of distinct linear factors. Therefore, by
+Corollary~\ref*{book-triangular:cor:annihilator}, $T$ is diagonalisable,
+with eigenvalues among the roots $1$ and $-1$.
 
 (b) Over $\F_2$,
 $\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}^2=
 \begin{bsmallmatrix}1&2\\0&1\end{bsmallmatrix}=I$. The matrix is not $I$,
 so its minimal polynomial divides $t^2-1=(t-1)^2$ (as $-1=1$) without
-being $t-1$: it is $(t-1)^2$, which has a repeated root. So it is not
-diagonalisable.
+being $t-1$: it is $(t-1)^2$, which has a repeated root. So the matrix is not
+diagonalisable (Theorem~\ref*{book-triangular:thm:diagonalisable}(e)).
 
 % ---------------------------------------------------------------------
 \solution{triangular:exr:multiplicities}
-\emph{First matrix.} It is upper triangular, so $\chi=(t-2)^3$: algebraic
+Call the matrix $A$ in both cases.
+
+\emph{First matrix.} It is upper triangular, so $\chi_A=(t-2)^3$: algebraic
 multiplicity $3$. $A-2I=\begin{bsmallmatrix}0&1&0\\0&0&0\\0&0&0
 \end{bsmallmatrix}$ has kernel $\{x_2=0\}$, of dimension $2$: geometric
 multiplicity $2<3$, so not diagonalisable.
 
-\emph{Second matrix.} $\chi=(t-2)^2(t-3)$. For $2$:
+\emph{Second matrix.} It is lower triangular, so $\chi_A=(t-2)^2(t-3)$
+(Proposition~\ref*{book-eigen:prop:det-poly-rules}(ii)). For $2$:
 $A-2I=\begin{bsmallmatrix}0&0&0\\1&0&0\\0&0&1\end{bsmallmatrix}$ has
 kernel $\{x_1=x_3=0\}=\spn(e_2)$, so algebraic multiplicity $2$ and
-geometric multiplicity $1$. For $3$: both multiplicities are $1$. Not
+geometric multiplicity $1$. For $3$ the algebraic multiplicity is $1$, and
+so is the geometric one, which is at least $1$ and at most the algebraic
+one. The matrix is not
 diagonalisable (Proposition~\ref*{book-triangular:prop:geo-alg}), in
 agreement with $m_A=(t-2)^2(t-3)$ found in
 Example~\ref*{book-eigen:ex:three}.

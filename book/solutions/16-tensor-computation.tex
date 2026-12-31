@@ -6,11 +6,16 @@
 (a) $(ABC)_{il}=\sum_{j,k}A_{ij}B_{jk}C_{kl}$, and the trace sums the
 entries with $l=i$: $\tr(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$, that is
 \texttt{ij,jk,ki->}.
+
 (b) $(A\tp B)_{jj}=\sum_i(A\tp)_{ji}B_{ij}=\sum_iA_{ij}B_{ij}$, so
 $\tr(A\tp B)=\sum_{i,j}A_{ij}B_{ij}$: \texttt{ij,ij->}.
+
 (c) $(x_b\otimes x_b)_{ij}=x_{b,i}x_{b,j}$: \texttt{bi,bj->bij}.
+
 (d) By Proposition~\ref*{book-computation:prop:mode}(i),
-$(T\times_2M)_{imk}=\sum_jM_{mj}T_{ijk}$: \texttt{ijk,mj->imk}. In (a),
+$(T\times_2M)_{imk}=\sum_jM_{mj}T_{ijk}$: \texttt{ijk,mj->imk}.
+
+In (a),
 (b) and (d) the repeated letters are summed; in (c) the letter
 \texttt{b} is repeated but kept in the output, so it is not summed.
 
@@ -29,19 +34,35 @@ contains the $T_{ijk}$; in $T_{(2)}$ they are $(i,k)$ and in $T_{(3)}$ they are
 $(i,j)$, in the same order.) In $T_{(1)}$ and $T_{(2)}$ the two rows
 are $e_1\tp$ and $e_2\tp$, where the vectors $e_1,e_2\in\R^4$ are independent;
 in $T_{(3)}$ the second row is zero and the first is not. The ranks are $2$, $2$, $1$:
-the multilinear rank is $(2,2,1)$. The rank of $T$ is at most $2$ (it is
+the multilinear rank is $(2,2,1)$.
+
+The rank of $T$ is at most $2$ (it is
 written as a sum of two pure tensors) and at least $\rank T_{(1)}=2$
 (Proposition~\ref*{book-computation:prop:bounds}), so it is $2$.
 
 % ---------------------------------------------------------------------
 \solution{computation:exr:border}
-\emph{Expansion.} By multilinearity, $(a+\eps b)^{\otimes3}$ is the sum
-over the $8$ choices of $a$ or $\eps b$ in each factor:
-$a^{\otimes3}+\eps W+\eps^2(a\otimes b\otimes b+b\otimes a\otimes b+
-b\otimes b\otimes a)+\eps^3b^{\otimes3}$. Subtract $a^{\otimes3}$ and
-divide by $\eps$.
+\emph{(a) Order two.} By bilinearity,
+$(a+\eps b)\otimes(a+\eps b)=a\otimes a+\eps\,(a\otimes b+b\otimes a)+\eps^2\,
+b\otimes b$. Hence
+\[
+  \frac1\eps\bigl((a+\eps b)\otimes(a+\eps b)-a\otimes a\bigr)
+  =a\otimes b+b\otimes a+\eps\,b\otimes b\ \longrightarrow\ a\otimes b+b\otimes a
+  \qquad(\eps\to0).
+\]
+In the matrix model the limit is
+\[
+  ab\tp+ba\tp=[\,a\ \ b\,]\,[\,b\ \ a\,]\tp ,
+\]
+a product of two matrices of size $2\times2$. Both are invertible, because $a,b$
+are independent; therefore the limit has rank $2$.
 
-\emph{Multilinear rank.} Grouping by the first factor,
+For $\eps>0$ the left side is a sum of two pure tensors, of rank at most $2$. So
+the rank does not jump. By
+Proposition~\ref*{book-computation:prop:closed} it never does for matrices: a
+limit of matrices of rank at most $2$ has rank at most $2$.
+
+\emph{(b) Multilinear rank.} Grouping by the first factor,
 $W=a\otimes(a\otimes b+b\otimes a)+b\otimes(a\otimes a)$, so
 $W_{(1)}=a\,u\tp+b\,w\tp$, where $u$ and $w$ are the coordinate vectors of
 $a\otimes b+b\otimes a$ and $a\otimes a$ in $\R^2\otimes\R^2$. These are
@@ -49,7 +70,9 @@ independent: in the basis $a\otimes a$, $a\otimes b$, $b\otimes a$,
 $b\otimes b$ of $\R^2\otimes\R^2$
 (Theorem~\ref*{book-tensor:thm:basis}), the first tensor has the
 coordinates $(0,1,1,0)$ and the second $(1,0,0,0)$, which are not
-proportional. Two independent vectors $u$, $w$ extend to a basis, and
+proportional.
+
+Two independent vectors $u$, $w$ extend to a basis, and
 the dual basis gives linear forms taking prescribed values on them. So
 there are $z_1,z_2\in\R^4$ with $u\tp z_1=1$, $w\tp z_1=0$, $u\tp z_2=0$ and
 $w\tp z_2=1$; then $W_{(1)}z_1=a$ and $W_{(1)}z_2=b$, and
@@ -76,3 +99,44 @@ For
 $m=q=1$ ($A$ is a row $1\times n$, $B$ is $n\times p$, $C$ is a column
 $p\times1$), $(AB)C$ costs $p(n+1)$ and $A(BC)$ costs $n(p+1)$; the first
 is cheaper if and only if $p<n$, and the two costs are equal for $p=n$.
+
+% ---------------------------------------------------------------------
+\solution{computation:exr:hosvd}
+\emph{(a)} We have $\norm a=5$, $\norm b=2$ and $\norm c=\sqrt2$. Following the
+hint, take the orthogonal matrices
+\[
+  U_1=\frac15\begin{bmatrix}3&-4\\4&3\end{bmatrix},\qquad
+  U_2=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad
+  U_3=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},
+\]
+whose first columns are those of $a/\norm a$, $b/\norm b$ and $c/\norm c$.
+
+\emph{The singular values.} The unfolding $T_{(1)}$ is $a\,v\tp$, where
+$v\in\R^4$ has the coordinates $b_jc_k$, so that
+$\norm v=\norm b\,\norm c=2\sqrt2$. Hence
+\[
+  T_{(1)}=\norm a\,\norm v\;\frac a{\norm a}\Bigl(\frac v{\norm v}\Bigr)\tp .
+\]
+This is a singular value decomposition with one non-zero singular value,
+$\sigma^{(1)}_1=5\cdot2\sqrt2=10\sqrt2$, and $\sigma^{(1)}_2=0$; the second column
+of $U_1$ completes $a/\norm a$ to an orthonormal basis, as in a full SVD. In the
+other two modes the same computation, with $b$ or $c$ in the place of $a$, gives
+$\norm a\,\norm b\,\norm c=10\sqrt2$ and $0$ again.
+
+\emph{The core.} The mode products apply $U_1\tp$ to $a$, $U_2\tp$ to $b$ and
+$U_3\tp$ to $c$:
+\[
+  G=T\times_1U_1\tp\times_2U_2\tp\times_3U_3\tp
+  =(U_1\tp a)\otimes(U_2\tp b)\otimes(U_3\tp c)
+  =(5,0)\otimes(2,0)\otimes(\sqrt2,0) .
+\]
+So $G_{111}=5\cdot2\cdot\sqrt2=10\sqrt2$, and the other seven entries are $0$. The
+Frobenius norm of $T$ is $10\sqrt2$ too, as it must be
+(Theorem~\ref*{book-computation:thm:hosvd}(i)).
+
+\emph{(b)} The entries that are left out are $0$, so $\hat T=T$:
+\[
+  \hat T=10\sqrt2\;\frac a5\otimes\frac b2\otimes\frac c{\sqrt2}
+  =a\otimes b\otimes c .
+\]
+The bound of Proposition~\ref*{book-computation:prop:truncated}(i) is $0$ as well.

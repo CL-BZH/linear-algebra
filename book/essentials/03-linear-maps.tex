@@ -1,252 +1,768 @@
 % Essentials of Chapter 3: Linear Maps and Matrices
 \esschapter{ch:linear-maps}{Linear Maps and Matrices}{A linear map is
-determined by its values on a basis, and in bases it is a matrix: the
-columns are the coordinates of the images of the basis vectors, and
-composition is the matrix product. Rank--nullity, $\dim V=\dim\Ker
-T+\dim\Img T$, governs injectivity and surjectivity; for an operator on a
-finite-dimensional space they are equivalent. A change of bases multiplies
-the matrix by invertible matrices; row rank equals column rank; and
-Gauss--Jordan elimination computes ranks, kernels and images.}
+determined by its values on a basis, and in bases it is a matrix: the columns
+are the coordinates of the images of the basis vectors, and composition is the
+matrix product. Rank--nullity, $\dim V=\dim\Ker T+\dim\Img T$, governs
+injectivity and surjectivity; for an operator on a finite-dimensional space
+the two are equivalent. A change of bases multiplies the matrix by invertible
+matrices. Row rank equals column rank, and Gauss--Jordan elimination computes
+ranks, kernels, images, solutions and inverses.}
 
 \esssection{Linear maps}
 
 \begin{essdef}[3]{Linear map}{linear-maps:def:linear}
-Let $V$, $W$ be vector spaces over $\F$. A map $T\colon V\to W$ is linear if
-$T(u+v)=Tu+Tv$ and $T(av)=aTv$ for all $u,v\in V$ and $a\in\F$. The linear
-maps form a vector space $\Lin(V,W)$, and $\Lin(V)=\Lin(V,V)$ is the space of
-operators on $V$; composites of linear maps are linear
-(\bk{linear-maps:prop:operations}). A linear map $V\to\F$ is a linear form.
-\end{essdef}
-
-\begin{essex}[2]{Linear maps}{linear-maps:ex:linear}
-For $A\in\Fmn mn$, $T_A\colon\F^n\to\F^m$, $x\mapsto Ax$, is linear, and
-$T_Ae_j$ is the $j$-th column of $A$. Rotations of $\R^2$, the derivative
-$p\mapsto p'$ on $\Poly(\R)$, and the shifts $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$
-and $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on $\F^\infty$ are linear.
-\end{essex}
-
-\begin{essthm}[3]{Linear maps are determined by a basis}{linear-maps:thm:basis-values}
-Let $V$, $W$ be vector spaces over $\F$, $v_1,\dots,v_n$ a basis of $V$ and
-$w_1,\dots,w_n$ any vectors of $W$. There is exactly one linear map $T\colon
-V\to W$ with $Tv_k=w_k$ for all $k$, namely $T(\sum_ka_kv_k)=\sum_ka_kw_k$.
-The same holds for a basis of any vector space, finite sums being used
-(\bk{linear-maps:prop:basis-values-any}).
-\end{essthm}
-
-\begin{essdef}[3]{Kernel and image}{linear-maps:def:kernel}
-For vector spaces $V$, $W$ over $\F$ and $T\in\Lin(V,W)$, $\Ker T=\{v\in
-V:Tv=0\}$ is a subspace of $V$ and $\Img T=\{Tv:v\in V\}$ is a subspace of
-$W$. $T$ is injective if and only if $\Ker T=\{0\}$
-(\bk{linear-maps:prop:kernel-subspace}). The rank of $T$ is $\dim\Img T$ and its
-nullity $\dim\Ker T$, when these spaces are finite-dimensional (\bk{linear-maps:def:rank}).
-\end{essdef}
-
-\begin{essthm}[3]{Rank--nullity}{linear-maps:thm:rank-nullity}
-Let $V$, $W$ be vector spaces over $\F$, with $V$ finite-dimensional, and
-$T\in\Lin(V,W)$. Then $\Img T$ is finite-dimensional and
+Let $V$ and $W$ be vector spaces over a field $\F$. A map $T\colon V\to W$ is
+\emph{linear} if
 \[
-  \dim V=\dim\Ker T+\dim\Img T.
+  T(u+v)=Tu+Tv\quad\text{and}\quad T(av)=a\,Tv
+  \qquad\text{for all }u,v\in V,\ a\in\F .
+\]
+The set of the linear maps $V\to W$ is written $\Lin(V,W)$, and
+$\Lin(V)=\Lin(V,V)$. A linear map from $V$ to itself is an \emph{operator} on
+$V$. A linear map $V\to\F$ is a \emph{linear form} on $V$.
+\end{essdef}
+
+\begin{essthm}[2]{Linear maps preserve linear
+combinations}{linear-maps:prop:combinations}
+Let $V$ and $W$ be vector spaces over a field $\F$ and $T\in\Lin(V,W)$. Then
+$T0=0$, and for all $v_1,\dots,v_m\in V$ and $a_1,\dots,a_m\in\F$
+\[
+  T(a_1v_1+\dots+a_mv_m)=a_1Tv_1+\dots+a_mTv_m .
 \]
 \end{essthm}
 
-\begin{essproof}[3]{Extend a basis of the kernel}{linear-maps:thm:rank-nullity}
-The setting is that of \bk{linear-maps:thm:rank-nullity}.
-\emph{Step 1.} Extend a basis $u_1,\dots,u_k$ of $\Ker T$ to a basis
-$u_1,\dots,u_k,v_1,\dots,v_r$ of $V$. \emph{Step 2.} $Tv_1,\dots,Tv_r$ spans
-$\Img T$, since $Tu_i=0$. \emph{Step 3.} It is independent: if
-$\sum_jc_jTv_j=0$, then $\sum_jc_jv_j\in\Ker T$ is a combination of the
-$u_i$, and independence in the basis of $V$ gives all $c_j=0$.
+\begin{essdef}[2]{Matrix times vector}{linear-maps:def:matrix-vector}
+Let $\F$ be a field, let $A\in\Fmn mn$ have the columns
+$A_{\cdot1},\dots,A_{\cdot n}$, and let $x\in\F^n$. The product $Ax$ is the
+linear combination of the columns of $A$ with the entries of $x$ as
+coefficients:
+\[
+  Ax=x_1A_{\cdot1}+\dots+x_nA_{\cdot n},\qquad\text{that is}\qquad
+  (Ax)_i=\sum_{j=1}^nA_{ij}x_j .
+\]
+\emph{Example.}
+$\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix}
+=3\begin{bmatrix}2\\1\end{bmatrix}+1\begin{bmatrix}1\\2\end{bmatrix}
+=\begin{bmatrix}7\\5\end{bmatrix}$.
+\end{essdef}
+
+\begin{essex}[2]{Linear maps}{linear-maps:ex:linear}
+\begin{itemize}
+  \item For a matrix $A\in\Fmn mn$, the map $T_A\colon\F^n\to\F^m$,
+        $x\mapsto Ax$, is linear. The columns of $A$ are those of the images
+        $T_Ae_1,\dots,T_Ae_n$ of the standard basis vectors.
+  \item The rotation of $\R^2$ by the angle $\theta$ is $T_A$ with
+        $A=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta
+        \end{bmatrix}$.
+  \item Differentiation $p\mapsto p'$ is an operator on the space $\Poly(\R)$
+        of the real polynomials. The evaluation $p\mapsto p(r)$ at a fixed
+        $r\in\R$ and the integral $p\mapsto\int_0^1p$ are linear forms on
+        $\Poly(\R)$.
+  \item On the space $\F^\infty$ of the sequences, the backward shift
+        $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ and the forward shift
+        $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ are operators.
+  \item The translation $x\mapsto x+(1,0)$ of $\R^2$ is not linear, because it
+        does not send $0$ to $0$. The function $q(x_1,x_2)=x_1x_2$ sends $0$ to
+        $0$ and is not linear either: $q(2,2)=4$, but $2\,q(1,1)=2$.
+\end{itemize}
+\end{essex}
+
+\begin{essthm}[3]{Linear maps are determined by a
+basis}{linear-maps:thm:basis-values}
+Let $V$ and $W$ be vector spaces over a field $\F$, $v_1,\dots,v_n$ a basis of
+$V$ and $w_1,\dots,w_n$ any vectors of $W$. There is exactly one linear map
+$T\colon V\to W$ with $Tv_k=w_k$ for $k=1,\dots,n$, namely
+\[
+  T(a_1v_1+\dots+a_nv_n)=a_1w_1+\dots+a_nw_n .
+\]
+\emph{Example} (\bk{linear-maps:ex:basis-values}). The vectors $b_1=(1,1)$ and
+$b_2=(1,-1)$ form a basis of $\R^2$. Let $T\colon\R^2\to\R^3$ be linear with
+$Tb_1=(1,0,2)$ and $Tb_2=(1,2,0)$. Since $(3,1)=2b_1+b_2$,
+$T(3,1)=2(1,0,2)+(1,2,0)=(3,2,4)$.
+\end{essthm}
+
+\begin{essthm}[2]{Maps that agree on a spanning list}{linear-maps:cor:agree}
+Let $V$ and $W$ be vector spaces, let $S,T\in\Lin(V,W)$, and let
+$v_1,\dots,v_n$ be a list that spans $V$, for example a basis. If $Sv_k=Tv_k$
+for $k=1,\dots,n$, then $S=T$.
+\end{essthm}
+
+\begin{essthm}[1]{Values on a basis of any
+space}{linear-maps:prop:basis-values-any}
+Let $V$ and $W$ be vector spaces, $V$ of any dimension, and let $B$ be a basis
+of $V$: a set of vectors such that every $v\in V$ is a unique finite linear
+combination of elements of $B$. For every map $f\colon B\to W$ there is exactly
+one linear map $T\colon V\to W$ with $Tb=f(b)$ for every $b\in B$.
+
+\emph{Example.} On the space $\Poly(\R)$ of the real polynomials, with the
+basis $\{1,t,t^2,\dots\}$, differentiation is the only linear map with
+$1\mapsto0$ and $t^k\mapsto kt^{k-1}$ for $k\ge1$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Both halves of ``basis'' are used when a linear map is prescribed by its
+values.}
+
+Without spanning, the map is not unique. On $\R^2$, the zero map and
+$(x_1,x_2)\mapsto(x_2,0)$ both send $e_1$ to $0$.
+
+Without independence, the map may not exist. In $\R^2$,
+$(1,1)=(1,0)+(0,1)$; so no linear $T\colon\R^2\to\R$ has $T(1,0)=1$, $T(0,1)=1$
+and $T(1,1)=0$.
+\end{esspitfall}
+
+\begin{essthm}[1]{Operations on linear maps}{linear-maps:prop:operations}
+Let $U$, $V$, $W$ be vector spaces over a field $\F$.
+\begin{enumerate}
+  \item With $(S+T)v=Sv+Tv$ and $(aT)v=a(Tv)$, the set $\Lin(V,W)$ is a vector
+        space.
+  \item If $T\in\Lin(U,V)$ and $S\in\Lin(V,W)$, the composite $ST=S\circ T$ is
+        in $\Lin(U,W)$.
+  \item Composition is associative and linear in each factor:
+        $(S_1+S_2)T=S_1T+S_2T$, $S(T_1+T_2)=ST_1+ST_2$ and
+        $(aS)T=a(ST)=S(aT)$.
+\end{enumerate}
+\end{essthm}
+
+\esssection{Kernel, image and rank--nullity}
+
+\begin{essdef}[3]{Kernel and image}{linear-maps:def:kernel}
+Let $V$ and $W$ be vector spaces and $T\in\Lin(V,W)$. The \emph{kernel} (or
+null space) and the \emph{image} (or range) of $T$ are
+\[
+  \Ker T=\{v\in V:Tv=0\},\qquad\Img T=\{Tv:v\in V\}.
+\]
+If they are finite-dimensional, the \emph{nullity} of $T$ is
+$\nullity T=\dim\Ker T$ and the \emph{rank} of $T$ is $\rank T=\dim\Img T$
+(\bk{linear-maps:def:rank}).
+\end{essdef}
+
+\begin{essthm}[2]{Kernel, image and
+injectivity}{linear-maps:prop:kernel-subspace}
+Let $V$ and $W$ be vector spaces and $T\in\Lin(V,W)$. Then $\Ker T$ is a
+subspace of $V$ and $\Img T$ is a subspace of $W$. Moreover
+\[
+  T\text{ is injective if and only if }\Ker T=\{0\}.
+\]
+\end{essthm}
+
+\begin{essex}[2]{Kernels and images}{linear-maps:ex:kernel}
+\begin{itemize}
+  \item For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, the map $x\mapsto Ax$ on
+        $\R^2$ has the kernel $\spn\bigl((-2,1)\bigr)$ and the image
+        $\spn\bigl((1,2)\bigr)$.
+  \item Differentiation on the space $\Poly(\R)$ of the real polynomials has
+        the constants as its kernel and is surjective.
+  \item On the space $\F^\infty$ of the sequences, the backward shift
+        $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ is surjective and not injective,
+        with $\Ker L=\spn(e_1)$ for $e_1=(1,0,0,\dots)$. The forward shift
+        $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ is injective and not surjective.
+\end{itemize}
+\end{essex}
+
+\begin{essthm}[3]{Rank--nullity}{linear-maps:thm:rank-nullity}
+Let $V$ and $W$ be vector spaces, $V$ finite-dimensional, and $T\in\Lin(V,W)$.
+Then $\Img T$ is finite-dimensional and
+\[
+  \dim V=\dim\Ker T+\dim\Img T .
+\]
+\emph{Example.} Let $\Poly_m(\R)$ be the space of the real polynomials of degree
+at most $m$. For $D\colon\Poly_3(\R)\to\Poly_2(\R)$, $p\mapsto p'$, the kernel
+consists of the constants and the image is $\Poly_2(\R)$: $4=1+3$.
+\end{essthm}
+
+\begin{essproof}[2]{Extend a basis of the kernel}{linear-maps:thm:rank-nullity}
+Let $V$ be finite-dimensional and $T\in\Lin(V,W)$. We prove that
+$\dim V=\dim\Ker T+\dim\Img T$.
+
+\emph{Step 1: bases.} Extend a basis $u_1,\dots,u_k$ of $\Ker T$ to a basis
+$u_1,\dots,u_k,v_1,\dots,v_r$ of $V$. We show that $Tv_1,\dots,Tv_r$ is a basis
+of $\Img T$; then $\dim V=k+r=\dim\Ker T+\dim\Img T$.
+
+\emph{Step 2: spanning.} For $v=\sum_ia_iu_i+\sum_jb_jv_j$ we have
+$Tv=\sum_jb_jTv_j$, because $Tu_i=0$.
+
+\emph{Step 3: independence.} If $\sum_jc_jTv_j=0$, then $T(\sum_jc_jv_j)=0$, so
+$\sum_jc_jv_j$ is in $\Ker T$ and equals $\sum_id_iu_i$ for some scalars $d_i$.
+The list $u_1,\dots,u_k,v_1,\dots,v_r$ is independent; hence all $c_j=0$.
 \end{essproof}
 
-\begin{essthm}[3]{Consequences of rank--nullity}{linear-maps:cor:rank-nullity}
-Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
-$T\in\Lin(V,W)$. If $\dim V>\dim W$, $T$ is not injective; if $\dim V<\dim W$,
-$T$ is not surjective; if $\dim V=\dim W$, $T$ is injective if and only if it is
-surjective. A homogeneous system of $m$ linear equations in $n>m$ unknowns has
-a non-zero solution.
+\begin{essthm}[1]{Complements of the
+kernel}{linear-maps:prop:kernel-complement}
+Let $V$ and $W$ be vector spaces, $T\in\Lin(V,W)$ and $V_1$ a subspace of $V$
+with $V=\Ker T\oplus V_1$. Then the restriction $V_1\to\Img T$, $v\mapsto Tv$,
+is linear and bijective.
+\end{essthm}
+
+\begin{essthm}[2]{Solutions of a linear
+equation}{linear-maps:prop:solutions}
+Let $V$ and $W$ be vector spaces, $T\in\Lin(V,W)$, $w\in W$, and let $v_0\in V$
+be one solution of $Tv=w$. Then the set of all the solutions is
+\[
+  \{v\in V:Tv=w\}=\{v_0+u:u\in\Ker T\}=v_0+\Ker T .
+\]
+So the solution is unique if and only if $\Ker T=\{0\}$. If $w\notin\Img T$,
+there is no solution.
+
+\inwords{general solution $=$ one particular solution $+$ general solution of
+the homogeneous equation $Tv=0$.}
+\end{essthm}
+
+\begin{essthm}[2]{Consequences of rank--nullity}{linear-maps:cor:rank-nullity}
+Let $V$ and $W$ be finite-dimensional vector spaces and $T\in\Lin(V,W)$.
+\begin{enumerate}
+  \item If $\dim V>\dim W$, then $T$ is not injective.
+  \item If $\dim V<\dim W$, then $T$ is not surjective.
+  \item A homogeneous system of $m$ linear equations in $n>m$ unknowns has a
+        non-zero solution.
+  \item If $\dim V=\dim W$, then $T$ is injective if and only if $T$ is
+        surjective.
+\end{enumerate}
 \end{essthm}
 
 \esssection{Matrices}
 
 \begin{essdef}[3]{Matrix of a linear map}{linear-maps:def:matrix}
-Let $\mathcal B=(v_1,\dots,v_n)$ and $\mathcal C=(w_1,\dots,w_m)$ be bases of
-finite-dimensional vector spaces $V$ and $W$ over $\F$, and $T\in\Lin(V,W)$.
-The matrix $\mat{T;\mathcal B,\mathcal C} \in\Fmn mn$ has as $k$-th column the
-coordinates of $Tv_k$ in $\mathcal C$: $Tv_k=\sum_j\mat T_{jk}w_j$. Then
-$\coord{Tv}{\mathcal C}=\mat T\coord v{\mathcal B}$ for every $v\in V$
-(\bk{linear-maps:prop:coordinates}).
+Let $V$ and $W$ be vector spaces over a field $\F$ with bases
+$\mathcal B=(v_1,\dots,v_n)$ and $\mathcal C=(w_1,\dots,w_m)$, and let
+$T\in\Lin(V,W)$. The \emph{matrix of $T$} in these bases is the matrix
+$\mat{T;\mathcal B,\mathcal C}\in\Fmn mn$, also written $\mat T$, whose $k$-th
+column contains the coordinates of $Tv_k$ in $\mathcal C$:
+\[
+  Tv_k=\sum_{j=1}^m\mat T_{jk}\,w_j\qquad(k=1,\dots,n).
+\]
+For an operator on $V$ the same basis is used twice, and the matrix is written
+$\mat{T;\mathcal B}$.
+\end{essdef}
+
+\begin{essthm}[2]{Coordinates of an image}{linear-maps:prop:coordinates}
+Let $V$ and $W$ be vector spaces with bases $\mathcal B$ and $\mathcal C$
+(finite lists), and let $T\in\Lin(V,W)$. Write $\coord v{\mathcal B}$ for the
+column of the coordinates of $v$ in $\mathcal B$. Then, for every $v\in V$,
+\[
+  \coord{Tv}{\mathcal C}=\mat{T;\mathcal B,\mathcal C}\,\coord v{\mathcal B}.
+\]
+\inwords{in coordinates, applying $T$ is multiplying by its matrix.}
+\end{essthm}
+
+\begin{essex}[2]{The matrix of differentiation}{linear-maps:ex:matrix}
+Let $\Poly_m(\R)$ be the space of the real polynomials of degree at most $m$,
+and $D\colon\Poly_3(\R)\to\Poly_2(\R)$, $p\mapsto p'$, with the bases
+$1,t,t^2,t^3$ and $1,t,t^2$. Since $D1=0$, $Dt=1$, $Dt^2=2t$ and $Dt^3=3t^2$,
+\[
+  \mat D=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}.
+\]
+For $p=5-t+4t^3$ the coordinates are $5,-1,0,4$, and
+\[
+  \begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}
+  \begin{bmatrix}5\\-1\\0\\4\end{bmatrix}
+  =\begin{bmatrix}-1\\0\\12\end{bmatrix}
+  \qquad\text{gives}\qquad p'=-1+12t^2 .
+\]
+\end{essex}
+
+\begin{essdef}[2]{Matrix product}{linear-maps:def:product}
+Let $\F$ be a field. The product of $A\in\Fmn mn$ and $B\in\Fmn np$ is the
+matrix $AB\in\Fmn mp$ with
+\[
+  (AB)_{ik}=\sum_{j=1}^nA_{ij}B_{jk}\qquad
+  (\text{row $i$ of $A$ times column $k$ of $B$}).
+\]
+The product is defined only when the number of columns of $A$ is the number of
+rows of $B$. Equivalently, the $k$-th column of $AB$ is $A$ times the $k$-th
+column of $B$.
 \end{essdef}
 
 \begin{essthm}[3]{The matrix of a composite}{linear-maps:thm:composite}
-The product of $A\in\Fmn mn$ and $B\in\Fmn np$ is $(AB)_{ik}=\sum_jA_{ij}B_{jk}$
-(\bk{linear-maps:def:product}). For finite-dimensional vector spaces $U$, $V$,
-$W$ over $\F$, $T\in\Lin(U,V)$, $S\in\Lin(V,W)$ and bases $\mathcal A$,
-$\mathcal B$, $\mathcal C$ of $U$, $V$, $W$, $\mat{ST;\mathcal A,\mathcal
-C}=\mat{S;\mathcal B,\mathcal C}\mat{T;\mathcal A,\mathcal B}$. Hence the
-matrix product is associative and distributive.
+Let $U$, $V$, $W$ be vector spaces over a field $\F$ with bases $\mathcal A$,
+$\mathcal B$, $\mathcal C$ (finite lists), $T\in\Lin(U,V)$ and
+$S\in\Lin(V,W)$. Then
+\[
+  \mat{ST;\mathcal A,\mathcal C}
+  =\mat{S;\mathcal B,\mathcal C}\,\mat{T;\mathcal A,\mathcal B}.
+\]
+Consequently $T_{AB}=T_AT_B$ for the maps $T_A\colon x\mapsto Ax$ of two
+matrices $A\in\Fmn mn$ and $B\in\Fmn np$.
+
+Whenever the products are defined, $(AB)C=A(BC)$, $A(B+C)=AB+AC$,
+$(A+B)C=AC+BC$, $I_mA=A=AI_n$ for $A\in\Fmn mn$, and $(aA)B=a(AB)=A(aB)$ for
+$a\in\F$.
 \end{essthm}
 
-\begin{essthm}[3]{Isomorphisms}{linear-maps:prop:bijective}
-Let $V$, $W$ be vector spaces over $\F$. A map $T\in\Lin(V,W)$ is invertible,
-or an isomorphism, if some $S\in\Lin(W,V)$ has $ST=\id_V$ and $TS=\id_W$; this
-$S=T^{-1}$ is unique. $T$ is invertible if and only if it is bijective. Two
-finite-dimensional spaces over $\F$ are isomorphic if and only if they have the same
-dimension; a basis of $V$, $\dim V=n$, gives the coordinate isomorphism
-$V\to\Fmn n1$ (\bk{linear-maps:thm:iso-dim}). If $\dim V=n$ and $\dim W=m$, with
-bases fixed, $T\mapsto\mat T$ is an isomorphism $\Lin(V,W)\to\Fmn mn$, so
-$\dim\Lin(V,W)=\dim V\dim W$ (\bk{linear-maps:thm:L-matrices}).
+\begin{essdef}[2]{Transpose of a matrix}{linear-maps:def:transpose}
+Let $\F$ be a field. The \emph{transpose} of $A\in\Fmn mn$ is the matrix
+$A\tp\in\Fmn nm$ with
+\[
+  (A\tp)_{ij}=A_{ji}.
+\]
+The rules are $(A\tp){}\tp=A$, $(A+C)\tp=A\tp+C\tp$ and $(cA)\tp=cA\tp$ for
+$C\in\Fmn mn$ and $c\in\F$, and, with the order reversed, for $B\in\Fmn np$
+(\bk{linear-maps:prop:transpose-rules}),
+\[
+  (AB)\tp=B\tp A\tp .
+\]
+\emph{Example.} The transpose of
+$\begin{bmatrix}1&2\\0&1\\3&0\end{bmatrix}$ is
+$\begin{bmatrix}1&0&3\\2&1&0\end{bmatrix}$.
+\end{essdef}
+
+\begin{esspitfall}
+\emph{Matrix multiplication is not commutative, even for square matrices:}
+\[
+  \begin{bmatrix}1&0\\0&0\end{bmatrix}\begin{bmatrix}0&-1\\1&0\end{bmatrix}
+  =\begin{bmatrix}0&-1\\0&0\end{bmatrix},\qquad
+  \begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}1&0\\0&0\end{bmatrix}
+  =\begin{bmatrix}0&0\\1&0\end{bmatrix}.
+\]
+These are the two composites, in the two orders, of the projection
+$(x_1,x_2)\mapsto(x_1,0)$ and the rotation by $\frac\pi2$.
+\end{esspitfall}
+
+\esssection{Invertibility and isomorphisms}
+
+\begin{essdef}[2]{Invertible map,
+isomorphism}{linear-maps:def:invertible}
+Let $V$ and $W$ be vector spaces. A map $T\in\Lin(V,W)$ is \emph{invertible},
+or an \emph{isomorphism}, if there is $S\in\Lin(W,V)$ with
+\[
+  ST=\id_V\qquad\text{and}\qquad TS=\id_W .
+\]
+This $S$ is unique (\bk{linear-maps:lem:inverse-unique}) and is written
+$T^{-1}$. The spaces $V$ and $W$ are \emph{isomorphic}, $V\cong W$, if there is
+an isomorphism between them.
+\end{essdef}
+
+\begin{essthm}[2]{Invertible means bijective}{linear-maps:prop:bijective}
+Let $U$, $V$, $W$ be vector spaces. A map $T\in\Lin(V,W)$ is invertible if and
+only if it is bijective: the inverse map of a bijective linear map is linear.
+
+If $T\in\Lin(U,V)$ and $S\in\Lin(V,W)$ are invertible, then $ST$ is invertible,
+with
+\[
+  (ST)^{-1}=T^{-1}S^{-1}.
+\]
 \end{essthm}
 
-\begin{essthm}[3]{Operators on finite-dimensional spaces}{linear-maps:thm:operator-invertible}
+\begin{essthm}[2]{Classification by dimension}{linear-maps:thm:iso-dim}
+Two finite-dimensional vector spaces over a field $\F$ are isomorphic if and
+only if they have the same dimension.
+
+In particular, if $\mathcal B$ is a basis of $V$ and $\dim V=n$, the coordinate
+map $v\mapsto\coord v{\mathcal B}$ is an isomorphism from $V$ to the space
+$\Fmn n1$ of the columns with $n$ entries.
+\end{essthm}
+
+\begin{essthm}[1]{Isomorphisms carry bases to
+bases}{linear-maps:prop:iso-bases}
+Let $T\colon V\to W$ be an isomorphism of vector spaces and $v_1,\dots,v_m$ a
+list in $V$. This list is independent (spans $V$, is a basis of $V$) if and only
+if $Tv_1,\dots,Tv_m$ is independent (spans $W$, is a basis of $W$).
+
+\emph{Example} (\bk{linear-maps:ex:dictionary}). In the space $\Poly_2(\R)$ of
+the real polynomials of degree at most $2$, with the basis $1,t,t^2$, the
+polynomials $1+t$, $t+t^2$, $1+t^2$ have the coordinates $1,1,0$, then $0,1,1$,
+then $1,0,1$. The three columns with these entries are independent, so the
+three polynomials are too.
+\end{essthm}
+
+\begin{essthm}[2]{Linear maps are matrices}{linear-maps:thm:L-matrices}
+Let $V$ and $W$ be vector spaces over a field $\F$ with $\dim V=n$ and
+$\dim W=m$, and with bases $\mathcal B$ and $\mathcal C$. The map
+\[
+  \Lin(V,W)\to\Fmn mn,\qquad T\mapsto\mat{T;\mathcal B,\mathcal C},
+\]
+is an isomorphism. In particular $\dim\Lin(V,W)=mn$.
+\end{essthm}
+
+\begin{essthm}[3]{Operators on finite-dimensional
+spaces}{linear-maps:thm:operator-invertible}
 Let $V$ be a finite-dimensional vector space and $T\in\Lin(V)$. The following
-are equivalent: $T$ is invertible; $T$ is injective; $T$ is surjective;
-$ST=\id$ for some $S\in\Lin(V)$; $TS=\id$ for some $S\in\Lin(V)$. Then
-$S=T^{-1}$. For square matrices, $AB=I_n$ implies $BA=I_n$
-(\bk{linear-maps:prop:matrix-inverse}).
+are equivalent:
+\begin{enumerate}
+  \item $T$ is invertible;
+  \item $T$ is injective;
+  \item $T$ is surjective;
+  \item there is $S\in\Lin(V)$ with $ST=\id$;
+  \item there is $S\in\Lin(V)$ with $TS=\id$.
+\end{enumerate}
+In (iv) and (v), $S=T^{-1}$.
+\end{essthm}
+
+\begin{essthm}[2]{Invertible matrices}{linear-maps:prop:matrix-inverse}
+Let $\F$ be a field. A matrix $A\in\Fmn nn$ is \emph{invertible} if there is
+$B\in\Fmn nn$ with $AB=BA=I_n$ (\bk{linear-maps:def:invertible-matrix}). This
+$B$ is unique and is written $A^{-1}$. The set of the invertible matrices of
+$\Fmn nn$ is written $\GL_n(\F)$.
+\begin{enumerate}
+  \item For $A,B\in\Fmn nn$, one equality is enough: if $AB=I_n$, then
+        $BA=I_n$ and $B=A^{-1}$.
+  \item $A$ is invertible if and only if the map $T_A\colon x\mapsto Ax$ is,
+        and then $T_{A^{-1}}=T_A^{-1}$.
+  \item If $A$ and $B$ are invertible, so is $AB$, and
+        $(AB)^{-1}=B^{-1}A^{-1}$.
+\end{enumerate}
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item On an infinite-dimensional space, injective does not imply surjective:
-        the shift $R$ on $\F^\infty$ is injective, not surjective, and
-        $LR=\id$ but $RL\ne\id$ (\exr{linear-maps:exr:one-sided}).
-  \item Matrix multiplication is not commutative:
-        $\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}
-        \begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}=
-        \begin{bsmallmatrix}0&-1\\0&0\end{bsmallmatrix}$, while the product
-        in the other order is $\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}$.
-\end{tight}
+\emph{In infinite dimension, injective, surjective and invertible are three
+different properties.} On the space $\F^\infty$ of the sequences, the shifts
+$L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ and $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$
+satisfy $LR=\id$. But $RL\ne\id$, $R$ is not surjective and $L$ is not
+injective (\exr{linear-maps:exr:one-sided}).
+
+\emph{$AB=I$ gives $BA=I$ for square matrices only.}
+\[
+  \begin{bmatrix}1&0\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}
+  =\begin{bmatrix}1\end{bmatrix}=I_1,\qquad\text{but}\qquad
+  \begin{bmatrix}1\\0\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&0\end{bmatrix}\ne I_2 .
+\]
 \end{esspitfall}
 
 \esssection{Change of basis}
 
-\begin{essdef}[3]{Change-of-basis matrix}{linear-maps:def:change}
-For bases $\mathcal B$, $\widetilde{\mathcal B}$ of a finite-dimensional vector space
-$V$, the change-of-basis matrix from $\widetilde{\mathcal B}$ to $\mathcal B$ is
-$P=\mat{\id;\widetilde{\mathcal B},\mathcal B}$: its $k$-th column holds the coordinates
-in $\mathcal B$ of the $k$-th vector of $\widetilde{\mathcal B}$. It is invertible, with
-inverse $\mat{\id;\mathcal B,\widetilde{\mathcal B}}$ (\bk{linear-maps:thm:composite}),
-and $\coord v{\mathcal B}=P\coord v{\widetilde{\mathcal B}}$
-(\bk{linear-maps:prop:coordinates}).
+\begin{essdef}[2]{Change-of-basis matrix}{linear-maps:def:change}
+Let $\mathcal B$ (the old basis) and $\widetilde{\mathcal B}$ (the new basis) be
+bases of a finite-dimensional vector space $V$. The \emph{change-of-basis
+matrix} from $\widetilde{\mathcal B}$ to $\mathcal B$ is the matrix of the
+identity
+\[
+  P=\mat{\id;\widetilde{\mathcal B},\mathcal B}.
+\]
+Its $k$-th column contains the coordinates, in $\mathcal B$, of the $k$-th
+vector of $\widetilde{\mathcal B}$.
 \end{essdef}
 
-\begin{essthm}[3]{Change of basis}{linear-maps:thm:change}
-Let $V$, $W$ be finite-dimensional vector spaces over $\F$ and
-$T\in\Lin(V,W)$, let $\mathcal B$, $\widetilde{\mathcal B}$ be bases of $V$ and $\mathcal
-C$, $\widetilde{\mathcal C}$ bases of $W$, with $P=\mat{\id_V;\widetilde{\mathcal B},\mathcal B}$
-and $Q=\mat{\id_W;\widetilde{\mathcal C},\mathcal C}$. Then
+\begin{essthm}[2]{Change of
+coordinates}{linear-maps:prop:change-coordinates}
+Let $\mathcal B$ and $\widetilde{\mathcal B}$ be bases of a finite-dimensional
+vector space $V$, and $P$ the matrix whose $k$-th column contains the
+coordinates, in $\mathcal B$, of the $k$-th vector of $\widetilde{\mathcal B}$.
+For every $v\in V$, the columns of the coordinates of $v$ satisfy
 \[
-  \mat{T;\widetilde{\mathcal B},\widetilde{\mathcal C}}=Q^{-1}\mat{T;\mathcal B,\mathcal C}P,
+  \coord v{\mathcal B}=P\,\coord v{\widetilde{\mathcal B}} .
 \]
-and for an operator, $\mat{T;\widetilde{\mathcal B}}=P^{-1}\mat{T;\mathcal B}P$. The
-proof writes $T=\id_W\circ T\circ\id_V$ and takes the matrix of the
-composite.
+The matrix $P$ is invertible, and the $k$-th column of $P^{-1}$ contains the
+coordinates, in $\widetilde{\mathcal B}$, of the $k$-th vector of $\mathcal B$.
+
+\emph{Example.} In $\R^2$, let $\mathcal B$ be the standard basis and
+$\widetilde{\mathcal B}$ consist of $b_1=(1,1)$ and $b_2=(1,-1)$. Then
+$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$. The vector with the new coordinates
+$2$, $1$ is $2b_1+b_2$, and
+$P\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}$ gives its
+old coordinates: it is $(3,1)$.
 \end{essthm}
 
-\begin{essdef}[3]{Similar matrices}{linear-maps:def:similar}
-$A,B\in\Fmn nn$ are similar if $B=P^{-1}AP$ for some invertible $P\in\Fmn nn$.
-Similarity is an equivalence relation, and two matrices are similar if and only if they
-are the matrices of one operator on $\F^n$ in two bases
+\begin{esspitfall}
+\emph{Which way does the change-of-basis matrix go?} The columns of $P$ come
+from the new basis, but $P$ takes the \emph{new} coordinates of a vector to its
+\emph{old} coordinates. To find the new coordinates from the old ones, use
+$P^{-1}$:
+\[
+  \coord v{\widetilde{\mathcal B}}=P^{-1}\,\coord v{\mathcal B}.
+\]
+Textbooks differ on which of $P$ and $P^{-1}$ they call the change-of-basis
+matrix from $\mathcal B$ to $\widetilde{\mathcal B}$. The formula
+$\coord v{\mathcal B}=P\,\coord v{\widetilde{\mathcal B}}$ settles the question.
+\end{esspitfall}
+
+\begin{essthm}[3]{Change of basis}{linear-maps:thm:change}
+Let $V$ and $W$ be finite-dimensional vector spaces and $T\in\Lin(V,W)$. Let
+$\mathcal B$, $\widetilde{\mathcal B}$ be bases of $V$ and $\mathcal C$,
+$\widetilde{\mathcal C}$ bases of $W$, with the change-of-basis matrices
+$P=\mat{\id_V;\widetilde{\mathcal B},\mathcal B}$ and
+$Q=\mat{\id_W;\widetilde{\mathcal C},\mathcal C}$. Then
+\[
+  \mat{T;\widetilde{\mathcal B},\widetilde{\mathcal C}}
+  =Q^{-1}\,\mat{T;\mathcal B,\mathcal C}\,P .
+\]
+For an operator $T$ on $V$, with the same basis on both sides,
+\[
+  \mat{T;\widetilde{\mathcal B}}=P^{-1}\,\mat{T;\mathcal B}\,P .
+\]
+\emph{Reason.} Write $T=\id_W\circ T\circ\id_V$ and take the matrix of this
+composite, with the bases $\widetilde{\mathcal B}$, $\mathcal B$, $\mathcal C$,
+$\widetilde{\mathcal C}$ in this order.
+\end{essthm}
+
+\begin{essdef}[2]{Similar matrices}{linear-maps:def:similar}
+Let $\F$ be a field. Two matrices $A,B\in\Fmn nn$ are \emph{similar} if
+\[
+  B=P^{-1}AP\qquad\text{for some invertible }P\in\Fmn nn .
+\]
+Similarity is an equivalence relation. Two matrices are similar if and only if
+they are the matrices of one operator on $\F^n$ in two bases
 (\bk{linear-maps:prop:similar}).
 \end{essdef}
 
-\begin{essex}[3]{A better basis}{linear-maps:ex:change}
-Over $\R$, $A=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ maps $b_1=(1,1)$
-to $3b_1$
-and $b_2=(1,-1)$ to $b_2$. With $P=\begin{bsmallmatrix}1&1\\1&-1
-\end{bsmallmatrix}$, whose columns are those of $b_1,b_2$, $P^{-1}AP=\begin{bsmallmatrix}
-3&0\\0&1\end{bsmallmatrix}$.
+\begin{essex}[2]{A better basis}{linear-maps:ex:change}
+Let $T$ be the operator on $\R^2$ with the matrix
+$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ in the standard basis, and let
+$b_1=(1,1)$, $b_2=(1,-1)$. Then
+\[
+  Tb_1=(3,3)=3b_1,\qquad Tb_2=(1,-1)=b_2 .
+\]
+So the matrix of $T$ in the basis $(b_1,b_2)$ is
+\[
+  P^{-1}AP=\begin{bmatrix}3&0\\0&1\end{bmatrix},\qquad
+  P=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\quad P^{-1}=\tfrac12P .
+\]
+In this basis $T$ only stretches the direction of $b_1$ by $3$.
 \end{essex}
 
 \esssection{Rank and elimination}
 
-\begin{essthm}[3]{Row rank equals column rank}{linear-maps:thm:row-column}
-For $A\in\Fmn mn$, the dimension of the row space (the span in $\F^n$ of the
-vectors with the entries of the rows of $A$) equals that of the column space
-(the span in $\F^m$ of the vectors with the entries of the columns), $\Img T_A$;
-this is the rank of $A$, and $\rank A=\rank A\tp$. A
-matrix has rank $1$ if and only if it is $uv\tp$ with non-zero vectors $u\in\F^m$,
-$v\in\F^n$ (\bk{linear-maps:prop:rank-one}).
-\end{essthm}
+\begin{essdef}[2]{Column space, row space,
+ranks}{linear-maps:def:matrix-rank}
+Let $\F$ be a field and $A\in\Fmn mn$.
 
-\begin{essproof}[2]{Factor $A=BC$ through the column space}{linear-maps:thm:row-column}
-The setting is that of \bk{linear-maps:thm:row-column}.
-\emph{Step 1.} With $r$ the column rank, write each column of $A$ in a basis
-$c_1,\dots,c_r$ of the column space: $A=BC$ with $B\in\Fmn mr$ (whose columns
-are those of the $c_j$)
-and $C\in\Fmn rn$. \emph{Step 2.} Every row of $A$ is a combination of the
-$r$ rows of $C$, so the row rank is at most $r$. \emph{Step 3.} Apply this to
-$A\tp$ for the other inequality.
-\end{essproof}
+The \emph{column space} of $A$ is the span, in $\F^m$, of the $n$ vectors whose
+columns are the columns of $A$. It is the image of $x\mapsto Ax$. Its dimension
+is the \emph{column rank} of $A$.
 
-\begin{essdef}[2]{Row operations, elementary matrices, echelon form}{linear-maps:def:rref}
-The elementary row operations exchange two rows, multiply a row by a
-non-zero scalar, or add to a row a multiple of another; each is
-multiplication on the left by the corresponding elementary matrix, which is
-invertible (\bk{linear-maps:lem:elementary}). A matrix is in reduced row
-echelon form if its zero rows are at the bottom, the first non-zero entry
-(pivot) of each non-zero row is $1$ and lies to the right of the pivot above,
-and the other entries of each pivot column are $0$.
+The \emph{row space} of $A$ is the span, in $\F^n$, of the $m$ vectors whose
+entries are those of the rows of $A$. Its dimension is the \emph{row rank} of
+$A$.
 \end{essdef}
 
-\begin{essthm}[3]{Gauss--Jordan elimination}{linear-maps:thm:gauss-jordan}
-Every $A\in\Fmn mn$ is brought to reduced row echelon form $R=EA$ by row
-operations, with $E$ invertible and a product of elementary matrices. Row
-operations keep the kernel and the linear relations among the columns
-(\bk{linear-maps:prop:row-preserve}), hence the rank. Every invertible matrix
-is a product of elementary matrices (\bk{linear-maps:cor:elementary-product}).
+\begin{essthm}[3]{Row rank equals column rank}{linear-maps:thm:row-column}
+Let $\F$ be a field and $A\in\Fmn mn$. The dimension of the span of the rows of
+$A$ equals the dimension of the span of the columns of $A$. This number is the
+\emph{rank} of $A$, and
+\[
+  \rank A=\rank A\tp .
+\]
 \end{essthm}
 
-\begin{essmethod}[3]{compute rank, image and kernel}
+\begin{essproof}[2]{Factor $A=BC$ through the column
+space}{linear-maps:thm:row-column}
+Let $\F$ be a field and let $A\in\Fmn mn$ have the column rank $r\ge1$. (If
+$A=0$, both ranks are $0$.)
+
+\emph{Step 1: a factorisation.} Let $c_1,\dots,c_r$ be a basis of the column
+space. Write each column of $A$ as a combination of the columns of
+$c_1,\dots,c_r$. This says $A=BC$, where $B\in\Fmn mr$ has the columns of
+$c_1,\dots,c_r$, and $C\in\Fmn rn$ contains the coefficients.
+
+\emph{Step 2: row rank $\le$ column rank.} By the definition of the product,
+row $i$ of $A$ is $\sum_{j=1}^rB_{ij}\,(\text{row $j$ of $C$})$. So the row
+space of $A$ is contained in the span of $r$ vectors, and the row rank of $A$ is
+at most $r$.
+
+\emph{Step 3: equality.} Step~2 for $A\tp$ says that the column rank of $A$ is
+at most the row rank of $A$.
+\end{essproof}
+
+\begin{essthm}[1]{Matrices of rank one}{linear-maps:prop:rank-one}
+Let $\F$ be a field. A matrix $A\in\Fmn mn$ has rank $1$ if and only if
+\[
+  A=uv\tp\qquad\text{for some non-zero }u\in\F^m,\ v\in\F^n,
+\]
+where $u$ and $v$ stand for their columns.
+
+\emph{Example.} For $u=(1,2)$ and $v=(3,0,1)$,
+$uv\tp=\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}3&0&1\end{bmatrix}
+=\begin{bmatrix}3&0&1\\6&0&2\end{bmatrix}$.
+\end{essthm}
+
+\begin{essdef}[1]{Row operations, elementary
+matrices}{linear-maps:def:row-ops}
+The \emph{elementary row operations} on a matrix are: exchange two rows;
+multiply a row by a non-zero scalar; add to one row a multiple of another row.
+
+An \emph{elementary matrix} is the result of one such operation on the identity
+matrix $I_m$ (\bk{linear-maps:def:elementary}). Applying a row operation to a
+matrix $A$ with $m$ rows gives $EA$, where $E$ is the result of the same
+operation on $I_m$. Every elementary matrix is invertible, and its inverse is
+elementary (\bk{linear-maps:lem:elementary}).
+\end{essdef}
+
+\begin{essthm}[2]{What row operations
+preserve}{linear-maps:prop:row-preserve}
+Let $\F$ be a field, $A\in\Fmn mn$, and let $E\in\Fmn mm$ be invertible, for
+example a product of elementary matrices, which carries out row operations. For $x\in\F^n$,
+\[
+  Ax=0\qquad\text{if and only if}\qquad EAx=0 .
+\]
+So $A$ and $EA$ have the same kernel and the same rank, and their columns
+satisfy the same linear relations.
+\end{essthm}
+
+\begin{essdef}[2]{Reduced row echelon form}{linear-maps:def:rref}
+A matrix is in \emph{reduced row echelon form} if
+\begin{enumerate}
+  \item its zero rows are below its non-zero rows;
+  \item the first non-zero entry of each non-zero row, its \emph{pivot}, is $1$
+        and lies strictly to the right of the pivot of the row above;
+  \item every other entry of a column that contains a pivot is $0$.
+\end{enumerate}
+The columns that contain a pivot are the \emph{pivot columns}.
+
+\emph{Example.} $\begin{bmatrix}1&2&0\\0&0&1\\0&0&0\end{bmatrix}$ is in reduced
+row echelon form, with the pivot columns $1$ and $3$.
+\end{essdef}
+
+\begin{essthm}[2]{Gauss--Jordan elimination}{linear-maps:thm:gauss-jordan}
+Let $\F$ be a field. Every matrix $A\in\Fmn mn$ can be brought to reduced row
+echelon form by a finite sequence of elementary row operations: there is a
+product $E$ of elementary matrices with $EA$ in reduced row echelon form.
+
+The result does not depend on the operations chosen: if $E$ and $F$ are
+invertible and $EA$ and $FA$ are both in reduced row echelon form, then $EA=FA$
+(\bk{linear-maps:prop:rref-unique}).
+\end{essthm}
+
+\begin{essmethod}[3]{compute the rank, the image and the kernel of a matrix}
+Let $\F$ be a field, $A\in\Fmn mn$ and $T_A\colon\F^n\to\F^m$, $x\mapsto Ax$.
 \begin{steps}
-  \item Row reduce $A\in\Fmn mn$ to a reduced row echelon form $R=EA$; let the
-        pivots be in columns $p_1<\dots<p_r$. Then $\rank A=r$
+  \item Bring $A$ to its reduced row echelon form $R$ by row operations. Let the
+        pivots be in the columns $p_1<\dots<p_r$. Then $\rank A=r$
         (\bk{linear-maps:thm:read-off}).
-  \item A basis of the image of $T_A\colon x\mapsto Ax$: the vectors
-        given by the columns $p_1,\dots,p_r$ of $A$, not of $R$.
-  \item A basis of $\Ker T_A$: for each non-pivot column $q$, the vector with
-        $1$ in position $q$, $-R_{iq}$ in position $p_i$, $0$ elsewhere.
+  \item \emph{Image.} The columns $p_1,\dots,p_r$ of $A$, not those of $R$, give
+        a basis of $\Img T_A$.
+  \item \emph{Kernel.} Each non-pivot column $q$ gives one vector of a basis of
+        $\Ker T_A$: it has the entry $1$ in position $q$, the entry $-R_{iq}$ in
+        position $p_i$ for $i=1,\dots,r$, and $0$ elsewhere.
   \item Check that $\dim\Ker T_A+\rank A=n$, the number of columns.
 \end{steps}
 \end{essmethod}
 
-\begin{essex}[3]{Kernel and image by elimination}{linear-maps:ex:rref}
-$A=\begin{bsmallmatrix}1&2&1\\2&4&3\\1&2&2\end{bsmallmatrix}$ reduces to
-$R=\begin{bsmallmatrix}1&2&0\\0&0&1\\0&0&0\end{bsmallmatrix}$, with pivots in
-columns $1$ and $3$. So $\rank A=2$, the image of $T_A\colon x\mapsto Ax$ has
-basis $(1,2,1),(1,3,2)$, and $\Ker T_A=\spn\bigl((-2,1,0)\bigr)$.
+\begin{essex}[2]{Kernel and image by elimination}{linear-maps:ex:rref}
+Subtract $2\times$row~1 from row~2 and row~1 from row~3, then row~2 from rows~1
+and~3:
+\[
+  A=\begin{bmatrix}1&2&1\\2&4&3\\1&2&2\end{bmatrix}
+  \to\begin{bmatrix}1&2&1\\0&0&1\\0&0&1\end{bmatrix}
+  \to\begin{bmatrix}1&2&0\\0&0&1\\0&0&0\end{bmatrix}=R .
+\]
+The pivots are in columns $1$ and $3$, so $\rank A=2$.
+
+The image of $x\mapsto Ax$ on $\R^3$ has the basis $(1,2,1)$, $(1,3,2)$, from
+columns $1$ and $3$ of $A$.
+
+The non-pivot column is $q=2$, with $R_{12}=2$ and $R_{22}=0$. So the kernel is
+$\spn\bigl((-2,1,0)\bigr)$, and $1+2=3$.
 \end{essex}
+
+\begin{esspitfall}
+\emph{Row operations can change the column space.} They keep the relations
+among the columns, hence the kernel and the rank. But subtracting row~1 from
+row~2 turns
+\[
+  \begin{bmatrix}1\\1\end{bmatrix}\qquad\text{into}\qquad
+  \begin{bmatrix}1\\0\end{bmatrix},
+\]
+and the column space changes from $\spn\bigl((1,1)\bigr)$ to
+$\spn\bigl((1,0)\bigr)$. This is why a basis of the image is read on the columns
+of $A$, not on those of its reduced form.
+\end{esspitfall}
+
+\begin{essthm}[1]{Invertible matrices are products of elementary
+ones}{linear-maps:cor:elementary-product}
+Let $\F$ be a field. Every invertible matrix $A\in\Fmn nn$ is a product of
+elementary matrices, the matrices obtained from $I_n$ by one elementary row
+operation.
+
+\emph{Reason.} The reduced row echelon form of $A$ has $n$ pivots, so it is
+$I_n$. Hence $EA=I_n$ for a product $E$ of elementary matrices, and
+$A=E^{-1}$.
+\end{essthm}
+
+\begin{essmethod}[2]{solve $Ax=b$}
+Let $\F$ be a field, $A\in\Fmn mn$ and $b\in\F^m$.
+\begin{steps}
+  \item Write the matrix $[\,A\mid b\,]$: $A$ with one more column, that of $b$.
+  \item Apply to the whole matrix the row operations that bring $A$ to its
+        reduced row echelon form $R$. The result is $[\,R\mid c\,]$, and $Ax=b$
+        has the same solutions as $Rx=c$.
+  \item If a zero row of $R$ faces a non-zero entry of $c$, there is no
+        solution.
+  \item Otherwise choose the entries of $x$ in the non-pivot positions freely,
+        and compute the entries in the pivot positions from the rows of
+        $[\,R\mid c\,]$. The solutions are one particular solution plus the
+        kernel of $x\mapsto Ax$ (\bk{linear-maps:prop:solutions}).
+\end{steps}
+\emph{Example} (\bk{linear-maps:ex:system}). For
+$A=\begin{bmatrix}1&2&1\\2&4&3\\1&2&2\end{bmatrix}$ and $b=(3,7,4)$,
+\[
+  \left[\begin{array}{ccc|c}1&2&1&3\\2&4&3&7\\1&2&2&4\end{array}\right]
+  \to
+  \left[\begin{array}{ccc|c}1&2&0&2\\0&0&1&1\\0&0&0&0\end{array}\right].
+\]
+So $x_1=2-2x_2$ and $x_3=1$ with $x_2$ free: the solutions are
+$(2,0,1)+x_2(-2,1,0)$.
+
+For $b=(1,0,0)$ the third row becomes $0=1$, and there is no solution.
+\end{essmethod}
+
+\begin{essmethod}[2]{compute the inverse of a matrix}
+Let $\F$ be a field and $A\in\Fmn nn$.
+\begin{steps}
+  \item Write the matrix $[\,A\mid I_n\,]$.
+  \item Apply to the whole matrix row operations that bring $A$ to its reduced
+        row echelon form.
+  \item If this form is $I_n$, the result is $[\,I_n\mid A^{-1}\,]$. If it has
+        fewer than $n$ pivots, $A$ is not invertible
+        (\bk{linear-maps:cor:elementary-product}).
+\end{steps}
+\emph{Example} (\bk{linear-maps:ex:inverse}). Exchange the rows, then subtract
+$2\times$row~1 from row~2:
+\[
+  \left[\begin{array}{cc|cc}2&1&1&0\\1&1&0&1\end{array}\right]
+  \to\left[\begin{array}{cc|cc}1&1&0&1\\0&-1&1&-2\end{array}\right].
+\]
+Multiply row~2 by $-1$, then subtract it from row~1:
+\[
+  \to\left[\begin{array}{cc|cc}1&0&1&-1\\0&1&-1&2\end{array}\right],
+  \qquad\text{so}\qquad
+  \begin{bmatrix}2&1\\1&1\end{bmatrix}^{-1}
+  =\begin{bmatrix}1&-1\\-1&2\end{bmatrix}.
+\]
+\end{essmethod}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{linear-maps:exr:which}: $(x_1+x_2,3x_1)$, $p\mapsto p(2)$ and
-        $p\mapsto p'+p(0)$ are linear, $(x_1x_2,x_1)$ is not; conjugation
-        on $\C$ is real-linear but not complex-linear (\stars{3}).
-  \item \exr{linear-maps:exr:rref}: a $3\times4$ matrix of rank $2$, with image
-        basis $(1,2,1),(0,1,1)$ and kernel basis $(-2,1,0,0),(-1,0,-2,1)$
+\begin{itemize}
+  \item \exr{linear-maps:exr:which}: $(x_1,x_2)\mapsto(x_1+x_2,3x_1)$ on $\R^2$
+        and, on the real polynomials, $p\mapsto p(2)$ and $p\mapsto p'+p(0)$
+        are linear; $(x_1,x_2)\mapsto(x_1x_2,x_1)$ is not; $z\mapsto\conj z$ is
+        linear on $\C$ as a real vector space, not as a complex one
         (\stars{3}).
-  \item \exr{linear-maps:exr:translate}: in the basis $1,t,t^2$, $p(t)\mapsto
-        p(t+1)$ has the matrix
-        $\begin{bsmallmatrix}1&1&1\\0&1&2\\0&0&1\end{bsmallmatrix}$, with the
-        inverse $\begin{bsmallmatrix}1&-1&1\\0&1&-2\\0&0&1\end{bsmallmatrix}$ (\stars{2}).
-  \item \exr{linear-maps:exr:interpolation}: for distinct real
-        $r_0,\dots,r_m$, $p\mapsto(p(r_0),\dots,p(r_m))$ is an isomorphism
-        $\Poly_m(\R)\to\R^{m+1}$, so Lagrange interpolation has exactly one
-        solution (\stars{3}).
+  \item \exr{linear-maps:exr:rref}: the matrix
+        $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{bmatrix}$ has rank $2$;
+        $x\mapsto Ax$ has the image with basis $(1,2,1),(0,1,1)$ and the kernel
+        with basis $(-2,1,0,0),(-1,0,-2,1)$ (\stars{3}).
+  \item \exr{linear-maps:exr:translate}: on the real polynomials of degree at
+        most $2$, with the basis $1,t,t^2$, the map that sends $p(t)$ to
+        $p(t+1)$ has the matrix
+        $\begin{bmatrix}1&1&1\\0&1&2\\0&0&1\end{bmatrix}$, and its inverse,
+        which sends $p(t)$ to $p(t-1)$, has the matrix
+        $\begin{bmatrix}1&-1&1\\0&1&-2\\0&0&1\end{bmatrix}$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{linear-maps:exr:interpolation}: for distinct real numbers
+        $r_0,\dots,r_m$, the map $p\mapsto(p(r_0),\dots,p(r_m))$ is an
+        isomorphism from the real polynomials of degree at most $m$ to
+        $\R^{m+1}$; so exactly one such $p$ takes given values at
+        $r_0,\dots,r_m$ (\stars{3}).
   \item \exr{linear-maps:exr:rank-product}: for $T\in\Lin(U,V)$ and
-        $S\in\Lin(V,W)$ with $U$, $V$ finite-dimensional, $\rank
-        ST\le\min(\rank S,\rank T)$, with $\rank ST=\rank T$ for injective $S$
-        (\stars{3}).
-  \item \exr{linear-maps:exr:one-sided}: for $V$, $W$ finite-dimensional,
-        $T\in\Lin(V,W)$ is injective if and only if a left inverse exists, surjective if and only if
-        a right inverse exists; for the shifts, $LR=\id\ne RL$ (\stars{2}).
-  \item \exr{linear-maps:exr:prescribed}: every subspace of a
-        finite-dimensional $V$ is the kernel of some operator on $V$, and the
-        image of some operator on $V$ (\stars{2}).
-  \item \exr{linear-maps:exr:similar}: similar matrices have the same rank,
-        but $\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ is not similar to
-        $I_2$ (\stars{3}).
-\end{tight}
+        $S\in\Lin(V,W)$, with $U$ and $V$ finite-dimensional,
+        $\rank ST\le\min(\rank S,\rank T)$; if $S$ is injective, then
+        $\rank ST=\rank T$ (\stars{3}).
+  \item \exr{linear-maps:exr:one-sided}: for $V$ and $W$ finite-dimensional,
+        $T\in\Lin(V,W)$ is injective if and only if $ST=\id_V$ for some
+        $S\in\Lin(W,V)$, and surjective if and only if $TS=\id_W$ for some
+        $S\in\Lin(W,V)$ (\stars{2}).
+  \item \exr{linear-maps:exr:prescribed}: every subspace of a finite-dimensional
+        space $V$ is the kernel of some operator on $V$ and the image of some
+        operator on $V$ (\stars{2}).
+  \item \exr{linear-maps:exr:similar}: similar matrices have the same rank; the
+        converse is false, because
+        $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ and $I_2$ have rank $2$ and are
+        not similar (\stars{2}).
+\end{itemize}
 \end{essexercises}

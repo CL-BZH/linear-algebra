@@ -81,8 +81,8 @@ each \emph{positive} singular value. In the book they are completed to
 orthonormal bases of $V$ and $W$. Axler describes the completion after 7.73.
 
 \paragraph{Volume.} Axler defines volume by means of boxes, in an intuitive
-way, and shows that an invertible $T$ multiplies volume by the product of its
-singular values (7.111), without determinants.
+way, and shows for $\F=\R$ that an invertible $T$ multiplies volume by the
+product of its singular values (7.111), without determinants.
 
 The book has the factor $\abs{\det T}$
 (Theorem~\bookref{determinants:thm:volume}). The two agree: $\det(T^*T)$ is the
@@ -2009,12 +2009,12 @@ in $U$ and changes the sign of the component in $U^\perp$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.35]
-  \draw[bookaccent,very thick] (-1.0,-0.5)--(4.2,2.1)
+  \draw[bookaccent] (-1.0,-0.5)--(4.2,2.1)
     node[right=1pt] {\small$U$};
   \draw[black!55] (-0.6,1.2)--(0.7,-1.4) node[below=1pt] {\small$U^\perp$};
   \draw[->,>=latex,thick] (0,0)--(1.5,2.0);
   \node[above left=0pt] at (1.5,2.0) {\small$v=u+w$};
-  \draw[->,>=latex,bookaccent,thick] (0,0)--(2.0,1.0);
+  \draw[->,>=latex,bookaccent,very thick] (0,0)--(2.0,1.0);
   \node[bookaccent,right=0pt] at (2.2,0.76) {\small$u=Pv$};
   \draw[->,>=latex,bookexample,thick] (0,0)--(2.5,0.0);
   \node[bookexample,right=1pt] at (2.5,0.0) {\small$Sv=u-w$};
@@ -2023,8 +2023,9 @@ in $U$ and changes the sign of the component in $U^\perp$.
   \node at (-0.24,0.05) {\small$0$};
 \end{tikzpicture}
 \caption{The operator $S=2P-\id$ of Exercise~7D.5 in $\R^2$, where $P$ is the
-orthogonal projection onto the line $U$ (blue). The vector $Sv$ (orange) is the
-mirror image of $v$ (black) across $U$.}
+orthogonal projection onto the line $U$ (blue), and $u=Pv$ (blue arrow). The
+vector $Sv$ (orange) is the mirror image of $v$ (black) across $U$; the dashed
+line from $v$ to $Sv$ is orthogonal to $U$.}
 \label{ax7:fig:reflection}
 \end{figure}
 
@@ -3325,8 +3326,9 @@ By Axler 7.3, $T^*w=\inner wxu$. So
 Let $c=\frac{\norm x}{\norm u}\ge0$ and $Rv=c\inner vuu$. We show that $R$ is a
 positive square root of $T^*T$.
 
-\emph{$R$ is positive.} By Axler 7.3 with $x=cu$, $R^*w=\inner w{cu}u=c\inner
-wuu=Rw$. So $R$ is self-adjoint. Moreover
+\emph{$R$ is positive.} We have $Rv=\inner vu\,(cu)$. By Axler 7.3, with the
+vector $cu$ in place of $x$, $R^*w=\inner w{cu}u=c\inner wuu=Rw$, because $c$
+is real. So $R$ is self-adjoint. Moreover
 $\inner{Rv}v=c\inner vu\inner uv=c\abs{\inner vu}^2\ge0$.
 
 \emph{$R^2=T^*T$.} We have
@@ -3523,7 +3525,7 @@ Let $E$ be the ellipsoid of the statement, a subset of $(\Ker T)^\perp$
   \draw[->,>=latex,bookdef,very thick] (0,0)--(0,1);
   \node[bookexample] at (1.22,0.2) {\small$f_1$};
   \node[bookdef] at (0.24,1.16) {\small$f_2$};
-  \node[bookaccent] at (-1.02,-0.8) {\small$T(E)$};
+  \node[bookaccent] at (-1.18,-0.8) {\small$T(E)$};
   \node at (0,-1.8) {\small in $\Img T$};
 \end{tikzpicture}
 \caption{Exercise~7F.32 for $m=2$, $s_1=2$ and $s_2=0.8$. Left: the ellipse $E$

@@ -1095,8 +1095,8 @@ crossed at a right angle by the line $\R u$.
 Moreover, by Cauchy--Schwarz, $\varphi(v)=\inner vu\le\norm u$ for every unit
 vector $v$, and $\varphi\bigl(\frac u{\norm u}\bigr)=\norm u$. So among all
 unit vectors the form takes its largest value in the direction of $u$, and
-this value is $\norm u$. \Cref{inner:fig:riesz} shows this for a form on
-$\R^2$.
+this value is $\norm u$. \Cref{inner:fig:riesz} shows the vector $u$ and three
+level lines of a form on $\R^2$.
 
 \begin{figure}[H]
 \centering
@@ -1428,9 +1428,10 @@ $\norm{P_Uv}\le\norm v$ of orthogonal projections fails for this $P$. The
 orthogonal projection onto the same line is $P_U(x_1,x_2)=(x_1,0)$.
 \end{pitfall}
 
-When an orthonormal list is too short to be a basis, the coordinates
-$\inner v{e_k}$ do not give the whole vector $v$, only its projection. So
-they satisfy an inequality in place of Parseval's identity.
+When an orthonormal list is too short to be a basis, the numbers
+$\inner v{e_k}$ give only the projection of $v$ onto the span of the list, which
+is in general not $v$. So they satisfy an inequality in place of Parseval's
+identity.
 
 \begin{corollary}[Bessel's inequality]
 \label{inner:cor:bessel}
@@ -1914,8 +1915,8 @@ $W^\perp$.}
 
 \begin{exercise}[Ridge regression]
 \label{inner:exr:ridge}
-Let $A\in\R^{m\times n}$ and $\lambda>0$. Show that $A\tp A+\lambda I$ is
-invertible, and that $x=(A\tp A+\lambda I)^{-1}A\tp b$ minimises
+Let $A\in\R^{m\times n}$, $b\in\R^m$ and $\lambda>0$. Show that
+$A\tp A+\lambda I$ is invertible, and that $x=(A\tp A+\lambda I)^{-1}A\tp b$ minimises
 $\norm{Ax-b}^2+\lambda\norm x^2$.
 \hint{write the function as $\norm{\tilde Ax-\tilde b}^2$ with
 $\tilde A=\begin{bsmallmatrix}A\\\sqrt\lambda I\end{bsmallmatrix}$ and

@@ -17,15 +17,29 @@ $(0,1,1)$, $(1,1,1)$. There are $2\cdot2\cdot2=8$ of them.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:fp}
-(a) Write $r(n)$ for the remainder of the integer $n$ modulo $p$, so
-$a+b=r(a+b)$ and $ab=r(ab)$ in $\F_p$. If $n\equiv n'$ and $m\equiv m'$
-modulo $p$, then $n+m\equiv n'+m'$ and $nm\equiv n'm'$, because
-$(n+m)-(n'+m')=(n-n')+(m-m')$ and $nm-n'm'=n(m-m')+(n-n')m'$ are
-multiples of $p$. Hence each side of an identity in $\F_p$ is the
-remainder of the corresponding integer expression: for instance
-$(a+b)+c=r(r(a+b)+c)=r(a+b+c)$ and $a+(b+c)=r(a+b+c)$. So each of the
-identities (F1), (F2), (F5) of $\Z$ gives the same identity in $\F_p$. For
-(F3), $a+0=a$ and $a\cdot1=a$ for $0\le a<p$, and $1\ne0$.
+(a) Write $r(n)$ for the remainder of the integer $n$ in the division by
+$p$. For $a,b\in\F_p$, the sum of $a$ and $b$ computed in $\F_p$ is
+$r(a+b)$, and their product computed in $\F_p$ is $r(ab)$, where $a+b$ and
+$ab$ inside $r$ are the integer sum and product.
+
+If $n\equiv k$ and $m\equiv l$
+modulo $p$, then $n+m\equiv k+l$ and $nm\equiv kl$, because
+$(n+m)-(k+l)=(n-k)+(m-l)$ and $nm-kl=n(m-l)+(n-k)l$ are
+multiples of $p$. Since $r(n)\equiv n$, replacing an integer by its
+remainder inside a sum or a product does not change the remainder of the
+result. So, for $a,b,c\in\F_p$:
+
+(F1) $(a+b)+c$ computed in $\F_p$ is $r(r(a+b)+c)=r(a+b+c)$, and
+$a+(b+c)$ is $r(a+r(b+c))=r(a+b+c)$; $(ab)c$ is $r(r(ab)\,c)=r(abc)$, and
+$a(bc)$ is $r(a\,r(bc))=r(abc)$.
+
+(F2) $r(a+b)=r(b+a)$ and $r(ab)=r(ba)$.
+
+(F3) For $0\le a<p$, $r(a+0)=a$ and $r(a\cdot1)=a$; and $0\ne1$ are two
+elements of $\F_p$, since $p\ge2$.
+
+(F5) $a(b+c)$ computed in $\F_p$ is $r(a\,r(b+c))=r(ab+ac)$, and $ab+ac$ is
+$r(r(ab)+r(ac))=r(ab+ac)$.
 
 (b) \emph{Additive inverses.} $-0=0$, and for $0<a<p$ the remainder of
 $a+(p-a)=p$ is $0$, so $-a=p-a$.
@@ -79,13 +93,9 @@ We use the subspace test
 
 (a) A subspace: the zero sequence converges, and if $x_n\to x$ and
 $y_n\to y$ then $x_n+y_n\to x+y$ and $ax_n\to ax$ (limit laws,
-\realanbook{}, Chapter~3).
+\realanbook{}, Theorem~3.10).
 
 (b) Not a subspace: the zero sequence does not converge to $1$.
-
-(b$'$) A subspace: the zero sequence converges to $0$, and if $x_n\to0$ and
-$y_n\to0$ then $x_n+y_n\to0+0=0$ and $ax_n\to a\cdot0=0$ (the same limit
-laws).
 
 (c) A subspace: the zero sequence has no non-zero term. If $x_n=0$ for
 $n>N$ and $y_n=0$ for $n>M$, then $x_n+y_n=0$ and $ax_n=0$ for
@@ -97,6 +107,10 @@ all $n$, then $\abs{x_n+y_n}\le A+B$ and $\abs{ax_n}\le\abs aA$.
 (e) A subspace: the zero sequence satisfies the relation, and if $x$ and
 $y$ do, then $x_{n+2}+y_{n+2}=(x_{n+1}+y_{n+1})+(x_n+y_n)$ and
 $ax_{n+2}=ax_{n+1}+ax_n$.
+
+(f) A subspace: the zero sequence converges to $0$, and if $x_n\to0$ and
+$y_n\to0$ then $x_n+y_n\to0+0=0$ and $ax_n\to a\cdot0=0$ (the limit laws
+of (a)).
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:union}
@@ -131,7 +145,12 @@ and they work:
   au_1+bw_1=\frac{u_1v_1w_2-u_1v_2w_1+u_1v_2w_1-u_2v_1w_1}d
   =\frac{v_1(u_1w_2-u_2w_1)}d=v_1,
 \]
-and similarly $au_2+bw_2=v_2$. Hence $v=au+bw\in U$ for every
+and
+\[
+  au_2+bw_2=\frac{u_2v_1w_2-u_2v_2w_1+u_1v_2w_2-u_2v_1w_2}d
+  =\frac{v_2(u_1w_2-u_2w_1)}d=v_2 .
+\]
+Hence $v=au+bw\in U$ for every
 $v\in\R^2$, and $U=\R^2$.
 
 (c) The sets $\{0\}$, the lines through $0$ and $\R^2$ are subspaces
@@ -213,7 +232,8 @@ $U_1+\dots+U_m$ is direct.
 
 (b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$. They
 meet pairwise only at $0$: $(t,0)=(0,s)$ forces $t=s=0$; $(t,0)=(s,s)$
-forces $s=0=t$; $(0,t)=(s,s)$ likewise. But
+forces $s=0$ (second entries), then $t=0$; $(0,t)=(s,s)$ forces $s=0$
+(first entries), then $t=0$. But
 $(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$ has two decompositions. In
 terms of (a): $U_1+U_2=\R^2$, since $(x_1,x_2)=(x_1,0)+(0,x_2)$, and
 $(U_1+U_2)\cap U_3=U_3\ne\{0\}$.

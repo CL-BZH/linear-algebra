@@ -21,13 +21,17 @@ $\Q$, $\R$ and $\C$ are fields, and so is $\F_2=\{0,1\}$ with $1+1=0$; $\Z$
 is not a field, as $2$ has no inverse in $\Z$.
 \end{essex}
 
-\begin{essdef}[2]{The complex numbers}{vector-spaces:par:complex}
+\begin{essdef}[2]{The complex numbers}{vector-spaces:def:complex}
 $\C=\R^2$ with $(a,b)+(c,d)=(a+c,b+d)$ and $(a,b)(c,d)=(ac-bd,ad+bc)$; with
 $i=(0,1)$, $i^2=-1$ and every $z$ is $a+bi$ ($a,b\in\R$). The conjugate is
-$\conj z=a-bi$ and the modulus $\abs z=\sqrt{a^2+b^2}=\sqrt{z\conj z}$; for
-$z\ne0$, $z^{-1}=\conj z/\abs z^2$. Rules: $\conj{z+w}=\conj z+\conj w$,
-$\conj{zw}=\conj z\,\conj w$, $\abs{zw}=\abs z\abs w$,
-$\abs{z+w}\le\abs z+\abs w$.
+$\conj z=a-bi$ and the modulus $\abs z=\sqrt{a^2+b^2}=\sqrt{z\conj z}$.
+
+$\C$ is a field, and $z^{-1}=\conj z/\abs z^2$ for $z\ne0$
+(\bk{vector-spaces:prop:complex-field}).
+
+Rules, for $z,w\in\C$: $\conj{z+w}=\conj z+\conj w$,
+$\conj{zw}=\conj z\,\conj w$, $\abs{zw}=\abs z\,\abs w$,
+$\abs{z+w}\le\abs z+\abs w$ (\bk{vector-spaces:prop:conjugate}).
 \end{essdef}
 
 \begin{essdef}[3]{Vector space}{vector-spaces:def:vector-space}
@@ -43,6 +47,8 @@ $(a+b)v=av+bv$.
 In a vector space $V$ over $\F$: the zero vector and the opposite $-v$ of
 each $v$ are unique; $0v=0$ and $a0=0$; $(-1)v=-v$; and if $av=0$, then
 $a=0$ or $v=0$.
+
+If $u+w=v+w$, then $u=v$ (\bk{vector-spaces:prop:cancellation}).
 \end{essthm}
 
 \begin{essex}[2]{The standard examples}{vector-spaces:ex:functions}
@@ -106,7 +112,10 @@ $\spn(\emptyset)=\{0\}$. A list or set spans $V$ if its span is $V$.
 \begin{essthm}[2]{The span is the smallest subspace}{vector-spaces:prop:span-smallest}
 For a subset $S$ of a vector space $V$, $\spn(S)$ is a subspace of $V$ that
 contains $S$, and it is contained in every subspace of $V$ that contains
-$S$.
+$S$. The same holds for a list of vectors in place of $S$.
+
+Two lists have the same span if and only if every vector of each list is a
+linear combination of the other list (\bk{vector-spaces:cor:compare-spans}).
 \end{essthm}
 
 \begin{essdef}[2]{Sum of subspaces}{vector-spaces:def:sum}
@@ -191,7 +200,7 @@ For $f=\exp$, this gives $\cosh$ and $\sinh$.
         direct sum of the symmetric and the antisymmetric ones when
         $2\ne0$ in $\F$, but not over $\F_2$ (\stars{2}).
   \item \exr{vector-spaces:exr:three}: a sum of subspaces $U_1,\dots,U_m$ of a
-        vector space is direct iff $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for
+        vector space is direct if and only if $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for
         every $k$; pairwise trivial intersections are not enough (\stars{2}).
 \end{tight}
 \end{essexercises}

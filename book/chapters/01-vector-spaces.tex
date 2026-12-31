@@ -49,14 +49,14 @@ distinct elements $0$ and $1$ such that, for all $a,b,c\in\F$:
         $a^{-1}\in\F$ with $aa^{-1}=1$ (inverses);
   \item $a(b+c)=ab+ac$ (distributivity).
 \end{enumerate}
-We write $a-b=a+(-b)$ and $\frac ab=ab^{-1}$. The elements of $\F$ are
+We write $a-b=a+(-b)$ and, for $b\ne0$, $\frac ab=ab^{-1}$. The elements of $\F$ are
 called \emph{scalars}.
 \end{definition}
 
 The rules of algebra follow from these axioms: $0$, $1$, $-a$ and $a^{-1}$
 are unique, $0\cdot a=0$, $(-1)a=-a$, and $ab=0$ implies $a=0$ or $b=0$.
 The proofs, which use only (F1)--(F5), are in \realanbook{}
-(Proposition ``Rules of algebra'' of Chapter~1); we use these rules
+(Proposition~1.4, ``Rules of algebra''); we use these rules
 freely.
 
 \begin{example}[Fields]
@@ -66,7 +66,7 @@ $\C$, with their usual operations, are fields (for $\C$, see ``The
 complex numbers'' below). The integers $\Z$ are not:
 $2$ has no inverse in $\Z$.
 
-The smallest field has two elements. Let $\F_2=\{0,1\}$, with the tables
+Since $0\ne1$, a field has at least two elements, and two are enough. Let $\F_2=\{0,1\}$, with the tables
 \[
   \begin{array}{c|cc}
     + & 0 & 1\\\hline 0 & 0 & 1\\ 1 & 1 & 0
@@ -102,32 +102,57 @@ form a field $\F_p$ (\cref{vector-spaces:exr:fp}).
 \paragraph{The complex numbers.}\pagelabel{vector-spaces:par:complex}
 The field $\C$ is needed for eigenvalues (\cref{ch:eigen} on) and
 for complex inner products (\cref{ch:inner} on). Here are its definition
-and the facts this book uses. As a set, $\C=\R^2$, the pairs $(a,b)$ of
-real numbers, with the operations
+and the facts this book uses.
+
+\begin{definition}[Complex numbers]
+\label{vector-spaces:def:complex}
+The set of \emph{complex numbers} is $\C=\R^2$, the set of the pairs
+$(a,b)$ of real numbers, with the operations
 \[
   (a,b)+(c,d)=(a+c,\,b+d),\qquad (a,b)(c,d)=(ac-bd,\,ad+bc).
 \]
+For $z=(a,b)\in\C$, the real numbers $\operatorname{Re}z=a$ and
+$\operatorname{Im}z=b$ are the \emph{real part} and the \emph{imaginary
+part} of $z$; the complex number $\conj z=(a,-b)$ is the \emph{conjugate}
+of $z$, and the real number $\abs z=\sqrt{a^2+b^2}$ is its \emph{modulus}.
+\end{definition}
+
 The pairs $(a,0)$ add and multiply like the real numbers $a$:
 $(a,0)+(c,0)=(a+c,0)$ and $(a,0)(c,0)=(ac-0\cdot0,\,a\cdot0+0\cdot c)
 =(ac,0)$. So we write $a$ for $(a,0)$ and regard $\R$ as a subset of $\C$.
+
 Let $i=(0,1)$. Then $i^2=(0\cdot0-1\cdot1,\,0\cdot1+1\cdot0)=(-1,0)=-1$,
 and $(b,0)(0,1)=(b\cdot0-0\cdot1,\,b\cdot1+0\cdot0)=(0,b)$, so
-$(a,b)=(a,0)+(0,b)=a+bi$. Every complex number is therefore written in one
-way as $z=a+bi$ with $a,b\in\R$; $a=\operatorname{Re}z$ is its \emph{real
-part} and $b=\operatorname{Im}z$ its \emph{imaginary part}. A product is
+$(a,b)=(a,0)+(0,b)=a+bi$.
+
+Every complex number is therefore written in one
+way as $z=a+bi$ with $a,b\in\R$, where $a=\operatorname{Re}z$ and
+$b=\operatorname{Im}z$; and $\conj z=a-bi$. A product is
 computed by expanding and replacing $i^2$ by $-1$:
 $(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i$, which is the formula
-above.
+of the definition.
 
-\emph{$\C$ is a field.} Write $z=(a,b)$, $w=(c,d)$, $u=(e,f)$.
+\begin{proposition}[$\C$ is a field]
+\label{vector-spaces:prop:complex-field}
+With the operations of \cref{vector-spaces:def:complex}, $0=(0,0)$ and
+$1=(1,0)$, the set $\C$ is a field. The inverse of $z=a+bi\ne0$ is
+\[
+  z^{-1}=\frac{\conj z}{a^2+b^2}
+  =\frac a{a^2+b^2}-\frac b{a^2+b^2}\,i .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $z=(a,b)$, $w=(c,d)$, $u=(e,f)$. The two elements $0=(0,0)$ and
+$1=(1,0)$ are distinct.
 \begin{itemize}
   \item The addition is that of $\R^2$, coordinate by coordinate, so its
         part of (F1)--(F4) follows from the same rules in $\R$, with
-        $0=(0,0)$ and $-(a,b)=(-a,-b)$.
+        $-(a,b)=(-a,-b)$.
   \item Commutativity of the product: $wz=(ca-db,\,cb+da)$, which is
         $zw=(ac-bd,\,ad+bc)$ since real multiplication is commutative.
   \item Neutral element: $(a,b)(1,0)=(a\cdot1-b\cdot0,\,a\cdot0+b\cdot1)
-        =(a,b)$, so $1=(1,0)$ is neutral.
+        =(a,b)$.
   \item Associativity of the product: expanding,
         \begin{align*}
           (zw)u&=(ac-bd,\,ad+bc)(e,f)\\
@@ -140,20 +165,22 @@ above.
         and the two results have the same terms.
   \item Distributivity: $z(w+u)=\bigl(a(c+e)-b(d+f),\;a(d+f)+b(c+e)\bigr)
         =(ac-bd,\,ad+bc)+(ae-bf,\,af+be)=zw+zu$.
-  \item Inverses: the \emph{conjugate} of $z=a+bi$ is $\conj z=a-bi$, and
-        $z\conj z=(a+bi)(a-bi)=a^2-abi+abi-b^2i^2=a^2+b^2$. This is a real
-        number, positive unless $a=b=0$. So, for $z\ne0$,
-        \[
-          z^{-1}=\frac{\conj z}{a^2+b^2}
-          =\frac a{a^2+b^2}-\frac b{a^2+b^2}\,i,
-        \]
-        because $z\cdot\frac{\conj z}{a^2+b^2}=\frac{a^2+b^2}{a^2+b^2}=1$.
+  \item Inverses: $z\conj z=(a,b)(a,-b)
+        =\bigl(a\cdot a-b(-b),\;a(-b)+ba\bigr)=(a^2+b^2,\,0)=a^2+b^2$.
+        This is a real number, positive unless $a=b=0$. So, for $z\ne0$,
+        the product of $z$ and $\frac1{a^2+b^2}\,\conj z$ is
+        $\frac{a^2+b^2}{a^2+b^2}=1$: the number $\frac1{a^2+b^2}\,\conj z$
+        is the inverse of $z$.\qedhere
 \end{itemize}
+\end{proof}
 
-\emph{Conjugate and modulus.} The \emph{modulus} of $z=a+bi$ is
-$\abs z=\sqrt{a^2+b^2}=\sqrt{z\conj z}$, the length of the vector $(a,b)$
-of $\R^2$; the conjugate $\conj z$ is the reflection of $z$ in the real
-axis (\cref{vector-spaces:fig:complex}).
+For instance, $(1+2i)^{-1}=\frac{1-2i}{1^2+2^2}=\frac15-\frac25i$; indeed
+$(1+2i)(1-2i)=1+4=5$.
+
+\Needspace{18\baselineskip}
+The modulus $\abs z=\sqrt{a^2+b^2}$ of $z=a+bi$ is the length of the
+vector $(a,b)$ of $\R^2$; the conjugate $\conj z$ is the reflection of $z$
+in the real axis (\cref{vector-spaces:fig:complex}).
 
 \begin{figure}[H]
 \centering
@@ -182,29 +209,53 @@ marked on the imaginary axis.}
 \label{vector-spaces:fig:complex}
 \end{figure}
 
-For $z=a+bi$ and $w=c+di$:
-\begin{enumerate}[label=(\roman*)]
-  \item $\conj{z+w}=\conj z+\conj w$ and $\conj{zw}=\conj z\,\conj w$. The
-        first is $(a+c)-(b+d)i$ on both sides. For the second,
-        $zw=(ac-bd)+(ad+bc)i$, so $\conj{zw}=(ac-bd)-(ad+bc)i$, and
-        $\conj z\,\conj w=(a-bi)(c-di)=(ac-bd)+(-ad-bc)i$.
-  \item $\conj{\conj z}=z$; $\conj z=z$ if and only if $b=0$, that is,
-        $z\in\R$; $\operatorname{Re}z=\frac12(z+\conj z)$ and
+\begin{proposition}[Rules for the conjugate and the modulus]
+\label{vector-spaces:prop:conjugate}
+Let $z,w\in\C$.
+\begin{enumerate}
+  \item $\conj{z+w}=\conj z+\conj w$ and $\conj{zw}=\conj z\,\conj w$.
+  \item $\conj{\conj z}=z$; $\conj z=z$ if and only if $z\in\R$;
+        $\operatorname{Re}z=\frac12(z+\conj z)$ and
         $\operatorname{Im}z=\frac1{2i}(z-\conj z)$.
-  \item $\abs{zw}=\abs z\,\abs w$. By (i) and commutativity,
-        $\abs{zw}^2=zw\,\conj{zw}=(z\conj z)(w\conj w)=\abs z^2\abs w^2$;
-        both moduli are non-negative, so take square roots.
-  \item $\abs{\operatorname{Re}z}\le\abs z$, since $a^2\le a^2+b^2$; and
-        $\abs{\conj z}=\abs z$.
-  \item $\abs{z+w}\le\abs z+\abs w$ (triangle inequality). By (i),
-        $\abs{z+w}^2=(z+w)(\conj z+\conj w)=\abs z^2+z\conj w+\conj zw
-        +\abs w^2$. By (i) and (ii), $\conj zw=\conj{z\conj w}$, so
-        $z\conj w+\conj zw=2\operatorname{Re}(z\conj w)$, and by (iv) and
-        (iii), $2\operatorname{Re}(z\conj w)\le2\abs{z\conj w}
-        =2\abs z\,\abs w$. Hence $\abs{z+w}^2\le(\abs z+\abs w)^2$; both
-        sides of (v) are non-negative, so (v) holds.
+  \item $z\conj z=\abs z^2$, $\abs{\conj z}=\abs z$,
+        $\abs{zw}=\abs z\,\abs w$, and $\abs z=0$ if and only if $z=0$.
+  \item $\abs{\operatorname{Re}z}\le\abs z$ and
+        $\abs{\operatorname{Im}z}\le\abs z$.
+  \item $\abs{z+w}\le\abs z+\abs w$ (triangle inequality).
 \end{enumerate}
+\end{proposition}
 
+\begin{proof}
+Write $z=a+bi$ and $w=c+di$ with $a,b,c,d\in\R$.
+
+(i) Both sides of the first equality are $(a+c)-(b+d)i$. For the second,
+$zw=(ac-bd)+(ad+bc)i$, so $\conj{zw}=(ac-bd)-(ad+bc)i$, and
+$\conj z\,\conj w=(a-bi)(c-di)=(ac-bd)+(-ad-bc)i$, which is the same
+number.
+
+(ii) $\conj{\conj z}=a-(-b)i=z$. The equality $\conj z=z$ means $-b=b$,
+that is $b=0$, that is $z=a\in\R$. Finally $z+\conj z=2a$ and
+$z-\conj z=2bi$.
+
+(iii) The equality $z\conj z=a^2+b^2=\abs z^2$ was computed in the proof
+of \cref{vector-spaces:prop:complex-field}, and
+$\abs{\conj z}=\sqrt{a^2+(-b)^2}=\abs z$. By (i) and commutativity,
+$\abs{zw}^2=zw\,\conj{zw}=(z\conj z)(w\conj w)=\abs z^2\abs w^2$;
+the numbers $\abs{zw}$ and $\abs z\,\abs w$ are non-negative and have the
+same square, so they are equal. Finally $a^2+b^2=0$ only for $a=b=0$.
+
+(iv) $a^2\le a^2+b^2$ and $b^2\le a^2+b^2$; take square roots.
+
+(v) By (iii) and (i),
+\[
+  \abs{z+w}^2=(z+w)(\conj z+\conj w)=\abs z^2+z\conj w+\conj zw+\abs w^2 .
+\]
+By (i) and (ii), $\conj zw=\conj{z\conj w}$, so
+$z\conj w+\conj zw=2\operatorname{Re}(z\conj w)$; and by (iv) and (iii),
+$2\operatorname{Re}(z\conj w)\le2\abs{z\conj w}=2\abs z\,\abs w$. Hence
+$\abs{z+w}^2\le\abs z^2+2\abs z\,\abs w+\abs w^2=(\abs z+\abs w)^2$; both
+$\abs{z+w}$ and $\abs z+\abs w$ are non-negative, so (v) holds.
+\end{proof}
 
 In a field we write $2=1+1$, $3=1+1+1$, and so on. In $\F_2$ we have
 $2=0$, so ``dividing by $2$'' is impossible there. A few results of this
@@ -216,8 +267,9 @@ they say so.
 \label{vector-spaces:rem:which-field}
 Everything in Chapters~\ref{ch:vector-spaces}--\ref{ch:jordan} and
 \ref{ch:forms}--\ref{ch:computation} works over an arbitrary field $\F$,
-with a few results that need $\F=\C$ (or, more generally, that every
-polynomial splits) and say so. Inner products (Chapters~\ref{ch:inner}
+with a few results that need more and say so: $\F=\C$ (or, more
+generally, a field over which every polynomial splits), $\F=\R$, or
+$2\ne0$ in $\F$. Inner products (Chapters~\ref{ch:inner}
 to~\ref{ch:svd}) need $\F=\R$ or $\F=\C$; there we write $\K$ for the
 field. A reader who prefers may take $\F=\R$ or $\C$ throughout: nothing
 in the arguments changes, and the pictures are drawn in $\R^2$ and
@@ -263,12 +315,14 @@ $\R$, a
 
 \Needspace{22\baselineskip}
 In $\R^2$ an element $x=(x_1,x_2)$ is drawn as the arrow from the origin to
-the point $(x_1,x_2)$. The sum $x+y$ is then the diagonal of the
-parallelogram built on $x$ and $y$, and $ax$ is the arrow $x$ stretched by
-the factor $a$, reversed when $a<0$ (\cref{vector-spaces:fig:addition}).
+the point $(x_1,x_2)$. When $x$ and $y$ are not on one line through the
+origin, the sum $x+y$ is the diagonal of the
+parallelogram built on $x$ and $y$; and $ax$ is the arrow $x$ with its
+length multiplied by $\abs a$, reversed when $a<0$
+(\cref{vector-spaces:fig:addition}).
 
 \begin{figure}[H]
-\centering
+\noindent
 \begin{tikzpicture}[scale=1.1,>=Stealth]
   \draw[->,gray] (-0.5,0) -- (4.6,0) node[right] {$x_1$};
   \draw[->,gray] (0,-0.5) -- (0,3.4) node[above] {$x_2$};
@@ -280,15 +334,15 @@ the factor $a$, reversed when $a<0$ (\cref{vector-spaces:fig:addition}).
   \draw[->,very thick,red!70!black] (0,0) -- (4,3)
     node[above right] {$x+y$};
   \fill (0,0) circle (1.2pt) node[below left] {$0$};
-  \begin{scope}[xshift=6.3cm]
-    \draw[->,gray] (-2.2,0) -- (3.4,0) node[right] {$x_1$};
-    \draw[->,gray] (0,-1.4) -- (0,2.1) node[above] {$x_2$};
-    \draw[->,very thick,orange!80!black] (0,0) -- (3,1.5)
-      node[above] {$\tfrac32x$};
-    \draw[->,very thick,blue!70!black] (0,0) -- (2,1) node[below right] {$x$};
-    \draw[->,very thick,violet] (0,0) -- (-2,-1) node[below left] {$-x$};
-    \fill (0,0) circle (1.2pt);
-  \end{scope}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->,gray] (-2.2,0) -- (3.4,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.4) -- (0,2.1) node[above] {$x_2$};
+  \draw[->,very thick,orange!80!black] (0,0) -- (3,1.5)
+    node[above] {$\tfrac32x$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (2,1) node[below right] {$x$};
+  \draw[->,very thick,violet] (0,0) -- (-2,-1) node[below left] {$-x$};
+  \fill (0,0) circle (1.2pt) node[below right] {$0$};
 \end{tikzpicture}
 \caption{Left: the sum of $x=(3,1)$ and $y=(1,2)$ in $\R^2$ is the
 diagonal $x+y=(4,3)$ of the parallelogram built on $x$ and $y$. Right:
@@ -320,13 +374,13 @@ Let $V$ be a vector space over $\F$, $v\in V$ and $a\in\F$.
 \end{proposition}
 
 \begin{proof}
-(i) If $0$ and $0'$ both satisfy (V2), then $0'=0'+0=0+0'=0$, using (V2)
-for $0$, then commutativity (V1), then (V2) for $0'$. If $v+w=0$ and
-$v+w'=0$, then
+(i) If $0$ and $z$ both satisfy (V2), then $z=z+0=0+z=0$, using (V2)
+for $0$, then commutativity (V1), then (V2) for $z$. If $v+w=0$ and
+$v+x=0$ with $w,x\in V$, then
 \[
-  w=w+0=w+(v+w')=(w+v)+w'=0+w'=w',
+  w=w+0=w+(v+x)=(w+v)+x=0+x=x,
 \]
-using (V1) for $w+v=v+w=0$ and for $0+w'=w'+0=w'$.
+using (V1) for $w+v=v+w=0$ and for $0+x=x+0=x$.
 
 (ii) By distributivity (V5), $0v=(0+0)v=0v+0v$. Let $w=-(0v)$ be the
 opposite of the vector $0v$, so that $0v+w=0$. Adding $w$ to both sides
@@ -334,8 +388,8 @@ of $0v=0v+0v$ and using associativity (V1),
 \[
   0=0v+w=(0v+0v)+w=0v+(0v+w)=0v+0=0v.
 \]
-In the same way, $a0=a(0+0)=a0+a0$ by (V2) and (V5); adding $w'=-(a0)$ to
-both sides, $0=a0+w'=(a0+a0)+w'=a0+(a0+w')=a0+0=a0$.
+In the same way, $a0=a(0+0)=a0+a0$ by (V2) and (V5); adding $x=-(a0)$ to
+both sides, $0=a0+x=(a0+a0)+x=a0+(a0+x)=a0+0=a0$.
 
 (iii) By (V4), (V5) and (ii), $v+(-1)v=1v+(-1)v=(1+(-1))v=0v=0$, so
 $(-1)v$ is the vector $w$ of (V3), which is $-v$ by (i).
@@ -346,24 +400,38 @@ $v=1v=(a^{-1}a)v=a^{-1}(av)=a^{-1}0=0$.
 
 Two consequences of these rules are used all the time, without mention.
 
-\emph{Cancellation.} If $u+w=v+w$, then $u=v$: adding $-w$ to both sides,
+\begin{proposition}[Cancellation and signs]
+\label{vector-spaces:prop:cancellation}
+Let $V$ be a vector space over $\F$, $u,v,w\in V$ and $a,b\in\F$.
+\begin{enumerate}
+  \item If $u+w=v+w$, then $u=v$.
+  \item $(-a)v=-(av)=a(-v)$. In particular $a(u-v)=au-av$ and
+        $(a-b)v=av-bv$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Adding $-w$ to both sides,
 \begin{align*}
   u=u+0=u+(w+(-w))&=(u+w)+(-w)\\
   &=(v+w)+(-w)=v+(w+(-w))=v+0=v.
 \end{align*}
 
-\emph{Signs.} For $a\in\F$ and $v\in V$, $(-a)v=-(av)=a(-v)$. By (V5) and
-(ii), $av+(-a)v=(a+(-a))v=0v=0$ and $av+a(-v)=a(v+(-v))=a0=0$; so
+(ii) By (V5) and \cref{vector-spaces:prop:rules}(ii),
+$av+(-a)v=(a+(-a))v=0v=0$ and $av+a(-v)=a(v+(-v))=a0=0$. So
 $(-a)v$ and $a(-v)$ are both the opposite of $av$, which is unique by
-(i). In particular $a(u-v)=au+a(-v)=au-av$ and
+\cref{vector-spaces:prop:rules}(i). Hence $a(u-v)=au+a(-v)=au-av$ and
 $(a-b)v=av+(-b)v=av-bv$.
+\end{proof}
 
 \begin{pitfall}[The zero vector is not always a list of zeros]
 The symbol $0$ in (V2) names whatever element of $V$ is neutral for the
 addition of $V$. On the set $V=(0,\infty)$ of positive real numbers,
 define a new addition $u\boxplus v=uv$ (the usual product) and a new
 scalar multiplication $a\boxdot v=v^a$ for $a\in\R$. All of (V1)--(V5)
-hold:
+hold, by the rules $v^{a+b}=v^av^b$, $(v^b)^a=v^{ab}$ and
+$(uv)^a=u^av^a$ for real powers of positive numbers (\realanbook{},
+Proposition~10.11):
 $u\boxplus(v\boxplus w)=uvw=(u\boxplus v)\boxplus w$ and
 $u\boxplus v=uv=vu=v\boxplus u$;
 $v\boxplus1=v\cdot1=v$, so the zero vector is the number $1$;
@@ -374,8 +442,8 @@ $a\boxdot(u\boxplus v)=(uv)^a=u^av^a=(a\boxdot u)\boxplus(a\boxdot v)$
 and $(a+b)\boxdot v=v^{a+b}=v^av^b=(a\boxdot v)\boxplus(b\boxdot v)$. So
 $(0,\infty)$ is a real vector space whose zero vector is $1$; the number
 $0$ is not even an element of $V$. \Cref{vector-spaces:prop:rules} holds
-there as everywhere: (ii) reads $v^0=1$ and $1^a=1$, and (iii) reads
-$v^{-1}=\frac1v$.
+there as everywhere: (ii) reads $v^0=1$ and $1^a=1$, (iii) reads
+$v^{-1}=\frac1v$, and (iv) says that $v^a=1$ only if $a=0$ or $v=1$.
 \end{pitfall}
 
 \begin{example}[Spaces of functions]
@@ -466,8 +534,9 @@ different, and we shall see that their dimensions are $1$ and $2$.
 % =====================================================================
 
 Most vector spaces in practice are found inside a bigger one: the
-polynomials inside all functions, the solutions of a linear system inside
-$\F^n$.
+polynomials inside all functions, the solutions of a homogeneous linear
+system inside $\F^n$. From here to the end of the chapter, $V$ is a vector
+space over $\F$.
 
 \begin{definition}[Subspace]
 \label{vector-spaces:def:subspace}
@@ -477,7 +546,8 @@ sums and scalar multiples of elements of $U$ are in $U$, and $U$ with these
 operations satisfies (V1)--(V5).
 \end{definition}
 
-Checking (V1)--(V5) for $U$ is unnecessary: they are inherited from $V$.
+It is not necessary to check all of (V1)--(V5) for $U$: three simple
+conditions are enough, and the axioms then follow from those of $V$.
 
 \begin{proposition}[Subspace test]
 \label{vector-spaces:prop:subspace-test}
@@ -512,13 +582,19 @@ particular for those of $U$. (V2) holds in $U$ because $0\in U$ by (i). For
 present statement. So the opposite of $u$ lies in $U$.
 \end{proof}
 
+\begin{remark}[Two variants of the test]
+\label{vector-spaces:rem:test-variants}
 Under (iii), condition (i) can be replaced by ``$U\ne\emptyset$'': if
 $u\in U$, then $0=0u\in U$ by (iii). Condition (i) is stated with $0$
-because checking $0\in U$ is the fastest way to see that a set is
-\emph{not} a subspace. A subspace is also closed under subtraction and
-under linear combinations: for $u,w\in U$ and $a,b\in\F$, $au\in U$ and
-$bw\in U$ by (iii), so $au+bw\in U$ by (ii); with $a=1$, $b=-1$ this is
-$u-w\in U$.
+because checking $0\in U$ is often the quickest way to see that a set is
+\emph{not} a subspace.
+
+Conditions (ii) and (iii) together say that $au+bw\in U$ for all
+$u,w\in U$ and $a,b\in\F$. Indeed $au\in U$ and
+$bw\in U$ by (iii), so $au+bw\in U$ by (ii); conversely, $a=b=1$ gives
+(ii) and $b=0$ gives (iii). With $a=1$ and $b=-1$: a subspace is also
+closed under subtraction, $u-w\in U$.
+\end{remark}
 
 \begin{example}[Subspaces]
 \label{vector-spaces:ex:subspaces}
@@ -537,9 +613,9 @@ $u-w\in U$.
   \draw[very thick,blue!70!black] (-2.2,-1.1) -- (2.4,1.2)
     node[right] {$L$};
   \draw[very thick,red!70!black,dashed] (-2.2,-0.1) -- (2.0,2.0)
-    node[right] {$L'$};
+    node[right] {$M$};
   \draw[->,thick] (0,0) -- (1.6,0.8) node[below right] {$a$};
-  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+  \fill (0,0) circle (1.3pt) node[below right] {$0$};
   % right: R^3 with a plane and a line through 0
   \begin{scope}[xshift=6.5cm,y={(0cm,1cm)},x={(1cm,0cm)},
       z={(-0.45cm,-0.35cm)}]
@@ -556,7 +632,8 @@ $u-w\in U$.
   \end{scope}
 \end{tikzpicture}
 \captionof{figure}{Left: in $\R^2$ the line $L$ through $0$ spanned by
-$a$ is a subspace; the parallel line $L'$ is not ($0\notin L'$). Right:
+$a$ (blue) is a subspace; the parallel line $M$ (red) is not
+($0\notin M$). Right:
 in $\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
 \label{vector-spaces:fig:subspaces}
 \end{figurehere}
@@ -565,15 +642,17 @@ in $\R^3$ the plane $P$ and the line $\ell$ through $0$ are subspaces.}
         $U=\{x\in\F^n: a_1x_1+\dots+a_nx_n=0\}$ is a subspace of $\F^n$:
         it contains $0$, and if $x,y\in U$ and $c\in\F$, then
         $\sum_ka_k(x_k+y_k)=\sum_ka_kx_k+\sum_ka_ky_k=0$ and
-        $\sum_ka_k(cx_k)=c\sum_ka_kx_k=0$. In $\R^3$, with $a\ne0$, this
+        $\sum_ka_k(cx_k)=c\sum_ka_kx_k=0$. In $\R^3$, when
+        $a_1,a_2,a_3$ are not all $0$, this
         is a plane through the origin. The set where
         $a_1x_1+\dots+a_nx_n=1$ is not a subspace: it does not contain
         $0$.
   \item The continuous functions $[0,1]\to\R$ form a subspace $C[0,1]$ of
         $\R^{[0,1]}$: the zero function is continuous, and sums and
-        multiples of continuous functions are continuous (\realanbook{}, Chapter~6). The differentiable functions on $(0,1)$
+        multiples of continuous functions are continuous (\realanbook{},
+        Proposition~6.14). The differentiable functions on $(0,1)$
         form a subspace of $\R^{(0,1)}$, for the same reason
-        (\realanbook{}, Chapter~7).
+        (\realanbook{}, Theorem~7.6).
   \item In $\R^\infty$, the convergent sequences form a subspace, and so
         do the sequences that converge to $0$: the zero sequence converges
         to $0$, and sums and multiples of convergent sequences converge, to
@@ -663,6 +742,13 @@ hence $u+w\in U_i$ and $au\in U_i$, because $U_i$ is a subspace; so
 $u+w\in U$ and $au\in U$.
 \end{proof}
 
+For example, a homogeneous linear system asks for the $x\in\F^n$ that
+satisfy several equations $a_1x_1+\dots+a_nx_n=0$ at the same time. The
+solutions of each equation form a subspace of $\F^n$
+(\cref{vector-spaces:ex:subspaces}(iii)), and the solutions of the system
+are the vectors common to all of them; hence they form a subspace of
+$\F^n$.
+
 The union of two subspaces is in general not a subspace: the union of the
 two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$
 (\cref{vector-spaces:fig:not-subspaces}, left).
@@ -670,6 +756,14 @@ two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$
 subspace only when one of $U_1$, $U_2$ contains the other. The smallest
 subspace that contains both is their \emph{sum}
 (\cref{vector-spaces:sec:sums}).
+
+This is about two subspaces. A union of three can be a subspace although
+none of the three contains another: the space $\F_2^2$ has the four vectors
+$0$, $(1,0)$, $(0,1)$, $(1,1)$, so
+\[
+  \F_2^2=\{0,(1,0)\}\cup\{0,(0,1)\}\cup\{0,(1,1)\},
+\]
+the union of three subspaces.
 
 % =====================================================================
 \section{Linear combinations and span}
@@ -724,25 +818,58 @@ $\spn(S)$ is a subspace.
 \emph{Step 3: minimality.} Let $U$ be a subspace with $S\subseteq U$, and
 let $a_1s_1+\dots+a_ms_m$ be a linear combination of elements of $S$. Each
 $a_ks_k$ is in $U$ (closed under scalar multiplication), and so is their
-sum (closed under addition, applied $m-1$ times). So $\spn(S)\subseteq U$.
+sum (closed under addition, applied $m-1$ times; for $m=0$ the sum is
+$0\in U$). So $\spn(S)\subseteq U$.
 
-The span of a list is the span of the set of its entries, so the same
-holds for lists.
+\emph{Step 4: lists.} Let $S$ be the set of the entries of a list
+$v_1,\dots,v_m$. We show that $\spn(v_1,\dots,v_m)=\spn(S)$; then Steps~1
+to~3 give the statement for the list. A linear combination of $v_1,\dots,v_m$
+is a linear combination of elements of $S$. Conversely, let
+$b_1s_1+\dots+b_ns_n$ be a linear combination of elements of $S$. Each
+$s_j$ is one of the $v_k$: choose one such index $k$ for each $j$.
+Collecting the terms with the same $k$ by (V5), and giving the coefficient
+$0$ to the $v_k$ that were not chosen, we obtain a linear combination of
+$v_1,\dots,v_m$.
 \end{proof}
 
-Step~3 is the form in which the proposition is used: \emph{to prove
-$\spn(v_1,\dots,v_m)\subseteq U$ for a subspace $U$, it is enough to
-check that $v_1,\dots,v_m\in U$.} In particular, for two lists,
-\[
-  v_1,\dots,v_m\in\spn(w_1,\dots,w_n)
-  \quad\Longrightarrow\quad
-  \spn(v_1,\dots,v_m)\subseteq\spn(w_1,\dots,w_n),
-\]
-and two lists have the same span as soon as each vector of one list is a
-linear combination of the other list. For instance, in $\R^2$,
-$\spn((1,1),(1,-1))=\spn(e_1,e_2)=\R^2$: the inclusion $\subseteq$ is
-clear, and $e_1=\tfrac12(1,1)+\tfrac12(1,-1)$,
-$e_2=\tfrac12(1,1)-\tfrac12(1,-1)$ give $\supseteq$.
+The proposition is mostly used in the following form.
+
+\begin{corollary}[Comparing spans]
+\label{vector-spaces:cor:compare-spans}
+Let $v_1,\dots,v_m$ and $w_1,\dots,w_n$ be lists in $V$.
+\begin{enumerate}
+  \item If $U$ is a subspace of $V$ and $v_1,\dots,v_m\in U$, then
+        $\spn(v_1,\dots,v_m)\subseteq U$.
+  \item If every $v_j$ is a linear combination of $w_1,\dots,w_n$, then
+        $\spn(v_1,\dots,v_m)\subseteq\spn(w_1,\dots,w_n)$.
+  \item The two lists have the same span if and only if every $v_j$ is a
+        linear combination of $w_1,\dots,w_n$ and every $w_k$ is a linear
+        combination of $v_1,\dots,v_m$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) This is the last part of \cref{vector-spaces:prop:span-smallest}, for
+a list.
+
+(ii) Apply (i) to $U=\spn(w_1,\dots,w_n)$, which is a subspace by
+\cref{vector-spaces:prop:span-smallest}.
+
+(iii) If the two conditions hold, (ii) gives the two inclusions.
+Conversely, if the spans are equal, every $v_j$ lies in
+$\spn(v_1,\dots,v_m)=\spn(w_1,\dots,w_n)$, and every $w_k$ lies in
+$\spn(w_1,\dots,w_n)=\spn(v_1,\dots,v_m)$.
+\end{proof}
+
+For instance, in $\R^2$, $\spn((1,1),(1,-1))=\R^2$. Let $e_1=(1,0)$ and
+$e_2=(0,1)$; they span $\R^2$, since $(x_1,x_2)=x_1e_1+x_2e_2$. The two
+lists have the same span by (iii): on the one hand $(1,1)=e_1+e_2$ and
+$(1,-1)=e_1-e_2$, on the other hand
+$e_1=\tfrac12(1,1)+\tfrac12(1,-1)$ and
+$e_2=\tfrac12(1,1)-\tfrac12(1,-1)$.
+
+Both conditions of (iii) are needed: $(1,0)$ is a combination of $e_1,e_2$,
+but $\spn((1,0))$ is only the $x_1$-axis.
 
 \begin{intuition}
 $\spn(S)$ is everything that can be reached from $S$ using the two
@@ -777,8 +904,8 @@ $x_2=2x_1$ (\cref{vector-spaces:fig:span}).
   \fill (0,0,0) circle (1.3pt);
 \end{tikzpicture}
 \caption{The span of $u=(1,2,0)$ and $w=(0,0,1)$ in $\R^3$ is the plane
-$x_2=2x_1$ through $0$: every vector $au+bw=(a,2a,b)$ lies on it, and
-every point $(s,2s,t)$ of the plane is $su+tw$.}
+$x_2=2x_1$ through $0$: every vector $su+tw=(s,2s,t)$ lies on it, and
+every point of the plane is of this form. In violet, $u+w=(1,2,1)$.}
 \label{vector-spaces:fig:span}
 \end{figure}
 
@@ -797,8 +924,8 @@ every point $(s,2s,t)$ of the plane is $su+tw$.}
         and $u_2=(0,2,2)$? We need $a,b$ with $au_1+bu_2=v$, that is
         $a=1$, $a+2b=5$ and $2b=4$. The first and last equations give
         $a=1$, $b=2$, and then $a+2b=1+4=5$: so $v=u_1+2u_2$. For
-        $v'=(1,5,3)$ the same equations give $a=1$, $b=\tfrac32$, and
-        $a+2b=1+3=4\ne5$: so $v'\notin\spn(u_1,u_2)$. The three
+        $x=(1,5,3)$ the same equations give $a=1$, $b=\tfrac32$, and
+        $a+2b=1+3=4\ne5$: so $x\notin\spn(u_1,u_2)$. The three
         equations in two unknowns have a solution only for special $v$:
         $\spn(u_1,u_2)$ is a plane in $\R^3$, not all of $\R^3$.
   \item In $\Fmn22$ the four matrices $E_{11},E_{12},E_{21},E_{22}$, where
@@ -825,6 +952,7 @@ Let $U_1,\dots,U_m$ be subspaces of $V$. Their \emph{sum} is
 \begin{proposition}[The sum is the smallest subspace containing each
 summand]
 \label{vector-spaces:prop:sum}
+Let $U_1,\dots,U_m$ be subspaces of $V$. Then
 $U_1+\dots+U_m$ is a subspace of $V$ that contains each $U_k$, and every
 subspace of $V$ that contains $U_1,\dots,U_m$ contains $U_1+\dots+U_m$. In
 other words, $U_1+\dots+U_m=\spn(U_1\cup\dots\cup U_m)$.
@@ -866,7 +994,9 @@ it $U_1\oplus\dots\oplus U_m$. If $V=U\oplus W$, the subspaces $U$ and $W$
 are called \emph{complements} of each other in $V$.
 \end{definition}
 
-\Needspace{21\baselineskip}
+\Needspace{19\baselineskip}
+Here are two sums that are \emph{not} direct
+(\cref{vector-spaces:fig:non-direct}).
 \begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=1.35,>=Stealth]
@@ -908,14 +1038,14 @@ are called \emph{complements} of each other in $V$.
 (blue), $U_2$ (green) and the diagonal $U_3$ (orange); the vector
 $(1,1)$ (red) is $(1,0)+(0,1)+0$ and also $0+0+(1,1)$. Right: in $\R^3$,
 the planes $U=\{x_3=0\}$ (blue) and $W=\{x_1=0\}$ (green) meet along the
-$x_2$-axis $U\cap W$ (red); adding a vector of $U\cap W$ to the term in
-$U$ and subtracting it from the term in $W$ changes the decomposition of
-a vector of $U+W=\R^3$.}
+$x_2$-axis $U\cap W$ (red); adding a non-zero vector of $U\cap W$ to the
+term in $U$ and subtracting it from the term in $W$ gives another
+decomposition of the same vector of $U+W=\R^3$.}
 \label{vector-spaces:fig:non-direct}
 \end{figure}
 
-\noindent Here are two sums that are \emph{not} direct
-(\cref{vector-spaces:fig:non-direct}).
+\Needspace{5\baselineskip}
+In detail:
 \begin{itemize}
   \item In $\R^2$, with $U_1$ the $x_1$-axis, $U_2$ the $x_2$-axis and
         $U_3$ the diagonal $\{(t,t):t\in\R\}$, we have
@@ -992,7 +1122,7 @@ $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
   \draw[->,very thick,red!70!black] (0,0) -- (v) node[above right] {$v$};
   \draw[->,thick,blue!70!black] (0,0) -- (u) node[below right] {$u$};
   \draw[->,thick,green!50!black] (0,0) -- (w) node[left] {$w$};
-  \fill (0,0) circle (1.3pt) node[below left] {$0$};
+  \fill (0,0) circle (1.3pt) node[below right] {$0$};
 \end{tikzpicture}
 \captionof{figure}{$\R^2=U\oplus W$ for the lines $U=\spn((3,1))$ and
 $W=\spn((3,4))$. The vector $v=(3,2)$ decomposes uniquely as $v=u+w$, with
@@ -1119,7 +1249,7 @@ phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
 
 \begin{mlthread}
 A data set with $n$ numerical features is a list of points of $\R^n$, and
-most of machine learning manipulates them with the operations of this
+many methods of machine learning combine them with the operations of this
 chapter. A linear model predicts $w_1x_1+\dots+w_nx_n$, a linear
 combination of the features. Averages of data points, gradient steps
 $w-\eta\nabla L(w)$ and the mixing of word embeddings are linear
@@ -1148,7 +1278,8 @@ direct sums, including infinite families). \textbf{Loehr.} Chapter~1
         and $\Poly(\F)$ are the basic examples.
   \item A subset is a subspace if and only if it contains $0$ and is
         closed under addition and scalar multiplication. Intersections of
-        subspaces are subspaces; unions usually are not.
+        subspaces are subspaces; a union of two subspaces is one only when
+        one of the two contains the other.
   \item The span of a set is the smallest subspace containing it, the set
         of all finite linear combinations of its elements.
   \item The sum $U_1+\dots+U_m$ is the smallest subspace containing every
@@ -1177,8 +1308,8 @@ remainders of the integer sum and product in the division by $p$.
 (a) Prove (F1), (F2), (F3) and (F5). (b) Prove (F4): every
 $a$ has an additive inverse, and every $a\ne0$ has a multiplicative
 inverse. Why does the construction fail for $p=4$?
-\hint{for (a), if $a\equiv a'$ and $b\equiv b'$ modulo $p$, then
-$a+b\equiv a'+b'$ and $ab\equiv a'b'$. For (b), with $a\ne0$, the map
+\hint{for (a), if $a\equiv c$ and $b\equiv d$ modulo $p$, then
+$a+b\equiv c+d$ and $ab\equiv cd$. For (b), with $a\ne0$, the map
 $x\mapsto ax$ on $\F_p$ is injective, because $p$ is prime.}
 \end{exercise}
 
@@ -1201,10 +1332,9 @@ Which of the following subsets of $\R^3$ are subspaces? Justify.
 \label{vector-spaces:exr:sequences}
 Which of the following subsets of $\R^\infty$ are subspaces? Justify.
 (a) the convergent sequences; (b) the sequences converging to $1$;
-(b$'$) the sequences converging to $0$;
 (c) the sequences with only finitely many non-zero terms; (d) the bounded
 sequences; (e) the sequences $(x_n)$ with $x_{n+2}=x_{n+1}+x_n$ for every
-$n$.
+$n$; (f) the sequences converging to $0$.
 \end{exercise}
 
 \begin{exercise}[Unions of subspaces]

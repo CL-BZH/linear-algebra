@@ -46,8 +46,8 @@ For $u=(u_1,u_2)$ and $w=(w_1,w_2)$ in $\R^2$, put
 \[
   D(u,w)=u_1w_2-u_2w_1.
 \]
-This section is motivation only: nothing later depends on it, and it uses
-the length $\norm u=\sqrt{u_1^2+u_2^2}$ and the functions $\cos$, $\sin$
+This section is motivation only: no definition or proof of the later sections
+depends on it (some examples use the function $D$). It uses the length $\norm u=\sqrt{u_1^2+u_2^2}$ and the functions $\cos$, $\sin$
 from school geometry.
 
 \emph{The absolute value of $D(u,w)$ is the area of the parallelogram
@@ -140,38 +140,36 @@ $D(u,w+cu)=D(u,w)+cD(u,u)=D(u,w)$.
 
 \Needspace{19\baselineskip}
 Additivity, $D(u,v+w)=D(u,v)+D(u,w)$, can be seen by cutting and pasting
-(\cref{determinants:fig:additive}). It needs the sign: for $w=-v$ the two
-parallelograms have the same area $\abs{D(u,v)}$, and their sum is not the
-area $0$ of the parallelogram built on $u$ and $v+w=0$; but the signed areas
+(\cref{determinants:fig:additive}). Additivity needs the sign. Let $u$ and $v$
+not be collinear. For $w=-v$ the two parallelograms have the same area
+$\abs{D(u,v)}\ne0$, and the sum of the two areas is not the area $0$ of the parallelogram built on $u$ and $v+w=0$; but the signed areas
 $D(u,v)$ and $D(u,-v)=-D(u,v)$ do have the sum $0$.
 
 \begin{figure}[H]
-\centering
+\noindent
 \begin{tikzpicture}[scale=1.05,>=Stealth]
-  \begin{scope}
-    \fill[blue!15] (0,0) -- (4,0) -- (5,1) -- (1,1) -- cycle;
-    \fill[green!15] (1,1) -- (5,1) -- (5,3) -- (1,3) -- cycle;
-    \draw[dashed] (4,0) -- (5,1) -- (5,3) -- (1,3);
-    \draw[dashed] (1,1) -- (5,1);
-    \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
-    \draw[->,very thick,blue!70!black] (0,0) -- (1,1)
-      node[pos=0.55,above left=-2pt] {$v$};
-    \draw[->,very thick,green!50!black] (1,1) -- (1,3)
-      node[pos=0.55,left] {$w$};
-    \node at (2.6,0.5) {$D(u,v)=4$};
-    \node at (3,2) {$D(u,w)=8$};
-  \end{scope}
-  \begin{scope}[xshift=8.9cm]
-    \fill[orange!20] (0,0) -- (4,0) -- (5,3) -- (1,3) -- cycle;
-    \fill[orange!60] (0,0) -- (1,1) -- (1,3) -- cycle;
-    \draw[dashed] (4,0) -- (5,3) -- (1,3);
-    \draw[densely dotted,thick] (0,0) -- (1,1) -- (1,3);
-    \draw[densely dotted,thick] (4,0) -- (5,1) -- (5,3);
-    \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
-    \draw[->,very thick,orange!80!black] (0,0) -- (1,3)
-      node[pos=0.6,left=1pt] {$v+w$};
-    \node at (2.7,1.5) {$D(u,v+w)=12$};
-  \end{scope}
+  \fill[blue!15] (0,0) -- (4,0) -- (5,1) -- (1,1) -- cycle;
+  \fill[green!15] (1,1) -- (5,1) -- (5,3) -- (1,3) -- cycle;
+  \draw[dashed] (4,0) -- (5,1) -- (5,3) -- (1,3);
+  \draw[dashed] (1,1) -- (5,1);
+  \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (1,1)
+    node[pos=0.55,above left=-2pt] {$v$};
+  \draw[->,very thick,green!50!black] (1,1) -- (1,3)
+    node[pos=0.55,left] {$w$};
+  \node at (2.6,0.5) {$D(u,v)=4$};
+  \node at (3,2) {$D(u,w)=8$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \fill[orange!20] (0,0) -- (4,0) -- (5,3) -- (1,3) -- cycle;
+  \fill[orange!60] (0,0) -- (1,1) -- (1,3) -- cycle;
+  \draw[dashed] (4,0) -- (5,3) -- (1,3);
+  \draw[densely dotted,thick] (0,0) -- (1,1) -- (1,3);
+  \draw[densely dotted,thick] (4,0) -- (5,1) -- (5,3);
+  \draw[->,very thick,red!70!black] (0,0) -- (4,0) node[below] {$u$};
+  \draw[->,very thick,orange!80!black] (0,0) -- (1,3)
+    node[pos=0.6,left=1pt] {$v+w$};
+  \node at (2.7,1.5) {$D(u,v+w)=12$};
 \end{tikzpicture}
 \caption{Why the signed area is additive in the second argument, for
 $u=(4,0)$, $v=(1,1)$, $w=(0,2)$. Left: the parallelogram built on $u$ and
@@ -919,9 +917,9 @@ $v_1,\dots,v_n$ a basis of $V$.
         =\lambda_1\cdots\lambda_n\,\alpha(v_1,\dots,v_n)$, so
         $\det T=\lambda_1\cdots\lambda_n$.
 
-        For example the operator $p(t)\mapsto p(2t)$ of $\Poly_2(\F)$
-        multiplies the basis vectors $1,t,t^2$ by $1,2,4$; its determinant
-        is $1\cdot2\cdot4=8$.
+        For example, let $T\in\Lin(\Poly_2(\R))$ send a polynomial $p$ to the
+        polynomial $t\mapsto p(2t)$. This operator multiplies the basis
+        vectors $1,t,t^2$ by $1,2,4$; so $\det T=1\cdot2\cdot4=8$.
   \item \emph{A shear} ($n=2$): $Tv_1=v_1$, $Tv_2=v_2+cv_1$. Then
         $\alpha(v_1,v_2+cv_1)=\alpha(v_1,v_2)+c\,\alpha(v_1,v_1)
         =\alpha(v_1,v_2)$, so $\det T=1$.
@@ -1115,7 +1113,7 @@ formula has $4!=24$ terms.
 
 The number $n!$ of terms grows so fast ($10!=3\,628\,800$) that Leibniz's
 formula is not a practical method for large $n$; row reduction
-is (\cref{determinants:ex:row-reduce}).
+is (\cref{determinants:ex:row-reduce,determinants:prop:row-reduction}).
 
 \begin{remark}[The zero space]
 \label{determinants:rem:zero-space}
@@ -1315,16 +1313,34 @@ $0-1\cdot(2\cdot5-1\cdot4)+2\cdot(2\cdot1-1\cdot1)=-6+2=-4$, and Sarrus's
 rule gives $(0+4+4)-(0+10+2)=-4$.
 \end{example}
 
-The method works for every $A\in\Fmn nn$. Treat the columns $j=1,\dots,n$ in
-this order: if column $j$ has a non-zero entry in row $j$ or below, bring this
-entry to row $j$ by at most one exchange, and subtract multiples of row $j$
-from the rows below to make zeros under it; if not, column $j$ already has
-zeros below the diagonal. The zeros made in the earlier columns stay, because
-rows $j,\dots,n$ all have zeros there. The result is an upper triangular matrix $U$, and if
-$r$ exchanges were made,
+The method works for every square matrix.
+
+\begin{proposition}[Determinant from a triangular form]
+\label{determinants:prop:row-reduction}
+Every $A\in\Fmn nn$ can be brought to an upper triangular matrix $U$ by
+exchanges of two rows and by adding multiples of a row to another row. If $r$
+exchanges are made, then
 \[
   \det A=(-1)^r\,U_{11}U_{22}\cdots U_{nn}.
 \]
+\end{proposition}
+
+\begin{proof}
+\emph{The matrix $U$.} Treat the columns $j=1,\dots,n$ in this order. If
+column $j$ has a non-zero entry in row $j$ or below, bring this entry to row
+$j$ by at most one exchange, and subtract multiples of row $j$ from the rows
+below to make zeros under it. If not, column $j$ already has zeros below the
+diagonal.
+
+The zeros made in the earlier columns stay, because rows $j,\dots,n$ all have
+zeros there. So the result is upper triangular.
+
+\emph{The determinant.} Each exchange multiplies the determinant by $-1$, and
+adding a multiple of a row to another row does not change the determinant
+(\cref{determinants:cor:consequences}(iv)); hence $\det U=(-1)^r\det A$. Also
+$\det U=U_{11}\cdots U_{nn}$ (\cref{determinants:cor:consequences}(iii)).
+Multiplying by $(-1)^r$ gives the formula, because $(-1)^r(-1)^r=1$.
+\end{proof}
 
 % =====================================================================
 \section{Cofactors, the adjugate and Cramer's rule}
@@ -1362,6 +1378,7 @@ $C_{21}=(-1)^{2+1}(2\cdot5-4\cdot1)=-6$; and
 $A^{(31)}=\begin{bsmallmatrix}2&1\\1&1\end{bsmallmatrix}$, so
 $C_{31}=(-1)^{3+1}(2\cdot1-1\cdot1)=1$.
 
+\Needspace{8\baselineskip}
 \begin{theorem}[Cofactor expansion]
 \label{determinants:thm:cofactor}
 Let $n\ge2$ and $A\in\Fmn nn$. For every column $j$ and every row $i$,
@@ -1565,7 +1582,9 @@ $\sum_ib_iC_{ij}$ is the expansion of $\det A_j$ along column $j$, and
 $x_j=\det A_j/\det A$.
 \end{proof}
 
-\Needspace{23\baselineskip}
+Cramer's rule is a formula, not an algorithm: for large $n$, elimination
+is far cheaper.
+
 The rule can also be read without cofactors. Let $a_1,\dots,a_n\in\F^n$ be the
 vectors whose columns are those of $A$. The equation $Ax=b$ says
 $b=\sum_kx_ka_k$. Put this sum in place of the $j$-th vector and expand by
@@ -1574,34 +1593,34 @@ places, and this term is $0$. Only the term $k=j$ remains, and
 \[
   \det A_j=x_j\det A .
 \]
+
+\Needspace{18\baselineskip}
 For $n=2$ this compares two areas (\cref{determinants:fig:cramer}).
 
 \begin{figure}[H]
-\centering
+\noindent
 \begin{tikzpicture}[>=Stealth,scale=0.83]
-  \begin{scope}
-    \fill[blue!15] (0,0) -- (3,1) -- (4,3) -- (1,2) -- cycle;
-    \fill[blue!28] (3,1) -- (6,2) -- (7,4) -- (4,3) -- cycle;
-    \draw[dashed] (6,2) -- (7,4) -- (1,2);
-    \draw[dashed] (3,1) -- (4,3);
-    \draw[->,thick] (3,1) -- (6,2) node[below right=-1pt] {$2a_1$};
-    \draw[->,very thick,red!70!black] (0,0) -- (3,1)
-      node[below right=-1pt] {$a_1$};
-    \draw[->,very thick,green!50!black] (0,0) -- (1,2)
-      node[above left=-1pt] {$a_2$};
-    \node at (2,1.5) {$5$};
-    \node at (5,2.5) {$5$};
-  \end{scope}
-  \begin{scope}[xshift=9.3cm]
-    \fill[orange!25] (0,0) -- (7,4) -- (8,6) -- (1,2) -- cycle;
-    \draw[gray,densely dotted,thick] (0,0) -- (6,2) -- (7,4) -- (1,2);
-    \draw[dashed] (7,4) -- (8,6) -- (1,2);
-    \draw[->,very thick,orange!80!black] (0,0) -- (7,4)
-      node[right=1pt] {$b$};
-    \draw[->,very thick,green!50!black] (0,0) -- (1,2)
-      node[above left=-1pt] {$a_2$};
-    \node at (3.2,2.27) {$10$};
-  \end{scope}
+  \fill[blue!15] (0,0) -- (3,1) -- (4,3) -- (1,2) -- cycle;
+  \fill[blue!28] (3,1) -- (6,2) -- (7,4) -- (4,3) -- cycle;
+  \draw[dashed] (6,2) -- (7,4) -- (1,2);
+  \draw[dashed] (3,1) -- (4,3);
+  \draw[->,thick] (3,1) -- (6,2) node[below right=-1pt] {$2a_1$};
+  \draw[->,very thick,red!70!black] (0,0) -- (3,1)
+    node[below right=-1pt] {$a_1$};
+  \draw[->,very thick,green!50!black] (0,0) -- (1,2)
+    node[above left=-1pt] {$a_2$};
+  \node at (2,1.5) {$5$};
+  \node at (5,2.5) {$5$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=0.83]
+  \fill[orange!25] (0,0) -- (7,4) -- (8,6) -- (1,2) -- cycle;
+  \draw[gray,densely dotted,thick] (0,0) -- (6,2) -- (7,4) -- (1,2);
+  \draw[dashed] (7,4) -- (8,6) -- (1,2);
+  \draw[->,very thick,orange!80!black] (0,0) -- (7,4)
+    node[right=1pt] {$b$};
+  \draw[->,very thick,green!50!black] (0,0) -- (1,2)
+    node[above left=-1pt] {$a_2$};
+  \node at (3.2,2.27) {$10$};
 \end{tikzpicture}
 \caption{Cramer's rule in the plane, for $a_1=(3,1)$, $a_2=(1,2)$ and
 $b=(7,4)=2a_1+a_2$. Left: the parallelogram built on $2a_1$ and $a_2$ consists
@@ -1609,12 +1628,10 @@ of two copies of the one built on $a_1$ and $a_2$, whose area is
 $\det A=3\cdot2-1\cdot1=5$. Right: the parallelogram built on $b$ and $a_2$
 (orange) is a shear of the one on the left (dotted), because
 $b=2a_1+a_2$; its area is $\det A_1=7\cdot2-4\cdot1=10$. The quotient
-$\det A_1/\det A=2$ is the coordinate $x_1$ of $b$.}
+$\det A_1/\det A=2$ is the first coordinate $x_1$ of $b$ in the basis
+$a_1,a_2$.}
 \label{determinants:fig:cramer}
 \end{figure}
-
-Cramer's rule is a formula, not an algorithm: for large $n$, elimination
-is far cheaper.
 
 The last determinant of this section has a closed formula. Its matrix appears
 whenever a polynomial $c_1+c_2t+\dots+c_nt^{n-1}$ is evaluated at $n$ points
@@ -1940,9 +1957,9 @@ matrix from $(-v_1,v_2,\dots,v_n)$ to $\mathcal B$ is
 $\diag(-1,1,\dots,1)$, of determinant $-1$.
 \end{proof}
 
-So a real vector space has two orientations, and nothing in the space itself
-says which one is ``positive'': one chooses a basis and calls its class the
-positive one. In $\R^n$ the usual choice is the class of the standard basis.
+These two classes are the two \emph{orientations} of $V$. Nothing in the space
+itself says which one is ``positive'': one chooses a basis and calls its class
+the positive one. In $\R^n$ the usual choice is the class of the standard basis.
 
 In $\R^2$ the bases
 $(e_1,e_2)$ and $(u,w)$ of \cref{determinants:fig:area} have the same

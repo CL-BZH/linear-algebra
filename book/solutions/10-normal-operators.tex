@@ -4,14 +4,22 @@
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:adjoint}
-In the standard bases $T$ has matrix $A=\begin{bsmallmatrix}0&1&3\\2&0&0
-\end{bsmallmatrix}$; the bases are orthonormal, so $T^*$ has matrix
-$A\tp$ (Proposition~\ref*{book-normal:prop:adjoint}):
-$T^*(y_1,y_2)=(2y_2,\,y_1,\,3y_1)$. Check on the definition:
-$Tx\cdot y=(x_2+3x_3)y_1+2x_1y_2=x\cdot(2y_2,y_1,3y_1)$.
+For $x\in\R^3$ and $y\in\R^2$,
+\[
+  Tx\dotp y=(x_2+3x_3)y_1+2x_1y_2=x_1(2y_2)+x_2y_1+x_3(3y_1)
+  =x\dotp(2y_2,\,y_1,\,3y_1);
+\]
+therefore $T^*(y_1,y_2)=(2y_2,\,y_1,\,3y_1)$, by the uniqueness of the adjoint
+(Definition~\ref*{book-normal:def:adjoint}).
 
-The columns of $A$ are those of $(0,2)$ and $(1,0)$, which span $\R^2$, so $\Img T=\R^2$ and
-$(\Img T)^\perp=\{0\}$. And $T^*y=(2y_2,y_1,3y_1)=0$ forces $y_2=0$
+The matrices agree with Proposition~\ref*{book-normal:prop:adjoint}(ii): in the
+standard bases, which are orthonormal, $T$ has the matrix
+$A=\begin{bsmallmatrix}0&1&3\\2&0&0\end{bsmallmatrix}$ and $T^*$ the matrix
+$A\tp=\begin{bsmallmatrix}0&2\\1&0\\3&0\end{bsmallmatrix}$.
+
+The first two columns of $A$ are those of $(0,2)$ and $(1,0)$, which span
+$\R^2$, so $\Img T=\R^2$ and $(\Img T)^\perp=\{0\}$. And
+$T^*y=(2y_2,y_1,3y_1)=0$ forces $y_2=0$
 (first entry) and $y_1=0$ (second entry), so $\Ker T^*=\{0\}$ as well:
 the two subspaces are equal, as
 Proposition~\ref*{book-normal:prop:adjoint}(iii) says.
@@ -26,15 +34,19 @@ For $f,g\in V$, integration by parts gives
   \int_{-\pi}^\pi fg'=-\inner f{Dg},
 \]
 since $f$ and $g$ are $2\pi$-periodic, so $f(\pi)g(\pi)=f(-\pi)g(-\pi)$
-and the bracket is $0$. So $\inner{Df}g=\inner f{(-D)g}$ for all
+and the bracket is $0$.
+
+So $\inner{Df}g=\inner f{(-D)g}$ for all
 $f,g\in V$; by the uniqueness of the adjoint
-(Definition~\ref*{book-normal:def:adjoint}), $D^*=-D$. Then
-$DD^*=D(-D)=-D^2$ and $D^*D=(-D)D=-D^2$: $D$ is normal. It is not
+(Definition~\ref*{book-normal:def:adjoint}), $D^*=-D$.
+
+Then $DD^*=D(-D)=-D^2$ and $D^*D=(-D)D=-D^2$: $D$ is normal. It is not
 self-adjoint: $D^*=D$ would give $D=-D$, that is $D=0$, but
 $D\sin=\cos\ne0$.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:diagonalise}
+\emph{Eigenvalues.}
 $A=J+I$ where $J$ is the all-ones matrix: every entry of $Jx$ is
 $x_1+x_2+x_3$. So $J(1,1,1)=3(1,1,1)$, and $Jx=0$ when
 $x_1+x_2+x_3=0$. Hence $A(1,1,1)=(3+1)(1,1,1)$, and $Ax=0+x=x$ on the
@@ -42,15 +54,22 @@ plane $P=\{x:x_1+x_2+x_3=0\}$: $A$ has the eigenvalue $4$ on
 $\spn((1,1,1))$ and the eigenvalue $1$ on $P$, and as
 $\dim\spn((1,1,1))+\dim P=3$ there are no other eigenvalues. The two
 eigenspaces are orthogonal, as the spectral theorem predicts
-($P=\{(1,1,1)\}^\perp$). It remains to choose an orthonormal basis in
-each. In the line: $q_1=\frac1{\sqrt3}(1,1,1)$. In $P$: start from the
-basis $(1,-1,0)$, $(1,0,-1)$ of $P$ and apply Gram--Schmidt
-(Theorem~\ref*{book-inner:thm:gram-schmidt}):
-$q_2=\frac1{\sqrt2}(1,-1,0)$; then
+($P=\{(1,1,1)\}^\perp$).
+
+\emph{Orthonormal bases of the eigenspaces.} In the line:
+$q_1=\frac1{\sqrt3}(1,1,1)$.
+
+In $P$, apply Gram--Schmidt
+(Theorem~\ref*{book-inner:thm:gram-schmidt}) to the basis $(1,-1,0)$,
+$(1,0,-1)$ of $P$. First $q_2=\frac1{\sqrt2}(1,-1,0)$. Then
 $\inner{(1,0,-1)}{q_2}=\frac1{\sqrt2}$ and
-$f=(1,0,-1)-\frac1{\sqrt2}q_2=(1,0,-1)-(\frac12,-\frac12,0)
-=(\frac12,\frac12,-1)$, of norm $\sqrt{3/2}$, so
-$q_3=\frac1{\sqrt6}(1,1,-2)$. So
+\[
+  f=(1,0,-1)-\tfrac1{\sqrt2}\,q_2=(1,0,-1)-(\tfrac12,-\tfrac12,0)
+  =(\tfrac12,\tfrac12,-1),
+\]
+of norm $\sqrt{\frac14+\frac14+1}=\sqrt{3/2}$, so
+$q_3=\sqrt{\frac23}\,f=\frac1{\sqrt6}(1,1,-2)$. With the eigenvalues $4,1,1$ of
+$q_1,q_2,q_3$,
 \[
   Q=\begin{bmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&-1/\sqrt2&
   1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\end{bmatrix},\qquad D=\diag(4,1,1).
@@ -67,43 +86,65 @@ eigenvalues are $9$, with eigenvector $(1,1)$, and $1$, with
 eigenvector $(1,-1)$. With the unit eigenvectors
 $q_1=\frac1{\sqrt2}(1,1)$ and $q_2=\frac1{\sqrt2}(1,-1)$, the
 projections onto the two eigenspaces are
-$P_1=q_1q_1\tp=\frac12\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$
-and $P_2=q_2q_2\tp=\frac12\begin{bsmallmatrix}1&-1\\-1&1
-\end{bsmallmatrix}$, and $A=9P_1+1P_2$
-(Corollary~\ref*{book-normal:cor:decomposition}). The square root has
+\[
+  P_1=q_1q_1\tp=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix},\qquad
+  P_2=q_2q_2\tp=\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix},
+\]
+and $A=9P_1+1P_2$
+(Corollary~\ref*{book-normal:cor:decomposition}).
+
+The square root has
 the eigenvalues $\sqrt9=3$ and $\sqrt1=1$ on the same vectors
 (proof of Theorem~\ref*{book-normal:thm:positive}):
-$R=3P_1+1P_2=\frac12\begin{bsmallmatrix}3+1&3-1\\3-1&3+1
-\end{bsmallmatrix}=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$.
-Check: $R^2=\begin{bsmallmatrix}4+1&2+2\\2+2&1+4\end{bsmallmatrix}$, and
-$R$ is positive (eigenvalues $3$, $1$). By uniqueness it is the square
-root.
+\[
+  R=3P_1+1P_2=\frac12\begin{bmatrix}3+1&3-1\\3-1&3+1\end{bmatrix}
+  =\begin{bmatrix}2&1\\1&2\end{bmatrix}.
+\]
+Check: $R^2=\begin{bsmallmatrix}4+1&2+2\\2+2&1+4\end{bsmallmatrix}
+=\begin{bsmallmatrix}5&4\\4&5\end{bsmallmatrix}=A$, and
+$R$ is positive (eigenvalues $3$, $1$). By the uniqueness in that theorem,
+$R=\sqrt A$.
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:cholesky}
 Write $L=\begin{bsmallmatrix}a&0\\b&c\end{bsmallmatrix}$, $a,c>0$. Then
-$LL\tp=\begin{bsmallmatrix}a&0\\b&c\end{bsmallmatrix}
-\begin{bsmallmatrix}a&b\\0&c\end{bsmallmatrix}
-=\begin{bsmallmatrix}a^2&ab\\ab&b^2+c^2\end{bsmallmatrix}$. Identify
-with $\begin{bsmallmatrix}4&2\\2&3\end{bsmallmatrix}$, first column
-first: $a^2=4$, so $a=2$ (as $a>0$); $ab=2$, so $b=1$; $b^2+c^2=3$, so
-$c^2=2$ and $c=\sqrt2$ (as $c>0$):
-$L=\begin{bsmallmatrix}2&0\\1&\sqrt2\end{bsmallmatrix}$. That a
+\[
+  LL\tp=\begin{bmatrix}a&0\\b&c\end{bmatrix}
+  \begin{bmatrix}a&b\\0&c\end{bmatrix}
+  =\begin{bmatrix}a^2&ab\\ab&b^2+c^2\end{bmatrix},\qquad\text{to be equal to}
+  \quad\begin{bmatrix}4&2\\2&3\end{bmatrix}.
+\]
+First column: $a^2=4$, so $a=2$ (as $a>0$); $ab=2$, so $b=1$. Last entry:
+$b^2+c^2=3$, so
+$c^2=2$ and $c=\sqrt2$ (as $c>0$). Hence
+$L=\begin{bsmallmatrix}2&0\\1&\sqrt2\end{bsmallmatrix}$.
+
+That a
 solution exists shows that the matrix is positive definite
 (Theorem~\ref*{book-normal:thm:cholesky}).
 
 % ---------------------------------------------------------------------
 \solution{normal:exr:polar}
-$T^*T=T\tp T=\begin{bsmallmatrix}0&1\\-2&0\end{bsmallmatrix}
-\begin{bsmallmatrix}0&-2\\1&0\end{bsmallmatrix}=\begin{bsmallmatrix}1&0\\
-0&4\end{bsmallmatrix}$, so $R=\sqrt{T^*T}=\diag(1,2)$ (diagonal with
-entries $\ge0$, hence positive, and its square is $\diag(1,4)$). $R$ is
+\emph{The positive factor.}
+\[
+  T^*T=T\tp T=\begin{bmatrix}0&1\\-2&0\end{bmatrix}
+  \begin{bmatrix}0&-2\\1&0\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&4\end{bmatrix},
+\]
+so $R=\sqrt{T^*T}=\diag(1,2)$: this matrix is diagonal with
+entries $\ge0$, hence positive, and its square is $\diag(1,4)$.
+
+\emph{The unitary factor.} $R$ is
 invertible, so $T=SR$ forces
 $S=TR^{-1}=T\diag(1,\frac12)=\begin{bsmallmatrix}0&-1\\1&0
-\end{bsmallmatrix}$, the rotation by $\pi/2$. Check:
+\end{bsmallmatrix}$, the rotation by $\pi/2$.
+
+Check:
 $S\diag(1,2)=\begin{bsmallmatrix}0&-2\\1&0\end{bsmallmatrix}=T$, and
 $S\tp S=\begin{bsmallmatrix}0&1\\-1&0\end{bsmallmatrix}
-\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}=I$. So $T$ stretches
+\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}=I$.
+
+So $T$ stretches
 the second axis by $2$, then turns by a quarter turn.
 
 % ---------------------------------------------------------------------
@@ -117,11 +158,19 @@ $\psi$, the addition formulas give
   \sin\theta\cos\psi-\cos\theta\sin\psi\end{bmatrix}=
   \begin{bmatrix}\cos(\theta-\psi)\\\sin(\theta-\psi)\end{bmatrix}.
 \]
-For $\psi=\frac\theta2$ this is $(\cos\frac\theta2,\sin\frac\theta2)$:
-eigenvalue $1$. For $\psi=\frac\theta2+\frac\pi2$, $(\cos\psi,\sin\psi)=
-(-\sin\frac\theta2,\cos\frac\theta2)$ and $\theta-\psi=\frac\theta2-
-\frac\pi2$, so the image is $(\sin\frac\theta2,-\cos\frac\theta2)=
--(-\sin\frac\theta2,\cos\frac\theta2)$: eigenvalue $-1$. So $R$ fixes the
+For $\psi=\frac\theta2$ also $\theta-\psi=\frac\theta2$: the vector
+$(\cos\frac\theta2,\sin\frac\theta2)$ is its own image, so the eigenvalue is
+$1$.
+
+For $\psi=\frac\theta2+\frac\pi2$, $\theta-\psi=\frac\theta2-\frac\pi2$. So the
+vector $(\cos\psi,\sin\psi)=(-\sin\frac\theta2,\cos\frac\theta2)$ has the image
+\[
+  \bigl(\sin\tfrac\theta2,-\cos\tfrac\theta2\bigr)
+  =-\bigl(-\sin\tfrac\theta2,\cos\tfrac\theta2\bigr):
+\]
+the eigenvalue is $-1$.
+
+So $R$ fixes the
 line at angle $\frac\theta2$ and reverses the orthogonal line.
 
 % ---------------------------------------------------------------------
@@ -130,9 +179,12 @@ A self-adjoint operator is normal, so by the spectral theorem
 (Theorem~\ref*{book-normal:thm:complex-spectral} over $\C$,
 Theorem~\ref*{book-normal:thm:real-spectral} over $\R$), $T$ has an
 orthonormal basis of eigenvectors $e_1,\dots,e_n$,
-$Te_j=\lambda_je_j$. Applying $T$ repeatedly, $T^ke_j=\lambda_j^ke_j$;
+$Te_j=\lambda_je_j$.
+
+Applying $T$ repeatedly, $T^ke_j=\lambda_j^ke_j$;
 so $0=T^ke_j=\lambda_j^ke_j$, and $\lambda_j^k=0$, hence $\lambda_j=0$,
 for every $j$. Then $Te_j=0$ for every vector of the basis, so $T=0$.
+
 (Compare with the non-zero nilpotent matrix
 $\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, which is not
 symmetric.)
@@ -150,6 +202,8 @@ G_{jk}$. For $x\in\K^m$,
 The second equality uses $G_{jk}=\inner{v_k}{v_j}$ and
 $x_k\conj{x_j}\inner{v_k}{v_j}=\inner{x_kv_k}{x_jv_j}$. So $G$ is
 Hermitian with $x^*Gx\ge0$ for all $x$: it is positive semidefinite
-(Definition~\ref*{book-normal:def:positive}). It is positive definite
-iff $x^*Gx>0$ for every $x\ne0$, iff $\sum_kx_kv_k\ne0$ for every
-non-zero $x\in\K^m$, that is, iff the $v_k$ are linearly independent.
+(Definition~\ref*{book-normal:def:positive}).
+
+It is positive definite if and only if $x^*Gx>0$ for every $x\ne0$. This means
+$\sum_kx_kv_k\ne0$ for every
+non-zero $x\in\K^m$, that is, $v_1,\dots,v_m$ are linearly independent.

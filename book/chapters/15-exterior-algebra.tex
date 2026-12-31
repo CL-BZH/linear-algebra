@@ -46,62 +46,63 @@ Throughout, $V$ is a vector space over $\F$ of finite dimension $n$, with
 basis $e_1,\dots,e_n$, and $k\ge0$ is an integer.
 
 Let $k\ge1$ and let $U$ be a vector space over $\F$. A $k$-linear map
-$\alpha\colon V^k\to U$ is \emph{alternating} if it
-vanishes whenever two of its arguments are equal: $\alpha(v_1,\dots,v_k)=
+$\mu\colon V^k\to U$ is \emph{alternating} if it
+vanishes whenever two of its arguments are equal: $\mu(v_1,\dots,v_k)=
 0$ as soon as $v_i=v_j$ for some $i\ne j$. In \cref{ch:determinants} the
-values were scalars ($U=\F$). Here they are vectors: for instance, with a fixed
-$w\in U$, the map
+values were scalars ($U=\F$), and the forms were written $\alpha$; here a map
+is $\mu$, and $\alpha$, $\beta$ are kept for the elements of $\Ext^kV$. The
+values are now vectors: for instance, with a fixed $w\in U$, the map
 \[
-  \alpha\colon\F^2\times\F^2\to U,\qquad\alpha(u,v)=(u_1v_2-u_2v_1)\,w ,
+  \mu\colon\F^2\times\F^2\to U,\qquad\mu(u,v)=(u_1v_2-u_2v_1)\,w ,
 \]
-is bilinear, and $\alpha(u,u)=(u_1u_2-u_2u_1)\,w=0$. The four properties of
+is bilinear, and $\mu(u,u)=(u_1u_2-u_2u_1)\,w=0$. The four properties of
 alternating forms hold for vector values too.
 
 \begin{lemma}[Alternating maps with values in a space]
 \label{exterior:lem:alternating}
-Let $k\ge1$ and let $\alpha\colon V^k\to U$ be an alternating $k$-linear
+Let $k\ge1$ and let $\mu\colon V^k\to U$ be an alternating $k$-linear
 map, with values in any vector space $U$. Then, as in \cref{determinants:lem:alternating}:
 \begin{enumerate}
-  \item exchanging two arguments changes the sign of $\alpha$;
-  \item $\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})=\sgn\sigma\,
-        \alpha(v_1,\dots,v_k)$ for every $\sigma\in\perm_k$;
+  \item exchanging two arguments changes the sign of $\mu$;
+  \item $\mu(v_{\sigma(1)},\dots,v_{\sigma(k)})=\sgn\sigma\,
+        \mu(v_1,\dots,v_k)$ for every $\sigma\in\perm_k$;
   \item if $v_1,\dots,v_k$ is linearly dependent, then
-        $\alpha(v_1,\dots,v_k)=0$;
+        $\mu(v_1,\dots,v_k)=0$;
   \item adding to one argument a multiple of another does not change the
-        value of $\alpha$.
+        value of $\mu$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 The four properties are known for values in $\F$. We reduce to this case by
-composing $\alpha$ with the linear forms on $U$.
+composing $\mu$ with the linear forms on $U$.
 
 \emph{Step 1: we may assume that $U$ is finite-dimensional.} Expand each
 argument in the basis $e_1,\dots,e_n$ of $V$: by multilinearity, every value
-of $\alpha$ is a linear combination of the $n^k$ vectors
-$\alpha(e_{j_1},\dots,e_{j_k})$. So $\alpha$ takes its values in the subspace
+of $\mu$ is a linear combination of the $n^k$ vectors
+$\mu(e_{j_1},\dots,e_{j_k})$. So $\mu$ takes its values in the subspace
 of $U$ spanned by these finitely many vectors, and this subspace can replace
 $U$. (The next step takes linear forms on $U$; in infinite dimension their
 existence would need the axiom of choice.)
 
 \emph{Step 2: composing with linear forms.}
-For every $\lambda\in\dual U$, $\lambda\circ\alpha$ is an alternating
+For every $\varphi\in\dual U$, $\varphi\circ\mu$ is an alternating
 $k$-linear form on $V$, so it has the four properties
 (\cref{determinants:lem:alternating}).
 
 Each property is
 an equality $x=y$ between two vectors of $U$ built from values of
-$\alpha$ (for instance $x=\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})$ and
-$y=\sgn\sigma\,\alpha(v_1,\dots,v_k)$), and we know $\lambda(x)=\lambda(y)$,
-that is $\lambda(x-y)=0$, for every $\lambda\in\dual U$. Since the map
+$\mu$ (for instance $x=\mu(v_{\sigma(1)},\dots,v_{\sigma(k)})$ and
+$y=\sgn\sigma\,\mu(v_1,\dots,v_k)$), and we know $\varphi(x)=\varphi(y)$,
+that is $\varphi(x-y)=0$, for every $\varphi\in\dual U$. Since the map
 $\iota\colon U\to\bidual U$ is injective (\cref{duality:thm:double-dual}),
 a vector on which every linear form vanishes is $0$; so $x=y$.
 \end{proof}
 
 Property~(i) says that an alternating map is \emph{antisymmetric}.
 Conversely, an antisymmetric $k$-linear map satisfies
-$\alpha(\dots,v,\dots,v,\dots)=-\alpha(\dots,v,\dots,v,\dots)$ (exchange
-the two equal arguments), that is, $2\,\alpha(\dots,v,\dots,v,\dots)=0$;
+$\mu(\dots,v,\dots,v,\dots)=-\mu(\dots,v,\dots,v,\dots)$ (exchange
+the two equal arguments), that is, $2\,\mu(\dots,v,\dots,v,\dots)=0$;
 so it is alternating when $2\ne0$ in $\F$.
 
 If $2=0$ in $\F$, an
@@ -115,17 +116,17 @@ antisymmetric ($yx=xy=-xy$) but not alternating ($1\cdot1\ne0$).
 % =====================================================================
 
 Can all alternating $k$-linear maps on $V$ be described at once? Take
-$V=\F^3$ and $k=2$, and let $\alpha\colon V^2\to U$ be alternating and
+$V=\F^3$ and $k=2$, and let $\mu\colon V^2\to U$ be alternating and
 bilinear. Expand $u=\sum_iu_ie_i$ and $v=\sum_jv_je_j$. The terms with
-$\alpha(e_i,e_i)$ vanish, and $\alpha(e_j,e_i)=-\alpha(e_i,e_j)$; so
+$\mu(e_i,e_i)$ vanish, and $\mu(e_j,e_i)=-\mu(e_i,e_j)$; so
 \begin{equation}
 \label{exterior:eq:alternating-three}
-  \alpha(u,v)=(u_1v_2-u_2v_1)\,\alpha(e_1,e_2)
-  +(u_1v_3-u_3v_1)\,\alpha(e_1,e_3)+(u_2v_3-u_3v_2)\,\alpha(e_2,e_3) .
+  \mu(u,v)=(u_1v_2-u_2v_1)\,\mu(e_1,e_2)
+  +(u_1v_3-u_3v_1)\,\mu(e_1,e_3)+(u_2v_3-u_3v_2)\,\mu(e_2,e_3) .
 \end{equation}
-The three coefficients do not depend on $\alpha$. The map $\alpha$ is known as
-soon as the three vectors $\alpha(e_1,e_2)$, $\alpha(e_1,e_3)$ and
-$\alpha(e_2,e_3)$ are known.
+The three coefficients do not depend on $\mu$. The map $\mu$ is known as
+soon as the three vectors $\mu(e_1,e_2)$, $\mu(e_1,e_3)$ and
+$\mu(e_2,e_3)$ are known.
 
 This suggests a space of dimension $3$, with a basis denoted by
 $e_1\wedge e_2$, $e_1\wedge e_3$, $e_2\wedge e_3$, and the vector
@@ -133,9 +134,9 @@ $e_1\wedge e_2$, $e_1\wedge e_3$, $e_2\wedge e_3$, and the vector
   u\wedge v=(u_1v_2-u_2v_1)\,e_1\wedge e_2+(u_1v_3-u_3v_1)\,e_1\wedge e_3
   +(u_2v_3-u_3v_2)\,e_2\wedge e_3
 \]
-in it. Then \eqref{exterior:eq:alternating-three} says that $\alpha(u,v)$ is
+in it. Then \eqref{exterior:eq:alternating-three} says that $\mu(u,v)$ is
 the value at $u\wedge v$ of the \emph{linear} map that sends $e_i\wedge e_j$ to
-$\alpha(e_i,e_j)$.
+$\mu(e_i,e_j)$.
 
 The definition asks for such a space for every $V$ and $k$, and it does not
 mention a basis: it only says that every alternating map factors through
@@ -148,9 +149,9 @@ Let $k\ge1$. An \emph{exterior $k$-th power} of $V$ is a vector space
 $\Ext^kV$ with an alternating $k$-linear map $V^k\to\Ext^kV$,
 $(v_1,\dots,v_k)\mapsto v_1\wedge\dots\wedge v_k$, such that, for every
 vector space $U$ and every alternating $k$-linear map
-$\alpha\colon V^k\to U$, there is exactly one linear map
-$\tilde\alpha\colon\Ext^kV\to U$ with
-$\alpha(v_1,\dots,v_k)=\tilde\alpha(v_1\wedge\dots\wedge v_k)$ for all
+$\mu\colon V^k\to U$, there is exactly one linear map
+$\tilde\mu\colon\Ext^kV\to U$ with
+$\mu(v_1,\dots,v_k)=\tilde\mu(v_1\wedge\dots\wedge v_k)$ for all
 $v_1,\dots,v_k\in V$. For $k=0$ we put $\Ext^0V=\F$.
 \end{definition}
 
@@ -163,7 +164,7 @@ $\Ext^1V=V$.
 The definition is that of the tensor power $\Tens^kV$
 (\cref{tensor:def:several}), with ``alternating $k$-linear'' in place of
 ``$k$-linear'' twice: the map $\wedge$ is required to be alternating, and
-only alternating maps $\alpha$ have to factor through it. So
+only alternating maps $\mu$ have to factor through it. So
 $v_1\wedge\dots\wedge v_k$ obeys the rules of $v_1\otimes\dots\otimes
 v_k$ (multilinearity) and one more: it is $0$ when two factors are equal.
 For $k=2$:
@@ -197,13 +198,13 @@ products. \Cref{exterior:fig:universal} shows the maps of the proof.
   \draw[->,thick] (V) -- (T) node[midway,above] {$\otimes$};
   \draw[->,thick] (T) -- (E) node[midway,above] {quotient map};
   \draw[->,thick] (V) to[bend left=28] node[midway,above] {$\wedge$} (E);
-  \draw[->,thick] (V) -- (U) node[midway,below left] {$\alpha$};
-  \draw[->,thick] (T) -- (U) node[midway,right] {$\tilde\alpha_0$};
+  \draw[->,thick] (V) -- (U) node[midway,below left] {$\mu$};
+  \draw[->,thick] (T) -- (U) node[midway,right] {$\tilde\mu_0$};
   \draw[->,thick,dashed,red!70!black] (E) -- (U)
-    node[midway,below right] {$\tilde\alpha$ (linear, unique)};
+    node[midway,below right] {$\tilde\mu$ (linear, unique)};
 \end{tikzpicture}
 \caption{The construction of $\Ext^kV$ and its universal property
-(\cref{exterior:thm:exists}). An alternating $k$-linear map $\alpha$ factors
+(\cref{exterior:thm:exists}). An alternating $k$-linear map $\mu$ factors
 through $\Tens^kV$, because it is $k$-linear, and then through the quotient
 $\Ext^kV$ (dashed), because it is alternating.}
 \label{exterior:fig:universal}
@@ -219,24 +220,24 @@ the composite of $\otimes$ with the linear
 quotient map, and alternating, because a pure tensor with two equal
 factors lies in $R_k$.
 
-\emph{Step 2: the universal property.} Let $\alpha\colon V^k\to U$ be
-alternating and $k$-linear, and let $\tilde\alpha_0$ be the linear map on
-$\Tens^kV$ with $\tilde\alpha_0(v_1\otimes\dots\otimes v_k)=
-\alpha(v_1,\dots,v_k)$ (universal property of $\Tens^kV$). If $v_i=v_j$
-for some $i\ne j$, then $\tilde\alpha_0(v_1\otimes\dots\otimes v_k)=
-\alpha(v_1,\dots,v_k)=0$, because $\alpha$ is alternating. So
-$\tilde\alpha_0$ vanishes on the generators of $R_k$, hence on $R_k$.
+\emph{Step 2: the universal property.} Let $\mu\colon V^k\to U$ be
+alternating and $k$-linear, and let $\tilde\mu_0$ be the linear map on
+$\Tens^kV$ with $\tilde\mu_0(v_1\otimes\dots\otimes v_k)=
+\mu(v_1,\dots,v_k)$ (universal property of $\Tens^kV$). If $v_i=v_j$
+for some $i\ne j$, then $\tilde\mu_0(v_1\otimes\dots\otimes v_k)=
+\mu(v_1,\dots,v_k)=0$, because $\mu$ is alternating. So
+$\tilde\mu_0$ vanishes on the generators of $R_k$, hence on $R_k$.
 Therefore, by \cref{duality:thm:universal}, there is a linear map
-$\tilde\alpha\colon\Tens^kV/R_k\to U$ with $\tilde\alpha(t+R_k)=
-\tilde\alpha_0(t)$; in particular $\tilde\alpha(v_1\wedge\dots\wedge
-v_k)=\alpha(v_1,\dots,v_k)$.
+$\tilde\mu\colon\Tens^kV/R_k\to U$ with $\tilde\mu(t+R_k)=
+\tilde\mu_0(t)$; in particular $\tilde\mu(v_1\wedge\dots\wedge
+v_k)=\mu(v_1,\dots,v_k)$.
 
 \emph{Step 3: spanning, and uniqueness of the induced map.} Pure tensors
 span $\Tens^kV$ and the quotient map is surjective, so their classes
 $v_1\wedge\dots\wedge v_k$ span $\Ext^kV$. A linear map on $\Ext^kV$ is
-determined by its values on this spanning set; hence $\tilde\alpha$ is
-the only linear map with $\tilde\alpha(v_1\wedge\dots\wedge v_k)=
-\alpha(v_1,\dots,v_k)$.
+determined by its values on this spanning set; hence $\tilde\mu$ is
+the only linear map with $\tilde\mu(v_1\wedge\dots\wedge v_k)=
+\mu(v_1,\dots,v_k)$.
 
 \emph{Step 4: uniqueness of $\Ext^kV$.} Let $(E,\wedge)$ and
 $(\tilde E,\tilde\wedge)$ be two exterior $k$-th powers. The map
@@ -387,7 +388,7 @@ that is $9$, $6$, $3$ for $n=3$, with $n^2=\frac{n(n+1)}2+
 $n\times n$ matrices, of the symmetric ones, and (if $2\ne0$) of the
 antisymmetric ones.
 
-\begin{pitfall}[Pitfall: $\Ext^kV$ stops, $\Tens^kV$ and $\Sym^kV$ do not]
+\begin{pitfall}[$\Ext^kV$ stops, $\Tens^kV$ and $\Sym^kV$ do not]
 The spaces $\Tens^kV$ and $\Sym^kV$ are non-zero for every $k$ (if
 $V\ne\{0\}$): $e_1\otimes\dots\otimes e_1\ne0$. But $\Ext^kV=\{0\}$ as
 soon as $k>n$: among $k>n$ vectors of an $n$-dimensional space there is
@@ -571,7 +572,9 @@ of sign $-1$ give
 Let $k\ge1$ with $k!\ne0$ in $\F$.
 \begin{enumerate}
   \item $\mathcal A^2=\mathcal A$, $\Img\mathcal A=\Alt^kV$, and $\mathcal A$
-        is the identity on $\Alt^kV$.
+        is the identity on $\Alt^kV$. Moreover
+        $P_\rho\mathcal A=\sgn(\rho)\,\mathcal A=\mathcal AP_\rho$ for every
+        $\rho\in\perm_k$.
   \item There is exactly one linear map $\Ext^kV\to\Alt^kV$ with
         \[
           v_1\wedge\dots\wedge v_k\mapsto
@@ -582,9 +585,9 @@ Let $k\ge1$ with $k!\ne0$ in $\F$.
 \end{proposition}
 
 \begin{proof}
-(i) \emph{Step 1: $P_\rho\mathcal A=\sgn(\rho)\,\mathcal A=\mathcal AP_\rho$
-for every $\rho\in\perm_k$.} The sign is multiplicative
-(\cref{determinants:prop:sign}) and $\sgn(\rho)^2=1$, so
+(i) \emph{Step 1: $P_\rho\mathcal A=\sgn(\rho)\,\mathcal A=\mathcal AP_\rho$.}
+Let $\rho\in\perm_k$. The sign is multiplicative (\cref{determinants:prop:sign}) and
+$\sgn(\rho)^2=1$, so
 $\sgn(\sigma)=\sgn(\rho)\sgn(\rho\sigma)$. Hence, by
 \cref{tensor-algebra:prop:action},
 \[
@@ -615,7 +618,7 @@ $\mathcal A(\mathcal At)=\mathcal At$, that is, $\mathcal A^2=\mathcal A$.
 $(v_1,\dots,v_k)\mapsto\mathcal A(v_1\otimes\dots\otimes v_k)$ is $k$-linear.
 It is alternating: let $v_i=v_j$ with $i\ne j$ (so $k\ge2$), and put
 $t=v_1\otimes\dots\otimes v_k$. For the transposition $\tau$ of $i$ and $j$,
-$P_\tau t=t$, so by Step~1 of (i)
+$P_\tau t=t$, so by (i)
 \[
   \mathcal At=\mathcal A(P_\tau t)=\sgn(\tau)\,\mathcal At=-\mathcal At ,
 \]
@@ -638,13 +641,13 @@ By \cref{exterior:lem:alternating}(ii),
   =\sgn(\sigma)\,v_1\wedge\dots\wedge v_k ,
 \]
 since $\sgn\sigma^{-1}=\sgn\sigma$. Hence
-\begin{align*}
+\[\begin{aligned}
   \pi\theta(v_1\wedge\dots\wedge v_k)
   &=\frac1{k!}\sum_\sigma\sgn(\sigma)\,\pi\bigl(P_\sigma(v_1\otimes\dots
   \otimes v_k)\bigr)\\
   &=\frac1{k!}\sum_\sigma\sgn(\sigma)^2\,v_1\wedge\dots\wedge v_k
   =v_1\wedge\dots\wedge v_k .
-\end{align*}
+\end{aligned}\]
 The $v_1\wedge\dots\wedge v_k$ span $\Ext^kV$; therefore $\pi\theta=\id$, and
 $\theta$ is injective.
 
@@ -799,7 +802,7 @@ More generally an element of even
 degree commutes with all $l$-vectors, while two elements $\alpha$, $\beta$ of
 odd degrees satisfy $\beta\wedge\alpha=-\alpha\wedge\beta$.
 
-\begin{pitfall}[Pitfall: $\alpha\wedge\alpha$ need not be $0$]
+\begin{pitfall}[$\alpha\wedge\alpha$ need not be $0$]
 For a vector, $v\wedge v=0$. For $\alpha\in\Ext^kV$ with $k$ odd, graded
 commutativity gives $\alpha\wedge\alpha=(-1)^{k^2}\alpha\wedge\alpha=
 -\alpha\wedge\alpha$, so $2\,\alpha\wedge\alpha=0$, and
@@ -1408,8 +1411,8 @@ $k$-linear and alternating, as $\wedge$ is. The map
 $\theta\mapsto\theta\circ\wedge$ is linear. It is injective: if
 $\theta\circ\wedge=0$, then $\theta$ vanishes on the decomposable
 vectors, which span, so $\theta=0$. It is surjective: by the universal
-property with $U=\F$, every alternating $k$-linear form $\alpha$ is
-$\tilde\alpha\circ\wedge$ for a linear form $\tilde\alpha$.
+property with $U=\F$, every alternating $k$-linear form $\mu$ is
+$\tilde\mu\circ\wedge$ for a linear form $\tilde\mu$.
 
 \emph{The pairing, Step 1.} Fix $v=(v_1,\dots,v_k)$. The map
 $(\varphi^1,\dots,\varphi^k)\mapsto\det(\varphi^i(v_j))$ is $k$-linear
@@ -1519,11 +1522,11 @@ argument. With the induced map $\Ext^k\rho\colon\Ext^kV\to\Ext^k\dual V$
 \]
 This is bilinear, as $\Ext^k\rho$ is linear and the pairing is bilinear.
 On decomposable vectors,
-\begin{align*}
+\[\begin{aligned}
   b(v_1\wedge\dots\wedge v_k,\,w_1\wedge\dots\wedge w_k)
   &=\pair{\rho(w_1)\wedge\dots\wedge\rho(w_k)}{v_1\wedge\dots\wedge v_k}\\
   &=\det\bigl(\rho(w_i)(v_j)\bigr)=\det\bigl(\inner{v_j}{w_i}\bigr) ,
-\end{align*}
+\end{aligned}\]
 the determinant of the transpose of the matrix $(\inner{v_i}{w_j})$,
 which equals $\det(\inner{v_i}{w_j})$
 (\cref{determinants:cor:consequences}(ii)).
@@ -1684,6 +1687,10 @@ the line $\Ext^nV$, the \emph{volume element} $\mathrm{vol}$; an
 orthonormal basis is \emph{positive} if $e_1\wedge\dots\wedge e_n=
 \mathrm{vol}$.
 \end{definition}
+
+The volume element $\mathrm{vol}$ is a vector of $\Ext^nV$. The number
+$\operatorname{vol}(E)$ of \cref{determinants:thm:volume}, the volume of a set
+$E$, is always written with its argument.
 
 Positive orthonormal bases exist (for $n\ge1$): for any orthonormal basis,
 $e_1\wedge\dots\wedge e_n=\pm\mathrm{vol}$, and if it is $-\mathrm{vol}$,
@@ -1920,7 +1927,7 @@ vector: this construction of a product of \emph{two} vectors is special to
 dimension $3$. In dimension $n\ge2$, the star turns the wedge of $n-1$ vectors
 into a vector.
 
-\begin{pitfall}[Pitfall: the cross product is not associative]
+\begin{pitfall}[The cross product is not associative]
 The wedge product is associative; the cross product is not. By
 \eqref{exterior:eq:cross}, $e_1\times e_2=e_3$, $e_1\times e_3=-e_2$ and
 $e_1\times e_1=0$, so
@@ -2006,7 +2013,7 @@ Algebra} (2010), for the geometric reading of $k$-vectors.
 \begin{exercise}[A wedge in the plane]
 \label{exterior:exr:plane}
 Compute $(e_1+2e_2)\wedge(3e_1-e_2)$ in $\Ext^2\R^2$.
-\hint{Multiply out; a wedge with two equal factors is $0$, and
+\hint{multiply out; a wedge with two equal factors is $0$, and
 $e_2\wedge e_1=-e_1\wedge e_2$.}
 \end{exercise}
 
@@ -2015,7 +2022,7 @@ $e_2\wedge e_1=-e_1\wedge e_2$.}
 For $c\in\R$ let $\omega_c=e_1\wedge e_2+e_2\wedge e_3+c\,e_3\wedge e_4\in
 \Ext^2\R^4$. Compute $\omega_c\wedge\omega_c$. For which $c$ is $\omega_c$
 decomposable? For these $c$, write $\omega_c$ as a wedge of two vectors.
-\hint{If $\omega_c=u\wedge v$, what is $\omega_c\wedge\omega_c$? For the last
+\hint{if $\omega_c=u\wedge v$, what is $\omega_c\wedge\omega_c$? For the last
 question, collect the terms that contain $e_2$.}
 \end{exercise}
 
@@ -2024,7 +2031,7 @@ question, collect the terms that contain $e_2$.}
 Write $\alpha=e_1\wedge e_2+2\,e_1\wedge e_3+3\,e_2\wedge e_3\in\Ext^2\R^3$ as a
 wedge of two vectors, by the method that follows
 \cref{exterior:prop:dim-three}.
-\hint{Compute $x\wedge\alpha$ for $x=(x_1,x_2,x_3)$, and choose two independent
+\hint{compute $x\wedge\alpha$ for $x=(x_1,x_2,x_3)$, and choose two independent
 vectors $x$ for which it is $0$.}
 \end{exercise}
 
@@ -2033,7 +2040,7 @@ vectors $x$ for which it is $0$.}
 Find the area of the parallelogram spanned by $u=(1,2,2)$ and
 $v=(0,1,3)$ in $\R^3$, in two ways: by the Gram determinant and by the
 cross product.
-\hint{Use \cref{exterior:prop:inner} for the first way, and
+\hint{use \cref{exterior:prop:inner} for the first way, and
 \cref{exterior:prop:cross}(i), (iii) for the second.}
 \end{exercise}
 
@@ -2041,7 +2048,7 @@ cross product.
 \label{exterior:exr:cauchy-binet}
 Check Cauchy--Binet for $A=\begin{bsmallmatrix}1&2&0\\0&1&1
 \end{bsmallmatrix}$, $B=A\tp$ and $k=2$.
-\hint{Choose two columns of $A$ in the three possible ways; the corresponding
+\hint{choose two columns of $A$ in the three possible ways; the corresponding
 minors of $B$ are those of the transposed matrices.}
 \end{exercise}
 
@@ -2050,7 +2057,7 @@ minors of $B$ are those of the transposed matrices.}
 In $\R^3$, with the pairing of \cref{exterior:prop:dual}, compute
 $\pair{\varepsilon^1\wedge\varepsilon^2+\varepsilon^2\wedge\varepsilon^3}
 {u\wedge w}$ for $u=(1,2,0)$ and $w=(0,1,3)$.
-\hint{The pairing is bilinear, so two $2\times2$ determinants are enough.}
+\hint{the pairing is bilinear, so two $2\times2$ determinants are enough.}
 \end{exercise}
 
 \begin{exercise}[The star twice]
@@ -2058,6 +2065,6 @@ $\pair{\varepsilon^1\wedge\varepsilon^2+\varepsilon^2\wedge\varepsilon^3}
 Let $V$ be an oriented real inner product space of dimension $n\ge1$ and
 $0\le k\le n$. Show that $\star\star=(-1)^{k(n-k)}\,\id$ on $\Ext^kV$. What is
 $\star\star$ in $\R^3$?
-\hint{Apply the formula for $\star e_I$ twice, and count the exchanges that turn
+\hint{apply the formula for $\star e_I$ twice, and count the exchanges that turn
 the list $(I,I^c)$ into the list $(I^c,I)$.}
 \end{exercise}

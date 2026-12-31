@@ -252,7 +252,7 @@ $\sum_jA_{ij}B_{jk}$. The remaining letters are already in the order
 For the trace \texttt{ii->}: the input $A_{i_1i_2}$, the
 diagonal $A_{ii}$, the sum $\sum_iA_{ii}$.
 
-\begin{pitfall}[Pitfall: a repeated letter is not always a contraction]
+\begin{pitfall}[A repeated letter is not always a contraction]
 A letter that occurs twice and is \emph{kept} in the output is only a
 diagonal extraction: \texttt{ii->i} returns the diagonal
 $(A_{11},\dots,A_{nn})$ of a matrix, and \texttt{ij,ij->ij} the
@@ -681,7 +681,7 @@ $N_{ijk}=i+2(j-1)+4(k-1)$ gives a shorter decomposition: with $u=(1,1)$,
 \]
 so $\rank N\le3$. In fact $\rank N=3$ (\cref{computation:ex:rank-n}).
 
-\begin{pitfall}[Pitfall: tensor rank is not the rank of an unfolding]
+\begin{pitfall}[Tensor rank is not the rank of an unfolding]
 For a matrix $A$ the lower bound of \cref{computation:prop:bounds} is an
 equality: both unfoldings, $A$ and $A\tp$, have the rank of $A$. For order
 three, the multilinear
@@ -834,7 +834,7 @@ Suppose that $\rank A>r$, and let $\sigma_1\ge\sigma_2\ge\dots$ be the singular
 values of $A$. Then $\sigma_{r+1}>0$. By the Eckart--Young theorem
 (\cref{svd:thm:eckart-young}), every matrix $X$ of rank at most $r$ satisfies
 \[
-  \norm{A-X}_F\ge\Bigl(\sum_{i>r}\sigma_i^2\Bigr)^{1/2}\ge\sigma_{r+1}>0 .
+  \norm{A-X}_F\ge\Bigl(\sum_{j>r}\sigma_j^2\Bigr)^{1/2}\ge\sigma_{r+1}>0 .
 \]
 So $\norm{A-A_i}_F\ge\sigma_{r+1}$ for every $i$. But $\norm{A-A_i}_F\to0$,
 because the entries of $A_i$ tend to those of $A$: a contradiction. Therefore
@@ -866,12 +866,12 @@ $\rank W_{(1)}\le1$. But $\rank W_{(1)}=2$ (\cref{computation:exr:border}).
 Let $C\in\R^{2\times2\times2}$ have the frontal slices
 \[
   C_{::1}=I_2=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
-  C_{::2}=J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}.
+  C_{::2}=R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}.
 \]
 
 \emph{Over $\R$, $\rank C=3$.} For $s,t\in\R$ not both $0$,
 \[
-  \det(sI_2+tJ)=\begin{vmatrix}s&-t\\t&s\end{vmatrix}=s^2+t^2\ne0 :
+  \det(sI_2+tR)=\begin{vmatrix}s&-t\\t&s\end{vmatrix}=s^2+t^2\ne0 :
 \]
 the span of the slices contains no matrix of rank
 $1$. By \cref{computation:lem:two-terms}, $C$ is not a sum of two pure tensors.
@@ -880,7 +880,7 @@ Three suffice. Let
 \[
   B=(e_1+e_2)(e_1-e_2)\tp=\begin{bmatrix}1&-1\\1&-1\end{bmatrix} .
 \]
-Then $I_2=E_{11}+E_{22}$ and $J=B-E_{11}+E_{22}$, so
+Then $I_2=E_{11}+E_{22}$ and $R=B-E_{11}+E_{22}$, so
 \[
   C=e_1\otimes e_1\otimes(1,-1)+e_2\otimes e_2\otimes(1,1)
   +(e_1+e_2)\otimes(e_1-e_2)\otimes(0,1) .
@@ -890,11 +890,11 @@ Then $I_2=E_{11}+E_{22}$ and $J=B-E_{11}+E_{22}$, so
 $t=\pm is$, which gives matrices of rank $1$ in the span. Let $x=(1,-i)$ and
 $y=(1,i)$. Then
 \[
-  xy\tp=\begin{bmatrix}1&i\\-i&1\end{bmatrix}=I_2-iJ,\qquad
-  yx\tp=\begin{bmatrix}1&-i\\i&1\end{bmatrix}=I_2+iJ .
+  xy\tp=\begin{bmatrix}1&i\\-i&1\end{bmatrix}=I_2-iR,\qquad
+  yx\tp=\begin{bmatrix}1&-i\\i&1\end{bmatrix}=I_2+iR .
 \]
 Hence
-$I_2=\frac12(xy\tp+yx\tp)$ and $J=\frac i2(xy\tp-yx\tp)$, that is,
+$I_2=\frac12(xy\tp+yx\tp)$ and $R=\frac i2(xy\tp-yx\tp)$, that is,
 \[
   C=\tfrac12\,x\otimes y\otimes(1,i)+\tfrac12\,y\otimes x\otimes(1,-i) .
 \]
@@ -1347,7 +1347,7 @@ Write \texttt{einsum} strings for: (a) $\tr(ABC)$; (b) the Frobenius
 inner product $\tr(A\tp B)$; (c) for a batch of vectors $x_{b,i}$, the
 batch of outer products $x_b\otimes x_b$; (d) the mode-$2$ product
 $T\times_2M$ of an order-three tensor.
-\hint{Write each result in entries first; the letters under the sum are those
+\hint{write each result in entries first; the letters under the sum are those
 that do not appear after \texttt{->}.}
 \end{exercise}
 
@@ -1356,7 +1356,7 @@ that do not appear after \texttt{->}.}
 Let $T=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1\in(\R^2)^
 {\otimes3}$. Write its three unfoldings and find its multilinear rank.
 Show that its rank is $2$.
-\hint{Which two entries of $T$ are not $0$? For the rank, use
+\hint{which two entries of $T$ are not $0$? For the rank, use
 \cref{computation:prop:bounds}.}
 \end{exercise}
 
@@ -1370,7 +1370,7 @@ its rank. Does the rank jump in the limit, as in \cref{computation:ex:border}?
 
 (b) Show that the tensor $W=a\otimes a\otimes b+a\otimes b\otimes a+b\otimes
 a\otimes a$ has multilinear rank $(2,2,2)$.
-\hint{For (b), collect the terms of $W$ with the same first factor:
+\hint{for (b), collect the terms of $W$ with the same first factor:
 $W=a\otimes(\dots)+b\otimes(\dots)$.}
 \end{exercise}
 
@@ -1379,7 +1379,7 @@ $W=a\otimes(\dots)+b\otimes(\dots)$.}
 For $A\in\R^{m\times n}$, $B\in\R^{n\times p}$, $C\in\R^{p\times q}$, count
 the multiplications needed for $(AB)C$ and for $A(BC)$. When is each
 better? Apply to $m=q=1$.
-\hint{A product of an $m\times n$ matrix by an $n\times p$ matrix costs $mnp$
+\hint{a product of an $m\times n$ matrix by an $n\times p$ matrix costs $mnp$
 multiplications.}
 \end{exercise}
 
@@ -1393,6 +1393,6 @@ values in each mode and the core $G$.
 
 (b) What is the truncation $\hat T$ of \cref{computation:prop:truncated} for
 $s_1=s_2=s_3=1$?
-\hint{For a non-zero $x\in\R^2$, an orthogonal matrix $U$ whose first column is
+\hint{for a non-zero $x\in\R^2$, an orthogonal matrix $U$ whose first column is
 that of $x/\norm x$ satisfies $U\tp x=(\norm x,0)$.}
 \end{exercise}

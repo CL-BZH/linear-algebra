@@ -83,7 +83,22 @@ column after column. So the factors are exchanged:
 \end{pitfall}
 
 \begin{pitfall}[Misprints and small values]
+\pagelabel{jo3:box:misprints}%
 \begin{itemize}
+  \item Theorem~3.1.10 is stated over any field, but (a) divides by $p!$, and the
+        vectors in (c) are a basis only if $p!\ne0$ in $\F$. For instance, the
+        vector of (c) for $e_1^{\otimes3}$ is the sum of $3!=6$ times the same
+        term, that is, $6e_1^{\otimes3}$, which is $0$ over $\Z_2$. The dimension
+        in (b) is right over every field.
+  \item In Exercise~3.1.8 the unknown $X$ is in $\mathcal M_{m,n}(\C)$, not in
+        $\mathcal M_{n,m}(\C)$: otherwise $AX$ and $XB$ are not defined for
+        $m\ne n$.
+  \item Exercise~3.1.11(a) is true with $r$ terms, where $r$ is the rank of the
+        $m\times n$ matrix $\operatorname{mat}(x)$ of the coordinates of $x$, not
+        always with $\min\{m,n\}$ terms. For $x=e_1\otimes e_1\in\F^2\otimes\F^2$
+        this matrix is $E_{1,1}$, of rank $1$; but if $v_1,v_2$ are independent
+        and $w_1,w_2$ too, then the matrix of $v_1\otimes w_1+v_2\otimes w_2$ is
+        $v_1w_1\tp+v_2w_2\tp$, which has rank $2$.
   \item Exercise~3.1.14 ($v\cdot w=0$ for $v\in\mathcal S^p_n$,
         $w\in\mathcal A^p_n$) needs $p\ge2$. For $p=1$ the only permutation
         is the identity, and
@@ -98,11 +113,12 @@ column after column. So the factors are exchanged:
 \end{itemize}
 \end{pitfall}
 
+\Needspace{24\baselineskip}
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.1}
 
 \solvedbyjohnston{476}{3.1.1(a, c), 3.1.2(a, c), 3.1.3(a, c), 3.1.4,
@@ -291,15 +307,27 @@ Show that Theorem~3.1.11 ($\mathcal S^p_n$ is spanned by the vectors
 $v^{\otimes p}$) does not hold for $\F=\Z_2$, $n=2$, $p=3$.
 \end{joexercise}
 \solutionhead
-\emph{Step 1: the dimension of $\mathcal S^3_2$ is $4$.} A basis is
-$e_1^{\otimes3}$, $e_2^{\otimes3}$ and
+\emph{Step 1: the dimension of $\mathcal S^3_2$ is $4$, over every field.} A
+vector of $(\F^2)^{\otimes3}$ is in $\mathcal S^3_2$ if and only if its coordinate
+at $e_{j_1}\otimes e_{j_2}\otimes e_{j_3}$ does not change when the indices
+$j_1,j_2,j_3$ are permuted. This means that the coordinate depends only on the
+number of indices equal to $2$, which is $0$, $1$, $2$ or $3$. So
+$\mathcal S^3_2$ consists of the vectors
+\[
+  ae_1^{\otimes3}+bs_1+cs_2+de_2^{\otimes3},\qquad a,b,c,d\in\F,
+\]
+where
 \begin{align*}
   s_1&=e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1
        +e_2\otimes e_1\otimes e_1,\\
   s_2&=e_1\otimes e_2\otimes e_2+e_2\otimes e_1\otimes e_2
-       +e_2\otimes e_2\otimes e_1,
+       +e_2\otimes e_2\otimes e_1.
 \end{align*}
-over every field (Theorem~3.1.10(c)).
+No vector $e_{j_1}\otimes e_{j_2}\otimes e_{j_3}$ occurs in two of $e_1^{\otimes3},s_1,s_2,e_2^{\otimes3}$; hence
+they are independent, and they are a basis of $\mathcal S^3_2$.
+
+(Theorem~3.1.10(c) cannot be used here: see the box on
+p.~\pageref{jo3:box:misprints}.)
 
 \emph{Step 2: there are only three powers.} The non-zero vectors of $\Z_2^2$ are
 $e_1$, $e_2$ and $e_1+e_2$. So the vectors $v^{\otimes3}$ are $0$,
@@ -405,7 +433,7 @@ $v^{\otimes k}$ and $w^{\otimes k}$, gives
 \]
 As $2^{1/k}\to1$, we get $\abs{v\cdot w}\le1$.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.2}
 
 The standard block matrix of a multilinear
@@ -465,7 +493,7 @@ E_{2,2}$ and for each of them $k=1,2$, are
 
 \begin{joexercise}{3.2.3}{the other parts}
 True or false?
-\jpart{b} The map $T(v,w)$ of Exercise~3.2.2(b), from $\R^3\times\R^3$ to $\R^3$,
+\jpart{b} The map $T(v,w)$ of Exercise~3.2.2(b), from $\R^3\times\R^2$ to $\R^3$,
 has the type $(2,1)$.
 \jpart{d} The standard block matrix of
 $T_\otimes\colon\R^m\times\R^n\to\R^{mn}$, $T_\otimes(v,w)=v\otimes w$, is the
@@ -600,7 +628,7 @@ matrices. Johnston quotes after Theorem~3.2.4 that $\rank T_\times=7$. All the
 vectors $w_j$, $v_j^{(1)}$ and $v_j^{(2)}$ are in $\F^4$. So each of the three
 families has $7$ vectors in a space of dimension $4$, and is dependent.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.3}
 
 In this section let
@@ -768,7 +796,7 @@ Elementary tensors span the tensor products, and $\Phi$, $\Psi$ are linear. Henc
 $\Psi\circ\Phi$ and $\Phi\circ\Psi$ are the identity maps; therefore $\Phi$ is an
 isomorphism.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.4 (Summary and Review)}
 
 \solvedbyjohnston{481}{3.4.1(a, c, e, g), 3.4.2}
@@ -838,7 +866,7 @@ The inner product $\inner st=s_{11}t_{11}+s_{12}t_{12}+s_{21}t_{21}+2s_{22}t_{22
 violates this equality: the left side is $1\cdot\sqrt2$ and the right side is
 $1$. So it does not come from inner products on the two factors.
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.A}
 
 Three facts of the section are used throughout.
@@ -1071,8 +1099,8 @@ $\det X\ge0$ and $x_{21}=\conj{x_{12}}$,
   \abs{x_{12}}=\abs{x_{21}}\le\sqrt{x_{11}x_{22}}\le\frac{x_{11}+x_{22}}2
   =\frac t2.
 \]
-The diagonal entries of $\Phi(X)$ are $t$. In each row there are two other non-zero
-entries, whose absolute values add up to at most $\frac t2+\frac t2=t$. So the
+The diagonal entries of $\Phi(X)$ are $t$. In each row at most two other entries
+are not $0$, and their absolute values add up to at most $\frac t2+\frac t2=t$. So the
 self-adjoint matrix $\Phi(X)$ is diagonally dominant with a non-negative
 diagonal; therefore it is positive semidefinite (Theorem~2.2.9(a)).
 
@@ -1110,7 +1138,7 @@ matrix with the entries $(r,s)$ of the four matrices $M_{i,j}$:
 So $C_\Phi$ is not positive semidefinite; therefore $\Phi$ is not completely
 positive (Theorem~3.A.6).
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.B}
 
 $\mathcal{HP}_n^p$ is the space of the homogeneous polynomials of degree $p$ in
@@ -1278,7 +1306,7 @@ doubled. So the difference is $2\omega+2e_2^{\otimes3}$. Hence
 a combination of three vectors $v^{\otimes3}$. (For polynomials this is
 $3x^2y=\frac12(x+y)^3-\frac12(x-y)^3-y^3$.)
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \subsection*{Section 3.C}
 
 In this section $A\succeq B$ means that $A$ and $B$ are Hermitian and that $A-B$ is

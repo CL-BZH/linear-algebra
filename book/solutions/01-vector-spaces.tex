@@ -45,14 +45,18 @@ $r(r(ab)+r(ac))=r(ab+ac)$.
 $a+(p-a)=p$ is $0$, so $-a=p-a$.
 
 \emph{Multiplicative inverses.} Let $0<a<p$ and consider the map
-$m_a\colon\F_p\to\F_p$, $x\mapsto ax$ (product modulo $p$). It is
-injective: if $ax$ and $ay$ have the same remainder, then $p$ divides
-$a(x-y)$. As $p$ is prime and does not divide $a$ (because $0<a<p$), $p$
-divides $x-y$ (Euclid's lemma: a prime dividing a product divides one of
-the factors; quoted from arithmetic); since $\abs{x-y}<p$, this forces $x=y$. An
-injective map from
-a finite set to itself is surjective, so there is $x$ with $ax=1$, and
-$x=a^{-1}$.
+$m_a\colon\F_p\to\F_p$, $x\mapsto ax$ (product modulo $p$).
+
+The map $m_a$ is injective: if $ax$ and $ay$ have the same remainder, then
+$p$ divides $a(x-y)$. As $p$ is prime and does not divide $a$ (because
+$0<a<p$), $p$ divides $x-y$ (Euclid's lemma: a prime dividing a product
+divides one of the factors; quoted from arithmetic). Since $\abs{x-y}<p$,
+this forces $x=y$.
+
+An injective map from a finite set to itself is surjective, so there is $x$
+with $ax=1$, and $x=a^{-1}$. For instance, in $\F_5$ the multiples of $a=2$
+are $2\cdot0=0$, $2\cdot1=2$, $2\cdot2=4$, $2\cdot3=1$, $2\cdot4=3$: every
+element occurs once, and $2^{-1}=3$.
 
 \emph{$p=4$.} In $\{0,1,2,3\}$ modulo $4$, the products $2x$ are $0,2,0,2$,
 so $2$ has no inverse. Equivalently, $2\cdot2=0$ with $2\ne0$, which is
@@ -60,10 +64,13 @@ impossible in a field.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:one}
-The addition is the usual one, so (V1), (V2) and (V3) hold. In (V4),
-$a\odot(b\odot v)=0=(ab)\odot v$ holds, but $1\odot v=0\ne v$ for $v\ne0$,
-so the second half of (V4) fails. In (V5), $a\odot(u+v)=0=0+0=a\odot u+
-a\odot v$ and $(a+b)\odot v=0=a\odot v+b\odot v$, so (V5) holds. Thus the
+The addition is the usual one, so (V1), (V2) and (V3) hold.
+
+In (V4), $a\odot(b\odot v)=0=(ab)\odot v$ holds, but $1\odot v=0\ne v$ for
+$v\ne0$, so the second half of (V4) fails.
+
+In (V5), $a\odot(u+v)=0=0+0=a\odot u+a\odot v$ and
+$(a+b)\odot v=0=0+0=a\odot v+b\odot v$, so (V5) holds. Thus the
 axiom $1v=v$ is not a consequence of the others: without it, the
 ``multiplication by zero'' would be a vector space structure.
 
@@ -91,11 +98,14 @@ the set is the $x_3$-axis $\spn(e_3)$.
 We use the subspace test
 (Proposition~\ref*{book-vector-spaces:prop:subspace-test}).
 
-(a) A subspace: the zero sequence converges, and if $x_n\to x$ and
-$y_n\to y$ then $x_n+y_n\to x+y$ and $ax_n\to ax$ (limit laws,
-\realanbook{}, Theorem~3.10).
+(a) A subspace: the zero sequence has the property, and if $x_n=0$ and
+$y_n=0$ for every odd $n$, then $x_n+y_n=0$ and $ax_n=0$ for every odd $n$.
 
-(b) Not a subspace: the zero sequence does not converge to $1$.
+(b) Not a subspace: the sequence $(1,2,3,\dots)$ is in the set, but its
+multiple by $-1$, the sequence $(-1,-2,-3,\dots)$, is not, since $-1>-2$.
+(The conditions (i) and (ii) of the test hold: the zero sequence is in the
+set, and adding $x_n\le x_{n+1}$ and $y_n\le y_{n+1}$ gives
+$x_n+y_n\le x_{n+1}+y_{n+1}$.)
 
 (c) A subspace: the zero sequence has no non-zero term. If $x_n=0$ for
 $n>N$ and $y_n=0$ for $n>M$, then $x_n+y_n=0$ and $ax_n=0$ for
@@ -108,9 +118,9 @@ all $n$, then $\abs{x_n+y_n}\le A+B$ and $\abs{ax_n}\le\abs aA$.
 $y$ do, then $x_{n+2}+y_{n+2}=(x_{n+1}+y_{n+1})+(x_n+y_n)$ and
 $ax_{n+2}=ax_{n+1}+ax_n$.
 
-(f) A subspace: the zero sequence converges to $0$, and if $x_n\to0$ and
-$y_n\to0$ then $x_n+y_n\to0+0=0$ and $ax_n\to a\cdot0=0$ (the limit laws
-of (a)).
+(f) Not a subspace: the constant sequence $(1,1,1,\dots)$ is in the set, but
+its sum with itself, $(2,2,2,\dots)$, is not. In (d) the bound may change
+with the sequence; here the bound $1$ is the same for all of them.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:union}
@@ -155,13 +165,21 @@ $v\in\R^2$, and $U=\R^2$.
 
 (c) The sets $\{0\}$, the lines through $0$ and $\R^2$ are subspaces
 (Example~\ref*{book-vector-spaces:ex:subspaces}). Conversely, let $U\ne\{0\}$
-be a subspace and $u\in U$ non-zero. If some $w\in U$ has
-$u_1w_2-u_2w_1\ne0$, then $U=\R^2$ by (b). Otherwise every $w\in U$ has
-$u_1w_2=u_2w_1$. If $u_1\ne0$, then $w=\frac{w_1}{u_1}u$, since the second
-entry of the right side is $\frac{w_1u_2}{u_1}=\frac{u_1w_2}{u_1}=w_2$. If
-$u_1=0$, then $u_2\ne0$, the relation reads $0=u_2w_1$, so $w_1=0$ and
-$w=\frac{w_2}{u_2}u$. In both cases $w\in\spn(u)$, so $U\subseteq\spn(u)$;
-with (a), $U=\spn(u)$ is the line through $0$ carrying $u$.
+be a subspace and $u\in U$ non-zero.
+
+If some $w\in U$ has $u_1w_2-u_2w_1\ne0$, then $U=\R^2$ by (b).
+
+Otherwise every $w\in U$ has $u_1w_2=u_2w_1$, and we show that $w$ is a
+multiple of $u$.
+\begin{itemize}
+  \item If $u_1\ne0$, then $w=\frac{w_1}{u_1}u$: the first entry of the right
+        side is $w_1$, and the second is
+        $\frac{w_1u_2}{u_1}=\frac{u_1w_2}{u_1}=w_2$.
+  \item If $u_1=0$, then $u_2\ne0$, and the relation reads $0=u_2w_1$. So
+        $w_1=0$ and $w=\frac{w_2}{u_2}u$.
+\end{itemize}
+In both cases $w\in\spn(u)$, so $U\subseteq\spn(u)$. With (a), $U=\spn(u)$ is
+the line through $0$ carrying $u$.
 
 % ---------------------------------------------------------------------
 \solution{vector-spaces:exr:poly-span}
@@ -193,7 +211,14 @@ Then $S$ is symmetric and $K$ is antisymmetric, because
   K_{ji}=\frac{A_{ji}-A_{ij}}2=-\frac{A_{ij}-A_{ji}}2=-K_{ij},
 \]
 and $S_{ij}+K_{ij}=\frac{2A_{ij}}2=A_{ij}$, that is $S+K=A$. So the sum
-of the two subspaces is $\Fmn nn$. If $A$ is symmetric and antisymmetric, then
+of the two subspaces is $\Fmn nn$. For instance,
+\[
+  \begin{bmatrix}1&2\\4&3\end{bmatrix}
+  =\begin{bmatrix}1&3\\3&3\end{bmatrix}
+  +\begin{bmatrix}0&-1\\1&0\end{bmatrix}.
+\]
+
+If $A$ is symmetric and antisymmetric, then
 $A_{ij}=A_{ji}=-A_{ij}$, so $2A_{ij}=0$ and $A_{ij}=0$: the intersection is
 $\{0\}$, and the sum is direct by
 Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(ii).
@@ -215,13 +240,16 @@ particular $v=0$.
 Conversely, we prove by induction on $m\ge1$ the statement: \emph{if
 $(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$, then the sum
 $U_1+\dots+U_m$ is direct.} For $m=1$ there is no condition and nothing
-to prove: a vector of $U_1$ has only one decomposition, itself. Let
-$m\ge2$, suppose the statement holds for $m-1$ subspaces (induction
+to prove: a vector of $U_1$ has only one decomposition, itself.
+
+Let $m\ge2$, suppose the statement holds for $m-1$ subspaces (induction
 hypothesis), and suppose the $m-1$ intersections are $\{0\}$. Let
 $0=u_1+\dots+u_m$ with $u_k\in U_k$. Then
 $u_m=-(u_1+\dots+u_{m-1})$ lies in $U_m$ and in $U_1+\dots+U_{m-1}$,
 hence in $(U_1+\dots+U_{m-1})\cap U_m=\{0\}$ (the condition for $k=m$);
-so $u_m=0$ and $0=u_1+\dots+u_{m-1}$. The conditions for
+so $u_m=0$ and $0=u_1+\dots+u_{m-1}$.
+
+The conditions for
 $k=2,\dots,m-1$ are the hypotheses of the statement for the $m-1$
 subspaces $U_1,\dots,U_{m-1}$; by the induction hypothesis the sum
 $U_1+\dots+U_{m-1}$ is direct, so $u_1=\dots=u_{m-1}=0$ by
@@ -230,10 +258,22 @@ $u_k$ are $0$; therefore, by
 Proposition~\ref*{book-vector-spaces:prop:direct-criterion}(i), the sum
 $U_1+\dots+U_m$ is direct.
 
-(b) The $x_1$-axis, the $x_2$-axis and the diagonal $\{(t,t)\}$. They
-meet pairwise only at $0$: $(t,0)=(0,s)$ forces $t=s=0$; $(t,0)=(s,s)$
-forces $s=0$ (second entries), then $t=0$; $(0,t)=(s,s)$ forces $s=0$
-(first entries), then $t=0$. But
-$(1,1)=(1,0)+(0,1)+(0,0)=(0,0)+(0,0)+(1,1)$ has two decompositions. In
-terms of (a): $U_1+U_2=\R^2$, since $(x_1,x_2)=(x_1,0)+(0,x_2)$, and
-$(U_1+U_2)\cap U_3=U_3\ne\{0\}$.
+(b) Let $a_1=(1,1,0)$, $a_2=(0,1,1)$ and $a_3=(1,2,1)$, so that
+$U_k=\spn(a_k)$.
+
+\emph{The lines meet pairwise only at $0$.}
+\begin{itemize}
+  \item $sa_1=ta_2$ reads $(s,s,0)=(0,t,t)$: the first entries give $s=0$,
+        the third $t=0$.
+  \item $sa_1=ta_3$ reads $(s,s,0)=(t,2t,t)$: the third entries give $t=0$,
+        then the first $s=0$.
+  \item $sa_2=ta_3$ reads $(0,s,s)=(t,2t,t)$: the first entries give $t=0$,
+        then the third $s=0$.
+\end{itemize}
+
+\emph{The sum is not direct.} We have $a_1+a_2=(1,2,1)=a_3$, so the vector
+$a_3$ of the sum has the two decompositions $a_1+a_2+0$ and $0+0+a_3$.
+
+\emph{The condition of (a).} For $k=2$ the condition holds, since
+$U_1\cap U_2=\{0\}$. For $k=3$ the condition fails: $a_3=a_1+a_2$ is a
+non-zero vector of $(U_1+U_2)\cap U_3$.

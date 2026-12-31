@@ -5,12 +5,16 @@
 
 \begin{chapterintro}
 Arrows in the plane can be added and stretched; so can lists of numbers,
-polynomials, functions, matrices and the solutions of a homogeneous
-linear system. Linear algebra studies everything that can be added and
-multiplied by scalars, using only the rules these operations obey. This
-chapter states the rules (a vector space over a field), gives the
-examples that will recur through the book, and introduces the three ways
-of building subspaces from others: intersections, spans and sums.
+polynomials and functions. The solutions $(x_1,x_2,x_3)$ of an equation
+such as $x_1+2x_2-x_3=0$ have the same property: the sum of two solutions is
+a solution, and so is every multiple of a solution. Linear algebra studies
+everything that can be added and multiplied by numbers, called
+\emph{scalars}, using only the rules these operations obey.
+
+This chapter states the rules (a vector space over a field), gives the
+examples that will recur through the book, and studies the vector spaces
+that lie inside a bigger one, the subspaces. There are three ways to build
+them: intersections, spans and sums.
 
 You will learn:
 \begin{itemize}
@@ -25,7 +29,9 @@ You will learn:
 \end{itemize}
 \prerequisites{the language of sets and functions and the real numbers
 (\realanbook{}, Appendix~A and Chapter~1). The complex numbers
-are defined in \cref{vector-spaces:sec:fields}.}
+are defined in \cref{vector-spaces:sec:fields}. A few examples also quote
+results on limits, continuous functions, derivatives and real powers from
+the same book; they may be skipped.}
 \end{chapterintro}
 
 % =====================================================================
@@ -37,9 +43,17 @@ The scalars by which vectors are multiplied come from a field: a set in
 which one can add, subtract, multiply and divide by non-zero elements, with
 the usual rules.
 
+Why not simply take the real numbers? The arguments of linear algebra use
+nothing else about the scalars than these rules. One proof is then valid for
+the real numbers, for the complex numbers, which the theory of eigenvalues
+needs (\cref{ch:eigen}), and for a finite set of scalars such as the two
+bits $0$ and $1$.
+
 \begin{definition}[Field]
 \label{vector-spaces:def:field}
-A \emph{field} is a set $\F$ with two operations $+$ and $\cdot$ and two
+A \emph{field} is a set $\F$ with two operations, an addition
+$\F\times\F\to\F$, $(a,b)\mapsto a+b$, and a multiplication
+$\F\times\F\to\F$, $(a,b)\mapsto a\cdot b$ (also written $ab$), and with two
 distinct elements $0$ and $1$ such that, for all $a,b,c\in\F$:
 \begin{enumerate}[label=(F\arabic*)]
   \item $a+(b+c)=(a+b)+c$ and $a(bc)=(ab)c$ (associativity);
@@ -49,8 +63,8 @@ distinct elements $0$ and $1$ such that, for all $a,b,c\in\F$:
         $a^{-1}\in\F$ with $aa^{-1}=1$ (inverses);
   \item $a(b+c)=ab+ac$ (distributivity).
 \end{enumerate}
-We write $a-b=a+(-b)$ and, for $b\ne0$, $\frac ab=ab^{-1}$. The elements of $\F$ are
-called \emph{scalars}.
+We write $a-b=a+(-b)$ and, for $b\ne0$, $\frac ab=ab^{-1}$. The elements
+of $\F$ are called \emph{scalars}.
 \end{definition}
 
 The rules of algebra follow from these axioms: $0$, $1$, $-a$ and $a^{-1}$
@@ -66,7 +80,8 @@ $\C$, with their usual operations, are fields (for $\C$, see ``The
 complex numbers'' below). The integers $\Z$ are not:
 $2$ has no inverse in $\Z$.
 
-Since $0\ne1$, a field has at least two elements, and two are enough. Let $\F_2=\{0,1\}$, with the tables
+Since $0\ne1$, a field has at least two elements, and two are enough. Let
+$\F_2=\{0,1\}$, with the tables
 \[
   \begin{array}{c|cc}
     + & 0 & 1\\\hline 0 & 0 & 1\\ 1 & 1 & 0
@@ -78,31 +93,63 @@ Since $0\ne1$, a field has at least two elements, and two are enough. Let $\F_2=
 \]
 These are the rules for adding and multiplying integers and keeping only
 the remainder of the division by $2$ (``even plus odd is odd'', ``odd
-times odd is odd''). The axioms (F1)--(F5) hold. (F2): both tables are
-symmetric. (F1): write $r(n)\in\{0,1\}$ for the remainder of an integer
-$n$ in the division by $2$, so that the sum and the product of $a,b$ in
-$\F_2$ are $r(a+b)$ and $r(ab)$ (integer operations inside $r$). An
-integer $n$ and its remainder differ by an even number: $n=r(n)+2k$ for
-some integer $k$. Hence, for every integer $c$,
-$n+c=(r(n)+c)+2k$ and $nc=r(n)c+2kc$ differ from $r(n)+c$ and $r(n)c$ by
-even numbers, so they have the same remainders:
-$r(r(n)+c)=r(n+c)$ and $r(r(n)c)=r(nc)$. With $n=a+b$, the sum
-$(a+b)+c$ computed in $\F_2$ is $r(r(a+b)+c)=r(a+b+c)$; in the same way
-$a+(b+c)$ computed in $\F_2$ is $r(a+r(b+c))=r(a+b+c)$. So the two are
-equal. With $n=ab$, the product $(ab)c$ computed in $\F_2$ is
-$r(r(ab)c)=r(abc)$, and $a(bc)$ is $r(a\,r(bc))=r(abc)$. (F3):
-$0+0=0$, $1+0=1$, $0\cdot1=0$, $1\cdot1=1$. (F4): $0+0=0$ and $1+1=0$, so
-$-0=0$ and $-1=1$; the only non-zero element is $1$, and $1\cdot1=1$, so
-$1^{-1}=1$. (F5): if $a=0$, both sides of $a(b+c)=ab+ac$ are $0$; if
-$a=1$, both are $b+c$. More
-generally, for a prime $p$ the remainders $\{0,1,\dots,p-1\}$ modulo $p$
+times odd is odd''). For instance, the integer $1+1=2$ has the remainder
+$0$, so $1+1=0$ in $\F_2$.
+
+The axioms (F1)--(F5) hold; (F1) is the longest to check, and we keep it for
+the end.
+\begin{itemize}
+  \item (F2): both tables are symmetric.
+  \item (F3): $0+0=0$, $1+0=1$, $0\cdot1=0$, $1\cdot1=1$.
+  \item (F4): $0+0=0$ and $1+1=0$, so $-0=0$ and $-1=1$. The only non-zero
+        element is $1$, and $1\cdot1=1$, so $1^{-1}=1$.
+  \item (F5): if $a=0$, both sides of $a(b+c)=ab+ac$ are $0$; if $a=1$, both
+        are $b+c$.
+\end{itemize}
+
+For (F1), write $r(n)\in\{0,1\}$ for the remainder of an integer $n$ in the
+division by $2$. The sum and the product of $a,b$ in $\F_2$ are $r(a+b)$ and
+$r(ab)$, with integer operations inside $r$. We first show that, for all
+integers $n$ and $c$,
+\[
+  r(r(n)+c)=r(n+c)\qquad\text{and}\qquad r(r(n)c)=r(nc):
+\]
+inside $r$, a number may be replaced by its remainder. An integer and its
+remainder differ by an even number, so $n=r(n)+2k$ for some integer $k$.
+Then $n+c=(r(n)+c)+2k$ and $nc=r(n)c+2kc$. So $n+c$ differs from $r(n)+c$ by
+an even number, and $nc$ from $r(n)c$ also; two integers that differ by an
+even number have the same remainder.
+
+Now let $a,b,c\in\F_2$. The sums $(a+b)+c$ and $a+(b+c)$ computed in $\F_2$
+are
+\[
+  r(r(a+b)+c)=r(a+b+c)\qquad\text{and}\qquad r(a+r(b+c))=r(a+b+c),
+\]
+by the first rule with $n=a+b$ and with $n=b+c$; so they are equal. The
+products $(ab)c$ and $a(bc)$ computed in $\F_2$ are
+\[
+  r(r(ab)c)=r(abc)\qquad\text{and}\qquad r(a\,r(bc))=r(abc),
+\]
+by the second rule with $n=ab$ and with $n=bc$; so they are equal as well.
+
+More generally, for a prime $p$ the remainders $\{0,1,\dots,p-1\}$ modulo $p$
 form a field $\F_p$ (\cref{vector-spaces:exr:fp}).
 \end{example}
 
 \paragraph{The complex numbers.}\pagelabel{vector-spaces:par:complex}
 The field $\C$ is needed for eigenvalues (\cref{ch:eigen} on) and
-for complex inner products (\cref{ch:inner} on). Here are its definition
-and the facts this book uses.
+for complex inner products (\cref{ch:inner} on).
+
+No real number has the square $-1$, since the square of a real number is
+never negative. We want a field that contains the real numbers and one more
+number $i$ with $i^2=-1$. If the usual rules hold in this field, a product of
+two numbers $a+bi$ and $c+di$, with $a,b,c,d\in\R$, must be
+\[
+  (a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i .
+\]
+To be sure that such a field exists, we build it from what we have: the
+number $a+bi$ will be the pair $(a,b)$, and the formula above becomes the
+\emph{definition} of the product of two pairs.
 
 \begin{definition}[Complex numbers]
 \label{vector-spaces:def:complex}
@@ -127,11 +174,14 @@ $(a,b)=(a,0)+(0,b)=a+bi$.
 
 Every complex number is therefore written in one
 way as $z=a+bi$ with $a,b\in\R$, where $a=\operatorname{Re}z$ and
-$b=\operatorname{Im}z$; and $\conj z=a-bi$. A product is
-computed by expanding and replacing $i^2$ by $-1$:
-$(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i$, which is the formula
-of the definition.
+$b=\operatorname{Im}z$; and $\conj z=a-bi$. The formula of the definition
+says that a product is computed by expanding and replacing $i^2$ by $-1$. For
+instance,
+\[
+  (1+2i)(3-i)=3-i+6i-2i^2=5+5i .
+\]
 
+\Needspace{8\baselineskip}
 \begin{proposition}[$\C$ is a field]
 \label{vector-spaces:prop:complex-field}
 With the operations of \cref{vector-spaces:def:complex}, $0=(0,0)$ and
@@ -244,7 +294,8 @@ $\abs{zw}^2=zw\,\conj{zw}=(z\conj z)(w\conj w)=\abs z^2\abs w^2$;
 the numbers $\abs{zw}$ and $\abs z\,\abs w$ are non-negative and have the
 same square, so they are equal. Finally $a^2+b^2=0$ only for $a=b=0$.
 
-(iv) $a^2\le a^2+b^2$ and $b^2\le a^2+b^2$; take square roots.
+(iv) $a^2\le a^2+b^2$ and $b^2\le a^2+b^2$; take square roots, with
+$\sqrt{a^2}=\abs a$ and $\sqrt{b^2}=\abs b$.
 
 (v) By (iii) and (i),
 \[
@@ -257,6 +308,16 @@ $\abs{z+w}^2\le\abs z^2+2\abs z\,\abs w+\abs w^2=(\abs z+\abs w)^2$; both
 $\abs{z+w}$ and $\abs z+\abs w$ are non-negative, so (v) holds.
 \end{proof}
 
+For example, let $z=3+4i$ and $w=5+12i$, so that $\abs z=\sqrt{9+16}=5$ and
+$\abs w=\sqrt{25+144}=13$. The product is
+$zw=15+36i+20i+48i^2=-33+56i$, and
+\[
+  \abs{zw}=\sqrt{33^2+56^2}=\sqrt{4225}=65=5\cdot13=\abs z\,\abs w ,
+\]
+as (iii) says. The sum is $z+w=8+16i$, with
+$\abs{z+w}=\sqrt{64+256}=\sqrt{320}\approx17.9$, which is less than
+$\abs z+\abs w=18$.
+
 In a field we write $2=1+1$, $3=1+1+1$, and so on. In $\F_2$ we have
 $2=0$, so ``dividing by $2$'' is impossible there. A few results of this
 book (for instance \cref{vector-spaces:ex:even-odd} below, and the theory
@@ -268,9 +329,9 @@ they say so.
 Everything in Chapters~\ref{ch:vector-spaces}--\ref{ch:jordan} and
 \ref{ch:forms}--\ref{ch:computation} works over an arbitrary field $\F$,
 with a few results that need more and say so: $\F=\C$ (or, more
-generally, a field over which every polynomial splits), $\F=\R$, an
-infinite field, or a field in which an integer such as $2$ is not $0$.
-Inner products (Chapters~\ref{ch:inner}
+generally, a field over which every non-constant polynomial is a product of
+factors of degree $1$), $\F=\R$, an infinite field, or a field in which an
+integer such as $2$ is not $0$. Inner products (Chapters~\ref{ch:inner}
 to~\ref{ch:svd}) need $\F=\R$ or $\F=\C$; there we write $\K$ for the
 field. A reader who prefers may take $\F=\R$ or $\C$ throughout: nothing
 in the arguments changes, and the pictures are drawn in $\R^2$ and
@@ -290,6 +351,9 @@ scalar, entry by entry:
   (x_1,\dots,x_n)+(y_1,\dots,y_n)&=(x_1+y_1,\dots,x_n+y_n),\\
   a\,(x_1,\dots,x_n)&=(ax_1,\dots,ax_n).
 \end{align*}
+For instance, in $\R^3$, $(1,2,0)+(3,-1,4)=(4,1,4)$ and
+$2\,(1,2,0)=(2,4,0)$.
+
 The definition of a vector space keeps only the rules that these two
 operations obey.
 
@@ -310,9 +374,33 @@ $a,b\in\F$:
 The elements of $V$ are called \emph{vectors}, and $0$ the \emph{zero
 vector} (it is unique by \cref{vector-spaces:prop:rules}(i), whose proof
 uses only (V1) and (V2)). A \emph{real} vector space is a vector space over
-$\R$, a
-\emph{complex} one over $\C$.
+$\R$, a \emph{complex} one over $\C$.
 \end{definition}
+
+\Needspace{7\baselineskip}
+\begin{example}[The space $\F^n$]
+\label{vector-spaces:ex:fn}
+With the two operations above, $\F^n$ is a vector space over $\F$. The zero
+vector is $(0,\dots,0)$, and the vector $w$ of (V3) for $x=(x_1,\dots,x_n)$ is
+$(-x_1,\dots,-x_n)$. Each identity holds because it holds in every entry,
+where it is a rule of the field. For instance, the $k$-th entry of $(a+b)x$ is
+$(a+b)x_k$ and the $k$-th entry of $ax+bx$ is $ax_k+bx_k$; the two are equal
+by (F5) and (F2).
+
+For $n=1$ this says that the field $\F$ is a vector space over itself. The
+smallest vector space has one element only, the zero vector: it is $\{0\}$,
+with $0+0=0$ and $a0=0$ for every $a\in\F$.
+
+The rules can fail when one operation is changed. On the set $\R^2$ keep the
+usual addition, and define a new multiplication by scalars that acts on the
+first entry only: $a\star(x_1,x_2)=(ax_1,x_2)$. Then
+\[
+  (1+1)\star(0,1)=(0,1),\qquad\text{but}\qquad
+  1\star(0,1)+1\star(0,1)=(0,1)+(0,1)=(0,2).
+\]
+The second part of (V5) is false, so $\R^2$ with these two operations is not
+a vector space.
+\end{example}
 
 \Needspace{22\baselineskip}
 In $\R^2$ an element $x=(x_1,x_2)$ is drawn as the arrow from the origin to
@@ -430,22 +518,29 @@ $(a-b)v=av+(-b)v=av-bv$.
 The symbol $0$ in (V2) names whatever element of $V$ is neutral for the
 addition of $V$. On the set $V=(0,\infty)$ of positive real numbers,
 define a new addition $u\boxplus v=uv$ (the usual product) and a new
-scalar multiplication $a\boxdot v=v^a$ for $a\in\R$. All of (V1)--(V5)
-hold, by the rules $v^{a+b}=v^av^b$, $(v^b)^a=v^{ab}$ and
+scalar multiplication $a\boxdot v=v^a$ for $a\in\R$. For instance,
+$2\boxplus3=6$ and $3\boxdot2=2^3=8$.
+
+All of (V1)--(V5) hold, by the rules $v^{a+b}=v^av^b$, $(v^b)^a=v^{ab}$ and
 $(uv)^a=u^av^a$ for real powers of positive numbers (\realanbook{},
 Proposition~10.11):
-$u\boxplus(v\boxplus w)=uvw=(u\boxplus v)\boxplus w$ and
-$u\boxplus v=uv=vu=v\boxplus u$;
-$v\boxplus1=v\cdot1=v$, so the zero vector is the number $1$;
-$v\boxplus\frac1v=1$, so the opposite of $v$ is $\frac1v$;
-$a\boxdot(b\boxdot v)=(v^b)^a=v^{ab}=(ab)\boxdot v$ and
-$1\boxdot v=v^1=v$;
-$a\boxdot(u\boxplus v)=(uv)^a=u^av^a=(a\boxdot u)\boxplus(a\boxdot v)$
-and $(a+b)\boxdot v=v^{a+b}=v^av^b=(a\boxdot v)\boxplus(b\boxdot v)$. So
-$(0,\infty)$ is a real vector space whose zero vector is $1$; the number
-$0$ is not even an element of $V$. \Cref{vector-spaces:prop:rules} holds
-there as everywhere: (ii) reads $v^0=1$ and $1^a=1$, (iii) reads
-$v^{-1}=\frac1v$, and (iv) says that $v^a=1$ only if $a=0$ or $v=1$.
+\begin{itemize}
+  \item (V1): $u\boxplus(v\boxplus w)=uvw=(u\boxplus v)\boxplus w$ and
+        $u\boxplus v=uv=vu=v\boxplus u$;
+  \item (V2): $v\boxplus1=v\cdot1=v$, so the zero vector is the number $1$;
+  \item (V3): $v\boxplus\frac1v=1$, so the opposite of $v$ is $\frac1v$;
+  \item (V4): $a\boxdot(b\boxdot v)=(v^b)^a=v^{ab}=(ab)\boxdot v$ and
+        $1\boxdot v=v^1=v$;
+  \item (V5): $a\boxdot(u\boxplus v)=(uv)^a=u^av^a
+        =(a\boxdot u)\boxplus(a\boxdot v)$ and
+        $(a+b)\boxdot v=v^{a+b}=v^av^b=(a\boxdot v)\boxplus(b\boxdot v)$.
+\end{itemize}
+So $(0,\infty)$ is a real vector space whose zero vector is $1$; the number
+$0$ is not even an element of $V$.
+
+\Cref{vector-spaces:prop:rules} holds there as everywhere: (ii) reads
+$v^0=1$ and $1^a=1$, (iii) reads $v^{-1}=\frac1v$, and (iv) says that
+$v^a=1$ only if $a=0$ or $v=1$.
 \end{pitfall}
 
 \begin{example}[Spaces of functions]
@@ -463,14 +558,22 @@ is the function that is $0$ everywhere, and $(-f)(s)=-f(s)$.
 Many spaces are of this form.
 \begin{itemize}
   \item For $S=\{1,\dots,n\}$, a function $x\colon S\to\F$ is the list of
-        its values $(x(1),\dots,x(n))$, and $\F^S$ is $\F^n$.
+        its values $(x(1),\dots,x(n))$, and $\F^S$ is $\F^n$. With $n=3$,
+        the function with $x(1)=4$, $x(2)=0$ and $x(3)=-1$ is the list
+        $(4,0,-1)$.
   \item For $S=\N$, $\F^\N$ is the space of sequences $(x_1,x_2,\dots)$
         in $\F$, written $\F^\infty$.
   \item For $S=\{1,\dots,m\}\times\{1,\dots,n\}$, a function $A\colon
         S\to\F$ is an $m\times n$ \emph{matrix}, written as a table with
         $m$ rows and $n$ columns whose entry in row $i$ and column $j$ is
         $A_{ij}=A(i,j)$. The space of these matrices is written $\Fmn mn$.
-        Matrices are added and multiplied by scalars entry by entry.
+        Matrices are added and multiplied by scalars entry by entry. For
+        instance, with $m=2$ and $n=3$,
+        \[
+          A=\begin{bmatrix}1&0&2\\0&3&1\end{bmatrix}\in\R^{2\times3},
+          \qquad A_{13}=2,\qquad
+          2A=\begin{bmatrix}2&0&4\\0&6&2\end{bmatrix}.
+        \]
   \item For $S=\R$ and $\F=\R$, $\R^\R$ is the space of all real
         functions of a real variable.
 \end{itemize}
@@ -488,36 +591,41 @@ entries:
   \qquad\text{for example}\qquad
   (3,1)\longmapsto\begin{bmatrix}3\\1\end{bmatrix}.
 \]
-Each column comes from exactly one tuple, and the column of $x+y$ is the
-sum of the columns of $x$ and $y$, that of $ax$ is $a$ times the column of
-$x$. So nothing is lost if we go from one to the other. In computations
-with matrices the letter $x$ also stands for the column of $x$. For
-example, the matrix whose columns are those of the vectors $(1,0)$ and
+Each column comes from exactly one tuple. The column of $x+y$ is the
+sum of the columns of $x$ and $y$, and that of $ax$ is $a$ times the column
+of $x$. So nothing is lost if we go from one to the other.
+
+In computations with matrices the letter $x$ also stands for the column of
+$x$. For example, the matrix whose columns are those of the vectors $(1,0)$ and
 $(1,1)$ is $\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$.
 
 \begin{example}[Polynomials]
 \label{vector-spaces:ex:polynomials}
 A \emph{polynomial} with coefficients in $\F$ is a function $p\colon
 \F\to\F$ of the form $p(t)=a_0+a_1t+\dots+a_mt^m$ with
-$a_0,\dots,a_m\in\F$. We write $\Poly(\F)$ for the set of polynomials. A
-sum of polynomials and a scalar multiple of a polynomial are again
+$a_0,\dots,a_m\in\F$. We write $\Poly(\F)$ for the set of polynomials.
+
+A sum of polynomials and a scalar multiple of a polynomial are again
 polynomials:
 \[
   \sum_{k=0}^m a_kt^k+\sum_{k=0}^m b_kt^k=\sum_{k=0}^m(a_k+b_k)t^k,
   \qquad
   c\sum_{k=0}^m a_kt^k=\sum_{k=0}^m(ca_k)t^k,
 \]
-where the shorter of two sums is completed with zero coefficients. So
-$\Poly(\F)$ is a vector space with the operations of $\F^\F$ (this is an
-instance of \cref{vector-spaces:prop:subspace-test} below). For
-$m\ge0$, $\Poly_m(\F)$ is the set of polynomials that can be written with
-$a_k=0$ for $k>m$; it is a vector space for the same reason. Over a finite
-field two different expressions can define the same function (over
-$\F_2$, $t^2$ and $t$ take the same values at $0$ and $1$); polynomials
-as formal expressions are treated in \cref{ch:eigen}, where this
-distinction matters. Over an infinite field, such as $\Q$, $\R$ or $\C$,
-the coefficients of a polynomial are determined by the function
-(\cref{dimension:lem:roots}).
+where the shorter of two sums is completed with zero coefficients. For
+instance, $(1+2t)+(t-3t^2)=1+3t-3t^2$. So $\Poly(\F)$ is a vector space with
+the operations of $\F^\F$ (this is an instance of
+\cref{vector-spaces:prop:subspace-test} below).
+
+For $m\ge0$, $\Poly_m(\F)$ is the set of polynomials that can be written with
+$a_k=0$ for $k>m$, the polynomials of degree at most $m$. It is a vector space
+for the same reason.
+
+Over a finite field two different expressions can define the same function:
+over $\F_2$, $t^2$ and $t$ take the same values at $0$ and $1$. Polynomials
+as formal expressions are treated in \cref{ch:eigen}, where this distinction
+matters. Over an infinite field, such as $\Q$, $\R$ or $\C$, the coefficients
+of a polynomial are determined by the function (\cref{dimension:lem:roots}).
 \end{example}
 
 \begin{example}[Changing the field]
@@ -526,8 +634,12 @@ Every complex vector space $V$ is also a real vector space: keep the
 addition and allow only real scalars. The axioms for real scalars are among
 the axioms for complex ones. For instance $\C$ itself is a complex vector
 space and also a real vector space; as a real vector space it is the plane
-$\R^2$, with $x+iy$ corresponding to $(x,y)$. The two structures are
-different, and we shall see that their dimensions are $1$ and $2$.
+$\R^2$, with $x+iy$ corresponding to $(x,y)$.
+
+The two structures are different. With complex scalars every complex number
+is a multiple of $1$, since $z=z\cdot1$; with real scalars the multiples of
+$1$ are only the real numbers. We shall see that the dimensions are $1$ and
+$2$ (\cref{dimension:ex:dimensions}).
 \end{example}
 
 % =====================================================================
@@ -578,9 +690,10 @@ So $0=0_U\in U$.
 \emph{Step 2: (i)--(iii) imply that $U$ is a subspace.} By (ii) and (iii)
 the operations of $V$ map $U\times U$ and $\F\times U$ into $U$. The
 identities in (V1), (V4) and (V5) hold for all vectors of $V$, so in
-particular for those of $U$. (V2) holds in $U$ because $0\in U$ by (i). For
-(V3), let $u\in U$; then $-u=(-1)u$ by
-\cref{vector-spaces:prop:rules}(iii), and $(-1)u\in U$ by (iii) of the
+particular for those of $U$.
+
+The axiom (V2) holds in $U$ because $0\in U$ by (i). For (V3), let $u\in U$;
+then $-u=(-1)u$ by \cref{vector-spaces:prop:rules}(iii), and $(-1)u\in U$ by (iii) of the
 present statement. So the opposite of $u$ lies in $U$.
 \end{proof}
 
@@ -648,11 +761,13 @@ subspaces; the dashed half of $\ell$ is behind $P$.}
         $U=\{x\in\F^n: a_1x_1+\dots+a_nx_n=0\}$ is a subspace of $\F^n$:
         it contains $0$, and if $x,y\in U$ and $c\in\F$, then
         $\sum_ka_k(x_k+y_k)=\sum_ka_kx_k+\sum_ka_ky_k=0$ and
-        $\sum_ka_k(cx_k)=c\sum_ka_kx_k=0$. In $\R^3$, when
-        $a_1,a_2,a_3$ are not all $0$, this
-        is a plane through the origin. The set where
-        $a_1x_1+\dots+a_nx_n=1$ is not a subspace: it does not contain
-        $0$.
+        $\sum_ka_k(cx_k)=c\sum_ka_kx_k=0$. For instance, $(1,0,1)$ and
+        $(0,1,1)$ are solutions of $x_1+x_2-x_3=0$ in $\R^3$, and so is
+        their sum $(1,1,2)$.
+
+        In $\R^3$, when $a_1,a_2,a_3$ are not all $0$, the set $U$ is a
+        plane through the origin. The set where $a_1x_1+\dots+a_nx_n=1$ is
+        not a subspace: it does not contain $0$.
   \item The continuous functions $[0,1]\to\R$ form a subspace $C[0,1]$ of
         $\R^{[0,1]}$: the zero function is continuous, and sums and
         multiples of continuous functions are continuous (\realanbook{},
@@ -664,7 +779,7 @@ subspaces; the dashed half of $\ell$ is behind $P$.}
         to $0$, and sums and multiples of convergent sequences converge, to
         the sums and multiples of the limits (\realanbook{},
         Theorem~3.10). The sequences that converge to $1$ do not: the
-        zero sequence is not among them (see also
+        zero sequence is not among them (more examples in
         \cref{vector-spaces:exr:sequences}).
   \item $\Poly_m(\F)$ is a subspace of $\Poly(\F)$, which is a subspace of
         $\F^\F$.
@@ -755,6 +870,12 @@ solutions of each equation form a subspace of $\F^n$
 are the vectors common to all of them; hence they form a subspace of
 $\F^n$.
 
+With two equations in $\R^3$: $x_1+x_2+x_3=0$ and $x_1-x_2=0$ each
+describe a plane through $0$. The second gives $x_2=x_1$, and then the first
+gives $x_3=-2x_1$. So the two planes meet along the line
+$\{(t,t,-2t):t\in\R\}$ of the multiples of $(1,1,-2)$, which is again a
+subspace.
+
 The union of two subspaces is in general not a subspace: the union of the
 two axes of $\R^2$ contains $(1,0)$ and $(0,1)$, but not their sum $(1,1)$
 (\cref{vector-spaces:fig:not-subspaces}, left).
@@ -776,6 +897,12 @@ the union of three subspaces.
 \label{vector-spaces:sec:span}
 % =====================================================================
 
+Take a vector $v$ of $V$. A subspace that contains $v$ contains every
+multiple $av$. A subspace that contains two vectors $v$ and $w$ contains all
+the vectors $av+bw$. Is there a smallest subspace that contains some given
+vectors, and what are its elements? The answer is the set of everything that
+can be computed from these vectors with the two operations.
+
 \begin{definition}[Linear combination, span]
 \label{vector-spaces:def:span}
 Let $V$ be a vector space over $\F$.
@@ -792,6 +919,10 @@ Let $V$ be a vector space over $\F$.
   \item A list (or a set) \emph{spans} $V$ if its span is $V$.
 \end{enumerate}
 \end{definition}
+
+For instance, $2(1,1)-3(1,-1)=(2-3,\,2+3)=(-1,5)$ is a linear combination of
+$(1,1)$ and $(1,-1)$ in $\R^2$, with coefficients $2$ and $-3$. So
+$(-1,5)\in\spn((1,1),(1,-1))$.
 
 \begin{proposition}[The span is the smallest subspace]
 \label{vector-spaces:prop:span-smallest}
@@ -829,13 +960,15 @@ $0\in U$). So $\spn(S)\subseteq U$.
 
 \emph{Step 4: lists.} Let $S$ be the set of the entries of a list
 $v_1,\dots,v_m$. We show that $\spn(v_1,\dots,v_m)=\spn(S)$; then Steps~1
-to~3 give the statement for the list. A linear combination of $v_1,\dots,v_m$
-is a linear combination of elements of $S$. Conversely, let
-$b_1s_1+\dots+b_ns_n$ be a linear combination of elements of $S$. Each
-$s_j$ is one of the $v_k$: choose one such index $k$ for each $j$.
+to~3 give the statement for the list. A linear combination of
+$v_1,\dots,v_m$ is a linear combination of elements of $S$.
+
+Conversely, let $b_1s_1+\dots+b_ns_n$ be a linear combination of elements of
+$S$. Each $s_j$ is one of the $v_k$: choose one such index $k$ for each $j$.
 Collecting the terms with the same $k$ by (V5), and giving the coefficient
 $0$ to the $v_k$ that were not chosen, we obtain a linear combination of
-$v_1,\dots,v_m$.
+$v_1,\dots,v_m$. (For the list $v,v$, where $S=\{v\}$, the vector $5v$ of
+$\spn(S)$ is the combination $5v+0v$ of the list.)
 \end{proof}
 
 The proposition is mostly used in the following form.
@@ -869,12 +1002,14 @@ $\spn(w_1,\dots,w_n)=\spn(v_1,\dots,v_m)$.
 
 For instance, in $\R^2$, $\spn((1,1),(1,-1))=\R^2$. Let $e_1=(1,0)$ and
 $e_2=(0,1)$; they span $\R^2$, since $(x_1,x_2)=x_1e_1+x_2e_2$. The two
-lists have the same span by (iii): on the one hand $(1,1)=e_1+e_2$ and
+lists have the same span by \cref{vector-spaces:cor:compare-spans}(iii): on
+the one hand $(1,1)=e_1+e_2$ and
 $(1,-1)=e_1-e_2$, on the other hand
 $e_1=\tfrac12(1,1)+\tfrac12(1,-1)$ and
 $e_2=\tfrac12(1,1)-\tfrac12(1,-1)$.
 
-Both conditions of (iii) are needed: $(1,0)$ is a combination of $e_1,e_2$,
+Both conditions of \cref{vector-spaces:cor:compare-spans}(iii) are needed:
+$(1,0)$ is a combination of $e_1,e_2$,
 but $\spn((1,0))$ is only the $x_1$-axis.
 
 \begin{intuition}
@@ -932,13 +1067,20 @@ the plane.}
         $\{1,t,t^2,\dots\}$ spans $\Poly(\F)$. No finite list spans
         $\Poly(\F)$ when $\F$ is infinite (\cref{ch:dimension}).
   \item In $\R^3$, is $v=(1,5,4)$ in $\spn(u_1,u_2)$ with $u_1=(1,1,0)$
-        and $u_2=(0,2,2)$? We need $a,b$ with $au_1+bu_2=v$, that is
-        $a=1$, $a+2b=5$ and $2b=4$. The first and last equations give
-        $a=1$, $b=2$, and then $a+2b=1+4=5$: so $v=u_1+2u_2$. For
-        $x=(1,5,3)$ the same equations give $a=1$, $b=\tfrac32$, and
-        $a+2b=1+3=4\ne5$: so $x\notin\spn(u_1,u_2)$. The three
-        equations in two unknowns have a solution only for special $v$:
-        $\spn(u_1,u_2)$ is a plane in $\R^3$, not all of $\R^3$.
+        and $u_2=(0,2,2)$? We need numbers $a,b$ with
+        $au_1+bu_2=(a,\,a+2b,\,2b)=v$, that is
+        \[
+          a=1,\qquad a+2b=5,\qquad 2b=4 .
+        \]
+        The first and last equations give $a=1$, $b=2$, and then
+        $a+2b=1+4=5$: so $v=u_1+2u_2$.
+
+        For $x=(1,5,3)$ the last equation becomes $2b=3$. The first and last
+        equations give $a=1$, $b=\tfrac32$, and $a+2b=1+3=4\ne5$: so
+        $x\notin\spn(u_1,u_2)$.
+
+        The three equations in two unknowns have a solution only for special
+        vectors: $\spn(u_1,u_2)$ is a plane in $\R^3$, not all of $\R^3$.
   \item In $\Fmn22$ the four matrices $E_{11},E_{12},E_{21},E_{22}$, where
         $E_{ij}$ has $1$ in position $(i,j)$ and $0$ elsewhere, span
         $\Fmn22$:
@@ -951,6 +1093,10 @@ the plane.}
 \section{Sums and direct sums}
 \label{vector-spaces:sec:sums}
 % =====================================================================
+
+The union of two subspaces is in general not a subspace, because the sum of a
+vector of one and a vector of the other can lie outside both. If these sums
+are added to the set, is the result a subspace?
 
 \begin{definition}[Sum of subspaces]
 \label{vector-spaces:def:sum}
@@ -993,9 +1139,11 @@ $U_1\cup U_2$ is only the two lines, and is not a subspace; the sum
 $U_1+U_2=\{(s,0,0)+(0,t,0):s,t\in\R\}=\{(s,t,0):s,t\in\R\}$ is the whole
 plane $x_3=0$ that contains the two lines.
 
-In the sum, a vector may have several decompositions $u_1+\dots+u_m$
-(two examples follow the definition). The sums in which decompositions
-are unique are the important ones.
+A vector of the sum has a decomposition $u_1+\dots+u_m$ with $u_k\in U_k$,
+and it may have several (two examples follow the definition). The sums in
+which the decomposition is unique are the important ones: there a vector $v$
+determines its parts $u_1,\dots,u_m$, and a question about $v$ can be
+answered part by part.
 
 \begin{definition}[Direct sum]
 \label{vector-spaces:def:direct-sum}
@@ -1075,7 +1223,9 @@ In detail:
         For instance $(1,1,1)=(1,1,0)+(0,0,1)=(1,0,0)+(0,1,1)$.
 \end{itemize}
 
-Uniqueness has to be checked only for the zero vector.
+Must uniqueness be checked for every vector of the sum? No, only for the zero
+vector: the difference of two decompositions of the same vector is a
+decomposition of $0$.
 
 \begin{proposition}[Criterion for a direct sum]
 \label{vector-spaces:prop:direct-criterion}
@@ -1113,7 +1263,9 @@ $U$ and in $W$, so $u=0$ and $w=-u=0$; the sum is direct by (i).
   \item In $\R^2$, let $a=(a_1,a_2)$ and $b=(b_1,b_2)$ be non-zero
         vectors such that the lines $U=\spn(a)$ and $W=\spn(b)$ are
         distinct. Then $\R^2=U\oplus W$
-        (\cref{vector-spaces:fig:direct-sum}).
+        (\cref{vector-spaces:fig:direct-sum}). Steps~1 and~2 below show
+        that the sum is direct, Steps~3 and~4 that it is the whole of
+        $\R^2$.
 
 \begin{figurehere}
 \begin{tikzpicture}[scale=1.1,>=Stealth]
@@ -1157,24 +1309,29 @@ $U$ is not unique: any line through $0$ other than $U$ is one
         direct.
 
         \emph{Step 3: the number $d=a_1b_2-a_2b_1$ is not $0$.} Suppose
-        $d=0$, that is $a_1b_2=a_2b_1$. If $a_1\ne0$, then
-        $b_2=\frac{b_1}{a_1}a_2$, so
-        $b=(b_1,b_2)=\frac{b_1}{a_1}(a_1,a_2)\in U$. If $a_1=0$, then
-        $a_2\ne0$ because $a\ne0$, and $a_2b_1=a_1b_2=0$ gives $b_1=0$,
-        so $b=(0,b_2)=\frac{b_2}{a_2}(0,a_2)\in U$. Both cases contradict
-        Step~1; hence $d\ne0$.
+        $d=0$, that is $a_1b_2=a_2b_1$.
 
-        \emph{Step 4: $U+W=\R^2$.} For $v=(v_1,v_2)\in\R^2$,
+        If $a_1\ne0$, then $b_2=\frac{b_1}{a_1}a_2$, so
+        $b=(b_1,b_2)=\frac{b_1}{a_1}(a_1,a_2)\in U$.
+
+        If $a_1=0$, then $a_2\ne0$ because $a\ne0$, and $a_2b_1=a_1b_2=0$
+        gives $b_1=0$, so $b=(0,b_2)=\frac{b_2}{a_2}(0,a_2)\in U$.
+
+        Both cases contradict Step~1; hence $d\ne0$.
+
+        \emph{Step 4: $U+W=\R^2$.} For every $v=(v_1,v_2)\in\R^2$,
         \[
           v=\frac{v_1b_2-v_2b_1}d\,a+\frac{a_1v_2-a_2v_1}d\,b .
         \]
-        The first entry of the right side is
-        $(v_1b_2a_1-v_2b_1a_1+a_1v_2b_1-a_2v_1b_1)/d
-        =v_1(a_1b_2-a_2b_1)/d=v_1$, and the second entry is
-        $(v_1b_2a_2-v_2b_1a_2+a_1v_2b_2-a_2v_1b_2)/d
-        =v_2(a_1b_2-a_2b_1)/d=v_2$. So every $v$ is in $U+W$ (the two
-        coefficients are found by solving $sa+tb=v$ for $s$ and $t$, as
-        in \cref{vector-spaces:exr:r2}).
+        To check this equality, compute the two entries of the right side:
+        \begin{align*}
+          \frac{v_1b_2a_1-v_2b_1a_1+a_1v_2b_1-a_2v_1b_1}d
+          &=\frac{v_1(a_1b_2-a_2b_1)}d=v_1,\\
+          \frac{v_1b_2a_2-v_2b_1a_2+a_1v_2b_2-a_2v_1b_2}d
+          &=\frac{v_2(a_1b_2-a_2b_1)}d=v_2 .
+        \end{align*}
+        So every $v$ is in $U+W$. (The two coefficients are found by solving
+        $sa+tb=v$ for $s$ and $t$, as in \cref{vector-spaces:exr:r2}.)
 
         With the numbers of \cref{vector-spaces:fig:direct-sum}:
         $a=(3,1)$, $b=(3,4)$, $v=(3,2)$ give $d=3\cdot4-1\cdot3=9$, and
@@ -1182,11 +1339,53 @@ $U$ is not unique: any line through $0$ other than $U$ is one
         $\frac{3\cdot2-1\cdot3}9=\frac13$.
   \item The three lines $U_1,U_2,U_3$ of
         \cref{vector-spaces:fig:non-direct} (left) meet pairwise only at
-        $0$,
-        yet their sum is not direct, since $(1,1)$ has two
+        $0$, yet their sum is not direct, since $(1,1)$ has two
         decompositions. For more than two subspaces, pairwise trivial
         intersections are \emph{not} enough
         (\cref{vector-spaces:exr:three}).
+  \item A plane and a line in $\R^3$: let $U=\{x:x_2=0\}$ and
+        $W=\spn((1,2,0))$. Then $\R^3=U\oplus W$
+        (\cref{vector-spaces:fig:plane-line}). A vector $x=(x_1,x_2,x_3)$
+        can only be the sum of a vector of $U$ and of $t(1,2,0)$ if
+        $2t=x_2$, because the vectors of $U$ have the second entry $0$. So
+        $t=\frac{x_2}2$, and
+        \[
+          (x_1,x_2,x_3)=\underbrace{\Bigl(x_1-\frac{x_2}2,\,0,\,x_3\Bigr)}
+          _{\in U}+\underbrace{\frac{x_2}2\,(1,2,0)}_{\in W}
+        \]
+        is the only decomposition of $x$. For instance,
+        $(3,2,1)=(2,0,1)+(1,2,0)$.
+\begin{figurehere}
+\begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
+    z={(-0.45cm,-0.35cm)}]
+  % the plane x_2=0 is seen from above; W is hidden by it from 0 down to
+  % t=-0.385, where W crosses the front edge x_3=2.2 in the drawing
+  \filldraw[blue!70!black,fill=blue!12]
+    (-1.5,0,-1.6) -- (3.4,0,-1.6) -- (3.4,0,2.2) -- (-1.5,0,2.2) -- cycle;
+  \node[blue!70!black] at (-1.05,0,-1.1) {$U$};
+  \draw[->,gray] (0,0,0) -- (3.9,0,0) node[right] {$x_1$};
+  \draw[->,gray] (0,0,0) -- (0,2.7,0) node[above] {$x_2$};
+  \draw[->,gray] (0,0,0) -- (0,0,3.1) node[below left] {$x_3$};
+  \draw[very thick,green!50!black,dashed] (0,0,0) -- (-0.385,-0.77,0);
+  \draw[very thick,green!50!black] (-0.385,-0.77,0) -- (-0.6,-1.2,0);
+  \draw[very thick,green!50!black] (0,0,0) -- (1.35,2.7,0)
+    node[right] {$W$};
+  \draw[dashed] (2,0,1) -- (3,2,1) -- (1,2,0);
+  \draw[->,very thick,red!70!black] (0,0,0) -- (3,2,1)
+    node[right] {$v$};
+  \draw[->,thick,blue!70!black] (0,0,0) -- (2,0,1)
+    node[below right] {$u$};
+  \draw[->,thick,green!50!black] (0,0,0) -- (1,2,0)
+    node[left=3pt] {$w$};
+  \fill (0,0,0) circle (1.3pt);
+\end{tikzpicture}
+\captionof{figure}{$\R^3=U\oplus W$ for the plane $U=\{x:x_2=0\}$ (blue) and
+the line $W=\spn((1,2,0))$ (green). The vector $v=(3,2,1)$ (red) is $u+w$ with
+$u=(2,0,1)\in U$ and $w=(1,2,0)\in W$: the parallel to $W$ through the tip of
+$v$ meets $U$ at the tip of $u$. The dashed part of $W$ is hidden by the
+plane.}
+\label{vector-spaces:fig:plane-line}
+\end{figurehere}
 \end{enumerate}
 \end{example}
 
@@ -1215,10 +1414,11 @@ Then $f_e$ is even and $f_o$ is odd:
   f_o(-t)=\frac{f(-t)-f(t)}2=-\frac{f(t)-f(-t)}2=-f_o(t);
 \]
 and $f_e(t)+f_o(t)=\frac{f(t)+f(-t)+f(t)-f(-t)}2=\frac{2f(t)}2=f(t)$.
-For instance, for $f(t)=e^t$ this gives the hyperbolic cosine
-$f_e(t)=\frac{e^t+e^{-t}}2=\cosh t$ and the hyperbolic sine
-$f_o(t)=\frac{e^t-e^{-t}}2=\sinh t$
-(\cref{vector-spaces:fig:even-odd}).
+
+For the polynomial $f(t)=1+2t+3t^2$ this gives $f_e(t)=1+3t^2$ and
+$f_o(t)=2t$: the even powers of $t$ and the odd ones. For $f(t)=e^t$ it gives
+the hyperbolic cosine $f_e(t)=\frac{e^t+e^{-t}}2=\cosh t$ and the hyperbolic
+sine $f_o(t)=\frac{e^t-e^{-t}}2=\sinh t$ (\cref{vector-spaces:fig:even-odd}).
 
 \begin{figurehere}
 \begin{tikzpicture}
@@ -1255,21 +1455,26 @@ $U_e\cap U_o=\{0\}$; therefore, by
 \cref{vector-spaces:prop:direct-criterion}(ii), the sum is direct.
 
 The same argument works for functions $\F\to\F$ when $2\ne0$ in $\F$; it
-uses the division by $2$ in Step~1 and in Step~2. Over $\F_2$ the
-statement is false: $-t=t$ and $-1=1$, so every function $\F_2\to\F_2$ is
-both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
+uses the division by $2$ in Step~1 and in Step~2.
+
+Over $\F_2$ the statement is false: $-t=t$ and $-1=1$, so every function
+$\F_2\to\F_2$ is both even and odd, $U_e=U_o=V$ and $U_e\cap U_o\ne\{0\}$. The same
 phenomenon for matrices is \cref{vector-spaces:exr:symmetric}.
 \end{example}
 
 \begin{mlthread}
 A data set with $n$ numerical features is a list of points of $\R^n$, and
 many methods of machine learning combine them with the operations of this
-chapter. A linear model predicts $w_1x_1+\dots+w_nx_n$, a linear
-combination of the features. Averages of data points, gradient steps
-$w-\eta\nabla L(w)$ and the mixing of word embeddings are linear
-combinations in a vector space. Spaces of functions, such as $\R^S$ for a
-set $S$ of inputs, are where regression and kernel methods look for their
-answers.
+chapter. A linear model with weights $w_1,\dots,w_n$ predicts the number
+$w_1x_1+\dots+w_nx_n$, a linear combination of the features.
+
+An average $\frac1N(x_1+\dots+x_N)$ of data points $x_1,\dots,x_N\in\R^n$ is a
+linear combination in $\R^n$, and so is a gradient step $w-\eta\nabla L(w)$,
+which moves the weights $w\in\R^n$ against the gradient $\nabla L(w)$ of a
+loss function $L$ with a step $\eta>0$.
+
+Spaces of functions, such as $\R^S$ for a set $S$ of inputs, are where
+regression and kernel methods look for their answers.
 \end{mlthread}
 
 \begin{sources}
@@ -1332,6 +1537,7 @@ $x\mapsto ax$ on $\F_p$ is injective, because $p$ is prime.}
 On $V=\R^2$ keep the usual addition, and define $a\odot v=0$ for all
 $a\in\R$ and $v\in V$. Which of the axioms (V1)--(V5) hold for $+$ and
 $\odot$?
+\hint{(V4) and (V5) contain two identities each; test the four of them.}
 \end{exercise}
 
 \begin{exercise}[Subspaces of $\R^3$]
@@ -1340,15 +1546,20 @@ Which of the following subsets of $\R^3$ are subspaces? Justify.
 (a) $\{x:x_1+2x_2-x_3=0\}$; (b) $\{x:x_1+2x_2-x_3=1\}$;
 (c) $\{x:x_1x_2=0\}$; (d) $\{x:x_1=x_2=x_3\}$;
 (e) $\{x:x_1\le x_2\}$; (f) $\{x:x_1^2+x_2^2=0\}$.
+\hint{for a set that is not a subspace, give explicit vectors for which one
+condition of \cref{vector-spaces:prop:subspace-test} fails.}
 \end{exercise}
 
 \begin{exercise}[Sequences]
 \label{vector-spaces:exr:sequences}
 Which of the following subsets of $\R^\infty$ are subspaces? Justify.
-(a) the convergent sequences; (b) the sequences converging to $1$;
-(c) the sequences with only finitely many non-zero terms; (d) the bounded
-sequences; (e) the sequences $(x_n)$ with $x_{n+2}=x_{n+1}+x_n$ for every
-$n$; (f) the sequences converging to $0$.
+(a) the sequences with $x_n=0$ for every odd $n$; (b) the sequences with
+$x_n\le x_{n+1}$ for every $n$; (c) the sequences with only finitely many
+non-zero terms; (d) the bounded sequences; (e) the sequences $(x_n)$ with
+$x_{n+2}=x_{n+1}+x_n$ for every $n$; (f) the sequences with $\abs{x_n}\le1$
+for every $n$.
+\hint{for (c), if $x_n=0$ for $n>N$ and $y_n=0$ for $n>M$, what can be said of
+$x_n+y_n$?}
 \end{exercise}
 
 \begin{exercise}[Unions of subspaces]
@@ -1376,6 +1587,7 @@ $U=\spn(u)$.}
 \label{vector-spaces:exr:poly-span}
 Show that $\spn(1,\,t-1,\,(t-1)^2)=\Poly_2(\R)$, and write $t^2$ as a
 linear combination of $1$, $t-1$ and $(t-1)^2$.
+\hint{$t=(t-1)+1$; then use \cref{vector-spaces:cor:compare-spans}.}
 \end{exercise}
 
 \begin{exercise}[Symmetric and antisymmetric matrices]
@@ -1385,13 +1597,18 @@ all $i,j$, and \emph{antisymmetric} if $A_{ij}=-A_{ji}$ for all $i,j$.
 (a) Show that both sets are subspaces of $\Fmn nn$. (b) Show that
 $\Fmn nn$ is their direct sum when $2\ne0$ in $\F$. (c) Show that over
 $\F_2$ the two subspaces are equal, so (b) fails.
+\hint{for (b), imitate \cref{vector-spaces:ex:even-odd}, with $A_{ij}$ and
+$A_{ji}$ in the place of $f(t)$ and $f(-t)$.}
 \end{exercise}
 
 \begin{exercise}[Direct sums of several subspaces]
 \label{vector-spaces:exr:three}
 Let $U_1,\dots,U_m$ be subspaces of $V$, $m\ge2$. (a) Prove that the sum
 $U_1+\dots+U_m$ is direct if and only if
-$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$. (b) Give three
-subspaces of $\R^2$ that pairwise meet only at $0$ but whose sum is not
-direct.
+$(U_1+\dots+U_{k-1})\cap U_k=\{0\}$ for $k=2,\dots,m$. (b) In $\R^3$ let
+$U_1=\spn((1,1,0))$, $U_2=\spn((0,1,1))$ and $U_3=\spn((1,2,1))$. Show that
+any two of these lines meet only at $0$, but that the sum $U_1+U_2+U_3$ is
+not direct. For which $k$ does the condition of (a) fail?
+\hint{for the ``if'' part of (a), use induction on $m$, and look at the last
+term $u_m$ of a decomposition $0=u_1+\dots+u_m$.}
 \end{exercise}

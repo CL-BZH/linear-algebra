@@ -4,13 +4,14 @@
 \chaptersubtitle{Norms, orthogonality and least squares}
 
 \begin{chapterintro}
-A vector space has no notion of length or angle. An \emph{inner product}
-adds both, generalising the dot product of $\R^n$. With it come
-orthogonality, orthonormal bases, in which coordinates are computed by
-inner products, and orthogonal projections, which solve the problem of
-finding the point of a subspace closest to a given vector. That problem,
-for the column space of a matrix, is the method of least squares, the
-first algorithm of statistics and machine learning.
+A vector space has no notion of length or angle. An \emph{inner product},
+which generalises the dot product of $\R^n$, adds lengths and
+orthogonality, and over $\R$ also angles. With it come orthonormal bases,
+in which coordinates are computed by inner products, and orthogonal
+projections, which solve the problem of finding the point of a
+finite-dimensional subspace closest to a given vector. That problem, for
+the column space of a matrix, is the method of least squares, a basic tool
+of statistics and machine learning.
 
 You will learn:
 \begin{itemize}
@@ -24,7 +25,9 @@ You will learn:
   \item minimisation and least squares.
 \end{itemize}
 \prerequisites{\cref{ch:dimension,ch:linear-maps,ch:duality}; for
-Schur's theorem, \cref{ch:triangular}.}
+Schur's theorem, \cref{ch:triangular}; the trace
+(\cref{jordan:def:trace}) in one example, and integrals of continuous
+functions (\realanbook{}, Chapter~8) in the examples with functions.}
 \end{chapterintro}
 
 From now on $\K$ denotes $\R$ or $\C$, and $V$ is a vector space over
@@ -49,6 +52,12 @@ $(u,v)\mapsto\inner uv$, such that for all $u,v,w\in V$ and $a\in\K$:
 \end{enumerate}
 An \emph{inner product space} is a vector space with an inner product.
 \end{definition}
+
+In the rest of this chapter $V$ is an inner product space over $\K$, of
+finite or infinite dimension: a result that needs a finite dimension says
+so. A subspace $U$ of $V$, with the inner product of $V$ restricted to the
+vectors of $U$, is an inner product space too, because the axioms hold for
+all vectors of $V$, in particular for those of $U$.
 
 Two consequences of the axioms are used all the time. First, (I2) with
 $u=v$ gives $\inner vv=\conj{\inner vv}$, so $\inner vv$ is a real
@@ -80,8 +89,10 @@ second slot conjugated: $\inner u{iv}=-i\inner uv$, not $i\inner uv$.
 \leavevmode
 \begin{enumerate}
   \item On $\K^n$, the \emph{standard inner product} is
-        $\inner xy=\sum_kx_k\conj{y_k}=y^*x$, where $y^*=\conj y\tp$ is
-        the conjugate transpose. Over $\R$ it is the dot product $x\dotp
+        $\inner xy=\sum_kx_k\conj{y_k}=y^*x$, where the row
+        $y^*=\conj y\tp$ is the conjugate transpose of the column of $y$,
+        and the $1\times1$ matrix $y^*x$ stands for its single entry.
+        Over $\R$ it is the dot product $x\dotp
         y$. Axioms (I1) and (I2) are read off the formula, and
         $\inner xx=\sum_k\abs{x_k}^2$ is $\ge0$, and is $0$ only if every
         $x_k$ is $0$.
@@ -92,8 +103,14 @@ second slot conjugated: $\inner u{iv}=-i\inner uv$, not $i\inner uv$.
         if $w_1=0$, the non-zero vector $e_1=(1,0,\dots,0)$ has
         $\inner{e_1}{e_1}=w_1=0$; if $w_1<0$, then
         $\inner{e_1}{e_1}<0$.
-  \item On $C[a,b]$ (continuous $\K$-valued functions),
-        $\inner fg=\int_a^bf\,\conj g$. Positive definiteness: let
+  \item On $C[a,b]$, $a<b$ (continuous $\K$-valued functions),
+        $\inner fg=\int_a^bf\,\conj g$. Here the integral of a complex
+        function $h_1+ih_2$, with $h_1,h_2$ real, is
+        $\int_a^bh_1+i\int_a^bh_2$; so the integral is linear, which gives
+        (I1), and $\int_a^b\conj h=\conj{\int_a^bh}$, which for
+        $h=f\,\conj g$ gives (I2).
+
+        Positive definiteness: $\inner ff=\int_a^b\abs f^2\ge0$. Let
         $\int_a^b\abs f^2=0$ and suppose $\abs{f(s_0)}^2=c>0$; by
         continuity $\abs f^2\ge\frac c2$ on an interval $J\subseteq[a,b]$
         of length $\ell>0$, and as $\abs f^2\ge0$, $\int_a^b\abs f^2\ge
@@ -358,6 +375,7 @@ Jordan--von Neumann theorem, not proved here: P.~Jordan and J.~von
 Neumann, ``On inner products in linear, metric spaces'', \emph{Ann.\ of
 Math.}\ 36, 1935).
 
+\Needspace{8\baselineskip}
 % =====================================================================
 \section{Orthonormal bases}
 \label{inner:sec:orthonormal}
@@ -405,7 +423,6 @@ each $j$: the coordinates are the inner products. With
 $a_k=\inner v{e_k}$, the norm formula is (i).
 \end{proof}
 
-\Needspace{26\baselineskip}
 For instance, $e_1=\frac1{\sqrt2}(1,1)$, $e_2=\frac1{\sqrt2}(1,-1)$ is an
 orthonormal basis of $\R^2$ for the dot product:
 $\inner{e_1}{e_1}=\frac12(1+1)=1$, $\inner{e_2}{e_2}=\frac12(1+1)=1$ and
@@ -413,8 +430,10 @@ $\inner{e_1}{e_2}=\frac12(1-1)=0$. For $v=(3,1)$,
 $\inner v{e_1}=\frac4{\sqrt2}=2\sqrt2$ and
 $\inner v{e_2}=\frac2{\sqrt2}=\sqrt2$, and indeed
 $2\sqrt2\,e_1+\sqrt2\,e_2=(2,2)+(1,-1)=(3,1)$, while
-$\norm v^2=9+1=10=(2\sqrt2)^2+(\sqrt2)^2$
-(\cref{inner:fig:coordinates}).
+$\norm v^2=9+1=10=(2\sqrt2)^2+(\sqrt2)^2$.
+
+\Needspace{20\baselineskip}
+\Cref{inner:fig:coordinates} shows $v$ and its two components.
 
 \begin{figure}[H]
 \centering
@@ -553,9 +572,11 @@ $v_1=(1,1,0)$, $v_2=(2,0,0)$, $v_3=(1,1,1)$.
 \end{example*}
 
 \begin{pitfall}[Order and independence matter]
-\emph{The result depends on the order of the list.} Starting from
-$v_2=(2,0,0)$, $v_1=(1,1,0)$ in this order gives $e_1'=(1,0,0)$, then
-$f_2'=v_1-\inner{v_1}{e_1'}e_1'=(1,1,0)-(1,0,0)=(0,1,0)=e_2'$: another
+\emph{The result depends on the order of the list.} Write
+$\tilde f_k,\tilde e_k$ for the vectors obtained from
+$v_2=(2,0,0)$, $v_1=(1,1,0)$ in this order. Then $\tilde e_1=(1,0,0)$ and
+$\tilde f_2=v_1-\inner{v_1}{\tilde e_1}\tilde e_1=(1,1,0)-(1,0,0)
+=(0,1,0)=\tilde e_2$: another
 orthonormal basis of the same plane $\spn(v_1,v_2)$.
 
 \emph{On a dependent list the procedure stops.} For $v_1=(1,1,0)$,
@@ -563,8 +584,13 @@ $v_2=(2,0,0)$ and $v_3=v_1+v_2=(3,1,0)$:
 $\inner{v_3}{e_1}=\frac4{\sqrt2}=2\sqrt2$ and
 $\inner{v_3}{e_2}=\frac2{\sqrt2}=\sqrt2$, so
 $f_3=(3,1,0)-(2,2,0)-(1,-1,0)=0$, and $e_3=f_3/\norm{f_3}$ is not
-defined. This is the first part of the proof read backwards: $f_k=0$
-exactly when $v_k\in\spn(v_1,\dots,v_{k-1})$.
+defined.
+
+In general, let $v_1,\dots,v_{k-1}$ be independent. Then $f_k=0$ if and
+only if $v_k\in\spn(v_1,\dots,v_{k-1})$. ``Only if'' is the first part of
+the proof. If $v_k$ is in this span, which is
+$\spn(e_1,\dots,e_{k-1})$, then $v_k=\sum_{j<k}\inner{v_k}{e_j}e_j$
+(\cref{inner:prop:orthonormal}(ii)), so $f_k=0$.
 \end{pitfall}
 
 \begin{corollary}[Orthonormal bases exist]
@@ -579,39 +605,68 @@ $n=\dim V$, which is independent (\cref{inner:prop:orthonormal}(i)),
 hence a basis (\cref{dimension:prop:right-length}). For the extension, the
 orthonormal list $e_1,\dots,e_m$ is
 independent, so it extends to a basis $e_1,\dots,e_m,v_{m+1},\dots,v_n$
-(\cref{dimension:prop:shrink-extend}(ii)); apply Gram--Schmidt: the first $m$
-vectors
-are unchanged, since $f_k=e_k-\sum_{j<k}\inner{e_k}{e_j}e_j=e_k$ for
-$k\le m$.
+(\cref{dimension:prop:shrink-extend}(ii)). Apply Gram--Schmidt to this
+basis. The first $m$ vectors are unchanged: if this is true for the
+vectors before $e_k$, $k\le m$, then
+$f_k=e_k-\sum_{j<k}\inner{e_k}{e_j}e_j=e_k$, and $\norm{e_k}=1$, so step
+$k$ gives $e_k$ again.
 \end{proof}
 
 \begin{theorem}[QR decomposition]
 \label{inner:thm:qr}
 Let $A\in\K^{m\times n}$ have linearly independent columns. Then $A=QR$,
-with $Q\in\K^{m\times n}$ having orthonormal columns ($Q^*Q=I_n$) and
-$R\in\K^{n\times n}$ upper triangular with positive diagonal entries.
+where $Q\in\K^{m\times n}$ satisfies $Q^*Q=I_n$ and
+$R\in\K^{n\times n}$ is upper triangular with positive diagonal entries.
+The matrices $Q$ and $R$ with these properties are unique.
 \end{theorem}
 
-\begin{proof}
-Apply Gram--Schmidt to the columns $a_1,\dots,a_n$, giving
-$q_1,\dots,q_n$, the columns of $Q$. Define $R\in\K^{n\times n}$ by
+The condition $Q^*Q=I_n$ says that the columns of $Q$ are those of
+\emph{orthonormal} vectors $q_1,\dots,q_n$ of $\K^m$ with the standard
+inner product, because the entry $(j,k)$ of $Q^*Q$ is
+$q_j^*q_k=\inner{q_k}{q_j}$.
+
+\begin{proof}[Proof of \cref{inner:thm:qr}]
+Let $a_1,\dots,a_n$ be the vectors of $\K^m$ whose columns form $A$, and
+let $f_1,\dots,f_n$ and $e_1,\dots,e_n$ be the vectors that Gram--Schmidt
+(\cref{inner:thm:gram-schmidt}) makes from them.
+
+\emph{Existence.} Let $Q$ be the matrix whose columns are those of
+$q_1=e_1,\dots,q_n=e_n$. These vectors are orthonormal, so $Q^*Q=I_n$.
+Define $R\in\K^{n\times n}$ by
 $R_{jk}=\inner{a_k}{q_j}$ for $j<k$, $R_{kk}=\norm{f_k}>0$ and
 $R_{jk}=0$ for $j>k$: an upper-triangular matrix with positive diagonal
-entries. Column $k$ of the product $QR$ is $Q$ applied to column $k$ of
-$R$, that is
+entries. Column $k$ of the product $QR$ is $Q$ times column $k$ of
+$R$, that is, the column of the vector
 \[
   \sum_{j=1}^nR_{jk}q_j=\sum_{j<k}\inner{a_k}{q_j}q_j+\norm{f_k}q_k=a_k,
 \]
 by the relation $v_k=\norm{f_k}e_k+\sum_{j<k}\inner{v_k}{e_j}e_j$ from
-the proof of \cref{inner:thm:gram-schmidt}. So $QR=A$. Finally the entry
-$(j,k)$ of $Q^*Q$ is $q_j^*q_k=\inner{q_k}{q_j}=\delta_{jk}$, so
-$Q^*Q=I_n$.
+the proof of \cref{inner:thm:gram-schmidt}. So $QR=A$.
+
+\emph{Uniqueness.} Let $A=QR$ be any decomposition as in the theorem, and
+let $q_1,\dots,q_n$ be the orthonormal vectors whose columns form $Q$. We
+show by induction on $k$ that $q_k=e_k$ and that column $k$ of $R$ is
+determined by $A$. Assume $q_j=e_j$ for $j<k$. As $R_{jk}=0$ for $j>k$,
+column $k$ of $A=QR$ says
+\[
+  a_k=\sum_{j<k}R_{jk}q_j+R_{kk}q_k .
+\]
+The inner product with $q_j$, $j<k$, gives
+$R_{jk}=\inner{a_k}{q_j}=\inner{a_k}{e_j}$. Hence
+\[
+  R_{kk}q_k=a_k-\sum_{j<k}\inner{a_k}{e_j}e_j=f_k .
+\]
+As $R_{kk}>0$ and $\norm{q_k}=1$, taking norms gives $R_{kk}=\norm{f_k}$;
+therefore $q_k=f_k/\norm{f_k}=e_k$, which completes the induction.
 \end{proof}
 
-For the vectors $v_1,v_2,v_3$ of the example ``Gram--Schmidt in
-$\R^3$'' (p.~\pageref{inner:box:gram-schmidt-r3}), taken as the columns
-of $A$, the inner products found there are the entries
-of $R$:
+The positive diagonal of $R$ is needed for the uniqueness: $A=(-Q)(-R)$ is
+another product with $(-Q)^*(-Q)=I_n$ and $-R$ upper triangular.
+
+For the matrix $A$ whose columns are those of the vectors $v_1,v_2,v_3$ of
+the example ``Gram--Schmidt in
+$\R^3$'' (p.~\pageref{inner:box:gram-schmidt-r3}), the inner products and
+the norms found there are the entries of $R$:
 \[
   \underbrace{\begin{bmatrix}1&2&1\\1&0&1\\0&0&1\end{bmatrix}}_{A}
   =\underbrace{\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\[2pt]
@@ -626,10 +681,10 @@ Check of the second column: $\sqrt2\,q_1+\sqrt2\,q_2=(1,1,0)+(1,-1,0)
 \pagelabel{inner:box:qstarq}%
 When $m>n$ the matrix $Q$ is not square, and the order of the product
 matters. For $Q=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$ ($m=2$,
-$n=1$): $Q^*Q=(1)=I_1$, but
+$n=1$): $Q^*Q=\begin{bsmallmatrix}1\end{bsmallmatrix}=I_1$, but
 $QQ^*=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}\ne I_2$.
 \Cref{inner:prop:projection} identifies $QQ^*$ in general: it is the
-matrix of the orthogonal projection onto the span of the columns of $Q$.
+matrix of the orthogonal projection onto the column space of $Q$.
 \end{pitfall}
 
 \begin{theorem}[Schur]
@@ -657,7 +712,11 @@ $e_1,\dots,e_n$ is upper triangular.
 \end{proof}
 
 The theorem is stated over $\C$ because triangularisation needs the
-eigenvalues to be in the field: on $\R^2$ with the dot product, the
+minimal polynomial to be a product of factors $t-\lambda$ with $\lambda$
+in the field. Over $\R$ the same proof works for the operators whose
+minimal polynomial has this property, and for no other
+(\cref{triangular:thm:triangularisation}). For instance, on $\R^2$ with
+the dot product, the
 quarter turn $T(x_1,x_2)=(-x_2,x_1)$ has no upper-triangular matrix in
 any basis. In such a basis $v_1,v_2$, the first column would give
 $Tv_1=\lambda v_1$ with $\lambda\in\R$; but $Tv_1\perp v_1$ (as
@@ -670,8 +729,8 @@ $Tv_1=0$, contradicting $\norm{Tv_1}=\norm{v_1}\ne0$.
 \label{inner:sec:riesz}
 % =====================================================================
 
-For $u\in V$, $v\mapsto\inner vu$ is a linear form. All linear forms
-arise in this way.
+For $u\in V$, $v\mapsto\inner vu$ is a linear form. When $V$ is
+finite-dimensional, all linear forms arise in this way.
 
 \begin{theorem}[Riesz representation]
 \label{inner:thm:riesz}
@@ -696,16 +755,17 @@ form $a\inner vw=\inner v{\conj aw}$),
 So $u=\sum_k\conj{\varphi(e_k)}e_k$ satisfies $\varphi(v)=\inner vu$ for
 all $v$.
 
-\emph{Uniqueness.} If $\inner vu=\inner v{u'}$ for all $v\in V$, then
-$\inner v{u-u'}=\inner vu-\inner v{u'}=0$ for all $v$. For $v=u-u'$ this
-reads $\norm{u-u'}^2=0$, so $u=u'$. In particular the vector
+\emph{Uniqueness.} If $\inner vu=\inner vw$ for all $v\in V$, then
+$\inner v{u-w}=\inner vu-\inner vw=0$ for all $v$. For $v=u-w$ this
+reads $\norm{u-w}^2=0$, so $u=w$. In particular the vector
 $\sum_k\conj{\varphi(e_k)}e_k$ does not depend on the orthonormal basis
 used to compute it.
 
-\emph{The map.} Write $\Phi(u)=\inner\cdot u\in\dual V$. For all $v$,
-$\inner v{u+u'}=\inner vu+\inner v{u'}$ and
+\emph{The map.} Write $\Phi(u)=\inner\cdot u\in\dual V$. Let $u,w\in V$
+and $a\in\K$. For all $v\in V$,
+$\inner v{u+w}=\inner vu+\inner vw$ and
 $\inner v{au}=\conj a\inner vu$; that is,
-$\Phi(u+u')=\Phi(u)+\Phi(u')$ and $\Phi(au)=\conj a\,\Phi(u)$. The map
+$\Phi(u+w)=\Phi(u)+\Phi(w)$ and $\Phi(au)=\conj a\,\Phi(u)$. The map
 $\Phi$ is surjective by existence and injective by uniqueness.
 \end{proof}
 
@@ -715,19 +775,42 @@ $u=(2,-1,5)$: the representing vector is the list of coefficients
 $\varphi(e_k)$. On $\C^2$ with the standard inner product, the form
 $\varphi(z)=iz_1+2z_2$ is represented by the \emph{conjugated}
 coefficients, $u=(\conj i,\conj 2)=(-i,2)$: indeed
-$\inner zu=z_1\conj{(-i)}+z_2\conj2=iz_1+2z_2$. Finally the representing
-vector depends on the inner product. On $\Poly_1(\R)$ with
-$\inner pq=\int_{-1}^1p(s)q(s)\dd s$, take the evaluation
-$\varphi(p)=p(0)$. The polynomials $e_1=\frac1{\sqrt2}$ and
+$\inner zu=z_1\conj{(-i)}+z_2\conj2=iz_1+2z_2$.
+
+Finally the representing
+vector depends on the inner product. On $\Poly_1(\R)$ take the evaluation
+$\varphi(p)=p(0)$. For the inner product $\inner{a+bt}{c+dt}=ac+bd$, the
+form $\varphi(a+bt)=a$ is represented by the constant polynomial $1$. For
+$\inner pq=\int_{-1}^1p(s)q(s)\dd s$, it is represented by another
+polynomial. Indeed, $e_1=\frac1{\sqrt2}$ and
 $e_2=\sqrt{\frac32}\,t$ form an orthonormal basis
 (\cref{inner:exr:legendre}); $\varphi(e_1)=\frac1{\sqrt2}$ and
 $\varphi(e_2)=0$, so $u=\frac1{\sqrt2}e_1=\frac12$, the constant
 polynomial. Check: for $p=a+bt$,
 $\inner p{\tfrac12}=\frac12\int_{-1}^1(a+bs)\dd s=\frac12\cdot2a=a=p(0)$.
 
-Over $\R$, the Riesz map is a linear isomorphism $V\to\dual V$: this is
+Over $\R$, for a finite-dimensional $V$, the Riesz map is a linear
+isomorphism $V\to\dual V$: this is
 the choice of identification announced in \cref{duality:rem:canonical},
-made by the inner product. In infinite dimension the theorem holds for
+made by the inner product.
+
+\begin{pitfall}[In infinite dimension some linear forms have no
+representing vector]
+\pagelabel{inner:box:riesz-infinite}%
+On $V=\Poly(\R)$ with $\inner pq=\int_0^1p(s)q(s)\dd s$, let
+$\varphi(p)=p(0)$. Suppose that $\varphi(p)=\inner pu$ for all $p\in V$,
+with some $u\in V$. The polynomial $p=tu(t)$ has $p(0)=0$, so
+\[
+  0=\varphi(p)=\inner{tu}u=\int_0^1s\,u(s)^2\dd s .
+\]
+The integrand is continuous and $\ge0$, so it is $0$ on $[0,1]$ (the
+argument of \cref{inner:ex:inner}(iii)). Hence $u(s)=0$ for all
+$s\in(0,1]$, and a polynomial with infinitely many roots is $0$
+(\cref{dimension:lem:roots}): $u=0$, and $\varphi=\inner\cdot u=0$. But
+$\varphi(1)=1$, a contradiction.
+\end{pitfall}
+
+In infinite dimension the theorem holds for
 continuous forms on complete spaces, the Riesz--Fréchet theorem of
 \funcanbook{}.
 
@@ -746,10 +829,11 @@ For a subset $U\subseteq V$, $U^\perp=\{v\in V:\inner uv=0\text{ for all
 Four facts follow directly from the definition.
 \begin{itemize}
   \item \emph{$U^\perp$ is a subspace of $V$, for any subset $U$.} It
-        contains $0$; and if $v,v'\in U^\perp$ and $a\in\K$, then for
+        contains $0$; and if $v,w\in U^\perp$ and $a\in\K$, then for
         every $u\in U$,
-        $\inner u{av+v'}=\conj a\inner uv+\inner u{v'}=0$, so
-        $av+v'\in U^\perp$ (\cref{vector-spaces:prop:subspace-test}).
+        $\inner u{v+w}=\inner uv+\inner uw=0$ and
+        $\inner u{av}=\conj a\inner uv=0$, so $v+w$ and $av$ are in
+        $U^\perp$ (\cref{vector-spaces:prop:subspace-test}).
   \item \emph{$U\cap U^\perp\subseteq\{0\}$}: a vector $v$ of
         $U\cap U^\perp$ is orthogonal to itself, $\inner vv=0$, so
         $v=0$. When $U$ is a subspace, $0\in U$ and
@@ -810,7 +894,8 @@ $(U^\perp)^\perp$ (\cref{dimension:prop:subspace-dim}); therefore
 $U=(U^\perp)^\perp$.
 \end{proof}
 
-\begin{pitfall}[An infinite-dimensional subspace may have no complement]
+\begin{pitfall}[For an infinite-dimensional $U$, $U^\perp$ need not be a
+complement of $U$]
 The hypothesis that $U$ is finite-dimensional cannot be dropped. Let
 $V=\Poly(\R)$ with $\inner pq=\int_0^1p(s)q(s)\dd s$, and
 $U=\{p\in V:p(0)=0\}$, the subspace of the polynomials $tr(t)$,
@@ -870,11 +955,13 @@ complete the rectangle with sides $u$ and $w$.}
 
 \begin{proposition}[Properties of the orthogonal projection]
 \label{inner:prop:projection}
-$P_U$ is linear, $P_U^2=P_U$, $\Img P_U=U$, $\Ker P_U=U^\perp$,
-$v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
+Let $U$ be a finite-dimensional subspace of $V$. Then
+$P_U$ is linear, $P_U^2=P_U$, $\Img P_U=U$, $\Ker P_U=U^\perp$; for every
+$v\in V$, $v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
 $P_Uv=\sum_k\inner v{e_k}e_k$ for any orthonormal basis $(e_k)$ of $U$.
 If $V=\K^n$ with the standard inner product and $Q$ is the matrix whose
-columns are an orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$.
+columns are those of the vectors of an orthonormal basis of $U$, the
+matrix of $P_U$ in the standard basis is $QQ^*$.
 \end{proposition}
 
 \begin{proof}
@@ -898,12 +985,12 @@ And $v-P_Uv=w\in U^\perp$.
 orthogonal; by Pythagoras (\cref{inner:prop:pythagoras}),
 $\norm v^2=\norm{P_Uv}^2+\norm{v-P_Uv}^2\ge\norm{P_Uv}^2$.
 
-\emph{Matrix.} Let $V=\K^n$ and let $q_1,\dots,q_m$ be the columns of
-$Q$. The number $\inner v{q_k}=q_k^*v$ is a scalar, so
+\emph{Matrix.} Let $V=\K^n$ and let $q_1,\dots,q_m$ be the vectors whose
+columns form $Q$. The number $\inner v{q_k}=q_k^*v$ is a scalar, so
 $\inner v{q_k}q_k=q_k(q_k^*v)=(q_kq_k^*)v$, and
 $P_Uv=\sum_k(q_kq_k^*)v=QQ^*v$, because $QQ^*=\sum_kq_kq_k^*$ (the
-product of $Q$, whose columns are the $q_k$, by $Q^*$, whose rows are
-the $q_k^*$).
+product of $Q$, whose columns are those of the $q_k$, by $Q^*$, whose rows
+are the $q_k^*$).
 \end{proof}
 
 For instance, for the line $U=\spn((4,1))$ of
@@ -930,7 +1017,7 @@ $\Ker P$ need not be $(\Img P)^\perp$. On $\R^2$ with the dot product,
 $P(x_1,x_2)=(x_1+x_2,0)$ satisfies $P^2=P$ and $\Img P=\spn((1,0))$,
 with $\Ker P=\spn((1,-1))$, which is not orthogonal to $(1,0)$. For
 $v=(1,1)$, $Pv=(2,0)$ and $\norm{Pv}=2>\sqrt2=\norm v$: the inequality
-$\norm{P_Uv}\le\norm v$ is special to orthogonal projections. The
+$\norm{P_Uv}\le\norm v$ of orthogonal projections fails for this $P$. The
 orthogonal projection onto the same line is $P_U(x_1,x_2)=(x_1,0)$.
 \end{pitfall}
 
@@ -961,9 +1048,11 @@ Parseval's identity of \cref{inner:prop:orthonormal}(ii).
 
 \begin{remark}[Complements and annihilators]
 \label{inner:rem:annihilator}
-If $V$ is finite-dimensional, the Riesz map $u\mapsto\inner\cdot u$
+If $V$ is finite-dimensional and $U$ is a subspace, the Riesz map
+$u\mapsto\inner\cdot u$
 sends $U^\perp$ onto the annihilator
-$\ann U$ (\cref{duality:def:annihilator}): a form $\inner\cdot w$
+$\ann U$ (\cref{duality:def:annihilator}): every form on $V$ is
+$\inner\cdot w$ for some $w\in V$, and this form
 vanishes on $U$ iff $w\in U^\perp$. So \cref{inner:thm:complement} is the
 inner product version of \cref{duality:thm:annihilator-dim}, and the four
 fundamental subspaces of a real matrix (\cref{duality:fig:four}) are
@@ -1021,8 +1110,9 @@ independent, and then $x=(A^*A)^{-1}A^*b$.
 \end{theorem}
 
 \Needspace{18\baselineskip}
-\Cref{inner:fig:least-squares} shows the geometry behind the theorem:
-$A\hat x$ is the orthogonal projection of $b$ onto $\Img A$.
+\Cref{inner:fig:least-squares} shows the geometry behind the theorem: if
+$\hat x$ is a minimiser, $A\hat x$ is the orthogonal projection of $b$ onto
+$\Img A$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15,>=Stealth,y={(0cm,1cm)},x={(1cm,0cm)},
@@ -1043,14 +1133,15 @@ $A\hat x$ is the orthogonal projection of $b$ onto $\Img A$.
   \fill (0,0,0) circle (1.2pt) node[below=2pt] {$0$};
 \end{tikzpicture}
 \caption{Least squares. The vector $b$ is not in the column space
-$\Img A$ (here a plane in $\R^3$). The closest point is its orthogonal
-projection $A\hat x$, characterised by $b-A\hat x\perp\Img A$, that is
+$U=\Img A$ (here a plane in $\R^3$). The point of $U$ closest to $b$ is
+the orthogonal
+projection $A\hat x=P_Ub$, characterised by $b-A\hat x\perp\Img A$, that is
 $A\tp(b-A\hat x)=0$. Any other point $Ax$ of the plane (orange) is
 farther from $b$ (dotted segment), by Pythagoras.}
 \label{inner:fig:least-squares}
 \end{figure}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{inner:thm:least-squares}]
 \emph{Step 1: minimisers.} As $x$ runs over $\K^n$, $Ax$ runs over
 $U=\Img A$, a subspace of $\K^m$. By \cref{inner:thm:best} applied to
 $v=b$, the number $\norm{u-b}$, $u\in U$, is minimal exactly for
@@ -1073,8 +1164,8 @@ $A^*Ax=0$. Conversely, if $A^*Ax=0$, then
 $\norm{Ax}^2=(Ax)^*(Ax)=x^*A^*Ax=0$, so $Ax=0$. Now $A^*A$ is a square
 $n\times n$ matrix, so it is invertible iff $\Ker A^*A=\{0\}$
 (\cref{linear-maps:thm:operator-invertible}), iff $\Ker A=\{0\}$, iff
-the columns $a_1,\dots,a_n$ of $A$ are independent (because
-$Ax=\sum_kx_ka_k$). In that case the normal equations have the unique
+the columns of $A$ are independent (because $Ax=\sum_kx_ka_k$, where
+$a_1,\dots,a_n$ are the vectors whose columns form $A$). In that case the normal equations have the unique
 solution $x=(A^*A)^{-1}A^*b$. If $\Ker A\ne\{0\}$, take a solution $x$
 and a non-zero $z\in\Ker A$: then $A^*A(x+z)=A^*Ax=A^*b$, so $x+z$ is
 another solution.
@@ -1157,27 +1248,37 @@ independent, $P_Ub=A\hat x=A(A^*A)^{-1}A^*b$ for every $b$, so
   \text{the matrix of the orthogonal projection onto }\Img A\text{ is }
   A(A^*A)^{-1}A^*.
 \]
-For a matrix $Q$ with orthonormal columns, $Q^*Q=I$ and this formula
-gives back $QQ^*$ (\cref{inner:prop:projection}); for a single non-zero
-column $a$ it is $aa^*/(a^*a)$ (\cref{inner:exr:rank-one}).
+For a matrix $Q$ with $Q^*Q=I$ this formula
+gives back $QQ^*$ (\cref{inner:prop:projection}); for a matrix with a
+single column, that of a non-zero vector $a$, it is $aa^*/(a^*a)$
+(\cref{inner:exr:rank-one}).
 
 \begin{mlthread}
-Linear regression is least squares: with a design matrix $A$ whose rows
-are the feature vectors and targets $b$, the fitted weights solve
-$A\tp A\hat x=A\tp b$, and the predictions $A\hat x$ are the orthogonal
-projection of $b$ onto the span of the features. Numerically, one does not
-form $A\tp A$: forming it squares the condition number (defined in
-\cref{svd:sec:norms}; the singular values of $A\tp A$ are the squares of
-those of $A$). One uses instead the QR decomposition $A=QR$
-(\cref{inner:thm:qr}), available when the columns are independent. Then
-$A^*A=R^*Q^*QR=R^*R$ and $A^*b=R^*Q^*b$, so the normal equations read
-$R^*R\hat x=R^*Q^*b$. The matrix $R^*$ is invertible (it is triangular
-with non-zero diagonal entries), so the normal equations are equivalent
-to the triangular system $R\hat x=Q^*b$, which is solved from the last
-unknown up (back substitution). Ridge regression replaces $A\tp A$ by
+Linear regression is least squares. Row $i$ of the design matrix $A$
+contains the values of the features for the $i$-th observation, column $j$
+the values of the $j$-th feature, and $b$ is the vector of the targets.
+The fitted weights solve
+$A\tp A\hat x=A\tp b$, and the vector $A\hat x$ of the predictions is the
+orthogonal projection of $b$ onto the column space of $A$.
+
+Numerically, forming $A\tp A$ has a price: the singular values of $A\tp A$
+are the squares of those of $A$, so its condition number is the square of
+$\sigma_1/\sigma_n$, the ratio of the largest and the smallest singular
+value of $A$ (\cref{svd:sec:norms}; the columns are assumed
+independent). The QR decomposition $A=QR$
+(\cref{inner:thm:qr}) avoids the product $A\tp A$. As
+$A\tp A=R\tp Q\tp QR=R\tp R$ and $A\tp b=R\tp Q\tp b$, the normal equations
+read $R\tp R\hat x=R\tp Q\tp b$. The matrix $R\tp$ is invertible (its
+determinant is the product of its non-zero diagonal entries,
+\cref{determinants:cor:consequences}(i), (iii)), so the normal equations
+are equivalent
+to the triangular system $R\hat x=Q\tp b$, which is solved from the last
+unknown up (back substitution).
+
+Ridge regression replaces $A\tp A$ by
 $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
 (\cref{inner:exr:ridge}), and the singular value decomposition of
-\cref{ch:svd} handles the case of dependent features.
+\cref{ch:svd} handles the case of dependent columns.
 \end{mlthread}
 
 \begin{sources}
@@ -1200,9 +1301,12 @@ inner products, for Hilbert spaces and the link with gradients.
         coordinates of $v$ are $\inner v{e_k}$ and Parseval holds.
   \item Gram--Schmidt turns any independent list into an orthonormal one
         with the same nested spans; it gives the QR decomposition and
-        Schur's unitary triangularisation.
-  \item Every linear form is $\inner\cdot u$ for a unique $u$ (Riesz).
-  \item $V=U\oplus U^\perp$; $P_U$ is the closest-point map onto $U$.
+        Schur's theorem: over $\C$, every operator on a finite-dimensional
+        space has an upper-triangular matrix in some orthonormal basis.
+  \item On a finite-dimensional $V$, every linear form is $\inner\cdot u$
+        for a unique $u$ (Riesz).
+  \item For a finite-dimensional subspace $U$, $V=U\oplus U^\perp$, and
+        $P_Uv$ is the point of $U$ closest to $v$.
         Bessel: $\sum_k\abs{\inner v{e_k}}^2\le\norm v^2$ for an orthonormal
         list.
   \item Least squares: $\min\norm{Ax-b}$ is attained exactly at the
@@ -1269,5 +1373,6 @@ Let $A\in\R^{m\times n}$ and $\lambda>0$. Show that $A\tp A+\lambda I$ is
 invertible, and that $x=(A\tp A+\lambda I)^{-1}A\tp b$ minimises
 $\norm{Ax-b}^2+\lambda\norm x^2$.
 \hint{write the function as $\norm{\tilde Ax-\tilde b}^2$ with
-$\tilde A=\begin{bsmallmatrix}A\\\sqrt\lambda I\end{bsmallmatrix}$.}
+$\tilde A=\begin{bsmallmatrix}A\\\sqrt\lambda I\end{bsmallmatrix}$ and
+$\tilde b=(b_1,\dots,b_m,0,\dots,0)\in\R^{m+n}$.}
 \end{exercise}

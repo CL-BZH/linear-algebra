@@ -66,8 +66,9 @@ Proposition~\ref*{book-inner:prop:projection}, for $v\in\R^n$,
   =\frac{a\tp v}{a\tp a}\,a=\frac{a(a\tp v)}{a\tp a}
   =\frac{aa\tp}{a\tp a}\,v.
 \]
-The fourth equality moves the scalar $a\tp v$ to the right of the column
-$a$, and the last one is the associativity of matrix products,
+The third equality uses $\inner va=a\tp v$ and $\norm a^2=a\tp a$, the
+fourth one moves the scalar $a\tp v$ to the right of the column
+of $a$, and the last one is the associativity of matrix products,
 $a(a\tp v)=(aa\tp)v$.
 
 % ---------------------------------------------------------------------
@@ -100,7 +101,8 @@ not come from an inner product.
 
 % ---------------------------------------------------------------------
 \solution{inner:exr:qr}
-Columns $a_1=(1,1,0)$, $a_2=(1,0,1)$. First $\norm{a_1}=\sqrt2$,
+The columns of $A$ are those of the vectors $a_1=(1,1,0)$,
+$a_2=(1,0,1)$. First $\norm{a_1}=\sqrt2$,
 $q_1=\frac1{\sqrt2}(1,1,0)$. Then $\inner{a_2}{q_1}=\frac1{\sqrt2}$ and
 $f_2=a_2-\frac1{\sqrt2}q_1=(1,0,1)-(\frac12,\frac12,0)=(\frac12,-\frac12,1)$,
 with $\norm{f_2}=\sqrt{3/2}$, so $q_2=\frac1{\sqrt6}(1,-1,2)$. Hence
@@ -139,13 +141,13 @@ $A\tp A+\lambda I$ is $\{0\}$, and the matrix is invertible
 
 \emph{Minimiser.} Let $\tilde A=\begin{bsmallmatrix}A\\\sqrt\lambda I
 \end{bsmallmatrix}\in\R^{(m+n)\times n}$ and
-$\tilde b=\begin{bsmallmatrix}b\\0\end{bsmallmatrix}\in\R^{m+n}$. Then
-$\tilde Ax-\tilde b=\begin{bsmallmatrix}Ax-b\\\sqrt\lambda\,x
-\end{bsmallmatrix}$, so
+$\tilde b=(b_1,\dots,b_m,0,\dots,0)\in\R^{m+n}$. The first $m$ entries of
+the vector $\tilde Ax-\tilde b$ are those of $Ax-b$ and the last $n$ are
+those of $\sqrt\lambda\,x$, so
 $\norm{\tilde Ax-\tilde b}^2=\norm{Ax-b}^2+\lambda\norm x^2$: the
 function to minimise is a least-squares problem for $\tilde A$ and
 $\tilde b$. The columns of $\tilde A$ are independent: if $\tilde Ax=0$,
-then its lower block gives $\sqrt\lambda\,x=0$, so $x=0$. By
+then the last $n$ entries give $\sqrt\lambda\,x=0$, so $x=0$. By
 Theorem~\ref*{book-inner:thm:least-squares}, the unique minimiser solves
 $\tilde A\tp\tilde Ax=\tilde A\tp\tilde b$. By block multiplication,
 $\tilde A\tp\tilde A=A\tp A+\sqrt\lambda\,I\cdot\sqrt\lambda\,I

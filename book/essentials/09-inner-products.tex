@@ -17,7 +17,7 @@ first slot, conjugate symmetric, $\inner vu=\conj{\inner uv}$, and positive
 definite, $\inner vv>0$ for $v\ne0$. The norm is $\norm v=\sqrt{\inner vv}$;
 $u\perp v$ if $\inner uv=0$ (\bk{inner:def:norm}). Examples: $\inner
 xy=\sum_kx_k\conj{y_k}=y^*x$ on $\K^n$, the dot product on $\R^n$; $\inner
-fg=\int_a^bf\conj g$ on $C[a,b]$ (\bk{inner:ex:inner}).
+fg=\int_a^bf\conj g$ on $C[a,b]$, $a<b$ (\bk{inner:ex:inner}).
 \end{essdef}
 
 \begin{essthm}[3]{Pythagoras and orthogonal decomposition}{inner:prop:pythagoras}
@@ -78,10 +78,16 @@ orthonormal list extends to one (\bk{inner:cor:onb}).
 \end{essthm}
 
 \begin{essthm}[3]{QR decomposition}{inner:thm:qr}
-Let $A\in\K^{m\times n}$ have linearly independent columns. Then $A=QR$, with
-$Q\in\K^{m\times n}$ having orthonormal columns, $Q^*Q=I_n$, and
-$R\in\K^{n\times n}$ upper triangular with positive diagonal entries: apply
-Gram--Schmidt to the columns of $A$.
+Let $A\in\K^{m\times n}$ have linearly independent columns. Then there is a
+unique pair of matrices $Q\in\K^{m\times n}$, $R\in\K^{n\times n}$ with
+\[
+  A=QR,\qquad Q^*Q=I_n,\qquad R\text{ upper triangular with positive diagonal
+  entries.}
+\]
+
+The condition $Q^*Q=I_n$ says that the columns of $Q$ are those of orthonormal
+vectors of $\K^m$. To find them, apply Gram--Schmidt to the vectors whose
+columns form $A$.
 \end{essthm}
 
 \begin{essthm}[3]{Schur's theorem}{inner:thm:schur}
@@ -116,8 +122,9 @@ orthogonal projection $P_U$ sends $v$ to its component $u\in U$ in $V=U\oplus
 U^\perp$ (\bk{inner:def:projection}). It is linear, $P_U^2=P_U$, $\Img P_U=U$,
 $\Ker P_U=U^\perp$, $v-P_Uv\in U^\perp$, $\norm{P_Uv}\le\norm v$, and
 $P_Uv=\sum_k\inner v{e_k}e_k$ for an orthonormal basis $(e_k)$ of $U$. On
-$\K^n$ with the standard inner product, if the columns of $Q$ are an
-orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$; onto the line
+$\K^n$ with the standard inner product, if the columns of $Q$ are those of the
+vectors of an orthonormal basis of $U$, the matrix of $P_U$ is $QQ^*$; onto the
+line
 $\spn(a)$ of $\R^n$, $a\ne0$, with the dot product, it is $aa\tp/(a\tp a)$
 (\exr{inner:exr:rank-one}).
 \end{essthm}

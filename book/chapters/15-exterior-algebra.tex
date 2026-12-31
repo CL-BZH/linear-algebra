@@ -977,8 +977,8 @@ So $f$ does not extend to $\Ext(V)$. The condition $f(v)^2=0$ must hold for
 
 What does the element $v_1\wedge\dots\wedge v_k$ remember of the list
 $v_1,\dots,v_k$? The rules allow us to replace $v_2$ by $v_2+5v_1$, so the
-vectors themselves are lost. What remains is the subspace that they span,
-together with a scalar.
+vectors themselves are lost. If the list is independent, what remains is the
+subspace that they span, together with a scalar factor.
 
 \begin{proposition}[Decomposable vectors and subspaces]
 \label{exterior:prop:subspaces}
@@ -1128,9 +1128,19 @@ has the Plücker coordinates $2,2,-1$ on $e_1\wedge e_2$, $e_1\wedge e_3$,
 $e_2\wedge e_3$, or $-2,-2,1$, or $4,4,-2$, and so on.
 
 Does every line of $\Ext^kV$ come from a subspace? This would say that every
-non-zero $k$-vector is decomposable. For $k=2$ and $n=4$ the answer is no: we
-have seen that $e_1\wedge e_2+e_3\wedge e_4$ is not decomposable when $2\ne0$ in
-$\F$. For $k=2$ and $n=3$ the answer is yes.
+non-zero $k$-vector is decomposable.
+
+For $k=2$ and $n=4$ the answer is no, over every field: $\omega=e_1\wedge
+e_2+e_3\wedge e_4$ is not decomposable. We have seen this when $2\ne0$ in $\F$.
+In general, for $x=\sum_ix_ie_i$,
+\[
+  x\wedge\omega=x_3\,e_1\wedge e_2\wedge e_3+x_4\,e_1\wedge e_2\wedge e_4
+  +x_1\,e_1\wedge e_3\wedge e_4+x_2\,e_2\wedge e_3\wedge e_4 ,
+\]
+which is $0$ only for $x=0$. If $\omega$ were $u\wedge v$, then $u\wedge\omega$
+would be $0$; so $u=0$ and $\omega=0$, which is false.
+
+For $k=2$ and $n=3$ the answer is yes.
 
 \begin{proposition}[Bivectors in dimension three]
 \label{exterior:prop:dim-three}
@@ -1177,8 +1187,9 @@ parallelogram, as in \cref{exterior:fig:bivector}.
 \label{exterior:sec:determinant}
 % =====================================================================
 
-A linear map sends parallelograms to parallelograms: if $T$ sends $u$ to $Tu$ and
-$v$ to $Tv$, it should send $u\wedge v$ to $Tu\wedge Tv$. For the operator $T$
+A linear map $T$ sends the parallelogram spanned by $u$ and $v$ to the one spanned
+by $Tu$ and $Tv$ (flat if $Tu$ and $Tv$ are dependent); so it should send
+$u\wedge v$ to $Tu\wedge Tv$. For the operator $T$
 on $\F^2$ with matrix $\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$,
 \[
   Te_1\wedge Te_2=(ae_1+ce_2)\wedge(be_1+de_2)=(ad-bc)\,e_1\wedge e_2 :
@@ -1266,8 +1277,8 @@ In degree $3$, $\Ext^3T(e_1\wedge e_2\wedge e_3)=
 e_1\wedge(2e_1+e_2)\wedge3e_3=3\,e_1\wedge e_2\wedge e_3$, with
 $3=\det A$.
 
-The maps $\Ext^kT$ of all degrees fit together. For $T\in\Lin(V,W)$ the linear
-map $v\mapsto Tv\in\Ext(W)$ satisfies $Tv\wedge Tv=0$; so, by
+The maps $\Ext^kT$ of all degrees fit together. For $T\in\Lin(V,W)$, with $W$
+finite-dimensional, the linear map $v\mapsto Tv\in\Ext(W)$ satisfies $Tv\wedge Tv=0$; so, by
 \cref{exterior:thm:universal}, it extends to an algebra homomorphism
 $\Ext(V)\to\Ext(W)$. On $\Ext^kV$ this homomorphism is $\Ext^kT$, because it
 sends $v_1\wedge\dots\wedge v_k$ to $Tv_1\wedge\dots\wedge Tv_k$. Therefore,
@@ -1557,10 +1568,24 @@ signed areas of the projections on the three coordinate planes
 (\cref{exterior:fig:bivector}), and the square of the area is the sum of their
 squares.
 
-\Needspace{22\baselineskip}
 ``Base times height'' holds for every $k$. In the next statement $f_i$ is the
-height of $v_i$ above the space spanned by $v_1,\dots,v_{i-1}$, as a vector
-(\cref{exterior:fig:heights}).
+height of $v_i$ above the space spanned by $v_1,\dots,v_{i-1}$, as a vector.
+
+\begin{proposition}[The norm of a wedge is a volume]
+\label{exterior:prop:volume}
+Let $v_1,\dots,v_k\in V$ be linearly independent, $k\ge1$. Put $f_1=v_1$ and,
+for $i\ge2$, let $f_i$ be $v_i$ minus its orthogonal projection on
+$\spn(v_1,\dots,v_{i-1})$. Then
+\[
+  \norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\,\norm{f_2}\cdots\norm{f_k} .
+\]
+For $V=\R^n$ with the dot product and $k=n$, this number is
+$\abs{\det[\,v_1\ \cdots\ v_n\,]}$, the volume of the parallelepiped spanned
+by $v_1,\dots,v_n$ (\cref{determinants:thm:volume}).
+\end{proposition}
+
+\Needspace{20\baselineskip}
+\Cref{exterior:fig:heights} shows the heights for $k=2$ and $k=3$.
 
 \begin{figure}[H]
 \noindent
@@ -1590,7 +1615,7 @@ height of $v_i$ above the space spanned by $v_1,\dots,v_{i-1}$, as a vector
   \draw[->,very thick,red!70!black] (0,0,0) -- (3,0,0)
     node[midway,below] {$v_1$};
   \draw[->,very thick,green!50!black,densely dashed] (0,0,0) -- (1,2,0)
-    node[pos=0.8,above left=-2pt] {$v_2$};
+    node[pos=1,below right=-2pt] {$v_2$};
   \draw[->,very thick,orange!85!black] (0,0,0) -- (1,1,2)
     node[midway,left] {$v_3$};
   \draw[->,very thick,violet,densely dashed] (1,1,0) -- (1,1,2)
@@ -1609,20 +1634,7 @@ inside or behind the solid are dashed.}
 \label{exterior:fig:heights}
 \end{figure}
 
-\begin{proposition}[The norm of a wedge is a volume]
-\label{exterior:prop:volume}
-Let $v_1,\dots,v_k\in V$ be linearly independent, $k\ge1$. Put $f_1=v_1$ and,
-for $i\ge2$, let $f_i$ be $v_i$ minus its orthogonal projection on
-$\spn(v_1,\dots,v_{i-1})$. Then
-\[
-  \norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\,\norm{f_2}\cdots\norm{f_k} .
-\]
-For $V=\R^n$ with the dot product and $k=n$, this number is
-$\abs{\det[\,v_1\ \cdots\ v_n\,]}$, the volume of the parallelepiped spanned
-by $v_1,\dots,v_n$ (\cref{determinants:thm:volume}).
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of \cref{exterior:prop:volume}]
 \emph{Step 1: the heights.} The vectors $f_i$ are those of the Gram--Schmidt
 process (\cref{inner:thm:gram-schmidt}); so $f_i\ne0$, and the vectors
 $u_i=f_i/\norm{f_i}$ are orthonormal. By definition
@@ -1976,9 +1988,9 @@ Algebra} (2010), for the geometric reading of $k$-vectors.
         algebra with $f(v)^2=0$ for all $v$ extends to exactly one algebra
         homomorphism on $\Ext(V)$.
   \item $v_1\wedge\dots\wedge v_k\ne0$ if and only if the $v_i$ are
-        independent; two independent lists have the same span if and only if
-        their wedges are proportional. In dimension $3$ every bivector is
-        decomposable; in dimension $4$ this can fail.
+        independent; two independent lists of $k$ vectors have the same span
+        if and only if their wedges are proportional. In dimension $3$ every
+        bivector is decomposable; in dimension $4$ some are not.
   \item $\Ext^kT$ has the $k\times k$ minors as matrix entries;
         $\Ext^nT$ is the multiplication by $\det T$; composition gives Cauchy--Binet.
   \item With an inner product, $\inner{\wedge v_i}{\wedge w_j}=

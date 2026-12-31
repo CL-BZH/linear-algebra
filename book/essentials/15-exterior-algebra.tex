@@ -1,261 +1,585 @@
 % Essentials of Chapter 15: The Exterior Algebra
-\esschapter{ch:exterior}{The Exterior Algebra}{The exterior power
-$\Ext^kV$ turns alternating $k$-linear maps into linear maps; it has basis
-$e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, so dimension $\binom
-nk$. A wedge $v_1\wedge\dots\wedge v_k$ is non-zero if and only if the vectors
-are independent, and then it determines their span. A linear map induces $\Ext^kT$,
-whose matrix entries are the $k\times k$ minors; on the top power it is
-multiplication by the determinant, which gives Cauchy--Binet. With an inner
-product, $\norm{v_1\wedge\dots\wedge v_k}^2$ is the Gram determinant, and the
-Hodge star gives the cross product in $\R^3$.}
+\esschapter{ch:exterior}{The Exterior Algebra}{The exterior power $\Ext^kV$
+turns alternating $k$-linear maps into linear maps. If $V$ has the basis
+$e_1,\dots,e_n$, the wedges $e_{i_1}\wedge\dots\wedge e_{i_k}$ with
+$i_1<\dots<i_k$ form a basis of $\Ext^kV$, of dimension $\binom nk$. A wedge
+$v_1\wedge\dots\wedge v_k$ is not zero if and only if the vectors are
+independent, and then it determines the subspace that they span. A linear map
+$T$ induces $\Ext^kT$, whose matrix consists of the $k\times k$ minors; on the
+top power it is the multiplication by $\det T$. With an inner product, the norm
+of $v_1\wedge\dots\wedge v_k$ is a volume, and the Hodge star gives the cross
+product in $\R^3$.}
 
 \esssection{Exterior powers}
 
-\begin{essdef}[3]{Exterior power}{exterior:def:exterior}
-Let $V$ be a finite-dimensional vector space over $\F$ and $k\ge1$. A
-$k$-linear map on $V^k$ is alternating if it vanishes whenever two arguments
-are equal. An exterior $k$-th power of $V$ is a vector space $\Ext^kV$ with an
-alternating $k$-linear map $(v_1,\dots,v_k)\mapsto v_1\wedge\dots\wedge v_k$
-such that, for every vector space $U$ and every alternating $k$-linear map
-$\mu\colon V^k\to U$, there is exactly one linear
-$\tilde\mu\colon\Ext^kV\to U$ with
-$\mu(v_1,\dots,v_k)=\tilde\mu(v_1\wedge\dots\wedge v_k)$ for all $v_i$.
-For $k=0$, $\Ext^0V=\F$.
+\begin{essdef}[2]{Alternating map}{exterior:lem:alternating}
+Let $U$ and $V$ be vector spaces over a field $\F$, $V$ finite-dimensional, and
+$k\ge1$. A $k$-linear map $\mu\colon V^k\to U$ is \emph{alternating} if
+$\mu(v_1,\dots,v_k)=0$ whenever two of the vectors $v_1,\dots,v_k$ are equal.
 
-It exists (a
-quotient of $\Tens^kV$), is spanned by the wedges, and is unique up to a
-unique isomorphism (\bk{exterior:thm:exists}).
+\emph{Example.} The map
+$\mu(u,v)=u_1v_2-u_2v_1$ on $\F^2\times\F^2$ is bilinear and alternating.
 \end{essdef}
 
-\begin{essthm}[3]{Basis of the exterior power}{exterior:thm:basis}
-Let $V$ be a vector space over $\F$ with basis $e_1,\dots,e_n$, and $k\ge0$.
-For $I=\{i_1<\dots<i_k\}\subseteq\{1,\dots,n\}$ let $e_I=e_{i_1}\wedge\dots
-\wedge e_{i_k}$, and $e_\emptyset=1$ for $k=0$. The $e_I$ form a basis of $\Ext^kV$, so $\dim\Ext^kV=\binom
-nk$, $\Ext^kV=\{0\}$ for $k>n$, and $\Ext^nV$ is the line spanned by
-$e_1\wedge\dots\wedge e_n$.
+\begin{essthm}[2]{Rules for alternating maps}{exterior:lem:alternating}
+Let $U$ and $V$ be vector spaces over a field, $V$ finite-dimensional, $k\ge1$,
+and $\mu\colon V^k\to U$ an alternating $k$-linear map: it is $0$ when two
+arguments are equal.
+\begin{enumerate}
+  \item Exchanging two arguments changes the sign of $\mu$.
+  \item $\mu(v_{\sigma(1)},\dots,v_{\sigma(k)})=\sgn(\sigma)\,
+        \mu(v_1,\dots,v_k)$ for every permutation $\sigma$ of
+        $\{1,\dots,k\}$.
+  \item If the list $v_1,\dots,v_k$ is dependent, then
+        $\mu(v_1,\dots,v_k)=0$.
+  \item Adding to one argument a multiple of another one does not change the
+        value of $\mu$.
+\end{enumerate}
 \end{essthm}
 
-\begin{essproof}[2]{Minors detect the coefficients}{exterior:thm:basis}
-The setting is that of \bk{exterior:thm:basis}: $e_1,\dots,e_n$ is a basis of
-$V$ and $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$ for $I=\{i_1<\dots<i_k\}$.
-\emph{Step 1.} Expanding each $v_s$ in the basis writes a wedge
-$v_1\wedge\dots\wedge v_k$ as a combination of the
-$e_{j_1}\wedge\dots\wedge e_{j_k}$; repeated indices give $0$, and sorting the
-indices gives $\pm e_I$. \emph{Step 2.} The
-$k\times k$ minor on rows $J$ of the coordinates of $v_1,\dots,v_k$ is
-alternating $k$-linear, so it induces a linear form $\tilde\delta_J$ with
-$\tilde\delta_J(e_I)=\delta_{IJ}$, which gives independence.
+\begin{essdef}[3]{Exterior power}{exterior:def:exterior}
+Let $V$ be a finite-dimensional vector space over a field $\F$ and $k\ge1$. An
+\emph{exterior $k$-th power} of $V$ is a vector space $\Ext^kV$ with an
+alternating $k$-linear map
+\[
+  V^k\to\Ext^kV,\qquad(v_1,\dots,v_k)\mapsto v_1\wedge\dots\wedge v_k ,
+\]
+that has the following \emph{universal property}. For every vector space $U$
+over $\F$ and every alternating $k$-linear map $\mu\colon V^k\to U$, there is
+exactly one linear map $\tilde\mu\colon\Ext^kV\to U$ with
+\[
+  \mu(v_1,\dots,v_k)=\tilde\mu(v_1\wedge\dots\wedge v_k)
+  \qquad\text{for all }v_1,\dots,v_k\in V .
+\]
+For $k=0$ one puts $\Ext^0V=\F$. For $k=1$, $\Ext^1V=V$.
+\end{essdef}
+
+\begin{essthm}[2]{Existence and uniqueness of the exterior
+power}{exterior:thm:exists}
+Let $V$ be a finite-dimensional vector space over a field and $k\ge1$. An
+exterior power $\Ext^kV$ exists, and it is unique up to a unique isomorphism
+compatible with the maps $\wedge$. It is spanned by the wedges
+$v_1\wedge\dots\wedge v_k$.
+
+\emph{Construction.} $\Ext^kV$ is the quotient of the tensor power
+$V^{\otimes k}$ by the span of the pure tensors $v_1\otimes\dots\otimes v_k$
+with two equal factors.
+
+\emph{Vocabulary.} The elements of $\Ext^kV$ are the \emph{$k$-vectors}, for
+$k=2$ also called \emph{bivectors}. Those of the form $v_1\wedge\dots\wedge v_k$
+are \emph{decomposable}.
+\end{essthm}
+
+\begin{essthm}[3]{Basis of the exterior power}{exterior:thm:basis}
+Let $V$ be a vector space over a field $\F$ with the basis $e_1,\dots,e_n$, and
+let $k\ge0$. For $I=\{i_1<\dots<i_k\}\subseteq\{1,\dots,n\}$ put
+\[
+  e_I=e_{i_1}\wedge\dots\wedge e_{i_k},
+\]
+and $e_\emptyset=1$ for $k=0$. The $e_I$, where $I$ runs over the subsets with
+$k$ elements, form a basis of $\Ext^kV$. Therefore
+\[
+  \dim\Ext^kV=\binom nk .
+\]
+In particular $\Ext^kV=\{0\}$ for $k>n$, and $\Ext^nV$ is the line spanned by
+$e_1\wedge\dots\wedge e_n$.
+
+\emph{Example.} For $n=3$, $\Ext^2V$ has the basis $e_1\wedge e_2$,
+$e_1\wedge e_3$, $e_2\wedge e_3$. The dimensions for $k=0,1,2,3$ are $1,3,3,1$.
+\end{essthm}
+
+\begin{essproof}[2]{Determinants read off the
+coefficients}{exterior:thm:basis}
+Let $e_1,\dots,e_n$ be a basis of a vector space $V$ over $\F$, $k\ge1$, and
+$e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$ for a subset
+$I=\{i_1<\dots<i_k\}$ of $\{1,\dots,n\}$. We show that the $e_I$ form a basis of
+$\Ext^kV$.
+
+\emph{Spanning.} The wedges $v_1\wedge\dots\wedge v_k$ span $\Ext^kV$. Expanding
+each $v_s$ in the basis gives a combination of wedges
+$e_{j_1}\wedge\dots\wedge e_{j_k}$. A wedge with a repeated index is $0$, and
+sorting the indices of the others gives $\pm e_I$.
+
+\emph{Independence.} For $J=\{j_1<\dots<j_k\}$ let $\delta_J(v_1,\dots,v_k)$ be
+the determinant of the $k\times k$ matrix whose entry $(r,s)$ is the $j_r$-th
+coordinate of $v_s$. It is $k$-linear and alternating in the vectors. Hence, by
+the universal property, there is a linear form $\tilde\delta_J$ on $\Ext^kV$
+with $\tilde\delta_J(v_1\wedge\dots\wedge v_k)=\delta_J(v_1,\dots,v_k)$.
+
+It takes the value $1$ at $e_J$: the matrix is the identity. It takes the value
+$0$ at $e_I$ for $I\ne J$: the matrix has a zero row. Applied to
+$\sum_Ic_Ie_I=0$, it gives $c_J=0$.
 \end{essproof}
 
-\begin{essthm}[3]{Wedge product}{exterior:prop:wedge}
-Let $V$ be a finite-dimensional vector space over $\F$ and $k,l\ge0$. There is
-a unique bilinear map $\Ext^kV\times\Ext^lV\to\Ext^{k+l}V$ with
-$(v_1\wedge\dots\wedge v_k)\wedge(w_1\wedge\dots\wedge w_l)=v_1\wedge\dots
-\wedge v_k\wedge w_1\wedge\dots\wedge w_l$; for $k=0$ or $l=0$ it is
-multiplication by the scalar. It is associative, and
-$\beta\wedge\alpha=(-1)^{kl}\alpha\wedge\beta$ for $\alpha\in\Ext^kV$,
-$\beta\in\Ext^lV$. With it, the exterior algebra $\Ext(V)=
-\bigoplus_{k=0}^n\Ext^kV$ is an associative algebra with unit $1\in
-\Ext^0V$, of dimension $2^n$, $n=\dim V$.
+\begin{essthm}[2]{The coordinates of a wedge are
+minors}{exterior:cor:coordinates}
+Let $V$ be a vector space over a field $\F$ with the basis $e_1,\dots,e_n$, let
+$1\le k\le n$ and $v_1,\dots,v_k\in V$. Let $M\in\Fmn nk$ be the matrix whose
+column $s$ contains the coordinates of $v_s$. Then
+\[
+  v_1\wedge\dots\wedge v_k=\sum_{\card I=k}\det M_I\;e_I ,
+\]
+where $I=\{i_1<\dots<i_k\}$ runs over the subsets of $\{1,\dots,n\}$ with $k$
+elements, $M_I$ is the $k\times k$ matrix of the rows $i_1,\dots,i_k$ of $M$,
+and $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$.
+
+For $k=n$ this is $v_1\wedge\dots\wedge v_n=\det M\;e_1\wedge\dots\wedge e_n$.
 \end{essthm}
 
-\begin{essex}[3]{Wedges in $\R^2$ and $\R^3$}{exterior:ex:wedge}
-In $\Ext^2\R^2$, $(ae_1+be_2)\wedge(ce_1+de_2)=(ad-bc)\,e_1\wedge e_2$, the
-signed area. In $\Ext^2\R^3$, $u\wedge v=(u_1v_2-u_2v_1)e_1\wedge
-e_2+(u_1v_3-u_3v_1)e_1\wedge e_3 +(u_2v_3-u_3v_2)e_2\wedge e_3$: the
-$2\times2$ minors of $\begin{bmatrix}u&v\end{bmatrix}$, the signed areas of the projections of the
-parallelogram on the coordinate planes.
+\begin{essex}[2]{Wedges in $\R^2$ and $\R^3$}{exterior:ex:wedge}
+In $\Ext^2\R^2$ the coefficient is a determinant, a signed area:
+\[
+  (ae_1+be_2)\wedge(ce_1+de_2)=(ad-bc)\,e_1\wedge e_2 .
+\]
+In $\Ext^2\R^3$ the coefficients are three $2\times2$ minors:
+\[
+  u\wedge v=(u_1v_2-u_2v_1)\,e_1\wedge e_2+(u_1v_3-u_3v_1)\,e_1\wedge e_3
+  +(u_2v_3-u_3v_2)\,e_2\wedge e_3 .
+\]
+They are the signed areas of the projections, on the three coordinate planes, of
+the parallelogram spanned by $u$ and $v$.
+
+\emph{With numbers.} For $u=(2,0,1)$ and $v=(0,1,1)$,
+$u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3-e_2\wedge e_3$.
 \end{essex}
 
-\begin{essthm}[3]{Decomposable vectors and subspaces}{exterior:prop:subspaces}
-Let $V$ be a finite-dimensional vector space over $\F$, $k\ge1$ and
-$v_1,\dots,v_k\in V$. The wedge $v_1\wedge\dots\wedge v_k\in\Ext^kV$ is
-non-zero if and only if $v_1,\dots,v_k$ is independent.
+\begin{essmethod}[2]{compute a wedge of vectors}
+Let $V$ be a vector space over a field with the basis $e_1,\dots,e_n$ and
+$v_1,\dots,v_k\in V$, $k\ge1$.
+\begin{steps}
+  \item Multiply out $v_1\wedge\dots\wedge v_k$, keeping the order of the
+        factors.
+  \item Cancel the terms with a repeated factor: $e_i\wedge e_i=0$.
+  \item Sort the indices of the others, with one change of sign for each
+        exchange: $e_j\wedge e_i=-e_i\wedge e_j$.
+  \item Check a coefficient: that of $e_{i_1}\wedge\dots\wedge e_{i_k}$ is the
+        minor on the rows $i_1,\dots,i_k$ of the matrix whose columns contain
+        the coordinates of $v_1,\dots,v_k$ (\bk{exterior:cor:coordinates}).
+\end{steps}
+\emph{Example} (\exr{exterior:exr:plane}).
+\[
+  (e_1+2e_2)\wedge(3e_1-e_2)=-e_1\wedge e_2+6\,e_2\wedge e_1
+  =-7\,e_1\wedge e_2,\qquad
+  \det\begin{bmatrix}1&3\\2&-1\end{bmatrix}=-7 .
+\]
+\end{essmethod}
 
-For independent lists, $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots\wedge v_k$
-with $c\ne0$ if and only if they span the same subspace, and then $c=\det C$,
-where $C$ is the change-of-basis matrix with $w_j=\sum_iC_{ij}v_i$. So a
-$k$-dimensional subspace determines a line of $\Ext^kV$ and is determined by
-it; the coordinates of a spanning vector of this line, defined up to a common
-non-zero factor, are the Plücker coordinates of the subspace.
+\begin{essthm}[1]{Alternating
+tensors}{exterior:prop:alternating-tensors}
+Let $V$ be a vector space of finite dimension $n$ over a field $\F$, and $k\ge1$
+with $k!\ne0$ in $\F$. For a permutation $\sigma\in\perm_k$ let $P_\sigma$ be
+the map of $V^{\otimes k}$ that moves the factor in position $i$ to position
+$\sigma(i)$.
 
-For independent $v_1,\dots,v_k$, $v\in\spn(v_1,\dots,v_k)$ if and only if
-$v\wedge v_1\wedge\dots\wedge v_k=0$.
-\end{essthm}
-
-\begin{essthm}[1]{Alternating tensors}{exterior:prop:alternating-tensors}
-Let $V$ be a finite-dimensional vector space over $\F$ and $k\ge1$ with
-$k!\ne0$ in $\F$. A tensor $t\in\Tens^kV=V^{\otimes k}$ is alternating if
-$P_\sigma t=\sgn(\sigma)\,t$ for all $\sigma\in\perm_k$, where $P_\sigma$
-permutes the factors. The antisymmetriser
+A tensor $t\in V^{\otimes k}$ is \emph{alternating} if
+$P_\sigma t=\sgn(\sigma)\,t$ for all $\sigma\in\perm_k$. These tensors form a
+subspace $\Alt^kV$, and the \emph{antisymmetriser}
 \[
   \mathcal A=\frac1{k!}\sum_{\sigma\in\perm_k}\sgn(\sigma)\,P_\sigma
 \]
-is a projection of $\Tens^kV$ onto the space $\Alt^kV$ of alternating tensors,
-and $v_1\wedge\dots\wedge v_k\mapsto\mathcal A(v_1\otimes\dots\otimes v_k)$
-defines an isomorphism $\Ext^kV\to\Alt^kV$.
+is a projection of $V^{\otimes k}$ onto it. For example,
+$\mathcal A(e_1\otimes e_2)=\frac12(e_1\otimes e_2-e_2\otimes e_1)$.
 
-Some texts use this model, in which $v_1\wedge v_2$ becomes
-$\frac12(v_1\otimes v_2-v_2\otimes v_1)$; others leave out the factor
-$\frac1{k!}$ (\bk{exterior:rem:alternating-tensors}).
+There is an isomorphism $\Ext^kV\to\Alt^kV$ with
+\[
+  v_1\wedge\dots\wedge v_k\mapsto\mathcal A(v_1\otimes\dots\otimes v_k) .
+\]
+So $\dim\Alt^kV=\binom nk$. For $V=\F^n$ and $k=2$, $\Alt^2V$ corresponds to the
+matrices with $A\tp=-A$.
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Not every element of an exterior power $\Ext^kV$ is a wedge of vectors
-        (decomposable): $\omega=e_1\wedge e_2+e_3\wedge e_4\in\Ext^2\R^4$ has
-        $\omega\wedge\omega=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0$, while a
-        decomposable $\omega=v_1\wedge v_2$ has $\omega\wedge\omega=
-        v_1\wedge v_2\wedge v_1\wedge v_2=0$, a repeated factor
-        (\bk{exterior:lem:alternating}).
-  \item The wedge product is associative, the cross product of $\R^3$ is
-        not: $(e_1\times e_1)\times e_2=0$ but
-        $e_1\times(e_1\times e_2)=e_1\times e_3=-e_2$.
-\end{tight}
+\emph{Alternating is more than antisymmetric when $2=0$ in the field.} An
+alternating map changes its sign when two arguments are exchanged. If $2\ne0$ in
+$\F$, the converse holds. If $2=0$ in $\F$, the product $(x,y)\mapsto xy$ on
+$\F\times\F$ satisfies $yx=xy=-xy$, but $1\cdot1\ne0$: it is not alternating.
+
+\emph{The exterior powers stop.} If $\dim V=n$, then $\Ext^kV=\{0\}$ for $k>n$,
+whereas $V^{\otimes k}\ne\{0\}$ for every $k$ if $V\ne\{0\}$.
+
+\emph{Normalisations differ.} Some texts define $\wedge$ by alternating tensors,
+with or without the factor $\frac1{k!}$, so the formulas of two books can differ
+by a constant (\bk{exterior:rem:alternating-tensors}). The quotient used here
+needs no factor and works over every field.
 \end{esspitfall}
 
-\begin{essmethod}[3]{compute with wedge products}
-\begin{steps}
-  \item For vectors $v_1,\dots,v_k$ of a finite-dimensional vector space
-        $V$ over $\F$ with basis $e_1,\dots,e_n$, expand
-        $v_1\wedge\dots\wedge v_k$ by multilinearity, using
-        $e_i\wedge e_i=0$ and $e_j\wedge e_i=-e_i\wedge e_j$ to sort the
-        indices increasingly.
-  \item The coefficient of $e_{i_1}\wedge\dots\wedge e_{i_k}$,
-        $i_1<\dots<i_k$, is the $k\times k$ minor on the rows
-        $i_1,\dots,i_k$ of the $n\times k$ matrix whose columns contain the
-        coordinates of $v_1,\dots,v_k$ (\bk{exterior:cor:coordinates};
-        \bk{exterior:ex:wedge}).
-  \item Read the answer: the wedge is $0$ if and only if the list $v_1,\dots,v_k$ is
-        dependent (\bk{exterior:prop:subspaces}); for $k=n$ the only
-        coefficient is the determinant of that matrix.
-\end{steps}
-In $\Ext^2\R^2$, $(e_1+2e_2)\wedge(3e_1-e_2)=-e_1\wedge e_2+6\,e_2\wedge
-e_1=-7\,e_1\wedge e_2$ (\exr{exterior:exr:plane});
-$e_1\wedge e_2+e_2\wedge e_3+c\,e_3\wedge e_4\in\Ext^2\R^4$ is not decomposable
-for $c\ne0$, since its
-wedge with itself is $2c\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0$
-(\exr{exterior:exr:decomposable}).
-\end{essmethod}
+\esssection{The wedge product}
+
+\begin{essthm}[3]{Wedge product}{exterior:prop:wedge}
+Let $V$ be a finite-dimensional vector space over a field. For $k,l\ge1$ there
+is exactly one bilinear map $\Ext^kV\times\Ext^lV\to\Ext^{k+l}V$,
+$(\alpha,\beta)\mapsto\alpha\wedge\beta$, with
+\[
+  (v_1\wedge\dots\wedge v_k)\wedge(w_1\wedge\dots\wedge w_l)
+  =v_1\wedge\dots\wedge v_k\wedge w_1\wedge\dots\wedge w_l .
+\]
+For $k=0$ or $l=0$ the product is the multiplication by the scalar. The wedge
+product is associative, and for $\alpha\in\Ext^kV$ and $\beta\in\Ext^lV$
+\[
+  \beta\wedge\alpha=(-1)^{kl}\,\alpha\wedge\beta .
+\]
+\emph{Reason for the sign.} To move the $k$ factors of $\alpha$ in front of the
+$l$ factors of $\beta$ takes $kl$ exchanges of neighbours.
+\end{essthm}
+
+\begin{essdef}[2]{Exterior algebra}{exterior:def:algebra}
+Let $V$ be a vector space of finite dimension $n$ over a field $\F$. The
+\emph{exterior algebra} of $V$ is the direct sum
+\[
+  \Ext(V)=\Ext^0V\oplus\Ext^1V\oplus\dots\oplus\Ext^nV ,
+\]
+with the wedge product, term by term. It is an associative algebra with the unit
+$1\in\Ext^0V=\F$, and its dimension is $2^n$ (\bk{exterior:prop:algebra}).
+
+\emph{Example.} For $n=2$ a basis is $1$, $e_1$, $e_2$, $e_1\wedge e_2$, and
+\[
+  (1+e_1)\wedge(e_2+e_1\wedge e_2)=e_2+2\,e_1\wedge e_2 .
+\]
+\end{essdef}
+
+\begin{essthm}[1]{Universal property of the exterior
+algebra}{exterior:thm:universal}
+Let $V$ be a finite-dimensional vector space over a field $\F$, $A$ an algebra
+over $\F$, and $f\colon V\to A$ a linear map with
+\[
+  f(v)^2=0\qquad\text{for every }v\in V .
+\]
+There is exactly one algebra homomorphism $F\colon\Ext(V)\to A$ with $F(v)=f(v)$
+for all $v\in V$. It satisfies
+$F(v_1\wedge\dots\wedge v_k)=f(v_1)\cdots f(v_k)$ for $k\ge1$.
+
+The condition is also necessary, because $v\wedge v=0$ in $\Ext(V)$. It must be
+checked for every $v$, not only for the vectors of a basis.
+
+\emph{Example} (\bk{exterior:ex:extend}). On $\F^2$ let $f(e_1)=E_{12}$ and
+$f(e_2)=E_{21}$, two matrices of $\Fmn22$ with a single entry $1$. Their squares
+are $0$, but $f(e_1+e_2)^2=(E_{12}+E_{21})^2=I$. So $f$ does not extend to
+$\Ext(\F^2)$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{$\alpha\wedge\alpha$ need not be $0$.} For a vector, $v\wedge v=0$, and
+$\alpha\wedge\alpha=0$ for every decomposable $\alpha=v_1\wedge\dots\wedge v_k$,
+$k\ge1$, because $v_1$ appears twice. But for the bivector
+$\omega=e_1\wedge e_2+e_3\wedge e_4$ of $\Ext^2\R^4$
+\[
+  \omega\wedge\omega=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0 .
+\]
+\emph{A bivector need not be a wedge of two vectors.} So $\omega$ is not
+decomposable. This is true in $\Ext^2\F^4$ over every field $\F$: if
+$\omega=u\wedge v$, then $u\wedge\omega=0$; but $x\wedge\omega=0$ only for
+$x=0$, and $u=0$ would give $\omega=0$.
+\end{esspitfall}
+
+\begin{essthm}[3]{A wedge detects
+independence}{exterior:prop:subspaces}
+Let $V$ be a finite-dimensional vector space over a field, $k\ge1$ and
+$v_1,\dots,v_k\in V$. Then
+\[
+  v_1\wedge\dots\wedge v_k\ne0\qquad\text{if and only if}\qquad
+  v_1,\dots,v_k\text{ is linearly independent.}
+\]
+\emph{Reason.} A dependent list has the wedge $0$, because $\wedge$ is
+alternating. An independent list can be extended to a basis of $V$, and then its
+wedge is a vector of a basis of $\Ext^kV$.
+\end{essthm}
+
+\begin{essthm}[2]{A wedge determines a subspace}{exterior:prop:subspaces}
+Let $V$ be a finite-dimensional vector space over a field, $k\ge1$, and let
+$v_1,\dots,v_k$ and $w_1,\dots,w_k$ be two linearly independent lists in $V$.
+\begin{enumerate}
+  \item The two lists span the same subspace if and only if
+        $w_1\wedge\dots\wedge w_k=c\,v_1\wedge\dots\wedge v_k$ for a scalar
+        $c\ne0$.
+  \item In this case $c=\det C$, where $C$ is the $k\times k$ matrix with
+        $w_j=\sum_iC_{ij}v_i$.
+  \item A vector $v\in V$ lies in $\spn(v_1,\dots,v_k)$ if and only if
+        $v\wedge v_1\wedge\dots\wedge v_k=0$.
+\end{enumerate}
+\emph{Example.} $(e_1+e_2)\wedge(e_1-e_2)=-2\,e_1\wedge e_2$: the two lists
+$e_1+e_2,\,e_1-e_2$ and $e_1,\,e_2$ span the same plane of $\R^3$, and
+$\det\begin{bmatrix}1&1\\1&-1\end{bmatrix}=-2$.
+\end{essthm}
+
+\begin{essthm}[1]{Plücker coordinates}{exterior:sec:wedge}
+Let $V$ be a vector space over a field $\F$ with the basis $e_1,\dots,e_n$, and
+$W$ a subspace of dimension $k$, $1\le k\le n$. If $v_1,\dots,v_k$ is a basis of
+$W$, the \emph{Plücker coordinates} of $W$ are the coordinates of
+$v_1\wedge\dots\wedge v_k$ in the basis of the $e_{i_1}\wedge\dots\wedge
+e_{i_k}$, $i_1<\dots<i_k$. They are $k\times k$ minors.
+
+Another basis of $W$ multiplies all of them by the same non-zero scalar. Up to
+this scalar they determine $W$.
+
+\emph{Example.} The plane of $\R^3$ spanned by $u=(2,0,1)$ and $v=(0,1,1)$ has
+the Plücker coordinates $2,2,-1$ on $e_1\wedge e_2$, $e_1\wedge e_3$,
+$e_2\wedge e_3$. Its equation comes from
+\[
+  x\wedge u\wedge v=(-x_1-2x_2+2x_3)\,e_1\wedge e_2\wedge e_3=0 .
+\]
+\end{essthm}
+
+\begin{essthm}[1]{Bivectors in dimension three}{exterior:prop:dim-three}
+Let $V$ be a vector space of dimension $3$ over a field. Every
+$\alpha\in\Ext^2V$ is decomposable: $\alpha=u\wedge v$ for some $u,v\in V$.
+
+\emph{How to find $u$ and $v$ for $\alpha\ne0$.} The vectors $x$ with
+$x\wedge\alpha=0$ form a plane. If $b_1,b_2$ is a basis of it, then
+$\alpha=p\,b_1\wedge b_2=(p\,b_1)\wedge b_2$ for a scalar $p$, found by
+comparing one coordinate.
+
+\emph{Example.} For
+$\alpha=e_1\wedge e_2+e_1\wedge e_3+e_2\wedge e_3$ in $\Ext^2\R^3$,
+$x\wedge\alpha=(x_1-x_2+x_3)\,e_1\wedge e_2\wedge e_3$. With $b_1=(1,1,0)$ and
+$b_2=(0,1,1)$ one finds $\alpha=(e_1+e_2)\wedge(e_2+e_3)$.
+\end{essthm}
 
 \esssection{Induced maps and determinants}
 
-\begin{essthm}[3]{Induced maps}{exterior:prop:induced}
-Let $U$, $V$, $W$ be finite-dimensional vector spaces over $\F$, with bases
-$e_1,\dots,e_n$ of $V$ and $f_1,\dots,f_m$ of $W$, and $k\ge1$. For
-$T\in\Lin(V,W)$ there is a unique linear $\Ext^kT\colon\Ext^kV\to\Ext^kW$ with
-$\Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k$, and
-$\Ext^k(ST)=\Ext^kS\,\Ext^kT$ for $S\in\Lin(W,U)$. With
-$e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$ for $I=\{i_1<\dots<i_k\}$ and $f_J$
-defined in the same way, in the bases $(e_I)$ and $(f_J)$ the entry $(J,I)$ of
-its matrix is the minor $\det A_{J,I}$ of the matrix $A$ of $T$ (rows $J$,
-columns $I$). For $k=0$, $\Ext^0T=\id_\F$.
+\begin{essthm}[2]{Induced maps}{exterior:prop:induced}
+Let $V$ and $W$ be finite-dimensional vector spaces over a field, $k\ge1$ and
+$T\in\Lin(V,W)$. There is exactly one linear map
+$\Ext^kT\colon\Ext^kV\to\Ext^kW$ with
+\[
+  \Ext^kT(v_1\wedge\dots\wedge v_k)=Tv_1\wedge\dots\wedge Tv_k
+  \qquad\text{for all }v_1,\dots,v_k\in V .
+\]
+For a linear map $S$ from $W$ to a finite-dimensional space,
+$\Ext^k(ST)=\Ext^kS\,\Ext^kT$.
 \end{essthm}
 
-\begin{essthm}[3]{The determinant and Cauchy--Binet}{exterior:thm:det}
-For an operator $T\in\Lin(V)$ on a vector space $V$ of finite dimension
-$n\ge1$ over $\F$, $\Ext^nT$ is multiplication by $\det T$ on the line
-$\Ext^nV$. Applying $\Ext^k(AB)=\Ext^kA\,\Ext^kB$ to matrices gives
-Cauchy--Binet: for $A\in\Fmn mn$, $B\in\Fmn np$, $k\ge1$ and subsets
-$J\subseteq\{1,\dots,m\}$, $K\subseteq\{1,\dots,p\}$ with $k$ elements,
-$\det(AB)_{J,K}=\sum_{\abs I=k}\det A_{J,I}\det B_{I,K}$, where $I$ runs over
-the subsets of $\{1,\dots,n\}$ with $k$ elements and $A_{J,I}$ is
-the submatrix with rows $J$ and columns $I$; for $m=p=k\le n$,
-$\det(AB)=\sum_{\abs I=k}\det A_{\cdot,I}\det B_{I,\cdot}$
-(\bk{exterior:cor:cauchy-binet}).
+\begin{essthm}[2]{The matrix of $\Ext^kT$ consists of
+minors}{exterior:prop:induced}
+Let $T\in\Lin(V,W)$ have the matrix $A$ in the bases $e_1,\dots,e_n$ of $V$ and
+$f_1,\dots,f_m$ of $W$, over a field, and let $k\ge1$. Take in $\Ext^kV$ the
+basis of the $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $I=\{i_1<\dots<i_k\}$, and
+in $\Ext^kW$ the basis of the $f_J$, defined in the same way.
+
+The entry $(J,I)$ of the matrix of the map
+$\Ext^kT\colon v_1\wedge\dots\wedge v_k\mapsto Tv_1\wedge\dots\wedge Tv_k$ is
+the minor
+\[
+  \det A_{J,I}\qquad(\text{rows }J\text{ and columns }I\text{ of }A) .
+\]
+\emph{Example.} For the operator $T$ on $\R^3$ with the matrix $\diag(2,3,5)$,
+the matrix of $\Ext^2T$ in the basis $e_1\wedge e_2$, $e_1\wedge e_3$,
+$e_2\wedge e_3$ is $\diag(6,10,15)$.
+\end{essthm}
+
+\begin{essthm}[3]{The determinant as the top exterior
+power}{exterior:thm:det}
+Let $V$ be a vector space of finite dimension $n\ge1$ over a field and
+$T\in\Lin(V)$. On the line $\Ext^nV$, the induced map $\Ext^nT$ is the
+multiplication by $\det T$:
+\[
+  Tv_1\wedge\dots\wedge Tv_n=\det T\;v_1\wedge\dots\wedge v_n
+  \qquad\text{for all }v_1,\dots,v_n\in V .
+\]
+\inwords{over $\R$, the operator $T$ multiplies every oriented $n$-dimensional
+volume by $\det T$.}
+
+The rule $\det(ST)=\det S\,\det T$ is the rule
+$\Ext^n(ST)=\Ext^nS\,\Ext^nT$.
+\end{essthm}
+
+\begin{essthm}[2]{Cauchy--Binet formula}{exterior:cor:cauchy-binet}
+Let $\F$ be a field, $A\in\Fmn mn$, $B\in\Fmn np$ and $k\ge1$. For subsets
+$J\subseteq\{1,\dots,m\}$ and $K\subseteq\{1,\dots,p\}$ with $k$ elements,
+\[
+  \det(AB)_{J,K}=\sum_{\card I=k}\det A_{J,I}\,\det B_{I,K} ,
+\]
+where $I$ runs over the subsets of $\{1,\dots,n\}$ with $k$ elements, and
+$A_{J,I}$ is the matrix of the rows $J$ and the columns $I$ of $A$.
+
+If $m=p=k\le n$, then $\det(AB)$ is the sum of the products of the $k\times k$
+minors of $A$ (choice of $k$ columns) and those of $B$ (the same rows).
+
+\emph{Example.} For
+$A=\begin{bmatrix}1&0&2\\0&1&1\end{bmatrix}$ and
+$B=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}$ we have
+$AB=\begin{bmatrix}3&1\\1&1\end{bmatrix}$ and $\det(AB)=2$. The minors for
+$I=\{1,2\},\{1,3\},\{2,3\}$ are $1,1,-2$ for $A$ and $1,-1,-1$ for $B$, and
+$1\cdot1+1\cdot(-1)+(-2)\cdot(-1)=2$.
 \end{essthm}
 
 \begin{essthm}[2]{Exterior powers of the dual}{exterior:prop:dual}
-For a finite-dimensional vector space $V$ over $\F$ and $k\ge1$,
-$\dual{(\Ext^kV)}$ is the space of alternating $k$-linear forms on $V$, and
-the pairing $\pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge
-v_k}=\det(\varphi^i(v_j))$ identifies it with $\Ext^k\dual V$; the bases
-$\varepsilon^I$ and $e_J$ are dual. Smooth fields of such forms are the
-differential forms (\bk{exterior:rem:forms}).
+Let $V$ be a finite-dimensional vector space over a field, $\dual V$ the space
+of the linear forms on $V$, and $k\ge1$. The linear forms on $\Ext^kV$ are the
+alternating $k$-linear forms on $V$: a linear form $\theta$ corresponds to
+$(v_1,\dots,v_k)\mapsto\theta(v_1\wedge\dots\wedge v_k)$.
+
+There is exactly one bilinear map $\Ext^k\dual V\times\Ext^kV\to\F$ with
+\[
+  \pair{\varphi^1\wedge\dots\wedge\varphi^k}{v_1\wedge\dots\wedge v_k}
+  =\det\bigl(\varphi^i(v_j)\bigr)_{i,j} .
+\]
+It identifies $\Ext^k\dual V$ with the dual space of $\Ext^kV$. If
+$\varepsilon^1,\dots,\varepsilon^n$ is the dual basis of $e_1,\dots,e_n$, the
+$\varepsilon^{i_1}\wedge\dots\wedge\varepsilon^{i_k}$ and the
+$e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, form dual bases.
+
+\emph{Example.} For $k=2$,
+$\pair{\varphi\wedge\psi}{u\wedge v}=\varphi(u)\psi(v)-\varphi(v)\psi(u)$.
 \end{essthm}
 
-\esssection{Inner products, orientation and the Hodge star}
+\esssection{Volume, the Hodge star and the cross product}
 
-\begin{essthm}[3]{Inner product on $\Ext^kV$}{exterior:prop:inner}
-If $V$ is a finite-dimensional real inner product space and $k\ge1$ (for
-$k=0$, $\inner ab=ab$ on $\Ext^0V=\R$), there is
-a unique inner product on $\Ext^kV$ with $\inner{v_1\wedge\dots\wedge
-v_k}{w_1\wedge\dots\wedge w_k}= \det(\inner{v_i}{w_j})_{i,j}$. The basis
-$e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $i_1<\dots<i_k$, built from an
-orthonormal basis $e_1,\dots,e_n$ of $V$ is orthonormal, and
-$\norm{v_1\wedge\dots\wedge v_k}^2=\det G$ with $G_{ij}= \inner{v_i}{v_j}$ the
-Gram matrix.
+\begin{essthm}[2]{Inner product on $\Ext^kV$}{exterior:prop:inner}
+Let $V$ be a finite-dimensional real inner product space and $k\ge1$. There is
+exactly one inner product on $\Ext^kV$ with
+\[
+  \inner{v_1\wedge\dots\wedge v_k}{w_1\wedge\dots\wedge w_k}
+  =\det\bigl(\inner{v_i}{w_j}\bigr)_{i,j} .
+\]
+If $e_1,\dots,e_n$ is an orthonormal basis of $V$, the
+$e_{i_1}\wedge\dots\wedge e_{i_k}$ with $i_1<\dots<i_k$ form an orthonormal
+basis of $\Ext^kV$. On $\Ext^0V=\R$ the inner product is $\inner ab=ab$.
+
+The squared norm of a wedge is the determinant of the Gram matrix:
+\[
+  \norm{v_1\wedge\dots\wedge v_k}^2=\det G,\qquad G_{ij}=\inner{v_i}{v_j} .
+\]
+\emph{Example.} For $u=(2,0,1)$ and $v=(0,1,1)$ in $\R^3$,
+$u\wedge v=2\,e_1\wedge e_2+2\,e_1\wedge e_3-e_2\wedge e_3$. So
+$\norm{u\wedge v}^2=2^2+2^2+(-1)^2=9$, and
+$\det\begin{bmatrix}5&1\\1&2\end{bmatrix}=9$.
 \end{essthm}
 
 \begin{essthm}[2]{The norm of a wedge is a volume}{exterior:prop:volume}
-Let $V$ be a finite-dimensional real inner product space and $v_1,\dots,v_k\in
-V$ linearly independent, $k\ge1$. Put $f_1=v_1$ and, for $i\ge2$, let $f_i$ be
-$v_i$ minus its orthogonal projection on $\spn(v_1,\dots,v_{i-1})$, the
-``height'' of $v_i$ above the previous vectors. Then
+Let $V$ be a finite-dimensional real inner product space, $k\ge1$ and
+$v_1,\dots,v_k\in V$ linearly independent. Put $f_1=v_1$. For $i\ge2$ let $f_i$
+be $v_i$ minus its orthogonal projection on $\spn(v_1,\dots,v_{i-1})$; it is the
+height of $v_i$ above this subspace. Then
 \[
-  \norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\,\norm{f_2}\cdots\norm{f_k} ,
+  \norm{v_1\wedge\dots\wedge v_k}=\norm{f_1}\,\norm{f_2}\cdots\norm{f_k} .
 \]
-``base times heights'': this number is called the $k$-dimensional volume of
-the parallelepiped spanned by the $v_i$. For $V=\R^n$ and $k=n$ it is
-$\abs{\det[\,v_1\ \cdots\ v_n\,]}$.
+This product, base times heights, is called the $k$-dimensional volume of the
+parallelepiped spanned by $v_1,\dots,v_k$. For $k=2$ it is an area.
+
+For $V=\R^n$ with the dot product and $k=n$ it is
+$\abs{\det[\,v_1\ \cdots\ v_n\,]}$, where the columns of the matrix are those of
+the vectors.
+
+\emph{Example.} The parallelogram spanned by $(2,0,1)$ and $(0,1,1)$ has the
+area $\sqrt5\cdot\sqrt{\frac95}=3$.
 \end{essthm}
+
+\begin{essdef}[2]{Orientation, volume element}{exterior:def:volume}
+Let $V$ be a real inner product space of finite dimension $n\ge1$. The line
+$\Ext^nV$ has exactly two unit vectors. An \emph{orientation} of $V$ is the
+choice of one of them. It is called the \emph{volume element} $\mathrm{vol}$.
+
+An orthonormal basis $e_1,\dots,e_n$ is \emph{positive} if
+\[
+  e_1\wedge\dots\wedge e_n=\mathrm{vol} .
+\]
+Positive orthonormal bases exist: if a basis gives $-\mathrm{vol}$, replace
+$e_1$ by $-e_1$.
+\end{essdef}
 
 \begin{essthm}[2]{Hodge star}{exterior:thm:hodge}
-Let $V$ be a real inner product space of finite dimension $n\ge1$ and $0\le
-k\le n$. An orientation of $V$ is a choice of one of the two unit vectors
-$\mathrm{vol}$ of the line $\Ext^nV$; an orthonormal basis $e_1,\dots,e_n$ is
-positive if $e_1\wedge\dots\wedge e_n=\mathrm{vol}$, and such bases exist
-(\bk{exterior:def:volume}). Fix an orientation. There is a unique linear
-$\star\colon\Ext^kV\to\Ext^{n-k}V$ with $\alpha\wedge\star\beta=\inner\alpha
-\beta\,\mathrm{vol}$ for all $\alpha,\beta\in\Ext^kV$. For a positive
-orthonormal basis, $I=\{i_1<\dots<i_k\}$
-and $e_I=e_{i_1}\wedge\dots\wedge e_{i_k}$, $\star e_I=\sgn(I,I^c)e_{I^c}$,
-where $I^c$ is the complement of $I$ in increasing order and $\sgn(I,I^c)$ the
-sign of the permutation $(i_1,\dots,i_k,I^c)$. The star preserves norms, and
-$\star\star=(-1)^{k(n-k)}\,\id$ on $\Ext^kV$ (\exr{exterior:exr:star-star}).
+Let $V$ be an oriented real inner product space of dimension $n\ge1$, with the
+volume element $\mathrm{vol}\in\Ext^nV$, and let $0\le k\le n$. There is exactly
+one linear map $\star\colon\Ext^kV\to\Ext^{n-k}V$ with
+\[
+  \alpha\wedge\star\beta=\inner\alpha\beta\,\mathrm{vol}
+  \qquad\text{for all }\alpha,\beta\in\Ext^kV .
+\]
+Let $e_1,\dots,e_n$ be a positive orthonormal basis and
+$I=\{i_1<\dots<i_k\}$, with the complement $I^c=\{j_1<\dots<j_{n-k}\}$. Then
+\[
+  \star(e_{i_1}\wedge\dots\wedge e_{i_k})
+  =\pm\,e_{j_1}\wedge\dots\wedge e_{j_{n-k}} ,
+\]
+where the sign is that of the permutation $(i_1,\dots,i_k,j_1,\dots,j_{n-k})$.
+
+The star preserves norms, and $\star\star=(-1)^{k(n-k)}\,\id$ on $\Ext^kV$
+(\exr{exterior:exr:star-star}).
 \end{essthm}
 
-\begin{essdef}[3]{Cross product}{exterior:def:cross}
-For $u,v$ in an oriented three-dimensional real inner product space,
-$u\times v=\star(u\wedge v)$, with $\star$ the Hodge star
-(\bk{exterior:thm:hodge}).
+\begin{essex}[2]{The star in the plane and in space}{exterior:eq:star-R3}
+\emph{In $\R^2$}, with $\mathrm{vol}=e_1\wedge e_2$, $\star e_1=e_2$ and
+$\star e_2=-e_1$. On vectors the star is the rotation by a quarter turn.
+
+\emph{In $\R^3$}, with $\mathrm{vol}=e_1\wedge e_2\wedge e_3$,
+\[
+  \star(e_2\wedge e_3)=e_1,\qquad\star(e_3\wedge e_1)=e_2,\qquad
+  \star(e_1\wedge e_2)=e_3 .
+\]
+\emph{In $\R^4$}, with $\mathrm{vol}=e_1\wedge e_2\wedge e_3\wedge e_4$, the
+star sends bivectors to bivectors. For example,
+$\star(e_1\wedge e_2)=e_3\wedge e_4$ and $\star(e_1\wedge e_3)=-e_2\wedge e_4$.
+\end{essex}
+
+\begin{essdef}[2]{Cross product}{exterior:def:cross}
+Let $V$ be an oriented real inner product space of dimension $3$. The
+\emph{cross product} of $u,v\in V$ is the vector
+\[
+  u\times v=\star(u\wedge v) ,
+\]
+where $\star\colon\Ext^2V\to V$ is the Hodge star, the linear map with
+$\star(e_1\wedge e_2)=e_3$, $\star(e_2\wedge e_3)=e_1$ and
+$\star(e_3\wedge e_1)=e_2$ for a positive orthonormal basis $e_1,e_2,e_3$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the cross product}{exterior:prop:cross}
-In a positive orthonormal basis of an oriented three-dimensional real inner
-product space, the cross product (\bk{exterior:def:cross}) has the coordinates
-\[
-  u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1) .
-\]
-It is bilinear and antisymmetric, $\norm{u\times v}$ is the area of the
-parallelogram on $u$, $v$, and $\inner{u\times v}w=\det[\,u\ \ v\ \ w\,]$, the
-determinant of the matrix whose columns contain the coordinates in that basis.
-In particular $u\times v$ is orthogonal to $u$ and to $v$.
+Let $V$ be an oriented real inner product space of dimension $3$, and let
+$u=(u_1,u_2,u_3)$, $v=(v_1,v_2,v_3)$ and $w$ be vectors of $V$ given by their
+coordinates in a positive orthonormal basis.
+\begin{enumerate}
+  \item $u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)$.
+  \item The cross product is bilinear, and $v\times u=-u\times v$.
+  \item $\norm{u\times v}$ is the area of the parallelogram spanned by $u$ and
+        $v$.
+  \item $\inner{u\times v}w=\det[\,u\ \ v\ \ w\,]$, where the columns of the
+        matrix contain the coordinates of $u$, $v$, $w$. So $u\times v$ is
+        orthogonal to $u$ and to $v$.
+\end{enumerate}
+\emph{Example.} $(2,0,1)\times(0,1,1)=(-1,-2,2)$, of norm $3$.
 \end{essthm}
+
+\begin{esspitfall}
+\emph{The cross product is not associative}, although the wedge product is. In
+$\R^3$
+\[
+  (e_1\times e_1)\times e_2=0,\qquad
+  e_1\times(e_1\times e_2)=e_1\times e_3=-e_2 .
+\]
+\emph{The cross product belongs to dimension three.} In dimension $n$ the star
+of $u\wedge v$ is an $(n-2)$-vector, and it is a vector only for $n=3$.
+\end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{exterior:exr:plane}: $(e_1+2e_2)\wedge(3e_1-e_2)=-7\,e_1\wedge e_2$
+\begin{itemize}
+  \item \exr{exterior:exr:plane}: in $\Ext^2\R^2$,
+        $(e_1+2e_2)\wedge(3e_1-e_2)=-7\,e_1\wedge e_2$ (\stars{2}).
+  \item \exr{exterior:exr:decomposable}: the bivector
+        $\omega_c=e_1\wedge e_2+e_2\wedge e_3+c\,e_3\wedge e_4$ of $\Ext^2\R^4$
+        satisfies
+        $\omega_c\wedge\omega_c=2c\,e_1\wedge e_2\wedge e_3\wedge e_4$; it is
+        decomposable if and only if $c=0$, and $\omega_0=(e_1-e_3)\wedge e_2$
         (\stars{2}).
-  \item \exr{exterior:exr:decomposable}: $e_1\wedge e_2+e_2\wedge e_3+c\,e_3
-        \wedge e_4\in\Ext^2\R^4$ is decomposable if and only if $c=0$; for
-        $c\ne0$ its wedge with itself is not $0$ (\stars{2}).
-  \item \exr{exterior:exr:factor}: $e_1\wedge e_2+2\,e_1\wedge e_3+3\,e_2\wedge
-        e_3=(e_1-3e_3)\wedge(e_2+2e_3)$ in $\Ext^2\R^3$ (\stars{1}).
-  \item \exr{exterior:exr:area}: the parallelogram on $(1,2,2)$ and $(0,1,3)$
-        has area $\sqrt{26}$, by the Gram determinant and by the cross
-        product (\stars{3}).
+  \item \exr{exterior:exr:factor}: in $\Ext^2\R^3$,
+        $e_1\wedge e_2+2\,e_1\wedge e_3+3\,e_2\wedge e_3
+        =(e_1-3e_3)\wedge(e_2+2e_3)$ (\stars{1}).
+  \item \exr{exterior:exr:area}: the parallelogram spanned by $(1,2,2)$ and
+        $(0,1,3)$ in $\R^3$ has the area $\sqrt{26}$; the Gram determinant is
+        $9\cdot10-8^2=26$, and the cross product is $(4,-3,1)$ (\stars{3}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
   \item \exr{exterior:exr:cauchy-binet}: for
-        $A=\begin{bsmallmatrix}1&2&0\\0&1&1\end{bsmallmatrix}$ and
-        $B=A\tp$, both sides of Cauchy--Binet equal $6$ (\stars{2}).
-  \item \exr{exterior:exr:dual}: in $\R^3$,
-        $\pair{\varepsilon^1\wedge\varepsilon^2+\varepsilon^2\wedge
-        \varepsilon^3}{u\wedge w}=7$ for $u=(1,2,0)$, $w=(0,1,3)$
-        (\stars{1}).
-  \item \exr{exterior:exr:star-star}: on $\Ext^kV$, for an oriented real inner
-        product space $V$ of dimension $n$, $\star\star=(-1)^{k(n-k)}$, which
-        is $\id$ in $\R^3$ (\stars{1}).
-\end{tight}
+        $A=\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix}$, the $2\times2$ minors are
+        $1,1,2$, and $\det(AA\tp)=1^2+1^2+2^2=6$ (\stars{2}).
+  \item \exr{exterior:exr:dual}: in $\R^3$, for $u=(1,2,0)$ and $w=(0,1,3)$,
+        $\pair{\varepsilon^1\wedge\varepsilon^2
+        +\varepsilon^2\wedge\varepsilon^3}{u\wedge w}=1+6=7$ (\stars{1}).
+  \item \exr{exterior:exr:star-star}: for an oriented real inner product space
+        $V$ of dimension $n\ge1$, $\star\star=(-1)^{k(n-k)}\,\id$ on $\Ext^kV$;
+        in $\R^3$ this is $\id$ for every $k$ (\stars{1}).
+\end{itemize}
 \end{essexercises}

@@ -4,8 +4,8 @@ can be evaluated at an operator, and the monic polynomial of least degree
 that kills $T$, the minimal polynomial $m_T$, divides every polynomial that
 kills $T$. Its roots are exactly the eigenvalues. Over $\C$ every
 non-constant polynomial has a root, so every operator on a non-zero
-finite-dimensional space has an eigenvalue; over $\R$ there is always an
-invariant line or plane. Eigenvectors for distinct eigenvalues are
+finite-dimensional space has an eigenvalue; over $\R$ every operator on such a
+space has an invariant line or plane. Eigenvectors for distinct eigenvalues are
 independent. The characteristic polynomial $\det(tI-A)$ has the same roots
 as $m_T$, and does not change under similarity.}
 
@@ -29,11 +29,15 @@ $(p+q)(T)=p(T)+q(T)$, $(cp)(T)=cp(T)$ and $(pq)(T)=p(T)q(T)$; in particular
 any two polynomials in $T$ commute. The same holds for a square matrix $A$,
 and $p(A)$ is the matrix of $p(T)$ when $A$ is the matrix of $T$ in a basis of
 a finite-dimensional $V$.
+
+The subspaces $\Ker p(T)$ and $\Img p(T)$ are invariant under $T$
+(\bk{eigen:prop:kernel-image}).
 \end{essthm}
 
 \begin{essthm}[3]{Division, roots and factorisation}{eigen:thm:division}
 For $p,s\in\F[t]$ with $s\ne0$ there are unique $q,r$ with $p=sq+r$ and
-$\deg r<\deg s$. Hence $p(\lambda)=0$ iff $(t-\lambda)\mid p$, and a non-zero
+$\deg r<\deg s$. Hence $p(\lambda)=0$ if and only if $(t-\lambda)\mid p$, and a
+non-zero
 polynomial of degree $d$ has at most $d$ roots (\bk{eigen:cor:roots}). A
 monic divisor of $(t-\lambda_1)\cdots(t-\lambda_n)$ is a product of some of
 these factors (\bk{eigen:lem:split-divisor}).
@@ -42,7 +46,8 @@ these factors (\bk{eigen:lem:split-divisor}).
 \begin{essthm}[3]{Fundamental theorem of algebra}{eigen:thm:fta}
 Every polynomial of degree at least $1$ in $\C[t]$ has a root in $\C$. So
 every $p\in\C[t]$ of degree $d\ge1$ is $c(t-\lambda_1)\cdots(t-\lambda_d)$,
-with unique roots up to order (\bk{eigen:cor:factor-C}); every $p\in\R[t]$
+where the list $\lambda_1,\dots,\lambda_d$ is unique up to order
+(\bk{eigen:cor:factor-C}); every $p\in\R[t]$
 of degree $\ge1$ is a constant times a product of monic factors of degree
 $1$ and of factors $t^2+bt+c$ with $b^2<4c$ (\bk{eigen:cor:factor-R}).
 \end{essthm}
@@ -52,10 +57,18 @@ $1$ and of factors $t^2+bt+c$ with $b^2<4c$ (\bk{eigen:cor:factor-R}).
 \begin{essdef}[3]{Invariant subspace}{eigen:def:invariant}
 A subspace $U$ of a vector space $V$ is invariant under an operator
 $T\in\Lin(V)$ if $T(U)\subseteq U$; then $T|_U\in\Lin(U)$. If $V$ is
+finite-dimensional, this means that in a basis of $V$ whose first vectors form a
+basis of $U$ the matrix of $T$ is
+$\begin{bsmallmatrix}A&B\\0&D\end{bsmallmatrix}$, with $A$ the matrix of
+$T|_U$ (\bk{eigen:prop:block-triangular}).
+
+If $V$ is
 finite-dimensional and $V=U_1\oplus\dots\oplus U_m$ with each $U_i$ invariant,
 then in a basis made of bases of the $U_i$ the matrix of $T$ is block
 diagonal, with blocks the matrices of the $T|_{U_i}$
-(\bk{eigen:rem:block-diagonal}). An invariant subspace need not have an
+(\bk{eigen:rem:block-diagonal}).
+
+An invariant subspace need not have an
 invariant complement: for the shear $(x_1,x_2)\mapsto(x_1+x_2,x_2)$ of
 $\R^2$, the line $\spn(e_1)$ is the only invariant line.
 \end{essdef}
@@ -81,7 +94,8 @@ are linearly independent. Hence, if $\dim V=n$, $T$ has at most $n$
 eigenvalues, and the sum of its eigenspaces is direct.
 \end{essthm}
 
-\begin{essproof}[3]{Apply $T-\lambda_k\id$ to the first relation}{eigen:thm:independent}
+\begin{essproof}[3]{Apply $T-\lambda_k\id$ to the first
+relation}{eigen:thm:independent}
 The setting is that of \bk{eigen:thm:independent}.
 \emph{Step 1.} If the list is dependent, take the smallest $k$ with
 $v_k=\sum_{i<k}a_iv_i$; then $v_1,\dots,v_{k-1}$ is independent.
@@ -96,7 +110,8 @@ Let $V$ be a vector space over $\F$ of finite dimension $n$ and $T\in\Lin(V)$.
 Some non-zero polynomial kills $T$, since the $n^2+1$ operators
 $\id,T,\dots,T^{n^2}$ are dependent in $\Lin(V)$
 (\bk{eigen:lem:annihilating}). Among the monic polynomials that kill $T$ there
-is exactly one of least degree, and a polynomial $q$ kills $T$ iff it is a
+is exactly one of least degree, and a polynomial $q$ kills $T$ if and only if
+it is a
 multiple of this one.
 \end{essthm}
 
@@ -114,7 +129,8 @@ only if $m_T(\lambda)=0$. Moreover, if $Tv=\lambda v$, then
 $p(T)v=p(\lambda)v$ for every $p\in\F[t]$.
 \end{essthm}
 
-\begin{essproof}[3]{$p(T)v=p(\lambda)v$, and minimality}{eigen:thm:minimal-roots}
+\begin{essproof}[3]{$p(T)v=p(\lambda)v$, and
+minimality}{eigen:thm:minimal-roots}
 The setting is that of \bk{eigen:thm:minimal-roots}.
 \emph{Step 1.} If $Tv=\lambda v$ with $v\ne0$, then $0=m_T(T)v=m_T(\lambda)v$.
 \emph{Step 2.} If $m_T(\lambda)=0$, then $m_T=(t-\lambda)q$ for a polynomial
@@ -155,7 +171,8 @@ $\chi_T=\chi_A$ for the matrix $A$ of $T$ in any basis of $V$; this does
 not depend on the basis (\bk{eigen:thm:characteristic}).
 \end{essdef}
 
-\begin{essthm}[3]{Properties of the characteristic polynomial}{eigen:thm:characteristic}
+\begin{essthm}[3]{Properties of the characteristic
+polynomial}{eigen:thm:characteristic}
 For $A\in\Fmn nn$, $\chi_A$ is monic of degree $n$; its coefficient of
 $t^{n-1}$ is $-(A_{11}+\dots+A_{nn})$ and its constant term is
 $(-1)^n\det A$. Similar matrices have the same characteristic polynomial.
@@ -170,7 +187,8 @@ same roots. For $n=2$, $\chi_A=t^2-(A_{11}+A_{22})t+\det A$.
   \item Eigenvalues depend on the field: a rotation of $\R^2$ by
         $\theta\in(0,\pi)$ has none over $\R$, two over $\C$.
   \item For an operator $T$ on a finite-dimensional vector space, $\chi_T$ and
-        $m_T$ have the same roots but not the same multiplicities: for $I_2$,
+        $m_T$ have the same roots, but not always the same multiplicities: for
+        $I_2$,
         $\chi=(t-1)^2$ and $m=t-1$.
   \item In infinite dimension an operator may have no eigenvalue: the forward
         shift $R$ on $\F^\infty$ has none (\exr{eigen:exr:shifts}).

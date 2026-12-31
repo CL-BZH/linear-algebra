@@ -4,21 +4,62 @@
 % ---------------------------------------------------------------------
 \solution{exterior:exr:plane}
 By bilinearity, with $e_1\wedge e_1=e_2\wedge e_2=0$ and
-$e_2\wedge e_1=-e_1\wedge e_2$:
-$(e_1+2e_2)\wedge(3e_1-e_2)=-e_1\wedge e_2+6\,e_2\wedge e_1=-7\,e_1\wedge
-e_2$. The coefficient is $\det\begin{bsmallmatrix}1&3\\2&-1
-\end{bsmallmatrix}=-1-6=-7$.
+$e_2\wedge e_1=-e_1\wedge e_2$,
+\begin{align*}
+  (e_1+2e_2)\wedge(3e_1-e_2)
+  &=3\,e_1\wedge e_1-e_1\wedge e_2+6\,e_2\wedge e_1-2\,e_2\wedge e_2\\
+  &=-e_1\wedge e_2-6\,e_1\wedge e_2=-7\,e_1\wedge e_2 .
+\end{align*}
+The coefficient is the determinant of the matrix whose columns contain the
+coordinates of the two vectors
+(Corollary~\ref*{book-exterior:cor:coordinates}):
+$\det\begin{bsmallmatrix}1&3\\2&-1\end{bsmallmatrix}=-1-6=-7$.
 
 % ---------------------------------------------------------------------
 \solution{exterior:exr:decomposable}
-Write $e_{ij}=e_i\wedge e_j$. Then
-$\omega\wedge\omega=e_{12}\wedge e_{12}+e_{12}\wedge e_{34}+e_{34}\wedge
-e_{12}+e_{34}\wedge e_{34}$. The first and last terms contain a repeated
-vector, so they vanish; $2$-vectors commute
-(Proposition~\ref*{book-exterior:prop:wedge}), so the middle terms are
-equal, and $\omega\wedge\omega=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne0$.
-If $\omega=u\wedge v$, then $\omega\wedge\omega=u\wedge v\wedge u\wedge v=
-0$ because $u$ appears twice. So $\omega$ is not decomposable.
+Write $e_{ij}=e_i\wedge e_j$, so that $\omega_c=e_{12}+e_{23}+c\,e_{34}$.
+
+\emph{The square.} In $\omega_c\wedge\omega_c$, a product $e_{ij}\wedge e_{kl}$
+with a common index is $0$. Only the products of $e_{12}$ and $e_{34}$ remain:
+\[
+  \omega_c\wedge\omega_c=c\,e_{12}\wedge e_{34}+c\,e_{34}\wedge e_{12}
+  =2c\,e_1\wedge e_2\wedge e_3\wedge e_4 ,
+\]
+because $2$-vectors commute (Proposition~\ref*{book-exterior:prop:wedge}).
+
+\emph{The case $c\ne0$.} If $\omega_c=u\wedge v$, then
+$\omega_c\wedge\omega_c=u\wedge v\wedge u\wedge v=0$, because $u$ appears twice.
+But $\omega_c\wedge\omega_c\ne0$ for $c\ne0$; therefore $\omega_c$ is not
+decomposable.
+
+\emph{The case $c=0$.} Here
+\[
+  \omega_0=e_1\wedge e_2+e_2\wedge e_3=e_1\wedge e_2-e_3\wedge e_2
+  =(e_1-e_3)\wedge e_2 .
+\]
+So $\omega_c$ is decomposable if and only if $c=0$.
+
+% ---------------------------------------------------------------------
+\solution{exterior:exr:factor}
+For $x=(x_1,x_2,x_3)$, only the products with three different indices remain:
+\[
+  x\wedge\alpha=x_3\,e_3\wedge e_1\wedge e_2+2x_2\,e_2\wedge e_1\wedge e_3
+  +3x_1\,e_1\wedge e_2\wedge e_3
+  =(3x_1-2x_2+x_3)\,e_1\wedge e_2\wedge e_3 ,
+\]
+since $e_3\wedge e_1\wedge e_2=e_1\wedge e_2\wedge e_3$ (two exchanges) and
+$e_2\wedge e_1\wedge e_3=-e_1\wedge e_2\wedge e_3$ (one exchange).
+
+The vectors $b_1=(1,0,-3)$ and $b_2=(0,1,2)$ satisfy $3x_1-2x_2+x_3=0$ and are
+independent. By the proof of Proposition~\ref*{book-exterior:prop:dim-three},
+$\alpha$ is a multiple of $b_1\wedge b_2$. We compute
+\begin{align*}
+  b_1\wedge b_2&=(e_1-3e_3)\wedge(e_2+2e_3)
+  =e_1\wedge e_2+2\,e_1\wedge e_3-3\,e_3\wedge e_2\\
+  &=e_1\wedge e_2+2\,e_1\wedge e_3+3\,e_2\wedge e_3=\alpha .
+\end{align*}
+So $\alpha=(e_1-3e_3)\wedge(e_2+2e_3)$. The factors are not unique: another
+choice of $b_1,b_2$ in the same plane gives another factorisation.
 
 % ---------------------------------------------------------------------
 \solution{exterior:exr:area}
@@ -28,7 +69,8 @@ so $\norm{u\wedge v}^2=\det\begin{bsmallmatrix}9&8\\8&10
 (Proposition~\ref*{book-exterior:prop:inner}).
 
 \emph{Cross product.} $u\times v=(2\cdot3-2\cdot1,\ 2\cdot0-1\cdot3,\
-1\cdot1-2\cdot0)=(4,-3,1)$, of squared norm $16+9+1=26$.
+1\cdot1-2\cdot0)=(4,-3,1)$, of squared norm $16+9+1=26$; by
+Proposition~\ref*{book-exterior:prop:cross}(iii), $\norm{u\times v}$ is the area.
 
 The area is $\sqrt{26}\approx5.10$.
 
@@ -37,17 +79,25 @@ The area is $\sqrt{26}\approx5.10$.
 $AA\tp=\begin{bsmallmatrix}5&2\\2&2\end{bsmallmatrix}$, with determinant
 $10-4=6$. The $2\times2$ minors of $A$ on the column pairs $\{1,2\}$,
 $\{1,3\}$, $\{2,3\}$ are $1\cdot1-2\cdot0=1$, $1\cdot1-0\cdot0=1$ and
-$2\cdot1-0\cdot1=2$; those of $B=A\tp$ on the same row pairs are the same
-numbers. Cauchy--Binet gives $1\cdot1+1\cdot1+2\cdot2=6$.
+$2\cdot1-0\cdot1=2$. Those of $B=A\tp$ on the same row pairs are the same
+numbers, because a matrix and its transpose have the same determinant.
+
+Cauchy--Binet (Corollary~\ref*{book-exterior:cor:cauchy-binet}) gives
+$1\cdot1+1\cdot1+2\cdot2=6$, the same number.
 
 % ---------------------------------------------------------------------
 \solution{exterior:exr:dual}
-$\pair{\varepsilon^1\wedge\varepsilon^2}{u\wedge w}=\det
-\begin{bsmallmatrix}\varepsilon^1(u)&\varepsilon^1(w)\\\varepsilon^2(u)&
-\varepsilon^2(w)\end{bsmallmatrix}=\det\begin{bsmallmatrix}1&0\\2&1
-\end{bsmallmatrix}=1$ and $\pair{\varepsilon^2\wedge\varepsilon^3}
-{u\wedge w}=\det\begin{bsmallmatrix}2&1\\0&3\end{bsmallmatrix}=6$. By
-bilinearity the answer is $1+6=7$. (The numbers $1$ and $6$ are the
+The form $\varepsilon^i$ gives the $i$-th coordinate. So, by the formula of
+Proposition~\ref*{book-exterior:prop:dual},
+\begin{align*}
+  \pair{\varepsilon^1\wedge\varepsilon^2}{u\wedge w}
+  &=\begin{vmatrix}\varepsilon^1(u)&\varepsilon^1(w)\\\varepsilon^2(u)&
+  \varepsilon^2(w)\end{vmatrix}=\begin{vmatrix}1&0\\2&1\end{vmatrix}=1,\\
+  \pair{\varepsilon^2\wedge\varepsilon^3}{u\wedge w}
+  &=\begin{vmatrix}\varepsilon^2(u)&\varepsilon^2(w)\\\varepsilon^3(u)&
+  \varepsilon^3(w)\end{vmatrix}=\begin{vmatrix}2&1\\0&3\end{vmatrix}=6 .
+\end{align*}
+By bilinearity the answer is $1+6=7$. (The numbers $1$ and $6$ are the
 coordinates of $u\wedge w$ on $e_1\wedge e_2$ and $e_2\wedge e_3$,
 Corollary~\ref*{book-exterior:cor:coordinates}.)
 
@@ -61,9 +111,14 @@ Theorem~\ref*{book-exterior:thm:hodge}, used for $I$ and then for $I^c$,
 \]
 The permutation $(I^c,I)$ is obtained from $(I,I^c)$ by moving each of the
 $n-k$ elements of $I^c$ past the $k$ elements of $I$, that is by
-$k(n-k)$ exchanges of neighbours; so $\sgn(I^c,I)=(-1)^{k(n-k)}
-\sgn(I,I^c)$, and $\star\star e_I=(-1)^{k(n-k)}e_I$ since
-$\sgn(I,I^c)^2=1$. The linear maps $\star\star$ and
+$k(n-k)$ exchanges of neighbours. So $\sgn(I^c,I)=(-1)^{k(n-k)}
+\sgn(I,I^c)$, and
+\[
+  \star\star e_I=(-1)^{k(n-k)}\,\sgn(I,I^c)^2\,e_I=(-1)^{k(n-k)}\,e_I .
+\]
+The linear maps $\star\star$ and
 $(-1)^{k(n-k)}\id$ agree on the basis $(e_I)$ of $\Ext^kV$, so they are
-equal. In $\R^3$, $k(3-k)\in\{0,2\}$ is even, so
+equal.
+
+In $\R^3$, $k(3-k)$ is $0$ for $k=0,3$ and $2$ for $k=1,2$. It is even; so
 $\star\star=\id$ in every degree.

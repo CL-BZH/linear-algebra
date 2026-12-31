@@ -158,12 +158,18 @@ topic continues in another book, a remark points there.
 | $\otimes$ | `\tensor` | tensor product |
 | $T^kV$, $S^kV$, $\Lambda^kV$ | `\Tens`, `\SymP`, `\Ext` | tensor, symmetric, exterior powers |
 | $\operatorname{Sym}^kV$ | `\Sym^k V` | symmetric tensors, a subspace of $T^kV$ ($S^kV$ is a quotient) |
+| $\mathcal S$, $\mathcal A$ | | symmetriser, antisymmetriser (with the factor $1/k!$) |
+| $\operatorname{Alt}^kV$ | `\Alt^k V` | alternating tensors, a subspace of $T^kV$ |
+| $\operatorname{Bil}(V)$, $\operatorname{Bil}(V\times W)$ | `\Bil` | bilinear forms |
+| $(p,m,z)$ | | signature: numbers of positive, negative and zero squares |
+| $\mathrm{vol}$, $\star$ | | volume element; Hodge star |
 | $A^+$ | `\pinv{A}` | Moore–Penrose pseudo-inverse |
 
 Inner products are linear in the first slot and conjugate-linear in the
 second (Axler's convention; physics texts use the other one). The dual map
 is written $T^{\mathsf T}$ (Axler writes $T'$), so that its matrix is the
-transpose; $T^*$ is reserved for the adjoint. Elements of $\mathbb F^n$ are
+transpose; $T^*$ is reserved for the adjoint (a star after a space
+is the dual, after a map or a matrix the adjoint). Elements of $\mathbb F^n$ are
 tuples, with round brackets and commas; matrices, columns and rows included,
 have square brackets and no commas (`bmatrix`, `bsmallmatrix`). A vector is
 not a column: it has a column in a basis. In a product with a matrix, the

@@ -1,12 +1,14 @@
 % Essentials of Chapter 8: The Jordan Form
 \esschapter{ch:jordan}{The Jordan Form}{When the minimal polynomial splits,
 $V$ is the direct sum of the generalised eigenspaces $\Ker(T-\lambda\id)^n$,
-on each of which $T$ is $\lambda$ plus a nilpotent operator; this gives the
+on each of which $T$ is $\lambda\id$ plus a nilpotent operator; this gives the
 Dunford decomposition $T=D+N$. A nilpotent operator has a basis of Jordan
 chains, whose lengths are read from the dimensions of the kernels of its
 powers. Together these give the Jordan form, unique up to the order of the
-blocks, which classifies complex matrices up to similarity. The trace is the
-sum of the eigenvalues, and the exponential of a Jordan block is explicit.}
+blocks, which classifies complex matrices up to similarity. When the
+characteristic polynomial splits, the trace is the sum of the eigenvalues,
+counted with their algebraic multiplicities. The exponential of a Jordan block
+is explicit.}
 
 \esssection{Generalised eigenspaces}
 
@@ -36,6 +38,9 @@ $\lambda_i\in\F$ (always the case over $\C$). Then
 \]
 Each $\GEig(\lambda_i,T)$ is invariant, $T-\lambda_i\id$ is nilpotent on it,
 and its dimension is the algebraic multiplicity of $\lambda_i$.
+
+The projection onto $\GEig(\lambda_i,T)$ along the other summands is a
+polynomial in $T$.
 \end{essthm}
 
 \begin{essproof}[2]{Bézout gives the projections}{jordan:thm:decomposition}
@@ -59,8 +64,8 @@ $m_T=(t-\lambda_1)^{k_1}\cdots(t-\lambda_m)^{k_m}$ with distinct
 $\lambda_i$ (always the case over $\C$). Then $T=D+N$ with $D$ diagonalisable,
 $N$
 nilpotent and $DN=ND$, and $D$ and $N$ are polynomials in $T$. The pair is
-unique: if $T=D'+N'$ with $D'$ diagonalisable, $N'$ nilpotent and $D'N'=
-N'D'$, then $D'=D$ and $N'=N$.
+unique: if $T=D_1+N_1$ with $D_1$ diagonalisable, $N_1$ nilpotent and
+$D_1N_1=N_1D_1$, then $D_1=D$ and $N_1=N$.
 \end{essthm}
 
 \begin{essproof}[2]{$D=\lambda_i$ on each generalised eigenspace}{jordan:cor:dunford}
@@ -68,19 +73,20 @@ The setting is that of \bk{jordan:cor:dunford}. \emph{Step 1.} With $P_i$ the
 projection onto $\GEig(\lambda_i,T)$ along the other generalised eigenspaces,
 a polynomial in $T$, $D=\sum_i\lambda_iP_i$ is $\lambda_i\id$ on
 $\GEig(\lambda_i,T)$, and $N=T-D$ is $T-\lambda_i\id$ there, nilpotent.
-\emph{Step 2 (uniqueness).} Let $T=D'+N'$ with $D'$ diagonalisable, $N'$
-nilpotent and $D'N'=N'D'$. Then $D'$ and $N'$ commute with $T$, hence with
-the polynomials $D$ and $N$ in $T$. \emph{Step 3.} $D-D'=N'-N$ is diagonalisable (common basis of
-eigenvectors of $D$, $D'$) and nilpotent (binomial formula for commuting $N$,
-$N'$), hence $0$.
+\emph{Step 2 (uniqueness).} Let $T=D_1+N_1$ with $D_1$ diagonalisable, $N_1$
+nilpotent and $D_1N_1=N_1D_1$. Then $D_1$ and $N_1$ commute with $T$, hence
+with the polynomials $D$ and $N$ in $T$. \emph{Step 3.} $D-D_1=N_1-N$ is
+diagonalisable (common basis of eigenvectors of $D$, $D_1$) and nilpotent
+(binomial formula for commuting $N$, $N_1$), hence $0$.
 \end{essproof}
 
 \esssection{Nilpotent operators}
 
 \begin{essdef}[3]{Nilpotent operator, Jordan chain, Jordan block}{jordan:def:chain}
 An operator $N\in\Lin(V)$ on a vector space $V$ over $\F$ is nilpotent if
-$N^k=0$ for some $k\ge1$; then $N^n=0$ when $\dim V=n$
-(\bk{jordan:def:nilpotent}). For $N$ nilpotent and $v\ne0$, the Jordan chain
+$N^k=0$ for some $k\ge1$ (\bk{jordan:def:nilpotent}); then $N^n=0$ when
+$\dim V=n$ (\bk{jordan:lem:nilpotent}). For $N$ nilpotent and $v\ne0$, the
+Jordan chain
 of $v$ is $v,Nv,\dots,N^{m-1}v$, with $m$ least such that $N^mv=0$; it is
 independent, and in the basis $N^{m-1}v,\dots,Nv,v$ of its span $N$ acts by
 the Jordan block $J_m(0)$, with ones just above the diagonal and zeros
@@ -124,7 +130,8 @@ $n\times n$ matrices are similar iff they have the same Jordan form, up to the
 order of the blocks (\bk{jordan:cor:similar}). For an eigenvalue $\lambda$:
 the number of blocks is $\dim\Eig(\lambda,T)$, their sizes add up to the
 algebraic multiplicity, and the largest size is the exponent of $t-\lambda$ in
-$m_T$; so $T$ is diagonalisable iff every block has size $1$.
+$m_T$; so $T$ is diagonalisable iff every block has size $1$
+(\bk{jordan:prop:reading}).
 \end{essthm}
 
 \begin{essmethod}[3]{find a Jordan form}
@@ -135,11 +142,13 @@ $m_T$; so $T$ is diagonalisable iff every block has size $1$.
   \item For each eigenvalue $\lambda$, compute $d_k=\dim\Ker(A-\lambda I)^k$
         until it reaches the algebraic multiplicity; there are
         $d_k-d_{k-1}$ blocks of size $\ge k$.
-  \item For a Jordan basis, take $v\in\Ker(A-\lambda I)^m\setminus\Ker
-        (A-\lambda I)^{m-1}$ for a largest block, of size $m$, and its
-        chain; complete with further chains so that all the chains
-        together are independent, and check that they form a basis
-        (\exr{jordan:exr:three}).
+  \item For a Jordan basis, let $K_k=\Ker(A-\lambda I)^k$ and let $m$ be the
+        size of the largest block for $\lambda$. Choose a basis of a
+        complement of $K_{m-1}$ in $K_m$. Then go down: apply $A-\lambda I$ to
+        the vectors chosen in $K_k$ and complete the images to a basis of a
+        complement of $K_{k-2}$ in $K_{k-1}$, for $k=m,\dots,2$. All these
+        vectors together are chains and form a basis of $K_m$
+        (\bk{jordan:prop:basis}, \exr{jordan:exr:three}).
   \item Example: $\begin{bsmallmatrix}2&0&0\\1&2&0\\0&0&3\end{bsmallmatrix}$
         has $d_1=1$, $d_2=2$ for $\lambda=2$, so its Jordan form is
         $J_2(2)\oplus J_1(3)$ (\bk{jordan:ex:jordan}).
@@ -155,8 +164,8 @@ $m_T$; so $T$ is diagonalisable iff every block has size $1$.
         $4\times4$ nilpotent matrices (\exr{jordan:exr:partitions}), told
         apart by $\dim\Ker N^2$ (\bk{jordan:prop:block-count}).
   \item Over $\R$ the minimal polynomial may not split: the rotation by
-        $\frac\pi2$ has $m=t^2+1$ (\bk{triangular:ex:diag}), and no real
-        Jordan form; the rational canonical form, with
+        $\frac\pi2$ has $m=t^2+1$ (\bk{triangular:ex:diag}), and no Jordan
+        form over $\R$; the rational canonical form, with
         companion blocks, replaces it (\bk{jordan:rem:rational}).
 \end{tight}
 \end{esspitfall}
@@ -181,11 +190,13 @@ product, each counted with its algebraic multiplicity.
 For $A\in\Fmn nn$, with $\F=\R$ or $\C$, every entry of
 $\sum_{k\ge0}\frac{A^k}{k!}$ converges absolutely, and the sum is $e^A$
 (\bk{jordan:lem:exp}). If $A=PBP^{-1}$, then $e^A=Pe^BP^{-1}$; the exponential
-of a block diagonal matrix is block diagonal; and for a Jordan block and
-$s\in\F$,
+of a block diagonal matrix is block diagonal, with the exponentials of the
+blocks; and for a Jordan block and $s\in\F$,
 \[
   e^{sJ_m(\lambda)}=e^{s\lambda}\sum_{k=0}^{m-1}\frac{s^k}{k!}J_m(0)^k.
 \]
+If $AB=BA$, then $e^{A+B}=e^Ae^B$ (\bk{jordan:prop:exp-sum}); this can fail
+when $A$ and $B$ do not commute.
 \end{essthm}
 
 \esssection{Exercises}

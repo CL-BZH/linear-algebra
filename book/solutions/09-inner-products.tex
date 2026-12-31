@@ -3,31 +3,45 @@
 
 % ---------------------------------------------------------------------
 \solution{inner:exr:nonstandard}
-The formula is $\inner xy=x\tp My$ with
-$M=\begin{bsmallmatrix}1&-1\\-1&2\end{bsmallmatrix}$ symmetric, so it is
-bilinear and symmetric. Positivity: $\inner xx=x_1^2-2x_1x_2+2x_2^2=
-(x_1-x_2)^2+x_2^2\ge0$, and it is $0$ only if $x_2=0$ and $x_1=x_2$, that
-is $x=0$.
+\emph{It is an inner product.} The formula is linear in $x$ for fixed $y$, and
+it does not change when $x$ and $y$ are exchanged; so (I1) and (I2) hold.
+(In matrix form, $\inner xy=x\tp My$ with the symmetric matrix
+$M=\begin{bsmallmatrix}1&-1\\-1&2\end{bsmallmatrix}$.) For (I3),
+\[
+  \inner xx=x_1^2-2x_1x_2+2x_2^2=(x_1-x_2)^2+x_2^2\ge0,
+\]
+and this number is $0$ only if $x_2=0$ and $x_1=x_2$, that is, $x=0$.
 
-Gram--Schmidt (Theorem~\ref*{book-inner:thm:gram-schmidt}) on the
-standard basis $e_1=(1,0)$, $e_2=(0,1)$, for this inner product; write
-$u_1,u_2$ for the result. First
-$\norm{e_1}^2=\inner{e_1}{e_1}=1$ (only the term $x_1y_1$ is non-zero),
-so $u_1=e_1$. Then $\inner{e_2}{u_1}=-x_2y_1=-1$ (only the term
+\emph{An orthonormal basis.} Apply Gram--Schmidt
+(Theorem~\ref*{book-inner:thm:gram-schmidt}), for this inner product, to the
+standard basis $e_1=(1,0)$, $e_2=(0,1)$; write
+$u_1,u_2$ for the result.
+
+First $\norm{e_1}^2=\inner{e_1}{e_1}=1$ (only the term $x_1y_1$ is non-zero),
+so $u_1=e_1$.
+
+Then $\inner{e_2}{u_1}=-1$ (for $x=e_2$ and $y=u_1=e_1$ only the term
 $-x_2y_1$ is non-zero), so
-$f_2=e_2-\inner{e_2}{u_1}u_1=e_2+e_1=(1,1)$, and
-$\norm{f_2}^2=1\cdot1-1\cdot1-1\cdot1+2\cdot1\cdot1=1$, so $u_2=f_2$.
-Check: $\inner{u_1}{u_2}=1\cdot1-1\cdot1-0-0=0$. So $(1,0)$, $(1,1)$ is
-an orthonormal basis for this inner product (although not for the dot
-product, for which $(1,0)\dotp(1,1)=1$).
+$f_2=e_2-\inner{e_2}{u_1}u_1=e_2+e_1=(1,1)$. As
+$\norm{f_2}^2=1\cdot1-1\cdot1-1\cdot1+2\cdot1\cdot1=1$, $u_2=f_2$.
+
+So $(1,0)$, $(1,1)$ is an orthonormal basis for this inner product. Check:
+$\inner{u_1}{u_2}=1\cdot1-1\cdot1-0-0=0$. For the dot product the same two
+vectors are not orthogonal, since $(1,0)\dotp(1,1)=1$.
 
 % ---------------------------------------------------------------------
 \solution{inner:exr:legendre}
 Throughout, $\int_{-1}^1s^k\dd s$ is $0$ for odd $k$ and $\frac2{k+1}$
-for even $k$.
-$\norm1^2=\int_{-1}^11\dd s=2$, so $e_1=1/\sqrt2$. Next,
+for even $k$. The steps are those of
+Theorem~\ref*{book-inner:thm:gram-schmidt}.
+
+\emph{First vector.} $\norm1^2=\int_{-1}^11\dd s=2$, so $e_1=1/\sqrt2$.
+
+\emph{Second vector.}
 $\inner t{e_1}=\frac1{\sqrt2}\int_{-1}^1s\dd s=0$, so $f_2=t$ with
-$\norm t^2=\int_{-1}^1s^2\dd s=\frac23$, and $e_2=\sqrt{3/2}\,t$. Finally
+$\norm t^2=\int_{-1}^1s^2\dd s=\frac23$, and $e_2=\sqrt{3/2}\,t$.
+
+\emph{Third vector.}
 $\inner{t^2}{e_2}=\sqrt{3/2}\int_{-1}^1s^3\dd s=0$ and
 $\inner{t^2}{e_1}=\frac1{\sqrt2}\int_{-1}^1s^2\dd s
 =\frac1{\sqrt2}\cdot\frac23$, so
@@ -37,8 +51,10 @@ and $f_3=t^2-\frac13-0\cdot e_2=t^2-\frac13$, with
   \norm{f_3}^2=\int_{-1}^1\Bigl(s^4-\frac{2s^2}3+\frac19\Bigr)\dd s
   =\frac25-\frac49+\frac29=\frac8{45},
 \]
-and $e_3=\sqrt{45/8}\,(t^2-\frac13)=\sqrt{5/8}\,(3t^2-1)$. These are,
-up to normalisation, the Legendre polynomials $1$, $t$, $\frac12(3t^2-1)$.
+and $e_3=\sqrt{45/8}\,(t^2-\frac13)=\sqrt{5/8}\,(3t^2-1)$.
+
+The three polynomials $e_1,e_2,e_3$ are,
+up to constant factors, the Legendre polynomials $1$, $t$, $\frac12(3t^2-1)$.
 
 % ---------------------------------------------------------------------
 \solution{inner:exr:plane}
@@ -60,7 +76,7 @@ $\norm{v-P_Uv}=\norm{(2,2,2)}=\sqrt{12}=2\sqrt3$
 \solution{inner:exr:rank-one}
 The single vector $e=a/\norm a$ is an orthonormal basis of $\spn(a)$,
 and $\norm a^2=a\tp a$. By
-Proposition~\ref*{book-inner:prop:projection}, for $v\in\R^n$,
+Proposition~\ref*{book-inner:prop:projection}(i), for $v\in\R^n$,
 \[
   Pv=\inner ve\,e=\frac{\inner va}{\norm a^2}\,a
   =\frac{a\tp v}{a\tp a}\,a=\frac{a(a\tp v)}{a\tp a}
@@ -78,16 +94,19 @@ $a=(a_1,\dots,a_n)$ and $\mathbf 1=(1,\dots,1)$ in $\R^n$ with the dot
 product: $\inner a{\mathbf 1}=\sum_ka_k$, $\norm a^2=\sum_ka_k^2$ and
 $\norm{\mathbf 1}^2=n$, so
 $\abs{\sum_ka_k}\le\sqrt{\sum_ka_k^2}\,\sqrt n$; squaring gives the
-inequality. Equality holds iff one of $a$, $\mathbf 1$ is a multiple of
-the other; as $\mathbf 1\ne0$, this means $a=c\mathbf 1$ for some
-$c\in\R$ (the case $\mathbf 1=ca$ gives $a=c^{-1}\mathbf 1$): all $a_k$
-are equal.
+inequality.
 
-Likewise, in $C[0,1]$ with $\inner fg=\int_0^1fg$, take $g=1$:
+Equality holds if and only if one of $a$, $\mathbf 1$ is a multiple of
+the other. As $\mathbf 1\ne0$, this means $a=c\mathbf 1$ for some
+$c\in\R$ (in the case $\mathbf 1=ca$, $c\ne0$ and $a=c^{-1}\mathbf 1$). So
+equality holds if and only if all $a_k$ are equal.
+
+For the second inequality, in $C[0,1]$ with $\inner fg=\int_0^1fg$, take $g=1$:
 $\inner f1=\int_0^1f$, $\norm f^2=\int_0^1f^2$ and
 $\norm1^2=\int_0^11=1$, so $\abs{\inner f1}\le\norm f\norm1$ gives
-$\bigl(\int_0^1f\bigr)^2\le\int_0^1f^2$, with equality iff $f$ is a
-multiple of the function $1$, that is, iff $f$ is constant.
+$\bigl(\int_0^1f\bigr)^2\le\int_0^1f^2$. As the function $1$ is not $0$, there
+is equality if and only if $f$ is a
+multiple of the function $1$, that is, $f$ is constant.
 
 % ---------------------------------------------------------------------
 \solution{inner:exr:parallelogram}
@@ -102,16 +121,26 @@ not come from an inner product.
 % ---------------------------------------------------------------------
 \solution{inner:exr:qr}
 The columns of $A$ are those of the vectors $a_1=(1,1,0)$,
-$a_2=(1,0,1)$. First $\norm{a_1}=\sqrt2$,
+$a_2=(1,0,1)$. Gram--Schmidt gives the columns of $Q$, and the numbers met on
+the way are the entries of $R$ (Theorem~\ref*{book-inner:thm:qr} and its
+proof).
+
+First $f_1=a_1$ and $\norm{f_1}=\sqrt2$, so
 $q_1=\frac1{\sqrt2}(1,1,0)$. Then $\inner{a_2}{q_1}=\frac1{\sqrt2}$ and
-$f_2=a_2-\frac1{\sqrt2}q_1=(1,0,1)-(\frac12,\frac12,0)=(\frac12,-\frac12,1)$,
-with $\norm{f_2}=\sqrt{3/2}$, so $q_2=\frac1{\sqrt6}(1,-1,2)$. Hence
+\[
+  f_2=a_2-\tfrac1{\sqrt2}\,q_1=(1,0,1)-(\tfrac12,\tfrac12,0)
+  =(\tfrac12,-\tfrac12,1),\qquad
+  \norm{f_2}=\sqrt{\tfrac14+\tfrac14+1}=\sqrt{\tfrac32}.
+\]
+So $q_2=\sqrt{\frac23}\,f_2=\frac2{\sqrt6}\,f_2=\frac1{\sqrt6}(1,-1,2)$. The
+entries of $R$ are $R_{11}=\norm{f_1}$, $R_{12}=\inner{a_2}{q_1}$ and
+$R_{22}=\norm{f_2}$. Hence
 \[
   Q=\begin{bmatrix}1/\sqrt2&1/\sqrt6\\1/\sqrt2&-1/\sqrt6\\0&2/\sqrt6
   \end{bmatrix},\qquad
   R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{bmatrix}.
 \]
-Check: column $2$ of $QR$ is $\frac1{\sqrt2}q_1+\sqrt{3/2}\,q_2=
+Check: column $2$ of $QR$ is that of $\frac1{\sqrt2}q_1+\sqrt{3/2}\,q_2=
 (\frac12,\frac12,0)+\frac12(1,-1,2)=(1,0,1)$.
 
 % ---------------------------------------------------------------------
@@ -144,14 +173,20 @@ $A\tp A+\lambda I$ is $\{0\}$, and the matrix is invertible
 $\tilde b=(b_1,\dots,b_m,0,\dots,0)\in\R^{m+n}$. The first $m$ entries of
 the vector $\tilde Ax-\tilde b$ are those of $Ax-b$ and the last $n$ are
 those of $\sqrt\lambda\,x$, so
-$\norm{\tilde Ax-\tilde b}^2=\norm{Ax-b}^2+\lambda\norm x^2$: the
-function to minimise is a least-squares problem for $\tilde A$ and
-$\tilde b$. The columns of $\tilde A$ are independent: if $\tilde Ax=0$,
+\[
+  \norm{\tilde Ax-\tilde b}^2=\norm{Ax-b}^2+\lambda\norm x^2.
+\]
+To minimise the function of the exercise is therefore a least-squares problem
+for $\tilde A$ and $\tilde b$.
+
+The columns of $\tilde A$ are independent: if $\tilde Ax=0$,
 then the last $n$ entries give $\sqrt\lambda\,x=0$, so $x=0$. By
 Theorem~\ref*{book-inner:thm:least-squares}, the unique minimiser solves
 $\tilde A\tp\tilde Ax=\tilde A\tp\tilde b$. By block multiplication,
-$\tilde A\tp\tilde A=A\tp A+\sqrt\lambda\,I\cdot\sqrt\lambda\,I
-=A\tp A+\lambda I$ and
-$\tilde A\tp\tilde b=A\tp b+\sqrt\lambda\,I\cdot0=A\tp b$. So the
-minimiser is the solution of $(A\tp A+\lambda I)x=A\tp b$, that is
+\[
+  \tilde A\tp\tilde A=A\tp A+\sqrt\lambda\,I\cdot\sqrt\lambda\,I
+  =A\tp A+\lambda I,\qquad
+  \tilde A\tp\tilde b=A\tp b+\sqrt\lambda\,I\cdot0=A\tp b.
+\]
+So the minimiser is the solution of $(A\tp A+\lambda I)x=A\tp b$, that is,
 $x=(A\tp A+\lambda I)^{-1}A\tp b$.

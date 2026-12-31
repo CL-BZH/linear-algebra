@@ -201,8 +201,10 @@ construction from a line to any finite-dimensional subspace.
   \draw[->,very thick,green!50!black] (0,0) -- (p)
     node[below=3pt] {$cv$};
   \draw[->,thick,violet,dashed] (p) -- (u) node[midway,right] {$w$};
-  \draw ($(p)!0.18cm!(u)$) -- ($($(p)!0.18cm!(u)$)!0.18cm!90:(u)$)
-    -- ($(p)!0.18cm!(v)$);
+  % right-angle mark at p, sides along v/|v| = (0.970,0.243) and
+  % w/|w| = (-0.243,0.970)
+  \draw ($(p)+0.16*(-0.243,0.970)$) -- ($(p)+0.16*(0.727,1.213)$)
+    -- ($(p)+0.16*(0.970,0.243)$);
   \fill (0,0) circle (1.2pt) node[below left] {$0$};
 \end{tikzpicture}
 \caption{The orthogonal decomposition of $u=(2,2)$ along $v=(4,1)$ in
@@ -538,7 +540,7 @@ procedure for two vectors of $\R^2$.
   % v1 = (3,0), v2 = (2,2); e1 = (1,0); f2 = v2 - 2 e1 = (0,2); e2=(0,1)
   \draw[->,gray] (-0.3,0) -- (3.5,0);
   \draw[->,gray] (0,-0.3) -- (0,2.5);
-  \draw[->,very thick,blue!70!black] (0,0) -- (3,0) node[below] {$v_1$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (3,0) node[above right] {$v_1$};
   \draw[->,very thick,red!70!black] (0,0) -- (2,2) node[above right] {$v_2$};
   \draw[->,thick,green!50!black] (0,0) -- (2,0)
     node[below] {$\inner{v_2}{e_1}e_1$};
@@ -1216,7 +1218,7 @@ $\hat x=(0.9,0.9)$. The line is $y=0.9+0.9s$ (\cref{inner:fig:line}).
   \foreach \s/\y in {0/1,1/2,2/2,3/4} \fill (\s,\y) circle (2pt);
   \foreach \s/\y in {0/0.9,1/1.8,2/2.7,3/3.6}
     \fill[blue!70!black] (\s,\y) circle (1.3pt);
-  \node[red!70!black,right] at (0.03,0.55) {\small$0.1$};
+  \node[red!70!black,right] at (0.0,1.43) {\small$0.1$};
   \node[red!70!black,left] at (0.97,2.15) {\small$0.2$};
   \node[red!70!black,right] at (2.03,2.3) {\small$-0.7$};
   \node[red!70!black,left] at (2.97,3.95) {\small$0.4$};
@@ -1285,11 +1287,14 @@ $A\tp A+\lambda I$, which is invertible for every $\lambda>0$
 \textbf{Axler.} 6A (inner products, norms, Cauchy--Schwarz, triangle inequality,
 parallelogram law), 6B (orthonormal bases, Bessel's inequality, Gram--Schmidt,
 Schur's theorem, Riesz representation), 6C (orthogonal complements, projections,
-minimisation, pseudo-inverse). \textbf{Johnston.} 1.4 (orthogonality and
-adjoints, projections), 1.C (QR decomposition), 1.D (norms and isometries).
-\textbf{Roman.} Chapter~9 (real and complex inner product spaces, also in
-infinite dimension). \textbf{Advanced Calculus for Machine Learning}, chapter on
-inner products, for Hilbert spaces and the link with gradients.
+minimisation, pseudo-inverse), 7D (QR factorisation). \textbf{Johnston.} 1.3
+(inner products, Cauchy--Schwarz), 1.4 (orthonormal bases, Gram--Schmidt,
+projections, least squares), 1.B (orthogonal complement), 1.C (QR
+decomposition), 1.D (norms and isometries), 2.1 (Schur triangularisation), 2.C
+(pseudo-inverse and least squares). \textbf{Roman.} Chapter~9 (real and complex
+inner product spaces, also in infinite dimension). \acmlbook{}: Chapter~3
+(inner products, the Riesz map, projections and least squares), Section~4.7
+(Hilbert spaces) and Chapter~8 (the gradient).
 \end{sources}
 
 \begin{chaptersummary}

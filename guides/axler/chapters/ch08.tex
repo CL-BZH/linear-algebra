@@ -314,7 +314,7 @@ splits'', p.~\pageref{ax5:par:split}).
 
 \emph{``Only if''.} Let $v_1,\dots,v_n$ be a basis of generalised eigenvectors,
 and let $v_k$ correspond to the eigenvalue $\mu_k\in\F$. Then
-$(T-\mu_k\id)^nv_k=0$ (Axler 8.20). Let
+$(T-\mu_k\id)^nv_k=0$, by the remark after Axler 8.8. Let
 \[
   q(z)=(z-\mu_1)^n\cdots(z-\mu_n)^n .
 \]
@@ -359,18 +359,18 @@ If $\gamma\ne\alpha$ and $\gamma\ne\beta$, then $u,w,u+w$ are generalised
 eigenvectors for three distinct eigenvalues, so they are linearly independent
 (Axler 8.12). But $(u+w)-u-w=0$.
 
-If $\gamma=\alpha$, then $u$ and $u+w$ are in the subspace $\GEig(\alpha,T)$, so
-$w=(u+w)-u$ is too. Then $w$ is a generalised eigenvector for $\alpha$ and for
-$\beta$, against Axler 8.11.
+If $\gamma=\alpha$, then $u$ and $u+w$ are in the subspace $\Ker(T-\alpha\id)^n$
+(the remark after Axler 8.8), so $w=(u+w)-u$ is too. Then $w$ is a generalised
+eigenvector for $\alpha$ and for $\beta$, against Axler 8.11.
 
-If $\gamma=\beta$, then $u=(u+w)-w\in\GEig(\beta,T)$, and $u$ is a generalised
-eigenvector for $\alpha$ and for $\beta$, against 8.11 again.
+If $\gamma=\beta$, then in the same way $u=(u+w)-w\in\Ker(T-\beta\id)^n$. So $u$
+is a generalised eigenvector for $\alpha$ and for $\beta$, against 8.11 again.
 
 So all the generalised eigenvectors correspond to one eigenvalue $\lambda$.
 (There is one, since $V\ne\{0\}$.)
 
-\emph{Step 2: conclusion.} By hypothesis every non-zero vector is in
-$\GEig(\lambda,T)$, which is $\Ker(T-\lambda\id)^n$ (Axler 8.20). So
+\emph{Step 2: conclusion.} By hypothesis every non-zero vector is a generalised
+eigenvector for $\lambda$, so it is in $\Ker(T-\lambda\id)^n$. Hence
 $(T-\lambda\id)^n=0$; therefore $T-\lambda\id$ is nilpotent.
 
 \begin{axexercise}{8A.13}{}
@@ -403,8 +403,9 @@ every generalised eigenvector of $T$ is an eigenvector of $T$.
 diagonalisable, with the distinct eigenvalues $\lambda_1,\dots,\lambda_q$. Then
 $V=\Eig(\lambda_1,T)\oplus\dots\oplus\Eig(\lambda_q,T)$ (Axler 5.55).
 
-Let $v$ be a generalised eigenvector for the eigenvalue $\lambda$. Write
-$v=v_1+\dots+v_q$ with $v_j\in\Eig(\lambda_j,T)$. Since
+Let $v$ be a generalised eigenvector for the eigenvalue $\lambda$; then
+$(T-\lambda\id)^nv=0$, by the remark after Axler 8.8. Write $v=v_1+\dots+v_q$
+with $v_j\in\Eig(\lambda_j,T)$. Since
 $(T-\lambda\id)v_j=(\lambda_j-\lambda)v_j$,
 \[
   0=(T-\lambda\id)^nv=\sum_{j=1}^q(\lambda_j-\lambda)^nv_j .

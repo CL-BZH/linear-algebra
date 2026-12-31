@@ -12,6 +12,8 @@
 \input{../tex/essentials}
 \setlist[enumerate,1]{label=(\roman*)}
 \externaldocument[book-]{main}
+% a box is never cut by a page break; a box longer than a page is split by hand
+\tcbset{essbox/.append style={unbreakable}}
 \hypersetup{pdftitle={Linear and Multilinear Algebra: Essentials}}
 \pagestyle{fancy}
 
@@ -28,11 +30,14 @@ This volume gathers, chapter by chapter, what one should retain from
 \emph{Linear and Multilinear Algebra}: the
 definitions, the statements, the methods, the few proofs worth knowing,
 the classic examples and counterexamples, the pitfalls, and the
-exercises that train each skill. It contains no full proofs, only the
-idea of the proofs worth knowing. Every box can be read on its own: it
-states its setting and all its hypotheses. The number and page in the
-corner of a box point to the book, where the proof, the figures and the
-discussion are.
+exercises that train each skill. It does not repeat the proofs of the book; it
+gives the idea of those worth knowing. Every box can be read on its own: it
+states its setting and all its hypotheses.
+
+The number and page in the corner of a box point to the book, where the
+proof, the figures and the discussion are. The numbers in brackets inside a
+box, such as (\bk{linear-maps:thm:rank-nullity}), and those of the exercises,
+such as \exr{vector-spaces:exr:union}, are also numbers of the book.
 
 \paragraph{Stars.} Each item carries from zero to three stars.
 \begin{tight}
@@ -49,10 +54,19 @@ book and in the exercises, then adjusted by hand and against how many
 standard textbooks on the subject, English and French (Licence, classes
 pr\'eparatoires, graduate and agr\'egation texts), state it.
 
-\paragraph{Boxes.} Green: definitions. Blue: results. Purple: methods,
-as numbered steps. Light blue: proofs to know, as their idea in a few
-lines. Orange: classic examples and counterexamples. Red: pitfalls.
-Grey: typical exercises, with what each one trains.
+\paragraph{Boxes.} Green: definitions. Blue: results; a short definition
+that serves one result stands in the box of this result. Purple: methods, as
+numbered steps. Light blue: proofs to know, as their idea in a few lines.
+Orange: classic examples and counterexamples. Red: pitfalls. Grey: typical
+exercises, with what each one shows.
+
+\paragraph{Conventions.} $\N=\{1,2,3,\dots\}$, and $\log$ is the natural
+logarithm. $\F$ is a field; in Chapters~\ref*{book-ch:inner}
+to~\ref*{book-ch:svd}, on inner products, the field is $\K=\R$ or $\K=\C$, and
+an inner product is linear in its first variable. A vector of $\F^n$ is a
+tuple, such as $(3,1)$, and $e_1,\dots,e_n$ are the standard basis vectors
+of $\F^n$. In a product with a matrix, the letter of a vector of $\F^n$ stands
+for its column.
 
 \paragraph{How to revise.} Read a chapter, cover each box and restate
 it; redo the starred exercises; for a \stars{3} item, explain to

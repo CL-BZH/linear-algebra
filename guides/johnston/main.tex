@@ -19,12 +19,19 @@
 % An exercise of Johnston solved here, restated in our words:
 %   \begin{joexercise}{1.1.6}{Title} ... \end{joexercise}
 %   \solutionhead ...
-\newtcolorbox{joexercise}[2]{bookbox=bookdef,
+% The box is not split between two pages, and at least the first lines of
+% the solution stay on its page.
+\newtcolorbox{joexercise}[2]{bookbox=bookdef, unbreakable,
+  after={\par\nopagebreak},
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
-\newcommand{\solutionhead}{\par\Needspace{5\baselineskip}\smallskip\noindent
-  \textbf{Solution.}\ }
-% The parts of an exercise: \jpart{b} opens part (b) in a new paragraph.
-\newcommand{\jpart}[1]{\par\noindent\textbf{(#1)}\enspace}
+\BeforeBeginEnvironment{joexercise}{\Needspace{10\baselineskip}}
+\newif\ifsolutionstart
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\
+  \global\solutionstarttrue}
+% The parts of an exercise: \jpart{b} opens part (b) in a new paragraph. The
+% first one stays on the page of the word "Solution".
+\newcommand{\jpart}[1]{\par\ifsolutionstart\nobreak
+  \global\solutionstartfalse\fi\noindent\textbf{(#1)}\enspace}
 % The exercises Johnston solves himself, listed at the start of a section.
 \newcommand{\solvedbyjohnston}[2]{\par\noindent\textbf{Solved in
   Johnston's Appendix~C (page~#1):} #2.\par\medskip}

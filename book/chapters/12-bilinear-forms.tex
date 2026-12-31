@@ -212,8 +212,7 @@ $A_{ij}=-A_{ji}$, then, grouping the terms $(i,j)$ and $(j,i)$,
 \emph{Change of basis.} Let $\tilde x=\coord u{\widetilde{\mathcal B}}$ and
 $\tilde y=\coord v{\widetilde{\mathcal B}}$. The coordinates in the two
 bases are related by $x=P\tilde x$ and $y=P\tilde y$
-(\cref{linear-maps:def:change} and \cref{linear-maps:prop:coordinates} for
-the identity map), so
+(\cref{linear-maps:prop:change-coordinates}), so
 \[
   \beta(u,v)=x\tp Ay=(P\tilde x)\tp A(P\tilde y)
   =\tilde x\tp(P\tp AP)\tilde y.
@@ -360,6 +359,7 @@ $\beta(v,u)=\pm\beta(u,v)$. For other forms the two can differ: for
 $\beta(x,y)=x_1y_2$ on $\F^2$, $\beta(x,y)=0$ for all $y$ means $x_1=0$,
 whereas $\beta(y,x)=y_1x_2=0$ for all $y$ means $x_2=0$.
 
+\Needspace{12\baselineskip}
 \begin{proposition}[Non-degeneracy]
 \label{forms:prop:nondegenerate}
 Let $\mathcal B=(v_1,\dots,v_n)$ be a basis of $V$ and $\beta\in\Bil(V)$. The
@@ -367,9 +367,13 @@ matrix of $\beta^\flat$ in $\mathcal B$ and its dual
 basis $\varphi_1,\dots,\varphi_n$ of $\dual V$ is $\mat{\beta;\mathcal
 B}\tp$.
 
-So the dimension of the radical of $\beta$ is $n-\rank\beta$, and
-the following are equivalent: (a) $\beta$ is non-degenerate; (b) the radical
-of $\beta$ is $\{0\}$; (c) $\beta^\flat$ is an isomorphism.
+So the dimension of the radical of $\beta$ is $n-\rank\beta$, and the
+following are equivalent:
+\begin{enumerate}
+  \item $\beta$ is non-degenerate;
+  \item the radical of $\beta$ is $\{0\}$;
+  \item $\beta^\flat$ is an isomorphism.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -390,9 +394,9 @@ $n-\rank A\tp=n-\rank A$ (\cref{linear-maps:thm:rank-nullity,%
 linear-maps:thm:row-column}), that is, $n-\rank\beta$.
 
 \emph{The equivalences.} $\beta$ is non-degenerate if and only if
-$\rank\beta=n$, that is, if and only if the radical has dimension $0$: (a)
-and (b) are equivalent. The radical is $\Ker\beta^\flat$; so (b) says that
-$\beta^\flat$ is injective, which is equivalent to (c) because
+$\rank\beta=n$, that is, if and only if the radical has dimension $0$: (i)
+and (ii) are equivalent. The radical is $\Ker\beta^\flat$; so (ii) says that
+$\beta^\flat$ is injective, which is equivalent to (iii) because
 $\dim\dual V=\dim V$ (\cref{linear-maps:cor:rank-nullity}(iv)).
 \end{proof}
 
@@ -432,6 +436,7 @@ The square of the norm, $\norm v^2=\inner vv$, is obtained from the inner
 product by giving it the same vector twice. The same can be done with every
 bilinear form.
 
+\Needspace{10\baselineskip}
 \begin{definition}[Quadratic form]
 \label{forms:def:quadratic}
 The \emph{quadratic form} of $\beta\in\Bil(V)$ is the function
@@ -710,7 +715,8 @@ negative entries are the same in every $\beta$-orthogonal basis.
 
 \begin{theorem}[Sylvester's law of inertia]
 \label{forms:thm:sylvester}
-Let $\beta$ be a symmetric bilinear form on a real space $V$. In every
+Let $\beta$ be a symmetric bilinear form on a real space $V$, with quadratic
+form $q$. In every
 $\beta$-orthogonal basis, the number $p$ of vectors with $q(v)>0$, the
 number $m$ with $q(v)<0$ and the number $z$ with $q(v)=0$ are the same.
 The triple $(p,m,z)$ is the \emph{signature} (or inertia) of $\beta$.
@@ -731,10 +737,10 @@ $\beta(v_i,v_j)=0$ for $i\ne j$,
   q\Bigl(\sum_ix_iv_i\Bigr)=\sum_{i,j}x_ix_j\beta(v_i,v_j)
   =\sum_ix_i^2q(v_i)
 \]
-for all real $x_i$. On $P=\spn(v_1,\dots,v_p)$ this gives
+for all real $x_i$. On $L=\spn(v_1,\dots,v_p)$ this gives
 $q\bigl(\sum_{i\le p}x_iv_i\bigr)=\sum_{i\le p}x_i^2q(v_i)$, a sum of
 terms $\ge0$, which is $>0$ unless all $x_i=0$. So $q$ is positive
-definite on $P$, and $\dim P=p$.
+definite on $L$, and $\dim L=p$.
 
 \emph{Step 2: none is larger.} Let $U$ be a subspace on which $q$ is
 positive definite, and $N=\spn(v_{p+1},\dots,v_n)$, of dimension $n-p$.
@@ -1110,15 +1116,15 @@ $\omega(y,x)=-5$.}
 
 \begin{theorem}[Symplectic basis]
 \label{forms:thm:symplectic}
-Let $\omega$ be a non-degenerate alternating form on $V$. Then $n=2m$ is
-even, and $V$ has a basis $e_1,\dots,e_m,f_1,\dots,f_m$ with
+Let $\omega$ be a non-degenerate alternating form on $V$. Then $n=2s$ is
+even, and $V$ has a basis $e_1,\dots,e_s,f_1,\dots,f_s$ with
 \[
   \omega(e_i,f_j)=\delta_{ij},\qquad\omega(e_i,e_j)=\omega(f_i,f_j)=0
-  \qquad(i,j=1,\dots,m).
+  \qquad(i,j=1,\dots,s).
 \]
 Such a basis is called a \emph{symplectic basis}. In this basis the matrix
 of $\omega$ is
-$J=\begin{bsmallmatrix}0&I_m\\-I_m&0\end{bsmallmatrix}$.
+$J=\begin{bsmallmatrix}0&I_s\\-I_s&0\end{bsmallmatrix}$.
 \end{theorem}
 
 \begin{proof}
@@ -1131,8 +1137,8 @@ impossible, since an alternating form on a line is $0$
 
 Let $n\ge2$.
 
-\emph{Step 1: a hyperbolic pair.} Take $e_1\ne0$. As $\omega$ is
-non-degenerate, its radical is $\{0\}$
+\emph{Step 1: two vectors $e_1,f_1$ with $\omega(e_1,f_1)=1$.} Take $e_1\ne0$.
+As $\omega$ is non-degenerate, its radical is $\{0\}$
 (\cref{forms:prop:nondegenerate}), so $e_1$ is not in the radical:
 there is $w$ with $\omega(e_1,w)\ne0$. Put $f_1=w/\omega(e_1,w)$; then
 $\omega(e_1,f_1)=1$ and, by antisymmetry, $\omega(f_1,e_1)=-1$. The
@@ -1167,9 +1173,9 @@ So $x$ is in the radical of $\omega$, and $x=0$. Therefore, by
 in the space $W$, the restriction is non-degenerate.
 
 \emph{Step 4: induction.} By the induction hypothesis
-(as $\dim W=n-2<n$), $\dim W$ is even, $n-2=2(m-1)$ for an integer
-$m\ge1$, and $W$ has a symplectic
-basis $e_2,\dots,e_m,f_2,\dots,f_m$; so $n=2m$. Adding $e_1,f_1$ gives
+(as $\dim W=n-2<n$), $\dim W$ is even, $n-2=2(s-1)$ for an integer
+$s\ge1$, and $W$ has a symplectic
+basis $e_2,\dots,e_s,f_2,\dots,f_s$; so $n=2s$. Adding $e_1,f_1$ gives
 a basis of $V$, because $V=\spn(e_1,f_1)\oplus W$.
 
 This basis is symplectic. First, $\omega(e_1,f_1)=1$ by Step~1. For $j\ge2$ the
@@ -1182,10 +1188,10 @@ The other relations are those of the symplectic basis of $W$.
 \end{proof}
 
 The matrix $J$ is read off the relations, with the basis ordered
-$e_1,\dots,e_m,f_1,\dots,f_m$: the block of the entries
-$\omega(e_i,f_j)=\delta_{ij}$ is $I_m$, the block of the entries
-$\omega(f_i,e_j)=-\omega(e_j,f_i)=-\delta_{ij}$ is $-I_m$, and the two
-other blocks are $0$. For $m=1$, $J$ is the matrix of the determinant
+$e_1,\dots,e_s,f_1,\dots,f_s$: the block of the entries
+$\omega(e_i,f_j)=\delta_{ij}$ is $I_s$, the block of the entries
+$\omega(f_i,e_j)=-\omega(e_j,f_i)=-\delta_{ij}$ is $-I_s$, and the two
+other blocks are $0$. For $s=1$, $J$ is the matrix of the determinant
 form on $\F^2$.
 
 \begin{example}[A symplectic basis of $\R^4$]
@@ -1226,13 +1232,13 @@ $r=\rank\omega$.
 \begin{enumerate}
   \item If $W$ is a complement of $R$ in $V$, the restriction of $\omega$ to
         $W$ is non-degenerate.
-  \item The rank $r=2m$ is even, and $V$ has a basis
-        $e_1,\dots,e_m,f_1,\dots,f_m,g_1,\dots,g_{n-2m}$ in which
+  \item The rank $r=2s$ is even, and $V$ has a basis
+        $e_1,\dots,e_s,f_1,\dots,f_s,g_1,\dots,g_{n-2s}$ in which
         $\omega(e_i,f_j)=\delta_{ij}$,
         $\omega(e_i,e_j)=\omega(f_i,f_j)=0$, and the vectors $g_k$ form a
         basis of $R$. The matrix of $\omega$ in this basis is
         $\begin{bsmallmatrix}J&0\\0&0\end{bsmallmatrix}$, with $J$ of size
-        $2m$.
+        $2s$.
   \item Let $A,C\in\Fmn nn$ be matrices of alternating forms, that is,
         $A\tp=-A$, $C\tp=-C$, with zeros on the diagonals. Then $A$ and $C$
         are congruent if and only if they have the same rank.
@@ -1249,18 +1255,18 @@ radical of the restriction is $\{0\}$; therefore, by
 non-degenerate.
 
 (ii) Let $W$ be a complement of $R$ (\cref{dimension:prop:complement}). By (i)
-and \cref{forms:thm:symplectic}, $\dim W=2m$ is even, and $W$ has a symplectic
-basis $e_1,\dots,e_m,f_1,\dots,f_m$. By \cref{forms:prop:nondegenerate},
-$\dim R=n-r$; so $r=n-\dim R=\dim W=2m$. Add a basis $g_1,\dots,g_{n-2m}$ of
+and \cref{forms:thm:symplectic}, $\dim W=2s$ is even, and $W$ has a symplectic
+basis $e_1,\dots,e_s,f_1,\dots,f_s$. By \cref{forms:prop:nondegenerate},
+$\dim R=n-r$; so $r=n-\dim R=\dim W=2s$. Add a basis $g_1,\dots,g_{n-2s}$ of
 $R$: this gives a basis of $V=W\oplus R$. The values $\omega(g_k,v)$ are $0$
 for all $v\in V$, and so are the values $\omega(v,g_k)=-\omega(g_k,v)$. This
 gives the zero blocks of the matrix.
 
 (iii) Two congruent matrices have the same rank
-(\cref{forms:lem:congruent-rank}). Conversely, let $\rank A=\rank C=2m$. By
+(\cref{forms:lem:congruent-rank}). Conversely, let $\rank A=\rank C=2s$. By
 (ii) for the forms $x\tp Ay$ and $x\tp Cy$ on $\F^n$, and by
 \cref{forms:prop:congruent}(ii), $A$ and $C$ are both congruent to
-$\begin{bsmallmatrix}J&0\\0&0\end{bsmallmatrix}$ with $J$ of size $2m$; so they
+$\begin{bsmallmatrix}J&0\\0&0\end{bsmallmatrix}$ with $J$ of size $2s$; so they
 are congruent to each other.
 \end{proof}
 
@@ -1277,11 +1283,11 @@ $e=(1,0,0)$ and $f=(0,1,0)$, $\omega(e,f)=1$; the matrix of $\omega$ in the
 basis $e,f,g$ is $\begin{bsmallmatrix}0&1&0\\-1&0&0\\0&0&0\end{bsmallmatrix}$.
 
 The most important example is the \emph{standard symplectic form} of
-$\R^{2m}$, $\omega(x,y)=x\tp Jy$. In Hamiltonian mechanics the first $m$
-coordinates of a vector $x$ are positions, written $q_1(x),\dots,q_m(x)$, and
-the last $m$ are momenta, written $p_1(x),\dots,p_m(x)$. In this notation
+$\R^{2s}$, $\omega(x,y)=x\tp Jy$. In Hamiltonian mechanics the first $s$
+coordinates of a vector $x$ are positions, written $q_1(x),\dots,q_s(x)$, and
+the last $s$ are momenta, written $p_1(x),\dots,p_s(x)$. In this notation
 \[
-  \omega(x,y)=\sum_{i=1}^m\bigl(q_i(x)p_i(y)-p_i(x)q_i(y)\bigr).
+  \omega(x,y)=\sum_{i=1}^s\bigl(q_i(x)p_i(y)-p_i(x)q_i(y)\bigr).
 \]
 This is the sum over $i$ of the oriented
 areas (as in \cref{forms:fig:area}) of the parallelograms on the projections of

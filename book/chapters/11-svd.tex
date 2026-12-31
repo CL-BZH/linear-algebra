@@ -1352,11 +1352,11 @@ of $U$).
 
 \begin{proof}
 Here $v_1,\dots,v_n$ is an orthonormal basis of $\R^n$ (its vectors have
-the columns of $V$). Let $\rho=\rank X$; so $s_j=0$ for $j>\rho$.
+the columns of $V$). Let $r=\rank X$; so $s_j=0$ for $j>r$.
 
-(i) By \cref{svd:thm:svd}, $Xw=\sum_{j\le\rho}s_j\inner w{v_j}u_j$, so
+(i) By \cref{svd:thm:svd}, $Xw=\sum_{j\le r}s_j\inner w{v_j}u_j$, so
 $\norm{Xw}^2=\sum_{j\le n}s_j^2\inner w{v_j}^2$
-(\cref{inner:prop:orthonormal}(i); the terms with $j>\rho$ are $0$).
+(\cref{inner:prop:orthonormal}(i); the terms with $j>r$ are $0$).
 
 Let $\norm w=1$ and
 $w\perp v_1,\dots,v_{k-1}$. The terms with $j<k$ vanish, and
@@ -1391,8 +1391,8 @@ matrix is the sum of the squares of all its entries, which we add row by row:
 
 \emph{Step 2: the lower bound.} The matrix $XQQ\tp$ has rank at most
 $k$: its image is contained in the image of $XQ$, a matrix with $k$
-columns. If $k<\rho$, \cref{svd:thm:eckart-young} gives
-$\norm{X-XQQ\tp}_F^2\ge\sum_{j>k}s_j^2$. If $k\ge\rho$, then
+columns. If $k<r$, \cref{svd:thm:eckart-young} gives
+$\norm{X-XQQ\tp}_F^2\ge\sum_{j>k}s_j^2$. If $k\ge r$, then
 $\sum_{j>k}s_j^2=0$, and the bound holds because a squared norm is $\ge0$.
 
 \emph{Step 3: the bound is attained.} Let $L=\spn(v_1,\dots,v_k)$ and
@@ -1400,15 +1400,15 @@ $Q$ the matrix whose columns are those of $v_1,\dots,v_k$. The vector
 $QQ\tp v_j=P_Lv_j$
 is $v_j$ for $j\le k$ and $0$ for $j>k$. So
 $v_j\tp QQ\tp=(QQ\tp v_j)\tp$ is $v_j\tp$ for $j\le k$ and $0$ for
-$j>k$. With $X=\sum_{j\le\rho}s_ju_jv_j\tp$, the sums below being over
-$j\le\rho$,
+$j>k$. With $X=\sum_{j\le r}s_ju_jv_j\tp$, the sums below being over
+$j\le r$,
 \[
   XQQ\tp=\sum_js_ju_jv_j\tp QQ\tp=\sum_{j\le k}s_ju_jv_j\tp,\qquad
   X-XQQ\tp=\sum_{j>k}s_ju_jv_j\tp.
 \]
-If $k<\rho$, $XQQ\tp$ is the truncated SVD of $X$, and
+If $k<r$, $XQQ\tp$ is the truncated SVD of $X$, and
 $\norm{X-XQQ\tp}_F^2=\sum_{j>k}s_j^2$ by \eqref{svd:eq:truncation-error}.
-If $k\ge\rho$, $X-XQQ\tp=0$, and $\sum_{j>k}s_j^2=0$ too.
+If $k\ge r$, $X-XQQ\tp=0$, and $\sum_{j>k}s_j^2=0$ too.
 \end{proof}
 
 Part (ii) compares subspaces, which all pass through the origin, for the
@@ -1684,6 +1684,7 @@ $\Sigma\Sigma^+$ and $\Sigma^+\Sigma$; or use the two projections of
 \cref{svd:thm:pinv}.}
 \end{exercise}
 
+\Needspace{13\baselineskip}
 \begin{exercise}[Best rank-one approximation]
 \label{svd:exr:rank-one}
 Find the truncated SVD $A_1$ of

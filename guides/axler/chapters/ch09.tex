@@ -13,16 +13,16 @@ Topic & Axler & The book \\
 \midrule
 bilinear forms and their matrices & 9.1--9.8 &
   Definitions~\bookref{forms:def:bilinear}, \bookref{forms:def:matrix};
-  Proposition~\bookref{forms:prop:matrix} \\
+  Propositions~\bookref{forms:prop:matrix}, \bookref{forms:prop:congruent} \\
 symmetric forms, diagonalisation & 9.9--9.13 &
-  Theorem~\bookref{forms:thm:diagonalise},
+  Theorem~\bookref{forms:thm:diagonalise}; proof of
   Corollary~\bookref{forms:cor:eigen-signature} \\
-alternating bilinear forms & 9.14--9.16 &
-  Theorem~\bookref{forms:thm:symplectic} \\
+alternating bilinear forms & 9.14--9.17 &
+  Proposition~\bookref{forms:prop:alternating} \\
 quadratic forms & 9.18--9.23 &
   Definition~\bookref{forms:def:quadratic},
   Proposition~\bookref{forms:prop:polarisation} \\
-multilinear and alternating forms & 9.24--9.39 &
+multilinear and alternating forms & 9.24--9.30, 9.36--9.39 &
   Definition~\bookref{determinants:def:alternating},
   Lemma~\bookref{determinants:lem:alternating},
   Theorem~\bookref{determinants:thm:line} \\
@@ -34,16 +34,22 @@ determinants & 9.40--9.57 &
   Theorems~\bookref{determinants:thm:properties},
   \bookref{determinants:thm:leibniz};
   Corollary~\bookref{determinants:cor:consequences} \\
-$\abs{\det T}$ and volume & 9.58--9.61 &
+$\abs{\det T}$, singular values and volume & 9.58--9.61 &
+  Exercise~\bookref{svd:exr:det},
   Theorem~\bookref{determinants:thm:volume} \\
-characteristic polynomial, Hadamard, Vandermonde & 9.62--9.67 &
+characteristic polynomial, Cayley--Hamilton & 9.62--9.65 &
   Definition~\bookref{eigen:def:characteristic},
+  Theorem~\bookref{triangular:thm:cayley-hamilton},
+  Proposition~\bookref{jordan:prop:trace-eigen} \\
+Hadamard's inequality & 9.66 & not in the book \\
+Vandermonde determinant & 9.67 &
   Theorem~\bookref{determinants:thm:vandermonde} \\
-tensor products & 9.68--9.92 &
+tensor product of two spaces & 9.68--9.79 &
   Definition~\bookref{tensor:def:tensor-product},
-  Theorems~\bookref{tensor:thm:exists}, \bookref{tensor:thm:basis};
-  Propositions~\bookref{tensor:prop:maps},
-  \bookref{tensor:prop:associative} \\
+  Theorems~\bookref{tensor:thm:exists}, \bookref{tensor:thm:basis} \\
+tensor product of inner product spaces & 9.80--9.83 & not in the book \\
+tensor product of several spaces & 9.84--9.92 &
+  Theorem~\bookref{tensor:thm:several} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -52,406 +58,1342 @@ tensor products & 9.68--9.92 &
 \section{What Axler does differently}
 % =====================================================================
 
-\paragraph{Determinants last, by the same route.} Both texts define
-$\det T$ through the one-dimensional space of alternating $n$-linear forms
-(Axler 9.41, Definition~\bookref{determinants:def:det}). Axler does it
-in his last chapter, after the spectral theory, and recovers the
-characteristic polynomial as $\det(z\id-T)$ (9.62). The book does it in
-Chapter~\bookref{ch:determinants} and uses it to define the characteristic
-polynomial (Definition~\bookref{eigen:def:characteristic}).
+\paragraph{Determinants last, by the same route.} Both texts define $\det T$
+through the one-dimensional space of alternating $n$-linear forms, $n=\dim V$
+(Axler 9.41, the book's Definition~\bookref{determinants:def:det}).
 
-\paragraph{Two constructions of $V\otimes W$.} Axler defines
-$V\otimes W$ as the space of bilinear forms on $V'\times W'$ (9.71) and
-then proves the universal property (9.79). The book defines the tensor
-product by the universal property
-(Definition~\bookref{tensor:def:tensor-product}), proves uniqueness, and
-constructs it (Theorem~\bookref{tensor:thm:exists}). Any construction
-satisfying the universal property is isomorphic to any other, so the
-results agree.
+Axler does it in his last chapter, after the spectral theory. For $\F=\C$ he
+shows that $\det(z\id-T)$ is the characteristic polynomial that he already has
+(9.62); then he takes this formula as the definition for $\F=\R$ and $\F=\C$
+(9.63).
 
-\paragraph{Hadamard's inequality.} Axler proves
-$\abs{\det A}\le\prod\norm{a_k}$ (9.66) from the QR factorisation. The
-book does not state it; Exercise~9C.18 below gives the proof and the case
-of equality.
+The book does it in \bookch{ch:determinants} and uses it to define the
+characteristic polynomial, over any field
+(Definition~\bookref{eigen:def:characteristic}).
+
+\paragraph{Permutations.} For Axler a permutation is a list $(j_1,\dots,j_m)$
+that contains each of the numbers $1,\dots,m$ once (9.31). In the book it is a
+bijection $\sigma$ of $\{1,\dots,m\}$, written as the list
+$(\sigma(1),\dots,\sigma(m))$. The sign is the same.
+
+\paragraph{Two constructions of $V\otimes W$.} Axler defines $V\otimes W$ as the
+space of the bilinear functionals on $V'\times W'$ (9.71), and then proves the
+universal property (9.79). This works for finite-dimensional spaces.
+
+The book defines the tensor product by the universal property
+(Definition~\bookref{tensor:def:tensor-product}) and then constructs one,
+without restriction on the dimensions (Theorem~\bookref{tensor:thm:exists}). Two
+spaces with the universal property are isomorphic, by an isomorphism that sends
+$v\otimes w$ to $v\otimes w$. So the results agree.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Symmetric is not Hermitian]
-Over $\C$, a symmetric matrix ($A\tp=A$) need not be diagonalisable, let
-alone by a unitary matrix (Exercise~9A.7). The spectral theorem concerns
-$A^*=A$.
+\begin{pitfall}[Symmetric is not self-adjoint over $\C$]
+Over $\C$ a symmetric matrix ($A\tp=A$) need not be diagonalisable. The matrix
+$\begin{bsmallmatrix}1&i\\i&-1\end{bsmallmatrix}$ is not $0$ and has the square
+$0$ (Exercise~9A.7). The spectral theorem is about $A^*=A$.
 \end{pitfall}
 
-\begin{pitfall}[Statements that depend on the dimension]
-Several 9C exercises are true in dimension $1$ and false from dimension
-$2$ on (for instance $\det(S+T)=\det S+\det T$).
+\begin{pitfall}[Two changes of basis]
+The matrix of a bilinear form changes by $A=C\tp BC$ (9.7), the matrix of an
+operator by $A=C^{-1}BC$ (3.84). The two agree if $C$ is a real unitary matrix,
+not in general.
+\end{pitfall}
+
+\begin{pitfall}[An element of $V\otimes W$ is a sum of products]
+Not every element of $V\otimes W$ has the form $v\otimes w$ (Exercise~9D.4), and
+different sums can give the same element. So a linear map on $V\otimes W$ is not
+defined by a formula for $v\otimes w$ alone: use 9.79, with a \emph{bilinear}
+map.
+\end{pitfall}
+
+\begin{pitfall}[Small slips in the text]
+\emph{Proof of 9.13}: in ``$C^{-1}TC$'' and ``$C\tp TC$'' the middle factor is
+the matrix $B$ of $T$.
+
+\emph{After 9.57}: the references for the row operations are 9.57(b), (c) and
+(e), not 9.48(b), (c) and (e).
+
+\emph{Exercise 9C.11}, remark: read ``$\det T\ne0$, then $T$ has a square
+root''.
+
+\emph{After 9.75}: ``Every element of $V\times W$'' is every element of
+$V\otimes W$. In the proof of 9.80 the inner product is on $V\otimes W$ too.
+
+\emph{Proof of 9.83}: with $j,M\in\{1,\dots,m\}$ and $k,N\in\{1,\dots,n\}$ the
+second vector is $e_M\otimes f_N$, not $e_N\otimes f_M$.
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+As in Axler's Chapter~9, $\F$ is $\R$ or $\C$, and $V$ and $W$ are non-zero
+finite-dimensional vector spaces over $\F$. We write $n=\dim V$, except where an
+exercise uses the letter $n$ for something else.
+
 \subsection*{Section 9A}
 
-\begin{axexercise}{9A.1--9A.2}{}
-A bilinear form on $\F$ is $cxy$. On $V$ of dimension $n$,
-$\beta(u,v)=\sum_{k=1}^n\varphi_k(u)\tau_k(v)$ for some linear forms.
+\begin{axexercise}{9A.1}{Bilinear forms on $\F$}
+Prove that if $\beta$ is a bilinear form on $\F$, then there is $c\in\F$ with
+$\beta(x,y)=cxy$ for all $x,y\in\F$.
 \end{axexercise}
 \solutionhead
-$\beta(x,y)=xy\beta(1,1)$. On $V$, take a basis $v_k$ with dual basis
-$\varphi_k$: $u=\sum\varphi_k(u)v_k$, so $\beta(u,v)=
-\sum_k\varphi_k(u)\beta(v_k,v)$, and $\tau_k=\beta(v_k,\cdot)$.
+Let $c=\beta(1,1)$. For $x,y\in\F$, linearity in the first slot and then in the
+second one give
+\[
+  \beta(x,y)=\beta(x\cdot1,\,y\cdot1)=x\,\beta(1,\,y\cdot1)=xy\,\beta(1,1)=cxy .
+\]
 
-\begin{axexercise}{9A.3}{}
-A bilinear form that is linear on $V\times V$ is $0$.
+\begin{axexercise}{9A.2}{A sum of products of functionals}
+Let $n=\dim V$ and let $\beta$ be a bilinear form on $V$. Prove that there are
+$\varphi_1,\dots,\varphi_n,\tau_1,\dots,\tau_n\in V'$ with
+\[
+  \beta(u,v)=\varphi_1(u)\,\tau_1(v)+\dots+\varphi_n(u)\,\tau_n(v)
+  \qquad\text{for all }u,v\in V .
+\]
 \end{axexercise}
 \solutionhead
-$\beta(u,v)=\beta\bigl((u,0)+(0,v)\bigr)=\beta(u,0)+\beta(0,v)=0$.
+Let $e_1,\dots,e_n$ be a basis of $V$ and $\varphi_1,\dots,\varphi_n$ its dual
+basis, so that $u=\varphi_1(u)e_1+\dots+\varphi_n(u)e_n$ for every $u\in V$
+(Axler 3.114). For each $k$ let $\tau_k(v)=\beta(e_k,v)$. Since $\beta$ is
+linear in the second slot, $\tau_k\in V'$.
 
-\begin{axexercise}{9A.4--9A.5}{}
-On a real inner product space every bilinear form is
-$\beta(u,v)=\inner u{Tv}$ for a unique $T$; $\beta$ is an inner product
-iff $T$ is positive and invertible.
+By linearity in the first slot,
+\[
+  \beta(u,v)=\beta\Bigl(\sum_{k=1}^n\varphi_k(u)e_k,\ v\Bigr)
+  =\sum_{k=1}^n\varphi_k(u)\,\beta(e_k,v)=\sum_{k=1}^n\varphi_k(u)\,\tau_k(v).
+\]
+
+\begin{axexercise}{9A.3}{Bilinear and linear}
+Let $\beta\colon V\times V\to\F$ be a bilinear form on $V$ and also a linear
+functional on $V\times V$. Prove that $\beta=0$.
 \end{axexercise}
 \solutionhead
-For fixed $v$, $u\mapsto\beta(u,v)$ is linear, so by Riesz it is
-$\inner u{Tv}$ for a unique vector $Tv$; uniqueness makes $T$ linear.
-$\beta$ is symmetric iff $\inner u{Tv}=\inner v{Tu}=\inner{Tu}v$ for all
-$u$, $v$, iff $T$ is self-adjoint. Then $\beta(u,v)=\inner{Tu}v$, and
-7C.23 applies.
+Let $u,v\in V$. In the space $V\times V$ we have $(u,v)=(u,0)+(0,v)$. Since
+$\beta$ is a linear functional on $V\times V$,
+\[
+  \beta(u,v)=\beta(u,0)+\beta(0,v).
+\]
+Since $\beta$ is linear in each slot, $\beta(u,0)=0$ and $\beta(0,v)=0$.
+Therefore $\beta(u,v)=0$.
+
+\begin{axexercise}{9A.4}{Bilinear forms and operators}
+Let $V$ be a real inner product space and $\beta$ a bilinear form on $V$. Show
+that there is a unique operator $T\in\Lin(V)$ with $\beta(u,v)=\inner u{Tv}$ for
+all $u,v\in V$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: the vector $Tv$.} Fix $v\in V$. The function $u\mapsto\beta(u,v)$
+is a linear functional on $V$. By Riesz's theorem (Axler 6.42) there is exactly
+one vector, which we call $Tv$, with $\beta(u,v)=\inner u{Tv}$ for all $u\in V$.
+In particular there is at most one operator $T$ as required.
+
+\emph{Step 2: $T$ is linear.} Let $v,w\in V$ and $a\in\R$. For all $u\in V$,
+\[
+  \inner u{T(av+w)}=\beta(u,av+w)=a\beta(u,v)+\beta(u,w)=\inner u{a\,Tv+Tw} ;
+\]
+the last step uses that $a$ is real. By the uniqueness in Step~1,
+$T(av+w)=a\,Tv+Tw$.
+
+\begin{axexercise}{9A.5}{Which bilinear forms are inner products}
+Let $\beta$ be a bilinear form on a real inner product space $V$, and let $T$ be
+the unique operator on $V$ with $\beta(u,v)=\inner u{Tv}$ for all $u,v\in V$
+(Exercise~9A.4). Show that $\beta$ is an inner product on $V$ if and only if $T$
+is an invertible positive operator on $V$.
+\end{axexercise}
+\solutionhead
+A bilinear form on a real space is an inner product if and only if it is
+symmetric and $\beta(v,v)>0$ for every $v\ne0$.
+
+\emph{Symmetry.} We have $\beta(v,u)=\inner v{Tu}=\inner{Tu}v$, because $V$ is
+real. So $\beta$ is symmetric if and only if $\inner u{Tv}=\inner{Tu}v$ for all
+$u,v\in V$; that is, if and only if $T$ is self-adjoint.
+
+\emph{Positivity.} We have $\beta(v,v)=\inner v{Tv}=\inner{Tv}v$. For a
+self-adjoint $T$, $\inner{Tv}v>0$ for every $v\ne0$ if and only if $T$ is
+positive and invertible (Axler 7.61).
+
+Therefore $\beta$ is an inner product if and only if $T$ is a positive
+invertible operator.
 
 \begin{axexercise}{9A.6}{}
-Prove or refute: $\{v:\rho(v,v)=0\}$ is a subspace for $\rho$ symmetric.
+Prove or give a counterexample: if $\rho$ is a symmetric bilinear form on $V$,
+then $\{v\in V:\rho(v,v)=0\}$ is a subspace of $V$.
 \end{axexercise}
 \solutionhead
-False: $\rho(x,y)=x_1y_1-x_2y_2$ on $\R^2$ vanishes on $(1,1)$ and
-$(1,-1)$ but $\rho\bigl((2,0),(2,0)\bigr)=4$.
+The statement is false. On $\F^2$ let $\rho(x,y)=x_1y_1-x_2y_2$, a symmetric
+bilinear form. Then
+\[
+  \rho\bigl((1,1),(1,1)\bigr)=0,\qquad\rho\bigl((1,-1),(1,-1)\bigr)=0,\qquad
+  \rho\bigl((2,0),(2,0)\bigr)=4\ne0 .
+\]
+The vectors $(1,1)$ and $(1,-1)$ are in the set, but their sum $(2,0)$ is not.
 
-\begin{axexercise}{9A.7}{}
-Why the proof of 9.13 fails over $\C$.
+\begin{axexercise}{9A.7}{The proof of 9.13 over $\C$}
+Explain why the proof of Axler 9.13 (a symmetric bilinear form on a real inner
+product space has a diagonal matrix in some orthonormal basis) fails if the
+hypothesis $\F=\R$ is dropped.
 \end{axexercise}
 \solutionhead
-The proof turns the symmetric matrix $B$ of $\rho$ into a self-adjoint
-operator. Over $\C$, $B\tp=B$ does not give $B^*=B$, so the spectral
-theorem does not apply; and the change of basis acts on bilinear forms
-by $C\tp BC$, which equals $C^{-1}BC$ for real orthogonal $C$ but not for
-complex unitary $C$. The matrix $\begin{bsmallmatrix}1&i\\i&-1
-\end{bsmallmatrix}$ is symmetric and non-zero with square $0$, so it is
-not even diagonalisable.
+Let $f_1,\dots,f_n$ be an orthonormal basis of $V$ and $B$ the matrix of the
+symmetric form $\rho$ in this basis; so $B\tp=B$. The proof uses real numbers at
+two places.
 
-\begin{axexercise}{9A.8}{}
-$\dim V^{(2)}_{\mathrm{sym}}$ and $\dim V^{(2)}_{\mathrm{alt}}$.
-\end{axexercise}
-\solutionhead
-In a basis they are the symmetric matrices, $\frac{n(n+1)}2$, and the
-skew-symmetric matrices (zero diagonal, as $2\ne0$), $\frac{n(n-1)}2$.
+\emph{First place.} The proof takes the operator $T$ with the matrix $B$ and
+says that $T$ is self-adjoint. The matrix of $T^*$ is $B^*$, the transpose of
+$B$ with conjugated entries. For real entries $B^*=B\tp=B$. For complex entries
+$B\tp=B$ does not give $B^*=B$, and the spectral theorem cannot be applied.
 
-\begin{axexercise}{9A.9--9A.10}{}
-On $V=\{p\in\Poly_n(\R):p(0)=p(1)\}$, $\alpha(p,q)=\int_0^1pq'$ is
-alternating; with also $p'(0)=p'(1)$, $\rho(p,q)=\int_0^1pq''$ is
-symmetric.
+\emph{Second place.} The proof uses $C\tp=C^{-1}$ for the change of basis
+between two orthonormal bases. For a complex unitary matrix, $C^{-1}=C^*$, which
+is not $C\tp$ in general.
+
+\emph{An example.} On $\C^2$ let
+\[
+  \rho(x,y)=x_1y_1+i\,x_1y_2+i\,x_2y_1-x_2y_2,\qquad
+  B=\begin{bmatrix}1&i\\i&-1\end{bmatrix}.
+\]
+Then $B^2=0$ and $B\ne0$. If $T$ had a diagonal matrix $D$ in some basis, then
+$D^2=0$, so $D=0$ and $T=0$. So $T$ is not even diagonalisable.
+
+\emph{The statement itself.} Only the proof fails. In the example
+$\rho(x,y)=(x_1+ix_2)(y_1+ iy_2)$, and in the orthonormal basis
+$\frac1{\sqrt2}(1,-i),\frac1{\sqrt2}(1,i)$ the matrix of $\rho$ is diagonal with
+the entries $2,0$. In general the conclusion of 9.13 holds for complex inner
+product spaces too, with another proof: it is the Takagi factorisation
+(Johnston, \emph{Advanced Linear and Matrix Algebra}, Exercise~2.3.26).
+
+\begin{axexercise}{9A.8}{Dimensions}
+Find formulas for $\dim V^{(2)}_{\mathrm{sym}}$ and $\dim
+V^{(2)}_{\mathrm{alt}}$ in terms of $\dim V$.
 \end{axexercise}
 \solutionhead
-Both are bilinear. $\alpha(p,p)=\frac12[p^2]_0^1=0$. Integrating by parts,
-$\rho(p,q)=[pq']_0^1-\int_0^1p'q'$, and
-$[pq']_0^1=p(0)\bigl(q'(1)-q'(0)\bigr)=0$; so $\rho(p,q)=-\int_0^1p'q'$,
-which is symmetric.
+Let $n=\dim V$ and fix a basis of $V$. By Axler 9.5 the map that sends a
+bilinear form to its matrix is an isomorphism of $V^{(2)}$ onto the space of
+$n\times n$ matrices.
+
+\emph{Symmetric forms.} By Axler 9.12, $\rho$ is symmetric if and only if its
+matrix is symmetric. A symmetric matrix is given by its entries on the diagonal
+and above it, which can be chosen freely. There are $n$ entries on the diagonal
+and $\frac{n(n-1)}2$ above it. So
+\[
+  \dim V^{(2)}_{\mathrm{sym}}=n+\frac{n(n-1)}2=\frac{n(n+1)}2 .
+\]
+
+\emph{Alternating forms.} By Axler 9.17,
+$V^{(2)}=V^{(2)}_{\mathrm{sym}}\oplus V^{(2)}_{\mathrm{alt}}$, and $\dim
+V^{(2)}=n^2$. So
+\[
+  \dim V^{(2)}_{\mathrm{alt}}=n^2-\frac{n(n+1)}2=\frac{n(n-1)}2 .
+\]
+
+For $n=2$ the dimensions are $3$ and $1$.
+
+\begin{axexercise}{9A.9}{}
+Let $n$ be a positive integer and $V=\{p\in\Poly_n(\R):p(0)=p(1)\}$. Define
+$\alpha\colon V\times V\to\R$ by $\alpha(p,q)=\int_0^1pq'$. Show that $\alpha$
+is an alternating bilinear form on $V$.
+\end{axexercise}
+\solutionhead
+The integral and the derivative are linear, so $\alpha$ is linear in each slot.
+
+For $p\in V$, the function $pp'$ is the derivative of $\frac12p^2$. So
+\[
+  \alpha(p,p)=\int_0^1pp'=\frac{p(1)^2-p(0)^2}2=0 ,
+\]
+because $p(0)=p(1)$. Therefore $\alpha$ is alternating.
+
+\begin{axexercise}{9A.10}{}
+Let $n$ be a positive integer and $V=\{p\in\Poly_n(\R):p(0)=p(1)\text{ and
+}p'(0)=p'(1)\}$. Define $\rho\colon V\times V\to\R$ by $\rho(p,q)=\int_0^1pq''$.
+Show that $\rho$ is a symmetric bilinear form on $V$.
+\end{axexercise}
+\solutionhead
+As in Exercise~9A.9, $\rho$ is linear in each slot. Let $p,q\in V$. Integration
+by parts gives
+\[
+  \rho(p,q)=p(1)q'(1)-p(0)q'(0)-\int_0^1p'q' .
+\]
+Since $p(0)=p(1)$ and $q'(0)=q'(1)$, the first two terms cancel. So
+\[
+  \rho(p,q)=-\int_0^1p'q' .
+\]
+The right side does not change if $p$ and $q$ are exchanged. Therefore
+$\rho(p,q)=\rho(q,p)$.
 
 \subsection*{Section 9B}
 
-\begin{axexercise}{9B.1}{}
-$\dim V^{(m)}=n^m$.
+\begin{axexercise}{9B.1}{Dimension of the space of $m$-linear forms}
+Let $m$ be a positive integer. Show that $\dim V^{(m)}=(\dim V)^m$.
 \end{axexercise}
 \solutionhead
-An $m$-linear form is determined by its values on the $n^m$ lists of basis
-vectors, and these values are arbitrary: the forms
-$(u_1,\dots,u_m)\mapsto\varphi_{j_1}(u_1)\cdots\varphi_{j_m}(u_m)$, built
-from a dual basis, form a basis.
+Let $n=\dim V$, let $e_1,\dots,e_n$ be a basis of $V$ and
+$\varphi_1,\dots,\varphi_n$ its dual basis. Let $\mathcal J$ be the set of the
+lists $J=(j_1,\dots,j_m)$ with $j_1,\dots,j_m\in\{1,\dots,n\}$. It has $n^m$
+elements. For $J\in\mathcal J$ let
+\[
+  \beta_J(u_1,\dots,u_m)=\varphi_{j_1}(u_1)\cdots\varphi_{j_m}(u_m),
+\]
+an $m$-linear form on $V$. We show that the forms $\beta_J$, $J\in\mathcal J$,
+are a basis of $V^{(m)}$.
 
-\begin{axexercise}{9B.2}{}
-The given $\alpha$ on $\F^n$, $n\ge3$, is alternating and $3$-linear.
-\end{axexercise}
-\solutionhead
-The six terms are $\sum_\sigma\sgn\sigma\,x_{\sigma1}y_{\sigma2}
-z_{\sigma3}$ over the permutations of $\{1,2,3\}$, so $\alpha(x,y,z)$ is
-the determinant of the $3\times3$ matrix whose columns are those of
-$x$, $y$, $z$
-(Theorem~\bookref{determinants:thm:leibniz}), which is $3$-linear and
-vanishes when two columns are equal.
+\emph{Step 1: values on basis vectors.} For $K=(k_1,\dots,k_m)\in\mathcal J$,
+the number $\beta_J(e_{k_1},\dots,e_{k_m})$ is $1$ if $J=K$, and $0$ if $J\ne
+K$, since then $\varphi_{j_l}(e_{k_l})=0$ for some $l$.
 
-\begin{axexercise}{9B.3}{}
-An $m$-linear form vanishing whenever two adjacent arguments are equal is
-alternating.
+\emph{Step 2: independence.} Let $\sum_Jc_J\beta_J=0$. Evaluate at
+$(e_{k_1},\dots,e_{k_m})$: by Step~1, $c_K=0$. This holds for every
+$K\in\mathcal J$.
+
+\emph{Step 3: the $\beta_J$ span $V^{(m)}$.} Let $\beta\in V^{(m)}$. Write
+$u_l=\sum_{j=1}^n \varphi_j(u_l)e_j$ in each slot, and expand:
+\[
+  \beta(u_1,\dots,u_m)=\sum_{J\in\mathcal
+  J}\varphi_{j_1}(u_1)\cdots\varphi_{j_m}(u_m)\, \beta(e_{j_1},\dots,e_{j_m})
+  =\sum_{J\in\mathcal J}\beta(e_{j_1},\dots,e_{j_m})\,\beta_J(u_1,\dots,u_m).
+\]
+
+Therefore $\dim V^{(m)}=n^m$.
+
+\begin{axexercise}{9B.2}{An alternating $3$-linear form}
+Let $n\ge3$ and define $\alpha\colon\F^n\times\F^n\times\F^n\to\F$ by
+\begin{align*}
+  &\alpha\bigl((x_1,\dots,x_n),(y_1,\dots,y_n),(z_1,\dots,z_n)\bigr)\\
+  &\quad=x_1y_2z_3-x_2y_1z_3-x_3y_2z_1-x_1y_3z_2+x_3y_1z_2+x_2y_3z_1 .
+\end{align*}
+Show that $\alpha$ is an alternating $3$-linear form on $\F^n$.
 \end{axexercise}
 \solutionhead
-Expanding $\alpha(\dots,u+w,u+w,\dots)=0$ shows that swapping two adjacent
-arguments changes the sign. If $v_j=v_k$ with $j<k$, adjacent swaps bring
-$v_k$ next to $v_j$ at the cost of a sign, and then the value is $0$.
+\emph{$3$-linear.} Each of the six terms is $\pm$ the product of one coordinate
+of $x$, one of $y$ and one of $z$. So each term is linear in $x$ for fixed
+$y,z$, linear in $y$ for fixed $x,z$, and linear in $z$ for fixed $x,y$; the sum
+is too.
+
+\emph{Alternating.} We show that the terms cancel in pairs if two of the vectors
+are equal. Number the terms from $1$ to $6$ in the order above.
+
+If $x=y$:
+\begin{align*}
+  &\text{terms 1, 2:}\quad x_1x_2z_3-x_2x_1z_3=0,\\
+  &\text{terms 3, 6:}\quad-x_3x_2z_1+x_2x_3z_1=0,\\
+  &\text{terms 4, 5:}\quad-x_1x_3z_2+x_3x_1z_2=0 .
+\end{align*}
+
+If $y=z$:
+\begin{align*}
+  &\text{terms 1, 4:}\quad x_1y_2y_3-x_1y_3y_2=0,\\
+  &\text{terms 2, 6:}\quad-x_2y_1y_3+x_2y_3y_1=0,\\
+  &\text{terms 3, 5:}\quad-x_3y_2y_1+x_3y_1y_2=0 .
+\end{align*}
+
+If $x=z$:
+\begin{align*}
+  &\text{terms 1, 3:}\quad x_1y_2x_3-x_3y_2x_1=0,\\
+  &\text{terms 2, 5:}\quad-x_2y_1x_3+x_3y_1x_2=0,\\
+  &\text{terms 4, 6:}\quad-x_1y_3x_2+x_2y_3x_1=0 .
+\end{align*}
+Therefore $\alpha$ is alternating.
+
+For $n=3$ this is the determinant of the matrix whose columns are those of
+$x,y,z$ (Axler 9.47).
+
+\begin{axexercise}{9B.3}{Adjacent slots are enough}
+Let $m$ be a positive integer, and let $\alpha$ be an $m$-linear form on $V$
+such that $\alpha(v_1,\dots,v_m)=0$ whenever $v_1,\dots,v_m$ is a list of
+vectors in $V$ with $v_j=v_{j+1}$ for some $j\in\{1,\dots,m-1\}$. Prove that
+$\alpha$ is an alternating $m$-linear form on $V$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: exchanging the vectors in two adjacent slots changes the sign.}
+Fix the vectors in all the slots except $j$ and $j+1$, and write only these two.
+For $u,w\in V$ the hypothesis gives
+\begin{align*}
+  0&=\alpha(\dots,u+w,u+w,\dots)\\
+  &=\alpha(\dots,u,u,\dots)+\alpha(\dots,u,w,\dots)+\alpha(\dots,w,u,\dots)
+  +\alpha(\dots,w,w,\dots).
+\end{align*}
+The first and the last term on the right are $0$. So
+$\alpha(\dots,w,u,\dots)=-\alpha(\dots,u,w,\dots)$.
+
+\emph{Step 2: two equal vectors in any slots.} Let $v_j=v_k$ with $j<k$. We move
+the vector in the slot $k$ to the left, by exchanges with its left neighbour,
+until it is in the slot $j+1$. This takes $k-j-1$ exchanges, and each of them
+multiplies the value of $\alpha$ by $-1$. In the new list the slots $j$ and
+$j+1$ contain the same vector, so the value is $0$ by hypothesis. Hence
+\[
+  \alpha(v_1,\dots,v_m)=(-1)^{k-j-1}\cdot0=0 .
+\]
+Therefore $\alpha$ is alternating.
 
 \begin{axexercise}{9B.4}{}
-Prove or refute: the zero set of $\alpha\in V^{(4)}_{\mathrm{alt}}$ is a
-subspace of $V^4$.
+Prove or give a counterexample: if $\alpha\in V^{(4)}_{\mathrm{alt}}$, then
+\[
+  \{(v_1,v_2,v_3,v_4)\in V^4:\alpha(v_1,v_2,v_3,v_4)=0\}
+\]
+is a subspace of $V^4$.
 \end{axexercise}
 \solutionhead
-False when $\alpha\ne0$ (possible iff $\dim V\ge4$): take
-$\alpha(u_1,u_2,u_3,u_4)\ne0$. Both $(u_1,u_2,u_3,0)$ and $(0,0,0,u_4)$
-are in the zero set, their sum is not. (If $\alpha=0$ the set is $V^4$.)
+The statement is false. Let $V=\F^4$. By Axler 9.37 there is a non-zero
+$\alpha\in V^{(4)}_{\mathrm{alt}}$. Choose $u_1,\dots,u_4$ with
+$\alpha(u_1,u_2,u_3,u_4)\ne0$.
 
-\begin{axexercise}{9B.5--9B.6}{}
-Antisymmetrising an $m$-linear form gives an alternating form;
-symmetrising gives a symmetric one.
+A multilinear form is $0$ if one of the vectors is $0$. So
+\[
+  (u_1,u_2,u_3,0)\qquad\text{and}\qquad(0,0,0,u_4)
+\]
+are in the set. Their sum in $V^4$ is $(u_1,u_2,u_3,u_4)$, which is not in the
+set.
+
+(If $\dim V<4$, then $\alpha=0$ by Axler 9.29, and the set is $V^4$.)
+
+\begin{axexercise}{9B.5}{Making a form alternating}
+Let $m$ be a positive integer and $\beta$ an $m$-linear form on $V$. Define an
+$m$-linear form $\alpha$ on $V$ by
+\[
+  \alpha(v_1,\dots,v_m)=\sum_{(j_1,\dots,j_m)\in\operatorname{perm}m}
+  \bigl(\operatorname{sign}(j_1,\dots,j_m)\bigr)\,\beta(v_{j_1},\dots,v_{j_m})
+\]
+for $v_1,\dots,v_m\in V$. Explain why $\alpha\in V^{(m)}_{\mathrm{alt}}$.
 \end{axexercise}
 \solutionhead
-If $v_j=v_k$ ($j\ne k$) and $\tau$ is the transposition of $j$ and $k$,
-then $v_{\tau(l)}=v_l$ for all $l$, so the terms for $\sigma$ and
-$\tau\sigma$ have equal $\beta$-values and opposite signs; $\sigma\mapsto
-\tau\sigma$ pairs them off. For 9B.6, as $\sigma$ runs over the
-permutations so does $\kappa\circ\sigma$, and the sum is unchanged.
+Each term of the sum is linear in each of the vectors $v_1,\dots,v_m$, because
+each of them occurs in exactly one slot of $\beta$. So $\alpha$ is $m$-linear.
+
+Let $v_p=v_q$ with $p\ne q$. We show that the terms cancel in pairs. For a
+permutation $J=(j_1,\dots,j_m)$ let $\tilde J$ be the permutation obtained from
+$J$ by swapping the two entries $p$ and $q$ of the list. Then:
+\begin{itemize}
+  \item $\tilde J\ne J$, and the same swap applied to $\tilde J$ gives back $J$.
+        So the permutations are divided into pairs $\{J,\tilde J\}$.
+  \item $\operatorname{sign}\tilde J=-\operatorname{sign}J$, by Axler 9.34.
+  \item The two terms contain the same value of $\beta$. Only the vectors $v_p$
+        and $v_q$ have changed places, and they are equal.
+\end{itemize}
+So the two terms of each pair add up to $0$, and $\alpha(v_1,\dots,v_m)=0$.
+Therefore $\alpha$ is alternating.
+
+For $m=2$ the formula is $\alpha(v_1,v_2)=\beta(v_1,v_2)-\beta(v_2,v_1)$.
+
+\begin{axexercise}{9B.6}{Making a form symmetric}
+Let $m$ be a positive integer and $\beta$ an $m$-linear form on $V$. Define an
+$m$-linear form $\alpha$ on $V$ by
+\[
+  \alpha(v_1,\dots,v_m)=\sum_{(j_1,\dots,j_m)\in\operatorname{perm}m}
+  \beta(v_{j_1},\dots,v_{j_m})
+\]
+for $v_1,\dots,v_m\in V$. Explain why
+$\alpha(v_{k_1},\dots,v_{k_m})=\alpha(v_1,\dots,v_m)$ for all $v_1,\dots,v_m\in
+V$ and all $(k_1,\dots,k_m)\in\operatorname{perm}m$.
+\end{axexercise}
+\solutionhead
+Let $(k_1,\dots,k_m)\in\operatorname{perm}m$ and $u_l=v_{k_l}$ for
+$l=1,\dots,m$. By the definition of $\alpha$,
+\[
+  \alpha(v_{k_1},\dots,v_{k_m})=\alpha(u_1,\dots,u_m)=\sum_{(j_1,\dots,j_m)}
+  \beta(u_{j_1},\dots,u_{j_m})
+  =\sum_{(j_1,\dots,j_m)}\beta\bigl(v_{k_{j_1}},\dots,v_{k_{j_m}}\bigr).
+\]
+
+The list $(k_{j_1},\dots,k_{j_m})$ is again a permutation of $(1,\dots,m)$.
+Different lists $(j_1,\dots,j_m)$ give different lists
+$(k_{j_1},\dots,k_{j_m})$, because the numbers $k_1,\dots,k_m$ are distinct. The
+set $\operatorname{perm}m$ is finite, so $(k_{j_1},\dots,k_{j_m})$ runs through
+every permutation exactly once.
+
+So the last sum has the same terms as the sum that defines
+$\alpha(v_1,\dots,v_m)$, in another order. Therefore the two values are equal.
 
 \begin{axexercise}{9B.7}{}
-A non-zero alternating $2$-form on $\R^3$ vanishing on an independent
-pair.
+Give an example of a non-zero alternating $2$-linear form $\alpha$ on $\R^3$ and
+a linearly independent list $v_1,v_2$ in $\R^3$ with $\alpha(v_1,v_2)=0$.
 \end{axexercise}
 \solutionhead
-$\alpha(x,y)=x_1y_2-x_2y_1$ and the pair $e_1,e_3$.
+Let $\alpha(x,y)=x_1y_2-x_2y_1$ for $x,y\in\R^3$. It is bilinear,
+$\alpha(x,x)=0$, and $\alpha(e_1,e_2)=1$; so it is a non-zero alternating form.
+The list $e_1,e_3$ of vectors of the standard basis is linearly independent, and
+$\alpha(e_1,e_3)=1\cdot0-0\cdot0=0$.
 
 \subsection*{Section 9C}
 
+For an operator $T\in\Lin(V)$, $n=\dim V$, the characteristic polynomial is
+$p(z)=\det(z\id-T)$ (Axler 9.63). It is monic of degree $n$, its zeros in $\F$
+are the eigenvalues of $T$ (9.51), and $\det(\lambda T)=\lambda^n\det T$ (9.42).
+In particular
+\begin{equation}
+\label{ax9:eq:constant}
+  p(0)=\det(-T)=(-1)^n\det T .
+\end{equation}
+
 \begin{axexercise}{9C.1}{}
-Is $\det(S+T)=\det S+\det T$?
+Prove or give a counterexample: if $S,T\in\Lin(V)$, then $\det(S+T)=\det S+\det
+T$.
 \end{axexercise}
 \solutionhead
-In dimension $1$, yes. For $n\ge2$, no: $S=T=\id$ gives $2^n\ne2$.
+The statement is false. On $\F^2$ let $S=T=\id$. Then
+$\det(S+T)=\det(2\id)=2^2=4$, but $\det S+\det T=1+1=2$.
 
-\begin{axexercise}{9C.2, 9C.5}{}
-If the first column of $A$ is $A_{11}e_1$, then $\det A=A_{11}\det B$ with
-$B$ the lower-right block; for block upper-triangular $A$,
-$\det A=\prod\det A_k$.
-\end{axexercise}
-\solutionhead
-Expand along the first column (Theorem~\bookref{determinants:thm:cofactor}).
-The two-block case is the book's Proposition~\bookref{determinants:prop:block};
-induct on the number of blocks.
+(For $\dim V=1$ the statement is true: there an operator is the multiplication
+by a number, and its determinant is this number.)
 
-\begin{axexercise}{9C.3--9C.4}{}
-For $T$ nilpotent, $\det(\id+T)=1$. $S$ is unitary iff
-$\abs{\det S}=\norm S=1$.
+\begin{axexercise}{9C.2}{A column with one non-zero entry}
+Suppose that the first column of an $n\times n$ matrix $A$, $n\ge2$, consists of
+zeros except possibly the first entry $A_{11}$. Let $B$ be the matrix obtained
+from $A$ by deleting the first row and the first column. Show that $\det
+A=A_{11}\det B$.
 \end{axexercise}
 \solutionhead
-$m_T$ is a power of $z$, so $T$ has an upper-triangular matrix with
-zero diagonal (Theorem~\bookref{triangular:thm:triangularisation},
-Lemma~\bookref{triangular:lem:diagonal}); then $\id+T$ is upper
-triangular with ones on the diagonal. For 9C.4,
-$\abs{\det S}^2=\det(S^*S)=\prod s_k^2$ (as $\det S^*=\conj{\det S}$),
-and $\norm S=s_1$. If $S$ is unitary all $s_k=1$. Conversely, $s_1=1$ and
-$\prod s_k=1$ with $s_k\le1$ force all $s_k=1$, so $S^*S=\id$.
+Use the formula of Axler 9.46:
+\[
+  \det A=\sum_{(j_1,\dots,j_n)\in\operatorname{perm}n}
+  \bigl(\operatorname{sign}(j_1,\dots,j_n)\bigr)
+  A_{j_1,1}A_{j_2,2}\cdots A_{j_n,n} .
+\]
+The factor $A_{j_1,1}$ is $0$ unless $j_1=1$. So only the permutations
+$(1,j_2,\dots,j_n)$ remain.
 
-\begin{axexercise}{9C.6}{}
-Permuting the columns multiplies $\det$ by the sign.
-\end{axexercise}
-\solutionhead
-$\det$ is alternating in the columns, so a transposition changes the
-sign; write the permutation as a product of transpositions and use
-Proposition~\bookref{determinants:prop:sign}.
+Let $(1,j_2,\dots,j_n)$ be such a permutation, and put $i_k=j_{k+1}-1$ for
+$k=1,\dots,n-1$. Then $(i_1,\dots,i_{n-1})$ is a permutation of $(1,\dots,n-1)$,
+and every permutation of $(1,\dots,n-1)$ is obtained once in this way.
 
-\begin{axexercise}{9C.7}{}
-$\chi_{T^{-1}}(z)=z^n\chi_T(1/z)/\chi_T(0)$.
-\end{axexercise}
-\solutionhead
-$z\id-T^{-1}=T^{-1}(zT-\id)=-zT^{-1}(z^{-1}\id-T)$, so
-$\chi_{T^{-1}}(z)=(-z)^n\det T^{-1}\chi_T(1/z)$, and
-$\chi_T(0)=\det(-T)=(-1)^n\det T$.
+The two permutations have the same sign: the number $1$ is at the first place,
+so no pair with the number $1$ is out of its natural order; the other pairs of
+$(1,j_2,\dots,j_n)$ are out of order exactly when the corresponding pairs of
+$(i_1,\dots,i_{n-1})$ are.
 
-\begin{axexercise}{9C.8--9C.10}{}
-Over $\R$: no eigenvalue implies $\det T>0$; even dimension and
-$\det T<0$ imply two eigenvalues; odd dimension implies an eigenvalue.
-\end{axexercise}
-\solutionhead
-$\chi_T$ is real and monic of degree $n$, tends to $+\infty$ at
-$+\infty$, and $\chi_T(0)=(-1)^n\det T$; its real roots are the
-eigenvalues. If $n$ is odd, $\chi_T\to-\infty$ at $-\infty$: a root by the
-intermediate value theorem. With no eigenvalue, $n$ is even and $\chi_T$
-keeps its sign, positive, so $\det T=\chi_T(0)>0$. If $n$ is even and
-$\det T<0$, then $\chi_T(0)<0$ and $\chi_T$ has a root on each side of
-$0$.
+Since $B_{i,k}=A_{i+1,k+1}$, we have $A_{j_{k+1},k+1}=B_{i_k,k}$. Therefore
+\[
+  \det A=A_{11}\sum_{(i_1,\dots,i_{n-1})\in\operatorname{perm}(n-1)}
+  \bigl(\operatorname{sign}(i_1,\dots,i_{n-1})\bigr)B_{i_1,1}\cdots
+  B_{i_{n-1},n-1} =A_{11}\det B .
+\]
 
-\begin{axexercise}{9C.11}{}
-Over $\R$, does $\det T>0$ give a square root?
+\begin{axexercise}{9C.3}{}
+Let $T\in\Lin(V)$ be nilpotent. Prove that $\det(\id+T)=1$.
 \end{axexercise}
 \solutionhead
-No: $T=\diag(-1,-2)$. A square root $R$ commutes with $R^2=T$, whose
-eigenvalues are distinct, so $R$ is diagonal (5D.13), and $r_1^2=-1$ is
-impossible.
+By Axler 8.18(c) there is a basis of $V$ in which all the entries of the matrix
+$A$ of $T$ on and below the diagonal are $0$. The matrix of $\id+T$ in this
+basis is $I+A$, which is upper triangular with $1$'s on the diagonal. By Axler
+9.53 and 9.48,
+\[
+  \det(\id+T)=\det(I+A)=1\cdots1=1 .
+\]
+
+\begin{axexercise}{9C.4}{Unitary operators}
+Let $V$ be an inner product space and $S\in\Lin(V)$. Prove that $S$ is unitary
+if and only if $\abs{\det S}=\norm S=1$.
+\end{axexercise}
+\solutionhead
+\emph{``Only if''.} Let $S$ be unitary. Then $\abs{\det S}=1$ (Axler 9.58).
+Since $\norm{Sv}=\norm v$ for every $v$, the maximum of $\norm{Sv}$ over the
+unit vectors is $1$; so $\norm S=1$.
+
+\emph{``If''.} Let $\abs{\det S}=\norm S=1$, and let $s_1\ge\dots\ge s_n\ge0$ be
+the singular values of $S$. By Axler 7.88(a), $s_1=\norm S=1$. So $s_k\le1$ for
+every $k$. By Axler 9.60,
+\[
+  s_1s_2\cdots s_n=\abs{\det S}=1 .
+\]
+If one of the factors were less than $1$, the product would be less than $1$,
+because no factor is greater than $1$. So all the singular values are $1$;
+therefore $S$ is an isometry (Axler 7.69). Since $\det S\ne0$, $S$ is
+invertible, so $S$ is unitary.
+
+\begin{axexercise}{9C.5}{Block upper-triangular matrices}
+Let $A$ be a block upper-triangular matrix
+\[
+  A=\begin{bmatrix}A_1&&*\\&\ddots&\\0&&A_m\end{bmatrix},
+\]
+where each $A_k$ along the diagonal is a square matrix. Prove that $\det A=(\det
+A_1)\cdots(\det A_m)$.
+\end{axexercise}
+\solutionhead
+For $m=1$ there is nothing to prove. We treat $m=2$ first, and then use
+induction.
+
+\emph{Step 1: $\det\begin{bmatrix}I&0\\0&D\end{bmatrix}=\det D$}, where $I$ is
+an identity matrix of size $k\ge1$ and $D$ is a square matrix. The first column
+has only one non-zero entry, the number $1$ at the top. By Exercise~9C.2 the
+determinant is that of the matrix with an identity block of size $k-1$. After
+$k$ such steps $\det D$ remains.
+
+\emph{Step 2: $\det\begin{bmatrix}B&0\\0&I\end{bmatrix}=\det B$.} Let $B$ have
+the size $k$ and $I$ the size $l$, and let $T$ be the operator on $\F^{k+l}$
+with this matrix in the standard basis. In the basis
+$e_{k+1},\dots,e_{k+l},e_1,\dots,e_k$ the matrix of $T$ is
+$\begin{bmatrix}I&0\\0&B\end{bmatrix}$. By Axler 9.53 both matrices have the
+determinant $\det T$. So Step~1 gives the claim.
+
+\emph{Step 3: two blocks.} Let $A=\begin{bmatrix}B&C\\0&D\end{bmatrix}$ with
+square matrices $B$ and $D$. Multiplying the blocks shows that
+\[
+  \begin{bmatrix}B&C\\0&D\end{bmatrix}
+  =\begin{bmatrix}I&0\\0&D\end{bmatrix}\begin{bmatrix}B&C\\0&I\end{bmatrix}.
+\]
+In the last matrix, subtract suitable multiples of the last rows (those of
+$\begin{bmatrix}0&I
+\end{bmatrix}$) from the first rows, so that $C$ becomes $0$. This does not
+change the determinant (Axler 9.57(e)). By Axler 9.49(b) and Steps 1 and 2,
+\[
+  \det A=\det D\cdot\det\begin{bmatrix}B&0\\0&I\end{bmatrix}=(\det B)(\det D).
+\]
+
+\emph{Step 4: $m$ blocks.} Let $m\ge3$, and suppose that the formula holds for
+$m-1$ blocks. Write $A=\begin{bmatrix}A_1&*\\0&D\end{bmatrix}$, where $D$ is
+block upper triangular with the diagonal blocks $A_2,\dots,A_m$. By Step~3 and
+the induction hypothesis
+\[
+  \det A=(\det A_1)(\det D)=(\det A_1)(\det A_2)\cdots(\det A_m).
+\]
+
+\begin{axexercise}{9C.6}{Permuting the columns}
+Let $A=[\,v_1\ \cdots\ v_n\,]$ be an $n\times n$ matrix, where $v_k$ stands for
+the $k$-th column of $A$. Show that if $(m_1,\dots,m_n)\in\operatorname{perm}n$,
+then
+\[
+  \det[\,v_{m_1}\ \cdots\
+  v_{m_n}\,]=\bigl(\operatorname{sign}(m_1,\dots,m_n)\bigr)\det A .
+\]
+\end{axexercise}
+\solutionhead
+By Axler 9.45 the map $\alpha(v_1,\dots,v_n)=\det[\,v_1\ \cdots\ v_n\,]$ is an
+alternating $n$-linear form on $\F^n$. By Axler 9.35, for every alternating
+$n$-linear form and every permutation,
+\[
+  \alpha(v_{m_1},\dots,v_{m_n})=\bigl(\operatorname{sign}(m_1,\dots,m_n)\bigr)\,
+  \alpha(v_1,\dots,v_n).
+\]
+This is the claim.
+
+\begin{axexercise}{9C.7}{Characteristic polynomial of the inverse}
+Let $T\in\Lin(V)$ be invertible, and let $p$ and $q$ be the characteristic
+polynomials of $T$ and of $T^{-1}$. Prove that for all non-zero $z\in\F$
+\[
+  q(z)=\frac1{p(0)}\,z^{\dim V}\,p\Bigl(\frac1z\Bigr).
+\]
+\end{axexercise}
+\solutionhead
+Let $n=\dim V$ and $z\ne0$. We write $z\id-T^{-1}$ with the operator
+$\frac1z\id-T$:
+\[
+  -z\,T^{-1}\Bigl(\frac1z\id-T\Bigr)=-T^{-1}+z\id=z\id-T^{-1}.
+\]
+Take determinants. By Axler 9.49, 9.42 and 9.50,
+\[
+  q(z)=(-z)^n\,\det(T^{-1})\,\det\Bigl(\frac1z\id-T\Bigr)
+  =\frac{(-1)^n}{\det T}\,z^n\,p\Bigl(\frac1z\Bigr).
+\]
+By \eqref{ax9:eq:constant}, $p(0)=(-1)^n\det T$, so $\frac{(-1)^n}{\det
+T}=\frac1{p(0)}$. This gives the formula.
+
+\begin{axexercise}{9C.8}{No eigenvalue}
+Let $T\in\Lin(V)$ be an operator with no eigenvalues (which implies that
+$\F=\R$). Prove that $\det T>0$.
+\end{axexercise}
+\solutionhead
+Let $p$ be the characteristic polynomial of $T$, a monic real polynomial of
+degree $n=\dim V$. Its real zeros are the eigenvalues of $T$, so $p$ has no real
+zero.
+
+A real polynomial of odd degree has a real zero (Exercise~4.9). So $n$ is even.
+
+Since $p$ is monic of degree $n\ge1$, $p(x)>0$ for all large $x$. If $p(0)$ were
+negative, then by the intermediate value theorem $p$ would have a zero in
+$(0,\infty)$. And $p(0)\ne0$. So $p(0)>0$. By \eqref{ax9:eq:constant} with $n$
+even, $\det T=p(0)>0$.
+
+\begin{axexercise}{9C.9}{Negative determinant in even dimension}
+Let $V$ be a real vector space of even dimension and $T\in\Lin(V)$ with $\det
+T<0$. Prove that $T$ has at least two distinct eigenvalues.
+\end{axexercise}
+\solutionhead
+Let $n=\dim V$ and let $p$ be the characteristic polynomial of $T$. By
+\eqref{ax9:eq:constant}, as $n$ is even, $p(0)=\det T<0$.
+
+Since $p$ is monic of even degree $n\ge2$, $p(x)>0$ if $\abs x$ is large, for
+positive and for negative $x$. By the intermediate value theorem $p$ has a zero
+in $(0,\infty)$ and a zero in $(-\infty,0)$. These are two distinct eigenvalues
+of $T$.
+
+\begin{axexercise}{9C.10}{Odd dimension}
+Let $V$ be a real vector space of odd dimension and $T\in\Lin(V)$. Without using
+the minimal polynomial, prove that $T$ has an eigenvalue.
+\end{axexercise}
+\solutionhead
+The characteristic polynomial $p$ of $T$ has real coefficients and the odd
+degree $\dim V$. By Exercise~4.9 it has a real zero $\lambda$. Then
+$\det(\lambda\id-T)=0$; therefore $\lambda$ is an eigenvalue of $T$ (Axler
+9.51).
+
+\begin{axexercise}{9C.11}{Positive determinant and square roots}
+Prove or give a counterexample: if $\F=\R$, $T\in\Lin(V)$ and $\det T>0$, then
+$T$ has a square root.
+\end{axexercise}
+\solutionhead
+The statement is false. On $\R^2$ let $T(x,y)=(-x,-2y)$. Then $\det
+T=(-1)(-2)=2>0$.
+
+Suppose that $R\in\Lin(\R^2)$ satisfies $R^2=T$. Then $RT=R^3=TR$. For
+$e_1=(1,0)$ we have $Te_1=-e_1$, so
+\[
+  T(Re_1)=R(Te_1)=-Re_1 .
+\]
+Hence $Re_1\in\Eig(-1,T)=\spn(e_1)$, that is, $Re_1=re_1$ for some $r\in\R$.
+Then
+\[
+  -e_1=Te_1=R^2e_1=r^2e_1 ,
+\]
+so $r^2=-1$, which is impossible for a real number.
 
 \begin{axexercise}{9C.12}{}
-For $S$ invertible, $\det(zS-T)$ is a polynomial of degree $n$ with
-leading coefficient $\det S$.
+Let $S,T\in\Lin(V)$ with $S$ invertible. Define $p\colon\F\to\F$ by
+$p(z)=\det(zS-T)$. Prove that $p$ is a polynomial of degree $\dim V$ and that
+the coefficient of $z^{\dim V}$ in this polynomial is $\det S$.
 \end{axexercise}
 \solutionhead
-$\det(zS-T)=\det S\,\det(z\id-S^{-1}T)=\det S\,\chi_{S^{-1}T}(z)$.
+We have $zS-T=S(z\id-S^{-1}T)$. By Axler 9.49,
+\[
+  p(z)=(\det S)\,\det(z\id-S^{-1}T).
+\]
+The second factor is the characteristic polynomial of $S^{-1}T$, which is monic
+of degree $\dim V$. So $p$ is a polynomial whose coefficient of $z^{\dim V}$ is
+$\det S$. This number is not $0$, because $S$ is invertible (Axler 9.50);
+therefore the degree of $p$ is $\dim V$.
 
-\begin{axexercise}{9C.13}{}
-Over $\C$, the coefficients of $z^{n-2}$ and of $z$ in $\chi_T$.
+\begin{axexercise}{9C.13}{Two more coefficients}
+Let $\F=\C$, $T\in\Lin(V)$ and $n=\dim V>2$. Let $\lambda_1,\dots,\lambda_n$ be
+the eigenvalues of $T$, each included as many times as its multiplicity.
+\begin{enumerate}[label=(\alph*)]
+  \item Find a formula for the coefficient of $z^{n-2}$ in the characteristic
+        polynomial of $T$ in terms of $\lambda_1,\dots,\lambda_n$.
+  \item Find a formula for the coefficient of $z$ in the characteristic
+        polynomial of $T$ in terms of $\lambda_1,\dots,\lambda_n$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-$\chi_T=\prod_k(z-\lambda_k)$ gives $\sum_{j<k}\lambda_j\lambda_k$ for
-$z^{n-2}$ and $(-1)^{n-1}\sum_k\prod_{j\ne k}\lambda_j$ for $z$.
+The characteristic polynomial is
+$(z-\lambda_1)(z-\lambda_2)\cdots(z-\lambda_n)$. To expand it, choose from each
+bracket either $z$ or $-\lambda_k$, multiply, and add over all choices.
 
-\begin{axexercise}{9C.14--9C.15}{}
-$\det\sqrt T=\sqrt{\det T}$ for $T$ positive; $\abs{\det T}=
-\sqrt{\det T^*T}$ via the polar decomposition.
+(a) We get $z^{n-2}$ by choosing $-\lambda_j$ and $-\lambda_k$ from two brackets
+$j<k$, and $z$ from the others. So the coefficient is
+\[
+  \sum_{1\le j<k\le n}\lambda_j\lambda_k .
+\]
+
+(b) We get $z$ by choosing $z$ from one bracket $k$, and $-\lambda_j$ from all
+the others. So the coefficient is
+\[
+  \sum_{k=1}^n\ \prod_{j\ne k}(-\lambda_j)=(-1)^{n-1}\sum_{k=1}^n\ \prod_{j\ne
+  k}\lambda_j .
+\]
+
+For $n=3$ the polynomial is
+\[
+  z^3-(\lambda_1+\lambda_2+\lambda_3)z^2
+  +(\lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_2\lambda_3)z
+  -\lambda_1\lambda_2\lambda_3 ,
+\]
+and both formulas give the coefficient of $z$.
+
+\begin{axexercise}{9C.14}{Determinant of the square root}
+Let $V$ be an inner product space and $T$ a positive operator on $V$. Prove that
+$\det\sqrt T=\sqrt{\det T}$.
 \end{axexercise}
 \solutionhead
-$\sqrt T$ has eigenvalues $\sqrt{\lambda_k}$, so its determinant is
-$\prod\sqrt{\lambda_k}=\sqrt{\prod\lambda_k}$. With $T=S\sqrt{T^*T}$,
-$\abs{\det T}=\abs{\det S}\det\sqrt{T^*T}=\sqrt{\det T^*T}$, since a unitary
-$S$ has $\abs{\det S}=1$ (9C.4).
+By Axler 9.49, $(\det\sqrt T)^2=\det(\sqrt T\sqrt T)=\det T$. The operator
+$\sqrt T$ is positive, so $\det\sqrt T\ge0$ (Axler 9.59). Therefore $\det\sqrt
+T$ is the non-negative square root of $\det T$.
 
-\begin{axexercise}{9C.16}{}
-$g(x)=\det(\id+xT)$ has $g'(0)=\tr T$.
+\begin{axexercise}{9C.15}{}
+Let $V$ be an inner product space and $T\in\Lin(V)$. Use the polar decomposition
+to give a proof that $\abs{\det T}=\sqrt{\det(T^*T)}$, different from the proof
+of Axler 9.60.
 \end{axexercise}
 \solutionhead
-Over $\C$ (for $\F=\R$ use the same matrix), $T$ is upper triangular in
-some basis with diagonal $\lambda_1,\dots,\lambda_n$, so
-$g(x)=\prod_k(1+x\lambda_k)$ and $g'(0)=\sum_k\lambda_k=\tr T$.
+By the polar decomposition (Axler 7.93) there is a unitary $S\in\Lin(V)$ with
+$T=S\sqrt{T^*T}$. Hence
+\[
+  \abs{\det T}=\abs{\det S}\,\abs{\det\sqrt{T^*T}} .
+\]
+Since $S$ is unitary, $\abs{\det S}=1$ (Axler 9.58). The operator $T^*T$ is
+positive, so by Exercise~9C.14 $\det\sqrt{T^*T}=\sqrt{\det(T^*T)}\ge0$.
+Therefore $\abs{\det T}=\sqrt{\det(T^*T)}$.
 
-\begin{axexercise}{9C.17}{}
-Volume of the ellipsoid $x^2/a^2+y^2/b^2+z^2/c^2<1$.
+\begin{axexercise}{9C.16}{The derivative of the determinant at $\id$}
+Let $T\in\Lin(V)$ and define $g\colon\F\to\F$ by $g(x)=\det(\id+xT)$. Show that
+$g'(0)=\tr T$.
 \end{axexercise}
 \solutionhead
-$T=\diag(a,b,c)$ maps the unit ball onto it, so its volume is
-$abc\cdot\frac43\pi$ (Theorem~\bookref{determinants:thm:volume}).
+We use the characteristic polynomial of $T$, whose first coefficients we know.
+Let $n=\dim V$. By Axler 9.65,
+\[
+  p(z)=\det(z\id-T)=z^n-(\tr T)z^{n-1}+c_{n-2}z^{n-2}+\dots+c_1z+c_0
+\]
+with some $c_0,\dots,c_{n-2}\in\F$ (none for $n=1$).
 
-\begin{axexercise}{9C.18, 9C.20}{}
-For $A$ invertible, Hadamard's inequality $\abs{\det A}\le\prod\norm
-{a_k}$ is an equality iff the columns are orthogonal. If
-$\abs{A_{jk}}\le c$, then $\abs{\det A}\le c^nn^{n/2}$.
+Let $x\ne0$. Then $\id+xT=-x\bigl(-\frac1x\id-T\bigr)$, so
+\begin{align*}
+  g(x)&=(-x)^n\,p\Bigl(-\frac1x\Bigr)
+  =(-x)^n\Bigl(\frac1{(-x)^n}-\frac{\tr
+  T}{(-x)^{n-1}}+\frac{c_{n-2}}{(-x)^{n-2}}+\dots+c_0\Bigr)\\
+  &=1+(\tr T)\,x+c_{n-2}(-x)^2+c_{n-3}(-x)^3+\dots+c_0(-x)^n .
+\end{align*}
+For $x=0$ both ends are $1$. So $g$ is a polynomial, and its coefficient of $x$
+is $\tr T$. Therefore $g'(0)=\tr T$.
+
+\begin{axexercise}{9C.17}{Volume of an ellipsoid}
+Let $a,b,c$ be positive numbers. Find the volume of the ellipsoid
+\[
+  \Bigl\{(x,y,z)\in\R^3:\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}<1\Bigr\}
+\]
+by finding a set $\Omega\subseteq\R^3$ whose volume you know and an operator $T$
+on $\R^3$ such that $T(\Omega)$ equals the ellipsoid.
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $A=QR$ (Theorem~\bookref{inner:thm:qr}), so
-$\abs{\det A}=\abs{\det Q}\det R=\prod R_{kk}$, with
-$R_{kk}=\norm{f_k}$, $f_k=a_k-P_{k-1}a_k$ and $P_{k-1}$ the projection on
-$\spn(a_1,\dots,a_{k-1})$.
+Let $\Omega$ be the ball $\{(u,v,w)\in\R^3:u^2+v^2+w^2<1\}$, with the volume
+$\frac43\pi$, and let $T(u,v,w)=(au,bv,cw)$.
 
-\emph{Step 2.} $\norm{f_k}\le\norm{a_k}$, with equality iff $P_{k-1}a_k=0$,
-that is, $a_k\perp a_1,\dots,a_{k-1}$. All factors are positive, so
-equality holds iff it holds for every $k$: iff the columns are
-orthogonal.
+\emph{$T(\Omega)$ is the ellipsoid.} The operator $T$ is invertible. A point
+$(x,y,z)$ is $T(u,v,w)$ for $u=\frac xa$, $v=\frac yb$, $w=\frac zc$. So
+$(x,y,z)\in T(\Omega)$ if and only if
+$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}<1$.
 
-\emph{Step 3.} For 9C.20, $\norm{a_k}\le\sqrt n\,c$.
+\emph{Volume.} The matrix of $T$ is diagonal, so $\det T=abc>0$. By Axler 9.61
+the volume of the ellipsoid is
+\[
+  \abs{\det T}\cdot\frac43\pi=\frac43\pi abc .
+\]
 
-\begin{axexercise}{9C.19}{}
-For $T$ positive and an orthonormal basis, $\det T\le\prod\inner{Te_k}
-{e_k}$, with equality (for $T$ invertible) iff each $e_k$ is an
-eigenvector.
+\begin{axexercise}{9C.18}{Equality in Hadamard's inequality}
+Let $A$ be an invertible square matrix. Prove that Hadamard's inequality
+$\abs{\det A}\le\prod_{k=1}^n\norm{v_k}$ (Axler 9.66), where $v_1,\dots,v_n$ are
+the columns of $A$ regarded as elements of $\F^n$, is an equality if and only if
+each column of $A$ is orthogonal to the other columns.
 \end{axexercise}
 \solutionhead
-Let $A$ be the matrix of $\sqrt T$, with columns the coordinates of
-$\sqrt Te_k$. Then $\det T=(\det A)^2\le\prod\norm{\sqrt Te_k}^2=
-\prod\inner{Te_k}{e_k}$ by Hadamard. Equality iff the $\sqrt Te_k$ are
-orthogonal, iff $\inner{Te_j}{e_k}=0$ for $j\ne k$, iff the matrix of $T$ is
-diagonal.
+Let $A=QR$ be the QR factorisation of $A$, with $Q$ unitary and $R$ upper
+triangular with positive diagonal entries (Axler 7.58). Let $r_k\in\F^n$ be the
+vector with the entries of column $k$ of $R$. Then $v_k=Qr_k$, and since $Q$ is
+unitary,
+\begin{equation}
+\label{ax9:eq:hadamard}
+  \inner{v_j}{v_k}=\inner{r_j}{r_k}\qquad(j,k=1,\dots,n).
+\end{equation}
 
-\begin{axexercise}{9C.21}{}
-A multiplicative $\delta$ on $\C^{n\times n}$ equal to the product of
-the diagonal on diagonal matrices is $\det$.
+\emph{Step 1: equality in terms of $R$.} As in Axler's proof, $\abs{\det
+A}=\prod_kR_{kk}$. Moreover $\norm{v_k}=\norm{r_k}\ge R_{kk}>0$, since $R_{kk}$
+is one of the coordinates of $r_k$. All the factors are positive; hence
+\[
+  \prod_{k=1}^nR_{kk}=\prod_{k=1}^n\norm{r_k}\quad\text{if and only if}\quad
+  R_{kk}=\norm{r_k}\text{ for every }k .
+\]
+The equality $R_{kk}=\norm{r_k}$ says that the other coordinates of $r_k$ are
+$0$. So Hadamard's inequality is an equality if and only if $R$ is diagonal.
+
+\emph{Step 2: if $R$ is diagonal, the columns of $A$ are orthogonal.} Then
+$\inner{r_j}{r_k}=0$ for $j\ne k$, and by \eqref{ax9:eq:hadamard}
+$\inner{v_j}{v_k}=0$.
+
+\emph{Step 3: if the columns of $A$ are orthogonal, $R$ is diagonal.} By
+\eqref{ax9:eq:hadamard} $\inner{r_j}{r_k}=0$ for $j\ne k$. We show by induction
+on $j$ that $R_{jk}=0$ for all $k>j$.
+
+Suppose that this holds for the rows $1,\dots,j-1$. Then the entries of column
+$j$ above the diagonal are $0$, and those below the diagonal are $0$ too; so
+$r_j=R_{jj}e_j$. For $k>j$,
+\[
+  0=\inner{r_k}{r_j}=R_{jk}R_{jj} .
+\]
+As $R_{jj}\ne0$, $R_{jk}=0$.
+
+\Needspace{17\baselineskip}
+\cref{ax9:fig:hadamard} shows the case $\F=\R$, $n=2$: the area of a
+parallelogram with given lengths of its edges is largest for a rectangle.
+
+\begin{figure}[H]
+\begin{tikzpicture}[scale=1.15,baseline=(current bounding box.south)]
+  \useasboundingbox (-0.35,-0.95) rectangle (4.4,2.35);
+  \fill[bookaccent,fill opacity=0.12] (0,0)--(3,0)--(4,1.732)--(1,1.732)--cycle;
+  \draw[black!60] (3,0)--(4,1.732)--(1,1.732);
+  \draw[->,>=latex,thick,bookaccent] (0,0)--(3,0);
+  \draw[->,>=latex,thick,bookdef] (0,0)--(1,1.732);
+  \draw[dashed,bookexample,thick] (1,0)--(1,1.732);
+  \node[bookaccent] at (1.9,-0.22) {\small$v_1$};
+  \node[bookdef] at (0.24,0.95) {\small$v_2$};
+  \node[bookexample] at (1.28,0.85) {\small$\sqrt3$};
+  \node at (2.0,-0.72) {\small area $3\sqrt3\approx5.20$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[scale=1.15,baseline=(current bounding box.south)]
+  \useasboundingbox (-0.35,-0.95) rectangle (3.2,2.35);
+  \fill[bookaccent,fill opacity=0.12] (0,0) rectangle (3,2);
+  \draw[black!60] (3,0)--(3,2)--(0,2);
+  \draw[->,>=latex,thick,bookaccent] (0,0)--(3,0);
+  \draw[->,>=latex,thick,bookdef] (0,0)--(0,2);
+  \node[bookaccent] at (1.5,-0.22) {\small$v_1$};
+  \node[bookdef] at (-0.23,1.0) {\small$v_2$};
+  \node at (1.5,-0.72) {\small area $6$};
+\end{tikzpicture}
+\caption{Hadamard's inequality for $\norm{v_1}=3$ (blue) and $\norm{v_2}=2$
+(green). Left: the angle is $60^\circ$, the height (dashed) is $\sqrt3<2$, and
+the area $\abs{\det[\,v_1\ v_2\,]}$ is less than $3\cdot2=6$. Right: the edges
+are orthogonal and the area is $6$.} \label{ax9:fig:hadamard}
+\end{figure}
+
+\begin{axexercise}{9C.19}{The diagonal of a positive operator}
+Let $V$ be an inner product space, $e_1,\dots,e_n$ an orthonormal basis of $V$,
+and $T\in\Lin(V)$ a positive operator.
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\det T\le\prod_{k=1}^n\inner{Te_k}{e_k}$.
+  \item Prove that if $T$ is invertible, then the inequality in (a) is an
+        equality if and only if $e_k$ is an eigenvector of $T$ for each
+        $k=1,\dots,n$.
+\end{enumerate}
 \end{axexercise}
 \solutionhead
-\emph{Step 1.} $\delta(I)=1$, so $\delta(P)\ne0$ for $P$ invertible and
-$\delta(P^{-1}AP)=\delta(A)$.
+Let $S=\sqrt T$ and let $A$ be the matrix of $S$ in the basis $e_1,\dots,e_n$.
+Column $k$ of $A$ contains the coordinates of $Se_k$. The basis is orthonormal,
+so inner products can be computed with coordinates (Axler 6.30(c)): if
+$v_1,\dots,v_n\in\F^n$ are the columns of $A$, then
+\[
+  \inner{v_j}{v_k}=\inner{Se_j}{Se_k}=\inner{S^2e_j}{e_k}=\inner{Te_j}{e_k} .
+\]
+In particular $\norm{v_k}^2=\inner{Te_k}{e_k}$.
 
-\emph{Step 2: elementary matrices.} A row-exchange matrix is a symmetric
-real matrix, diagonalisable with eigenvalues $1,\dots,1,-1$, so
-$\delta=-1$. A row-scaling matrix is diagonal. The transvections
-$I+cE_{jk}$ ($j\ne k$, $c\ne0$) are all similar (conjugate by a diagonal
-matrix), so share a value $t$; $(I+E_{jk})^2=I+2E_{jk}$ gives $t^2=t$, and
-$t\ne0$, so $t=1$. In each case $\delta=\det$.
+(a) By Hadamard's inequality (Axler 9.66),
+\[
+  \det T=(\det S)^2=\abs{\det
+  A}^2\le\prod_{k=1}^n\norm{v_k}^2=\prod_{k=1}^n\inner{Te_k}{e_k} .
+\]
 
-\emph{Step 3.} An invertible $A$ is a product of elementary matrices
-(Gauss--Jordan, Theorem~\bookref{linear-maps:thm:gauss-jordan}), so
-$\delta(A)=\det A$. A singular $A$ of rank $r<n$ has $PAQ=
-\diag(1,\dots,1,0,\dots,0)$ with $P$, $Q$ invertible (choose bases adapted
-to $\Ker A$ and $\Img A$), so $\delta(A)=0=\det A$.
+(b) Let $T$ be invertible. Then $(\det A)^2=\det T\ne0$, so $A$ is invertible.
+There is equality in (a) if and only if there is equality in Hadamard's
+inequality for $A$. By Exercise~9C.18 this holds if and only if
+$\inner{v_j}{v_k}=0$ for $j\ne k$, that is,
+\[
+  \inner{Te_j}{e_k}=0\qquad\text{for all }k\ne j .
+\]
+Since $Te_j=\sum_k\inner{Te_j}{e_k}e_k$, this says that
+$Te_j=\inner{Te_j}{e_j}e_j$ for each $j$; that is, each $e_j$ is an eigenvector
+of $T$.
+
+\begin{axexercise}{9C.20}{A bound from the size of the entries}
+Let $A$ be an $n\times n$ matrix, and let $c$ be such that $\abs{A_{jk}}\le c$
+for all $j,k\in\{1,\dots,n\}$. Prove that $\abs{\det A}\le c^nn^{n/2}$.
+\end{axexercise}
+\solutionhead
+Let $v_1,\dots,v_n\in\F^n$ be the columns of $A$. Then
+\[
+  \norm{v_k}^2=\sum_{j=1}^n\abs{A_{jk}}^2\le
+  nc^2,\qquad\text{so}\qquad\norm{v_k}\le c\sqrt n .
+\]
+By Hadamard's inequality (Axler 9.66),
+\[
+  \abs{\det A}\le\prod_{k=1}^n\norm{v_k}\le(c\sqrt n)^n=c^nn^{n/2} .
+\]
+
+\begin{axexercise}{9C.21}{The determinant is characterised by two properties}
+Let $n$ be a positive integer, and let $\delta\colon\C^{n,n}\to\C$ be a function
+on the set of $n\times n$ matrices such that $\delta(AB)=\delta(A)\,\delta(B)$
+for all $A,B\in\C^{n,n}$ and such that $\delta(A)$ equals the product of the
+diagonal entries of $A$ for each diagonal matrix $A\in\C^{n,n}$. Prove that
+$\delta(A)=\det A$ for all $A\in\C^{n,n}$.
+\end{axexercise}
+\solutionhead
+The idea is to write $A$ as a product of a diagonal matrix and of matrices that
+only add a multiple of one row or column to another one.
+
+For $j\ne k$ and $c\in\C$ let $X_{jk}(c)=I+cE_{jk}$, where $E_{jk}$ has the
+entry $1$ in row $j$ and column $k$ and $0$'s elsewhere. The matrix $X_{jk}(c)A$
+is obtained from $A$ by adding $c$ times row $k$ to row $j$; the matrix
+$AX_{jk}(c)$ by adding $c$ times column $j$ to column $k$. Since
+$E_{jk}E_{jk}=0$,
+\begin{equation}
+\label{ax9:eq:transvection}
+  X_{jk}(c)X_{jk}(d)=X_{jk}(c+d),\qquad X_{jk}(c)^{-1}=X_{jk}(-c).
+\end{equation}
+
+\emph{Step 1: $\delta(X_{jk}(c))=1=\det X_{jk}(c)$.} For $c=0$ the matrix is
+$I$, which is diagonal, and $\delta(I)=1$. Let $c\ne0$, and let $D$ be the
+diagonal matrix with $D_{jj}=c$ and all the other diagonal entries $1$. Then
+$DE_{jk}D^{-1}=cE_{jk}$, so
+\[
+  X_{jk}(c)=D\,X_{jk}(1)\,D^{-1} .
+\]
+Since $\delta(D)\delta(D^{-1})=\delta(I)=1$, it follows that
+$\delta(X_{jk}(c))=\delta(X_{jk}(1))$ for every $c\ne0$. Let $t$ be this common
+value. By \eqref{ax9:eq:transvection},
+\[
+  t^2=\delta(X_{jk}(1))\,\delta(X_{jk}(1))=\delta(X_{jk}(2))=t,\qquad
+  \delta(X_{jk}(1))\,\delta(X_{jk}(-1))=\delta(I)=1 .
+\]
+The second equation shows that $t\ne0$, and then the first one gives $t=1$.
+
+For the determinant, $X_{jk}(c)$ is obtained from $I$ by adding a multiple of a
+row to another row, so $\det X_{jk}(c)=\det I=1$ (Axler 9.57(e)).
+
+\emph{Step 2: every $A\in\C^{n,n}$ can be changed into a diagonal matrix by
+adding multiples of rows to other rows and multiples of columns to other
+columns.} We use induction on $n$. For $n=1$ every matrix is diagonal. Let
+$n\ge2$. If $A=0$, there is nothing to do. Let $A$ have a non-zero entry
+$A_{jk}$.
+
+If $A_{j1}=0$, then $k\ne1$; add column $k$ to column $1$. Now the entry in row
+$j$ and column $1$ is not $0$.
+
+If the entry in row $1$ and column $1$ is $0$, then $j\ne1$; add row $j$ to row
+$1$. Now the entry $a$ in row $1$ and column $1$ is not $0$.
+
+Subtract suitable multiples of row $1$ from the other rows, and then suitable
+multiples of column $1$ from the other columns. The result is a matrix
+\[
+  \begin{bmatrix}a&0\\0&B\end{bmatrix}\qquad\text{with }B\in\C^{n-1,n-1}.
+\]
+By the induction hypothesis $B$ can be changed into a diagonal matrix by
+operations on the rows and columns $2,\dots,n$. These operations do not change
+the first row and the first column.
+
+\emph{Step 3: conclusion.} By Step~2 there are products $P$ and $Q$ of matrices
+$X_{jk}(c)$ and a diagonal matrix $D$ with $PAQ=D$. By Step~1,
+$\delta(P)=\delta(Q)=1$ and $\det P=\det Q=1$. Both functions are multiplicative
+and agree on diagonal matrices (Axler 9.49 and 9.44). Therefore
+\[
+  \delta(A)=\delta(P)\delta(A)\delta(Q)=\delta(D)=\det D=(\det P)(\det A)(\det
+  Q)=\det A .
+\]
 
 \subsection*{Section 9D}
 
-\begin{axexercise}{9D.1, 9D.3}{}
-$v\otimes w=0$ iff $v=0$ or $w=0$. If $v_1,\dots,v_m$ are independent and
-$\sum v_k\otimes w_k=0$, all $w_k=0$.
-\end{axexercise}
-\solutionhead
-For 9D.3, extend the $v_k$ to a basis with dual basis $\varphi_j$. The
-bilinear map $(v,w)\mapsto\varphi_j(v)w$ induces a linear map
-$V\otimes W\to W$ sending $\sum v_k\otimes w_k$ to $w_j$. For 9D.1, if
-$v\ne0$, apply 9D.3 with $m=1$.
-
-\begin{axexercise}{9D.2}{}
-Six distinct vectors in $\R^3$ with $\sum_{k=1}^3v_k\otimes w_k=0$, no
-term a multiple of another.
-\end{axexercise}
-\solutionhead
-$v_1=e_1$, $v_2=e_2$, $v_3=-\frac13(e_1+2e_2)$ and $w_k=ke_3$. The sum is
-$(e_1+2e_2+3v_3)\otimes e_3=0$. In the matrix model the terms are the
-rank-one matrices with column spaces $\spn(e_1)$, $\spn(e_2)$,
-$\spn(e_1+2e_2)$, pairwise distinct.
-
-\begin{axexercise}{9D.4--9D.7}{}
-For $\dim V,\dim W>1$ the pure tensors do not form a subspace. In the
-matrix model they are the matrices of rank at most $1$, and the sums of
-two of them those of rank at most $2$; for $\dim V,\dim W>2$ these sums do
-not fill $V\otimes W$.
-\end{axexercise}
-\solutionhead
-The rank of $\sum c_{ij}v_i\otimes w_j$ is the rank of $[c_{ij}]$
-(Proposition~\bookref{tensor:prop:rank}), and in the matrix model
-$v\otimes w=vw\tp$ (Corollary~\bookref{tensor:cor:matrix-model}). A
-matrix of rank $\le2$ has columns in the span of two vectors $u_1$, $u_2$,
-so it is $u_1x\tp+u_2y\tp$. Then $v_1\otimes w_1+v_2\otimes w_2$ with
-independent pairs has rank $2$, so it is not pure, and with three
-independent pairs the rank is $3$.
-
-\begin{axexercise}{9D.8--9D.9}{}
-A bilinear $\Gamma$ satisfies $\sum\Gamma(v_k,w_k)=0$ when
-$\sum v_k\otimes w_k=0$. $S\otimes T$ exists and is unique.
-\end{axexercise}
-\solutionhead
-By the universal property $\Gamma=\hat\Gamma\circ\otimes$ with
-$\hat\Gamma$ linear; apply $\hat\Gamma$ to $0$. For 9D.9, apply this to
-the bilinear map $(v,w)\mapsto Sv\otimes Tw$
-(Proposition~\bookref{tensor:prop:maps}); uniqueness because pure
-tensors span.
-
-\begin{axexercise}{9D.10--9D.11}{}
-$S\otimes T$ is invertible iff $S$ and $T$ are, with inverse
-$S^{-1}\otimes T^{-1}$; and $(S\otimes T)^*=S^*\otimes T^*$.
-\end{axexercise}
-\solutionhead
-$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$ on pure tensors, hence
-everywhere; so $S^{-1}\otimes T^{-1}$ inverts $S\otimes T$. If $Sv=0$
-with $v\ne0$, then $(S\otimes T)(v\otimes w)=0$ with $v\otimes w\ne0$
-(9D.1); likewise for $T$. For the adjoint,
+Recall Axler's definition (9.71): $V\otimes W$ is the space of the bilinear
+functionals on $V'\times W'$, and $v\otimes w$ is the bilinear functional with
 \[
-  \inner{(S\otimes T)(v\otimes w)}{v'\otimes w'}=\inner{Sv}{v'}
-  \inner{Tw}{w'}=\inner{v\otimes w}{(S^*\otimes T^*)(v'\otimes w')},
+  (v\otimes w)(\varphi,\tau)=\varphi(v)\,\tau(w)\qquad(\varphi\in V',\ \tau\in
+  W').
 \]
-and both sides are sesquilinear while pure tensors span.
 
-\begin{axexercise}{9D.12--9D.13}{}
-There is a unique inner product on $V_1\otimes\dots\otimes V_m$ with
-$\inner{\otimes_kv_k}{\otimes_ku_k}=\prod_k\inner{v_k}{u_k}$, and products
-of orthonormal bases are orthonormal bases.
+We use several times that linear functionals can be prescribed on an independent
+list: if $v_1,\dots,v_m$ is independent in $V$, then for each $j$ there is
+$\varphi_j\in V'$ with $\varphi_j(v_j)=1$ and $\varphi_j(v_k)=0$ for $k\ne j$.
+(Extend the list to a basis and use the linear map lemma, Axler 3.4.) In
+particular, for $w\in W$, $w\ne0$, there is $\tau\in W'$ with $\tau(w)=1$.
+
+\begin{axexercise}{9D.1}{When a product is zero}
+Let $v\in V$ and $w\in W$. Prove that $v\otimes w=0$ if and only if $v=0$ or
+$w=0$.
 \end{axexercise}
 \solutionhead
-Uniqueness: pure tensors span and the inner product is sesquilinear.
-Existence: let the tensors $e_J=e^1_{j_1}\otimes\dots\otimes e^m_{j_m}$,
-built from orthonormal bases, form a basis (Theorem~\bookref{tensor:thm:basis}
-and Proposition~\bookref{tensor:prop:associative}), and declare them
-orthonormal. With $v_k=\sum_ja^k_je^k_j$ and $u_k=\sum_jb^k_je^k_j$,
+\emph{``If''.} If $v=0$, then $\varphi(v)\tau(w)=0$ for all $\varphi\in V'$ and
+$\tau\in W'$, so $v\otimes w=0$. If $w=0$, then $\tau(w)=0$ for all $\tau$, and
+again $v\otimes w=0$.
+
+\emph{``Only if''.} Let $v\ne0$ and $w\ne0$. There are $\varphi\in V'$ with
+$\varphi(v)=1$ and $\tau\in W'$ with $\tau(w)=1$. Then $(v\otimes
+w)(\varphi,\tau)=1$, so $v\otimes w\ne0$.
+
+\begin{axexercise}{9D.2}{A relation between three products}
+Give an example of six distinct vectors $v_1,v_2,v_3,w_1,w_2,w_3$ in $\R^3$ with
 \[
-  \Bigl\langle\bigotimes_kv_k,\bigotimes_ku_k\Bigr\rangle=\sum_J\prod_k
-  a^k_{j_k}\conj{b^k_{j_k}}=\prod_k\sum_ja^k_j\conj{b^k_j}=
-  \prod_k\inner{v_k}{u_k}.
+  v_1\otimes w_1+v_2\otimes w_2+v_3\otimes w_3=0
 \]
-This also proves 9D.13.
+but none of $v_1\otimes w_1$, $v_2\otimes w_2$, $v_3\otimes w_3$ is a scalar
+multiple of another element of this list.
+\end{axexercise}
+\solutionhead
+We take three multiples of one vector for the $w_k$. Let
+\begin{align*}
+  v_1&=(1,0,0),&v_2&=(0,1,0),&v_3&=(1,2,0),\\
+  w_1&=(0,0,1),&w_2&=(0,0,2),&w_3&=(0,0,-1).
+\end{align*}
+These six vectors are distinct.
+
+\emph{The sum.} Let $e_1,e_2,e_3$ be the standard basis. Then $w_1=e_3$,
+$w_2=2e_3$, $w_3=-e_3$, and by bilinearity
+\[
+  v_1\otimes w_1+v_2\otimes w_2+v_3\otimes w_3=(v_1+2v_2-v_3)\otimes
+  e_3=0\otimes e_3=0 .
+\]
+
+\emph{No multiples.} The three products are
+\[
+  e_1\otimes e_3,\qquad2\,(e_2\otimes e_3),\qquad-(e_1\otimes
+  e_3)-2\,(e_2\otimes e_3).
+\]
+The vectors $e_1\otimes e_3$ and $e_2\otimes e_3$ are independent (Axler 9.74).
+In terms of them the three products have the coefficients $(1,0)$, $(0,2)$ and
+$(-1,-2)$. None of these pairs is a multiple of another one.
+
+\begin{axexercise}{9D.3}{An independent list on one side}
+Let $v_1,\dots,v_m$ be a linearly independent list in $V$, and let
+$w_1,\dots,w_m$ be a list in $W$ with
+\[
+  v_1\otimes w_1+\dots+v_m\otimes w_m=0 .
+\]
+Prove that $w_1=\dots=w_m=0$.
+\end{axexercise}
+\solutionhead
+Fix $j\in\{1,\dots,m\}$, and let $\varphi_j\in V'$ with $\varphi_j(v_j)=1$ and
+$\varphi_j(v_k)=0$ for $k\ne j$. For every $\tau\in W'$, apply the bilinear
+functional of the hypothesis to $(\varphi_j,\tau)$:
+\[
+  0=\sum_{k=1}^m\varphi_j(v_k)\,\tau(w_k)=\tau(w_j).
+\]
+If $w_j$ were not $0$, there would be $\tau\in W'$ with $\tau(w_j)=1$. Therefore
+$w_j=0$.
+
+\begin{axexercise}{9D.4}{The products do not form a subspace}
+Let $\dim V>1$ and $\dim W>1$. Prove that $\{v\otimes w:(v,w)\in V\times W\}$ is
+not a subspace of $V\otimes W$.
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_m$ be a basis of $V$ and $f_1,\dots,f_n$ a basis of $W$; here
+$m,n\ge2$. We show that the set does not contain the sum $e_1\otimes
+f_1+e_2\otimes f_2$ of two of its elements.
+
+Suppose that this sum is $v\otimes w$, and write $v=\sum_ja_je_j$ and
+$w=\sum_kb_kf_k$. Then
+\[
+  e_1\otimes f_1+e_2\otimes f_2=\sum_{j=1}^m\sum_{k=1}^na_jb_k\,(e_j\otimes
+  f_k).
+\]
+The $e_j\otimes f_k$ form a basis of $V\otimes W$ (Axler 9.74). Compare the
+coefficients:
+\[
+  a_1b_1=1,\qquad a_2b_2=1,\qquad a_1b_2=0 .
+\]
+The first two equations give $a_1\ne0$ and $b_2\ne0$, so $a_1b_2\ne0$, a
+contradiction.
+
+\begin{axexercise}{9D.5}{Products and matrices of rank at most one}
+Let $m$ and $n$ be positive integers. For $v\in\F^m$ and $w\in\F^n$, identify
+$v\otimes w$ with an $m\times n$ matrix as in Axler's Example~9.76: its entry in
+row $j$ and column $k$ is $v_jw_k$. Show that with this identification the set
+$\{v\otimes w:v\in\F^m\text{ and }w\in\F^n\}$ is the set of $m\times n$ matrices
+of rank at most one.
+\end{axexercise}
+\solutionhead
+\emph{A product has rank at most one.} Column $k$ of the matrix of $v\otimes w$
+has the entries $v_1w_k,\dots,v_mw_k$: it is $w_k$ times the column of $v$. So
+all the columns are multiples of one column, and the column rank is at most $1$.
+
+\emph{A matrix of rank at most one is a product.} Let $A$ be an $m\times n$
+matrix of rank at most $1$. Then the columns of $A$ are in a space of dimension
+at most $1$, so they are multiples of one column, that of a vector $v\in\F^m$.
+Let column $k$ of $A$ be $w_k$ times the column of $v$. Then $A_{jk}=v_jw_k$ for
+all $j,k$; therefore $A$ is the matrix of $v\otimes w$ with $w=(w_1,\dots,w_n)$.
+
+\begin{axexercise}{9D.6}{Matrices of rank at most two}
+Let $m$ and $n$ be positive integers. Give a description, analogous to
+Exercise~9D.5, of the set of $m\times n$ matrices of rank at most two.
+\end{axexercise}
+\solutionhead
+With the identification of Exercise~9D.5, the set of the matrices of rank at
+most two is
+\[
+  \{v_1\otimes w_1+v_2\otimes w_2:v_1,v_2\in\F^m\text{ and }w_1,w_2\in\F^n\}.
+\]
+
+\emph{These matrices have rank at most two.} By Exercise~9D.5 each column of the
+matrix of $v_1\otimes w_1$ is a multiple of the column of $v_1$, and each column
+of the matrix of $v_2\otimes w_2$ is a multiple of the column of $v_2$. So the
+columns of the sum are in the span of the two columns of $v_1$ and $v_2$, whose
+dimension is at most $2$.
+
+\emph{Conversely}, let $A$ have rank at most $2$. Then the span of its columns
+is contained in the span of the columns of two vectors $v_1,v_2\in\F^m$. So for
+each $k$ there are $a_k,b_k\in\F$ such that column $k$ of $A$ is $a_k$ times the
+column of $v_1$ plus $b_k$ times the column of $v_2$. Let $w_1=(a_1,\dots,a_n)$
+and $w_2=(b_1,\dots,b_n)$. Then $A$ is the matrix of $v_1\otimes w_1+v_2\otimes
+w_2$.
+
+\begin{axexercise}{9D.7}{Sums of two products do not fill the space}
+Let $\dim V>2$ and $\dim W>2$. Prove that
+\[
+  \{v_1\otimes w_1+v_2\otimes w_2:v_1,v_2\in V\text{ and }w_1,w_2\in W\}\ne
+  V\otimes W .
+\]
+\end{axexercise}
+\solutionhead
+Let $e_1,\dots,e_m$ be a basis of $V$ and $f_1,\dots,f_n$ a basis of $W$; here
+$m,n\ge3$. For $t\in V\otimes W$ let $\mat t$ be the $m\times n$ matrix of the
+coefficients of $t$ in the basis $\{e_j\otimes f_k\}$. The map $t\mapsto\mat t$
+is linear.
+
+\emph{Step 1: a sum of two products has a matrix of rank at most two.} For
+$v=\sum_ja_je_j$ and $w=\sum_kb_kf_k$ the entries of $\mat{v\otimes w}$ are
+$a_jb_k$. So $\mat{v_1\otimes w_1+v_2\otimes w_2}$ is a sum of two matrices as
+in Exercise~9D.5, and its rank is at most $2$ by Exercise~9D.6.
+
+\emph{Step 2: an element whose matrix has rank three.} Let $t=e_1\otimes
+f_1+e_2\otimes f_2+e_3\otimes f_3$. The first three columns of $\mat t$ are
+those of the first three vectors of the standard basis of $\F^m$, and the others
+are $0$. So its rank is $3$.
+
+By Step~1, $t$ is not of the form $v_1\otimes w_1+v_2\otimes w_2$.
+
+\begin{axexercise}{9D.8}{Bilinear maps respect relations}
+Let $v_1,\dots,v_m\in V$ and $w_1,\dots,w_m\in W$ with $v_1\otimes
+w_1+\dots+v_m\otimes w_m=0$. Let $U$ be a vector space and $\Gamma\colon V\times
+W\to U$ a bilinear map. Show that
+\[
+  \Gamma(v_1,w_1)+\dots+\Gamma(v_m,w_m)=0 .
+\]
+\end{axexercise}
+\solutionhead
+By Axler 9.79(a) there is a linear map $\hat\Gamma\colon V\otimes W\to U$ with
+$\hat\Gamma(v\otimes w)=\Gamma(v,w)$ for all $(v,w)\in V\times W$. Since
+$\hat\Gamma$ is linear,
+\[
+  \sum_{k=1}^m\Gamma(v_k,w_k)=\sum_{k=1}^m\hat\Gamma(v_k\otimes w_k)
+  =\hat\Gamma\Bigl(\sum_{k=1}^mv_k\otimes w_k\Bigr)=\hat\Gamma(0)=0 .
+\]
+
+\begin{axexercise}{9D.9}{The operator $S\otimes T$}
+Let $S\in\Lin(V)$ and $T\in\Lin(W)$. Prove that there is a unique operator on
+$V\otimes W$ that takes $v\otimes w$ to $Sv\otimes Tw$ for all $v\in V$ and
+$w\in W$.
+\end{axexercise}
+\solutionhead
+Let $\Gamma\colon V\times W\to V\otimes W$, $\Gamma(v,w)=Sv\otimes Tw$. This map
+is bilinear: for fixed $w$ it is the linear map $S$ followed by $x\mapsto
+x\otimes Tw$, which is linear by Axler 9.73; for fixed $v$ it is $T$ followed by
+the linear map $y\mapsto Sv\otimes y$.
+
+By Axler 9.79(a) there is exactly one linear map $\hat\Gamma\colon V\otimes W\to
+V\otimes W$ with $\hat\Gamma(v\otimes w)=\Gamma(v,w)=Sv\otimes Tw$ for all $v\in
+V$ and $w\in W$. This is the claim.
+
+As Axler does, we write $S\otimes T$ for this operator.
+
+\begin{axexercise}{9D.10}{Inverse of $S\otimes T$}
+Let $S\in\Lin(V)$ and $T\in\Lin(W)$. Prove that $S\otimes T$ is an invertible
+operator on $V\otimes W$ if and only if both $S$ and $T$ are invertible
+operators. Prove also that if both $S$ and $T$ are invertible, then $(S\otimes
+T)^{-1}=S^{-1}\otimes T^{-1}$.
+\end{axexercise}
+\solutionhead
+\emph{``If'', and the formula.} Let $S$ and $T$ be invertible. For $v\in V$ and
+$w\in W$,
+\[
+  (S^{-1}\otimes T^{-1})(S\otimes T)(v\otimes w)=(S^{-1}\otimes
+  T^{-1})(Sv\otimes Tw)=v\otimes w ,
+\]
+and in the other order
+\[
+  (S\otimes T)(S^{-1}\otimes T^{-1})(v\otimes w)=(S\otimes T)(S^{-1}v\otimes
+  T^{-1}w)=v\otimes w .
+\]
+So the two products are linear maps that agree with $\id$ on all $v\otimes w$.
+These elements span $V\otimes W$ (Axler 9.74); hence both products are $\id$.
+Therefore $S\otimes T$ is invertible, with the inverse $S^{-1}\otimes T^{-1}$.
+
+\emph{``Only if''.} Suppose that $S$ is not invertible. Then there is $v\in V$,
+$v\ne0$, with $Sv=0$. Choose $w\in W$, $w\ne0$. By Exercise~9D.1, $v\otimes
+w\ne0$, but
+\[
+  (S\otimes T)(v\otimes w)=Sv\otimes Tw=0\otimes Tw=0 .
+\]
+So $S\otimes T$ is not invertible.
+
+Suppose that $T$ is not invertible. Then there is $w\ne0$ in $W$ with $Tw=0$,
+and for any $v\ne0$ in $V$ we have $v\otimes w\ne0$ and $(S\otimes T)(v\otimes
+w)=Sv\otimes0=0$. Again $S\otimes T$ is not invertible.
+
+\begin{axexercise}{9D.11}{Adjoint of $S\otimes T$}
+Let $V$ and $W$ be inner product spaces. Prove that if $S\in\Lin(V)$ and
+$T\in\Lin(W)$, then $(S\otimes T)^*=S^*\otimes T^*$.
+\end{axexercise}
+\solutionhead
+On $V\otimes W$ we use the inner product of Axler 9.82, with $\inner{v\otimes
+w}{u\otimes x}=\inner vu\inner wx$.
+
+\emph{Step 1: products.} For $v,u\in V$ and $w,x\in W$,
+\begin{align*}
+  \inner{(S\otimes T)(v\otimes w)}{u\otimes x}&=\inner{Sv\otimes Tw}{u\otimes
+  x}=\inner{Sv}u\inner{Tw}x\\
+  &=\inner v{S^*u}\inner w{T^*x}=\inner{v\otimes w}{S^*u\otimes T^*x}\\
+  &=\inner{v\otimes w}{(S^*\otimes T^*)(u\otimes x)} .
+\end{align*}
+
+\emph{Step 2: all elements.} Let $y,z\in V\otimes W$. By Axler 9.74(b) they are
+finite sums of products, $y=\sum_kv_k\otimes w_k$ and $z=\sum_lu_l\otimes x_l$.
+By additivity in both slots and Step~1,
+\[
+  \inner{(S\otimes T)y}z=\sum_k\sum_l\inner{(S\otimes T)(v_k\otimes
+  w_k)}{u_l\otimes x_l} =\inner y{(S^*\otimes T^*)z} .
+\]
+Therefore $(S\otimes T)^*=S^*\otimes T^*$.
+
+\begin{axexercise}{9D.12}{An inner product on a tensor product of several
+spaces} Let $V_1,\dots,V_m$ be finite-dimensional inner product spaces. Prove
+that there is a unique inner product on $V_1\otimes\dots\otimes V_m$ with
+\[
+  \inner{v_1\otimes\dots\otimes v_m}{u_1\otimes\dots\otimes
+  u_m}=\inner{v_1}{u_1}\cdots\inner{v_m}{u_m}
+\]
+for all $(v_1,\dots,v_m)$ and $(u_1,\dots,u_m)$ in $V_1\times\dots\times V_m$.
+\end{axexercise}
+\solutionhead
+Let $X=V_1\otimes\dots\otimes V_m$. For each $k$ let $n_k=\dim V_k$ and let
+$e^k_1,\dots,e^k_{n_k}$ be an orthonormal basis of $V_k$ (the upper index is the
+number of the space). Let $\mathcal J$ be the set of the lists
+$J=(j_1,\dots,j_m)$ with $1\le j_k\le n_k$, and
+\[
+  e_J=e^1_{j_1}\otimes\dots\otimes e^m_{j_m}\qquad(J\in\mathcal J).
+\]
+By Axler 9.90 the $e_J$ form a basis of $X$.
+
+\emph{Uniqueness.} Every element of $X$ is a linear combination of the $e_J$,
+which are products. So the values of an inner product on $X$ are determined by
+its values on pairs of products, and these are prescribed.
+
+\emph{Existence, Step 1: an inner product on $X$.} For $x=\sum_Jb_Je_J$ and
+$y=\sum_Jc_Je_J$ define
+\[
+  \inner xy=\sum_{J\in\mathcal J}b_J\,\conj{c_J} .
+\]
+This is the standard inner product of the coordinates in the basis of the $e_J$,
+so it is an inner product on $X$.
+
+\emph{Existence, Step 2: the formula.} For each $k$ let
+\[
+  v_k=\sum_{j=1}^{n_k}a^k_je^k_j,\qquad u_k=\sum_{j=1}^{n_k}d^k_je^k_j .
+\]
+The product $v_1\otimes\dots\otimes v_m$ is linear in each factor. So its
+coefficient at $e_J$ is $a^1_{j_1}\cdots a^m_{j_m}$, and the coefficient of
+$u_1\otimes\dots\otimes u_m$ is $d^1_{j_1}\cdots d^m_{j_m}$. Hence
+\begin{align*}
+  \inner{v_1\otimes\dots\otimes v_m}{u_1\otimes\dots\otimes u_m}
+  &=\sum_{j_1=1}^{n_1}\cdots\sum_{j_m=1}^{n_m}
+  \bigl(a^1_{j_1}\conj{d^1_{j_1}}\bigr)\cdots
+  \bigl(a^m_{j_m}\conj{d^m_{j_m}}\bigr)\\
+  &=\Bigl(\sum_{j=1}^{n_1}a^1_j\conj{d^1_j}\Bigr)\cdots
+  \Bigl(\sum_{j=1}^{n_m}a^m_j\conj{d^m_j}\Bigr).
+\end{align*}
+The bases are orthonormal, so the factor with the number $k$ is
+$\inner{v_k}{u_k}$ (Axler 6.30(c)). This is the required formula.
+
+\begin{axexercise}{9D.13}{Orthonormal bases of a tensor product}
+Let $V_1,\dots,V_m$ be finite-dimensional inner product spaces, and let
+$V_1\otimes\dots\otimes V_m$ have the inner product of Exercise~9D.12. Let
+$e^k_1,\dots,e^k_{n_k}$ be an orthonormal basis of $V_k$ for each $k=1,\dots,m$.
+Show that the list
+\[
+  \{e^1_{j_1}\otimes\dots\otimes e^m_{j_m}\}_{j_1=1,\dots,n_1;\ \cdots;\
+  j_m=1,\dots,n_m}
+\]
+is an orthonormal basis of $V_1\otimes\dots\otimes V_m$.
+\end{axexercise}
+\solutionhead
+By Axler 9.90 the list is a basis. It remains to show that it is orthonormal. By
+the formula of Exercise~9D.12,
+\[
+  \inner{e^1_{j_1}\otimes\dots\otimes e^m_{j_m}}{e^1_{l_1}\otimes\dots\otimes
+  e^m_{l_m}} =\inner{e^1_{j_1}}{e^1_{l_1}}\cdots\inner{e^m_{j_m}}{e^m_{l_m}} .
+\]
+The factor with the number $k$ is $1$ if $j_k=l_k$, and $0$ if $j_k\ne l_k$. So
+the product is $1$ if $(j_1,\dots,j_m)=(l_1,\dots,l_m)$, and $0$ otherwise.
+Therefore the list is an orthonormal basis.
